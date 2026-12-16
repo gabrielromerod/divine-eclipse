@@ -74,13 +74,14 @@ def show(g,sc,rig,clips,quick=False):
     rig.animation_data.action=clips['Idle'];sc.frame_set(1)
     files=[]
     for name,yaw,up in [('Front',0,4),('ThreeQuarter',-39,7),('Side',-90,3),('Back',180,4),('Isometric',-45,40)]:
-        aim(cam,yaw,up,2.83 if g=="Ra" else 2.77,1.245 if g=="Ra" else 1.13)
+        tall=g in ('Ra','Horus','Neith','Anubis')
+        aim(cam,yaw,up,2.83 if tall else 2.77,1.245 if tall else 1.13)
         p=out/(name+'.png')
         shoot(sc,p,360 if quick else 640,3 if quick else 12)
         background(p,realm); files.append(p)
     sheet(files[:4],2,out/'Turntable.png')
     mark(g+' · Turntable','Rendered',out/'Turntable.png')
-    aim(cam,-18 if g!='Ra' else -32,5,1.01 if g!='Ra' else 1.18,1.849 if g!='Ra' else 1.974)
+    aim(cam,-32 if g in ('Ra','Horus','Anubis') else -18,5,1.18 if tall else 1.01,1.974 if tall else 1.849)
     p=portrait(g)
     shoot(sc,p,512,8 if quick else 28)
     background(p,realm,True)
