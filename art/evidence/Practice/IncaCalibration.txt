@@ -1,0 +1,2 @@
+(160.00, 4.66, 160.00) / 2520 nav triangles / 141 sites / 1680 paths / 151 direct trails / 1 flags
+obstructed trail Inca.Village.town to Inca.Landmark.temple at (13.01, 4.50, -63.34)

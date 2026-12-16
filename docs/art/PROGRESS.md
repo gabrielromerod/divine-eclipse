@@ -17,6 +17,8 @@ External operations planned for this pass include reading Unity documentation an
 - Blender initially stopped at Metal device detection in the sandbox. Confirmed no files existed, then ran with graphics access. Exported [five surfaces](../../art/blender/source/DE_Eclipse_Landscape.blend), 51,200 triangles, and a [connected graph](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Eclipse_Layout.json) with 152 segments, 141 sites and 12 start points.
 - First 160 m bake reached all 1,680 pairs. Two Greek rays struck tile corners 5.25 and 6.61 m from the nearest actual edge. The Inca approach ran against a column at (4.10, −64). [First route check](../../art/evidence/Practice/FirstBake.txt).
 - Moved the Inca approach and tightened voxel spacing to 0.095 m on 256-voxel tiles. The [second bake](../../art/evidence/Practice/Blockout.txt) measures 160 × 160 m. All [1,680 origin and destination pairs](../../art/evidence/Practice/Blockout.csv) and 152 centerlines passed with the movement capsule. Inspected overhead and close Inca views before dressing. Rebuilt Blender sources from parameters after a linked-library save conflict.
+- The [first Inca pass](../../art/evidence/Practice/IncaCalibration.txt) reached every site but the town trail struck a wall at (13.01, −63.34). The first settlement sampler had only two homes, so the search now varies building size and extends to 18.8 m. Reviewed the stairs, village and river at player scale.
+- Inca calibration complete. Moved the fitted walls clear of both trails, gave the river a visible ford and checked sunlight, stairs and crossings with [three camera views](../../art/renders/Practice/Calibration/). [Open](../../art/evidence/Practice/Inca.txt) 1,680 paths, [closed](../../art/evidence/Practice/IncaDetour.txt) 1,656, [restored](../../art/evidence/Practice/IncaRestored.txt) 1,680. The latter two checks used Play Mode with both obstacles. Console had zero errors.
 
 ## Verification snapshot · December 16
 
@@ -1295,3 +1297,56 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Eclipse_Landscape · Ground | 1024 px, baked collision | [DE_Eclipse_Landscape.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Landscape.fbx) |
 | Practice · Arena | Reassembled and baked | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
 | Practice · Blockout | (160.00, 4.66, 160.00) / 711 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Blockout.txt](../../art/evidence/Practice/Blockout.txt) |
+| DE_Inca_Countryside · Texture | 1024 px | [DE_Inca_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Countryside.png) |
+| DE_Inca_Outcrop · Model | 60 triangles | [DE_Inca_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Outcrop.fbx) |
+| DE_Inca_Hearth · Model | 144 triangles | [DE_Inca_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Hearth.fbx) |
+| DE_Inca_Swallow · Model | 48 triangles | [DE_Inca_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Swallow.fbx) |
+| DE_Inca_Pennant · Model | 22 triangles | [DE_Inca_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Pennant.fbx) |
+| DE_Inca_Standard · Model | 108 triangles | [DE_Inca_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Standard.fbx) |
+| DE_Inca_AylluHouse · Model | 1636 triangles | [DE_Inca_AylluHouse.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AylluHouse.fbx) |
+| DE_Inca_Kallanka · Model | 1636 triangles | [DE_Inca_Kallanka.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Kallanka.fbx) |
+| DE_Inca_SunStone · Model | 144 triangles | [DE_Inca_SunStone.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_SunStone.fbx) |
+| DE_Inca_FittedWall · Model | 504 triangles | [DE_Inca_FittedWall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FittedWall.fbx) |
+| DE_Inca_Cordillera · Model | 1548 triangles | [DE_Inca_Cordillera.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Cordillera.fbx) |
+| DE_Inca_AndenesStair · Model | 520 triangles | [DE_Inca_AndenesStair.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AndenesStair.fbx) |
+| DE_Inca_FarmTerrace · Model | 840 triangles | [DE_Inca_FarmTerrace.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FarmTerrace.fbx) |
+| DE_Inca_Quinoa · Model | 900 triangles | [DE_Inca_Quinoa.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Quinoa.fbx) |
+| DE_Inca_Quenua · Model | 412 triangles | [DE_Inca_Quenua.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Quenua.fbx) |
+| DE_Inca_TreeFern · Model | 84 triangles | [DE_Inca_TreeFern.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_TreeFern.fbx) |
+| DE_Inca_Urubamba · Model | 2240 triangles | [DE_Inca_Urubamba.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Urubamba.fbx) |
+| DE_Inca_Ichu0 · Model | 1372 triangles | [DE_Inca_Ichu0.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu0.fbx) |
+| DE_Inca_Ichu1 · Model | 912 triangles | [DE_Inca_Ichu1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu1.fbx) |
+| DE_Inca_Ichu2 · Model | 2712 triangles | [DE_Inca_Ichu2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu2.fbx) |
+| DE_Inca_Ichu3 · Model | 912 triangles | [DE_Inca_Ichu3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu3.fbx) |
+| Inca · Scenery | 187 placements | [DE_Inca_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Inca_Scenery.json) |
+| DE_Inca_Countryside · Master | Generated | [DE_Inca_Countryside.blend](../../art/blender/source/DE_Inca_Countryside.blend) |
+| DE_Inca_Outcrop · Prefab | Rock, 60 triangles | [DE_Inca_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Outcrop.prefab) |
+| DE_Inca_Hearth · Prefab | Smoke, 144 triangles | [DE_Inca_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Hearth.prefab) |
+| DE_Inca_Swallow · Prefab | Flight, 48 triangles | [DE_Inca_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Swallow.prefab) |
+| DE_Inca_Pennant · Prefab | Banner, 22 triangles | [DE_Inca_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Pennant.prefab) |
+| DE_Inca_Standard · Prefab | Stone, 108 triangles | [DE_Inca_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Standard.prefab) |
+| DE_Inca_AylluHouse · Prefab | Stone, 1636 triangles | [DE_Inca_AylluHouse.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AylluHouse.prefab) |
+| DE_Inca_Kallanka · Prefab | Stone, 1636 triangles | [DE_Inca_Kallanka.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Kallanka.prefab) |
+| DE_Inca_SunStone · Prefab | Stone, 144 triangles | [DE_Inca_SunStone.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_SunStone.prefab) |
+| DE_Inca_FittedWall · Prefab | Stone, 504 triangles | [DE_Inca_FittedWall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FittedWall.prefab) |
+| DE_Inca_Cordillera · Prefab | Horizon, 1548 triangles | [DE_Inca_Cordillera.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Cordillera.prefab) |
+| DE_Inca_AndenesStair · Prefab | Stone, 520 triangles | [DE_Inca_AndenesStair.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AndenesStair.prefab) |
+| DE_Inca_FarmTerrace · Prefab | Stone, 840 triangles | [DE_Inca_FarmTerrace.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FarmTerrace.prefab) |
+| DE_Inca_Quinoa · Prefab | Grass, 900 triangles | [DE_Inca_Quinoa.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Quinoa.prefab) |
+| DE_Inca_Quenua · Prefab | Leaves, 412 triangles | [DE_Inca_Quenua.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Quenua.prefab) |
+| DE_Inca_TreeFern · Prefab | Leaves, 84 triangles | [DE_Inca_TreeFern.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_TreeFern.prefab) |
+| DE_Inca_Urubamba · Prefab | Water, 2240 triangles | [DE_Inca_Urubamba.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Urubamba.prefab) |
+| DE_Inca_Ichu0 · Prefab | Grass, 1372 triangles | [DE_Inca_Ichu0.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu0.prefab) |
+| DE_Inca_Ichu1 · Prefab | Grass, 912 triangles | [DE_Inca_Ichu1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu1.prefab) |
+| DE_Inca_Ichu2 · Prefab | Grass, 2712 triangles | [DE_Inca_Ichu2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu2.prefab) |
+| DE_Inca_Ichu3 · Prefab | Grass, 912 triangles | [DE_Inca_Ichu3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu3.prefab) |
+| Practice · IncaCalibration | (160.00, 4.66, 160.00) / 2520 nav triangles / 141 sites / 1680 paths / 151 direct trails / 1 flags | [IncaCalibration.txt](../../art/evidence/Practice/IncaCalibration.txt) |
+| DE_Inca_Foothills · Model | 1980 triangles | [DE_Inca_Foothills.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Foothills.fbx) |
+| DE_Inca_UrubambaFord · Model | 2100 triangles | [DE_Inca_UrubambaFord.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_UrubambaFord.fbx) |
+| DE_Inca_UrubambaBank · Model | 3504 triangles | [DE_Inca_UrubambaBank.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_UrubambaBank.fbx) |
+| DE_Inca_Foothills · Prefab | Horizon, 1980 triangles | [DE_Inca_Foothills.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Foothills.prefab) |
+| DE_Inca_UrubambaFord · Prefab | Horizon, 2100 triangles | [DE_Inca_UrubambaFord.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_UrubambaFord.prefab) |
+| DE_Inca_UrubambaBank · Prefab | Grass, 3504 triangles | [DE_Inca_UrubambaBank.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_UrubambaBank.prefab) |
+| Practice · Inca | (160.00, 4.66, 160.00) / 2530 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Inca.txt](../../art/evidence/Practice/Inca.txt) |
+| Practice · IncaDetour | (160.00, 4.66, 160.00) / 2542 nav triangles / 139 sites / 1656 paths / 144 direct trails / 0 flags | [IncaDetour.txt](../../art/evidence/Practice/IncaDetour.txt) |
+| Practice · IncaRestored | (160.00, 4.66, 160.00) / 2530 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [IncaRestored.txt](../../art/evidence/Practice/IncaRestored.txt) |

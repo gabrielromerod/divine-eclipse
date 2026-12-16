@@ -122,7 +122,7 @@ namespace DivineEclipse.Art
 
         static partial void DressPractice(ArenaWorld world,Transform[] roots);
         static partial void BindPractice(ArenaWorld world);
-        public static string AssemblePractice()
+        public static string AssemblePractice(string label="Dressed")
         {
             BatchReady();
             Require(!Application.isPlaying && !Lightmapping.isRunning && SceneManager.sceneCount==1
@@ -153,7 +153,7 @@ namespace DivineEclipse.Art
             AssetDatabase.SaveAssets();
             Require(EditorSceneManager.SaveScene(scene,ArenaPath),"saving practice arena");
             Record("Practice · Arena","Reassembled and baked",ArenaPath);
-            return RouteReport("Blockout");
+            return RouteReport(label);
         }
 
         public static string RouteReport(string label)
