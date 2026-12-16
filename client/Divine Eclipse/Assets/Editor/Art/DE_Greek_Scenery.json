@@ -1,0 +1,1721 @@
+{
+  "parts": [
+    {
+      "id": "DE_Greek_Outcrop",
+      "style": "Rock",
+      "boxes": [],
+      "triangles": 60
+    },
+    {
+      "id": "DE_Greek_Hearth",
+      "style": "Smoke",
+      "boxes": [],
+      "triangles": 144
+    },
+    {
+      "id": "DE_Greek_Swallow",
+      "style": "Flight",
+      "boxes": [],
+      "triangles": 48
+    },
+    {
+      "id": "DE_Greek_Pennant",
+      "style": "Banner",
+      "boxes": [],
+      "triangles": 22
+    },
+    {
+      "id": "DE_Greek_Standard",
+      "style": "Stone",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.6600000000000001,
+          "z": 0,
+          "w": 0.21,
+          "h": 3.92,
+          "d": 0.21
+        }
+      ],
+      "triangles": 108
+    },
+    {
+      "id": "DE_Greek_Peristyle",
+      "style": "Stone",
+      "boxes": [
+        {
+          "x": 5.95,
+          "y": 0.08,
+          "z": 5.25,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        },
+        {
+          "x": 5.95,
+          "y": 0.08,
+          "z": 1.75,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        },
+        {
+          "x": 5.95,
+          "y": 0.08,
+          "z": -1.75,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        },
+        {
+          "x": 5.95,
+          "y": 0.08,
+          "z": -5.25,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        },
+        {
+          "x": 2.92,
+          "y": 0.08,
+          "z": 5.25,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        },
+        {
+          "x": 2.92,
+          "y": 0.08,
+          "z": -5.25,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        },
+        {
+          "x": -2.92,
+          "y": 0.08,
+          "z": 5.25,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        },
+        {
+          "x": -2.92,
+          "y": 0.08,
+          "z": -5.25,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        },
+        {
+          "x": -5.95,
+          "y": 0.08,
+          "z": 5.25,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        },
+        {
+          "x": -5.95,
+          "y": 0.08,
+          "z": 1.75,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        },
+        {
+          "x": -5.95,
+          "y": 0.08,
+          "z": -1.75,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        },
+        {
+          "x": -5.95,
+          "y": 0.08,
+          "z": -5.25,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        }
+      ],
+      "triangles": 5088
+    },
+    {
+      "id": "DE_Greek_Acropolis",
+      "style": "Stone",
+      "boxes": [],
+      "triangles": 1056
+    },
+    {
+      "id": "DE_Greek_WhiteHouse",
+      "style": "Stone",
+      "boxes": [
+        {
+          "x": 0,
+          "y": -0.1200000000000001,
+          "z": 0,
+          "w": 4.27,
+          "h": 5.42,
+          "d": 3.66
+        }
+      ],
+      "triangles": 1156
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "style": "Stone",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0.08,
+          "z": 0,
+          "w": 1.02,
+          "h": 7.68,
+          "d": 1.02
+        }
+      ],
+      "triangles": 424
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "style": "Leaves",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0.985,
+          "z": 0,
+          "w": 0.63,
+          "h": 2.57,
+          "d": 0.63
+        }
+      ],
+      "triangles": 352
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "style": "Leaves",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.175,
+          "z": 0,
+          "w": 0.46,
+          "h": 2.9499999999999997,
+          "d": 0.46
+        }
+      ],
+      "triangles": 288
+    },
+    {
+      "id": "DE_Greek_MarbleCliffs",
+      "style": "Horizon",
+      "boxes": [],
+      "triangles": 1456
+    },
+    {
+      "id": "DE_Greek_CloudBank",
+      "style": "Cloud",
+      "boxes": [],
+      "triangles": 364
+    },
+    {
+      "id": "DE_Greek_StormMark",
+      "style": "Pulse",
+      "boxes": [],
+      "triangles": 383
+    },
+    {
+      "id": "DE_Greek_Thyme0",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1460
+    },
+    {
+      "id": "DE_Greek_Thyme1",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1460
+    },
+    {
+      "id": "DE_Greek_Thyme2",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1460
+    },
+    {
+      "id": "DE_Greek_Thyme3",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1460
+    }
+  ],
+  "spots": [
+    {
+      "id": "DE_Greek_Peristyle",
+      "x": -1,
+      "y": 4.3444,
+      "z": 71.26,
+      "yaw": 0,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Acropolis",
+      "x": -1,
+      "y": 4.3444,
+      "z": 71.26,
+      "yaw": 0,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Standard",
+      "x": -8.6,
+      "y": 3.54,
+      "z": 64,
+      "yaw": 15,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Pennant",
+      "x": -8.6285,
+      "y": 5.43,
+      "z": 63.8937,
+      "yaw": 15,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Standard",
+      "x": 6.86,
+      "y": 3.54,
+      "z": 64,
+      "yaw": -17,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Pennant",
+      "x": 6.8922,
+      "y": 5.43,
+      "z": 63.8948,
+      "yaw": -17,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Standard",
+      "x": 13.35,
+      "y": 3.4002,
+      "z": 64,
+      "yaw": 27,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Pennant",
+      "x": 13.3001,
+      "y": 5.3074,
+      "z": 63.902,
+      "yaw": 27,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Standard",
+      "x": 19,
+      "y": 0.537,
+      "z": 51,
+      "yaw": -38,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Pennant",
+      "x": 19.0677,
+      "y": 2.39,
+      "z": 50.9133,
+      "yaw": -38,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_WhiteHouse",
+      "x": -12.6518,
+      "y": 3.2386,
+      "z": 48.3353,
+      "yaw": 30,
+      "size": 0.7638
+    },
+    {
+      "id": "DE_Greek_Hearth",
+      "x": -12.6518,
+      "y": 5.7745,
+      "z": 48.3353,
+      "yaw": 0,
+      "size": 0.7638
+    },
+    {
+      "id": "DE_Greek_WhiteHouse",
+      "x": -5.8705,
+      "y": 3.54,
+      "z": 49.1596,
+      "yaw": 60,
+      "size": 0.7896
+    },
+    {
+      "id": "DE_Greek_WhiteHouse",
+      "x": -6.8547,
+      "y": 0.0,
+      "z": 32.2936,
+      "yaw": 135,
+      "size": 0.769
+    },
+    {
+      "id": "DE_Greek_WhiteHouse",
+      "x": -30.2011,
+      "y": 0.0,
+      "z": 36.0778,
+      "yaw": -105,
+      "size": 0.8028
+    },
+    {
+      "id": "DE_Greek_Hearth",
+      "x": -30.2011,
+      "y": 2.6655,
+      "z": 36.0778,
+      "yaw": 0,
+      "size": 0.8028
+    },
+    {
+      "id": "DE_Greek_WhiteHouse",
+      "x": -12.6489,
+      "y": 3.54,
+      "z": 55.5522,
+      "yaw": 15,
+      "size": 0.8834
+    },
+    {
+      "id": "DE_Greek_WhiteHouse",
+      "x": -17.4004,
+      "y": 0.0,
+      "z": 25.6731,
+      "yaw": -180,
+      "size": 0.9508
+    },
+    {
+      "id": "DE_Greek_WhiteHouse",
+      "x": -30.3165,
+      "y": 0.0,
+      "z": 46.5026,
+      "yaw": -75,
+      "size": 0.802
+    },
+    {
+      "id": "DE_Greek_Hearth",
+      "x": -30.3165,
+      "y": 2.6625,
+      "z": 46.5026,
+      "yaw": 0,
+      "size": 0.802
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -50.7637,
+      "y": 0.0,
+      "z": 74.6889,
+      "yaw": 248.829,
+      "size": 0.6827
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -35.0588,
+      "y": 0.0,
+      "z": 65.2166,
+      "yaw": 16.131,
+      "size": 0.8627
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -42.7723,
+      "y": 0.0,
+      "z": 72.6793,
+      "yaw": 265.91,
+      "size": 0.6789
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -21.9046,
+      "y": 0.0,
+      "z": 76.5734,
+      "yaw": 315.481,
+      "size": 0.8119
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -55.0134,
+      "y": 0.0,
+      "z": 59.6251,
+      "yaw": 317.702,
+      "size": 0.9409
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -53.2015,
+      "y": 0.0,
+      "z": 76.1982,
+      "yaw": 73.139,
+      "size": 1.1569
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -36.2743,
+      "y": 0.0,
+      "z": 76.3608,
+      "yaw": 163.666,
+      "size": 1.1618
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -35.0902,
+      "y": 0.0,
+      "z": 49.5076,
+      "yaw": 353.767,
+      "size": 0.6537
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -44.2096,
+      "y": 0.0,
+      "z": 61.4867,
+      "yaw": 178.808,
+      "size": 0.6497
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -14.8338,
+      "y": 0.0483,
+      "z": 76.8198,
+      "yaw": 90.013,
+      "size": 0.6913
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -56.5075,
+      "y": 0.0,
+      "z": 62.3386,
+      "yaw": 204.915,
+      "size": 1.0537
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -51.3446,
+      "y": 0.0,
+      "z": 60.0804,
+      "yaw": 335.467,
+      "size": 0.9787
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -45.4693,
+      "y": 0.0,
+      "z": 57.1759,
+      "yaw": 193.575,
+      "size": 1.228
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -48.1838,
+      "y": 0.0,
+      "z": 59.4824,
+      "yaw": 175.817,
+      "size": 1.1135
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -46.6177,
+      "y": 0.0,
+      "z": 51.9453,
+      "yaw": 335.209,
+      "size": 0.6969
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -49.6347,
+      "y": 0.0,
+      "z": 65.2209,
+      "yaw": 78.215,
+      "size": 0.9225
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -50.7252,
+      "y": 0.0,
+      "z": 54.7272,
+      "yaw": 143.438,
+      "size": 0.9274
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -19.8573,
+      "y": 0.0,
+      "z": 74.6436,
+      "yaw": 1.975,
+      "size": 1.0204
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -14.3301,
+      "y": 1.0308,
+      "z": 73.0748,
+      "yaw": 187.389,
+      "size": 0.9202
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -33.4966,
+      "y": 0.0,
+      "z": 76.3538,
+      "yaw": 176.188,
+      "size": 0.7478
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -27.8198,
+      "y": 0.0,
+      "z": 54.859,
+      "yaw": 227.865,
+      "size": 1.2136
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -46.1508,
+      "y": 0.0,
+      "z": 76.1979,
+      "yaw": 21.666,
+      "size": 0.8459
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -47.5942,
+      "y": 0.0,
+      "z": 62.2301,
+      "yaw": 240.395,
+      "size": 0.6457
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -51.8783,
+      "y": 0.0,
+      "z": 63.8436,
+      "yaw": 97.322,
+      "size": 1.1233
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -19.6856,
+      "y": 0.9272,
+      "z": 50.217,
+      "yaw": 50.432,
+      "size": 0.9893
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -37.3216,
+      "y": 0.0,
+      "z": 47.0083,
+      "yaw": 219.654,
+      "size": 0.6933
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -25.0629,
+      "y": 0.0,
+      "z": 59.9652,
+      "yaw": 191.129,
+      "size": 0.9514
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -44.2684,
+      "y": 0.0,
+      "z": 64.2766,
+      "yaw": 79.309,
+      "size": 1.1407
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -55.6995,
+      "y": 0.0,
+      "z": 73.1192,
+      "yaw": 114.09,
+      "size": 1.1344
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -21.1522,
+      "y": 0.0003,
+      "z": 71.9188,
+      "yaw": 232.449,
+      "size": 0.6904
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -26.948,
+      "y": 0.0,
+      "z": 76.3235,
+      "yaw": 296.676,
+      "size": 0.9472
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -50.4738,
+      "y": 0.0,
+      "z": 57.6142,
+      "yaw": 342.223,
+      "size": 1.0072
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -52.3431,
+      "y": 0.0,
+      "z": 72.2978,
+      "yaw": 0.799,
+      "size": 0.8263
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -23.1477,
+      "y": 0.0,
+      "z": 69.9556,
+      "yaw": 279.475,
+      "size": 0.7453
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -49.7186,
+      "y": 0.0,
+      "z": 51.6971,
+      "yaw": 105.885,
+      "size": 1.2142
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -31.8336,
+      "y": 0.0,
+      "z": 71.2913,
+      "yaw": 80.556,
+      "size": 0.7261
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -17.5346,
+      "y": 2.6858,
+      "z": 54.2727,
+      "yaw": 335.69,
+      "size": 0.7778
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -17.4657,
+      "y": 2.9566,
+      "z": 57.0981,
+      "yaw": 189.274,
+      "size": 0.8086
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -25.8465,
+      "y": 0.0,
+      "z": 69.6981,
+      "yaw": 19.017,
+      "size": 0.8698
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -27.9731,
+      "y": 0.0,
+      "z": 72.1684,
+      "yaw": 304.283,
+      "size": 0.7459
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -39.3603,
+      "y": 0.0,
+      "z": 75.1986,
+      "yaw": 211.46,
+      "size": 0.672
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -17.148,
+      "y": 0.5129,
+      "z": 72.5847,
+      "yaw": 122.679,
+      "size": 1.0516
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -37.1968,
+      "y": 0.0,
+      "z": 61.8445,
+      "yaw": 89.117,
+      "size": 0.6918
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -37.3079,
+      "y": 0.0,
+      "z": 51.3576,
+      "yaw": 193.87,
+      "size": 0.7999
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -42.4639,
+      "y": 0.0,
+      "z": 76.6629,
+      "yaw": 199.97,
+      "size": 1.0763
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -49.2633,
+      "y": 0.0,
+      "z": 71.4451,
+      "yaw": 340.477,
+      "size": 0.6435
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -17.4439,
+      "y": 1.3578,
+      "z": 48.0022,
+      "yaw": 352.229,
+      "size": 1.1181
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -14.5119,
+      "y": 2.5192,
+      "z": 70.1027,
+      "yaw": 133.007,
+      "size": 1.0031
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -25.0695,
+      "y": 0.0,
+      "z": 72.9934,
+      "yaw": 9.949,
+      "size": 1.1892
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -18.211,
+      "y": 2.6481,
+      "z": 60.5234,
+      "yaw": 328.564,
+      "size": 0.9763
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -48.8536,
+      "y": 0.0,
+      "z": 76.5903,
+      "yaw": 45.612,
+      "size": 1.0329
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -53.4009,
+      "y": 0.0,
+      "z": 57.1828,
+      "yaw": 262.192,
+      "size": 0.7125
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -44.8751,
+      "y": 0.0,
+      "z": 48.0128,
+      "yaw": 149.07,
+      "size": 0.9797
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -26.8009,
+      "y": 0.0,
+      "z": 63.4279,
+      "yaw": 283.267,
+      "size": 0.9498
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -47.5057,
+      "y": 0.0,
+      "z": 54.5156,
+      "yaw": 273.204,
+      "size": 0.8845
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 24.0006,
+      "y": 0.0,
+      "z": 76.1666,
+      "yaw": 297.922,
+      "size": 0.9167
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 54.9408,
+      "y": 0.0,
+      "z": 59.3831,
+      "yaw": 113.856,
+      "size": 0.8821
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 44.669,
+      "y": 0.0,
+      "z": 75.8638,
+      "yaw": 65.762,
+      "size": 0.746
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 16.9063,
+      "y": 0.0,
+      "z": 26.2888,
+      "yaw": 220.815,
+      "size": 0.6659
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 12.388,
+      "y": 3.0445,
+      "z": 49.6108,
+      "yaw": 47.126,
+      "size": 0.8247
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 8.678,
+      "y": 0.0,
+      "z": 25.8351,
+      "yaw": 49.925,
+      "size": 1.1122
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 39.5316,
+      "y": 0.0,
+      "z": 69.2548,
+      "yaw": 87.548,
+      "size": 1.0319
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 30.8519,
+      "y": 0.0,
+      "z": 33.7631,
+      "yaw": 14.017,
+      "size": 1.1461
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 63.4383,
+      "y": 0.0,
+      "z": 76.6292,
+      "yaw": 150.913,
+      "size": 0.753
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 16.8369,
+      "y": 0.8659,
+      "z": 48.3438,
+      "yaw": 275.522,
+      "size": 1.0542
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": -0.1358,
+      "y": 0.0,
+      "z": 24.4063,
+      "yaw": 226.227,
+      "size": 0.9154
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 7.1921,
+      "y": 3.54,
+      "z": 49.9339,
+      "yaw": 326.051,
+      "size": 0.8277
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": 46.3655,
+      "y": 0.0,
+      "z": 58.86,
+      "yaw": 336.654,
+      "size": 0.9004
+    },
+    {
+      "id": "DE_Greek_RuinedShaft",
+      "x": -59.2008,
+      "y": 0.0,
+      "z": 73.3136,
+      "yaw": 317.365,
+      "size": 1.0878
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 67.1209,
+      "y": 0.0,
+      "z": 73.5572,
+      "yaw": 118.201,
+      "size": 1.2273
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 45.5612,
+      "y": 0.0,
+      "z": 48.3183,
+      "yaw": 55.404,
+      "size": 0.7409
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 34.8264,
+      "y": 0.0,
+      "z": 38.3664,
+      "yaw": 36.621,
+      "size": 0.9848
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -21.5136,
+      "y": 0.0,
+      "z": 28.9831,
+      "yaw": 323.644,
+      "size": 0.9021
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 48.4036,
+      "y": 0.0,
+      "z": 69.6934,
+      "yaw": 182.829,
+      "size": 0.7263
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 72.6013,
+      "y": 0.0,
+      "z": 75.3816,
+      "yaw": 257.858,
+      "size": 0.8604
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 15.3797,
+      "y": 1.6155,
+      "z": 69.1911,
+      "yaw": 343.435,
+      "size": 0.8498
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 21.2128,
+      "y": 0.0,
+      "z": 69.9671,
+      "yaw": 324.422,
+      "size": 0.7498
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 4.4187,
+      "y": 3.54,
+      "z": 51.6741,
+      "yaw": 127.413,
+      "size": 0.722
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -65.0906,
+      "y": 0.0,
+      "z": 71.9616,
+      "yaw": 234.774,
+      "size": 0.8899
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 35.7058,
+      "y": 0.0,
+      "z": 71.1135,
+      "yaw": 333.346,
+      "size": 1.1501
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 51.3892,
+      "y": 0.0,
+      "z": 72.6676,
+      "yaw": 168.797,
+      "size": 1.1536
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -23.8963,
+      "y": 0.0,
+      "z": 44.7095,
+      "yaw": 200.275,
+      "size": 1.0497
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 9.306,
+      "y": 0.6591,
+      "z": 75.3179,
+      "yaw": 265.638,
+      "size": 0.9214
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 52.4535,
+      "y": 0.0,
+      "z": 55.2511,
+      "yaw": 189.281,
+      "size": 0.9398
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -11.9558,
+      "y": 3.5288,
+      "z": 68.2352,
+      "yaw": 8.784,
+      "size": 1.2287
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 21.2182,
+      "y": 0.0,
+      "z": 23.7064,
+      "yaw": 149.009,
+      "size": 1.1793
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 14.907,
+      "y": 0.6208,
+      "z": 72.4223,
+      "yaw": 61.336,
+      "size": 0.7012
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -62.5206,
+      "y": 0.0,
+      "z": 70.3565,
+      "yaw": 353.767,
+      "size": 1.1471
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 16.8338,
+      "y": 0.0,
+      "z": 22.2445,
+      "yaw": 320.621,
+      "size": 1.0167
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 47.7804,
+      "y": 0.0,
+      "z": 51.4353,
+      "yaw": 279.054,
+      "size": 1.1061
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 37.989,
+      "y": 0.0,
+      "z": 75.0017,
+      "yaw": 281.076,
+      "size": 0.8367
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 55.5965,
+      "y": 0.0,
+      "z": 75.8544,
+      "yaw": 93.338,
+      "size": 0.7361
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 10.5633,
+      "y": 2.1894,
+      "z": 71.6951,
+      "yaw": 264.686,
+      "size": 1.1533
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 48.5113,
+      "y": 0.0,
+      "z": 55.5406,
+      "yaw": 190.262,
+      "size": 0.8557
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 35.9317,
+      "y": 0.0,
+      "z": 47.9346,
+      "yaw": 274.884,
+      "size": 1.056
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 34.1505,
+      "y": 0.0,
+      "z": 66.1862,
+      "yaw": 342.147,
+      "size": 0.8721
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 20.2133,
+      "y": 0.0,
+      "z": 45.8168,
+      "yaw": 159.807,
+      "size": 0.6495
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 28.1921,
+      "y": 0.0,
+      "z": 37.8563,
+      "yaw": 176.596,
+      "size": 0.9144
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 58.3483,
+      "y": 0.0,
+      "z": 69.1997,
+      "yaw": 219.281,
+      "size": 0.9771
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 9.1606,
+      "y": 0.5171,
+      "z": 39.9485,
+      "yaw": 61.314,
+      "size": 0.7043
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 4.5027,
+      "y": 0.0007,
+      "z": 35.7217,
+      "yaw": 262.12,
+      "size": 1.0793
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 14.4102,
+      "y": 0.1283,
+      "z": 75.0327,
+      "yaw": 166.829,
+      "size": 0.6535
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 43.2665,
+      "y": 0.0,
+      "z": 52.7379,
+      "yaw": 127.519,
+      "size": 0.6515
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 42.4368,
+      "y": 0.0,
+      "z": 57.0536,
+      "yaw": 80.045,
+      "size": 0.7849
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 10.2584,
+      "y": 3.0639,
+      "z": 47.2113,
+      "yaw": 155.553,
+      "size": 0.9013
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -4.5479,
+      "y": 1.1005,
+      "z": 39.0231,
+      "yaw": 172.015,
+      "size": 0.6506
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 22.0588,
+      "y": 0.0,
+      "z": 32.2684,
+      "yaw": 54.308,
+      "size": 0.9462
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 56.0708,
+      "y": 0.0,
+      "z": 62.3256,
+      "yaw": 86.142,
+      "size": 1.1986
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 23.9015,
+      "y": 0.0,
+      "z": 25.9368,
+      "yaw": 208.905,
+      "size": 1.0502
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 20.0893,
+      "y": 0.0,
+      "z": 28.0982,
+      "yaw": 262.774,
+      "size": 0.7206
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 17.701,
+      "y": 0.0583,
+      "z": 72.5545,
+      "yaw": 358.361,
+      "size": 0.6497
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": -13.9446,
+      "y": 0.0,
+      "z": 29.475,
+      "yaw": 8.99,
+      "size": 0.6537
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -26.4068,
+      "y": 0.0,
+      "z": 29.11,
+      "yaw": 141.949,
+      "size": 0.852
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -18.4393,
+      "y": 0.8847,
+      "z": 70.1579,
+      "yaw": 196.883,
+      "size": 0.9032
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 41.1289,
+      "y": 0.0,
+      "z": 49.5996,
+      "yaw": 175.86,
+      "size": 0.691
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": -71.3998,
+      "y": 0.0,
+      "z": 73.3776,
+      "yaw": 85.175,
+      "size": 1.1905
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 29.9789,
+      "y": 0.0,
+      "z": 69.9422,
+      "yaw": 353.629,
+      "size": 0.7447
+    },
+    {
+      "id": "DE_Greek_LaurelTree",
+      "x": 38.224,
+      "y": 0.0,
+      "z": 49.3451,
+      "yaw": 100.663,
+      "size": 0.759
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 29.3267,
+      "y": 0.0,
+      "z": 45.6494,
+      "yaw": 139.898,
+      "size": 0.9883
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 26.3693,
+      "y": 0.0,
+      "z": 34.0898,
+      "yaw": 86.763,
+      "size": 1.1125
+    },
+    {
+      "id": "DE_Greek_OliveTree",
+      "x": 44.7114,
+      "y": 0.0,
+      "z": 70.376,
+      "yaw": 2.516,
+      "size": 1.2593
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 25.9152,
+      "y": 0.0,
+      "z": 69.5635,
+      "yaw": 229.878,
+      "size": 0.6416
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 33.947,
+      "y": 0.0,
+      "z": 75.6208,
+      "yaw": 171.932,
+      "size": 0.8562
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 3.4546,
+      "y": 1.265,
+      "z": 39.5405,
+      "yaw": 307.283,
+      "size": 0.6229
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": -10.4937,
+      "y": 0.1095,
+      "z": 38.1089,
+      "yaw": 352.224,
+      "size": 0.9282
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 61.7178,
+      "y": 0.0,
+      "z": 70.2959,
+      "yaw": 256.017,
+      "size": 0.8563
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": -3.7079,
+      "y": 0.0,
+      "z": 22.2724,
+      "yaw": 230.389,
+      "size": 0.8682
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 8.7737,
+      "y": 3.54,
+      "z": 53.8068,
+      "yaw": 299.99,
+      "size": 1.0397
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 48.2179,
+      "y": 0.0,
+      "z": 74.1771,
+      "yaw": 244.061,
+      "size": 0.723
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 28.295,
+      "y": 0.0,
+      "z": 74.5877,
+      "yaw": 261.585,
+      "size": 0.8462
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": -11.5244,
+      "y": 0.5587,
+      "z": 75.5368,
+      "yaw": 39.85,
+      "size": 0.7099
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 22.6192,
+      "y": 0.0,
+      "z": 50.5338,
+      "yaw": 35.412,
+      "size": 0.7907
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 27.3724,
+      "y": 0.0,
+      "z": 30.1513,
+      "yaw": 142.932,
+      "size": 0.9254
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": -67.7563,
+      "y": 0.0,
+      "z": 74.8786,
+      "yaw": 349.385,
+      "size": 0.7714
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 19.7017,
+      "y": 0.0,
+      "z": 75.7956,
+      "yaw": 267.974,
+      "size": 0.8989
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 9.5435,
+      "y": 3.54,
+      "z": 67.8318,
+      "yaw": 65.931,
+      "size": 0.6502
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 42.8426,
+      "y": 0.0,
+      "z": 45.3705,
+      "yaw": 258.111,
+      "size": 0.6371
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 39.674,
+      "y": 0.0,
+      "z": 54.5296,
+      "yaw": 103.014,
+      "size": 0.6407
+    },
+    {
+      "id": "DE_Greek_Outcrop",
+      "x": 7.1521,
+      "y": 0.0,
+      "z": 29.8374,
+      "yaw": 182.104,
+      "size": 0.91
+    },
+    {
+      "id": "DE_Greek_MarbleCliffs",
+      "x": 0,
+      "y": 0.0,
+      "z": 81,
+      "yaw": 0,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_CloudBank",
+      "x": -71,
+      "y": 8.8628,
+      "z": 85,
+      "yaw": 0,
+      "size": 0.9028
+    },
+    {
+      "id": "DE_Greek_CloudBank",
+      "x": -54,
+      "y": 7.7473,
+      "z": 85,
+      "yaw": 0,
+      "size": 0.9187
+    },
+    {
+      "id": "DE_Greek_CloudBank",
+      "x": -37,
+      "y": 4.7969,
+      "z": 85,
+      "yaw": 0,
+      "size": 0.9586
+    },
+    {
+      "id": "DE_Greek_CloudBank",
+      "x": -20,
+      "y": 7.1138,
+      "z": 85,
+      "yaw": 0,
+      "size": 0.8562
+    },
+    {
+      "id": "DE_Greek_CloudBank",
+      "x": -3,
+      "y": 4.7368,
+      "z": 85,
+      "yaw": 0,
+      "size": 1.0736
+    },
+    {
+      "id": "DE_Greek_CloudBank",
+      "x": 14,
+      "y": 8.3405,
+      "z": 85,
+      "yaw": 0,
+      "size": 1.0138
+    },
+    {
+      "id": "DE_Greek_CloudBank",
+      "x": 31,
+      "y": 4.3465,
+      "z": 85,
+      "yaw": 0,
+      "size": 0.9326
+    },
+    {
+      "id": "DE_Greek_CloudBank",
+      "x": 48,
+      "y": 8.794,
+      "z": 85,
+      "yaw": 0,
+      "size": 1.0125
+    },
+    {
+      "id": "DE_Greek_CloudBank",
+      "x": 65,
+      "y": 8.7125,
+      "z": 85,
+      "yaw": 0,
+      "size": 1.106
+    },
+    {
+      "id": "DE_Greek_StormMark",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 0,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Swallow",
+      "x": -34.0,
+      "y": 6.5,
+      "z": 55.0,
+      "yaw": 23,
+      "size": 0.58
+    },
+    {
+      "id": "DE_Greek_Swallow",
+      "x": -33.15,
+      "y": 6.73,
+      "z": 56.45,
+      "yaw": 26,
+      "size": 0.68
+    },
+    {
+      "id": "DE_Greek_Swallow",
+      "x": -32.3,
+      "y": 6.96,
+      "z": 57.9,
+      "yaw": 29,
+      "size": 0.78
+    },
+    {
+      "id": "DE_Greek_Swallow",
+      "x": 7.0,
+      "y": 10.04,
+      "z": 64.0,
+      "yaw": 23,
+      "size": 0.58
+    },
+    {
+      "id": "DE_Greek_Swallow",
+      "x": 7.85,
+      "y": 10.27,
+      "z": 65.45,
+      "yaw": 26,
+      "size": 0.68
+    },
+    {
+      "id": "DE_Greek_Swallow",
+      "x": 8.7,
+      "y": 10.5,
+      "z": 66.9,
+      "yaw": 29,
+      "size": 0.78
+    },
+    {
+      "id": "DE_Greek_Swallow",
+      "x": 41.0,
+      "y": 6.5,
+      "z": 61.0,
+      "yaw": 23,
+      "size": 0.58
+    },
+    {
+      "id": "DE_Greek_Swallow",
+      "x": 41.85,
+      "y": 6.73,
+      "z": 62.45,
+      "yaw": 26,
+      "size": 0.68
+    },
+    {
+      "id": "DE_Greek_Swallow",
+      "x": 42.7,
+      "y": 6.96,
+      "z": 63.9,
+      "yaw": 29,
+      "size": 0.78
+    },
+    {
+      "id": "DE_Greek_Thyme0",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 0,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Thyme1",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 0,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Thyme2",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 0,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_Thyme3",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 0,
+      "size": 1
+    }
+  ],
+  "gaps": []
+}

@@ -19,6 +19,7 @@ External operations planned for this pass include reading Unity documentation an
 - Moved the Inca approach and tightened voxel spacing to 0.095 m on 256-voxel tiles. The [second bake](../../art/evidence/Practice/Blockout.txt) measures 160 × 160 m. All [1,680 origin and destination pairs](../../art/evidence/Practice/Blockout.csv) and 152 centerlines passed with the movement capsule. Inspected overhead and close Inca views before dressing. Rebuilt Blender sources from parameters after a linked-library save conflict.
 - The [first Inca pass](../../art/evidence/Practice/IncaCalibration.txt) reached every site but the town trail struck a wall at (13.01, −63.34). The first settlement sampler had only two homes, so the search now varies building size and extends to 18.8 m. Reviewed the stairs, village and river at player scale.
 - Inca calibration complete. Moved the fitted walls clear of both trails, gave the river a visible ford and checked sunlight, stairs and crossings with [three camera views](../../art/renders/Practice/Calibration/). [Open](../../art/evidence/Practice/Inca.txt) 1,680 paths, [closed](../../art/evidence/Practice/IncaDetour.txt) 1,656, [restored](../../art/evidence/Practice/IncaRestored.txt) 1,680. The latter two checks used Play Mode with both obstacles. Console had zero errors.
+- Olympus placed and checked. Widened the temple portico to clear the whole road and kept the marble roof separate for sightlines. [183 placements](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Greek_Scenery.json), [1,680 paths and 152 direct routes](../../art/evidence/Practice/Olympus.txt) passed. Inspected the whitewashed settlement and charge markings from the isometric camera.
 
 ## Verification snapshot · December 16
 
@@ -1350,3 +1351,43 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Inca | (160.00, 4.66, 160.00) / 2530 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Inca.txt](../../art/evidence/Practice/Inca.txt) |
 | Practice · IncaDetour | (160.00, 4.66, 160.00) / 2542 nav triangles / 139 sites / 1656 paths / 144 direct trails / 0 flags | [IncaDetour.txt](../../art/evidence/Practice/IncaDetour.txt) |
 | Practice · IncaRestored | (160.00, 4.66, 160.00) / 2530 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [IncaRestored.txt](../../art/evidence/Practice/IncaRestored.txt) |
+| DE_Greek_Countryside · Texture | 1024 px | [DE_Greek_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Countryside.png) |
+| DE_Greek_Outcrop · Model | 60 triangles | [DE_Greek_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Outcrop.fbx) |
+| DE_Greek_Hearth · Model | 144 triangles | [DE_Greek_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Hearth.fbx) |
+| DE_Greek_Swallow · Model | 48 triangles | [DE_Greek_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Swallow.fbx) |
+| DE_Greek_Pennant · Model | 22 triangles | [DE_Greek_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Pennant.fbx) |
+| DE_Greek_Standard · Model | 108 triangles | [DE_Greek_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Standard.fbx) |
+| DE_Greek_Acropolis · Model | 1056 triangles | [DE_Greek_Acropolis.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Acropolis.fbx) |
+| DE_Greek_WhiteHouse · Model | 1156 triangles | [DE_Greek_WhiteHouse.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_WhiteHouse.fbx) |
+| DE_Greek_RuinedShaft · Model | 424 triangles | [DE_Greek_RuinedShaft.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_RuinedShaft.fbx) |
+| DE_Greek_OliveTree · Model | 352 triangles | [DE_Greek_OliveTree.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_OliveTree.fbx) |
+| DE_Greek_LaurelTree · Model | 288 triangles | [DE_Greek_LaurelTree.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_LaurelTree.fbx) |
+| DE_Greek_MarbleCliffs · Model | 1456 triangles | [DE_Greek_MarbleCliffs.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_MarbleCliffs.fbx) |
+| DE_Greek_CloudBank · Model | 364 triangles | [DE_Greek_CloudBank.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CloudBank.fbx) |
+| DE_Greek_StormMark · Model | 383 triangles | [DE_Greek_StormMark.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_StormMark.fbx) |
+| DE_Greek_Thyme0 · Model | 1460 triangles | [DE_Greek_Thyme0.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme0.fbx) |
+| DE_Greek_Thyme1 · Model | 1460 triangles | [DE_Greek_Thyme1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme1.fbx) |
+| DE_Greek_Thyme2 · Model | 1460 triangles | [DE_Greek_Thyme2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme2.fbx) |
+| DE_Greek_Thyme3 · Model | 1460 triangles | [DE_Greek_Thyme3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme3.fbx) |
+| Greek · Scenery | 183 placements | [DE_Greek_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Greek_Scenery.json) |
+| DE_Greek_Countryside · Master | Generated | [DE_Greek_Countryside.blend](../../art/blender/source/DE_Greek_Countryside.blend) |
+| DE_Greek_Peristyle · Model | 5088 triangles | [DE_Greek_Peristyle.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Peristyle.fbx) |
+| DE_Greek_Outcrop · Prefab | Rock, 60 triangles | [DE_Greek_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Outcrop.prefab) |
+| DE_Greek_Hearth · Prefab | Smoke, 144 triangles | [DE_Greek_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Hearth.prefab) |
+| DE_Greek_Swallow · Prefab | Flight, 48 triangles | [DE_Greek_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Swallow.prefab) |
+| DE_Greek_Pennant · Prefab | Banner, 22 triangles | [DE_Greek_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Pennant.prefab) |
+| DE_Greek_Standard · Prefab | Stone, 108 triangles | [DE_Greek_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Standard.prefab) |
+| DE_Greek_Peristyle · Prefab | Stone, 5088 triangles | [DE_Greek_Peristyle.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Peristyle.prefab) |
+| DE_Greek_Acropolis · Prefab | Stone, 1056 triangles | [DE_Greek_Acropolis.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Acropolis.prefab) |
+| DE_Greek_WhiteHouse · Prefab | Stone, 1156 triangles | [DE_Greek_WhiteHouse.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_WhiteHouse.prefab) |
+| DE_Greek_RuinedShaft · Prefab | Stone, 424 triangles | [DE_Greek_RuinedShaft.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_RuinedShaft.prefab) |
+| DE_Greek_OliveTree · Prefab | Leaves, 352 triangles | [DE_Greek_OliveTree.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_OliveTree.prefab) |
+| DE_Greek_LaurelTree · Prefab | Leaves, 288 triangles | [DE_Greek_LaurelTree.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_LaurelTree.prefab) |
+| DE_Greek_MarbleCliffs · Prefab | Horizon, 1456 triangles | [DE_Greek_MarbleCliffs.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_MarbleCliffs.prefab) |
+| DE_Greek_CloudBank · Prefab | Cloud, 364 triangles | [DE_Greek_CloudBank.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CloudBank.prefab) |
+| DE_Greek_StormMark · Prefab | Pulse, 383 triangles | [DE_Greek_StormMark.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_StormMark.prefab) |
+| DE_Greek_Thyme0 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme0.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme0.prefab) |
+| DE_Greek_Thyme1 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme1.prefab) |
+| DE_Greek_Thyme2 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme2.prefab) |
+| DE_Greek_Thyme3 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme3.prefab) |
+| Practice · Olympus | (160.00, 4.66, 160.00) / 4485 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Olympus.txt](../../art/evidence/Practice/Olympus.txt) |
