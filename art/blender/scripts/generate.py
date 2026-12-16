@@ -98,6 +98,7 @@ def main(argv):
         studio.lineup(names,g)
     elif task=='proofs':
         if g=='arena':studio.arena_proofs()
+        elif g=='materials':studio.compare_atlas()
         else:studio.fx_proofs()
     elif task=='weather':
         import weather

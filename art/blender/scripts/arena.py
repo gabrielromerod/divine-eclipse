@@ -6,6 +6,43 @@ BASE=UNITY/'Environment/Arena'
 MANIFEST=UA/'Editor/Art/ArenaKit.json'
 ENTRIES=[]
 ONLY=set()
+STATIC_EXPORT=False
+COMPOSITES={}
+
+def patina_mask():
+    # Reuse the exact 4 x 4 UV islands in form.py. PNG red is metallic, alpha is smoothness.
+    a=np.zeros((128,128,4),dtype=np.uint8)
+    for i,key in enumerate(CELLS):
+        metal=key in ('gold','edge','light','copper','gem')
+        y=32*(3-i//4);x=32*(i%4)
+        a[y:y+32,x:x+32,:]=(97,0,0,125) if metal else (4,0,0,56)
+    path=BASE/'Textures'/'DE_Eclipse_Surface.png'
+    png(path,a)
+    mark(path.stem,'Generated',path)
+    mask=bpy.data.images.load(str(path))
+    mask.colorspace_settings.name='Non-Color'
+    mask.alpha_mode='CHANNEL_PACKED'
+    mask.pack()
+    return mask
+
+def combined_surface(realm,base,mask):
+    material=base.copy()
+    material.name=f'DE_{realm}_Patina'
+    tree=material.node_tree
+    shader=tree.nodes.get('Principled BSDF')
+    tex=tree.nodes.new('ShaderNodeTexImage')
+    tex.image=mask;tex.location=(-783,-285)
+    split=tree.nodes.new('ShaderNodeSeparateColor')
+    split.location=(-421,-244)
+    invert=tree.nodes.new('ShaderNodeMath')
+    invert.operation='SUBTRACT'
+    invert.inputs[0].default_value=1.
+    invert.location=(-422,-436)
+    tree.links.new(tex.outputs['Color'],split.inputs[0])
+    tree.links.new(split.outputs[0],shader.inputs['Metallic'])
+    tree.links.new(tex.outputs['Alpha'],invert.inputs[1])
+    tree.links.new(invert.outputs[0],shader.inputs['Roughness'])
+    return material
 TILES={
     'Eclipse':('353750','423F63','E5D6F7','8575A7','675789'),
     'Greek':('687F9B','AFBDD2','F8F2DC','A0B870','496F66'),
@@ -72,8 +109,12 @@ class Kit(Mesh):
         self.relief([(x-a,y),(x,y-b),(x+a,y),(x,y+b)],z,k)
     def export(self,realm,kind,mats):
         name='DE_'+realm+'_'+kind
+        shared=self.traversal not in ('Pickup','Floor','Relic') and kind!='Landslide'
+        if shared:
+            self.mi=[0]*len(self.f)
+            mats=[COMPOSITES[realm]]
         ob=self.object(name,mats);p=BASE/'Models'/(name+'.fbx')
-        if not ONLY or name in ONLY or kind in ONLY or not p.exists():fbx([ob],p)
+        if (not ONLY and not STATIC_EXPORT) or (STATIC_EXPORT and shared) or name in ONLY or kind in ONLY or not p.exists():fbx([ob],p)
         mark(name+' · Model','Exported',p)
         ENTRIES.append(dict(id=name,realm=realm,kind=kind,triangles=len(ob.data.loop_triangles),
            materials=len(ob.data.materials),textureSize=1024,role=self.traversal,boxes=self.boxes))
@@ -420,17 +461,21 @@ def eclipse(mats):
     m.export('Eclipse','Spire',mats)
 def generate(task='kit',selected=()):
     from dressing import dress
-    init();ENTRIES.clear();ONLY.clear()
+    global STATIC_EXPORT
+    init();ENTRIES.clear();ONLY.clear();COMPOSITES.clear()
+    STATIC_EXPORT=task=='patina'
+    mask=patina_mask()
     if task=='update':
         assert selected,'choose the modified module IDs or kinds'
         ONLY.update(selected)
     elif task=='objectives':ONLY.update(OBJECTIVES)
-    elif task!='kit':raise ValueError(task)
+    elif task not in ('kit','patina'):raise ValueError(task)
     for realm in TILES:
         lo,hi,iv,leaf,deep=TILES[realm]
         p=BASE/'Textures'/f'DE_{realm}_Atlas.png'
         mats=atlas(realm,realm,p,{'hair':hi,'ivory':iv,'skin':leaf,'lips':deep,'copper':lo})
         mark(p.stem,'Generated',p)
+        COMPOSITES[realm]=combined_surface(realm,mats[0],mask)
         mat=pavement(realm)
         tile(realm,'Ground',mat)
         pathwork(realm,mats)

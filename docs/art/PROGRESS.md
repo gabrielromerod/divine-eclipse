@@ -1149,3 +1149,10 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Arena · Placement inventory | Measured | [Placements.json](../../art/evidence/Placements.json) |
 | Arena · Editor rendering | 11 views and 176 frames | [EditorFrames.json](../../art/evidence/EditorFrames.json) |
 | Arena · Material baseline | 11 views and 176 frames | [BeforeAtlas.json](../../art/evidence/BeforeAtlas.json) |
+| DE_Eclipse_Surface | Generated | [DE_Eclipse_Surface.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Surface.png) |
+| DE_Eclipse_Patina · Material | Generated | [DE_Eclipse_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Patina.mat) |
+| DE_Greek_Patina · Material | Generated | [DE_Greek_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Patina.mat) |
+| DE_Japanese_Patina · Material | Generated | [DE_Japanese_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Patina.mat) |
+| DE_Egyptian_Patina · Material | Generated | [DE_Egyptian_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Patina.mat) |
+| DE_Inca_Patina · Material | Generated | [DE_Inca_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Patina.mat) |
+| Arena · Material comparison | Measured | [MaterialComparison.json](../../art/evidence/MaterialComparison.json) |

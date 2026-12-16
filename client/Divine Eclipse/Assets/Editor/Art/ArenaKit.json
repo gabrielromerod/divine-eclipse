@@ -15,7 +15,7 @@
       "realm": "Eclipse",
       "kind": "Way",
       "triangles": 468,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": []
@@ -25,7 +25,7 @@
       "realm": "Eclipse",
       "kind": "Sanctuary",
       "triangles": 2416,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": [
@@ -110,7 +110,7 @@
       "realm": "Eclipse",
       "kind": "Seat",
       "triangles": 420,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": []
@@ -120,7 +120,7 @@
       "realm": "Eclipse",
       "kind": "Spire",
       "triangles": 360,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -199,7 +199,7 @@
       "realm": "Greek",
       "kind": "Way",
       "triangles": 488,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": []
@@ -239,7 +239,7 @@
       "realm": "Greek",
       "kind": "Wall",
       "triangles": 336,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -258,7 +258,7 @@
       "realm": "Greek",
       "kind": "Gate",
       "triangles": 832,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -293,7 +293,7 @@
       "realm": "Greek",
       "kind": "Altar",
       "triangles": 1146,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": [
@@ -320,7 +320,7 @@
       "realm": "Greek",
       "kind": "Sanctuary",
       "triangles": 4004,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": [
@@ -379,7 +379,7 @@
       "realm": "Greek",
       "kind": "Terrain",
       "triangles": 936,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -398,7 +398,7 @@
       "realm": "Greek",
       "kind": "Lightning",
       "triangles": 212,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": []
@@ -408,7 +408,7 @@
       "realm": "Greek",
       "kind": "Grove",
       "triangles": 1706,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -427,7 +427,7 @@
       "realm": "Greek",
       "kind": "Laurel",
       "triangles": 1386,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -446,7 +446,7 @@
       "realm": "Greek",
       "kind": "Ruin",
       "triangles": 1688,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -465,7 +465,7 @@
       "realm": "Greek",
       "kind": "Verge",
       "triangles": 370,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": []
@@ -485,7 +485,7 @@
       "realm": "Japanese",
       "kind": "Way",
       "triangles": 488,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": []
@@ -525,7 +525,7 @@
       "realm": "Japanese",
       "kind": "Wall",
       "triangles": 336,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -544,7 +544,7 @@
       "realm": "Japanese",
       "kind": "Gate",
       "triangles": 640,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -579,7 +579,7 @@
       "realm": "Japanese",
       "kind": "Altar",
       "triangles": 922,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": [
@@ -606,7 +606,7 @@
       "realm": "Japanese",
       "kind": "Sanctuary",
       "triangles": 3316,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": [
@@ -665,7 +665,7 @@
       "realm": "Japanese",
       "kind": "Terrain",
       "triangles": 936,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -684,7 +684,7 @@
       "realm": "Japanese",
       "kind": "Fog",
       "triangles": 560,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -711,7 +711,7 @@
       "realm": "Japanese",
       "kind": "Grove",
       "triangles": 1412,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -730,7 +730,7 @@
       "realm": "Japanese",
       "kind": "Pine",
       "triangles": 1418,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -749,7 +749,7 @@
       "realm": "Japanese",
       "kind": "Bamboo",
       "triangles": 1760,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -768,7 +768,7 @@
       "realm": "Japanese",
       "kind": "Ruin",
       "triangles": 1860,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -787,7 +787,7 @@
       "realm": "Japanese",
       "kind": "Verge",
       "triangles": 370,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": []
@@ -807,7 +807,7 @@
       "realm": "Egyptian",
       "kind": "Way",
       "triangles": 468,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": []
@@ -847,7 +847,7 @@
       "realm": "Egyptian",
       "kind": "Wall",
       "triangles": 336,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -866,7 +866,7 @@
       "realm": "Egyptian",
       "kind": "Gate",
       "triangles": 1348,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -901,7 +901,7 @@
       "realm": "Egyptian",
       "kind": "Altar",
       "triangles": 938,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": [
@@ -928,7 +928,7 @@
       "realm": "Egyptian",
       "kind": "Sanctuary",
       "triangles": 4868,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": [
@@ -987,7 +987,7 @@
       "realm": "Egyptian",
       "kind": "Terrain",
       "triangles": 384,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -1006,7 +1006,7 @@
       "realm": "Egyptian",
       "kind": "Sandstorm",
       "triangles": 756,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -1033,7 +1033,7 @@
       "realm": "Egyptian",
       "kind": "Grove",
       "triangles": 1146,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -1052,7 +1052,7 @@
       "realm": "Egyptian",
       "kind": "Obelisk",
       "triangles": 1024,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -1071,7 +1071,7 @@
       "realm": "Egyptian",
       "kind": "Ruin",
       "triangles": 1636,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -1090,7 +1090,7 @@
       "realm": "Egyptian",
       "kind": "Verge",
       "triangles": 370,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": []
@@ -1110,7 +1110,7 @@
       "realm": "Inca",
       "kind": "Way",
       "triangles": 468,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": []
@@ -1150,7 +1150,7 @@
       "realm": "Inca",
       "kind": "Wall",
       "triangles": 336,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -1169,7 +1169,7 @@
       "realm": "Inca",
       "kind": "Gate",
       "triangles": 560,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -1204,7 +1204,7 @@
       "realm": "Inca",
       "kind": "Altar",
       "triangles": 930,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": [
@@ -1231,7 +1231,7 @@
       "realm": "Inca",
       "kind": "Sanctuary",
       "triangles": 3172,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Low",
       "boxes": [
@@ -1290,7 +1290,7 @@
       "realm": "Inca",
       "kind": "Terrain",
       "triangles": 936,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -1328,7 +1328,7 @@
       "realm": "Inca",
       "kind": "Grove",
       "triangles": 1204,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -1347,7 +1347,7 @@
       "realm": "Inca",
       "kind": "StoneWall",
       "triangles": 964,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -1366,7 +1366,7 @@
       "realm": "Inca",
       "kind": "Ruin",
       "triangles": 1260,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
@@ -1385,7 +1385,7 @@
       "realm": "Inca",
       "kind": "Verge",
       "triangles": 370,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": []
@@ -1395,7 +1395,7 @@
       "realm": "Inca",
       "kind": "Terrace",
       "triangles": 608,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Terrace",
       "boxes": [
@@ -1414,7 +1414,7 @@
       "realm": "Inca",
       "kind": "Ramp",
       "triangles": 840,
-      "materials": 2,
+      "materials": 1,
       "textureSize": 1024,
       "role": "Ramp",
       "boxes": []

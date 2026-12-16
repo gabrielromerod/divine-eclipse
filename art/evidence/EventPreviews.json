@@ -14,9 +14,9 @@
             "carvedAfterStop": 0,
             "warningSeconds": 5.0,
             "playSeconds": 1.0,
-            "warningDelta": 4.970027923583984,
-            "activeDelta": 5.232759475708008,
-            "animationDelta": 0.808076798915863,
+            "warningDelta": 4.9174275398254395,
+            "activeDelta": 5.319413661956787,
+            "animationDelta": 0.8122913241386414,
             "stoppedDelta": 0.0,
             "centers": [
                 {
@@ -51,9 +51,9 @@
             "carvedAfterStop": 0,
             "warningSeconds": 5.0,
             "playSeconds": 20.0,
-            "warningDelta": 4.724401950836182,
-            "activeDelta": 12.067610740661621,
-            "animationDelta": 1.6411093473434448,
+            "warningDelta": 4.714459419250488,
+            "activeDelta": 12.139941215515137,
+            "animationDelta": 1.6489964723587036,
             "stoppedDelta": 0.0,
             "centers": [
                 {
@@ -88,9 +88,9 @@
             "carvedAfterStop": 0,
             "warningSeconds": 5.0,
             "playSeconds": 15.0,
-            "warningDelta": 1.3247421979904175,
-            "activeDelta": 2.949263334274292,
-            "animationDelta": 1.2087022066116333,
+            "warningDelta": 1.3213646411895752,
+            "activeDelta": 2.9432215690612793,
+            "animationDelta": 1.2281298637390137,
             "stoppedDelta": 0.0,
             "centers": [
                 {
@@ -115,9 +115,9 @@
             "carvedAfterStop": 0,
             "warningSeconds": 5.0,
             "playSeconds": 20.0,
-            "warningDelta": 3.8443703651428223,
-            "activeDelta": 20.91719627380371,
-            "animationDelta": 5.3781938552856445,
+            "warningDelta": 3.8513023853302,
+            "activeDelta": 20.995344161987305,
+            "animationDelta": 5.420970916748047,
             "stoppedDelta": 0.0,
             "centers": [
                 {
@@ -149,7 +149,7 @@
             "peakRadius": 85.07637023925781,
             "pixelMeters": 0.12119141221046448,
             "absoluteError": 0.07637137174606323,
-            "insideDelta": 0.0020472013857215643,
+            "insideDelta": 0.0020443403627723455,
             "tier": 0
         },
         {
@@ -157,7 +157,7 @@
             "peakRadius": 55.049415588378906,
             "pixelMeters": 0.07841797173023224,
             "absoluteError": 0.049416154623031616,
-            "insideDelta": 0.004263930022716522,
+            "insideDelta": 0.004278839100152254,
             "tier": 1
         },
         {
@@ -165,7 +165,7 @@
             "peakRadius": 39.97890853881836,
             "pixelMeters": 0.05703125521540642,
             "absoluteError": 0.02109009400010109,
-            "insideDelta": 0.00592669565230608,
+            "insideDelta": 0.005981637164950371,
             "tier": 2
         },
         {
@@ -173,7 +173,7 @@
             "peakRadius": 25.0224609375,
             "pixelMeters": 0.03564453125,
             "absoluteError": 0.0224609375,
-            "insideDelta": 0.016616692766547203,
+            "insideDelta": 0.008701527491211891,
             "tier": 3
         },
         {
@@ -181,7 +181,7 @@
             "peakRadius": 11.959453582763672,
             "pixelMeters": 0.017109375447034836,
             "absoluteError": 0.040546562522649765,
-            "insideDelta": 0.0030704212840646505,
+            "insideDelta": 0.0030934058595448732,
             "tier": 4
         },
         {
@@ -189,7 +189,7 @@
             "peakRadius": 2.960416793823242,
             "pixelMeters": 0.00755208358168602,
             "absoluteError": 0.0395832359790802,
-            "insideDelta": 0.03199770674109459,
+            "insideDelta": 0.03194141015410423,
             "tier": 5
         }
     ],
@@ -202,8 +202,8 @@
                 "z": 31.0
             },
             "indicatorRadius": 1.929999828338623,
-            "halfDelta": 0.9265921115875244,
-            "fullDelta": 1.2811760902404785,
+            "halfDelta": 0.9268838167190552,
+            "fullDelta": 1.2815396785736084,
             "resetDelta": 0.0,
             "walkableSamples": 9,
             "swatch": 1
@@ -216,8 +216,8 @@
                 "z": -0.000003814697265625
             },
             "indicatorRadius": 1.929999828338623,
-            "halfDelta": 1.353753924369812,
-            "fullDelta": 1.763896107673645,
+            "halfDelta": 1.3538908958435059,
+            "fullDelta": 1.7640162706375122,
             "resetDelta": 0.0,
             "walkableSamples": 9,
             "swatch": 2
@@ -230,8 +230,8 @@
                 "z": -31.0
             },
             "indicatorRadius": 1.929999828338623,
-            "halfDelta": 0.8547379374504089,
-            "fullDelta": 1.2898333072662354,
+            "halfDelta": 0.8551566004753113,
+            "fullDelta": 1.2902151346206665,
             "resetDelta": 0.0,
             "walkableSamples": 9,
             "swatch": 3
@@ -244,8 +244,8 @@
                 "z": -0.000003814697265625
             },
             "indicatorRadius": 1.929999828338623,
-            "halfDelta": 1.5656064748764038,
-            "fullDelta": 1.982082724571228,
+            "halfDelta": 1.5674811601638794,
+            "fullDelta": 1.9839531183242798,
             "resetDelta": 0.0,
             "walkableSamples": 9,
             "swatch": 0
@@ -258,20 +258,20 @@
                 "z": 0.0
             },
             "indicatorRadius": 2.680000066757202,
-            "halfDelta": 2.842068910598755,
-            "fullDelta": 3.601830005645752,
+            "halfDelta": 2.8425159454345703,
+            "fullDelta": 3.6023032665252686,
             "resetDelta": 0.0,
             "walkableSamples": 9,
             "swatch": 2
         }
     ],
     "outsideMeanRGB8At25": [
-        104.00301361083984,
-        99.11851501464844,
-        93.73094940185547,
-        87.69762420654297,
-        80.78337860107422,
-        72.69483947753906
+        103.92652130126953,
+        99.0621109008789,
+        93.69186401367188,
+        87.69396209716797,
+        80.79996490478516,
+        72.73001861572266
     ],
     "frames": [
         "art/renders/Arena/Events/Greek_Warning.png",

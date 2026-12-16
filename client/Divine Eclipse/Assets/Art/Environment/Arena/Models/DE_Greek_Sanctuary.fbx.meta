@@ -7,13 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: DE_Greek_Inlay
-    second: {fileID: 2100000, guid: 2b81d42940d574f278b254ba7e6aedc2, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: DE_Greek_Weave
-    second: {fileID: 2100000, guid: 2173f8920e5f5457b8244801d85bab85, type: 2}
+      name: DE_Greek_Patina
+    second: {fileID: 2100000, guid: 537ec8afe5b854f44885391084137892, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

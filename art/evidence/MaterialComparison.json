@@ -1,0 +1,701 @@
+{
+  "baseline": "0882540",
+  "views": [
+    {
+      "name": "EclipseIsometric.png",
+      "pixels": 2457600,
+      "mean": 1.0720757378472223,
+      "percentile99": 8.0,
+      "maxChange": 111,
+      "changedOver32": 7.405598958333334e-05
+    },
+    {
+      "name": "EclipseSky.png",
+      "pixels": 2073600,
+      "mean": 0.0,
+      "percentile99": 0.0,
+      "maxChange": 0,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "EclipseTopDown.png",
+      "pixels": 2073600,
+      "mean": 0.637224954989712,
+      "percentile99": 5.0,
+      "maxChange": 69,
+      "changedOver32": 0.00018952546296296295
+    },
+    {
+      "name": "Egyptian.png",
+      "pixels": 2073600,
+      "mean": 1.212497588734568,
+      "percentile99": 9.0,
+      "maxChange": 48,
+      "changedOver32": 4.340277777777778e-06
+    },
+    {
+      "name": "EgyptianAltar.png",
+      "pixels": 1296000,
+      "mean": 1.0887710905349794,
+      "percentile99": 8.0,
+      "maxChange": 36,
+      "changedOver32": 7.716049382716049e-07
+    },
+    {
+      "name": "EgyptianGarden.png",
+      "pixels": 1296000,
+      "mean": 1.382091306584362,
+      "percentile99": 12.0,
+      "maxChange": 32,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "EgyptianIsometric.png",
+      "pixels": 2937600,
+      "mean": 0.9089550426652142,
+      "percentile99": 10.0,
+      "maxChange": 60,
+      "changedOver32": 8.816721132897603e-05
+    },
+    {
+      "name": "EgyptianSanctuary.png",
+      "pixels": 1296000,
+      "mean": 1.063759002057613,
+      "percentile99": 7.0,
+      "maxChange": 31,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "EgyptianTopDown.png",
+      "pixels": 2359296,
+      "mean": 0.8093364856861256,
+      "percentile99": 5.0,
+      "maxChange": 60,
+      "changedOver32": 1.9921196831597223e-05
+    },
+    {
+      "name": "Events/Eclipse_Claim_000.png",
+      "pixels": 1024000,
+      "mean": 0.5113948567708333,
+      "percentile99": 5.0,
+      "maxChange": 21,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Eclipse_Claim_050.png",
+      "pixels": 1024000,
+      "mean": 0.5111217447916667,
+      "percentile99": 5.0,
+      "maxChange": 21,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Eclipse_Claim_100.png",
+      "pixels": 1024000,
+      "mean": 0.5110882161458333,
+      "percentile99": 5.0,
+      "maxChange": 21,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Edge_12m.png",
+      "pixels": 1024000,
+      "mean": 0.6275169270833333,
+      "percentile99": 6.0,
+      "maxChange": 53,
+      "changedOver32": 3.3203125e-05
+    },
+    {
+      "name": "Events/Edge_25m.png",
+      "pixels": 1024000,
+      "mean": 1.093109375,
+      "percentile99": 8.0,
+      "maxChange": 35,
+      "changedOver32": 2.24609375e-05
+    },
+    {
+      "name": "Events/Edge_3m.png",
+      "pixels": 1024000,
+      "mean": 0.3405947265625,
+      "percentile99": 3.0,
+      "maxChange": 44,
+      "changedOver32": 3.02734375e-05
+    },
+    {
+      "name": "Events/Edge_40m.png",
+      "pixels": 1024000,
+      "mean": 1.313388671875,
+      "percentile99": 9.0,
+      "maxChange": 41,
+      "changedOver32": 1.5625e-05
+    },
+    {
+      "name": "Events/Edge_55m.png",
+      "pixels": 1024000,
+      "mean": 1.3131266276041667,
+      "percentile99": 11.0,
+      "maxChange": 39,
+      "changedOver32": 0.000140625
+    },
+    {
+      "name": "Events/Edge_85m.png",
+      "pixels": 1024000,
+      "mean": 0.5567005208333333,
+      "percentile99": 8.0,
+      "maxChange": 34,
+      "changedOver32": 5.859375e-06
+    },
+    {
+      "name": "Events/Egyptian_Claim_000.png",
+      "pixels": 1024000,
+      "mean": 1.0012776692708334,
+      "percentile99": 7.0,
+      "maxChange": 26,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Egyptian_Claim_050.png",
+      "pixels": 1024000,
+      "mean": 0.99967578125,
+      "percentile99": 7.0,
+      "maxChange": 26,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Egyptian_Claim_100.png",
+      "pixels": 1024000,
+      "mean": 0.9996722005208334,
+      "percentile99": 7.0,
+      "maxChange": 26,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Egyptian_Coverage.png",
+      "pixels": 1658880,
+      "mean": 0.6709920749742798,
+      "percentile99": 5.0,
+      "maxChange": 66,
+      "changedOver32": 1.9892939814814816e-05
+    },
+    {
+      "name": "Events/Egyptian_Motion.png",
+      "pixels": 1024000,
+      "mean": 0.6594853515625,
+      "percentile99": 4.0,
+      "maxChange": 23,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Egyptian_Play.png",
+      "pixels": 1024000,
+      "mean": 0.6566383463541666,
+      "percentile99": 4.0,
+      "maxChange": 23,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Egyptian_Stop.png",
+      "pixels": 1024000,
+      "mean": 1.1203111979166667,
+      "percentile99": 6.0,
+      "maxChange": 25,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Egyptian_Warning.png",
+      "pixels": 1024000,
+      "mean": 1.0419300130208333,
+      "percentile99": 6.0,
+      "maxChange": 25,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Greek_Claim_000.png",
+      "pixels": 1024000,
+      "mean": 1.1921474609375,
+      "percentile99": 10.0,
+      "maxChange": 30,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Greek_Claim_050.png",
+      "pixels": 1024000,
+      "mean": 1.1921754557291666,
+      "percentile99": 10.0,
+      "maxChange": 30,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Greek_Claim_100.png",
+      "pixels": 1024000,
+      "mean": 1.1921015625,
+      "percentile99": 10.0,
+      "maxChange": 30,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Greek_Coverage.png",
+      "pixels": 1658880,
+      "mean": 0.8758264612268518,
+      "percentile99": 6.0,
+      "maxChange": 32,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Greek_Motion.png",
+      "pixels": 1024000,
+      "mean": 1.4679072265625,
+      "percentile99": 10.0,
+      "maxChange": 30,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Greek_Play.png",
+      "pixels": 1024000,
+      "mean": 1.4677369791666666,
+      "percentile99": 10.0,
+      "maxChange": 30,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Greek_Stop.png",
+      "pixels": 1024000,
+      "mean": 1.588873046875,
+      "percentile99": 10.0,
+      "maxChange": 30,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Greek_Warning.png",
+      "pixels": 1024000,
+      "mean": 1.5172041015625,
+      "percentile99": 10.0,
+      "maxChange": 30,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Inca_Claim_000.png",
+      "pixels": 1024000,
+      "mean": 0.9227154947916667,
+      "percentile99": 6.0,
+      "maxChange": 27,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Inca_Claim_050.png",
+      "pixels": 1024000,
+      "mean": 0.92321484375,
+      "percentile99": 6.0,
+      "maxChange": 27,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Inca_Claim_100.png",
+      "pixels": 1024000,
+      "mean": 0.9231858723958334,
+      "percentile99": 6.0,
+      "maxChange": 27,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Inca_Coverage.png",
+      "pixels": 1658880,
+      "mean": 0.759594626093107,
+      "percentile99": 5.0,
+      "maxChange": 60,
+      "changedOver32": 5.304783950617284e-05
+    },
+    {
+      "name": "Events/Inca_Motion.png",
+      "pixels": 1024000,
+      "mean": 1.1851201171875,
+      "percentile99": 8.0,
+      "maxChange": 29,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Inca_Play.png",
+      "pixels": 1024000,
+      "mean": 1.1862633463541667,
+      "percentile99": 8.0,
+      "maxChange": 29,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Inca_Stop.png",
+      "pixels": 1024000,
+      "mean": 1.1671578776041667,
+      "percentile99": 8.0,
+      "maxChange": 29,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Inca_Warning.png",
+      "pixels": 1024000,
+      "mean": 1.1552672526041667,
+      "percentile99": 8.0,
+      "maxChange": 29,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Japanese_Claim_000.png",
+      "pixels": 1024000,
+      "mean": 0.8674651692708333,
+      "percentile99": 6.0,
+      "maxChange": 26,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Japanese_Claim_050.png",
+      "pixels": 1024000,
+      "mean": 0.8674498697916667,
+      "percentile99": 6.0,
+      "maxChange": 26,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Japanese_Claim_100.png",
+      "pixels": 1024000,
+      "mean": 0.8674114583333333,
+      "percentile99": 6.0,
+      "maxChange": 26,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Japanese_Coverage.png",
+      "pixels": 1658880,
+      "mean": 0.7943481947659465,
+      "percentile99": 6.0,
+      "maxChange": 59,
+      "changedOver32": 3.315489969135802e-05
+    },
+    {
+      "name": "Events/Japanese_Motion.png",
+      "pixels": 1024000,
+      "mean": 1.035703125,
+      "percentile99": 6.0,
+      "maxChange": 24,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Japanese_Play.png",
+      "pixels": 1024000,
+      "mean": 1.0348330078125,
+      "percentile99": 6.0,
+      "maxChange": 24,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Japanese_Stop.png",
+      "pixels": 1024000,
+      "mean": 1.1548597005208334,
+      "percentile99": 6.0,
+      "maxChange": 24,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Japanese_Warning.png",
+      "pixels": 1024000,
+      "mean": 1.08071484375,
+      "percentile99": 6.0,
+      "maxChange": 24,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Events/Radius_12m.png",
+      "pixels": 2359296,
+      "mean": 0.4245606881600839,
+      "percentile99": 4.0,
+      "maxChange": 49,
+      "changedOver32": 8.477105034722222e-07
+    },
+    {
+      "name": "Events/Radius_25m.png",
+      "pixels": 2359296,
+      "mean": 0.6168102688259549,
+      "percentile99": 4.0,
+      "maxChange": 111,
+      "changedOver32": 7.375081380208333e-05
+    },
+    {
+      "name": "Events/Radius_3m.png",
+      "pixels": 2359296,
+      "mean": 0.12794890227141203,
+      "percentile99": 2.0,
+      "maxChange": 52,
+      "changedOver32": 4.238552517361111e-07
+    },
+    {
+      "name": "Events/Radius_40m.png",
+      "pixels": 2359296,
+      "mean": 0.8153394063313802,
+      "percentile99": 5.0,
+      "maxChange": 59,
+      "changedOver32": 3.4332275390625e-05
+    },
+    {
+      "name": "Events/Radius_55m.png",
+      "pixels": 2359296,
+      "mean": 0.8970211170337818,
+      "percentile99": 6.0,
+      "maxChange": 59,
+      "changedOver32": 2.627902560763889e-05
+    },
+    {
+      "name": "Events/Radius_85m.png",
+      "pixels": 2359296,
+      "mean": 0.4256273905436198,
+      "percentile99": 4.0,
+      "maxChange": 49,
+      "changedOver32": 8.053249782986111e-06
+    },
+    {
+      "name": "Gameplay.png",
+      "pixels": 2073600,
+      "mean": 0.903949492026749,
+      "percentile99": 8.0,
+      "maxChange": 91,
+      "changedOver32": 0.00013647762345679013
+    },
+    {
+      "name": "Greek.png",
+      "pixels": 2073600,
+      "mean": 1.2533199909979424,
+      "percentile99": 7.0,
+      "maxChange": 38,
+      "changedOver32": 2.025462962962963e-05
+    },
+    {
+      "name": "GreekAltar.png",
+      "pixels": 1296000,
+      "mean": 1.3215288065843622,
+      "percentile99": 11.0,
+      "maxChange": 37,
+      "changedOver32": 3.8580246913580246e-05
+    },
+    {
+      "name": "GreekGarden.png",
+      "pixels": 1296000,
+      "mean": 1.4096512345679013,
+      "percentile99": 12.0,
+      "maxChange": 36,
+      "changedOver32": 4.861111111111111e-05
+    },
+    {
+      "name": "GreekIsometric.png",
+      "pixels": 2937600,
+      "mean": 0.796469566993464,
+      "percentile99": 7.0,
+      "maxChange": 78,
+      "changedOver32": 7.489106753812636e-06
+    },
+    {
+      "name": "GreekSanctuary.png",
+      "pixels": 1296000,
+      "mean": 1.3515902777777777,
+      "percentile99": 11.0,
+      "maxChange": 39,
+      "changedOver32": 0.00022762345679012345
+    },
+    {
+      "name": "GreekTopDown.png",
+      "pixels": 2359296,
+      "mean": 0.9040706775806568,
+      "percentile99": 6.0,
+      "maxChange": 35,
+      "changedOver32": 2.966986762152778e-06
+    },
+    {
+      "name": "Inca.png",
+      "pixels": 2073600,
+      "mean": 1.0938831018518518,
+      "percentile99": 9.0,
+      "maxChange": 36,
+      "changedOver32": 1.4949845679012346e-05
+    },
+    {
+      "name": "IncaAltar.png",
+      "pixels": 1296000,
+      "mean": 1.1314765946502057,
+      "percentile99": 7.0,
+      "maxChange": 42,
+      "changedOver32": 1.7746913580246913e-05
+    },
+    {
+      "name": "IncaGarden.png",
+      "pixels": 1296000,
+      "mean": 1.0664814814814816,
+      "percentile99": 8.0,
+      "maxChange": 35,
+      "changedOver32": 2.3919753086419752e-05
+    },
+    {
+      "name": "IncaIsometric.png",
+      "pixels": 2937600,
+      "mean": 0.7767426924473493,
+      "percentile99": 8.0,
+      "maxChange": 56,
+      "changedOver32": 7.489106753812636e-06
+    },
+    {
+      "name": "IncaSanctuary.png",
+      "pixels": 1296000,
+      "mean": 1.017082561728395,
+      "percentile99": 7.0,
+      "maxChange": 45,
+      "changedOver32": 2.4691358024691357e-05
+    },
+    {
+      "name": "IncaTopDown.png",
+      "pixels": 2359296,
+      "mean": 0.7692390724464699,
+      "percentile99": 5.0,
+      "maxChange": 63,
+      "changedOver32": 5.5948893229166664e-05
+    },
+    {
+      "name": "Isometric.png",
+      "pixels": 3840000,
+      "mean": 0.6010104166666667,
+      "percentile99": 7.0,
+      "maxChange": 76,
+      "changedOver32": 0.00023958333333333332
+    },
+    {
+      "name": "Japanese.png",
+      "pixels": 2073600,
+      "mean": 0.9365414416152263,
+      "percentile99": 5.0,
+      "maxChange": 29,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "JapaneseAltar.png",
+      "pixels": 1296000,
+      "mean": 0.9708117283950617,
+      "percentile99": 6.0,
+      "maxChange": 34,
+      "changedOver32": 7.716049382716049e-07
+    },
+    {
+      "name": "JapaneseGarden.png",
+      "pixels": 1296000,
+      "mean": 0.8999621913580247,
+      "percentile99": 5.0,
+      "maxChange": 21,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "JapaneseIsometric.png",
+      "pixels": 2937600,
+      "mean": 0.7338844635076253,
+      "percentile99": 6.0,
+      "maxChange": 85,
+      "changedOver32": 6.161492374727669e-05
+    },
+    {
+      "name": "JapaneseSanctuary.png",
+      "pixels": 1296000,
+      "mean": 1.2096203703703703,
+      "percentile99": 11.0,
+      "maxChange": 41,
+      "changedOver32": 3.08641975308642e-05
+    },
+    {
+      "name": "JapaneseTopDown.png",
+      "pixels": 2359296,
+      "mean": 0.8241435863353588,
+      "percentile99": 5.0,
+      "maxChange": 187,
+      "changedOver32": 4.280938042534722e-05
+    },
+    {
+      "name": "Objects/DE_Eclipse_DroppedGold.png",
+      "pixels": 262144,
+      "mean": 0.7306836446126302,
+      "percentile99": 3.0,
+      "maxChange": 21,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Objects/DE_Eclipse_Gold10G.png",
+      "pixels": 262144,
+      "mean": 1.1985816955566406,
+      "percentile99": 6.0,
+      "maxChange": 14,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Objects/DE_Eclipse_Guardian.png",
+      "pixels": 262144,
+      "mean": 1.3170356750488281,
+      "percentile99": 10.0,
+      "maxChange": 104,
+      "changedOver32": 0.007396697998046875
+    },
+    {
+      "name": "Objects/DE_Eclipse_LostRelic.png",
+      "pixels": 262144,
+      "mean": 0.6563822428385416,
+      "percentile99": 4.0,
+      "maxChange": 129,
+      "changedOver32": 1.1444091796875e-05
+    },
+    {
+      "name": "Objects/DE_Eclipse_Relic.png",
+      "pixels": 262144,
+      "mean": 0.3685162862141927,
+      "percentile99": 4.0,
+      "maxChange": 70,
+      "changedOver32": 3.814697265625e-06
+    },
+    {
+      "name": "Objects/DE_Eclipse_StartingCache.png",
+      "pixels": 262144,
+      "mean": 1.0035285949707031,
+      "percentile99": 6.0,
+      "maxChange": 30,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Objects/DE_Egyptian_Explorer.png",
+      "pixels": 262144,
+      "mean": 0.7953567504882812,
+      "percentile99": 3.0,
+      "maxChange": 22,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Objects/DE_Greek_Explorer.png",
+      "pixels": 262144,
+      "mean": 1.0266571044921875,
+      "percentile99": 7.0,
+      "maxChange": 17,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Objects/DE_Inca_Explorer.png",
+      "pixels": 262144,
+      "mean": 0.8841896057128906,
+      "percentile99": 5.0,
+      "maxChange": 16,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "Objects/DE_Japanese_Explorer.png",
+      "pixels": 262144,
+      "mean": 0.8284924825032552,
+      "percentile99": 3.0,
+      "maxChange": 32,
+      "changedOver32": 0.0
+    },
+    {
+      "name": "TopDown.png",
+      "pixels": 4194304,
+      "mean": 0.8433810869852701,
+      "percentile99": 5.0,
+      "maxChange": 113,
+      "changedOver32": 2.9325485229492188e-05
+    }
+  ]
+}

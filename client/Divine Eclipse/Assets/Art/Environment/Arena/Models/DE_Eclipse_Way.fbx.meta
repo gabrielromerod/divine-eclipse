@@ -7,13 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: DE_Eclipse_Inlay
-    second: {fileID: 2100000, guid: 5c0105a59e9b64773aa4eaa196535f41, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: DE_Eclipse_Weave
-    second: {fileID: 2100000, guid: f51a2a13e149b47fc844ec2b9f26f624, type: 2}
+      name: DE_Eclipse_Patina
+    second: {fileID: 2100000, guid: d6001bebdcdc54fd28ec625c6ecf1284, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

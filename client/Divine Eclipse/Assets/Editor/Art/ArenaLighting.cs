@@ -99,6 +99,15 @@ namespace DivineEclipse.Art
             return count;
         }
 
+        static void AmbientFill()
+        {
+            // Hold the indirect sky, horizon and ground values independent of the ortho sky framing.
+            RenderSettings.ambientMode=AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor=new Color(.358f,.329f,.51f);
+            RenderSettings.ambientEquatorColor=new Color(.33f,.266f,.461f);
+            RenderSettings.ambientGroundColor=new Color(.273f,.192f,.32f);
+            RenderSettings.ambientIntensity=1;
+        }
         static void Corona()
         {
             var tex=Texture(EnvironmentRoot+"/Textures/DE_Eclipse_Corona.png",false,2048);
@@ -107,8 +116,7 @@ namespace DivineEclipse.Art
             var sky=new Material(shader){name="DE_Eclipse_Corona"};
             sky.SetTexture("_Panorama",tex);
             RenderSettings.skybox=Save(sky,SkyFile);
-            RenderSettings.ambientMode=AmbientMode.Skybox;
-            RenderSettings.ambientIntensity=1.34f;
+            AmbientFill();
             RenderSettings.defaultReflectionMode=DefaultReflectionMode.Skybox;
             RenderSettings.defaultReflectionResolution=128;
             RenderSettings.reflectionIntensity=.58f;
@@ -281,6 +289,10 @@ namespace DivineEclipse.Art
             var s=EditableArena();
             Require(AssetDatabase.GetAssetPath(Lightmapping.lightingSettings)==LightingFile,"prepare lighting first");
             Require(InScene<Light>(s).Count(l=>l.lightmapBakeType==LightmapBakeType.Baked)==9,"baked pools");
+            AmbientFill();
+            DynamicGI.UpdateEnvironment();
+            EditorSceneManager.MarkSceneDirty(s);
+            Require(EditorSceneManager.SaveScene(s),"save sky before baking");
             var watch=System.Diagnostics.Stopwatch.StartNew();
             Require(Lightmapping.Bake(),"Unity rejected the bake");
             var data=AssetDatabase.GetAssetPath(Lightmapping.lightingDataAsset);

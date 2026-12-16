@@ -7,13 +7,8 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: DE_Inca_Inlay
-    second: {fileID: 2100000, guid: a7f6907a0bc4e4173bf63a4a4ba6b299, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: DE_Inca_Weave
-    second: {fileID: 2100000, guid: 1b5c98ee7969646f3ad01ad0617dc984, type: 2}
+      name: DE_Inca_Patina
+    second: {fileID: 2100000, guid: 1cb10d101e4c84c4187f6af2b0d867e8, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
