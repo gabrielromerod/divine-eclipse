@@ -21,7 +21,7 @@ namespace DivineEclipse.Art
         public static readonly string[] Realms = {"Greek","Egyptian","Japanese","Inca"};
         public static readonly string[] Moves = {"Idle","Run","BasicAttack","H1","H2","Ultimate","HitReact","Death","Victory","Channel"};
         public static readonly string[] Loops = {"Idle","Run","Channel"};
-        public static string Character(string god) => $"{Root}/Characters/{Realms[Array.IndexOf(Gods,god)]}/{god}";
+        public static string Character(string god) => $"{Root}/Characters/{Entry(god).realm}/{god}";
         public static string Model(string god) => $"{Character(god)}/Models/DE_{god}_Humanoid.fbx";
         public static string Prefab(string god) => $"{Character(god)}/Prefabs/DE_{god}_Champion.prefab";
         public static string RepositoryPath(string p) => Path.Combine(Repo,p);
@@ -150,14 +150,26 @@ namespace DivineEclipse.Art
             BindMaterials(imp,mats);
             var takes=imp.defaultClipAnimations;
             Require(takes.Length==10,god+" takes");
+            var jointMask=new AvatarMask();
+            var model=Load<GameObject>(file);
+            jointMask.AddTransformPath(model.transform,true);
+            // Humanoid imports discard curves on the extra grip unless that path is in the clip mask.
+            for(int i=0;i<jointMask.transformCount;i++)
+                jointMask.SetTransformActive(i,jointMask.GetTransformPath(i).EndsWith("/Sign",StringComparison.Ordinal));
             foreach(var clip in takes)
             {
+                if(!Gods.Contains(god))
+                {
+                    clip.maskType=ClipAnimationMaskType.CreateFromThisModel;
+                    clip.ConfigureClipFromMask(jointMask);
+                }
                 clip.loopTime=Loops.Any(m=>clip.name.EndsWith("_"+m,StringComparison.Ordinal));
                 clip.loopPose=false;
                 clip.lockRootRotation=true;clip.keepOriginalOrientation=true;
                 clip.lockRootHeightY=true;clip.keepOriginalPositionY=true;
                 clip.lockRootPositionXZ=true;clip.keepOriginalPositionXZ=true;
             }
+            Object.DestroyImmediate(jointMask);
             imp.clipAnimations=takes;
             imp.SaveAndReimport();
             var av=Load<Avatar>(file);
@@ -182,6 +194,7 @@ namespace DivineEclipse.Art
                 var clip=Object.Instantiate(clips[id]);clip.name=id;
                 clip.hideFlags=HideFlags.None;
                 string path=$"{dir}/{id}.anim";
+                SetRelease(clip, Entry(god), Moves[i]);
                 var asset=Save(clip,path);
                 var state=sm.states.Select(s=>s.state).FirstOrDefault(s=>s.name==id)
                     ??sm.AddState(id,new Vector3(250+300*(i%2),60+75*(i/2),0));
@@ -216,6 +229,7 @@ namespace DivineEclipse.Art
                 a.cullingMode=AnimatorCullingMode.CullUpdateTransforms;
                 var skin=instance.GetComponentInChildren<SkinnedMeshRenderer>();
                 skin.sharedMaterials=mats;skin.quality=SkinQuality.Bone2;
+                BindReleases(instance, Entry(god));
                 Folder(d+"/Prefabs");
                 Require(PrefabUtility.SaveAsPrefabAsset(instance,Prefab(god))!=null,Prefab(god));
                 Record(god+" · Prefab","Created",Prefab(god));

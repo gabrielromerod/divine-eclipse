@@ -8,7 +8,7 @@ def build(g,quick):
     sc=init()
     root=champ(g)
     tex=root/'Textures'/f'DE_{g}_Atlas.png'
-    mats=atlas(g,CHAMPS[g],tex)
+    mats=atlas(g,CHAMPS[g],tex,wardrobe(g))
     mark(g+' · Atlas','Generated',tex)
     rig=armature(g);m=Mesh();body(m,g);face(m,g)
     obj=m.object(f'DE_{g}_Regalia',mats,rig)
@@ -16,6 +16,9 @@ def build(g,quick):
     data=dict(champion=g,triangles=len(obj.data.loop_triangles),vertices=len(obj.data.vertices),materials=len(obj.data.materials),
         speed=speed(g),releaseFrames=releases(g) if g not in MVP else {},maxWeights=max(len(v.groups) for v in obj.data.vertices),texture=list(bpy.data.images.get(tex.name).size),animation=report)
     write_json(CHECK/f'{g}.json',data)
+    if type(quick)==list:
+        studio.sequence(g,sc,rig,clips,quick)
+        return
     if quick=='audit':
         import audit
         d=audit.geometry_check(sc,obj,rig,clips)
@@ -45,6 +48,7 @@ def main(argv):
     if task=='release':
         for step in ('build','audit','motion'):main([step,g])
     elif task=='check':build(g,'audit')
+    elif task=='pose':build(g,options)
     elif task in ('preview','build'):build(g,task=='preview')
     elif task in ('motion','show'):
         bpy.ops.wm.open_mainfile(filepath=str(SRC/(g+'.blend')))
@@ -66,6 +70,9 @@ def main(argv):
         clips={n:bpy.data.actions[f'DE_{g}_Anim_{n}'] for n in (options or CLIPS)}
         d=audit.geometry_check(bpy.context.scene,bpy.data.objects[f'DE_{g}_Regalia'],rig,clips)
         write_json(CHECK/f'{g}-inspection.json',d)
+    elif task=='skin':
+        import audit
+        audit.unity_check(g)
     elif task=='details':
         import signals,icons
         signals.generate(g)
@@ -76,6 +83,9 @@ def main(argv):
     elif task=='ui':
         import icons
         icons.generate(g)
+    elif task=='lineup':
+        names=['Zeus','Poseidon'] if g=='Calibration' else list(ROSTER)
+        studio.lineup(names,g)
     elif task=='proofs':
         studio.fx_proofs()
     elif task=='arena':
