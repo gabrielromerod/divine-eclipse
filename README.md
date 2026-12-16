@@ -111,7 +111,7 @@ flowchart LR
 | [Arena_MVP](docs/art/qa-report.md#arena) | 160 × 160 m with [regional terrain](docs/05-map-and-eclipse.md#terrain-and-trails), [12 camps and four bosses](docs/art/asset-manifest.md#jungle-encounters), [baked routes](docs/art/qa-report.md#navigation-and-sightlines) and a [shrinking eclipse](docs/05-map-and-eclipse.md#safe-zone) |
 | [Wallet and USDC economy](docs/decisions/2026-12-16-wallet-usdc.md) | Design approved. Payments, live balances, forfeits and settlement are not implemented yet. |
 | [Paid armor](docs/decisions/2026-12-16-paid-armor.md) | Design approved. Stake armor, break it for live USDC transfers, with diminishing returns. Not implemented yet. |
-| [Interface contracts](docs/12-interface-contracts.md) | Proposed hexagonal design with client, server, ledger and program messages. For team review. |
+| [Interface contracts](docs/12-interface-contracts.md) , [system map](docs/13-system-map-and-endpoints.md) and [screens and fakes](docs/14-screens-operator-console-and-fakes.md) | Proposed hexagonal design, 26 systems, endpoints, 24 screens, an operator console and the plan to swap fakes for real services. For team review. |
 | [Game server](docs/11-open-items.md#security-and-integration) | Not implemented yet |
 | [Anchor programs](docs/08-architecture.md) | Not implemented yet |
 | [MagicBlock integration](docs/11-open-items.md#security-and-integration) | Not implemented yet |

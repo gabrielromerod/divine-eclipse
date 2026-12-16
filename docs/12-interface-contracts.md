@@ -100,7 +100,7 @@ Every server message that changes money carries the event ID. A client that reco
 
 ## Program instructions on Solana and the rollup
 
-Terminology: [Divine Contracts](07-economy.md#divine-contracts) are in-game missions. The items below are Solana program instructions.
+Terminology: [Divine Contracts](07-economy.md#divine-contracts) are in-game missions. The items below are Solana program instructions. The [complete catalog](13-system-map-and-endpoints.md#6-ledger-and-program-instructions) supersedes this summary table.
 
 | Instruction | Where | Situation it handles |
 | --- | --- | --- |
