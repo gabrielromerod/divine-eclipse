@@ -346,6 +346,11 @@ MODELS={'Harpy':bird,'Condor':bird,'Kappa':biped,'Oni':biped,'Cyclops':biped,'Sc
 def create_shape(name):
     m=Beast(name)
     MODELS[name](m)
+    # Rest the actual shell, paws, claws or coil on the FBX origin. Retain
+    # the shape and relative joint placements, including the flight rigs.
+    low=min(v[2] for v in m.v)
+    m.v=[tuple(V(v)-Z*low) for v in m.v]
+    m.bones={k:(p-Z*low if parent else p,parent) for k,(p,parent) in m.bones.items()}
     tri=sum(len(f)-2 for f in m.f)
     print('TRIANGLES',name,tri,flush=True)
     return m,tri
@@ -398,7 +403,13 @@ def key_pose(m,clip,t):
         offset.z+=fall*(.76 if m.boss else .405)
     return pose,offset
 
-def animate_beast(m,rig):
+def bounds_at_frame(obj):
+    mesh=obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    coords=np.empty(3*len(mesh.vertices),dtype=np.float32)
+    mesh.vertices.foreach_get('co',coords)
+    return float(coords[2::3].min())
+
+def animate_beast(m,rig,obj):
     ad=rig.animation_data_create()
     basis={b.name:b.matrix_local.to_quaternion() for b in rig.data.bones}
     actions={};take=[]
@@ -408,18 +419,40 @@ def animate_beast(m,rig):
         label=f'DE_{m.name}_Anim_{name}'
         act=bpy.data.actions.new(label);act.use_fake_user=True
         ad.action=act
-        start={};delta=0;feedback=0
+        start={};delta=0;feedback=0;clearance=[]
         for j in range(n+1):
             pose,offset=key_pose(m,name,j/n)
+            # The perch carries the weight. Let the body breathe, keep all
+            # planted limbs still, and allow wing, tail and head animation.
+            if name=='Idle':offset=V((0,0,0))
+            if m.name=='Amaru':
+                # The serpent rears above the same supporting coil.
+                body=offset.copy();offset=V((0,0,0))
+            else:body=V((0,0,0))
             for k in m.bones:
                 b=rig.pose.bones[k]
                 b.rotation_mode='QUATERNION'
+                local=V((0,0,0))
+                if k=='Root':local=offset
+                if k=='Body':local=body
+                if k.startswith('Foot') and name=='Idle':
+                    rel=m.bones[k][0]-m.bones['Body'][0]
+                    pose[k]=pose['Body'].inverted()
+                    local=pose[k]@rel-rel
                 b.rotation_quaternion=basis[k].inverted()@pose[k]@basis[k]
                 b.keyframe_insert('rotation_quaternion',frame=j+1,group=k)
-                if k=='Root':
-                    b.location=basis[k].inverted()@offset
+                if k.startswith('Foot') or k in ('Root','Body'):
+                    b.location=basis[k].inverted()@local
                     b.keyframe_insert('location',frame=j+1,group=k)
             bpy.context.view_layer.update()
+            # Evaluate all posed vertices. A tip or curled claw can be lower
+            # than the anatomical ankle. Preserve the intentional boss leap.
+            air=.54*env(j/n,0,.51,.55,.67) if name=='Special' and m.name!='Amaru' else 0.
+            b=rig.pose.bones['Root']
+            b.location+=basis['Root'].inverted()@(Z*(air-bounds_at_frame(obj)))
+            b.keyframe_insert('location',frame=j+1,group='Root')
+            bpy.context.view_layer.update()
+            clearance.append(1000*(bounds_at_frame(obj)-air))
             for b in rig.pose.bones:
                 if j==0:start[b.name]=b.tail.copy()
                 d=(start[b.name]-b.tail).length
@@ -430,7 +463,11 @@ def animate_beast(m,rig):
         tr=ad.nla_tracks.new();tr.name=label;strip=tr.strips.new(label,1,act)
         strip.name=label;strip.extrapolation='NOTHING';tr.mute=True
         actions[name]=act
-        take.append(dict(clip=name,frames=n+1,seconds=round(n/30,5),travel=round(feedback,6),endpoint=round(delta,7)))
+        residual=max(abs(v) for v in clearance)
+        print('CONTACT',m.name,name,'max residual mm',round(residual,6),flush=True)
+        assert residual<.005,(m.name,name,residual)
+        take.append(dict(clip=name,frames=n+1,seconds=round(n/30,5),travel=round(feedback,6),
+                         endpoint=round(delta,7),supportErrorMm=round(residual,6)))
     return actions,take
 
 def produce(name):
@@ -445,7 +482,7 @@ def produce(name):
     rig=m.rig()
     m.mi=[0]*len(m.f)
     obj=m.object('DE_'+name+'_Mantle',[mats[0]],rig)
-    actions,clips=animate_beast(m,rig)
+    actions,clips=animate_beast(m,rig,obj)
     for tr in rig.animation_data.nla_tracks:tr.mute=False
     sc.frame_set(0)
     for b in rig.pose.bones:b.matrix_basis=Matrix.Identity(4)
