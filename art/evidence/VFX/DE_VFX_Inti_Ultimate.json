@@ -1,0 +1,16 @@
+{
+    "god": "Inti",
+    "slot": "Ultimate",
+    "ability": "Fury of the Sun",
+    "shape": "Ultimate",
+    "meters": 5.0,
+    "footprintM": 5.0,
+    "warning": 0.6399999856948853,
+    "peakScreenLayers": 0.7513885498046875,
+    "peakCoveredLayers": 2.5644724369049072,
+    "peakParticles": 19,
+    "cap": 20,
+    "peakOverdraw": 8,
+    "peakVisibleLayers": 6,
+    "samples": 38
+}

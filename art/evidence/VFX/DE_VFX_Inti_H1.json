@@ -1,0 +1,16 @@
+{
+    "god": "Inti",
+    "slot": "H1",
+    "ability": "Solar Explosion",
+    "shape": "Area",
+    "meters": 3.0,
+    "footprintM": 2.999999761581421,
+    "warning": 0.3799999952316284,
+    "peakScreenLayers": 0.2560272216796875,
+    "peakCoveredLayers": 2.4275174140930176,
+    "peakParticles": 12,
+    "cap": 13,
+    "peakOverdraw": 6,
+    "peakVisibleLayers": 5,
+    "samples": 30
+}

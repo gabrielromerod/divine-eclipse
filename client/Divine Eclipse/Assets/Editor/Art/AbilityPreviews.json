@@ -155,6 +155,58 @@
       "accent": "F3958B",
       "light": "FFF1DA",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Inti",
+      "realm": "Inca",
+      "role": "Mage",
+      "slot": "Basic",
+      "ability": "Flame of the Intihuatana",
+      "shape": "Line",
+      "meters": 8,
+      "warning": 0.19,
+      "accent": "FFB433",
+      "light": "76E9CA",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Inti",
+      "realm": "Inca",
+      "role": "Mage",
+      "slot": "H1",
+      "ability": "Solar Explosion",
+      "shape": "Area",
+      "meters": 3,
+      "warning": 0.38,
+      "accent": "FFB433",
+      "light": "76E9CA",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Inti",
+      "realm": "Inca",
+      "role": "Mage",
+      "slot": "H2",
+      "ability": "Circle of Light",
+      "shape": "Area",
+      "meters": 3,
+      "warning": 0.45,
+      "accent": "FFB433",
+      "light": "76E9CA",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Inti",
+      "realm": "Inca",
+      "role": "Mage",
+      "slot": "Ultimate",
+      "ability": "Fury of the Sun",
+      "shape": "Ultimate",
+      "meters": 5,
+      "warning": 0.64,
+      "accent": "FFB433",
+      "light": "76E9CA",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
     }
   ]
 }

@@ -80,24 +80,24 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Amaterasu · Channel | Played in Unity | [Channel.png](../../art/renders/Amaterasu/Motion/Channel.png) |
 | Amaterasu · Portrait | Rendered | [DE_Amaterasu_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Amaterasu_Portrait.png) |
 | Amaterasu · Turntable | Rendered | [Turntable.png](../../art/renders/Amaterasu/Turntable.png) |
-| Inti · Source | Queued | Pending |
-| Inti · Model | Queued | Pending |
-| Inti · Atlas | Queued | Pending |
-| Inti · Avatar | Queued | Pending |
-| Inti · Controller | Queued | Pending |
-| Inti · Prefab | Queued | Pending |
-| Inti · Idle | Queued | Pending |
-| Inti · Run | Queued | Pending |
-| Inti · BasicAttack | Queued | Pending |
-| Inti · H1 | Queued | Pending |
-| Inti · H2 | Queued | Pending |
-| Inti · Ultimate | Queued | Pending |
-| Inti · HitReact | Queued | Pending |
-| Inti · Death | Queued | Pending |
-| Inti · Victory | Queued | Pending |
-| Inti · Channel | Queued | Pending |
-| Inti · Portrait | Queued | Pending |
-| Inti · Turntable | Queued | Pending |
+| Inti · Source | Saved | [Inti.blend](../../art/blender/source/Inti.blend) |
+| Inti · Model | Exported | [DE_Inti_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Models/DE_Inti_Humanoid.fbx) |
+| Inti · Atlas | Generated | [DE_Inti_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Textures/DE_Inti_Atlas.png) |
+| Inti · Avatar | Valid Humanoid | [DE_Inti_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Models/DE_Inti_Humanoid.fbx) |
+| Inti · Controller | Played 10 clips | [Inti-Unity.json](../../art/evidence/Inti-Unity.json) |
+| Inti · Prefab | Instantiated | [Inti-Unity.json](../../art/evidence/Inti-Unity.json) |
+| Inti · Idle | Played in Unity | [Idle.png](../../art/renders/Inti/Motion/Idle.png) |
+| Inti · Run | Played in Unity | [Run.png](../../art/renders/Inti/Motion/Run.png) |
+| Inti · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Inti/Motion/BasicAttack.png) |
+| Inti · H1 | Played in Unity | [H1.png](../../art/renders/Inti/Motion/H1.png) |
+| Inti · H2 | Played in Unity | [H2.png](../../art/renders/Inti/Motion/H2.png) |
+| Inti · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Inti/Motion/Ultimate.png) |
+| Inti · HitReact | Played in Unity | [HitReact.png](../../art/renders/Inti/Motion/HitReact.png) |
+| Inti · Death | Played in Unity | [Death.png](../../art/renders/Inti/Motion/Death.png) |
+| Inti · Victory | Played in Unity | [Victory.png](../../art/renders/Inti/Motion/Victory.png) |
+| Inti · Channel | Played in Unity | [Channel.png](../../art/renders/Inti/Motion/Channel.png) |
+| Inti · Portrait | Rendered | [DE_Inti_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Inti_Portrait.png) |
+| Inti · Turntable | Rendered | [Turntable.png](../../art/renders/Inti/Turntable.png) |
 | Arena · Scene | Queued | Pending |
 | Zeus · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Zeus/Basic_Warning.png) |
 | Zeus · Basic · Icon | Sprite 256 px | [DE_Icon_Zeus_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_Basic.png) |
@@ -195,14 +195,14 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Amaterasu · H2 · Icon | Sprite 256 px | [DE_Icon_Amaterasu_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Amaterasu_H2.png) |
 | Amaterasu · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Japanese/Amaterasu/Ultimate_Warning.png) |
 | Amaterasu · Ultimate · Icon | Sprite 256 px | [DE_Icon_Amaterasu_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Amaterasu_Ultimate.png) |
-| Inti · Basic · VFX | Queued | Pending |
-| Inti · Basic · Icon | Queued | Pending |
-| Inti · H1 · VFX | Queued | Pending |
-| Inti · H1 · Icon | Queued | Pending |
-| Inti · H2 · VFX | Queued | Pending |
-| Inti · H2 · Icon | Queued | Pending |
-| Inti · Ultimate · VFX | Queued | Pending |
-| Inti · Ultimate · Icon | Queued | Pending |
+| Inti · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Inca/Inti/Basic_Warning.png) |
+| Inti · Basic · Icon | Sprite 256 px | [DE_Icon_Inti_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Inti_Basic.png) |
+| Inti · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Inca/Inti/H1_Warning.png) |
+| Inti · H1 · Icon | Sprite 256 px | [DE_Icon_Inti_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Inti_H1.png) |
+| Inti · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Inca/Inti/H2_Warning.png) |
+| Inti · H2 · Icon | Sprite 256 px | [DE_Icon_Inti_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Inti_H2.png) |
+| Inti · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Inca/Inti/Ultimate_Warning.png) |
+| Inti · Ultimate · Icon | Sprite 256 px | [DE_Icon_Inti_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Inti_Ultimate.png) |
 | Viracocha · Basic · VFX | Queued | Pending |
 | Viracocha · Basic · Icon | Queued | Pending |
 | Viracocha · H1 · VFX | Queued | Pending |
@@ -287,3 +287,23 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | DE_Amaterasu_Ultimate_Seal · Material | Generated | [DE_Amaterasu_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Amaterasu/DE_Amaterasu_Ultimate_Seal.mat) |
 | DE_Amaterasu_Weave | Generated | [DE_Amaterasu_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Materials/DE_Amaterasu_Weave.mat) |
 | DE_Amaterasu_Inlay | Generated | [DE_Amaterasu_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Materials/DE_Amaterasu_Inlay.mat) |
+| DE_Inca_Ring | Generated | [DE_Inca_Ring.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Ring.png) |
+| DE_Inca_Burst | Generated | [DE_Inca_Burst.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Burst.png) |
+| DE_Inca_Spark | Generated | [DE_Inca_Spark.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Spark.png) |
+| DE_Inca_Path | Generated | [DE_Inca_Path.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Path.png) |
+| DE_Inca_Halo | Generated | [DE_Inca_Halo.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Halo.png) |
+| DE_Inti_Basic_Seal | Generated | [DE_Inti_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Inti/DE_Inti_Basic_Seal.png) |
+| DE_Inti_H1_Seal | Generated | [DE_Inti_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Inti/DE_Inti_H1_Seal.png) |
+| DE_Inti_H2_Seal | Generated | [DE_Inti_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Inti/DE_Inti_H2_Seal.png) |
+| DE_Inti_Ultimate_Seal | Generated | [DE_Inti_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Inti/DE_Inti_Ultimate_Seal.png) |
+| DE_Inti_Basic_Seal · Material | Generated | [DE_Inti_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Inti/DE_Inti_Basic_Seal.mat) |
+| DE_Inca_Ring · Material | Generated | [DE_Inca_Ring.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Ring.mat) |
+| DE_Inca_Path · Material | Generated | [DE_Inca_Path.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Path.mat) |
+| DE_Inca_Spark · Material | Generated | [DE_Inca_Spark.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Spark.mat) |
+| DE_Inca_Burst · Material | Generated | [DE_Inca_Burst.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Burst.mat) |
+| DE_Inca_Halo · Material | Generated | [DE_Inca_Halo.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Halo.mat) |
+| DE_Inti_H1_Seal · Material | Generated | [DE_Inti_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Inti/DE_Inti_H1_Seal.mat) |
+| DE_Inti_H2_Seal · Material | Generated | [DE_Inti_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Inti/DE_Inti_H2_Seal.mat) |
+| DE_Inti_Ultimate_Seal · Material | Generated | [DE_Inti_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Inti/DE_Inti_Ultimate_Seal.mat) |
+| DE_Inti_Weave | Generated | [DE_Inti_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Materials/DE_Inti_Weave.mat) |
+| DE_Inti_Inlay | Generated | [DE_Inti_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Materials/DE_Inti_Inlay.mat) |
