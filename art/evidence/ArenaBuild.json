@@ -1,0 +1,40 @@
+{
+  "result": "Succeeded",
+  "platform": "StandaloneOSX",
+  "totalSizeBytes": 125782180,
+  "buildTimeMs": 21150,
+  "buildStartedAt": "2026-12-16T12:04:06.1024050Z",
+  "buildEndedAt": "2026-12-16T12:04:27.2530300Z",
+  "totalWarnings": 2,
+  "totalErrors": 0,
+  "sceneListOverride": true,
+  "packedScenes": [
+    "Assets/Scenes/Arena_MVP.unity"
+  ],
+  "app": "client/Divine Eclipse/Build/ArenaBaked/Divine Eclipse.app",
+  "binary": "Mach-O 64-bit executable arm64",
+  "executableSHA256": "5250c7bc7ca168ada25452390d5d9a32b8fc05ac924f531c7e5715d1cbcbad27",
+  "warnings": [
+    "[ServicesCore]: To use Unity's dashboard services, you need to link your Unity project to a project ID. To do this, go to Project Settings to select your organization, select your project and then link a project ID. You also need to make sure your organization has access to the required products. Visit https://dashboard.unity3d.com to sign up.",
+    "Exception occurred attempting to connect to Unity services. Native symbols will not be uploaded for this build. Exception details:"
+  ],
+  "checkedInPlayer": [
+    "Assets/Art/Environment/Arena/Materials/DE_Eclipse_Capture.shader",
+    "Assets/Art/Environment/Arena/Materials/DE_Eclipse_Drift.shader",
+    "Assets/Art/Environment/Arena/Materials/DE_Eclipse_Ring.shader",
+    "Assets/Art/Environment/Arena/Materials/DE_Eclipse_Sky.shader",
+    "Assets/Art/Environment/Arena/Materials/DE_Eclipse_Weather.shader",
+    "Assets/Art/Environment/Arena/Navigation/DE_Eclipse_Walkable.asset",
+    "Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr",
+    "Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr",
+    "Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr",
+    "Assets/Scenes/Arena_MVP/Lightmap-3_comp_light.exr",
+    "Assets/Scenes/Arena_MVP/ReflectionProbe-0.exr",
+    "Assets/Scenes/Arena_MVP/ReflectionProbe-1.exr",
+    "Assets/Scripts/Visuals/CaptureAreaVisual.cs",
+    "Assets/Scripts/Visuals/ChampionReleaseVisual.cs",
+    "Assets/Scripts/Visuals/EclipseRingVisual.cs",
+    "Assets/Scripts/Visuals/EnvironmentalEventVisual.cs"
+  ],
+  "packedEnvironmentModels": 77
+}

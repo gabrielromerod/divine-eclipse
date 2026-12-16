@@ -1180,7 +1180,7 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Integration · Arena and training | Validated dependencies | [ImportReview.json](../../art/evidence/ImportReview.json) |
 | Arena · 16 champion comparison | Rendered | [UnityArena.png](../../art/renders/Roster/UnityArena.png) |
 | Integration · SunTrial | Exercised in Play Mode | [TrainingRegression.json](../../art/evidence/TrainingRegression.json) |
-| Integration · Clean batch import | Passed before collision baking | [ImportBeforeCollision.json](../../art/evidence/ImportBeforeCollision.json) |
+| Integration · Clean batch import | Passed | [CleanImport.json](../../art/evidence/CleanImport.json) |
 | DE_Eclipse_Ground · Triangle collision | Pre-baked | [DE_Eclipse_Ground.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Ground.fbx.meta) |
 | DE_Eclipse_Way · Triangle collision | Pre-baked | [DE_Eclipse_Way.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Way.fbx.meta) |
 | DE_Eclipse_Sanctuary · Triangle collision | Pre-baked | [DE_Eclipse_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Sanctuary.fbx.meta) |
@@ -1210,3 +1210,8 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | DE_Inca_Altar · Triangle collision | Pre-baked | [DE_Inca_Altar.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Altar.fbx.meta) |
 | DE_Inca_Sanctuary · Triangle collision | Pre-baked | [DE_Inca_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Sanctuary.fbx.meta) |
 | Arena · Player collision | 28 pre-baked floors compared | [CollisionReview.json](../../art/evidence/CollisionReview.json) |
+| Integration · MacBuild | Compiled for macOS | [MacBuild.json](../../art/evidence/MacBuild.json) |
+| Integration · ArenaBuild | Compiled for macOS | [ArenaBuild.json](../../art/evidence/ArenaBuild.json) |
+| Integration · Scope and metadata | Verified | [Scope.json](../../art/evidence/Scope.json) |
+| Integration · Baseline import | Passed before collision baking | [ImportBeforeCollision.json](../../art/evidence/ImportBeforeCollision.json) |
+| Arena · NavMesh restored | 220 paths match open state | [NavMeshReopened.json](../../art/evidence/NavMeshReopened.json) |

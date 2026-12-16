@@ -1,0 +1,51 @@
+{
+  "artBase": "79eca18ef390ea61ef55c6b2c597caa34da3b0ab",
+  "trainingBase": "5816e986bfffff3da2c666f3987d81c8ab663b75",
+  "importedRevision": "65998f741600c897fb9033ec1c64dccc0dc12e37",
+  "protectedChampions": {
+    "Zeus": {
+      "files": 526,
+      "treeListSHA256": "1cb2e7df514e8fafb76a2cf13b641a1f741b8756740f0c7ea8d8849603ac35be"
+    },
+    "Ra": {
+      "files": 526,
+      "treeListSHA256": "05c0320d771edba4c38aba2d2207f5fec67934aa99400e91b581cbb3ad0aba0e"
+    },
+    "Amaterasu": {
+      "files": 526,
+      "treeListSHA256": "60661a67910e14d1b25e49854834b7ff40ec08c7334a5f5f8131ad6733665bde"
+    },
+    "Inti": {
+      "files": 526,
+      "treeListSHA256": "42ef5b75eabb03056d39565244a142db1aa29d259c2e65f0c33a2870628543e4"
+    }
+  },
+  "preservedEffectsAndIcons": {
+    "files": 879,
+    "treeListSHA256": "b8d819c5ab89696d00cc47b29ae271658a3d5677a1f70fe6307bd099f0218b6f"
+  },
+  "changedProtectedAssets": [],
+  "sunTrialSHA256": "53f19e487a7322cbcb1034821b290f54fd3552cd5992f83cef5936520a2cbf90",
+  "buildListSHA256": "b04afd14d0fba389bcfb20f498580ee72bb8296c88b01ecc18fbdd8e0a2713ab",
+  "changedProjectDependencies": [
+    "com.unity.ai.navigation@2.0.17"
+  ],
+  "uniqueAssetGuids": 1053,
+  "missingMetadata": [],
+  "characterInventory": {
+    ".anim": 160,
+    ".controller": 16,
+    ".fbx": 16,
+    ".mat": 32,
+    ".meta": 356,
+    ".png": 16,
+    ".prefab": 16
+  },
+  "visualScripts": [
+    "client/Divine Eclipse/Assets/Scripts/Visuals/CaptureAreaVisual.cs",
+    "client/Divine Eclipse/Assets/Scripts/Visuals/ChampionReleaseVisual.cs",
+    "client/Divine Eclipse/Assets/Scripts/Visuals/EclipseRingVisual.cs",
+    "client/Divine Eclipse/Assets/Scripts/Visuals/EnvironmentalEventVisual.cs"
+  ],
+  "blendsOutsideSource": []
+}

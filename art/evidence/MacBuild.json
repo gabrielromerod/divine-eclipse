@@ -1,0 +1,21 @@
+{
+  "result": "Succeeded",
+  "platform": "StandaloneOSX",
+  "totalSizeBytes": 86613676,
+  "buildTimeMs": 26987,
+  "buildStartedAt": "2026-12-16T11:58:55.2123540Z",
+  "buildEndedAt": "2026-12-16T11:59:22.2000610Z",
+  "totalWarnings": 2,
+  "totalErrors": 0,
+  "sceneListOverride": false,
+  "packedScenes": [
+    "Assets/Scenes/SunTrial.unity"
+  ],
+  "app": "client/Divine Eclipse/Build/ArtRegression/Divine Eclipse.app",
+  "binary": "Mach-O 64-bit executable arm64",
+  "executableSHA256": "fed64402cd3259c5a281fe9dc891c8d4f70944835b42c7a9c32fcd0b609c16d8",
+  "warnings": [
+    "[ServicesCore]: To use Unity's dashboard services, you need to link your Unity project to a project ID. To do this, go to Project Settings to select your organization, select your project and then link a project ID. You also need to make sure your organization has access to the required products. Visit https://dashboard.unity3d.com to sign up.",
+    "Exception occurred attempting to connect to Unity services. Native symbols will not be uploaded for this build. Exception details:"
+  ]
+}
