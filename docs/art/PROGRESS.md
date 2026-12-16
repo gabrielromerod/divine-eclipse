@@ -2,6 +2,17 @@
 
 Earlier art pass on `art/full-roster` from `art/mvp-assets` at `79eca18` · started 2026-12-16 · [approved brief](https://chatgpt.com/space/page_516aed26b2888191a51ed0875012ce6d)
 
+## Presentation polish · 2026-12-16
+
+[Approved brief](https://chatgpt.com/space/page_e993cd6605488191b1ff6da093141163) · Local branch `art/presentation-polish` from `e3036ee`. Keep the two pre-existing user settings outside all commits. The earlier records below describe historical runs.
+
+Plan: record references and the 160 m baseline, rebuild the south, calibrate Horus and Raijin, update the roster, verify contact and collisions, add motion and weather, polish ambient life, profile three presets, then verify import and Mac play.
+
+External operations for this pass include consulting public sources, checking the CLI, communicating with the project Editor, running Blender with graphics access, Unity imports, rendering, light and navigation bakes, Play Mode, isolated batch Editors and local Mac builds. These may write normal application caches, preferences and logs. Keep builds and raw logs in ignored storage. No uploads, asset downloads, push or merge.
+
+- Verified the branch base and prior [practice evidence](qa-report.md#local-practice). User settings hashes begin `ef1b27b1` and `6e3b3ed3`.
+- Recorded the [decision](../decisions/2026-12-16-presentation-polish.md), [sources](references.md) and [style rules](style-guide.md). Saved the [prior Inca views and roster](../../art/renders/Presentation/Before/) and [Mobile baseline](../../art/evidence/Presentation/Before/Mobile.json). CLI 1.3.0, Unity 6000.7.0f1 in Edit Mode, console cursor 158, no current errors.
+
 ## Arena practice · 2026-12-16
 
 The [USDC design](../07-economy.md) assigns 0.10 USDC per planned loot pickup. Existing asset identifiers below remain unchanged. Practice does not pay USDC.
