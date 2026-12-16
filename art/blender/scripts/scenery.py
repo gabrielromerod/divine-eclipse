@@ -61,7 +61,8 @@ def plant(m,g,p,count=10,l=.65,w=.088):
         frond(m,p,V(p)+d*r+Z*l*g.uniform(.42,1.06),w,g.choice(['lips','edge','lips']),l*.24)
 
 class Region:
-    def __init__(self,i):
+    def __init__(self,i,only=None):
+        self.only=only
         self.i=i;self.name=REALMS[i];self.seed=random.Random(1013+60*i)
         self.prefix='DE_'+self.name+'_'
         self.map=Map()
@@ -94,7 +95,7 @@ class Region:
         m.mi=[0]*len(m.f)
         ob=m.object(name,[self.mat])
         file=ROOT_ASSETS/'Models'/(name+'.fbx')
-        fbx([ob],file)
+        if not self.only or k in self.only or not file.exists():fbx([ob],file)
         ob.location=(len(self.assets)%6*17,len(self.assets)//6*20,0)
         tri=len(ob.data.loop_triangles)
         mark(name+' · Model',str(tri)+' triangles',file)
@@ -209,8 +210,6 @@ def water(reg,kind,sample,start,stop):
             if j and k:
                 m.face([rows[-1][k-1],rows[-1][k],row[k],row[k-1]],'light',smooth=True)
                 m.uv[-4:]=[((k-1)/14,(z-.5)/4),(k/14,(z-.5)/4),(k/14,z/4),((k-1)/14,z/4)]
-            if j and k and reg.road(a,z)<-.35 and not k%2 and j%2:
-                walk.slab(-a,-z,y-.073,.53,.76,.139,'skin' if rng.random()<.46 else 'ivory',.033)
         rows.append(row)
         for side in (-1,1):
             a=x+side*(r+rng.uniform(-.17,.41))
@@ -219,6 +218,25 @@ def water(reg,kind,sample,start,stop):
             if rng.random()<.53:
                 rock(bank,p,rng.uniform(.21,.54),.29,.18,j,5)
             else:plant(bank,rng,p,7,.74,.112)
+    # Stepping stones trace each actual crossing, leaving open water between trails.
+    used=[]
+    for (ax,az),(bx,bz),width in reg.lines:
+        count=max(1,round(hypot(bx-ax,bz-az)/1.28))
+        for j in range(count+1):
+            t=j/count
+            x=ax+(bx-ax)*t;z=az+(bz-az)*t
+            if not start+.56<z<stop-.56:continue
+            a,r=sample(z)
+            if abs(x-a)>r+.32:continue
+            if any(hypot(x-p,z-q)<.97 for p,q in used):continue
+            used.append((x,z))
+            x+=rng.uniform(-.103,.103);z+=rng.uniform(-.099,.099)
+            h=height(reg.i,x,z)
+            rad=rng.uniform(.47,.64)
+            walk.disc(h-.24,rad,.432,'ivory' if j%4==2 else 'skin',5+j%3,rad*.93,-x,-z)
+            if rng.random()<.37:
+                a=x+.62;b=z-.37
+                walk.disc(height(reg.i,a,b)-.139,rad*.40,.271,'hair',5,rad*.37,-a,-b)
     for tag,kit,style in [('Ford',walk,'Horizon'),('Bank',bank,'Grass')]:
         if kit.f:reg.asset(kind+tag,kit,style);reg.put(kind+tag,0,0)
     reg.asset(kind,m,'Water')
@@ -270,7 +288,12 @@ def inca_home(m,citadel):
     # Dry masonry in broken courses and sloped lintels. Doors are solid, recessed panels.
     w,d= (6,4.8) if citadel else (4.36,3.4)
     h=3.3 if citadel else 2.5
-    m.slab(0,0,-3.06,w+.25,d+.22,3.29,'hair')
+    m.slab(0,0,-3.06,w+.17,d+.17,3.29,'hair')
+    # Exposed foundations show the courses where they meet a slope.
+    for row in range(4):
+        for j in range(3):
+            m.slab((j-1)*(w+.24)/3,0,-.38-row*.59,(w+.24)/3-.024,d+.25,.572,
+                   'hair' if (row+j)%3 else 'skin',.026)
     taper(m,0,0,.2,w,d,h,w-.32,d-.27,'skin')
     for row in range(5):
         n=4+row%2
@@ -325,25 +348,13 @@ def inca(reg):
         for b in range(n):
             m.slab((b-(n-1)*.5)*5.1/n,0,j*.49-.33,5.1/n-.016,1-j*.069,.487,('skin','ivory','skin','hair')[(b+j)%4],.042)
     reg.asset('FittedWall',m,body=(5.1,1.57,.92))
-    # Incised ledges and an asymmetrical, snow-struck ridge on the far horizon.
-    m=Kit();g=reg.seed
-    for j in range(18):
-        x=9.4*(j-8.5); y=-8-g.uniform(2,13); h=g.uniform(10,28)
-        width=g.uniform(7.5,15);n=9
-        rings=[]
-        for t,a in [(-.72,1.07),(.25,.99),(.67,.52),(.81,.33),(1,.114)]:
-            def crag(p,q,l,w=width,a=a):
-                return p+V((.08*g.uniform(-w,w)*a,.1*g.uniform(-w,w)*a,g.uniform(-.07,.07)*h))
-            rings.append(((x+width*.29*t,y,-1+h*t),X*width*a,Y*9*a,None,crag))
-        m.loft(rings,['shadow','hair','skin','ivory' if h>18 else 'skin'],n,False)
-    reg.asset('Cordillera',m,'Horizon')
-    reg.put('Cordillera',0,81)
-    m=Kit()
-    for j in range(33):rock(m,((j-16)*5,-4,-1.92),4.88,4.97,g.uniform(4.8,11.9),j+2,8)
-    reg.asset('Foothills',m,'Horizon');reg.put('Foothills',0,81)
-    reg.put('SunStone',-8,72,14,1.05,1.44)
-    reg.put('Kallanka',-15.98,70.53,42,1.01,.81)
-    reg.put('Kallanka',-.29,73.8,-32,1.03,1.42)
+    from horizons import cordillera
+    cordillera(reg)
+    # Preserve the layout sequence that placed the calibrated village and forests.
+    for _ in range(18*(3+5*9*3)+33):reg.seed.random()
+    reg.put('SunStone',-8,72,14,1.05,.83)
+    reg.put('Kallanka',-15.98,70.53,42,1.01,.34)
+    reg.put('Kallanka',-.29,73.8,-32,1.03,1.41)
     reg.put('Kallanka',8.68,68,-58,.83)
     reg.put('FittedWall',-2.7,69.7,8,.68)
     reg.put('FittedWall',-10,60.32, -43,.82)
@@ -371,6 +382,10 @@ def inca(reg):
     reg.scatter(['Quenua','TreeFern','TreeFern'],67,(-64,46,-22,77),reserved,(.79,1.31),1.86)
     reg.scatter(['Quenua','TreeFern'],49,exclude=reserved)
     reg.scatter(['Outcrop'],41,exclude=reserved,sc=(.43,1.11))
+    # Leave a full stride clear at the desert crossing, including the navmesh inset.
+    for spot in reg.spots:
+        if spot['id'].endswith('_Outcrop') and hypot(spot['x']+25.509,spot['z']+28.3611)<.1:
+            spot.update(x=-24.96,z=-28.76,y=round(height(2,24.96,28.76),4))
     reg.wildlife([(-48,64),(-13,63),(34,51)])
     def ichu(m,g,p):
         if p.x>22 and p.y<-44:plant(m,g,p,7,g.uniform(.73,1.36),.19)
@@ -384,7 +399,8 @@ def inca(reg):
 if __name__=='__main__':
     from villages import greek, japanese, egyptian, eclipse
     args=sys.argv[sys.argv.index('--')+1:]
-    for realm in args:
-        init();reg=Region(REALMS.index(realm))
+    split=args.index('--only') if '--only' in args else len(args)
+    for realm in args[:split]:
+        init();reg=Region(REALMS.index(realm),set(args[split+1:]))
         globals()[realm.lower()](reg)
         reg.save()

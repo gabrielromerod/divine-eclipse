@@ -82,8 +82,9 @@ Shader "Divine Eclipse/Living landscape"
                     float waves = sin(i.ws.x*3+i.ws.z*2+t*2)+sin(i.ws.z*4-t*2+i.ws.x*2);
                     float flow = sin(uv.y*29+t*3+waves+sin(uv.x*23+t*2));
                     float edge = abs(uv.x*2-1)+.035*waves;
-                    float foam = smoothstep(.91,.97,flow)*smoothstep(.71,1.1,waves)
-                        + .76*smoothstep(.88,.96,edge);
+                    float foam = .53*smoothstep(.944,.994,flow)*smoothstep(.88,1.5,waves)
+                        + .68*smoothstep(.924,.98,edge);
+                    foam += .099*sin(.53*i.ws.z+i.ws.x*.28+waves*.423+t*.64);
                     return half4(lerp(_Tint.rgb*(.81+.13*waves+.27*edge),half3(.62,.95,.92),saturate(foam)),1);
                 }
                 if (_Flow == 5)
@@ -94,6 +95,12 @@ Shader "Divine Eclipse/Living landscape"
                 Light sun = GetMainLight(TransformWorldToShadowCoord(i.ws));
                 half a = saturate(dot(normalize(i.normal), sun.direction)*.68+.36);
                 half3 lit = c * (half3(.37,.415,.55) + a*.84*sun.color*sun.shadowAttenuation);
+                if (_Flow==7) lit = lerp(half3(.32,.41,.61),half3(.90,.89,.98),a*.92);
+                if (_Flow==0)
+                {
+                    float rim = saturate((max(abs(i.ws.z),abs(i.ws.x))-80) * .041);
+                    lit = lerp(lit,half3(.222,.245,.443),rim*.33);
+                }
                 if (_Flow==9) lit = c*(1.33+.34*sin(t*2.6+i.ws.z*.15));
                 return half4(lit,1);
             }

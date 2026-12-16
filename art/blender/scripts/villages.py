@@ -49,7 +49,7 @@ def greek(reg):
         for y in [-5.25,-1.75,1.75,5.25]:
             if max(abs(x),abs(y))>5:column(m,x,y)
     reg.asset('Peristyle',m,r=8.04)
-    reg.put('Peristyle',-1,71.26,0,1,1.3)
+    reg.put('Peristyle',-1,71.26,0,1,.04)
     m=Kit()
     for z,w,k in [(4.57,12,'ivory'),(4.87,12.18,'trim'),(5.21,12.47,'ivory')]:m.slab(0,0,z,w,w,.37,k,.043)
     for s in (-1,1):
@@ -65,7 +65,7 @@ def greek(reg):
         m.slab(0,6.42*s,5.48,13,.32,.184,'gold')
     m.bar((0,-6.71,7.89),(0,6.71,7.89),.164,'gold',None,6)
     reg.asset('Acropolis',m)
-    reg.put('Acropolis',-1,71.26,0,1,1.3)
+    reg.put('Acropolis',-1,71.26,0,1,.04)
     m=Kit();cottage(m)
     reg.asset('WhiteHouse',m,body=(4.27,2.59,3.66))
     m=Kit();column(m,0,0,2.7)
@@ -84,14 +84,14 @@ def greek(reg):
     reg.scatter(['RuinedShaft'],14)
     reg.scatter(['OliveTree','OliveTree','LaurelTree'],52)
     reg.scatter(['Outcrop'],48,sc=(.57,1.23))
-    m=Kit()
-    for j in range(28):
-        rock(m,((j-13.5)*6,-6,-5),5.83,5.6,reg.seed.uniform(8,18),j+7,7)
-    reg.asset('MarbleCliffs',m,'Horizon');reg.put('MarbleCliffs',0,81)
+    from horizons import cliffs
+    cliffs(reg)
+    for _ in range(28):reg.seed.random()
     m=Kit()
     for j in range(7):crown(m,(j*2-6,sin(2*j),1.32*cos(2*j)),(4.36,4.51,1.9),'ivory',7)
     reg.asset('CloudBank',m,'Cloud')
-    for x in range(-71,75,17):reg.put('CloudBank',x,85,0,reg.seed.uniform(.76,1.23),reg.seed.uniform(4.32,8.9))
+    for x in range(-71,75,17):
+        reg.put('CloudBank',x,86+4*sin(x*.32),34*sin(x*.35),reg.seed.uniform(.51,1.11),reg.seed.uniform(3.42,9.55))
     m=Kit()
     for x,z,r,k in reg.key:
         if k!='Lightning':continue
@@ -295,6 +295,8 @@ def japanese(reg):
         if spot["id"].endswith("_RedPine") and hypot(spot["x"]-57.97,spot["z"]+53.98)<.25:
             spot.update(x=58.81,z=-54.08)
     reg.wildlife([(-35,51),(5,67),(39,65)])
+    from horizons import islands
+    islands(reg)
     quilt(reg,'Sedge',lambda m,g,p:plant(m,g,p,5,g.uniform(.27,.63),.085),72)
 
 def egyptian(reg):
@@ -347,14 +349,11 @@ def egyptian(reg):
         w=39-1.61*j
         taper(m,0,0,j*.96,w,w,.96,w-1.41,w-1.41,'skin' if j<21 else 'gold')
     reg.asset('HorizonPyramid',m,'Horizon')
-    reg.put('HorizonPyramid',-9,103,5)
-    reg.put('HorizonPyramid',-32,99,-12,.61)
-    m=Kit()
-    for j in range(27):
-        x=6*(j-13)
-        crown(m,(x,-10,-3),(9,9,reg.seed.uniform(6,10)),'skin',8)
-    reg.asset('DuneSea',m,'Horizon')
-    reg.put('DuneSea',0,81)
+    reg.put('HorizonPyramid',-4,104,5,.89)
+    reg.put('HorizonPyramid',-35,102,-8,.53)
+    from horizons import dunes
+    dunes(reg)
+    for _ in range(27):reg.seed.random()
     m=Kit()
     m.slab(0,0,-1.32,4.23,3.71,1.55,'hair')
     taper(m,0,0,.18,4.24,3.61,2.71,3.96,3.28,'ivory')

@@ -69,9 +69,10 @@ public static class Passages
     }
     public static string Run()=>Review("Traversal");
     public static string Before()=>Review("DressingAudit");
+    public static string ProbeBake()=>Review("LandingProbe");
     public static string Review(string label)
     {
-        if(!Application.isPlaying)throw new Exception("Enter Play Mode");
+        if(!Application.isPlaying && label!="LandingProbe")throw new Exception("Enter Play Mode");
         Physics.SyncTransforms();
         var world=Object.FindAnyObjectByType<ArenaWorld>();
         var props=world.GetComponentsInChildren<Collider>().Where(c=>c.enabled && !c.isTrigger && c.gameObject.layer==0)
