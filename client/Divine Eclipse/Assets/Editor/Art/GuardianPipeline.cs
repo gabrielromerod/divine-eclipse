@@ -95,6 +95,7 @@ namespace DivineEclipse.Art
                 skin.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.On;
                 skin.receiveShadows=true;
                 skin.lightProbeUsage=UnityEngine.Rendering.LightProbeUsage.BlendProbes;
+                FitSupport(obj,info.id,false);
                 Folder(info.Home+"/Prefabs");
                 Require(PrefabUtility.SaveAsPrefabAsset(obj,info.PrefabFile),info.id+" save");
                 Record(info.id+" · Prefab","Built",info.PrefabFile);

@@ -50,6 +50,10 @@ External operations for this pass include consulting public sources, checking th
 - Testing the shield separately exposed contact between its old posts and the forearm. Change the mounting to a vertical handgrip in the left socket so it has a stable orientation through the cut. [Hand poses](../../art/blender/scripts/fittings.py).
 - The [Unity shield bash](../../art/renders/Athena/Unity/BasicAttack.png) now faces the target. All ten states cleared the hand and shield contact checks at 12,814 triangles. Confirmed [Neith at full draw](../../art/renders/Neith/Unity/BasicAttackDraw.png) and [on release](../../art/renders/Neith/Unity/BasicAttackReleased.png). Refreshing the affected frame sheets and group captures.
 - Inspected four [pantheon sheets](../../art/renders/Presentation/GreekMotion.png), common-scale [lineup](../../art/renders/Roster/ByPantheon.png) and [16 portraits](../../art/renders/Roster/Portraits.png). [7,192 frames](../../art/evidence/SequenceReview.json) match all 160 clip sheets with at least 10 px margin and identical rendered loop endpoints. Imported loop joint errors stay below 0.003 mm.
+- Created [25 import-time profiles](../../art/evidence/Presentation/Supports.csv) from the rendered soles, poles, talons and coil. Sampling the original terrain plus ten visible overlays for contact while the NavMesh retains the continuous grades.
+- Reassembly kept [1,704 complete paths](../../art/evidence/Practice/Contact.txt). The first independent vertex sweep found 40 creature support flags at step edges, eight toe clips during Assassin strides, and two staff tips with up to 3 mm error. Expand sole samples and fit the animal stance to the slope.
+- All [744 resting probes](../../art/evidence/Presentation/Rest.csv) now pass at 0.05 mm tolerance. All [1,184 ascending poses](../../art/evidence/Presentation/Stairs.csv) pass at 0.5 mm. Test a one-byte terrain lookup per square metre to avoid repeated rays on level ground, preserving mesh queries at every elevation change.
+- Indexed 11,354 flat cells out of 25,600. Repeated the complete contact and navigation sweep after optimization. The largest absolute gap was 0.0052 mm at rest, 0.0074 mm on a planted stride and 0.0038 mm at a moving staff tip. The [arena assembly](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) is ready for the lighting pass.
 
 ## Arena practice · 2026-12-16
 
@@ -1913,3 +1917,29 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Ra · Unity skin | Sampled | [Ra-skin.json](../../art/evidence/Ra-skin.json) |
 | Amaterasu · Unity skin | Sampled | [Amaterasu-skin.json](../../art/evidence/Amaterasu-skin.json) |
 | Inti · Unity skin | Sampled | [Inti-skin.json](../../art/evidence/Inti-skin.json) |
+| Zeus · Support profile | Fitted | [DE_Zeus_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Prefabs/DE_Zeus_Champion.prefab) |
+| Poseidon · Support profile | Fitted | [DE_Poseidon_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Prefabs/DE_Poseidon_Champion.prefab) |
+| Ares · Support profile | Fitted | [DE_Ares_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Prefabs/DE_Ares_Champion.prefab) |
+| Athena · Support profile | Fitted | [DE_Athena_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Prefabs/DE_Athena_Champion.prefab) |
+| Ra · Support profile | Fitted | [DE_Ra_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Ra/Prefabs/DE_Ra_Champion.prefab) |
+| Horus · Support profile | Fitted | [DE_Horus_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Prefabs/DE_Horus_Champion.prefab) |
+| Neith · Support profile | Fitted | [DE_Neith_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Prefabs/DE_Neith_Champion.prefab) |
+| Anubis · Support profile | Fitted | [DE_Anubis_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Prefabs/DE_Anubis_Champion.prefab) |
+| Tsukuyomi · Support profile | Fitted | [DE_Tsukuyomi_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Prefabs/DE_Tsukuyomi_Champion.prefab) |
+| Raijin · Support profile | Fitted | [DE_Raijin_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Prefabs/DE_Raijin_Champion.prefab) |
+| Susanoo · Support profile | Fitted | [DE_Susanoo_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Prefabs/DE_Susanoo_Champion.prefab) |
+| Amaterasu · Support profile | Fitted | [DE_Amaterasu_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Prefabs/DE_Amaterasu_Champion.prefab) |
+| Inti · Support profile | Fitted | [DE_Inti_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Prefabs/DE_Inti_Champion.prefab) |
+| Viracocha · Support profile | Fitted | [DE_Viracocha_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Prefabs/DE_Viracocha_Champion.prefab) |
+| Supay · Support profile | Fitted | [DE_Supay_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Prefabs/DE_Supay_Champion.prefab) |
+| Pachamama · Support profile | Fitted | [DE_Pachamama_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Prefabs/DE_Pachamama_Champion.prefab) |
+| Harpy · Support profile | Fitted | [DE_Harpy_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Prefabs/DE_Harpy_Guardian.prefab) |
+| Cyclops · Support profile | Fitted | [DE_Cyclops_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Prefabs/DE_Cyclops_Guardian.prefab) |
+| Kappa · Support profile | Fitted | [DE_Kappa_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Prefabs/DE_Kappa_Guardian.prefab) |
+| Oni · Support profile | Fitted | [DE_Oni_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Prefabs/DE_Oni_Guardian.prefab) |
+| Condor · Support profile | Fitted | [DE_Condor_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Prefabs/DE_Condor_Guardian.prefab) |
+| Puma · Support profile | Fitted | [DE_Puma_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Prefabs/DE_Puma_Guardian.prefab) |
+| Amaru · Support profile | Fitted | [DE_Amaru_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Prefabs/DE_Amaru_Guardian.prefab) |
+| Scarab · Support profile | Fitted | [DE_Scarab_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Prefabs/DE_Scarab_Guardian.prefab) |
+| Sphinx · Support profile | Fitted | [DE_Sphinx_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Prefabs/DE_Sphinx_Guardian.prefab) |
+| Practice · Contact | (160.00, 7.82, 160.00) / 8005 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Contact.txt](../../art/evidence/Practice/Contact.txt) |

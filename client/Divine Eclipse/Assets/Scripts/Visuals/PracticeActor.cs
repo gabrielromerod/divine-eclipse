@@ -13,6 +13,7 @@ namespace DivineEclipse.Visuals
         readonly Fighter unit;
         readonly Animator animator;
         readonly GameObject model;
+        readonly PoseFooting support;
         readonly int idle,run,react,death;
         readonly int[] actions=new int[4];
         readonly float height;
@@ -26,12 +27,14 @@ namespace DivineEclipse.Visuals
         public Transform Body=>model.transform;
         public bool Visible=>model.activeSelf;
 
-        public PracticeActor(Fighter fighter,PracticeCatalog catalog,Transform parent)
+        public PracticeActor(Fighter fighter,PracticeCatalog catalog,Transform parent,PoseFooting.SurfaceTiles tiles=null)
         {
             unit=fighter;
             model=Object.Instantiate(unit.Hero?catalog.Champion(unit.Name).prefab:catalog.Creature(unit.Name),parent);
             model.name=$"DE_{unit.Name}_{unit.Id}";
             animator=model.GetComponentInChildren<Animator>();
+            support=model.GetComponent<PoseFooting>();
+            if(support)support.tiles=tiles;
             animator.applyRootMotion=false;
             animator.keepAnimatorStateOnDisable=true;
             // Only the shared session can emit a release. Imported preview events otherwise duplicate the FX.
@@ -114,11 +117,16 @@ namespace DivineEclipse.Visuals
             float k=snap || (Body.position-at).sqrMagnitude>1?1:1-Mathf.Exp(-39*dt);
             Body.SetPositionAndRotation(Vector3.Lerp(Body.position,at,k),
                 Quaternion.Slerp(Body.rotation,heading,snap?1:1-Mathf.Exp(-25*dt)));
+            if(support)support.Advance(unit.moving,game.Clock.Now<holdUntil||unit.Busy,!unit.Alive,snap,dt);
             if(!unit.Alive)return;
             if(pose==0 && unit.Busy)Animate(actions[unit.slot]);
             if(game.Clock.Now<holdUntil || unit.Busy)return;
             Animate(unit.moving?run:idle);
             animator.speed=unit.moving && unit.Hero?unit.Speed/unit.Stats.speed:1;
+        }
+        public void FitPose()
+        {
+            if(Visible && support)support.Fit();
         }
         void Tag(VisualElement parent)
         {

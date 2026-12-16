@@ -12,6 +12,7 @@ namespace DivineEclipse.Visuals
     public sealed class PracticeView : MonoBehaviour
     {
         public ArenaWorld world;
+        public PoseFooting.SurfaceTiles floorTiles;
         public PracticeHud hud;
         public Camera lens;
         public Renderer templeRoof;
@@ -83,7 +84,7 @@ namespace DivineEclipse.Visuals
             stage.SetParent(transform,false);
             actors=new PracticeActor[Session.Units.Length];
             for(int i=0;i<actors.Length;i++)
-                actors[i]=new PracticeActor(Session.Units[i],hud.catalog,stage);
+                actors[i]=new PracticeActor(Session.Units[i],hud.catalog,stage,floorTiles);
             marks=new PracticeMarks(hud.catalog,stage);
             hud.Select(champion);hud.Population(rivals);hud.Show(Session);
             Present(0,true);
@@ -251,10 +252,18 @@ namespace DivineEclipse.Visuals
                 hud.Show(Session);
             }
         }
+        bool pendingPose;
+        void LateUpdate()
+        {
+            if(!pendingPose || actors==null)return;
+            pendingPose=false;
+            foreach(var actor in actors)actor.FitPose();
+        }
         void Present(float dt,bool snap,bool attacking=false)
         {
             WeatherDisplay();
             foreach(var actor in actors)actor.Sync(Session,dt,snap);
+            pendingPose=true;
             var at=actors[0].Body.position+Vector3.up*.83f;
             float size=Session.Player.ground.high?11.7f:9.2f;
             zoom=Mathf.Lerp(zoom,size,snap?1:1-Mathf.Exp(-5*dt));
