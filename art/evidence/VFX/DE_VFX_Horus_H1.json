@@ -1,0 +1,16 @@
+{
+    "god": "Horus",
+    "slot": "H1",
+    "ability": "Protective Wings",
+    "shape": "Guard",
+    "meters": 1.0499999523162842,
+    "footprintM": 1.0499999523162842,
+    "warning": 0.3799999952316284,
+    "peakScreenLayers": 0.036376953125,
+    "peakCoveredLayers": 2.8113207817077637,
+    "peakParticles": 15,
+    "cap": 16,
+    "peakOverdraw": 9,
+    "peakVisibleLayers": 7,
+    "samples": 30
+}

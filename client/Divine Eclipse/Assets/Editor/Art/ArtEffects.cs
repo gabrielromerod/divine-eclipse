@@ -118,6 +118,8 @@ namespace DivineEclipse.Art
             {
                 Material Part(string n)=>Stamp($"{Root}/VFX/{x.realm}/Marks",$"DE_{x.realm}_{n}",cache);
                 var seal=Stamp(x.Folder,$"DE_{x.god}_{x.slot}_Seal",cache);
+                string motif=$"DE_{x.god}_Field";
+                var field=File.Exists($"{x.Folder}/{motif}.png")?Stamp(x.Folder,motif,cache):Part("Burst");
                 float reach=x.meters,t=x.warning;
                 int i=x.Index;
                 int signature=1+x.god.Select(c=>(int)c).Sum()%7;
@@ -129,24 +131,27 @@ namespace DivineEclipse.Art
                 var dir=i%2==0?1:-1;
                 if(x.Trace)
                 {
-                    float width=x.shape=="Sweep"?1.95f:2.10f+1.3f*i;
-                    Burst(owner,"Reach",Part("Path"),Vector3.forward*(reach*.5f)+Vector3.up*.045f,hot,0,t+.09f,width,reach);
+                    float width=x.shape=="Sweep"?3.1f:2.10f+1.3f*i;
+                    Burst(owner,"Reach",Part(x.shape=="Sweep"?"Sweep":"Path"),Vector3.forward*(reach*.5f)+Vector3.up*.045f,hot,0,t+.09f,width,reach);
                     Burst(owner,"Destination",circle,at,warm,0,t+.15f,size,size,spin:dir*.77f);
-                    // A moving spark crosses the trace while the destination is still visible.
+                    if(x.shape!="Sweep")
+                    {
+                    // A moving spark crosses a ranged trace while the destination is still visible.
                     var bolt=Burst(owner,"Travel",Part("Spark"),Vector3.up*.38f,pale,0,t,.35f,.8f,
                         floor:false,spin:dir*3);
                     var velocity=bolt.velocityOverLifetime;velocity.enabled=true;
                     velocity.space=ParticleSystemSimulationSpace.Local;
                     velocity.z=reach/t;
+                    }
                 }
                 else
                 {
                     Burst(owner,"Boundary",circle,at,hot,0,t+.24f,size,size,spin:dir*.38f);
-                    Burst(owner,"Charge",Part("Burst"),at,warm,0,t,size*.97f,size*.97f,spin:dir*1.1f,expansion:.84f);
+                    Burst(owner,"Charge",field,at,warm,0,t,size*.97f,size*.97f,spin:dir*1.1f,expansion:.84f);
                 }
                 float sign=x.Trace?size*.81f:Mathf.Min(size*.57f,3.35f);
                 Burst(owner,"Emblem",seal,at+Vector3.up*.17f,pale,0,t+.35f,sign,sign,floor:false,expansion:.36f);
-                Burst(owner,"Impact",Part("Burst"),at,hot,t,.36f,size,size,angle:signature*14,spin:dir*1.35f,expansion:.74f);
+                Burst(owner,"Impact",field,at,hot,t,.36f,size,size,angle:signature*14,spin:dir*1.35f,expansion:.74f);
                 Burst(owner,"Flare",Part("Halo"),at+Vector3.up*.3f,warm,t,.31f,size*.74f,size*.74f,floor:false);
                 Burst(owner,"Fragments",Part("Spark"),at,warm,t,.49f,.126f+i*.053f,.31f+.092f*i,
                     count:5+i*3+signature%3,speed:Mathf.Min(7.8f,size*1.38f),floor:false,spin:dir*4,scatter:sign*.24f);

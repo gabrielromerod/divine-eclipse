@@ -1,0 +1,16 @@
+{
+    "god": "Raijin",
+    "slot": "H1",
+    "ability": "Resonant Drum",
+    "shape": "Area",
+    "meters": 3.0,
+    "footprintM": 2.999999761581421,
+    "warning": 0.3799999952316284,
+    "peakScreenLayers": 0.2562103271484375,
+    "peakCoveredLayers": 2.4222445487976074,
+    "peakParticles": 13,
+    "cap": 14,
+    "peakOverdraw": 6,
+    "peakVisibleLayers": 5,
+    "samples": 30
+}

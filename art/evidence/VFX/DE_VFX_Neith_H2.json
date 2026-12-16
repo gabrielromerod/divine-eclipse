@@ -1,0 +1,16 @@
+{
+    "god": "Neith",
+    "slot": "H2",
+    "ability": "Precision Shot",
+    "shape": "Line",
+    "meters": 12.0,
+    "footprintM": 12.0,
+    "warning": 0.44999998807907104,
+    "peakScreenLayers": 0.2061004638671875,
+    "peakCoveredLayers": 2.8172805309295654,
+    "peakParticles": 17,
+    "cap": 18,
+    "peakOverdraw": 12,
+    "peakVisibleLayers": 10,
+    "samples": 32
+}

@@ -102,3 +102,21 @@ def sequence(g,sc,rig,clips,names):
             background(p,CHAMPS[g]);files.append(p)
         sheet(files,8,out/(name+'.png'))
         mark(g+' · '+name,'Rendered',out/(name+'.png'))
+
+def proof_grid(files,columns,file,factor=4):
+    # Use integer box filters to keep single-pixel borders visible on a small review sheet.
+    rows=[]
+    for start in range(0,len(files),columns):
+        cells=[]
+        for source in files[start:start+columns]:
+            a=read(source)[:,:,:3];h,w,c=a.shape
+            cells.append(a.reshape(h//factor,factor,w//factor,factor,3).mean(axis=(1,3)).astype('uint8'))
+        rows.append(np.hstack(cells))
+    png(file,np.vstack(rows))
+def fx_proofs():
+    for realm in list(PALS)[:4]:
+        files=[OUT/'VFX'/realm/g/f'{s}_{phase}.png' for g,(r,role) in ROSTER.items() if r==realm
+               for s in SLOTS for phase in ('Warning','Impact')]
+        target=OUT/'VFX'/f'{realm}.png'
+        proof_grid(files,8,target)
+        mark(f'{realm} · FX review','Captured',target)

@@ -1,0 +1,16 @@
+{
+    "god": "Horus",
+    "slot": "H2",
+    "ability": "Falcon’s Descent",
+    "shape": "Area",
+    "meters": 3.0,
+    "footprintM": 2.999999761581421,
+    "warning": 0.44999998807907104,
+    "peakScreenLayers": 0.2587738037109375,
+    "peakCoveredLayers": 2.4528493881225586,
+    "peakParticles": 17,
+    "cap": 18,
+    "peakOverdraw": 7,
+    "peakVisibleLayers": 6,
+    "samples": 32
+}

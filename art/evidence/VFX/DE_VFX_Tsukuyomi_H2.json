@@ -1,0 +1,16 @@
+{
+    "god": "Tsukuyomi",
+    "slot": "H2",
+    "ability": "Lunar Eclipse",
+    "shape": "Area",
+    "meters": 3.0,
+    "footprintM": 2.999999761581421,
+    "warning": 0.44999998807907104,
+    "peakScreenLayers": 0.25836181640625,
+    "peakCoveredLayers": 2.448944091796875,
+    "peakParticles": 16,
+    "cap": 17,
+    "peakOverdraw": 7,
+    "peakVisibleLayers": 6,
+    "samples": 32
+}

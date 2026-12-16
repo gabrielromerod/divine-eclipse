@@ -1,0 +1,16 @@
+{
+    "god": "Athena",
+    "slot": "Basic",
+    "ability": "Spear of Wisdom",
+    "shape": "Line",
+    "meters": 7.0,
+    "footprintM": 7.0,
+    "warning": 0.1899999976158142,
+    "peakScreenLayers": 0.0636444091796875,
+    "peakCoveredLayers": 2.924471378326416,
+    "peakParticles": 10,
+    "cap": 11,
+    "peakOverdraw": 7,
+    "peakVisibleLayers": 6,
+    "samples": 24
+}

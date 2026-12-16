@@ -1,0 +1,16 @@
+{
+    "god": "Anubis",
+    "slot": "H2",
+    "ability": "Spirit Drain",
+    "shape": "Line",
+    "meters": 12.0,
+    "footprintM": 12.0,
+    "warning": 0.44999998807907104,
+    "peakScreenLayers": 0.2063751220703125,
+    "peakCoveredLayers": 2.822058916091919,
+    "peakParticles": 18,
+    "cap": 19,
+    "peakOverdraw": 12,
+    "peakVisibleLayers": 10,
+    "samples": 32
+}

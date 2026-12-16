@@ -1,0 +1,16 @@
+{
+    "god": "Ares",
+    "slot": "Ultimate",
+    "ability": "Spartan Fury",
+    "shape": "Ultimate",
+    "meters": 5.0,
+    "footprintM": 5.0,
+    "warning": 0.6399999856948853,
+    "peakScreenLayers": 0.7519683837890625,
+    "peakCoveredLayers": 2.5547432899475098,
+    "peakParticles": 20,
+    "cap": 21,
+    "peakOverdraw": 8,
+    "peakVisibleLayers": 6,
+    "samples": 38
+}

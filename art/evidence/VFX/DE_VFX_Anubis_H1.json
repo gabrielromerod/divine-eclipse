@@ -1,0 +1,16 @@
+{
+    "god": "Anubis",
+    "slot": "H1",
+    "ability": "Seal of the Underworld",
+    "shape": "Area",
+    "meters": 3.0,
+    "footprintM": 2.999999761581421,
+    "warning": 0.3799999952316284,
+    "peakScreenLayers": 0.2564849853515625,
+    "peakCoveredLayers": 2.4318575859069824,
+    "peakParticles": 14,
+    "cap": 15,
+    "peakOverdraw": 6,
+    "peakVisibleLayers": 5,
+    "samples": 30
+}

@@ -1,0 +1,16 @@
+{
+    "god": "Neith",
+    "slot": "Ultimate",
+    "ability": "Threads of Fate",
+    "shape": "Ultimate",
+    "meters": 5.0,
+    "footprintM": 5.0,
+    "warning": 0.6399999856948853,
+    "peakScreenLayers": 0.7519989013671875,
+    "peakCoveredLayers": 2.5665555000305176,
+    "peakParticles": 20,
+    "cap": 21,
+    "peakOverdraw": 8,
+    "peakVisibleLayers": 6,
+    "samples": 38
+}

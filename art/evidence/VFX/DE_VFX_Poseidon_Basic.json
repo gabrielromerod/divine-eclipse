@@ -1,0 +1,16 @@
+{
+    "god": "Poseidon",
+    "slot": "Basic",
+    "ability": "Trident Strike",
+    "shape": "Sweep",
+    "meters": 2.5,
+    "footprintM": 2.5,
+    "warning": 0.1899999976158142,
+    "peakScreenLayers": 0.0422821044921875,
+    "peakCoveredLayers": 2.7117116451263428,
+    "peakParticles": 11,
+    "cap": 11,
+    "peakOverdraw": 8,
+    "peakVisibleLayers": 7,
+    "samples": 24
+}

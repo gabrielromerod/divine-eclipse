@@ -1,0 +1,16 @@
+{
+    "god": "Viracocha",
+    "slot": "Ultimate",
+    "ability": "Genesis of the World",
+    "shape": "Ultimate",
+    "meters": 5.0,
+    "footprintM": 5.0,
+    "warning": 0.6399999856948853,
+    "peakScreenLayers": 0.7513885498046875,
+    "peakCoveredLayers": 2.5445947647094727,
+    "peakParticles": 19,
+    "cap": 20,
+    "peakOverdraw": 8,
+    "peakVisibleLayers": 6,
+    "samples": 38
+}

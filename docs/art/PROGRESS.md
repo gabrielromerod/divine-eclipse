@@ -107,30 +107,30 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Zeus · H2 · Icon | Sprite 256 px | [DE_Icon_Zeus_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_H2.png) |
 | Zeus · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Greek/Zeus/Ultimate_Warning.png) |
 | Zeus · Ultimate · Icon | Sprite 256 px | [DE_Icon_Zeus_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_Ultimate.png) |
-| Poseidón · Basic · VFX | Queued | Pending |
-| Poseidón · Basic · Icon | Queued | Pending |
-| Poseidón · H1 · VFX | Queued | Pending |
-| Poseidón · H1 · Icon | Queued | Pending |
-| Poseidón · H2 · VFX | Queued | Pending |
-| Poseidón · H2 · Icon | Queued | Pending |
-| Poseidón · Ultimate · VFX | Queued | Pending |
-| Poseidón · Ultimate · Icon | Queued | Pending |
-| Ares · Basic · VFX | Queued | Pending |
+| Poseidon · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Poseidon/Basic_Warning.png) |
+| Poseidon · Basic · Icon | Queued | Pending |
+| Poseidon · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Poseidon/H1_Warning.png) |
+| Poseidon · H1 · Icon | Queued | Pending |
+| Poseidon · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Greek/Poseidon/H2_Warning.png) |
+| Poseidon · H2 · Icon | Queued | Pending |
+| Poseidon · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Greek/Poseidon/Ultimate_Warning.png) |
+| Poseidon · Ultimate · Icon | Queued | Pending |
+| Ares · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Ares/Basic_Warning.png) |
 | Ares · Basic · Icon | Queued | Pending |
-| Ares · H1 · VFX | Queued | Pending |
+| Ares · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Ares/H1_Warning.png) |
 | Ares · H1 · Icon | Queued | Pending |
-| Ares · H2 · VFX | Queued | Pending |
+| Ares · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Greek/Ares/H2_Warning.png) |
 | Ares · H2 · Icon | Queued | Pending |
-| Ares · Ultimate · VFX | Queued | Pending |
+| Ares · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Greek/Ares/Ultimate_Warning.png) |
 | Ares · Ultimate · Icon | Queued | Pending |
-| Atenea · Basic · VFX | Queued | Pending |
-| Atenea · Basic · Icon | Queued | Pending |
-| Atenea · H1 · VFX | Queued | Pending |
-| Atenea · H1 · Icon | Queued | Pending |
-| Atenea · H2 · VFX | Queued | Pending |
-| Atenea · H2 · Icon | Queued | Pending |
-| Atenea · Ultimate · VFX | Queued | Pending |
-| Atenea · Ultimate · Icon | Queued | Pending |
+| Athena · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Athena/Basic_Warning.png) |
+| Athena · Basic · Icon | Queued | Pending |
+| Athena · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Athena/H1_Warning.png) |
+| Athena · H1 · Icon | Queued | Pending |
+| Athena · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Greek/Athena/H2_Warning.png) |
+| Athena · H2 · Icon | Queued | Pending |
+| Athena · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Greek/Athena/Ultimate_Warning.png) |
+| Athena · Ultimate · Icon | Queued | Pending |
 | Ra · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Egyptian/Ra/Basic_Warning.png) |
 | Ra · Basic · Icon | Sprite 256 px | [DE_Icon_Ra_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ra_Basic.png) |
 | Ra · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Egyptian/Ra/H1_Warning.png) |
@@ -139,53 +139,53 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Ra · H2 · Icon | Sprite 256 px | [DE_Icon_Ra_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ra_H2.png) |
 | Ra · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Egyptian/Ra/Ultimate_Warning.png) |
 | Ra · Ultimate · Icon | Sprite 256 px | [DE_Icon_Ra_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ra_Ultimate.png) |
-| Horus · Basic · VFX | Queued | Pending |
+| Horus · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Egyptian/Horus/Basic_Warning.png) |
 | Horus · Basic · Icon | Queued | Pending |
-| Horus · H1 · VFX | Queued | Pending |
+| Horus · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Egyptian/Horus/H1_Warning.png) |
 | Horus · H1 · Icon | Queued | Pending |
-| Horus · H2 · VFX | Queued | Pending |
+| Horus · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Egyptian/Horus/H2_Warning.png) |
 | Horus · H2 · Icon | Queued | Pending |
-| Horus · Ultimate · VFX | Queued | Pending |
+| Horus · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Egyptian/Horus/Ultimate_Warning.png) |
 | Horus · Ultimate · Icon | Queued | Pending |
-| Neith · Basic · VFX | Queued | Pending |
+| Neith · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Egyptian/Neith/Basic_Warning.png) |
 | Neith · Basic · Icon | Queued | Pending |
-| Neith · H1 · VFX | Queued | Pending |
+| Neith · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Egyptian/Neith/H1_Warning.png) |
 | Neith · H1 · Icon | Queued | Pending |
-| Neith · H2 · VFX | Queued | Pending |
+| Neith · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Egyptian/Neith/H2_Warning.png) |
 | Neith · H2 · Icon | Queued | Pending |
-| Neith · Ultimate · VFX | Queued | Pending |
+| Neith · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Egyptian/Neith/Ultimate_Warning.png) |
 | Neith · Ultimate · Icon | Queued | Pending |
-| Anubis · Basic · VFX | Queued | Pending |
+| Anubis · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Egyptian/Anubis/Basic_Warning.png) |
 | Anubis · Basic · Icon | Queued | Pending |
-| Anubis · H1 · VFX | Queued | Pending |
+| Anubis · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Egyptian/Anubis/H1_Warning.png) |
 | Anubis · H1 · Icon | Queued | Pending |
-| Anubis · H2 · VFX | Queued | Pending |
+| Anubis · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Egyptian/Anubis/H2_Warning.png) |
 | Anubis · H2 · Icon | Queued | Pending |
-| Anubis · Ultimate · VFX | Queued | Pending |
+| Anubis · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Egyptian/Anubis/Ultimate_Warning.png) |
 | Anubis · Ultimate · Icon | Queued | Pending |
-| Tsukuyomi · Basic · VFX | Queued | Pending |
+| Tsukuyomi · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Japanese/Tsukuyomi/Basic_Warning.png) |
 | Tsukuyomi · Basic · Icon | Queued | Pending |
-| Tsukuyomi · H1 · VFX | Queued | Pending |
+| Tsukuyomi · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Japanese/Tsukuyomi/H1_Warning.png) |
 | Tsukuyomi · H1 · Icon | Queued | Pending |
-| Tsukuyomi · H2 · VFX | Queued | Pending |
+| Tsukuyomi · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Japanese/Tsukuyomi/H2_Warning.png) |
 | Tsukuyomi · H2 · Icon | Queued | Pending |
-| Tsukuyomi · Ultimate · VFX | Queued | Pending |
+| Tsukuyomi · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Japanese/Tsukuyomi/Ultimate_Warning.png) |
 | Tsukuyomi · Ultimate · Icon | Queued | Pending |
-| Raijin · Basic · VFX | Queued | Pending |
+| Raijin · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Japanese/Raijin/Basic_Warning.png) |
 | Raijin · Basic · Icon | Queued | Pending |
-| Raijin · H1 · VFX | Queued | Pending |
+| Raijin · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Japanese/Raijin/H1_Warning.png) |
 | Raijin · H1 · Icon | Queued | Pending |
-| Raijin · H2 · VFX | Queued | Pending |
+| Raijin · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Japanese/Raijin/H2_Warning.png) |
 | Raijin · H2 · Icon | Queued | Pending |
-| Raijin · Ultimate · VFX | Queued | Pending |
+| Raijin · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Japanese/Raijin/Ultimate_Warning.png) |
 | Raijin · Ultimate · Icon | Queued | Pending |
-| Susanoo · Basic · VFX | Queued | Pending |
+| Susanoo · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Japanese/Susanoo/Basic_Warning.png) |
 | Susanoo · Basic · Icon | Queued | Pending |
-| Susanoo · H1 · VFX | Queued | Pending |
+| Susanoo · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Japanese/Susanoo/H1_Warning.png) |
 | Susanoo · H1 · Icon | Queued | Pending |
-| Susanoo · H2 · VFX | Queued | Pending |
+| Susanoo · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Japanese/Susanoo/H2_Warning.png) |
 | Susanoo · H2 · Icon | Queued | Pending |
-| Susanoo · Ultimate · VFX | Queued | Pending |
+| Susanoo · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Japanese/Susanoo/Ultimate_Warning.png) |
 | Susanoo · Ultimate · Icon | Queued | Pending |
 | Amaterasu · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Japanese/Amaterasu/Basic_Warning.png) |
 | Amaterasu · Basic · Icon | Sprite 256 px | [DE_Icon_Amaterasu_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Amaterasu_Basic.png) |
@@ -203,29 +203,29 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Inti · H2 · Icon | Sprite 256 px | [DE_Icon_Inti_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Inti_H2.png) |
 | Inti · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Inca/Inti/Ultimate_Warning.png) |
 | Inti · Ultimate · Icon | Sprite 256 px | [DE_Icon_Inti_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Inti_Ultimate.png) |
-| Viracocha · Basic · VFX | Queued | Pending |
+| Viracocha · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Inca/Viracocha/Basic_Warning.png) |
 | Viracocha · Basic · Icon | Queued | Pending |
-| Viracocha · H1 · VFX | Queued | Pending |
+| Viracocha · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Inca/Viracocha/H1_Warning.png) |
 | Viracocha · H1 · Icon | Queued | Pending |
-| Viracocha · H2 · VFX | Queued | Pending |
+| Viracocha · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Inca/Viracocha/H2_Warning.png) |
 | Viracocha · H2 · Icon | Queued | Pending |
-| Viracocha · Ultimate · VFX | Queued | Pending |
+| Viracocha · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Inca/Viracocha/Ultimate_Warning.png) |
 | Viracocha · Ultimate · Icon | Queued | Pending |
-| Supay · Basic · VFX | Queued | Pending |
+| Supay · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Inca/Supay/Basic_Warning.png) |
 | Supay · Basic · Icon | Queued | Pending |
-| Supay · H1 · VFX | Queued | Pending |
+| Supay · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Inca/Supay/H1_Warning.png) |
 | Supay · H1 · Icon | Queued | Pending |
-| Supay · H2 · VFX | Queued | Pending |
+| Supay · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Inca/Supay/H2_Warning.png) |
 | Supay · H2 · Icon | Queued | Pending |
-| Supay · Ultimate · VFX | Queued | Pending |
+| Supay · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Inca/Supay/Ultimate_Warning.png) |
 | Supay · Ultimate · Icon | Queued | Pending |
-| Pachamama · Basic · VFX | Queued | Pending |
+| Pachamama · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Inca/Pachamama/Basic_Warning.png) |
 | Pachamama · Basic · Icon | Queued | Pending |
-| Pachamama · H1 · VFX | Queued | Pending |
+| Pachamama · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Inca/Pachamama/H1_Warning.png) |
 | Pachamama · H1 · Icon | Queued | Pending |
-| Pachamama · H2 · VFX | Queued | Pending |
+| Pachamama · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Inca/Pachamama/H2_Warning.png) |
 | Pachamama · H2 · Icon | Queued | Pending |
-| Pachamama · Ultimate · VFX | Queued | Pending |
+| Pachamama · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Inca/Pachamama/Ultimate_Warning.png) |
 | Pachamama · Ultimate · Icon | Queued | Pending |
 | DE_Zeus_Weave | Generated | [DE_Zeus_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Materials/DE_Zeus_Weave.mat) |
 | DE_Zeus_Inlay | Generated | [DE_Zeus_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Materials/DE_Zeus_Inlay.mat) |
@@ -437,3 +437,135 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | DE_Inca_Landslide · Prefab | Built | [DE_Inca_Landslide.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Landslide.prefab) |
 | DE_Inca_Terrace · Prefab | Built | [DE_Inca_Terrace.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Terrace.prefab) |
 | DE_Inca_Ramp · Prefab | Built | [DE_Inca_Ramp.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ramp.prefab) |
+| DE_Greek_Sweep | Generated | [DE_Greek_Sweep.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Sweep.png) |
+| DE_Poseidon_Basic_Seal | Generated | [DE_Poseidon_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Poseidon/DE_Poseidon_Basic_Seal.png) |
+| DE_Poseidon_H1_Seal | Generated | [DE_Poseidon_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Poseidon/DE_Poseidon_H1_Seal.png) |
+| DE_Poseidon_H2_Seal | Generated | [DE_Poseidon_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Poseidon/DE_Poseidon_H2_Seal.png) |
+| DE_Poseidon_Ultimate_Seal | Generated | [DE_Poseidon_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Poseidon/DE_Poseidon_Ultimate_Seal.png) |
+| DE_Ares_Basic_Seal | Generated | [DE_Ares_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Ares/DE_Ares_Basic_Seal.png) |
+| DE_Ares_H1_Seal | Generated | [DE_Ares_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Ares/DE_Ares_H1_Seal.png) |
+| DE_Ares_H2_Seal | Generated | [DE_Ares_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Ares/DE_Ares_H2_Seal.png) |
+| DE_Ares_Ultimate_Seal | Generated | [DE_Ares_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Ares/DE_Ares_Ultimate_Seal.png) |
+| DE_Athena_Basic_Seal | Generated | [DE_Athena_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Athena/DE_Athena_Basic_Seal.png) |
+| DE_Athena_H1_Seal | Generated | [DE_Athena_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Athena/DE_Athena_H1_Seal.png) |
+| DE_Athena_H2_Seal | Generated | [DE_Athena_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Athena/DE_Athena_H2_Seal.png) |
+| DE_Athena_Ultimate_Seal | Generated | [DE_Athena_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Athena/DE_Athena_Ultimate_Seal.png) |
+| DE_Egyptian_Sweep | Generated | [DE_Egyptian_Sweep.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Sweep.png) |
+| DE_Horus_Basic_Seal | Generated | [DE_Horus_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Horus/DE_Horus_Basic_Seal.png) |
+| DE_Horus_H1_Seal | Generated | [DE_Horus_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Horus/DE_Horus_H1_Seal.png) |
+| DE_Horus_H2_Seal | Generated | [DE_Horus_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Horus/DE_Horus_H2_Seal.png) |
+| DE_Horus_Ultimate_Seal | Generated | [DE_Horus_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Horus/DE_Horus_Ultimate_Seal.png) |
+| DE_Neith_Basic_Seal | Generated | [DE_Neith_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Neith/DE_Neith_Basic_Seal.png) |
+| DE_Neith_H1_Seal | Generated | [DE_Neith_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Neith/DE_Neith_H1_Seal.png) |
+| DE_Neith_H2_Seal | Generated | [DE_Neith_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Neith/DE_Neith_H2_Seal.png) |
+| DE_Neith_Ultimate_Seal | Generated | [DE_Neith_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Neith/DE_Neith_Ultimate_Seal.png) |
+| DE_Anubis_Basic_Seal | Generated | [DE_Anubis_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Anubis/DE_Anubis_Basic_Seal.png) |
+| DE_Anubis_H1_Seal | Generated | [DE_Anubis_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Anubis/DE_Anubis_H1_Seal.png) |
+| DE_Anubis_H2_Seal | Generated | [DE_Anubis_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Anubis/DE_Anubis_H2_Seal.png) |
+| DE_Anubis_Ultimate_Seal | Generated | [DE_Anubis_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Anubis/DE_Anubis_Ultimate_Seal.png) |
+| DE_Tsukuyomi_Basic_Seal | Generated | [DE_Tsukuyomi_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Tsukuyomi/DE_Tsukuyomi_Basic_Seal.png) |
+| DE_Tsukuyomi_H1_Seal | Generated | [DE_Tsukuyomi_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Tsukuyomi/DE_Tsukuyomi_H1_Seal.png) |
+| DE_Tsukuyomi_H2_Seal | Generated | [DE_Tsukuyomi_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Tsukuyomi/DE_Tsukuyomi_H2_Seal.png) |
+| DE_Tsukuyomi_Ultimate_Seal | Generated | [DE_Tsukuyomi_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Tsukuyomi/DE_Tsukuyomi_Ultimate_Seal.png) |
+| DE_Japanese_Sweep | Generated | [DE_Japanese_Sweep.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Sweep.png) |
+| DE_Raijin_Basic_Seal | Generated | [DE_Raijin_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Raijin/DE_Raijin_Basic_Seal.png) |
+| DE_Raijin_H1_Seal | Generated | [DE_Raijin_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Raijin/DE_Raijin_H1_Seal.png) |
+| DE_Raijin_H2_Seal | Generated | [DE_Raijin_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Raijin/DE_Raijin_H2_Seal.png) |
+| DE_Raijin_Ultimate_Seal | Generated | [DE_Raijin_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Raijin/DE_Raijin_Ultimate_Seal.png) |
+| DE_Susanoo_Basic_Seal | Generated | [DE_Susanoo_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Susanoo/DE_Susanoo_Basic_Seal.png) |
+| DE_Susanoo_H1_Seal | Generated | [DE_Susanoo_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Susanoo/DE_Susanoo_H1_Seal.png) |
+| DE_Susanoo_H2_Seal | Generated | [DE_Susanoo_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Susanoo/DE_Susanoo_H2_Seal.png) |
+| DE_Susanoo_Ultimate_Seal | Generated | [DE_Susanoo_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Susanoo/DE_Susanoo_Ultimate_Seal.png) |
+| DE_Inca_Sweep | Generated | [DE_Inca_Sweep.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Sweep.png) |
+| DE_Viracocha_Basic_Seal | Generated | [DE_Viracocha_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Viracocha/DE_Viracocha_Basic_Seal.png) |
+| DE_Viracocha_H1_Seal | Generated | [DE_Viracocha_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Viracocha/DE_Viracocha_H1_Seal.png) |
+| DE_Viracocha_H2_Seal | Generated | [DE_Viracocha_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Viracocha/DE_Viracocha_H2_Seal.png) |
+| DE_Viracocha_Ultimate_Seal | Generated | [DE_Viracocha_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Viracocha/DE_Viracocha_Ultimate_Seal.png) |
+| DE_Supay_Basic_Seal | Generated | [DE_Supay_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Supay/DE_Supay_Basic_Seal.png) |
+| DE_Supay_H1_Seal | Generated | [DE_Supay_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Supay/DE_Supay_H1_Seal.png) |
+| DE_Supay_H2_Seal | Generated | [DE_Supay_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Supay/DE_Supay_H2_Seal.png) |
+| DE_Supay_Ultimate_Seal | Generated | [DE_Supay_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Supay/DE_Supay_Ultimate_Seal.png) |
+| DE_Pachamama_Basic_Seal | Generated | [DE_Pachamama_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Pachamama/DE_Pachamama_Basic_Seal.png) |
+| DE_Pachamama_H1_Seal | Generated | [DE_Pachamama_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Pachamama/DE_Pachamama_H1_Seal.png) |
+| DE_Pachamama_H2_Seal | Generated | [DE_Pachamama_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Pachamama/DE_Pachamama_H2_Seal.png) |
+| DE_Pachamama_Ultimate_Seal | Generated | [DE_Pachamama_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Pachamama/DE_Pachamama_Ultimate_Seal.png) |
+| DE_Poseidon_Basic_Seal · Material | Generated | [DE_Poseidon_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Poseidon/DE_Poseidon_Basic_Seal.mat) |
+| DE_Greek_Sweep · Material | Generated | [DE_Greek_Sweep.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Sweep.mat) |
+| DE_Poseidon_H1_Seal · Material | Generated | [DE_Poseidon_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Poseidon/DE_Poseidon_H1_Seal.mat) |
+| DE_Poseidon_H2_Seal · Material | Generated | [DE_Poseidon_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Poseidon/DE_Poseidon_H2_Seal.mat) |
+| DE_Poseidon_Ultimate_Seal · Material | Generated | [DE_Poseidon_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Poseidon/DE_Poseidon_Ultimate_Seal.mat) |
+| DE_Ares_Basic_Seal · Material | Generated | [DE_Ares_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Ares/DE_Ares_Basic_Seal.mat) |
+| DE_Ares_H1_Seal · Material | Generated | [DE_Ares_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Ares/DE_Ares_H1_Seal.mat) |
+| DE_Ares_H2_Seal · Material | Generated | [DE_Ares_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Ares/DE_Ares_H2_Seal.mat) |
+| DE_Ares_Ultimate_Seal · Material | Generated | [DE_Ares_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Ares/DE_Ares_Ultimate_Seal.mat) |
+| DE_Athena_Basic_Seal · Material | Generated | [DE_Athena_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Athena/DE_Athena_Basic_Seal.mat) |
+| DE_Athena_H1_Seal · Material | Generated | [DE_Athena_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Athena/DE_Athena_H1_Seal.mat) |
+| DE_Athena_H2_Seal · Material | Generated | [DE_Athena_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Athena/DE_Athena_H2_Seal.mat) |
+| DE_Athena_Ultimate_Seal · Material | Generated | [DE_Athena_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Athena/DE_Athena_Ultimate_Seal.mat) |
+| DE_Horus_Basic_Seal · Material | Generated | [DE_Horus_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Horus/DE_Horus_Basic_Seal.mat) |
+| DE_Egyptian_Sweep · Material | Generated | [DE_Egyptian_Sweep.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Sweep.mat) |
+| DE_Horus_H1_Seal · Material | Generated | [DE_Horus_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Horus/DE_Horus_H1_Seal.mat) |
+| DE_Horus_H2_Seal · Material | Generated | [DE_Horus_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Horus/DE_Horus_H2_Seal.mat) |
+| DE_Horus_Ultimate_Seal · Material | Generated | [DE_Horus_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Horus/DE_Horus_Ultimate_Seal.mat) |
+| DE_Neith_Basic_Seal · Material | Generated | [DE_Neith_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Neith/DE_Neith_Basic_Seal.mat) |
+| DE_Neith_H1_Seal · Material | Generated | [DE_Neith_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Neith/DE_Neith_H1_Seal.mat) |
+| DE_Neith_H2_Seal · Material | Generated | [DE_Neith_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Neith/DE_Neith_H2_Seal.mat) |
+| DE_Neith_Ultimate_Seal · Material | Generated | [DE_Neith_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Neith/DE_Neith_Ultimate_Seal.mat) |
+| DE_Anubis_Basic_Seal · Material | Generated | [DE_Anubis_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Anubis/DE_Anubis_Basic_Seal.mat) |
+| DE_Anubis_H1_Seal · Material | Generated | [DE_Anubis_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Anubis/DE_Anubis_H1_Seal.mat) |
+| DE_Anubis_H2_Seal · Material | Generated | [DE_Anubis_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Anubis/DE_Anubis_H2_Seal.mat) |
+| DE_Anubis_Ultimate_Seal · Material | Generated | [DE_Anubis_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Anubis/DE_Anubis_Ultimate_Seal.mat) |
+| DE_Tsukuyomi_Basic_Seal · Material | Generated | [DE_Tsukuyomi_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Tsukuyomi/DE_Tsukuyomi_Basic_Seal.mat) |
+| DE_Tsukuyomi_H1_Seal · Material | Generated | [DE_Tsukuyomi_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Tsukuyomi/DE_Tsukuyomi_H1_Seal.mat) |
+| DE_Tsukuyomi_H2_Seal · Material | Generated | [DE_Tsukuyomi_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Tsukuyomi/DE_Tsukuyomi_H2_Seal.mat) |
+| DE_Tsukuyomi_Ultimate_Seal · Material | Generated | [DE_Tsukuyomi_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Tsukuyomi/DE_Tsukuyomi_Ultimate_Seal.mat) |
+| DE_Raijin_Basic_Seal · Material | Generated | [DE_Raijin_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Raijin/DE_Raijin_Basic_Seal.mat) |
+| DE_Japanese_Sweep · Material | Generated | [DE_Japanese_Sweep.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Sweep.mat) |
+| DE_Raijin_H1_Seal · Material | Generated | [DE_Raijin_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Raijin/DE_Raijin_H1_Seal.mat) |
+| DE_Raijin_H2_Seal · Material | Generated | [DE_Raijin_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Raijin/DE_Raijin_H2_Seal.mat) |
+| DE_Raijin_Ultimate_Seal · Material | Generated | [DE_Raijin_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Raijin/DE_Raijin_Ultimate_Seal.mat) |
+| DE_Susanoo_Basic_Seal · Material | Generated | [DE_Susanoo_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Susanoo/DE_Susanoo_Basic_Seal.mat) |
+| DE_Susanoo_H1_Seal · Material | Generated | [DE_Susanoo_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Susanoo/DE_Susanoo_H1_Seal.mat) |
+| DE_Susanoo_H2_Seal · Material | Generated | [DE_Susanoo_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Susanoo/DE_Susanoo_H2_Seal.mat) |
+| DE_Susanoo_Ultimate_Seal · Material | Generated | [DE_Susanoo_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Susanoo/DE_Susanoo_Ultimate_Seal.mat) |
+| DE_Viracocha_Basic_Seal · Material | Generated | [DE_Viracocha_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Viracocha/DE_Viracocha_Basic_Seal.mat) |
+| DE_Inca_Sweep · Material | Generated | [DE_Inca_Sweep.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Marks/DE_Inca_Sweep.mat) |
+| DE_Viracocha_H1_Seal · Material | Generated | [DE_Viracocha_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Viracocha/DE_Viracocha_H1_Seal.mat) |
+| DE_Viracocha_H2_Seal · Material | Generated | [DE_Viracocha_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Viracocha/DE_Viracocha_H2_Seal.mat) |
+| DE_Viracocha_Ultimate_Seal · Material | Generated | [DE_Viracocha_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Viracocha/DE_Viracocha_Ultimate_Seal.mat) |
+| DE_Supay_Basic_Seal · Material | Generated | [DE_Supay_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Supay/DE_Supay_Basic_Seal.mat) |
+| DE_Supay_H1_Seal · Material | Generated | [DE_Supay_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Supay/DE_Supay_H1_Seal.mat) |
+| DE_Supay_H2_Seal · Material | Generated | [DE_Supay_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Supay/DE_Supay_H2_Seal.mat) |
+| DE_Supay_Ultimate_Seal · Material | Generated | [DE_Supay_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Supay/DE_Supay_Ultimate_Seal.mat) |
+| DE_Pachamama_Basic_Seal · Material | Generated | [DE_Pachamama_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Pachamama/DE_Pachamama_Basic_Seal.mat) |
+| DE_Pachamama_H1_Seal · Material | Generated | [DE_Pachamama_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Pachamama/DE_Pachamama_H1_Seal.mat) |
+| DE_Pachamama_H2_Seal · Material | Generated | [DE_Pachamama_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Pachamama/DE_Pachamama_H2_Seal.mat) |
+| DE_Pachamama_Ultimate_Seal · Material | Generated | [DE_Pachamama_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Pachamama/DE_Pachamama_Ultimate_Seal.mat) |
+| Greek · FX review | Captured | [Greek.png](../../art/renders/VFX/Greek.png) |
+| Egyptian · FX review | Captured | [Egyptian.png](../../art/renders/VFX/Egyptian.png) |
+| Japanese · FX review | Captured | [Japanese.png](../../art/renders/VFX/Japanese.png) |
+| Inca · FX review | Captured | [Inca.png](../../art/renders/VFX/Inca.png) |
+| DE_Poseidon_Field | Generated | [DE_Poseidon_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Poseidon/DE_Poseidon_Field.png) |
+| DE_Ares_Field | Generated | [DE_Ares_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Ares/DE_Ares_Field.png) |
+| DE_Athena_Field | Generated | [DE_Athena_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Athena/DE_Athena_Field.png) |
+| DE_Horus_Field | Generated | [DE_Horus_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Horus/DE_Horus_Field.png) |
+| DE_Neith_Field | Generated | [DE_Neith_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Neith/DE_Neith_Field.png) |
+| DE_Anubis_Field | Generated | [DE_Anubis_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Anubis/DE_Anubis_Field.png) |
+| DE_Tsukuyomi_Field | Generated | [DE_Tsukuyomi_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Tsukuyomi/DE_Tsukuyomi_Field.png) |
+| DE_Raijin_Field | Generated | [DE_Raijin_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Raijin/DE_Raijin_Field.png) |
+| DE_Susanoo_Field | Generated | [DE_Susanoo_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Susanoo/DE_Susanoo_Field.png) |
+| DE_Viracocha_Field | Generated | [DE_Viracocha_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Viracocha/DE_Viracocha_Field.png) |
+| DE_Supay_Field | Generated | [DE_Supay_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Supay/DE_Supay_Field.png) |
+| DE_Pachamama_Field | Generated | [DE_Pachamama_Field.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Pachamama/DE_Pachamama_Field.png) |
+| DE_Poseidon_Field · Material | Generated | [DE_Poseidon_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Poseidon/DE_Poseidon_Field.mat) |
+| DE_Ares_Field · Material | Generated | [DE_Ares_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Ares/DE_Ares_Field.mat) |
+| DE_Athena_Field · Material | Generated | [DE_Athena_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Athena/DE_Athena_Field.mat) |
+| DE_Horus_Field · Material | Generated | [DE_Horus_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Horus/DE_Horus_Field.mat) |
+| DE_Neith_Field · Material | Generated | [DE_Neith_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Neith/DE_Neith_Field.mat) |
+| DE_Anubis_Field · Material | Generated | [DE_Anubis_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Anubis/DE_Anubis_Field.mat) |
+| DE_Tsukuyomi_Field · Material | Generated | [DE_Tsukuyomi_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Tsukuyomi/DE_Tsukuyomi_Field.mat) |
+| DE_Raijin_Field · Material | Generated | [DE_Raijin_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Raijin/DE_Raijin_Field.mat) |
+| DE_Susanoo_Field · Material | Generated | [DE_Susanoo_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Susanoo/DE_Susanoo_Field.mat) |
+| DE_Viracocha_Field · Material | Generated | [DE_Viracocha_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Viracocha/DE_Viracocha_Field.mat) |
+| DE_Supay_Field · Material | Generated | [DE_Supay_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Supay/DE_Supay_Field.mat) |
+| DE_Pachamama_Field · Material | Generated | [DE_Pachamama_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Pachamama/DE_Pachamama_Field.mat) |

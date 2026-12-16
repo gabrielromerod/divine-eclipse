@@ -24,8 +24,11 @@ LOOPS={'Idle','Run','Channel'}
 def rows(name):
     for line in (ROOT/'docs'/name).read_text().splitlines():
         if line.startswith('| '): yield [s.strip() for s in line.strip('|').split('|')]
-ROSTER={r[1]:(r[0],r[2]) for r in rows('04-pantheons-and-champions.md') if r[0] in PALS}
-NAMES={(g,'Basic' if s=='Basic attack' else s):n for g,s,n,es in rows('glossary.md') if g in ROSTER}
+# Asset IDs follow the English art brief. Preserve the design names in the glossary.
+IDS={'Poseidón':'Poseidon','Atenea':'Athena'}
+def identity(g):return IDS.get(g,g)
+ROSTER={identity(r[1]):(r[0],r[2]) for r in rows('04-pantheons-and-champions.md') if r[0] in PALS}
+NAMES={(identity(g),'Basic' if s=='Basic attack' else s):n for g,s,n,es in rows('glossary.md') if identity(g) in ROSTER}
 assert len(ROSTER)==16 and len(NAMES)==64
 def champ(g): return UNITY/'Characters'/CHAMPS[g]/g
 def vfx(g,s): return UNITY/'VFX'/ROSTER[g][0]/g/f'DE_VFX_{g}_{s}.prefab'

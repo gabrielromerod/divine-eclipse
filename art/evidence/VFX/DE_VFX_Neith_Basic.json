@@ -1,0 +1,16 @@
+{
+    "god": "Neith",
+    "slot": "Basic",
+    "ability": "Divine Arrow",
+    "shape": "Line",
+    "meters": 2.5,
+    "footprintM": 2.5,
+    "warning": 0.1899999976158142,
+    "peakScreenLayers": 0.0349578857421875,
+    "peakCoveredLayers": 2.7439024448394775,
+    "peakParticles": 11,
+    "cap": 12,
+    "peakOverdraw": 7,
+    "peakVisibleLayers": 6,
+    "samples": 24
+}
