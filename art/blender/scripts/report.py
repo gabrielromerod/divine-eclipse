@@ -68,10 +68,14 @@ def manifest():
                links(sorted((ARENA/'Materials').glob(f'DE_{r}_*.mat'))),'Imported'] for r in PALS)),
         table(['Kit part','Role','Triangles','Materials','Model','Prefab','Status'],([p['id'],p['role'],p['triangles'],p['materials'],
             link(ARENA/'Models'/(p['id']+'.fbx')),link(ARENA/'Prefabs'/(p['id']+'.prefab')),'Built'] for p in KIT))]
+    parts+=['### Regional dressing',
+         'Grove is an olive with exposed roots in Olympus, a cherry tree in the east, a palm in the west and ichu on a rock bank in the south. Terrain groups carry rocks or dunes. Each region has matching edging, ruins and sanctuary details. The Japanese gate and lintel use the torii silhouette.',
+         table(['Region','Overhead','Isometric','Altar','Sanctuary','Dressing'],([r]+[link(OUT/'Arena'/(r+shot+'.png'),shot) for shot in ['TopDown','Isometric','Altar','Sanctuary','Garden']] for r in list(PALS)[:4])),
+         f"Central sanctuary · {link(OUT/'Arena/EclipseTopDown.png','Overhead')} · {link(OUT/'Arena/EclipseIsometric.png','Isometric')}"]
     nav=data(evidence('NavMeshOpen'))
     checklist=[]
     for p in nav['points']:
-        if p['kind'] in ('Grove','Terrain','Spire','Seat'):continue
+        if p['kind'] in ('Grove','Terrain','Spire','Seat','Verge','Bamboo','StoneWall','Pine','Laurel','Ruin','Obelisk'):continue
         purpose={'Gold10G':'Unsecured 10 G','DroppedGold':'Unsecured replacement, inactive','Explorer':'Discovery and Explorer',
           'Guardian':'Custodian objective','StartingCache':'One neutral design, contents undefined','LostRelic':'Carry to a sanctuary',
           'Altar':'Altar of Faith · 120 s','Relic':'The Final Eclipse · 20 s',
@@ -134,6 +138,7 @@ def qa():
     lines+=['## Arena',
          f"{link(evidence('Arena'),'Unity measurement')} · {a['width']:.3f} × {a['depth']:.3f} m · {len(KIT)} kit parts · {a['pieces']} instances · {a['triangles']:,} environment triangles. The scene contains {a['altars']} regional altars, {a['regionalSanctuaries']} regional sanctuaries, {a['centralSanctuaries']} central sanctuary, {a['relics']} central relic and {a['accesses']} gates. Four MVP prefabs instantiated.",
          ' · '.join(link(OUT/'Arena'/(k+'.png'),k) for k in ('TopDown','Isometric','Gameplay','Greek','Japanese','Inca','Egyptian')),
+         'See [all overhead, oblique and close views](asset-manifest.md#regional-dressing) and the [map checklist and positions](asset-manifest.md#map-checklist).',
          'A 0.5 m flood fill uses floor raycasts and a capsule to test structure approaches, access points and spawns from the center. This physics test is independent of pathfinding.',
          table(['Configuration','Reachable cells','Missing floor cells','Routes'],([link(OUT/'Arena'/img,k),a[k]['reachable'],a[k]['missingFloor'],len(a[k]['routes'])] for k,img in [('open','PathsOpen.png'),('landslides','PathsBlocked.png')]))]
     op,blocked=[data(evidence('NavMesh'+v)) for v in ('Open','Closed')]

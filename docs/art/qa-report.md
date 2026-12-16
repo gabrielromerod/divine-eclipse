@@ -221,24 +221,26 @@ Common-scale [lineup of sixteen](../../art/renders/Roster/All.png) and [four row
 
 ## Arena
 
-[Unity measurement](../../art/evidence/Arena.json) · 120.000 × 120.000 m · 61 kit parts · 489 instances · 198,342 environment triangles. The scene contains 4 regional altars, 4 regional sanctuaries, 1 central sanctuary, 1 central relic and 8 gates. Four MVP prefabs instantiated.
+[Unity measurement](../../art/evidence/Arena.json) · 120.000 × 120.000 m · 74 kit parts · 557 instances · 278,604 environment triangles. The scene contains 4 regional altars, 4 regional sanctuaries, 1 central sanctuary, 1 central relic and 8 gates. Four MVP prefabs instantiated.
 
 [TopDown](../../art/renders/Arena/TopDown.png) · [Isometric](../../art/renders/Arena/Isometric.png) · [Gameplay](../../art/renders/Arena/Gameplay.png) · [Greek](../../art/renders/Arena/Greek.png) · [Japanese](../../art/renders/Arena/Japanese.png) · [Inca](../../art/renders/Arena/Inca.png) · [Egyptian](../../art/renders/Arena/Egyptian.png)
+
+See [all overhead, oblique and close views](asset-manifest.md#regional-dressing) and the [map checklist and positions](asset-manifest.md#map-checklist).
 
 A 0.5 m flood fill uses floor raycasts and a capsule to test structure approaches, access points and spawns from the center. This physics test is independent of pathfinding.
 
 | Configuration | Reachable cells | Missing floor cells | Routes |
 | --- | --- | --- | --- |
-| [open](../../art/renders/Arena/PathsOpen.png) | 40016 | 0 | 44 |
-| [landslides](../../art/renders/Arena/PathsBlocked.png) | 39848 | 0 | 44 |
+| [open](../../art/renders/Arena/PathsOpen.png) | 41744 | 0 | 44 |
+| [landslides](../../art/renders/Arena/PathsBlocked.png) | 41576 | 0 | 44 |
 
 ### Navigation and sightlines
 
 Unity AI Navigation 2.0.17. DE_Eclipse_Arena uses the Humanoid profile with 0.5 m radius, 2 m height and 0.75 m climb. Its NavMeshSurface collects child colliders at 0.125 m per voxel in tiles of 128 voxels. Two stationary box obstacles carve the terraces. No movement agents or links are needed for the art pass.
 
-Each of four spawns reached the other three and every designated objective and route sample. Tested 220 paths per state in Play Mode. The nearest walkable point must be within 0.24 m horizontally. [Open](../../art/evidence/NavMeshOpen.json) had 2,120 navigation triangles. [Blocked](../../art/evidence/NavMeshClosed.json) had 2,128. 8 routes lengthened by more than 0.1 m. The longest detour added 12.72 m. Reopening restored both terrace centers.
+Each of four spawns reached the other three and every designated objective and route sample. Tested 220 paths per state in Play Mode. The nearest walkable point must be within 0.24 m horizontally. [Open](../../art/evidence/NavMeshOpen.json) had 2,257 navigation triangles. [Blocked](../../art/evidence/NavMeshClosed.json) had 2,265. 8 routes lengthened by more than 0.1 m. The longest detour added 12.72 m. Reopening restored both terrace centers.
 
-[Visibility](../../art/evidence/Sightlines.json) compares 256 px white silhouettes before and after restoring surrounding geometry as black occluders. View angle matches gameplay. Lowest retained area across 19 active pickups, markers and relics was 100.00%. Moving a Gold pickup along its lane and reducing a tree restored the Japanese sightlines. This measures static geometry at rest.
+[Visibility](../../art/evidence/Sightlines.json) compares 256 px white silhouettes before and after restoring surrounding geometry as black occluders. View angle matches gameplay. Lowest retained area across 19 active pickups, markers and relics was 99.99%. Moving a Gold pickup along its lane and reducing a tree restored the Japanese sightlines. This measures static geometry at rest.
 
 ## Effect budgets
 

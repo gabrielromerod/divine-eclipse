@@ -14,7 +14,7 @@
       "id": "DE_Eclipse_Way",
       "realm": "Eclipse",
       "kind": "Way",
-      "triangles": 384,
+      "triangles": 468,
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
@@ -24,7 +24,7 @@
       "id": "DE_Eclipse_Sanctuary",
       "realm": "Eclipse",
       "kind": "Sanctuary",
-      "triangles": 1904,
+      "triangles": 2416,
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
@@ -198,7 +198,7 @@
       "id": "DE_Greek_Way",
       "realm": "Greek",
       "kind": "Way",
-      "triangles": 384,
+      "triangles": 488,
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
@@ -319,7 +319,7 @@
       "id": "DE_Greek_Sanctuary",
       "realm": "Greek",
       "kind": "Sanctuary",
-      "triangles": 2428,
+      "triangles": 4004,
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
@@ -375,25 +375,6 @@
       ]
     },
     {
-      "id": "DE_Greek_Grove",
-      "realm": "Greek",
-      "kind": "Grove",
-      "triangles": 632,
-      "materials": 2,
-      "textureSize": 1024,
-      "role": "Detail",
-      "boxes": [
-        {
-          "x": 0,
-          "y": 1.31,
-          "z": 0,
-          "w": 3.68,
-          "h": 2.62,
-          "d": 3.26
-        }
-      ]
-    },
-    {
       "id": "DE_Greek_Terrain",
       "realm": "Greek",
       "kind": "Terrain",
@@ -423,6 +404,73 @@
       "boxes": []
     },
     {
+      "id": "DE_Greek_Grove",
+      "realm": "Greek",
+      "kind": "Grove",
+      "triangles": 1706,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Greek_Laurel",
+      "realm": "Greek",
+      "kind": "Laurel",
+      "triangles": 1386,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Greek_Ruin",
+      "realm": "Greek",
+      "kind": "Ruin",
+      "triangles": 1688,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.61,
+          "z": 0,
+          "w": 6.431,
+          "h": 3.22,
+          "d": 3.48
+        }
+      ]
+    },
+    {
+      "id": "DE_Greek_Verge",
+      "realm": "Greek",
+      "kind": "Verge",
+      "triangles": 370,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": []
+    },
+    {
       "id": "DE_Japanese_Ground",
       "realm": "Japanese",
       "kind": "Ground",
@@ -436,7 +484,7 @@
       "id": "DE_Japanese_Way",
       "realm": "Japanese",
       "kind": "Way",
-      "triangles": 384,
+      "triangles": 488,
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
@@ -557,7 +605,7 @@
       "id": "DE_Japanese_Sanctuary",
       "realm": "Japanese",
       "kind": "Sanctuary",
-      "triangles": 2184,
+      "triangles": 3316,
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
@@ -613,25 +661,6 @@
       ]
     },
     {
-      "id": "DE_Japanese_Grove",
-      "realm": "Japanese",
-      "kind": "Grove",
-      "triangles": 1428,
-      "materials": 2,
-      "textureSize": 1024,
-      "role": "Detail",
-      "boxes": [
-        {
-          "x": 0,
-          "y": 1.31,
-          "z": 0,
-          "w": 3.68,
-          "h": 2.62,
-          "d": 3.26
-        }
-      ]
-    },
-    {
       "id": "DE_Japanese_Terrain",
       "realm": "Japanese",
       "kind": "Terrain",
@@ -678,6 +707,92 @@
       ]
     },
     {
+      "id": "DE_Japanese_Grove",
+      "realm": "Japanese",
+      "kind": "Grove",
+      "triangles": 1412,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Pine",
+      "realm": "Japanese",
+      "kind": "Pine",
+      "triangles": 1418,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Bamboo",
+      "realm": "Japanese",
+      "kind": "Bamboo",
+      "triangles": 1760,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Ruin",
+      "realm": "Japanese",
+      "kind": "Ruin",
+      "triangles": 1860,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.61,
+          "z": 0,
+          "w": 6.431,
+          "h": 3.22,
+          "d": 3.48
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Verge",
+      "realm": "Japanese",
+      "kind": "Verge",
+      "triangles": 370,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": []
+    },
+    {
       "id": "DE_Egyptian_Ground",
       "realm": "Egyptian",
       "kind": "Ground",
@@ -691,7 +806,7 @@
       "id": "DE_Egyptian_Way",
       "realm": "Egyptian",
       "kind": "Way",
-      "triangles": 384,
+      "triangles": 468,
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
@@ -812,7 +927,7 @@
       "id": "DE_Egyptian_Sanctuary",
       "realm": "Egyptian",
       "kind": "Sanctuary",
-      "triangles": 3460,
+      "triangles": 4868,
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
@@ -868,25 +983,6 @@
       ]
     },
     {
-      "id": "DE_Egyptian_Grove",
-      "realm": "Egyptian",
-      "kind": "Grove",
-      "triangles": 612,
-      "materials": 2,
-      "textureSize": 1024,
-      "role": "Detail",
-      "boxes": [
-        {
-          "x": 0,
-          "y": 1.31,
-          "z": 0,
-          "w": 3.68,
-          "h": 2.62,
-          "d": 3.26
-        }
-      ]
-    },
-    {
       "id": "DE_Egyptian_Terrain",
       "realm": "Egyptian",
       "kind": "Terrain",
@@ -933,6 +1029,73 @@
       ]
     },
     {
+      "id": "DE_Egyptian_Grove",
+      "realm": "Egyptian",
+      "kind": "Grove",
+      "triangles": 1146,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Obelisk",
+      "realm": "Egyptian",
+      "kind": "Obelisk",
+      "triangles": 1024,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Ruin",
+      "realm": "Egyptian",
+      "kind": "Ruin",
+      "triangles": 1636,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.61,
+          "z": 0,
+          "w": 6.431,
+          "h": 3.22,
+          "d": 3.48
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Verge",
+      "realm": "Egyptian",
+      "kind": "Verge",
+      "triangles": 370,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": []
+    },
+    {
       "id": "DE_Inca_Ground",
       "realm": "Inca",
       "kind": "Ground",
@@ -946,7 +1109,7 @@
       "id": "DE_Inca_Way",
       "realm": "Inca",
       "kind": "Way",
-      "triangles": 384,
+      "triangles": 468,
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
@@ -1067,7 +1230,7 @@
       "id": "DE_Inca_Sanctuary",
       "realm": "Inca",
       "kind": "Sanctuary",
-      "triangles": 1884,
+      "triangles": 3172,
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
@@ -1123,25 +1286,6 @@
       ]
     },
     {
-      "id": "DE_Inca_Grove",
-      "realm": "Inca",
-      "kind": "Grove",
-      "triangles": 676,
-      "materials": 2,
-      "textureSize": 1024,
-      "role": "Detail",
-      "boxes": [
-        {
-          "x": 0,
-          "y": 1.31,
-          "z": 0,
-          "w": 3.68,
-          "h": 2.62,
-          "d": 3.26
-        }
-      ]
-    },
-    {
       "id": "DE_Inca_Terrain",
       "realm": "Inca",
       "kind": "Terrain",
@@ -1180,10 +1324,77 @@
       ]
     },
     {
+      "id": "DE_Inca_Grove",
+      "realm": "Inca",
+      "kind": "Grove",
+      "triangles": 1204,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_StoneWall",
+      "realm": "Inca",
+      "kind": "StoneWall",
+      "triangles": 964,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_Ruin",
+      "realm": "Inca",
+      "kind": "Ruin",
+      "triangles": 1260,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.61,
+          "z": 0,
+          "w": 6.431,
+          "h": 3.22,
+          "d": 3.48
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_Verge",
+      "realm": "Inca",
+      "kind": "Verge",
+      "triangles": 370,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": []
+    },
+    {
       "id": "DE_Inca_Terrace",
       "realm": "Inca",
       "kind": "Terrace",
-      "triangles": 168,
+      "triangles": 608,
       "materials": 2,
       "textureSize": 1024,
       "role": "Terrace",

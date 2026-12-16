@@ -1,7 +1,7 @@
 {
     "profile": "Mobile",
-    "pieces": 489,
-    "triangles": 198342,
+    "pieces": 557,
+    "triangles": 278604,
     "altars": 4,
     "regionalSanctuaries": 4,
     "centralSanctuaries": 1,
@@ -39,7 +39,7 @@
     ],
     "open": {
         "closed": false,
-        "reachable": 40016,
+        "reachable": 41744,
         "missingFloor": 0,
         "routes": [
             {
@@ -68,7 +68,7 @@
             },
             {
                 "target": "Eclipse Gold10G 2",
-                "length": 53.0
+                "length": 51.5
             },
             {
                 "target": "Japanese Gate",
@@ -96,7 +96,7 @@
             },
             {
                 "target": "Eclipse Gold10G 4",
-                "length": 53.5
+                "length": 52.0
             },
             {
                 "target": "Inca Gate",
@@ -124,7 +124,7 @@
             },
             {
                 "target": "Eclipse Gold10G 6",
-                "length": 53.5
+                "length": 52.0
             },
             {
                 "target": "Inca Terrace",
@@ -168,7 +168,7 @@
             },
             {
                 "target": "Eclipse Gold10G 8",
-                "length": 53.5
+                "length": 52.0
             },
             {
                 "target": "Eclipse Sanctuary",
@@ -222,7 +222,7 @@
     },
     "landslides": {
         "closed": true,
-        "reachable": 39848,
+        "reachable": 41576,
         "missingFloor": 0,
         "routes": [
             {
@@ -251,7 +251,7 @@
             },
             {
                 "target": "Eclipse Gold10G 2",
-                "length": 53.0
+                "length": 51.5
             },
             {
                 "target": "Japanese Gate",
@@ -279,7 +279,7 @@
             },
             {
                 "target": "Eclipse Gold10G 4",
-                "length": 53.5
+                "length": 52.0
             },
             {
                 "target": "Inca Gate",
@@ -307,7 +307,7 @@
             },
             {
                 "target": "Eclipse Gold10G 6",
-                "length": 53.5
+                "length": 52.0
             },
             {
                 "target": "Inca Terrace",
@@ -351,7 +351,7 @@
             },
             {
                 "target": "Eclipse Gold10G 8",
-                "length": 53.5
+                "length": 52.0
             },
             {
                 "target": "Eclipse Sanctuary",

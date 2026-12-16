@@ -994,3 +994,51 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Map · Eclipse StartingCache 4 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
 | Map · Eclipse Spawn Egyptian | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
 | Arena · Pickup visibility | Compared 19 silhouettes | [Sightlines.json](../../art/evidence/Sightlines.json) |
+| DE_Greek_Laurel · Model | Exported | [DE_Greek_Laurel.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Laurel.fbx) |
+| DE_Greek_Ruin · Model | Exported | [DE_Greek_Ruin.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Ruin.fbx) |
+| DE_Greek_Verge · Model | Exported | [DE_Greek_Verge.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Verge.fbx) |
+| DE_Japanese_Pine · Model | Exported | [DE_Japanese_Pine.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Pine.fbx) |
+| DE_Japanese_Bamboo · Model | Exported | [DE_Japanese_Bamboo.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Bamboo.fbx) |
+| DE_Japanese_Ruin · Model | Exported | [DE_Japanese_Ruin.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Ruin.fbx) |
+| DE_Japanese_Verge · Model | Exported | [DE_Japanese_Verge.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Verge.fbx) |
+| DE_Egyptian_Obelisk · Model | Exported | [DE_Egyptian_Obelisk.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Obelisk.fbx) |
+| DE_Egyptian_Ruin · Model | Exported | [DE_Egyptian_Ruin.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Ruin.fbx) |
+| DE_Egyptian_Verge · Model | Exported | [DE_Egyptian_Verge.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Verge.fbx) |
+| DE_Inca_StoneWall · Model | Exported | [DE_Inca_StoneWall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_StoneWall.fbx) |
+| DE_Inca_Ruin · Model | Exported | [DE_Inca_Ruin.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ruin.fbx) |
+| DE_Inca_Verge · Model | Exported | [DE_Inca_Verge.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Verge.fbx) |
+| DE_Greek_Laurel · Prefab | Built | [DE_Greek_Laurel.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Laurel.prefab) |
+| DE_Greek_Ruin · Prefab | Built | [DE_Greek_Ruin.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Ruin.prefab) |
+| DE_Greek_Verge · Prefab | Built | [DE_Greek_Verge.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Verge.prefab) |
+| DE_Japanese_Pine · Prefab | Built | [DE_Japanese_Pine.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Pine.prefab) |
+| DE_Japanese_Bamboo · Prefab | Built | [DE_Japanese_Bamboo.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Bamboo.prefab) |
+| DE_Japanese_Ruin · Prefab | Built | [DE_Japanese_Ruin.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Ruin.prefab) |
+| DE_Japanese_Verge · Prefab | Built | [DE_Japanese_Verge.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Verge.prefab) |
+| DE_Egyptian_Obelisk · Prefab | Built | [DE_Egyptian_Obelisk.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Obelisk.prefab) |
+| DE_Egyptian_Ruin · Prefab | Built | [DE_Egyptian_Ruin.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Ruin.prefab) |
+| DE_Egyptian_Verge · Prefab | Built | [DE_Egyptian_Verge.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Verge.prefab) |
+| DE_Inca_StoneWall · Prefab | Built | [DE_Inca_StoneWall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_StoneWall.prefab) |
+| DE_Inca_Ruin · Prefab | Built | [DE_Inca_Ruin.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ruin.prefab) |
+| DE_Inca_Verge · Prefab | Built | [DE_Inca_Verge.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Verge.prefab) |
+| Arena · Greek TopDown | Captured | [GreekTopDown.png](../../art/renders/Arena/GreekTopDown.png) |
+| Arena · Greek Isometric | Captured | [GreekIsometric.png](../../art/renders/Arena/GreekIsometric.png) |
+| Arena · Greek Garden | Captured | [GreekGarden.png](../../art/renders/Arena/GreekGarden.png) |
+| Arena · Greek Altar | Captured | [GreekAltar.png](../../art/renders/Arena/GreekAltar.png) |
+| Arena · Greek Sanctuary | Captured | [GreekSanctuary.png](../../art/renders/Arena/GreekSanctuary.png) |
+| Arena · Egyptian TopDown | Captured | [EgyptianTopDown.png](../../art/renders/Arena/EgyptianTopDown.png) |
+| Arena · Egyptian Isometric | Captured | [EgyptianIsometric.png](../../art/renders/Arena/EgyptianIsometric.png) |
+| Arena · Egyptian Garden | Captured | [EgyptianGarden.png](../../art/renders/Arena/EgyptianGarden.png) |
+| Arena · Egyptian Altar | Captured | [EgyptianAltar.png](../../art/renders/Arena/EgyptianAltar.png) |
+| Arena · Egyptian Sanctuary | Captured | [EgyptianSanctuary.png](../../art/renders/Arena/EgyptianSanctuary.png) |
+| Arena · Japanese TopDown | Captured | [JapaneseTopDown.png](../../art/renders/Arena/JapaneseTopDown.png) |
+| Arena · Japanese Isometric | Captured | [JapaneseIsometric.png](../../art/renders/Arena/JapaneseIsometric.png) |
+| Arena · Japanese Garden | Captured | [JapaneseGarden.png](../../art/renders/Arena/JapaneseGarden.png) |
+| Arena · Japanese Altar | Captured | [JapaneseAltar.png](../../art/renders/Arena/JapaneseAltar.png) |
+| Arena · Japanese Sanctuary | Captured | [JapaneseSanctuary.png](../../art/renders/Arena/JapaneseSanctuary.png) |
+| Arena · Inca TopDown | Captured | [IncaTopDown.png](../../art/renders/Arena/IncaTopDown.png) |
+| Arena · Inca Isometric | Captured | [IncaIsometric.png](../../art/renders/Arena/IncaIsometric.png) |
+| Arena · Inca Garden | Captured | [IncaGarden.png](../../art/renders/Arena/IncaGarden.png) |
+| Arena · Inca Altar | Captured | [IncaAltar.png](../../art/renders/Arena/IncaAltar.png) |
+| Arena · Inca Sanctuary | Captured | [IncaSanctuary.png](../../art/renders/Arena/IncaSanctuary.png) |
+| Arena · Eclipse TopDown | Captured | [EclipseTopDown.png](../../art/renders/Arena/EclipseTopDown.png) |
+| Arena · Eclipse Isometric | Captured | [EclipseIsometric.png](../../art/renders/Arena/EclipseIsometric.png) |

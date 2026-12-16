@@ -8,10 +8,10 @@ ENTRIES=[]
 ONLY=set()
 TILES={
     'Eclipse':('353750','423F63','E5D6F7','8575A7','675789'),
-    'Greek':('71869C','B2C1D1','F8F2DC','A7C2D0','698D82'),
-    'Japanese':('7C5055','9C6462','FFDDD6','E6778A','7F9470'),
-    'Egyptian':('B87548','D9A066','FFE5AC','BFA383','758863'),
-    'Inca':('39605E','537F73','EED1AC','88B883','67A465')}
+    'Greek':('687F9B','AFBDD2','F8F2DC','A0B870','496F66'),
+    'Japanese':('684959','966465','FFDDD6','E74768','426659'),
+    'Egyptian':('B87548','D9A066','FFE5AC','B2B75B','50856A'),
+    'Inca':('394F59','6E8B86','EED1AC','DDAB58','658956')}
 def noise(rng,n=1024):
     t=np.zeros((n,n),dtype='float32')
     for d,w in [(8,.44),(25,.29),(62,.185),(141,.125),(512,.079)]:
@@ -196,10 +196,60 @@ def sanctuary(realm,mats):
         m.slab(s*3.16,0,4.895,1.19,5.24,.33,'ink')
         m.block(0,5.43,s*2.16,8.52,1.98,1.56)
     if realm=='Japanese':
-        for j in range(2):
-            m.slab(0,0,5.56+j*.57,7.98-j*1.91,5.27-j*.871,.55,'ink',.17)
-            m.slab(0,0,5.981+j*.57,7.59-j*1.94,4.963-j*.84,.151,'cloth')
-        m.slab(0,0,6.66,6.14,1.33,.37,'gold')
+        # Open center, curved eaves above the paired torii.
+        for s in (-1,1):
+            y=2.169*s
+            for j in range(2):
+                m.slab(0,y,5.56+j*.57,7.98-j*1.71,2.089-j*.334,.55,'ink',.17)
+                m.slab(0,y,5.981+j*.57,7.59-j*1.74,2.059-j*.343,.151,'cloth')
+            m.slab(0,y,6.66,6.14,.556,.277,'gold')
+            for i in range(7):
+                x=(i-3)*1.06
+                m.bar((x,y-1.233,5.976),(x*.773,y,6.769),.08,'hair',None,5,smooth=False)
+                m.bar((x,y+1.233,5.976),(x*.773,y,6.769),.08,'hair',None,5,smooth=False)
+            for x in (-2.41,2.41):
+                m.bar((x,y,4.06),(x,y,4.689),.05,'gold',None,5,smooth=False)
+                m.orb((x,y,3.862),(.278,.278,.472),'gem',None,8,5,smooth=False)
+                m.disc(3.399,.197,.083,'gold',8,None,x,y)
+    elif realm=='Greek':
+        for s in (-1,1):
+            for j in range(5):
+                x=s*3.168;y=-1.672+j*.841
+                m.slab(x,y,5.213,1.217,.7,.277,'ivory',.036)
+                m.slab(x,y,5.492,1.224,.182,.102,'gold',.024)
+            for j in range(-4,5):
+                m.slab(.763*j,2.16*s,5.166,.313,1.571,.183,'copper',.012)
+            for a in (-1,1):
+                x=a*3.161;y=s*2.16
+                for k in range(8):
+                    v=V((cos(k*pi/4),sin(k*pi/4),0))
+                    m.sweep([V((x,y,.862))+.541*v,V((x,y,4.134))+.448*v],[.057,.043],'ivory',None,5,False)
+    elif realm=='Inca':
+        for s in (-1,1):
+            m.slab(3.16*s,0,5.221,1.174,4.544,.285,'cloth')
+            for j in range(-2,3):
+                m.slab(3.16*s,.841*j,5.483,1.147,.801,.281 if j%2 else .552,'hair')
+                m.slab(3.16*s,.841*j,5.742 if j%2 else 6.014,.97,.689,.078,'gold')
+            for j in range(4):
+                m.slab(0,2.16*s,6.201+.41*j,5.616-j*1.339,1.397,.416,
+                    'cloth' if j%2 else 'ink')
+                m.slab(0,2.16*s,6.551+.41*j,5.63-j*1.339,1.412,.075,'gold')
+            for j in (-1,1):
+                x=3.16*j;y=2.16*s+s*.74
+                m.slab(x,y,2.832,.756,.065,1.941,'trim')
+                m.slab(x,y,2.664,.804,.08,.164,'gold')
+    else:
+        for s in (-1,1):
+            y=2.16*s
+            m.bar((0,y-.308,6.423),(0,y+.308,6.423),.911,'ink',None,20,smooth=False)
+            m.bar((0,y-.322,6.423),(0,y+.322,6.423),.792,'gem',None,16,smooth=False)
+            for a in (-1,1):
+                x=3.16*a
+                for j in range(5):
+                    m.box((a*(.96+.435*j),y,6.063+.04*j),(.411,.655,.593+.172*j),
+                       'gold' if j%2 else 'cloth',None,rot(0,-a*25,0),.059)
+                for j in range(4):
+                    m.disc(.668+.356*j,.595-.016*j,.152,'cloth' if j%2 else 'gold',10,None,x,y)
     m.edge(2.1,.17,.149,'gold')
     radial(m,1.487,.177,'light',8,.179,.425)
     m.export(realm,'Sanctuary',mats)
@@ -212,43 +262,6 @@ def altar(realm,mats):
         m.disc(3.214,.44,.766,'light',7,.034,x,y)
     m.export(realm,'Altar',mats)
 
-def foliage(realm,mats):
-    m=Kit()
-    rng=random.Random(realm)
-    for j in range(7):
-        t=j*TAU/7;x=1.55*sin(t);y=1.47*cos(t)
-        m.orb((x,y,.184),(rng.uniform(.44,.91),rng.uniform(.467,.86),rng.uniform(.42,.8)),
-              'copper' if j%3 else 'hair',None,6,3,rot(12,j*16,87*j),False)
-    if realm=='Greek':
-        for x,y,h in [(-.74,.2,5.84),(.821,.501,4.3),(.399,-1.03,3.76)]:
-            m.bar((x,y,0),(x,y,1.79),.212,'leather',None,7)
-            for j in range(3):
-                m.disc(.69+.182*h*j,.75-j*.12,h*.32,'lips' if j!=1 else 'skin',8,.154 if j!=2 else .018,x,y)
-    elif realm=='Egyptian':
-        m.sweep([(-.514,.142,0),(-.194,.211,1.51),(.134,0,2.666),(.115,0,4.027)],[.355,.267,.204,.276],'leather',None,7,False,X)
-        for j in range(9):
-            t=j*TAU/9;v=V((cos(t),sin(t),0));u=Z.cross(v)
-            m.sweep([Z*4.014,Z*4.531+v*.965,Z*4.257+v*1.824,Z*(3.474+.4*sin(j*2))+v*2.56],
-                [(.071,.066),(.584,.168),(.415,.128),(.021,.011)],'skin' if j%2 else 'lips',None,4,False,u)
-    elif realm=='Japanese':
-        m.sweep([(0,0,0),(-.451,.123,1.576),(.147,-.204,2.565),(.353,.116,3.597)],
-                [.527,.386,.237,.108],'leather',None,8,False)
-        for j in range(6):
-            t=j*TAU/6;v=V((cos(t),sin(t),0))
-            end=v*rng.uniform(1.136,2.23)+Z*rng.uniform(2.992,4.189)
-            m.sweep([(0,0,1.747),v*1.111+Z*2.319,end],[.222,.123,.063],'leather',None,6,False)
-            m.orb(end,(1.423,1.372,.936),'gem' if j%2 else 'copper',None,7,4,rot(7,j*6,30*j),False)
-            m.orb(end+Z*.48,(1.265,1.318,.721),'skin',None,7,4,rot(j*13,6,57*j),False)
-        m.orb((0,0,4.417),(2.219,1.843,1.409),'gem',None,8,4,smooth=False)
-    else:
-        for i in range(4):
-            m.slab(0,0,.2+i*.582,3.76-.617*i,2.96-.496*i,.59,'hair' if i%2==0 else 'cloth',.127)
-            m.slab(0,0,.675+i*.582,3.88-.633*i,3.1-.497*i,.147,'lips',.047)
-        for j in range(9):
-            t=j*TAU/9
-            m.bar((0,0,2.537),(1.12*cos(t),1.12*sin(t),rng.uniform(3.15,4.11)),.223,'skin' if j%2 else 'lips',None,5,.021,False)
-    m.block(0,1.31,0,3.68,2.62,3.26)
-    m.export(realm,'Grove',mats)
 def relief(realm,mats):
     m=Kit();rng=random.Random(realm)
     if realm=='Egyptian':
@@ -274,7 +287,25 @@ def pathwork(realm,mats):
     for s in (-1,1):
         m.slab(2.493*s,0,.064,.114,10,.047,'gold')
         m.slab(2.68*s,0,.064,.251,10,.043,'cloth')
-        for i in range(5):m.diamond(s*2.68,2*i-4,.114,.115,.285,'light')
+        for i in range(5):
+            m.diamond(s*2.68,2*i-4,.114,.115,.285,'light')
+            x=s*2.093;y=2*i-4
+            if realm=='Greek':
+                for k in range(3):
+                    u=x-.21*s*k
+                    m.diamond(u,y+.14*k,.113,.099,.114,'copper')
+            elif realm=='Egyptian':
+                m.diamond(x,y,.113,.156,.477,'copper')
+                m.diamond(x,y,.116,.072,.263,'ivory')
+            elif realm=='Japanese':
+                for a in (-1,1):
+                    m.diamond(x-.077*a,y+.071*a,.113,.094,.189,'copper')
+                m.diamond(x-.246,y-.064,.114,.094,.163,'copper')
+            else:
+                m.diamond(x,y,.113,.199,.31,'copper' if realm=='Inca' else 'cloth')
+                m.diamond(x,y,.116,.101,.138,'hair')
+            m.diamond(0,y,.116,.081,.105,'copper')
+        m.slab(s*2.317,0,.106,.028,9.959,.007,'copper',0)
     m.traversal='Low'
     m.export(realm,'Way',mats)
 def zone(realm,mats):
@@ -318,6 +349,11 @@ def inca(mats):
     for i in range(3):
         m.slab(0,0,i*.5,8,10,.487,'hair' if i%2==0 else 'cloth',.069)
     m.slab(0,0,1.458,8,10,.042,'lips')
+    for i in range(5):
+        for j in range(3):
+            m.slab((j-1)*2.083,(i-2)*2,1.5,2.06,1.952,.028,'hair' if (j+i)%4 else 'copper',.008)
+        for s in (-1,1):
+            m.diamond(3.463*s,(i-2)*2,1.532,.182,.612,'skin')
     for s in (-1,1):m.slab(s*3.8,0,1.497,.104,9.956,.02,'gem')
     m.traversal='Terrace'
     m.block(0,.75,0,8,1.5,10)
@@ -334,6 +370,12 @@ def eclipse(mats):
     m=Kit();dais(m,8.3,'center')
     # Four dark radial spokes keep the capture disc clear.
     m.disc(.159,4.62,.073,'shadow',48,4.523)
+    # Brass graduations around the open capture floor.
+    radial(m,4.194,.241,'edge',64,.027,.139)
+    radial(m,7.317,.185,'cloth',48,.125,.348,pi/48)
+    m.edge(7.593,.179,.04,'gem',48)
+    m.edge(5.31,.173,.052,'gold',48)
+    m.edge(5.179,.172,.032,'light',48)
     m.edge(4.435,.234,.109,'gold',48)
     m.edge(3.003,.234,.041,'light',48)
     m.edge(1.202,.236,.107,'gem',32)
@@ -373,6 +415,7 @@ def eclipse(mats):
     m.block(0,2.1,0,2.48,4.2,2.48)
     m.export('Eclipse','Spire',mats)
 def generate(task='kit',selected=()):
+    from dressing import dress
     init();ENTRIES.clear();ONLY.clear()
     if task=='update':
         assert selected,'choose the modified module IDs or kinds'
@@ -393,7 +436,8 @@ def generate(task='kit',selected=()):
         else:
             explorer(realm,mats)
             for side in ('CornerR','CornerL'):tile(realm,side,mat)
-            for piece in (wall,gate,altar,sanctuary,foliage,relief,zone):piece(realm,mats)
+            for piece in (wall,gate,altar,sanctuary,relief,zone):piece(realm,mats)
+            dress(realm,mats)
             if realm=='Inca':inca(mats)
     p=SRC/'Arena.blend'
     bpy.ops.wm.save_as_mainfile(filepath=str(p),compress=True)
