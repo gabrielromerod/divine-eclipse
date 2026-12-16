@@ -59,6 +59,12 @@
     "agents": 56,
     "maxIdleSeconds": 3.97
   },
+  "ringRetreat": {
+    "approaches": 256,
+    "finalHits": 64,
+    "slowestEntry": 5.433,
+    "latestFirstHit": 3.167
+  },
   "Sightlines": 1.0,
   "CaptureSightlines": 0.9806763529777527,
   "movingGroups": 28

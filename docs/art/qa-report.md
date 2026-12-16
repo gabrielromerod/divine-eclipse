@@ -433,6 +433,8 @@ Minor camps stayed cleared. Buff camps reduced cooldowns by 15% for 60 s, reappe
 
 Earlier five-second position traces cover [three](../../art/evidence/Practice/Roam3.csv) and [eleven](../../art/evidence/Practice/Roam11.csv) rivals. The initial [patrol audit](../../art/evidence/Practice/PatrolAudit.csv) found six to nine champions at the floor in the larger group. After withdrawal and healing changes, three to six still entered combat at 1 HP. [Human playtesting](../11-open-items.md) should address this before balance changes.
 
+The survival runs ended before minute six. A separate [Eclipse probe](../../client/Divine%20Eclipse/ArenaTools/RingRetreat.cs) placed one full-health AI outside the ring with a stationary player at the relic. It advanced the clock to 9:00, 11:00, 13:00 or 14:45 before enabling simulation at a boss site, village, altar or spawn respectively. All 16 champions retreated on the first tick, took damage and reached safety in at most 5.433 s across [256 tests](../../art/evidence/Practice/RingRetreat.csv). In the 64 final approaches, every rival reached safety before hitting the player. The latest first hit came 3.167 s after placement.
+
 ### Unity UI review
 
 The interface follows the project’s existing UI Toolkit setup. [Layout](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Practice.uxml) · [styles](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Practice.uss) · [controller](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/PracticeHud.cs) · [map and indicators](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Compass.cs) · [test fixture](../../client/Divine%20Eclipse/Assets/Scripts/Arena/Tests/ArenaHudStates.cs). The only package addition was the bundled UI Test Framework 6.7.0 for the fixture.
@@ -579,7 +581,7 @@ The [batch check](../../art/evidence/Practice/ImportReview.json) opened both sce
 
 [Zeus](../../art/renders/Practice/InArena/Zeus.png) · [Poseidon](../../art/renders/Practice/InArena/Poseidon.png) · [Ares](../../art/renders/Practice/InArena/Ares.png) · [Athena](../../art/renders/Practice/InArena/Athena.png) · [Ra](../../art/renders/Practice/InArena/Ra.png) · [Horus](../../art/renders/Practice/InArena/Horus.png) · [Neith](../../art/renders/Practice/InArena/Neith.png) · [Anubis](../../art/renders/Practice/InArena/Anubis.png) · [Tsukuyomi](../../art/renders/Practice/InArena/Tsukuyomi.png) · [Raijin](../../art/renders/Practice/InArena/Raijin.png) · [Susanoo](../../art/renders/Practice/InArena/Susanoo.png) · [Amaterasu](../../art/renders/Practice/InArena/Amaterasu.png) · [Inti](../../art/renders/Practice/InArena/Inti.png) · [Viracocha](../../art/renders/Practice/InArena/Viracocha.png) · [Supay](../../art/renders/Practice/InArena/Supay.png) · [Pachamama](../../art/renders/Practice/InArena/Pachamama.png)
 
-The [Sun Trial Play Mode run](../../art/evidence/Practice/TrainingRegression.json) covered 11 observations with a 18-frame pause. Start, movement, pickup, delivery, restart, timeout and retry passed. The existing best time was unchanged.
+The [Sun Trial Play Mode run](../../art/evidence/Practice/TrainingRegression.json) covered 11 observations and paused for 18 frames. Start, movement, pickup, delivery, restart, timeout and retry passed. The existing best time was unchanged.
 
 | Mac arm64 player | Revision | Scene list | Result | Seconds | Bytes | Errors | Warnings |
 | --- | --- | --- | --- | --- | --- | --- | --- |

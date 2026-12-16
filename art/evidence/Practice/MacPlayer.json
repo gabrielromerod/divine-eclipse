@@ -23,5 +23,12 @@
     "Moving down reached the Andes with 40 XP. Moving left reached high ground. Skip to combat showed 05:00 and 113 m, and the expanded map showed camp, buff and boss locations.",
     "The pause panel at 05:03 kept the 40 XP. Restart returned Pachamama to the sanctuary at 00:00 with 1,050 HP and zero XP.",
     "Quit the standalone player normally."
-  ]
+  ],
+  "localCopy": {
+    "path": "client/Divine Eclipse/Build/PracticeArena/Divine Eclipse.app",
+    "matchingEntries": 217,
+    "signatureCheck": "codesign --verify --deep --strict",
+    "exitCode": 0,
+    "scope": "Local ad hoc build"
+  }
 }

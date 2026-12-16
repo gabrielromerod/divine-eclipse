@@ -319,6 +319,23 @@ def gameplay():
                float(row["minimumPrepHP"])>=1 for row in runs)
     assert all(int(a["regions"])==4 and int(a["casts"])>0 for a in actors)
     checks["patrol"] = dict(runs=len(runs),agents=len(actors),maxIdleSeconds=max(float(a["stationarySeconds"]) for a in actors))
+    retreats = table("RingRetreat")
+    radii = {540:53, 660:33, 780:16, 885:5.5}
+    assert len(retreats)==len({(r["rival"],r["start"]) for r in retreats})==256
+    assert Counter((r["rival"],int(r["second"])) for r in retreats)==Counter(
+        {(champion,second):4 for champion in ROSTER for second in radii})
+    for r in retreats:
+        start = int(r["second"])
+        assert r["pass"]==r["retreat"]=="True" and float(r["hpLost"])>0
+        assert float(r["initialDistance"])>float(r["initialRadius"])==radii[start]
+        assert float(r["entryDistance"])<=float(r["entryRadius"])<radii[start]
+        assert abs(float(r["secondsToSafety"])-int(r["ticksToSafety"])/30)<.001
+        if start==885:
+            assert float(r["secondsToSafety"])<float(r["firstHitSeconds"])<15
+    hits = [float(r["firstHitSeconds"]) for r in retreats if r["firstHitSeconds"]]
+    assert len(hits)==64
+    checks["ringRetreat"] = dict(approaches=len(retreats),finalHits=len(hits),
+        slowestEntry=max(float(r["secondsToSafety"]) for r in retreats),latestFirstHit=max(hits))
     assert read(DEST/"UIStates.json")["summary"]["passed"]==1
     images = {p.stem for p in (OUT/"Practice/Map").glob("*.png")}
     expected = {place+view for place in ("Greek","Inca","Japanese","Egyptian")
@@ -355,6 +372,18 @@ def player():
     app_log=CLEAN/"App.log"
     if app_log.exists():
         assert digest(app_log)==smoke["logSHA256"]
+    if "localCopy" in smoke:
+        copy = smoke["localCopy"]
+        candidate = PROJECT / build["app"]
+        assert copy["path"]==rel(candidate) and copy["exitCode"]==0
+        original = CLEAN / rel(candidate)
+        if original.is_dir() and candidate.is_dir():
+            def bundle(app):
+                return {p.relative_to(app):digest(p) for p in app.rglob("*") if p.is_file()}
+            files = bundle(candidate)
+            assert len(files)==copy["matchingEntries"] and files==bundle(original)
+            assert smoke["playerSHA256"] in files.values()
+            print("Identical local app entries",len(files))
     print("Standalone observations match arena binary", smoke["revision"][:7])
 
 
