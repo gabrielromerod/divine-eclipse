@@ -38,6 +38,8 @@ def geometry_check(sc,obj,rig,clips):
             for a1,a2 in pairs:
                 if a1 in faces and a2 in faces:
                     hit=tree(a1).overlap(tree(a2))
+                    if hit and i==CLIPS[n]:
+                        print('JOIN',a1,a2, [tuple(round(v,3) for v in obj.data.vertices[idx].co) for idx in faces[a1][hit[0][0]]])
                     if hit:overlap.setdefault(a1+'-'+a2,[]).append(i+1)
         report[n]=dict(deepest=min(stats,key=lambda s:s[2]),groups=overlap)
         print('POSE TEST',n,report[n]['deepest'],{k:(min(v),max(v),len(v)) for k,v in overlap.items()},flush=True)
