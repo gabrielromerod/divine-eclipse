@@ -395,14 +395,18 @@ def eclipse(mats):
     m=Kit()
     m.disc(0,.69,.154,'ink',10,.626)
     m.disc(.154,.593,.074,'gold',10,.442)
+    floating=len(m.v)
     m.orb((0,0,1.446),.551,'shadow',None,16,9)
     m.hoop((0,0,1.446),.629,.053,'edge',None,40,7,unit((1,-1,.23)))
     m.hoop((0,0,1.446),.853,.041,'gold',None,36,6,unit((.82,-1,-.963)))
     m.hoop((0,0,1.446),.918,.019,'light',None,36,6,unit((.82,-1,-.963)))
     for s in (-1,1):
-        m.stack([(1.468+s*.766,.027,.027),(1.468+s*.946,.097,.097),(1.468+s*1.139,.006,.006)][::s],'gold',None,6,False)
+        m.stack([(1.468+s*.766,.027,.027),(1.468+s*.946,.097,.097),(1.468+s*.971,.006,.006)][::s],'gold',None,6,False)
     for j in range(8):
         m.orb((.771*cos(j*TAU/8),.771*sin(j*TAU/8),1.409+.25*sin(1.572*j)),.055,'light',None,6,3)
+    # Keep the free-floating assembly within the dial at 40 degrees of camera pitch.
+    # The base, pivot and volume do not move.
+    m.v[floating:]=[(x*.79,y*.79,(z-1.446)*.79+1.059) for x,y,z in m.v[floating:]]
     m.traversal='Relic'
     m.export('Eclipse','Relic',mats)
     m=Kit();dais(m,1.303,'spawn');m.edge(.518,.179,.054,'light',16)

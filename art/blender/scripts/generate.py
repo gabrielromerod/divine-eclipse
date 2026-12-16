@@ -97,7 +97,11 @@ def main(argv):
         names=['Zeus','Poseidon'] if g=='Calibration' else list(ROSTER)
         studio.lineup(names,g)
     elif task=='proofs':
-        studio.fx_proofs()
+        if g=='arena':studio.arena_proofs()
+        else:studio.fx_proofs()
+    elif task=='weather':
+        import weather
+        weather.generate()
     elif task=='sky':
         import sky
         sky.generate()

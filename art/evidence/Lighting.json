@@ -30,7 +30,7 @@
             },
             "temperature": 0.0,
             "tint": 0.0,
-            "mean8BitDelta": 3.0004634857177734
+            "mean8BitDelta": 3.03997802734375
         },
         {
             "region": "Greek",
@@ -48,7 +48,7 @@
             },
             "temperature": -12.0,
             "tint": -3.0,
-            "mean8BitDelta": 6.244050025939941
+            "mean8BitDelta": 6.259684085845947
         },
         {
             "region": "Japanese",
@@ -66,7 +66,7 @@
             },
             "temperature": 5.0,
             "tint": 10.0,
-            "mean8BitDelta": 1.2790052890777588
+            "mean8BitDelta": 1.2874574661254883
         },
         {
             "region": "Inca",
@@ -84,7 +84,7 @@
             },
             "temperature": -6.0,
             "tint": -10.0,
-            "mean8BitDelta": 2.6800763607025146
+            "mean8BitDelta": 2.6894643306732178
         },
         {
             "region": "Egyptian",
@@ -102,7 +102,7 @@
             },
             "temperature": 15.0,
             "tint": 1.0,
-            "mean8BitDelta": 3.0892832279205322
+            "mean8BitDelta": 3.098388671875
         }
     ],
     "maps": [

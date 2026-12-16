@@ -1059,3 +1059,90 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Arena · Lightmap-3_comp_light | 37 receivers | [Lightmap-3_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-3_comp_light.exr) |
 | Arena · Baked reflection | Reloaded | [ReflectionProbe-0.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-0.exr) |
 | Arena · Baked environment | Saved by Unity | [ReflectionProbe-1.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-1.exr) |
+| DE_Eclipse_Wind | Generated | [DE_Eclipse_Wind.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Wind.png) |
+| DE_Greek_Caution | Generated | [DE_Greek_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Caution.png) |
+| DE_Japanese_Caution | Generated | [DE_Japanese_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Caution.png) |
+| DE_Inca_Caution | Generated | [DE_Inca_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Caution.png) |
+| DE_Egyptian_Caution | Generated | [DE_Egyptian_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Caution.png) |
+| DE_Eclipse_Footprint · Model | Exported | [DE_Eclipse_Footprint.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Footprint.fbx) |
+| DE_Eclipse_Veil · Model | Exported | [DE_Eclipse_Veil.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Veil.fbx) |
+| DE_Eclipse_Fork · Model | Exported | [DE_Eclipse_Fork.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Fork.fbx) |
+| Arena · Event sources | Saved | [Weather.blend](../../art/blender/source/Weather.blend) |
+| Arena · DE_Greek_Caution | Created | [DE_Greek_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Caution.mat) |
+| Arena · DE_Greek_Fork | Created | [DE_Greek_Fork.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Fork.mat) |
+| Arena · DE_Greek_Discharge | Created | [DE_Greek_Discharge.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Discharge.mat) |
+| Arena · DE_Japanese_Caution | Created | [DE_Japanese_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Caution.mat) |
+| Arena · DE_Japanese_Mist | Created | [DE_Japanese_Mist.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Mist.mat) |
+| Arena · DE_Japanese_Drift | Created | [DE_Japanese_Drift.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Drift.mat) |
+| Arena · DE_Inca_Caution | Created | [DE_Inca_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Caution.mat) |
+| Arena · DE_Inca_Debris | Created | [DE_Inca_Debris.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Debris.mat) |
+| Arena · DE_Inca_Dust | Created | [DE_Inca_Dust.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Dust.mat) |
+| Arena · DE_Egyptian_Caution | Created | [DE_Egyptian_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Caution.mat) |
+| Arena · DE_Egyptian_Sirocco | Created | [DE_Egyptian_Sirocco.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Sirocco.mat) |
+| Arena · DE_Egyptian_Drift | Created | [DE_Egyptian_Drift.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Drift.mat) |
+| Arena · DE_Eclipse_Claim | Created | [DE_Eclipse_Claim.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Claim.mat) |
+| Arena · DE_Eclipse_Boundary | Created | [DE_Eclipse_Boundary.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Boundary.mat) |
+| Arena · DE_Greek_LightningVisual | Preview tested | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Arena · DE_Japanese_FogVisual | Preview tested | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Arena · DE_Inca_LandslideVisual | Preview tested | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Arena · DE_Egyptian_SandstormVisual | Preview tested | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Arena · DE_Greek_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Arena · DE_Japanese_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Arena · DE_Inca_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Arena · DE_Egyptian_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Arena · DE_Eclipse_RelicCapture | Preview tested | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Arena · DE_Eclipse_Ring | Preview tested | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Preview · Greek_Warning | Captured on Mobile | [Greek_Warning.png](../../art/renders/Arena/Events/Greek_Warning.png) |
+| Preview · Greek_Play | Captured on Mobile | [Greek_Play.png](../../art/renders/Arena/Events/Greek_Play.png) |
+| Preview · Greek_Motion | Captured on Mobile | [Greek_Motion.png](../../art/renders/Arena/Events/Greek_Motion.png) |
+| Preview · Greek_Coverage | Captured on Mobile | [Greek_Coverage.png](../../art/renders/Arena/Events/Greek_Coverage.png) |
+| Preview · Greek_Stop | Captured on Mobile | [Greek_Stop.png](../../art/renders/Arena/Events/Greek_Stop.png) |
+| Preview · Japanese_Warning | Captured on Mobile | [Japanese_Warning.png](../../art/renders/Arena/Events/Japanese_Warning.png) |
+| Preview · Japanese_Play | Captured on Mobile | [Japanese_Play.png](../../art/renders/Arena/Events/Japanese_Play.png) |
+| Preview · Japanese_Motion | Captured on Mobile | [Japanese_Motion.png](../../art/renders/Arena/Events/Japanese_Motion.png) |
+| Preview · Japanese_Coverage | Captured on Mobile | [Japanese_Coverage.png](../../art/renders/Arena/Events/Japanese_Coverage.png) |
+| Preview · Japanese_Stop | Captured on Mobile | [Japanese_Stop.png](../../art/renders/Arena/Events/Japanese_Stop.png) |
+| Preview · Inca_Warning | Captured on Mobile | [Inca_Warning.png](../../art/renders/Arena/Events/Inca_Warning.png) |
+| Preview · Inca_Play | Captured on Mobile | [Inca_Play.png](../../art/renders/Arena/Events/Inca_Play.png) |
+| Preview · Inca_Motion | Captured on Mobile | [Inca_Motion.png](../../art/renders/Arena/Events/Inca_Motion.png) |
+| Preview · Inca_Coverage | Captured on Mobile | [Inca_Coverage.png](../../art/renders/Arena/Events/Inca_Coverage.png) |
+| Preview · Inca_Stop | Captured on Mobile | [Inca_Stop.png](../../art/renders/Arena/Events/Inca_Stop.png) |
+| Preview · Egyptian_Warning | Captured on Mobile | [Egyptian_Warning.png](../../art/renders/Arena/Events/Egyptian_Warning.png) |
+| Preview · Egyptian_Play | Captured on Mobile | [Egyptian_Play.png](../../art/renders/Arena/Events/Egyptian_Play.png) |
+| Preview · Egyptian_Motion | Captured on Mobile | [Egyptian_Motion.png](../../art/renders/Arena/Events/Egyptian_Motion.png) |
+| Preview · Egyptian_Coverage | Captured on Mobile | [Egyptian_Coverage.png](../../art/renders/Arena/Events/Egyptian_Coverage.png) |
+| Preview · Egyptian_Stop | Captured on Mobile | [Egyptian_Stop.png](../../art/renders/Arena/Events/Egyptian_Stop.png) |
+| Preview · Radius_85m | Captured on Mobile | [Radius_85m.png](../../art/renders/Arena/Events/Radius_85m.png) |
+| Preview · Edge_85m | Captured on Mobile | [Edge_85m.png](../../art/renders/Arena/Events/Edge_85m.png) |
+| Preview · Radius_55m | Captured on Mobile | [Radius_55m.png](../../art/renders/Arena/Events/Radius_55m.png) |
+| Preview · Edge_55m | Captured on Mobile | [Edge_55m.png](../../art/renders/Arena/Events/Edge_55m.png) |
+| Preview · Radius_40m | Captured on Mobile | [Radius_40m.png](../../art/renders/Arena/Events/Radius_40m.png) |
+| Preview · Edge_40m | Captured on Mobile | [Edge_40m.png](../../art/renders/Arena/Events/Edge_40m.png) |
+| Preview · Radius_25m | Captured on Mobile | [Radius_25m.png](../../art/renders/Arena/Events/Radius_25m.png) |
+| Preview · Edge_25m | Captured on Mobile | [Edge_25m.png](../../art/renders/Arena/Events/Edge_25m.png) |
+| Preview · Radius_12m | Captured on Mobile | [Radius_12m.png](../../art/renders/Arena/Events/Radius_12m.png) |
+| Preview · Edge_12m | Captured on Mobile | [Edge_12m.png](../../art/renders/Arena/Events/Edge_12m.png) |
+| Preview · Radius_3m | Captured on Mobile | [Radius_3m.png](../../art/renders/Arena/Events/Radius_3m.png) |
+| Preview · Edge_3m | Captured on Mobile | [Edge_3m.png](../../art/renders/Arena/Events/Edge_3m.png) |
+| Preview · Greek_Claim_000 | Captured on Mobile | [Greek_Claim_000.png](../../art/renders/Arena/Events/Greek_Claim_000.png) |
+| Preview · Greek_Claim_050 | Captured on Mobile | [Greek_Claim_050.png](../../art/renders/Arena/Events/Greek_Claim_050.png) |
+| Preview · Greek_Claim_100 | Captured on Mobile | [Greek_Claim_100.png](../../art/renders/Arena/Events/Greek_Claim_100.png) |
+| Preview · Japanese_Claim_000 | Captured on Mobile | [Japanese_Claim_000.png](../../art/renders/Arena/Events/Japanese_Claim_000.png) |
+| Preview · Japanese_Claim_050 | Captured on Mobile | [Japanese_Claim_050.png](../../art/renders/Arena/Events/Japanese_Claim_050.png) |
+| Preview · Japanese_Claim_100 | Captured on Mobile | [Japanese_Claim_100.png](../../art/renders/Arena/Events/Japanese_Claim_100.png) |
+| Preview · Inca_Claim_000 | Captured on Mobile | [Inca_Claim_000.png](../../art/renders/Arena/Events/Inca_Claim_000.png) |
+| Preview · Inca_Claim_050 | Captured on Mobile | [Inca_Claim_050.png](../../art/renders/Arena/Events/Inca_Claim_050.png) |
+| Preview · Inca_Claim_100 | Captured on Mobile | [Inca_Claim_100.png](../../art/renders/Arena/Events/Inca_Claim_100.png) |
+| Preview · Egyptian_Claim_000 | Captured on Mobile | [Egyptian_Claim_000.png](../../art/renders/Arena/Events/Egyptian_Claim_000.png) |
+| Preview · Egyptian_Claim_050 | Captured on Mobile | [Egyptian_Claim_050.png](../../art/renders/Arena/Events/Egyptian_Claim_050.png) |
+| Preview · Egyptian_Claim_100 | Captured on Mobile | [Egyptian_Claim_100.png](../../art/renders/Arena/Events/Egyptian_Claim_100.png) |
+| Preview · Eclipse_Claim_000 | Captured on Mobile | [Eclipse_Claim_000.png](../../art/renders/Arena/Events/Eclipse_Claim_000.png) |
+| Preview · Eclipse_Claim_050 | Captured on Mobile | [Eclipse_Claim_050.png](../../art/renders/Arena/Events/Eclipse_Claim_050.png) |
+| Preview · Eclipse_Claim_100 | Captured on Mobile | [Eclipse_Claim_100.png](../../art/renders/Arena/Events/Eclipse_Claim_100.png) |
+| Arena · Editor preview | Tested all states | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Preview sheet · Weather | Generated | [Weather.png](../../art/renders/Arena/Events/Weather.png) |
+| Preview sheet · Dials | Generated | [Dials.png](../../art/renders/Arena/Events/Dials.png) |
+| Preview sheet · Radii | Generated | [Radii.png](../../art/renders/Arena/Events/Radii.png) |
+| Preview sheet · Edge | Generated | [Edge.png](../../art/renders/Arena/Events/Edge.png) |
+| Preview sheet · Landmarks | Generated | [Landmarks.png](../../art/renders/Arena/Events/Landmarks.png) |
+| Arena · Capture visibility | Compared five capture indicators | [CaptureSightlines.json](../../art/evidence/CaptureSightlines.json) |

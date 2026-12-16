@@ -1,0 +1,325 @@
+{
+    "unity": "6000.7.0f1",
+    "quality": "Mobile",
+    "pipeline": "Mobile_RPAsset",
+    "playMode": false,
+    "weather": [
+        {
+            "region": "Greek",
+            "effect": "Lightning",
+            "warnings": 4,
+            "activeMeshes": 8,
+            "carvedDuringWarning": 0,
+            "carvedDuringEffect": 0,
+            "carvedAfterStop": 0,
+            "warningSeconds": 5.0,
+            "playSeconds": 1.0,
+            "warningDelta": 4.970027923583984,
+            "activeDelta": 5.232759475708008,
+            "animationDelta": 0.808076798915863,
+            "stoppedDelta": 0.0,
+            "centers": [
+                {
+                    "x": -16.0,
+                    "y": 0.11400000005960464,
+                    "z": 35.0
+                },
+                {
+                    "x": -32.0,
+                    "y": 0.11400000005960464,
+                    "z": 43.0
+                },
+                {
+                    "x": 16.0,
+                    "y": 0.11400000005960464,
+                    "z": 35.0
+                },
+                {
+                    "x": 32.0,
+                    "y": 0.11400000005960464,
+                    "z": 43.0
+                }
+            ]
+        },
+        {
+            "region": "Japanese",
+            "effect": "Fog",
+            "warnings": 4,
+            "activeMeshes": 8,
+            "carvedDuringWarning": 0,
+            "carvedDuringEffect": 0,
+            "carvedAfterStop": 0,
+            "warningSeconds": 5.0,
+            "playSeconds": 20.0,
+            "warningDelta": 4.724401950836182,
+            "activeDelta": 12.067610740661621,
+            "animationDelta": 1.6411093473434448,
+            "stoppedDelta": 0.0,
+            "centers": [
+                {
+                    "x": 35.00000762939453,
+                    "y": 0.11400000005960464,
+                    "z": 15.999996185302734
+                },
+                {
+                    "x": 43.00000762939453,
+                    "y": 0.11400000005960464,
+                    "z": 31.999996185302734
+                },
+                {
+                    "x": 35.0,
+                    "y": 0.11400000005960464,
+                    "z": -16.0000057220459
+                },
+                {
+                    "x": 43.0,
+                    "y": 0.11400000005960464,
+                    "z": -32.00000762939453
+                }
+            ]
+        },
+        {
+            "region": "Inca",
+            "effect": "Landslide",
+            "warnings": 2,
+            "activeMeshes": 4,
+            "carvedDuringWarning": 0,
+            "carvedDuringEffect": 2,
+            "carvedAfterStop": 0,
+            "warningSeconds": 5.0,
+            "playSeconds": 15.0,
+            "warningDelta": 1.3247421979904175,
+            "activeDelta": 2.949263334274292,
+            "animationDelta": 1.2087022066116333,
+            "stoppedDelta": 0.0,
+            "centers": [
+                {
+                    "x": 15.99999713897705,
+                    "y": 1.597000002861023,
+                    "z": -36.0
+                },
+                {
+                    "x": -16.000003814697266,
+                    "y": 1.597000002861023,
+                    "z": -36.0
+                }
+            ]
+        },
+        {
+            "region": "Egyptian",
+            "effect": "Sandstorm",
+            "warnings": 4,
+            "activeMeshes": 5,
+            "carvedDuringWarning": 0,
+            "carvedDuringEffect": 0,
+            "carvedAfterStop": 0,
+            "warningSeconds": 5.0,
+            "playSeconds": 20.0,
+            "warningDelta": 3.8443703651428223,
+            "activeDelta": 20.91719627380371,
+            "animationDelta": 5.3781938552856445,
+            "stoppedDelta": 0.0,
+            "centers": [
+                {
+                    "x": -35.0,
+                    "y": 0.11400000005960464,
+                    "z": -16.0000057220459
+                },
+                {
+                    "x": -43.0,
+                    "y": 0.11400000005960464,
+                    "z": -32.00000762939453
+                },
+                {
+                    "x": -35.00000762939453,
+                    "y": 0.11400000005960464,
+                    "z": 15.999996185302734
+                },
+                {
+                    "x": -43.00000762939453,
+                    "y": 0.11400000005960464,
+                    "z": 31.999996185302734
+                }
+            ]
+        }
+    ],
+    "rings": [
+        {
+            "requested": 85.0,
+            "peakRadius": 85.07637023925781,
+            "pixelMeters": 0.12119141221046448,
+            "absoluteError": 0.07637137174606323,
+            "insideDelta": 0.0020472013857215643,
+            "tier": 0
+        },
+        {
+            "requested": 55.0,
+            "peakRadius": 55.049415588378906,
+            "pixelMeters": 0.07841797173023224,
+            "absoluteError": 0.049416154623031616,
+            "insideDelta": 0.004263930022716522,
+            "tier": 1
+        },
+        {
+            "requested": 40.0,
+            "peakRadius": 39.97890853881836,
+            "pixelMeters": 0.05703125521540642,
+            "absoluteError": 0.02109009400010109,
+            "insideDelta": 0.00592669565230608,
+            "tier": 2
+        },
+        {
+            "requested": 25.0,
+            "peakRadius": 25.0224609375,
+            "pixelMeters": 0.03564453125,
+            "absoluteError": 0.0224609375,
+            "insideDelta": 0.016616692766547203,
+            "tier": 3
+        },
+        {
+            "requested": 12.0,
+            "peakRadius": 11.959453582763672,
+            "pixelMeters": 0.017109375447034836,
+            "absoluteError": 0.040546562522649765,
+            "insideDelta": 0.0030704212840646505,
+            "tier": 4
+        },
+        {
+            "requested": 3.0,
+            "peakRadius": 2.960416793823242,
+            "pixelMeters": 0.00755208358168602,
+            "absoluteError": 0.0395832359790802,
+            "insideDelta": 0.03199770674109459,
+            "tier": 5
+        }
+    ],
+    "captures": [
+        {
+            "name": "Greek",
+            "center": {
+                "x": 0.0,
+                "y": 0.10499999672174454,
+                "z": 31.0
+            },
+            "indicatorRadius": 1.929999828338623,
+            "halfDelta": 0.9265921115875244,
+            "fullDelta": 1.2811760902404785,
+            "resetDelta": 0.0,
+            "walkableSamples": 9,
+            "swatch": 1
+        },
+        {
+            "name": "Japanese",
+            "center": {
+                "x": 31.000003814697266,
+                "y": 0.10499999672174454,
+                "z": -0.000003814697265625
+            },
+            "indicatorRadius": 1.929999828338623,
+            "halfDelta": 1.353753924369812,
+            "fullDelta": 1.763896107673645,
+            "resetDelta": 0.0,
+            "walkableSamples": 9,
+            "swatch": 2
+        },
+        {
+            "name": "Inca",
+            "center": {
+                "x": -0.0000027101061732537346,
+                "y": 0.10499999672174454,
+                "z": -31.0
+            },
+            "indicatorRadius": 1.929999828338623,
+            "halfDelta": 0.8547379374504089,
+            "fullDelta": 1.2898333072662354,
+            "resetDelta": 0.0,
+            "walkableSamples": 9,
+            "swatch": 3
+        },
+        {
+            "name": "Egyptian",
+            "center": {
+                "x": -31.000003814697266,
+                "y": 0.10499999672174454,
+                "z": -0.000003814697265625
+            },
+            "indicatorRadius": 1.929999828338623,
+            "halfDelta": 1.5656064748764038,
+            "fullDelta": 1.982082724571228,
+            "resetDelta": 0.0,
+            "walkableSamples": 9,
+            "swatch": 0
+        },
+        {
+            "name": "Eclipse",
+            "center": {
+                "x": 0.0,
+                "y": 0.23199999332427979,
+                "z": 0.0
+            },
+            "indicatorRadius": 2.680000066757202,
+            "halfDelta": 2.842068910598755,
+            "fullDelta": 3.601830005645752,
+            "resetDelta": 0.0,
+            "walkableSamples": 9,
+            "swatch": 2
+        }
+    ],
+    "outsideMeanRGB8At25": [
+        104.00301361083984,
+        99.11851501464844,
+        93.73094940185547,
+        87.69762420654297,
+        80.78337860107422,
+        72.69483947753906
+    ],
+    "frames": [
+        "art/renders/Arena/Events/Greek_Warning.png",
+        "art/renders/Arena/Events/Greek_Play.png",
+        "art/renders/Arena/Events/Greek_Motion.png",
+        "art/renders/Arena/Events/Greek_Coverage.png",
+        "art/renders/Arena/Events/Greek_Stop.png",
+        "art/renders/Arena/Events/Japanese_Warning.png",
+        "art/renders/Arena/Events/Japanese_Play.png",
+        "art/renders/Arena/Events/Japanese_Motion.png",
+        "art/renders/Arena/Events/Japanese_Coverage.png",
+        "art/renders/Arena/Events/Japanese_Stop.png",
+        "art/renders/Arena/Events/Inca_Warning.png",
+        "art/renders/Arena/Events/Inca_Play.png",
+        "art/renders/Arena/Events/Inca_Motion.png",
+        "art/renders/Arena/Events/Inca_Coverage.png",
+        "art/renders/Arena/Events/Inca_Stop.png",
+        "art/renders/Arena/Events/Egyptian_Warning.png",
+        "art/renders/Arena/Events/Egyptian_Play.png",
+        "art/renders/Arena/Events/Egyptian_Motion.png",
+        "art/renders/Arena/Events/Egyptian_Coverage.png",
+        "art/renders/Arena/Events/Egyptian_Stop.png",
+        "art/renders/Arena/Events/Radius_85m.png",
+        "art/renders/Arena/Events/Edge_85m.png",
+        "art/renders/Arena/Events/Radius_55m.png",
+        "art/renders/Arena/Events/Edge_55m.png",
+        "art/renders/Arena/Events/Radius_40m.png",
+        "art/renders/Arena/Events/Edge_40m.png",
+        "art/renders/Arena/Events/Radius_25m.png",
+        "art/renders/Arena/Events/Edge_25m.png",
+        "art/renders/Arena/Events/Radius_12m.png",
+        "art/renders/Arena/Events/Edge_12m.png",
+        "art/renders/Arena/Events/Radius_3m.png",
+        "art/renders/Arena/Events/Edge_3m.png",
+        "art/renders/Arena/Events/Greek_Claim_000.png",
+        "art/renders/Arena/Events/Greek_Claim_050.png",
+        "art/renders/Arena/Events/Greek_Claim_100.png",
+        "art/renders/Arena/Events/Japanese_Claim_000.png",
+        "art/renders/Arena/Events/Japanese_Claim_050.png",
+        "art/renders/Arena/Events/Japanese_Claim_100.png",
+        "art/renders/Arena/Events/Inca_Claim_000.png",
+        "art/renders/Arena/Events/Inca_Claim_050.png",
+        "art/renders/Arena/Events/Inca_Claim_100.png",
+        "art/renders/Arena/Events/Egyptian_Claim_000.png",
+        "art/renders/Arena/Events/Egyptian_Claim_050.png",
+        "art/renders/Arena/Events/Egyptian_Claim_100.png",
+        "art/renders/Arena/Events/Eclipse_Claim_000.png",
+        "art/renders/Arena/Events/Eclipse_Claim_050.png",
+        "art/renders/Arena/Events/Eclipse_Claim_100.png"
+    ]
+}
