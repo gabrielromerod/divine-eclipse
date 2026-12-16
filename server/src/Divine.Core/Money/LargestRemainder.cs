@@ -4,15 +4,6 @@ using System.Numerics;
 
 namespace Divine.Core
 {
-    /// <summary>Integer USDC base units. 1 USDC = 1,000,000 units. Never floating point.</summary>
-    public static class Usdc
-    {
-        public const long PerUsdc = 1_000_000;
-        public const long Ticket = 2 * PerUsdc;
-        public const long MaxEntryStake = 15 * PerUsdc;
-        public const long MaxArmor = 20 * PerUsdc;
-    }
-
     /// <summary>Splits an amount so the parts always sum exactly to the total.</summary>
     public static class LargestRemainder
     {
@@ -26,14 +17,7 @@ namespace Divine.Core
             if (total < 0) throw new ArgumentOutOfRangeException(nameof(total));
             if (weights.Count == 0) throw new ArgumentException("No recipients.", nameof(weights));
 
-            BigInteger sum = BigInteger.Zero;
-            for (int i = 0; i < weights.Count; i++)
-            {
-                if (weights[i] < 0) throw new ArgumentException("Negative weight.", nameof(weights));
-                sum += weights[i];
-            }
-            if (sum.IsZero) throw new ArgumentException("Weights sum to zero.", nameof(weights));
-
+            BigInteger sum = SumOf(weights);
             var parts = new long[weights.Count];
             var remainders = new BigInteger[weights.Count];
             long assigned = 0;
@@ -45,15 +29,7 @@ namespace Divine.Core
                 assigned += parts[i];
             }
 
-            long leftover = total - assigned;
-            var order = new List<int>();
-            for (int i = 0; i < weights.Count; i++) order.Add(i);
-            order.Sort((a, b) =>
-            {
-                int c = remainders[b].CompareTo(remainders[a]);
-                return c != 0 ? c : a.CompareTo(b);
-            });
-            for (int k = 0; k < leftover; k++) parts[order[k]] += 1;
+            HandOutLeftover(parts, remainders, total - assigned);
             return parts;
         }
 
@@ -63,6 +39,30 @@ namespace Divine.Core
             var weights = new long[count];
             for (int i = 0; i < count; i++) weights[i] = 1;
             return Split(total, weights);
+        }
+
+        private static BigInteger SumOf(IReadOnlyList<long> weights)
+        {
+            BigInteger sum = BigInteger.Zero;
+            foreach (long w in weights)
+            {
+                if (w < 0) throw new ArgumentException("Negative weight.", nameof(weights));
+                sum += w;
+            }
+            if (sum.IsZero) throw new ArgumentException("Weights sum to zero.", nameof(weights));
+            return sum;
+        }
+
+        private static void HandOutLeftover(long[] parts, BigInteger[] remainders, long leftover)
+        {
+            var order = new List<int>();
+            for (int i = 0; i < parts.Length; i++) order.Add(i);
+            order.Sort((a, b) =>
+            {
+                int byRemainder = remainders[b].CompareTo(remainders[a]);
+                return byRemainder != 0 ? byRemainder : a.CompareTo(b);
+            });
+            for (int k = 0; k < leftover; k++) parts[order[k]] += 1;
         }
     }
 }

@@ -1,0 +1,43 @@
+using Divine.Core;
+
+namespace Divine.Api.Endpoints
+{
+    /// <summary>Rules and rankings anyone may read.</summary>
+    public static class PublicEndpoints
+    {
+        public const string RulesVersion = "2026-12-16";
+
+        public static void MapPublic(this IEndpointRouteBuilder app)
+        {
+            app.MapGet("/config", () => Results.Ok(new
+            {
+                rulesVersion = RulesVersion,
+                ticket = Usdc.Ticket,
+                maxEntryStake = Usdc.MaxEntryStake,
+                maxArmor = Usdc.MaxArmor,
+                curve = new { baseDurability = ArmorCurve.BaseDurability, maxGain = ArmorCurve.MaxGain, midpoint = ArmorCurve.Midpoint },
+                roomSize = MatchDirector.RoomSize,
+                fundingSeconds = MatchTiming.FundingSeconds,
+                preparationSeconds = MatchTiming.PreparationSeconds,
+                combatEndSeconds = MatchTiming.CombatEndSeconds,
+                suddenDeathSeconds = MatchTiming.SuddenDeathSeconds,
+            }));
+
+            app.MapGet("/stake-quote", (long amount) =>
+            {
+                if (amount < 0 || amount > Usdc.MaxEntryStake) throw new ArgumentOutOfRangeException(nameof(amount));
+                return Results.Ok(new
+                {
+                    stake = amount,
+                    durability = ArmorCurve.Durability(amount),
+                    pieceValues = ArmorCurve.PieceValues(amount),
+                    maxEntryStake = Usdc.MaxEntryStake,
+                    maxArmor = Usdc.MaxArmor,
+                });
+            });
+
+            app.MapGet("/rankings/pantheons", (IProfileStore profiles) =>
+                Results.Ok(profiles.PantheonWins().Select(p => new { pantheon = p.Key, wins = p.Value })));
+        }
+    }
+}

@@ -1,7 +1,9 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Divine.Api/Divine.Api.csproj" />
     <Project Path="src/Divine.Core/Divine.Core.csproj" />
     <Project Path="src/Divine.Fakes/Divine.Fakes.csproj" />
+    <Project Path="src/Divine.Persistence/Divine.Persistence.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Divine.Tests/Divine.Tests.csproj" />

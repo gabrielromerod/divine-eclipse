@@ -100,7 +100,7 @@ Screens 1 to 8 and 19 to 22 need no gameplay, so they can be built and tested fi
 
 | Step | Work | Services |
 | --- | --- | --- |
-| 1 | Core rules, in-memory ports, contract test suites | All fake |
+| 1 | Core rules, matchmaking, login, HTTP API, SQLite money and wallet, tests | Only money and wallet fake. Built. |
 | 2 | Operator console on the fakes, bot matches, zero-pot checks | All fake |
 | 3 | Player screens 1 to 8 and 19 to 24 against the fake Match API | All fake |
 | 4 | Game server with realtime channel and gameplay screens 9 to 18 | All fake |
