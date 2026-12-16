@@ -1,0 +1,9 @@
+# Art production
+
+Read the [root instructions](../AGENTS.md), [Unity instructions](../client/AGENTS.md), [style guide](../docs/art/style-guide.md) and [progress record](../docs/art/PROGRESS.md) first.
+
+- Run Blender headlessly from the repository root. Edit generators in `blender/scripts/`. Keep editable sources in `blender/source/` and review images in `renders/`. Keep .blend files outside Assets.
+- Use one meter per Unity unit, Y up and −Z forward. Use the shared Humanoid skeleton, in-place motion, two weights per vertex and at most two materials. Verify normals, scale and foot contacts after import.
+- Use the Editor tools in `client/Divine Eclipse/Assets/Editor/Art/` for prefabs, import settings, scenes and validation. Keep metadata with each Unity asset. Never hand-edit scene YAML.
+- Derive slot names from the glossary. Preview geometry has no authority over combat. Never add a model for a non-MVP ability.
+- Record external operations before running them. Check existing results before resuming, update the checklist per asset and report failed checks. Commit only the intended batch. Leave builds and caches untracked.

@@ -1,0 +1,229 @@
+# Art production log
+
+Local branch `art/mvp-assets` · started 2026-12-16 · [approved brief](https://chatgpt.com/space/page_516aed26b2888191a51ed0875012ce6d)
+
+## Plan
+
+1. Record palettes, traditional attributes and silhouette rules before modeling. Set up reproducible Blender and Editor tools.
+2. Verify Zeus, including all ten motions and all UI and effects, before extending the pipeline.
+3. Complete Ra, Amaterasu and Inti. Inspect renders and verify imports for each.
+4. Assemble the five-region kit in Arena_MVP. Test dimensions, routes, camera and champion placement.
+5. Complete the remaining effects, then icons. Check every effect against the grid.
+6. Batch-import, test the unchanged training scene and build for Mac. Link measured results and any gaps.
+
+The baseline includes unrelated Unity preloaded asset changes and an untracked dedicated-server settings folder. Exclude both from commits. Keep SunTrial, build scenes and all gameplay unchanged.
+
+## Operations outside the checkout
+
+- 2026-12-16 · Close the approved plan on its existing private Page and remove the planning prefix from the task title.
+- 2026-12-16 · Headless Blender runs may write temporary files and shader caches. Use factory startup, leave preferences unchanged and keep sources, exports and QA inside the checkout.
+- 2026-12-16 · Check Unity CLI status, then use the installed Editor for import, tests, renders and a local Mac build. Editor sessions may refresh local licensing, caches, logs and Hub history. The existing training scene can contact its configured Unity services during regression tests. Do not change service settings, install modules or publish.
+- 2026-12-16 · If Unity has the project open, use an isolated project copy under ignored build storage for batch work to avoid closing anyone’s working scene.
+
+## Checklist
+
+Each entry links to its artifact or validation evidence. Recheck existing files before retrying a failed operation.
+
+| Asset | Status | Evidence |
+| --- | --- | --- |
+| Zeus · Source | Queued | Pending |
+| Zeus · Model | Queued | Pending |
+| Zeus · Atlas | Queued | Pending |
+| Zeus · Avatar | Queued | Pending |
+| Zeus · Controller | Queued | Pending |
+| Zeus · Prefab | Queued | Pending |
+| Zeus · Idle | Queued | Pending |
+| Zeus · Run | Queued | Pending |
+| Zeus · BasicAttack | Queued | Pending |
+| Zeus · H1 | Queued | Pending |
+| Zeus · H2 | Queued | Pending |
+| Zeus · Ultimate | Queued | Pending |
+| Zeus · HitReact | Queued | Pending |
+| Zeus · Death | Queued | Pending |
+| Zeus · Victory | Queued | Pending |
+| Zeus · Channel | Queued | Pending |
+| Zeus · Portrait | Queued | Pending |
+| Zeus · Turntable | Queued | Pending |
+| Ra · Source | Queued | Pending |
+| Ra · Model | Queued | Pending |
+| Ra · Atlas | Queued | Pending |
+| Ra · Avatar | Queued | Pending |
+| Ra · Controller | Queued | Pending |
+| Ra · Prefab | Queued | Pending |
+| Ra · Idle | Queued | Pending |
+| Ra · Run | Queued | Pending |
+| Ra · BasicAttack | Queued | Pending |
+| Ra · H1 | Queued | Pending |
+| Ra · H2 | Queued | Pending |
+| Ra · Ultimate | Queued | Pending |
+| Ra · HitReact | Queued | Pending |
+| Ra · Death | Queued | Pending |
+| Ra · Victory | Queued | Pending |
+| Ra · Channel | Queued | Pending |
+| Ra · Portrait | Queued | Pending |
+| Ra · Turntable | Queued | Pending |
+| Amaterasu · Source | Queued | Pending |
+| Amaterasu · Model | Queued | Pending |
+| Amaterasu · Atlas | Queued | Pending |
+| Amaterasu · Avatar | Queued | Pending |
+| Amaterasu · Controller | Queued | Pending |
+| Amaterasu · Prefab | Queued | Pending |
+| Amaterasu · Idle | Queued | Pending |
+| Amaterasu · Run | Queued | Pending |
+| Amaterasu · BasicAttack | Queued | Pending |
+| Amaterasu · H1 | Queued | Pending |
+| Amaterasu · H2 | Queued | Pending |
+| Amaterasu · Ultimate | Queued | Pending |
+| Amaterasu · HitReact | Queued | Pending |
+| Amaterasu · Death | Queued | Pending |
+| Amaterasu · Victory | Queued | Pending |
+| Amaterasu · Channel | Queued | Pending |
+| Amaterasu · Portrait | Queued | Pending |
+| Amaterasu · Turntable | Queued | Pending |
+| Inti · Source | Queued | Pending |
+| Inti · Model | Queued | Pending |
+| Inti · Atlas | Queued | Pending |
+| Inti · Avatar | Queued | Pending |
+| Inti · Controller | Queued | Pending |
+| Inti · Prefab | Queued | Pending |
+| Inti · Idle | Queued | Pending |
+| Inti · Run | Queued | Pending |
+| Inti · BasicAttack | Queued | Pending |
+| Inti · H1 | Queued | Pending |
+| Inti · H2 | Queued | Pending |
+| Inti · Ultimate | Queued | Pending |
+| Inti · HitReact | Queued | Pending |
+| Inti · Death | Queued | Pending |
+| Inti · Victory | Queued | Pending |
+| Inti · Channel | Queued | Pending |
+| Inti · Portrait | Queued | Pending |
+| Inti · Turntable | Queued | Pending |
+| Arena · Scene | Queued | Pending |
+| Zeus · Basic · VFX | Queued | Pending |
+| Zeus · Basic · Icon | Queued | Pending |
+| Zeus · H1 · VFX | Queued | Pending |
+| Zeus · H1 · Icon | Queued | Pending |
+| Zeus · H2 · VFX | Queued | Pending |
+| Zeus · H2 · Icon | Queued | Pending |
+| Zeus · Ultimate · VFX | Queued | Pending |
+| Zeus · Ultimate · Icon | Queued | Pending |
+| Poseidón · Basic · VFX | Queued | Pending |
+| Poseidón · Basic · Icon | Queued | Pending |
+| Poseidón · H1 · VFX | Queued | Pending |
+| Poseidón · H1 · Icon | Queued | Pending |
+| Poseidón · H2 · VFX | Queued | Pending |
+| Poseidón · H2 · Icon | Queued | Pending |
+| Poseidón · Ultimate · VFX | Queued | Pending |
+| Poseidón · Ultimate · Icon | Queued | Pending |
+| Ares · Basic · VFX | Queued | Pending |
+| Ares · Basic · Icon | Queued | Pending |
+| Ares · H1 · VFX | Queued | Pending |
+| Ares · H1 · Icon | Queued | Pending |
+| Ares · H2 · VFX | Queued | Pending |
+| Ares · H2 · Icon | Queued | Pending |
+| Ares · Ultimate · VFX | Queued | Pending |
+| Ares · Ultimate · Icon | Queued | Pending |
+| Atenea · Basic · VFX | Queued | Pending |
+| Atenea · Basic · Icon | Queued | Pending |
+| Atenea · H1 · VFX | Queued | Pending |
+| Atenea · H1 · Icon | Queued | Pending |
+| Atenea · H2 · VFX | Queued | Pending |
+| Atenea · H2 · Icon | Queued | Pending |
+| Atenea · Ultimate · VFX | Queued | Pending |
+| Atenea · Ultimate · Icon | Queued | Pending |
+| Ra · Basic · VFX | Queued | Pending |
+| Ra · Basic · Icon | Queued | Pending |
+| Ra · H1 · VFX | Queued | Pending |
+| Ra · H1 · Icon | Queued | Pending |
+| Ra · H2 · VFX | Queued | Pending |
+| Ra · H2 · Icon | Queued | Pending |
+| Ra · Ultimate · VFX | Queued | Pending |
+| Ra · Ultimate · Icon | Queued | Pending |
+| Horus · Basic · VFX | Queued | Pending |
+| Horus · Basic · Icon | Queued | Pending |
+| Horus · H1 · VFX | Queued | Pending |
+| Horus · H1 · Icon | Queued | Pending |
+| Horus · H2 · VFX | Queued | Pending |
+| Horus · H2 · Icon | Queued | Pending |
+| Horus · Ultimate · VFX | Queued | Pending |
+| Horus · Ultimate · Icon | Queued | Pending |
+| Neith · Basic · VFX | Queued | Pending |
+| Neith · Basic · Icon | Queued | Pending |
+| Neith · H1 · VFX | Queued | Pending |
+| Neith · H1 · Icon | Queued | Pending |
+| Neith · H2 · VFX | Queued | Pending |
+| Neith · H2 · Icon | Queued | Pending |
+| Neith · Ultimate · VFX | Queued | Pending |
+| Neith · Ultimate · Icon | Queued | Pending |
+| Anubis · Basic · VFX | Queued | Pending |
+| Anubis · Basic · Icon | Queued | Pending |
+| Anubis · H1 · VFX | Queued | Pending |
+| Anubis · H1 · Icon | Queued | Pending |
+| Anubis · H2 · VFX | Queued | Pending |
+| Anubis · H2 · Icon | Queued | Pending |
+| Anubis · Ultimate · VFX | Queued | Pending |
+| Anubis · Ultimate · Icon | Queued | Pending |
+| Tsukuyomi · Basic · VFX | Queued | Pending |
+| Tsukuyomi · Basic · Icon | Queued | Pending |
+| Tsukuyomi · H1 · VFX | Queued | Pending |
+| Tsukuyomi · H1 · Icon | Queued | Pending |
+| Tsukuyomi · H2 · VFX | Queued | Pending |
+| Tsukuyomi · H2 · Icon | Queued | Pending |
+| Tsukuyomi · Ultimate · VFX | Queued | Pending |
+| Tsukuyomi · Ultimate · Icon | Queued | Pending |
+| Raijin · Basic · VFX | Queued | Pending |
+| Raijin · Basic · Icon | Queued | Pending |
+| Raijin · H1 · VFX | Queued | Pending |
+| Raijin · H1 · Icon | Queued | Pending |
+| Raijin · H2 · VFX | Queued | Pending |
+| Raijin · H2 · Icon | Queued | Pending |
+| Raijin · Ultimate · VFX | Queued | Pending |
+| Raijin · Ultimate · Icon | Queued | Pending |
+| Susanoo · Basic · VFX | Queued | Pending |
+| Susanoo · Basic · Icon | Queued | Pending |
+| Susanoo · H1 · VFX | Queued | Pending |
+| Susanoo · H1 · Icon | Queued | Pending |
+| Susanoo · H2 · VFX | Queued | Pending |
+| Susanoo · H2 · Icon | Queued | Pending |
+| Susanoo · Ultimate · VFX | Queued | Pending |
+| Susanoo · Ultimate · Icon | Queued | Pending |
+| Amaterasu · Basic · VFX | Queued | Pending |
+| Amaterasu · Basic · Icon | Queued | Pending |
+| Amaterasu · H1 · VFX | Queued | Pending |
+| Amaterasu · H1 · Icon | Queued | Pending |
+| Amaterasu · H2 · VFX | Queued | Pending |
+| Amaterasu · H2 · Icon | Queued | Pending |
+| Amaterasu · Ultimate · VFX | Queued | Pending |
+| Amaterasu · Ultimate · Icon | Queued | Pending |
+| Inti · Basic · VFX | Queued | Pending |
+| Inti · Basic · Icon | Queued | Pending |
+| Inti · H1 · VFX | Queued | Pending |
+| Inti · H1 · Icon | Queued | Pending |
+| Inti · H2 · VFX | Queued | Pending |
+| Inti · H2 · Icon | Queued | Pending |
+| Inti · Ultimate · VFX | Queued | Pending |
+| Inti · Ultimate · Icon | Queued | Pending |
+| Viracocha · Basic · VFX | Queued | Pending |
+| Viracocha · Basic · Icon | Queued | Pending |
+| Viracocha · H1 · VFX | Queued | Pending |
+| Viracocha · H1 · Icon | Queued | Pending |
+| Viracocha · H2 · VFX | Queued | Pending |
+| Viracocha · H2 · Icon | Queued | Pending |
+| Viracocha · Ultimate · VFX | Queued | Pending |
+| Viracocha · Ultimate · Icon | Queued | Pending |
+| Supay · Basic · VFX | Queued | Pending |
+| Supay · Basic · Icon | Queued | Pending |
+| Supay · H1 · VFX | Queued | Pending |
+| Supay · H1 · Icon | Queued | Pending |
+| Supay · H2 · VFX | Queued | Pending |
+| Supay · H2 · Icon | Queued | Pending |
+| Supay · Ultimate · VFX | Queued | Pending |
+| Supay · Ultimate · Icon | Queued | Pending |
+| Pachamama · Basic · VFX | Queued | Pending |
+| Pachamama · Basic · Icon | Queued | Pending |
+| Pachamama · H1 · VFX | Queued | Pending |
+| Pachamama · H1 · Icon | Queued | Pending |
+| Pachamama · H2 · VFX | Queued | Pending |
+| Pachamama · H2 · Icon | Queued | Pending |
+| Pachamama · Ultimate · VFX | Queued | Pending |
+| Pachamama · Ultimate · Icon | Queued | Pending |

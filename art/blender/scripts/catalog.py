@@ -1,0 +1,76 @@
+"""Paths, status ledger and shared art direction. Runs in system Python or Blender."""
+from pathlib import Path
+import os, re, sys, hashlib, json, shutil, zlib, struct
+ROOT=Path(__file__).resolve().parents[3]
+ART=ROOT/'art'
+UA=ROOT/'client'/'Divine Eclipse'/'Assets'
+UNITY=UA/'Art'
+SRC=ART/'blender/source'
+OUT=ART/'renders'
+CHECK=ART/'evidence'
+TMP=ART/'.scratch'
+LOG=ROOT/'docs/art/PROGRESS.md'
+PALS={
+    'Greek':    ('172858','315BC0','E9AC46','AAEEFF'),
+    'Egyptian': ('092F43','117F89','EE812B','FFE49B'),
+    'Japanese': ('431537','BA2943','F3958B','FFF1DA'),
+    'Inca':     ('342044','763888','FFB433','76E9CA'),
+    'Eclipse':  ('16182F','484665','D6A95D','E2DDFF')}
+CHAMPS={'Zeus':'Greek','Ra':'Egyptian','Amaterasu':'Japanese','Inti':'Inca'}
+SLOTS=['Basic','H1','H2','Ultimate']
+CLIPS={'Idle':72,'Run':18,'BasicAttack':27,'H1':33,'H2':40,'Ultimate':56,
+       'HitReact':17,'Death':50,'Victory':78,'Channel':48}
+LOOPS={'Idle','Run','Channel'}
+def rows(name):
+    for line in (ROOT/'docs'/name).read_text().splitlines():
+        if line.startswith('| '): yield [s.strip() for s in line.strip('|').split('|')]
+ROSTER={r[1]:(r[0],r[2]) for r in rows('04-pantheons-and-champions.md') if r[0] in PALS}
+NAMES={(g,'Basic' if s=='Basic attack' else s):n for g,s,n,es in rows('glossary.md') if g in ROSTER}
+assert len(ROSTER)==16 and len(NAMES)==64
+def champ(g): return UNITY/'Characters'/CHAMPS[g]/g
+def vfx(g,s): return UNITY/'VFX'/ROSTER[g][0]/g/f'DE_VFX_{g}_{s}.prefab'
+def icon(g,s): return UNITY/'UI/AbilityIcons'/f'DE_Icon_{g}_{s}.png'
+def portrait(g): return UNITY/'UI/Portraits'/f'DE_{g}_Portrait.png'
+def path(p):
+    p=Path(p)
+    p.parent.mkdir(parents=True,exist_ok=True)
+    return p
+def rel(p): return Path(p).relative_to(ROOT).as_posix()
+def write_json(p,data): path(p).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+def mark(key,status,p):
+    p=Path(p)
+    if status!='Queued': assert p.is_file() and p.stat().st_size,p
+    text=LOG.read_text()
+    token='| '+key+' |'
+    lines=text.splitlines()
+    link=rel(p).replace(' ','%20')
+    name=p.name
+    item='['+name+'](../../'+link+')' if status!='Queued' else 'Pending'
+    line=f'{token} {status} | {item} |'
+    for i,v in enumerate(lines):
+        if v.startswith(token):
+            if lines[i]==line or (status=='Queued' and 'Queued' not in v): return
+            lines[i]=line
+            break
+    else: lines.append(line)
+    temp=LOG.with_suffix('.tmp')
+    temp.write_text('\n'.join(lines)+'\n')
+    temp.replace(LOG)
+def initialize():
+    if '| Asset | Status | Evidence |' not in LOG.read_text():
+        with LOG.open('a') as f: f.write('\n| Asset | Status | Evidence |\n| --- | --- | --- |\n')
+    for g in CHAMPS:
+        for part in ('Source','Model','Atlas','Avatar','Controller','Prefab',*CLIPS,'Portrait','Turntable'):
+            mark(g+' · '+part,'Queued',SRC)
+    mark('Arena · Scene','Queued',SRC)
+    for g,s in NAMES:
+        for kind in ('VFX','Icon'): mark(f'{g} · {s} · {kind}','Queued',SRC)
+def png(p,a):
+    """Write authored uint8 RGB(A) pixels in top-down order without external imaging libraries."""
+    h,w,c=a.shape
+    assert a.dtype.name=='uint8' and c in (3,4)
+    def chunk(t,b): return struct.pack('>I',len(b))+t+b+struct.pack('>I',zlib.crc32(t+b))
+    data=b''.join(b'\0'+r.tobytes() for r in a)
+    blob=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2 if c==3 else 6,0,0,0))+chunk(b'IDAT',zlib.compress(data,7))+chunk(b'IEND',b'')
+    path(p).write_bytes(blob)
+if __name__=='__main__': initialize()
