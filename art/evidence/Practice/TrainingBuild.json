@@ -1,0 +1,27 @@
+{
+  "engine": "6000.7.0f1",
+  "platform": "StandaloneOSX",
+  "scene": "Assets/Scenes/SunTrial.unity",
+  "app": "Build/PracticeTraining/Divine Eclipse.app",
+  "result": "Succeeded",
+  "executableSHA256": "794c8e6ffbdf7485e0fbe095cca2262d93f277124b6a6a406076475e0db4163b",
+  "errors": 0,
+  "warnings": 2,
+  "bytes": 86707517,
+  "seconds": 5.526363,
+  "unchangedSceneList": true,
+  "packedScenes": [
+    "Assets/Scenes/SunTrial.unity"
+  ],
+  "environmentMeshes": 0,
+  "championMeshes": 0,
+  "guardianMeshes": 0,
+  "abilityIcons": 0,
+  "notices": [
+    "Project ID unavailable to Unity Services in the isolated build.",
+    "No Unity Cloud credentials for native symbol upload."
+  ],
+  "binary": "Mach-O 64-bit executable arm64",
+  "revision": "678a919ce9b8c20ee81eb5d6a5b907da6ce66c59",
+  "logSHA256": "c381b49b994f5e36af8c43cfa85ecae3beec75f6d8f4f1cbc1d908cd77e7fa72"
+}

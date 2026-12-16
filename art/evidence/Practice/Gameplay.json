@@ -19,15 +19,33 @@
     "routes": 1680,
     "steps": 415406
   },
+  "layout": {
+    "trails": 152,
+    "nodes": 100,
+    "terminalLandmarks": [
+      "Greek.Landmark.temple"
+    ],
+    "deadEnds": 0,
+    "platforms": 9,
+    "minExits": 7,
+    "stairs": 6,
+    "seams": 392,
+    "crossings": 309,
+    "maxHeightErrorM": 0.00121
+  },
   "movement": {
     "sweeps": 3048,
     "gaps": 1067,
     "narrow": 0,
     "minWidth": 1.561
   },
+  "meshInstances": 107,
   "patrol": {
     "runs": 8,
     "agents": 56,
     "maxIdleSeconds": 3.97
-  }
+  },
+  "Sightlines": 1.0,
+  "CaptureSightlines": 0.9806763529777527,
+  "movingGroups": 28
 }

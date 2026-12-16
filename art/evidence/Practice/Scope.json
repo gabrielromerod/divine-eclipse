@@ -1,0 +1,16 @@
+{
+  "base": "5dd0f6c65571e4e70e1d793dcc75ed81adc09aee",
+  "protected": {
+    "champions": 628,
+    "abilities": 714,
+    "training": 9,
+    "design": 3,
+    "services": 2
+  },
+  "changedProtected": [],
+  "uniqueGUIDs": 1455,
+  "missingMetadata": [],
+  "packageAdded": "com.unity.ui.test-framework@6.7.0",
+  "sunTrialSHA256": "53f19e487a7322cbcb1034821b290f54fd3552cd5992f83cef5936520a2cbf90",
+  "defaultScenesSHA256": "b04afd14d0fba389bcfb20f498580ee72bb8296c88b01ecc18fbdd8e0a2713ab"
+}

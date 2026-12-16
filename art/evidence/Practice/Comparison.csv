@@ -1,0 +1,23 @@
+arena,view,trisMin,trisMax,drawMin,drawMax,srpDrawMin,srpDrawMax,passMin,passMax,srpBatches,staticBatches,dynamicBatches,instancedMeshes,hybridBatches
+before,Center,172541,172541,191,191,187,187,10,10,6,0,0,0,0
+before,Greek altar,129085,129085,161,161,157,157,12,12,8,0,0,0,0
+before,Japanese altar,137951,137951,172,172,168,168,12,12,8,0,0,0,0
+before,Inca altar,104231,104231,153,153,149,149,12,12,8,0,0,0,0
+before,Egyptian altar,109613,109613,156,156,152,152,12,12,8,0,0,0,0
+before,Greek event and boundary,90075,90075,146,146,135,135,19,19,8,0,0,0,0
+before,Japanese event and boundary,126295,126295,163,163,152,152,15,15,8,0,0,0,0
+before,Inca event and boundary,81853,81853,146,146,138,138,15,15,8,0,0,0,0
+before,Egyptian event and boundary,81911,81911,143,143,134,134,15,15,8,0,0,0,0
+before,Final relic and boundary,172543,172543,192,192,186,186,11,11,5,0,0,0,0
+before,Whole map,326485,326485,590,590,585,585,16,16,11,0,0,0,0
+practice,Center,124848,124848,125,125,121,121,15,15,11,0,0,0,0
+practice,Greek altar,123516,123516,119,119,115,115,14,14,10,0,0,0,0
+practice,Japanese altar,189095,189095,172,172,168,168,14,14,10,0,0,0,0
+practice,Inca altar,146296,146296,146,146,142,142,16,16,12,0,0,0,0
+practice,Egyptian altar,131035,131035,131,131,127,127,15,15,11,0,0,0,0
+practice,Greek event and boundary,138492,138492,129,129,120,120,16,16,8,0,0,0,0
+practice,Japanese event and boundary,160408,160408,167,167,160,160,15,15,8,0,0,0,0
+practice,Inca event and boundary,132003,132003,136,136,127,127,19,19,12,0,0,0,0
+practice,Egyptian event and boundary,130750,130750,119,119,111,111,17,17,10,0,0,0,0
+practice,Final relic and boundary,124850,124850,126,126,120,120,17,17,11,0,0,0,0
+practice,Whole map,492678,492678,879,879,874,874,19,19,14,0,0,0,0

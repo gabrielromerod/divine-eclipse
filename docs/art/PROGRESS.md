@@ -84,6 +84,8 @@ External operations planned for this pass include reading Unity documentation an
 - Unity imported explicit convex collision for all four outcrops, [12 unique collider meshes and 107 instances](../../art/evidence/Practice/MeshBakes.csv). The first populated measurement stopped because Play Mode restored its own graphics tier. Select Mobile again on entry and check the pipeline after warmup. A second isolated project will verify the new importer flags and the affected Mac player.
 - The Standalone target defaults to PC_RPAsset on Play Mode transition. Wait for eight frames after entry, check the actual pipeline and retain only validated Mobile samples. The original Editor stayed at its configured tier.
 - Standalone excludes the Mobile quality tier even after the session starts. In the disposable snapshot only, bind the project’s Mobile_RPAsset to the current Mac tier for the populated measurement and report both names. The subsequent original Play Mode run repeated all 5,016 walks, 128 casts and 43 control checks without a failure after pre-baking.
+- The isolated [final import](../../art/evidence/Practice/CleanImport.json) of dc39500 refreshed 1,398 paths in 63.974 s. Zero import errors or art warnings. Collider flags, sites and navigation match the working Editor. The [populated capture](../../art/evidence/Practice/Populated.csv) used the Mobile pipeline on the Standalone PC tier. Verified 600 frames and [10 images](../../art/renders/Practice/Populated). The isolated Package Manager logged a shutdown pipe error after the samples were written. Keep this distinct from import and build diagnostics.
+- Verified [Arena_MVP](../../art/evidence/Practice/ArenaBuild.json) and [Sun Trial](../../art/evidence/Practice/TrainingBuild.json) in separate arm64 builds. Each packed just its requested scene and had zero build errors. Both reported missing Unity Services project ID and Cloud symbol credentials in isolation. The arena packed all 16 champion, nine creature and 132 scenery meshes. The collision warning is gone. The [final evidence gate](../../art/blender/scripts/practice_verify.py) also checks trail connectivity, all spawn pairs, seams, exits, visibility, ambient motion, population size and protected paths.
 
 ## Verification snapshot · December 16
 
@@ -1240,7 +1242,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Preview sheet · Landmarks | Generated | [Landmarks.png](../../art/renders/Arena/Events/Landmarks.png) |
 | Arena · Capture visibility | Compared five capture indicators | [CaptureSightlines.json](../../art/evidence/Practice/CaptureSightlines.json) |
 | Arena · Placement inventory | Measured | [Placements.json](../../art/evidence/Practice/Placements.json) |
-| Arena · Editor rendering | 11 views and 176 frames | [EditorFrames.json](../../art/evidence/EditorFrames.json) |
+| Arena · Editor rendering | 352 paired frames, 22 Frame Debugger captures | [Comparison.csv](../../art/evidence/Practice/Comparison.csv) |
 | Arena · Material baseline | 11 views and 176 frames | [BeforeAtlas.json](../../art/evidence/BeforeAtlas.json) |
 | DE_Eclipse_Surface | Generated | [DE_Eclipse_Surface.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Surface.png) |
 | DE_Eclipse_Patina · Material | Generated | [DE_Eclipse_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Patina.mat) |
@@ -1249,7 +1251,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Egyptian_Patina · Material | Generated | [DE_Egyptian_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Patina.mat) |
 | DE_Inca_Patina · Material | Generated | [DE_Inca_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Patina.mat) |
 | Arena · Material comparison | Measured | [MaterialComparison.json](../../art/evidence/MaterialComparison.json) |
-| Arena · NavMesh reopened | 220 paths after visual Stop | [NavMeshReopened.json](../../art/evidence/NavMeshReopened.json) |
+| Arena · NavMesh reopened | 1,680 walked after reopening | [WalkRestored.csv](../../art/evidence/Practice/WalkRestored.csv) |
 | Zeus · In arena | Instantiated | [Zeus.png](../../art/renders/Roster/InArena/Zeus.png) |
 | Poseidon · In arena | Instantiated | [Poseidon.png](../../art/renders/Roster/InArena/Poseidon.png) |
 | Ares · In arena | Instantiated | [Ares.png](../../art/renders/Roster/InArena/Ares.png) |
@@ -1266,10 +1268,10 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Viracocha · In arena | Instantiated | [Viracocha.png](../../art/renders/Roster/InArena/Viracocha.png) |
 | Supay · In arena | Instantiated | [Supay.png](../../art/renders/Roster/InArena/Supay.png) |
 | Pachamama · In arena | Instantiated | [Pachamama.png](../../art/renders/Roster/InArena/Pachamama.png) |
-| Integration · Arena and training | Validated dependencies | [ImportReview.json](../../art/evidence/ImportReview.json) |
+| Integration · Arena and training | 16 champions and default scene checked | [ImportReview.json](../../art/evidence/Practice/ImportReview.json) |
 | Arena · 16 champion comparison | Rendered | [UnityArena.png](../../art/renders/Roster/UnityArena.png) |
 | Integration · SunTrial | Exercised in Play Mode | [TrainingRegression.json](../../art/evidence/Practice/TrainingRegression.json) |
-| Integration · Clean batch import | Passed | [CleanImport.json](../../art/evidence/CleanImport.json) |
+| Integration · Clean batch import | 0 import errors, 0 art warnings | [CleanImport.json](../../art/evidence/Practice/CleanImport.json) |
 | DE_Eclipse_Ground · Triangle collision | Pre-baked | [DE_Eclipse_Ground.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Ground.fbx.meta) |
 | DE_Eclipse_Way · Triangle collision | Pre-baked | [DE_Eclipse_Way.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Way.fbx.meta) |
 | DE_Eclipse_Sanctuary · Triangle collision | Pre-baked | [DE_Eclipse_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Sanctuary.fbx.meta) |
@@ -1298,12 +1300,12 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_CornerL · Triangle collision | Pre-baked | [DE_Inca_CornerL.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerL.fbx.meta) |
 | DE_Inca_Altar · Triangle collision | Pre-baked | [DE_Inca_Altar.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Altar.fbx.meta) |
 | DE_Inca_Sanctuary · Triangle collision | Pre-baked | [DE_Inca_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Sanctuary.fbx.meta) |
-| Arena · Player collision | 28 pre-baked floors compared | [CollisionReview.json](../../art/evidence/CollisionReview.json) |
-| Integration · MacBuild | Compiled for macOS | [MacBuild.json](../../art/evidence/MacBuild.json) |
-| Integration · ArenaBuild | Compiled for macOS | [ArenaBuild.json](../../art/evidence/ArenaBuild.json) |
-| Integration · Scope and metadata | Verified | [Scope.json](../../art/evidence/Scope.json) |
+| Arena · Player collision | 107 pre-baked mesh colliders | [MeshBakes.csv](../../art/evidence/Practice/MeshBakes.csv) |
+| Integration · MacBuild | Compiled Sun Trial for macOS arm64 | [TrainingBuild.json](../../art/evidence/Practice/TrainingBuild.json) |
+| Integration · ArenaBuild | Compiled for macOS arm64 | [ArenaBuild.json](../../art/evidence/Practice/ArenaBuild.json) |
+| Integration · Scope and metadata | 1,455 distinct GUIDs, protected paths unchanged | [Scope.json](../../art/evidence/Practice/Scope.json) |
 | Integration · Baseline import | Passed before collision baking | [ImportBeforeCollision.json](../../art/evidence/ImportBeforeCollision.json) |
-| Arena · NavMesh restored | 220 paths match open state | [NavMeshReopened.json](../../art/evidence/NavMeshReopened.json) |
+| Arena · NavMesh restored | 1,680 paths match the open state | [PracticeRestored.csv](../../art/evidence/Practice/PracticeRestored.csv) |
 | Project status | Updated | [README.md](../../README.md) |
 | Arena · Module bindings | Verified | [ArenaKit.json](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaKit.json) |
 | DE_Eclipse_Capture · Shader | Compiled in arena build | [DE_Eclipse_Capture.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Capture.shader) |
@@ -1768,3 +1770,64 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Preview · Edge_16m | Captured on Mobile | [Edge_16m.png](../../art/renders/Practice/Events/Edge_16m.png) |
 | Preview · Radius_4m | Captured on Mobile | [Radius_4m.png](../../art/renders/Practice/Events/Radius_4m.png) |
 | Preview · Edge_4m | Captured on Mobile | [Edge_4m.png](../../art/renders/Practice/Events/Edge_4m.png) |
+| Practice · Camera stress | 600 frames | [Populated.csv](../../art/evidence/Practice/Populated.csv) |
+| Practice · Play Mode | 43 checks | [Session.txt](../../art/evidence/Practice/Session.txt) |
+| Practice · Cast matrix | 128 casts | [PlayCasts.csv](../../art/evidence/Practice/PlayCasts.csv) |
+| Practice · HUD | UI Toolkit fixture passed | [UIStates.json](../../art/evidence/Practice/UIStates.json) |
+| Practice · All routes | 5,016 routes, 1,240,302 steps | [Gameplay.json](../../art/evidence/Practice/Gameplay.json) |
+| Practice · Ambient movement | 28 moving groups | [Ambient.csv](../../art/evidence/Practice/Ambient.csv) |
+| Practice · Rival exploration | Eight trials | [Journeys.csv](../../art/evidence/Practice/Journeys.csv) |
+| Practice · Amaterasu at spawn | Instantiated in clean import | [Amaterasu.png](../../art/renders/Practice/InArena/Amaterasu.png) |
+| Practice · Supay at spawn | Instantiated in clean import | [Supay.png](../../art/renders/Practice/InArena/Supay.png) |
+| Practice · Athena at spawn | Instantiated in clean import | [Athena.png](../../art/renders/Practice/InArena/Athena.png) |
+| Practice · Ares at spawn | Instantiated in clean import | [Ares.png](../../art/renders/Practice/InArena/Ares.png) |
+| Practice · Pachamama at spawn | Instantiated in clean import | [Pachamama.png](../../art/renders/Practice/InArena/Pachamama.png) |
+| Practice · Inti at spawn | Instantiated in clean import | [Inti.png](../../art/renders/Practice/InArena/Inti.png) |
+| Practice · Horus at spawn | Instantiated in clean import | [Horus.png](../../art/renders/Practice/InArena/Horus.png) |
+| Practice · Tsukuyomi at spawn | Instantiated in clean import | [Tsukuyomi.png](../../art/renders/Practice/InArena/Tsukuyomi.png) |
+| Practice · Neith at spawn | Instantiated in clean import | [Neith.png](../../art/renders/Practice/InArena/Neith.png) |
+| Practice · Ra at spawn | Instantiated in clean import | [Ra.png](../../art/renders/Practice/InArena/Ra.png) |
+| Practice · Anubis at spawn | Instantiated in clean import | [Anubis.png](../../art/renders/Practice/InArena/Anubis.png) |
+| Practice · Poseidon at spawn | Instantiated in clean import | [Poseidon.png](../../art/renders/Practice/InArena/Poseidon.png) |
+| Practice · Susanoo at spawn | Instantiated in clean import | [Susanoo.png](../../art/renders/Practice/InArena/Susanoo.png) |
+| Practice · Viracocha at spawn | Instantiated in clean import | [Viracocha.png](../../art/renders/Practice/InArena/Viracocha.png) |
+| Practice · Zeus at spawn | Instantiated in clean import | [Zeus.png](../../art/renders/Practice/InArena/Zeus.png) |
+| Practice · Raijin at spawn | Instantiated in clean import | [Raijin.png](../../art/renders/Practice/InArena/Raijin.png) |
+| Practice · Japanese28 | Populated view | [Japanese28.png](../../art/renders/Practice/Populated/Japanese28.png) |
+| Practice · Spawn78 | Populated view | [Spawn78.png](../../art/renders/Practice/Populated/Spawn78.png) |
+| Practice · Greek78 | Populated view | [Greek78.png](../../art/renders/Practice/Populated/Greek78.png) |
+| Practice · Egyptian28 | Populated view | [Egyptian28.png](../../art/renders/Practice/Populated/Egyptian28.png) |
+| Practice · Inca28 | Populated view | [Inca28.png](../../art/renders/Practice/Populated/Inca28.png) |
+| Practice · Egyptian78 | Populated view | [Egyptian78.png](../../art/renders/Practice/Populated/Egyptian78.png) |
+| Practice · Japanese78 | Populated view | [Japanese78.png](../../art/renders/Practice/Populated/Japanese78.png) |
+| Practice · Spawn28 | Populated view | [Spawn28.png](../../art/renders/Practice/Populated/Spawn28.png) |
+| Practice · Greek28 | Populated view | [Greek28.png](../../art/renders/Practice/Populated/Greek28.png) |
+| Practice · Inca78 | Populated view | [Inca78.png](../../art/renders/Practice/Populated/Inca78.png) |
+| Movement · GreekPulse | Paired exposures | [GreekPulse.png](../../art/renders/Practice/Ambient/GreekPulse.png) |
+| Movement · GreekGrass | Paired exposures | [GreekGrass.png](../../art/renders/Practice/Ambient/GreekGrass.png) |
+| Movement · GreekCloud | Paired exposures | [GreekCloud.png](../../art/renders/Practice/Ambient/GreekCloud.png) |
+| Movement · JapaneseBanner | Paired exposures | [JapaneseBanner.png](../../art/renders/Practice/Ambient/JapaneseBanner.png) |
+| Movement · GreekSmoke | Paired exposures | [GreekSmoke.png](../../art/renders/Practice/Ambient/GreekSmoke.png) |
+| Movement · EgyptianBanner | Paired exposures | [EgyptianBanner.png](../../art/renders/Practice/Ambient/EgyptianBanner.png) |
+| Movement · GreekLeaves | Paired exposures | [GreekLeaves.png](../../art/renders/Practice/Ambient/GreekLeaves.png) |
+| Movement · EgyptianFlight | Paired exposures | [EgyptianFlight.png](../../art/renders/Practice/Ambient/EgyptianFlight.png) |
+| Movement · JapaneseFlight | Paired exposures | [JapaneseFlight.png](../../art/renders/Practice/Ambient/JapaneseFlight.png) |
+| Movement · JapaneseKoi | Paired exposures | [JapaneseKoi.png](../../art/renders/Practice/Ambient/JapaneseKoi.png) |
+| Movement · IncaLeaves | Paired exposures | [IncaLeaves.png](../../art/renders/Practice/Ambient/IncaLeaves.png) |
+| Movement · GreekBanner | Paired exposures | [GreekBanner.png](../../art/renders/Practice/Ambient/GreekBanner.png) |
+| Movement · IncaWater | Paired exposures | [IncaWater.png](../../art/renders/Practice/Ambient/IncaWater.png) |
+| Movement · IncaBanner | Paired exposures | [IncaBanner.png](../../art/renders/Practice/Ambient/IncaBanner.png) |
+| Movement · EclipsePulse | Paired exposures | [EclipsePulse.png](../../art/renders/Practice/Ambient/EclipsePulse.png) |
+| Movement · IncaSmoke | Paired exposures | [IncaSmoke.png](../../art/renders/Practice/Ambient/IncaSmoke.png) |
+| Movement · IncaGrass | Paired exposures | [IncaGrass.png](../../art/renders/Practice/Ambient/IncaGrass.png) |
+| Movement · IncaFlight | Paired exposures | [IncaFlight.png](../../art/renders/Practice/Ambient/IncaFlight.png) |
+| Movement · JapanesePulse | Paired exposures | [JapanesePulse.png](../../art/renders/Practice/Ambient/JapanesePulse.png) |
+| Movement · JapaneseGrass | Paired exposures | [JapaneseGrass.png](../../art/renders/Practice/Ambient/JapaneseGrass.png) |
+| Movement · EgyptianWater | Paired exposures | [EgyptianWater.png](../../art/renders/Practice/Ambient/EgyptianWater.png) |
+| Movement · GreekFlight | Paired exposures | [GreekFlight.png](../../art/renders/Practice/Ambient/GreekFlight.png) |
+| Movement · JapaneseLeaves | Paired exposures | [JapaneseLeaves.png](../../art/renders/Practice/Ambient/JapaneseLeaves.png) |
+| Movement · EgyptianLeaves | Paired exposures | [EgyptianLeaves.png](../../art/renders/Practice/Ambient/EgyptianLeaves.png) |
+| Movement · EgyptianSmoke | Paired exposures | [EgyptianSmoke.png](../../art/renders/Practice/Ambient/EgyptianSmoke.png) |
+| Movement · JapaneseWater | Paired exposures | [JapaneseWater.png](../../art/renders/Practice/Ambient/JapaneseWater.png) |
+| Movement · EgyptianGrass | Paired exposures | [EgyptianGrass.png](../../art/renders/Practice/Ambient/EgyptianGrass.png) |
+| Movement · JapaneseSmoke | Paired exposures | [JapaneseSmoke.png](../../art/renders/Practice/Ambient/JapaneseSmoke.png) |

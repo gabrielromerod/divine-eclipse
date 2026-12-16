@@ -1,0 +1,129 @@
+{
+    "unity": "6000.7.0f1",
+    "scene": "Assets/Scenes/SunTrial.unity",
+    "readings": [
+        {
+            "check": "Title",
+            "stage": "Title",
+            "carrying": false,
+            "remaining": 0.0,
+            "position": {
+                "x": 2.0,
+                "y": 0.0,
+                "z": -5.0
+            }
+        },
+        {
+            "check": "Start",
+            "stage": "Run",
+            "carrying": false,
+            "remaining": 15.0,
+            "position": {
+                "x": 2.0,
+                "y": 0.0,
+                "z": -5.0
+            }
+        },
+        {
+            "check": "Movement",
+            "stage": "Run",
+            "carrying": false,
+            "remaining": 14.878117561340332,
+            "position": {
+                "x": 2.1841604709625244,
+                "y": 0.0,
+                "z": -4.355438232421875
+            }
+        },
+        {
+            "check": "Pause",
+            "stage": "Paused",
+            "carrying": false,
+            "remaining": 14.878117561340332,
+            "position": {
+                "x": 2.1841604709625244,
+                "y": 0.0,
+                "z": -4.355438232421875
+            }
+        },
+        {
+            "check": "Held",
+            "stage": "Paused",
+            "carrying": false,
+            "remaining": 14.878117561340332,
+            "position": {
+                "x": 2.1841604709625244,
+                "y": 0.0,
+                "z": -4.355438232421875
+            }
+        },
+        {
+            "check": "Resume",
+            "stage": "Run",
+            "carrying": false,
+            "remaining": 14.878117561340332,
+            "position": {
+                "x": 2.1841604709625244,
+                "y": 0.0,
+                "z": -4.355438232421875
+            }
+        },
+        {
+            "check": "Pickup",
+            "stage": "Run",
+            "carrying": true,
+            "remaining": 13.384283065795898,
+            "position": {
+                "x": 4.441292762756348,
+                "y": 0.0,
+                "z": 3.5445261001586914
+            }
+        },
+        {
+            "check": "Delivery",
+            "stage": "Won",
+            "carrying": true,
+            "remaining": 5.176527500152588,
+            "position": {
+                "x": -3.7765753269195557,
+                "y": 0.0,
+                "z": 5.1415181159973145
+            }
+        },
+        {
+            "check": "Restart",
+            "stage": "Run",
+            "carrying": false,
+            "remaining": 15.0,
+            "position": {
+                "x": 2.0,
+                "y": 0.0,
+                "z": -5.0
+            }
+        },
+        {
+            "check": "Timeout",
+            "stage": "Lost",
+            "carrying": false,
+            "remaining": 0.0,
+            "position": {
+                "x": 2.0,
+                "y": 0.0,
+                "z": -5.0
+            }
+        },
+        {
+            "check": "Retry",
+            "stage": "Run",
+            "carrying": false,
+            "remaining": 15.0,
+            "position": {
+                "x": 2.0,
+                "y": 0.0,
+                "z": -5.0
+            }
+        }
+    ],
+    "bestUnchanged": true,
+    "pausedFrames": 18
+}

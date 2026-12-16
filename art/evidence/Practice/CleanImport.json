@@ -1,0 +1,34 @@
+{
+  "revision": "dc39500e4145770e3aafd293d49d553ab99f9d3e",
+  "unity": "6000.7.0f1",
+  "snapshot": [
+    "Assets",
+    "Packages",
+    "ProjectSettings"
+  ],
+  "newLibrary": true,
+  "initialRefreshSeconds": 63.974,
+  "distinctAssetPaths": 1398,
+  "exitCode": 0,
+  "validation": "DIVINE_ECLIPSE_IMPORT_OK 16 valid avatars, 160 played clips, 48 releases, 64 effects, 64 icons, 74 kit modules, Assets/Scenes/SunTrial.unity",
+  "importErrors": 0,
+  "artWarnings": 0,
+  "otherSourceWarnings": [
+    "Assets/PlayerAuthentication/PlayerAuthentication.cs(10,21): warning UAL0010",
+    "Assets/PlayerAuthentication/PlayerAuthentication.cs(12,39): warning UAL0013"
+  ],
+  "notices": [
+    "Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization",
+    "WARNING: Shader Unsupported: 'Hidden/Universal Render Pipeline/Terrain/Lit (Base Pass)'",
+    "WARNING: Shader Unsupported: 'Universal Render Pipeline/Terrain/Lit'",
+    "WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe'",
+    "Token refresh failed. Unity resolved local entitlement details."
+  ],
+  "logSHA256": "c6af89b04aec2fb4cb36f51a41050eb39d84eed9fa0eacfc571e809e7af58e5b",
+  "matchesWorkingEditor": {
+    "Sites.csv": "1e72531be62081dd38b4cfe008da480c3ce0889213e32012c521e5b64cc4d067",
+    "ImportOpen.txt": "ec466b136d1efe3cc7f688945ecf1d0c6b94ce4e45b8377057613736987fffd2",
+    "ImportOpen.csv": "10896aafdb5805b93d73b0ff53a9f1b825ea632e1f420e7665f9896d0f531a85",
+    "MeshBakes.csv": "c1b9a17b3c91996e4af23181c777aefbc144dc485c6f32df3b1e9c39f0f467aa"
+  }
+}
