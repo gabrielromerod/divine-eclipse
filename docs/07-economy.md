@@ -6,25 +6,27 @@ Source: design doc §7 · [Spanish original](source/Divine_Eclipse.es.md)
 
 ## Ticket and shared pot
 
-Competitive entry costs **200 test Divine Gold (G)** per player. Tickets fund one shared pot per match. Secured Gold stays in the player’s wallet. Players may choose to spend it on future entries. It cannot buy a competitive advantage.
+Under the [approved wallet design](decisions/2026-12-16-wallet-usdc.md), each player links their own Solana wallet through the Solana Unity SDK and pays **2.00 USDC**. The program holds the pooled tickets on Solana. The hackathon build will use Devnet test USDC only. Mainnet with real funds is a future target. This economy is planned.
 
-| Destination | Share | Full game (12 × 200 G) | MVP (4 × 200 G) |
+The [delegated ledger](08-architecture.md) credits validated rewards immediately and shows the changing match balance live. Secured earnings survive combat elimination but are forfeited on abandonment. Only settlement moves earnings to the wallet. Players may use settled USDC for future tickets.
+
+| Destination | Share | Full game (12 × 2.00 USDC) | MVP (4 × 2.00 USDC) |
 | --- | ---: | ---: | ---: |
-| Divine Contracts — contracts and missions | 50% | 1,200 G | 400 G |
-| Divine Loot — map loot | 10% | 240 G | 80 G |
-| Divine Ascension — final prizes | 30% | 720 G | 240 G |
-| Platform operating reserve | 10% | 240 G | 80 G |
-| **Total** | **100%** | **2,400 G** | **800 G** |
+| Divine Contracts — contracts and missions | 50% | 12.00 USDC | 4.00 USDC |
+| Divine Loot — map loot | 10% | 2.40 USDC | 0.80 USDC |
+| Divine Ascension — final prizes | 30% | 7.20 USDC | 2.40 USDC |
+| Platform operating reserve | 10% | 2.40 USDC | 0.80 USDC |
+| **Total** | **100%** | **24.00 USDC** | **8.00 USDC** |
 
 ```mermaid
 flowchart TD
-    P["MVP pot · 800 G"] --> C["Divine Contracts<br/>400 G"]
-    P --> L["Divine Loot<br/>80 G"]
-    P --> A["Divine Ascension<br/>240 G"]
-    P --> O["Operating reserve<br/>80 G"]
+    P["MVP pot · 8.00 USDC"] --> C["Divine Contracts<br/>4.00 USDC"]
+    P --> L["Divine Loot<br/>0.80 USDC"]
+    P --> A["Divine Ascension<br/>2.40 USDC"]
+    P --> O["Operating reserve<br/>0.80 USDC"]
     C -->|Available and unclaimed| F["The Final Eclipse"]
     L -->|Available and unclaimed| F
-    A --> W["Final prizes<br/>168 G · 48 G · 24 G"]
+    A --> W["Final prizes<br/>1.68 USDC · 0.48 USDC · 0.24 USDC"]
     F -->|Still unclaimed at close| R["Proportional refunds"]
 
     classDef gold fill:#FAEECF,stroke:#916310,color:#392909;
@@ -42,30 +44,32 @@ Contracts appear dynamically every 90 seconds, subject to the remaining time and
 - Each contract expires 180 seconds after issue.
 - The initial limit is 3 ordinary contracts active at once per match.
 - Reserve the entire reward at issue. If the available budget cannot cover it, do not issue the contract.
-- An incomplete contract releases its reserve back to the available budget when it expires. Ordinary issuance stops at minute 12. Active contracts keep their reserves until completion, expiry, or match end.
+- An incomplete contract releases its unpaid reserve back to the available budget when it expires. Ordinary issuance stops at minute 12. Active contracts keep their reserves until completion, expiry, or match end.
 - Everyone can see public contracts. Only the intended recipient can see a personal contract.
 - Cooperative contracts are voluntary. Eligible participants negotiate shares in 10% increments totaling 100% of the reward. Everyone must agree before starting. The split stays locked until the contract is resolved.
 
-For example, on an 80 G cooperative contract, an agreed 60/40 split credits the two players with 48 G and 32 G respectively. It creates no additional Gold.
+For example, on a 0.80 USDC cooperative contract, an agreed 60/40 split credits the two players with 0.48 USDC and 0.32 USDC respectively. It creates no additional USDC.
 
 | Contract | Condition | Test reward |
 | --- | --- | ---: |
-| Altar of Faith | Control an altar for 120 consecutive seconds. Losing control resets progress. | 40 G |
-| Lost Relic | Retrieve a relic and carry it to a sanctuary. | 60 G |
-| Divine Alliance | Complete a cooperative objective with a split agreed in advance. | 80 G |
-| Explorer | Complete an exploration objective. | 20 G |
-| Custodian | Protect a designated objective. | 30 G |
-| Champion Hunt | Eliminate a designated enemy champion during combat. | 50 G |
+| Altar of Faith | Hold the altar for 0.05 USDC every 15 seconds, up to eight ticks per contract. | 0.40 USDC |
+| Lost Relic | Retrieve a relic and carry it to a sanctuary. | 0.60 USDC |
+| Divine Alliance | Complete a cooperative objective with a split agreed in advance. | 0.80 USDC |
+| Explorer | Complete an exploration objective. | 0.20 USDC |
+| Guardian | Protect a designated objective. | 0.30 USDC |
+| Champion Hunt | Eliminate a designated enemy champion during combat. | 0.50 USDC |
 
-The catalog and amounts are approved. The specific activation, duration, and verification conditions for new contracts will be finalized during implementation. Selection must respect the MVP’s 400 G budget, the three-active-contract limit, and phase restrictions.
+The catalog and amounts are approved. The specific activation, duration, and verification conditions for new contracts will be finalized during implementation. Selection must respect the MVP’s 4.00 USDC budget, the three-active-contract limit, and phase restrictions.
 
-Once the objective is complete and verified, the reward is credited to the player’s balance and secured. Each contract can pay out only once.
+Each verified Altar of Faith tick immediately secures 0.05 USDC (50,000 base units) from the reservation. Losing control stops future ticks and preserves all paid ticks. Regaining control before expiry resumes ticks up to the same contract cap of 8 × 0.05 = 0.40 USDC. At expiry return the unpaid balance to the available contract budget. Each tick has a unique event ID.
+
+Every other contract credits and secures its reward once on verified completion.
 
 ## Divine Loot
 
-The shared pot funds Gold loot. The MVP distributes 8 drops of 10 G each, two in each of the four regions, for a total of 80 G. Full-game distribution must stay within its 240 G budget.
+The shared pot funds USDC loot. The MVP distributes 8 drops of 0.10 USDC each, two in each of the four regions, for a total of 0.80 USDC. Full-game distribution must stay within its 2.40 USDC budget.
 
-A player must pick up loot and carry it to a sanctuary to secure it. If the carrier dies first, the unsecured loot drops on the map. Death does not cost a player Gold from completed contracts or secured loot.
+A player must pick up loot and carry it to a sanctuary to secure it. If the carrier dies first, the unsecured loot drops on the map. Combat elimination preserves earned ticks, completed contract rewards and secured loot. Mobs never award USDC.
 
 ## Divine Ascension
 
@@ -73,29 +77,35 @@ The last survivor is the champion. The top three receive a share of the final pr
 
 | Place | Share of final fund | Full game | MVP |
 | --- | ---: | ---: | ---: |
-| 1st | 70% | 504 G | 168 G |
-| 2nd | 20% | 144 G | 48 G |
-| 3rd | 10% | 72 G | 24 G |
-| **Total** | **100%** | **720 G** | **240 G** |
+| 1st | 70% | 5.04 USDC | 1.68 USDC |
+| 2nd | 20% | 1.44 USDC | 0.48 USDC |
+| 3rd | 10% | 0.72 USDC | 0.24 USDC |
+| **Total** | **100%** | **7.20 USDC** | **2.40 USDC** |
 
-For a final tie, pool the prizes for the tied places and divide them among the tied players without exceeding the final fund. Contract and loot Gold play no part in breaking ties.
+For a final tie, pool the prizes for the tied places and divide them among the tied players without exceeding the final fund. Contract and loot earnings play no part in breaking ties.
 
-There are two rankings, one by survival position and one by Gold earned during the match. Wins also count toward the pantheon’s global score.
+There are two rankings, one by survival position and one by USDC earned during the match. Wins also count toward the pantheon’s global score.
 
 ## The Final Eclipse and pot closure
 
 At minute 12, available and unclaimed contract and loot funds finance the central relic. Never count rewards twice or draw from the finalists’ fixed prize fund. A player must capture the relic for 20 consecutive seconds to secure the reward. Enemy damage interrupts capture and resets progress.
 
-Return any funds still unclaimed at the end proportionally to participants. Consolidate rewards, the operating reserve, and refunds. The pot must close at exactly zero without creating additional Gold.
+Return any funds still unclaimed at the end proportionally to participants. Count redistributed credits once within their original allocations. After undelegation, settle net rewards including forfeits, refunds and the applicable reserve in one Solana settlement per match. The pot must close at exactly zero.
 
-## Gold precision and rounding
+### Abandonment and redistribution
 
-Gold has 2 decimal places. **1 G = 100 minimum units.** Perform every economic calculation in integer minimum units. Never use floating-point arithmetic.
+[Voluntary departure or a missed 60-second reconnect window](10-reconnection-and-failures.md#disconnections) forfeits all credited match earnings, including ticks, contracts and secured loot. Move the balance into a uniquely identified, idempotent forfeit entry. Split it equally among all other participants who did not abandon, including those eliminated in combat. Apply largest remainders. No ticket refund is due for abandonment. Drop unsecured loot. Verified server cancellations follow §10 instead. The [case with no eligible recipients](11-open-items.md#wallet-economy-questions) remains unresolved.
 
-Apply the largest-remainder method to cooperative splits, tied prizes, and refunds.
+For example, one MVP player forfeits 0.55 USDC of contract earnings. Dividing 550,000 base units among three eligible players leaves one unit after three shares of 183,333. In stable order they receive **183,334 / 183,333 / 183,333**. With all other funds allocated, the closing balance in base units is 8,000,000 − (3,450,000 other contracts + 550,000 redistributed + 800,000 loot + 2,400,000 prizes + 800,000 reserve) = **0**.
 
-1. Assign each participant the whole minimum units in their share.
-2. Distribute leftover units in descending order of fractional remainder.
+## USDC precision and rounding
+
+**1 USDC = 1,000,000 base units.** Perform every economic calculation in integer base units. Never use floating-point arithmetic.
+
+Apply the largest-remainder method to cooperative splits, tied prizes, forfeits, and refunds.
+
+1. Use integer division to assign each participant the whole base units in their share. Retain the remainder for comparison.
+2. Distribute leftover units in descending order of remainder for the common denominator.
 3. Break equal remainders using a stable, deterministic participant order fixed for the match and verifiable by the program. The exact ordering criterion will be documented during implementation.
 
 The allocations must sum exactly to the original amount.
@@ -103,11 +113,11 @@ The allocations must sum exactly to the original amount.
 ## Competitive fairness
 
 - Everyone pays the same competitive ticket and has equal opportunities to gain power.
-- Persistent Gold cannot buy health, damage, speed, respawns, or any other competitive benefit.
+- USDC cannot buy health, damage, speed, respawns, or any other competitive benefit.
 - Power earned in one match does not carry into the next.
 - Contracts and prizes have limited budgets and verifiable rules.
 - Training is free.
-- The MVP uses only Devnet tokens with no real monetary value.
+- The MVP will use only Devnet test USDC with no real monetary value.
 
 ---
 

@@ -4,6 +4,8 @@ Earlier art pass on `art/full-roster` from `art/mvp-assets` at `79eca18` · star
 
 ## Arena practice · 2026-12-16
 
+The [USDC design](../07-economy.md) assigns 0.10 USDC per planned loot pickup. Existing asset identifiers below remain unchanged. Practice does not pay USDC.
+
 [Approved plan](https://chatgpt.com/space/page_90f1239e762c819190dc8c51570b0ec3) · `gameplay/arena-polish` from `5dd0f6c`. Preserve the existing preloaded asset and dedicated-server settings changes. Keep both out of commits.
 
 [Controls](../06-match-flow.md#playing-in-unity) · [Manifest](asset-manifest.md) · [Local tests](qa-report.md#local-practice) · [Rendering](qa-report.md#editor-rendering) · [Build evidence](qa-report.md#import-and-regression) · [Remaining balance and device checks](../11-open-items.md)

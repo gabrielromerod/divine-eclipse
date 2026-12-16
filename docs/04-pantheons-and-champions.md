@@ -65,7 +65,7 @@ The same action or objective cannot award XP repeatedly. The [local practice set
 
 ## Jungle encounters
 
-The [approved encounter rules](decisions/2026-12-16-jungle-encounters.md) use these initial playtest values. The champion who deals the last hit earns the reward. A rival can steal the last hit. These encounters award no Gold, no additional secondary objective XP and no champion elimination XP.
+The [approved encounter rules](decisions/2026-12-16-jungle-encounters.md) use these initial playtest values. The champion who deals the last hit earns the reward. A rival can steal the last hit. Mobs never award USDC. Neutral encounters grant neither additional secondary objective XP nor champion elimination XP.
 
 | Encounter per region | XP | Effect | Return |
 | --- | ---: | --- | --- |

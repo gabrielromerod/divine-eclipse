@@ -10,9 +10,9 @@ Source: design doc §8 · [Spanish original](source/Divine_Eclipse.es.md)
 | --- | --- |
 | Unity (C#) | 3D client, camera, animation, touch interface, and rendering |
 | Authoritative game server | Validate movement, combat, objectives, and positions. Never trust rewards reported by the client. |
-| Solana Devnet + Rust/Anchor | Test SPL token, wallets, pot custody, rules, and final settlement |
+| Solana Devnet + Rust/Anchor | Test USDC, wallet payments, pot custody, rules, and final settlement |
 | MagicBlock Ephemeral Rollups | Delegated state, contract progress, balances, and rewards during the match |
-| Solana Unity SDK | Connect the game to Solana infrastructure |
+| Solana Unity SDK | Link each player’s own Solana wallet and request ticket payment |
 
 ## Multiplayer synchronization
 
@@ -24,20 +24,22 @@ Source: design doc §8 · [Spanish original](source/Divine_Eclipse.es.md)
 
 ## Approved integration · delegated ledger
 
-1. Collect tickets and hold the test Gold in custody on Solana Devnet.
+1. Collect 2.00 test USDC per linked wallet. The Solana program holds the pot in custody on Devnet. Use [Circle’s verified Devnet mint](decisions/2026-12-16-wallet-usdc.md). All amounts are integer USDC base units.
 2. Delegate match state and the reward ledger to MagicBlock.
-3. Record each verifiable economic event on the rollup during play, including captures, contracts, reservations, secured loot, and balance changes.
-4. Credit a reward when the program validates the objective. Crediting the reward and reducing the available budget must form a single consistent operation that cannot take effect twice.
+3. Immediately record captures, reservations, altar ticks, contracts, secured loot, prizes, refunds and forfeits on the rollup. Show the resulting match balance live.
+4. Credit a reward when the program validates the objective. Crediting the reward and debiting its budget or existing reservation must form a single consistent operation that cannot take effect twice.
 5. Checkpoint the ledger every 30 seconds for persistence and recovery. Use commits following a workflow still to be validated with MagicBlock. At match end, confirm the final state and return control to Solana through undelegation.
-6. Settle the pot into players’ balances or token accounts at match end. Give each economic event and each settlement a unique identity to prevent duplicates during retries and recovery.
+6. After undelegation, settle once per match on Solana. Pay each player’s net amount once into their linked wallet’s USDC token account. Give each economic event and each settlement a unique identity to prevent duplicates during retries and recovery.
 
-The MVP uses a delegated ledger with the pot held on Solana. It does not make a separate SPL transfer for each combat action. The in-match balance display must distinguish credited rewards from final settlement. The Ephemeral SPL Token variant is outside the approved scope.
+On [abandonment](10-reconnection-and-failures.md), move all match earnings from the player’s balance to a forfeit entry with its own unique event ID. Retry without duplicating the debit or distribution. Include [equal shares for non-abandoning participants](07-economy.md#abandonment-and-redistribution) in the same settlement.
+
+The planned MVP uses a delegated ledger with the pot held on Solana. It does not make a separate SPL transfer for each combat action. The in-match balance display must distinguish credited rewards from final settlement. The Ephemeral SPL Token variant is outside the approved scope.
 
 ## Protection against manipulation and collusion
 
 - Validate positions, damage, and objectives authoritatively.
 - Give every economic event a unique ID. Make processing idempotent to prevent duplicate payments from retries or replays.
-- Detect abusive coordination while distinguishing it from cooperation permitted by the game rules.
+- Monitor coordinated abandonment and detect abusive coordination while distinguishing it from cooperation permitted by the game rules.
 - Test detection and response rules before enabling automatic sanctions.
 
 ---

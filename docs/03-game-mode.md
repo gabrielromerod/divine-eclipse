@@ -18,7 +18,7 @@ Source: design doc §3 · [Spanish original](source/Divine_Eclipse.es.md)
 | Combat | 10 minutes of free-for-all combat |
 | Controls | Touch movement, assisted basic attacks, and manually aimed abilities |
 | Respawning | None during combat |
-| Modes | Free training and competitive play with a fixed ticket of 200 test G |
+| Modes | Free training and competitive play with a fixed [2.00 USDC wallet ticket](07-economy.md) (Devnet test USDC only for the hackathon) |
 | Victory | Last survivor |
 
 ---

@@ -1,7 +1,7 @@
 # Repository working instructions
 
 Divine Eclipse is a planned mobile 3D battle royale for Solana Blitz v11.  
-The four-player MVP uses test Gold and a delegated match ledger on MagicBlock.  
+The four-player MVP will use test USDC and a delegated match ledger on MagicBlock.<br>
 Start with the [documentation index](docs/README.md) and [MVP checklist](docs/09-mvp-scope.md).
 
 ## Component map
@@ -21,13 +21,14 @@ Read the relevant design section and [decision records](docs/README.md#decision-
 
 ## Rules to preserve
 
-- The docs are the source of truth. Preserve the [Spanish original](docs/source/Divine_Eclipse.es.md) unchanged. Use it to resolve discrepancies in the English working copies.
+- The docs are the source of truth. Preserve the [Spanish original](docs/source/Divine_Eclipse.es.md) unchanged. Apply later approved decisions wherever they supersede the historical source.
 - Change approved parameters only with team consensus. Record the decision and reflect it in [open items](docs/11-open-items.md).
-- Use integer minimum units for all [Gold calculations](docs/07-economy.md#gold-precision-and-rounding). **1 G = 100 units.** Never use floating point. Apply largest remainders to cooperative splits, ties, and refunds.
+- Use [integer USDC base units](docs/07-economy.md#usdc-precision-and-rounding) only. **1 USDC = 1,000,000 units.** Never use floating point. Apply largest remainders in stable match order for cooperative splits, ties, forfeits and refunds.
 - Give every economic event, payout, settlement, and refund a unique ID. Make each operation idempotent across retries and recovery.
 - Close every pot at exactly zero. Follow the [cancellation rules](docs/10-reconnection-and-failures.md) on verified server failure.
 - The client never awards rewards. Respect the [server and program validation rules](docs/08-architecture.md).
-- Use Solana Devnet test tokens only.
+- Use [Solana Devnet test USDC only](docs/decisions/2026-12-16-wallet-usdc.md). Take tickets from linked wallets into program custody. Mobs never award USDC.
+- Record credits and idempotent forfeits on the live rollup ledger with unique IDs. Checkpoint every 30 seconds. Settle once per match to wallet token accounts after undelegation.
 
 ## Maintenance and commands
 

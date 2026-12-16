@@ -16,7 +16,7 @@
 
 **In this [mobile battle royale](docs/01-concept.md), entry tickets fund the rewards players can secure while the fight is still underway.**
 
-In the [planned four-player MVP](docs/09-mvp-scope.md), Zeus, Ra, Amaterasu, and Inti share one isometric arena. A champion can lose the fight and still keep the [Gold earned from a contract or secured at a sanctuary](docs/07-economy.md).
+In the [planned four-player MVP](docs/09-mvp-scope.md), Zeus, Ra, Amaterasu, and Inti share one isometric arena. Combat elimination preserves [secured USDC earnings](docs/07-economy.md). [Abandonment](docs/10-reconnection-and-failures.md) forfeits them.
 
 [Play locally in Unity](#2-play-the-arena) with any of the [16 champions](docs/06-match-flow.md#local-arena-practice) and up to 11 AI opponents.
 
@@ -32,11 +32,11 @@ In the [planned four-player MVP](docs/09-mvp-scope.md), Zeus, Ra, Amaterasu, and
 
 | Theme requirement | How Divine Eclipse meets it |
 | --- | --- |
-| **Ownership** | Players keep [secured Gold](docs/07-economy.md#ticket-and-shared-pot) in their wallets and can choose to use it for a later entry. |
+| **Ownership** | Players [pay from their own Solana wallets](docs/07-economy.md#ticket-and-shared-pot) and can reuse settled USDC for a later entry. |
 | **Game mechanics** | Players can [negotiate a cooperative split](docs/07-economy.md#divine-contracts) before taking an objective. Everyone must agree before the contract starts. |
 | **MagicBlock stack** | The planned [delegated ledger](docs/08-architecture.md) records contract progress and rewards for verifiable settlement on Solana Devnet. |
 
-**[Test Gold on Devnet](docs/07-economy.md#competitive-fairness) has no monetary value and cannot buy a competitive advantage.**
+**[Devnet test USDC in the hackathon build](docs/07-economy.md#competitive-fairness) has no monetary value and cannot buy a competitive advantage.**
 
 ## How a match plays
 
@@ -50,21 +50,23 @@ The [match rules](docs/06-match-flow.md) cover five stages. The Final Eclipse ta
 
 ## The Divine Treasury
 
-In the [Divine Treasury System](docs/07-economy.md), four tickets of 200 test Divine Gold (G) fund one 800 G pot.
+In the [Divine Treasury System](docs/07-economy.md), four wallet payments of 2.00 test USDC fund an 8.00 USDC pot held by the program on Solana.
 
-| MVP destination | Share | Gold |
+| MVP destination | Share | Test amount |
 | --- | ---: | ---: |
-| [Divine Contracts](docs/07-economy.md#divine-contracts) | 50% | 400 G |
-| [Divine Loot](docs/07-economy.md#divine-loot) | 10% | 80 G |
-| [Divine Ascension](docs/07-economy.md#divine-ascension) | 30% | 240 G |
-| [Platform operating reserve](docs/07-economy.md#ticket-and-shared-pot) | 10% | 80 G |
-| **Total** | **100%** | **800 G** |
+| [Divine Contracts](docs/07-economy.md#divine-contracts) | 50% | 4.00 USDC |
+| [Divine Loot](docs/07-economy.md#divine-loot) | 10% | 0.80 USDC |
+| [Divine Ascension](docs/07-economy.md#divine-ascension) | 30% | 2.40 USDC |
+| [Platform operating reserve](docs/07-economy.md#ticket-and-shared-pot) | 10% | 0.80 USDC |
+| **Total** | **100%** | **8.00 USDC** |
 
-[Final prizes](docs/07-economy.md#divine-ascension) come from the 240 G Divine Ascension fund. First place earns **168 G**, second **48 G**, and third **24 G**. The [pot must close at zero](docs/07-economy.md#the-final-eclipse-and-pot-closure) after rewards, refunds, and the applicable reserve.
+[Final prizes](docs/07-economy.md#divine-ascension) come from the 2.40 USDC Divine Ascension fund. First place earns **1.68 USDC**, second **0.48 USDC**, and third **0.24 USDC**. The [pot must close at zero](docs/07-economy.md#the-final-eclipse-and-pot-closure) after net rewards, refunds, and the applicable reserve.
+
+[Altar of Faith](docs/07-economy.md#divine-contracts) credits 0.05 USDC every 15 seconds of control, up to 0.40 per contract. [Forfeited earnings](docs/07-economy.md#abandonment-and-redistribution) go equally to the other participants who did not abandon.
 
 ## How we use MagicBlock
 
-The [planned integration](docs/08-architecture.md) keeps the pot on Solana Devnet while MagicBlock records economic events during play. The balance display must distinguish an in-match credit from a settled payment. The [checkpoint workflow](docs/decisions/2026-12-16-delegated-ledger.md) still needs validation.
+The [planned integration](docs/08-architecture.md) keeps the pot on Solana Devnet while MagicBlock records economic events during play. Players will see credits live. After undelegation, one settlement will send net USDC to their linked wallets’ token accounts. The [checkpoint workflow](docs/decisions/2026-12-16-delegated-ledger.md) still needs validation.
 
 ```mermaid
 flowchart LR
@@ -73,7 +75,7 @@ flowchart LR
     E --> C["Commit checkpoints<br/>every 30 s"]
     C -->|During play| E
     E -->|Match ends| F["Confirm final state<br/>and undelegate"]
-    F --> S["Solana Devnet<br/>Settle the pot"]
+    F --> S["Solana Devnet<br/>Settle USDC once"]
 
     classDef gold fill:#FAEECF,stroke:#916310,color:#392909;
     classDef indigo fill:#EAE9FB,stroke:#423A83,color:#221D49;
@@ -87,9 +89,9 @@ flowchart LR
 | --- | --- |
 | [Unity client](docs/08-architecture.md#planned-components) | Render the 3D arena and handle the camera, animation, and touch interface in C#. |
 | [Game server](docs/08-architecture.md#multiplayer-synchronization) | Validate movement, combat, and objectives with an initial authoritative simulation rate of 30 Hz. |
-| [Anchor programs](docs/08-architecture.md#planned-components) | Handle the test SPL token, pot custody, rules, and final settlement on Solana Devnet in Rust. |
+| [Anchor programs](docs/08-architecture.md#planned-components) | Handle test USDC, pot custody, rules, and final settlement on Solana Devnet in Rust. |
 | [Ephemeral Rollups](docs/08-architecture.md#planned-components) | Track delegated state, contract progress, balances, and rewards. |
-| [Solana Unity SDK](docs/08-architecture.md#planned-components) | Connect the game client to Solana. |
+| [Solana Unity SDK](docs/08-architecture.md#planned-components) | Link player wallets and request ticket payments. |
 
 ## Project status
 
@@ -107,6 +109,7 @@ flowchart LR
 | [Abilities](docs/art/asset-manifest.md#ability-previews-and-icons) | 64 standalone [effect previews](docs/art/qa-report.md#effect-budgets) and 64 icons |
 | [Local arena practice](docs/06-match-flow.md#local-arena-practice) | Play any champion with 11 or 3 AI. [All 64 actions](docs/art/qa-report.md#local-practice) tested with both groups. [36 special abilities](docs/04-pantheons-and-champions.md#provisional-abilities-for-local-practice) have provisional tuning. |
 | [Arena_MVP](docs/art/qa-report.md#arena) | 160 × 160 m with [regional terrain](docs/05-map-and-eclipse.md#terrain-and-trails), [12 camps and four bosses](docs/art/asset-manifest.md#jungle-encounters), [baked routes](docs/art/qa-report.md#navigation-and-sightlines) and a [shrinking eclipse](docs/05-map-and-eclipse.md#safe-zone) |
+| [Wallet and USDC economy](docs/decisions/2026-12-16-wallet-usdc.md) | Design approved. Payments, live balances, forfeits and settlement are not implemented yet. |
 | [Game server](docs/11-open-items.md#security-and-integration) | Not implemented yet |
 | [Anchor programs](docs/08-architecture.md) | Not implemented yet |
 | [MagicBlock integration](docs/11-open-items.md#security-and-integration) | Not implemented yet |
@@ -181,12 +184,12 @@ divine-eclipse/
 | [Champions](docs/04-pantheons-and-champions.md) and [glossary](docs/glossary.md) | Class stats, ability parameters, and original names |
 | [Match flow](docs/06-match-flow.md) and [arena](docs/05-map-and-eclipse.md) | Preparation, environmental hazards, and victory |
 | [Practice](docs/06-match-flow.md#playing-in-unity) and [traversal audit](docs/art/movement-audit.md) | Controls, exploration, cover, movement fixes and tests |
-| [Economy](docs/07-economy.md) and [failure handling](docs/10-reconnection-and-failures.md) | Pot distribution, precision, recovery, and refunds |
+| [Economy](docs/07-economy.md) and [failure handling](docs/10-reconnection-and-failures.md) | USDC budgets, forfeits, settlement and refunds |
 | [Architecture](docs/08-architecture.md) and [decisions](docs/README.md#decision-records) | System responsibilities and approved design choices |
 | [MVP scope](docs/09-mvp-scope.md) and [open items](docs/11-open-items.md) | Acceptance criteria and pending verification |
 | [Art manifest](docs/art/asset-manifest.md), [pipeline](docs/art/pipeline.md) and [QA](docs/art/qa-report.md) | Asset paths, original Blender sources, scene previews and measured budgets |
 
-Project documentation is written in English. The translations are working copies of the [Spanish original](docs/source/Divine_Eclipse.es.md), which remains the source of truth.
+Project documentation is written in English. The English working copies reflect the [Spanish original](docs/source/Divine_Eclipse.es.md) and later [approved decisions](docs/README.md#decision-records).
 
 ## Acknowledgments and responsible use
 
@@ -194,13 +197,13 @@ Thanks to [MagicBlock](docs/reference/blitz-v11-rules.md) for Solana Blitz v11 a
 
 **AI assistance** — OpenAI Codex assisted with translation, repository organization, contributor guidance, README presentation, Unity setup, training gameplay, Cloud integration, prototype testing, procedural art, Editor tools, [local gameplay and AI](docs/06-match-flow.md#local-arena-practice), interface design and [validation](docs/art/qa-report.md).
 
-The [MVP](docs/07-economy.md#competitive-fairness) uses only Solana Devnet test tokens with no real monetary value. Project code is covered by the [MIT License](LICENSE).
+The [MVP](docs/07-economy.md#competitive-fairness) will use only Solana Devnet test USDC with no real monetary value. Project code is covered by the [MIT License](LICENSE).
 
 ---
 
 <div align="center">
 
-**Secure the Gold. Survive the eclipse.**
+**Hold the altar. Survive the eclipse.**
 
 <sub>Solana Blitz v11 · MagicBlock · online</sub>
 

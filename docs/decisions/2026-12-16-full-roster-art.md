@@ -17,3 +17,5 @@ Only the new 12 prefabs receive release events. Presentation scripts cannot issu
 ## Source section
 
 [Champions](../04-pantheons-and-champions.md) · [Map](../05-map-and-eclipse.md) · [Flow](../06-match-flow.md) · [Contracts and loot](../07-economy.md) · [MVP scope](../09-mvp-scope.md) · [Open items](../11-open-items.md)
+
+> **Update · December 16, 2026.** The [wallet USDC decision](2026-12-16-wallet-usdc.md) uses Guardian for the same protection contract.

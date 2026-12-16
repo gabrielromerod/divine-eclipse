@@ -17,3 +17,5 @@ Skip to combat advances the phase and ring without consuming cooldowns, buffs or
 ## Source section
 
 [§3 · Format](../03-game-mode.md), [§4 · Champions](../04-pantheons-and-champions.md) and [§6 · Practice](../06-match-flow.md#local-arena-practice) · [Approved practice brief](https://chatgpt.com/space/page_90f1239e762c819190dc8c51570b0ec3)
+
+> **Update · December 16, 2026.** The [wallet USDC decision](2026-12-16-wallet-usdc.md) supersedes conflicting currency, altar, abandonment and payment terms. All other rules in this record stand.

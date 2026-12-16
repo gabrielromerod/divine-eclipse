@@ -1,6 +1,6 @@
 # Divine Eclipse documentation
 
-The [original Spanish design](source/Divine_Eclipse.es.md) is the source of truth. Each numbered file is an English working copy of one source section. The [dated decisions](#decision-records) record later changes to the design. [Arena practice](06-match-flow.md#playing-in-unity) and [Sun Trial](11-open-items.md#training-prototype) run locally. The competitive match and four-player acceptance tests are pending.
+The [original Spanish design](source/Divine_Eclipse.es.md) is the historical baseline. Approved decisions supersede conflicting terms. Each numbered file is an English working copy of one source section. The [dated decisions](#decision-records) record later changes to the design. [Arena practice](06-match-flow.md#playing-in-unity) and [Sun Trial](11-open-items.md#training-prototype) run locally. The competitive match and four-player acceptance tests are pending.
 
 | Read this | To understand |
 | --- | --- |
@@ -11,12 +11,12 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the source of trut
 | [§4 · Pantheons and champions](04-pantheons-and-champions.md) | The roster, class stats, progression, XP, abilities, and hitboxes |
 | [§5 · Map and eclipse](05-map-and-eclipse.md) | Regions, hazards, and the safe-zone schedule |
 | [§6 · Match flow](06-match-flow.md) | Preparation, combat, The Final Eclipse, and ties |
-| [§7 · The Divine Treasury System](07-economy.md) | Contract budgets, loot, prizes, rounding, and fairness |
-| [§8 · Architecture](08-architecture.md) | Server authority, the delegated ledger, and settlement |
+| [§7 · The Divine Treasury System](07-economy.md) | Wallet-funded USDC, altar ticks, loot, prizes, forfeits and rounding |
+| [§8 · Architecture](08-architecture.md) | Server authority, live rollup credits and single wallet settlement |
 | [§9 · MVP scope](09-mvp-scope.md) | The four-player build and its acceptance checklist |
 | [§10 · Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) | Abandonment, cancellation, and refund calculations |
 | [§11 · Open items](11-open-items.md) | Pending implementation, playtesting, and unresolved questions |
-| [Ability glossary](glossary.md) | How English names correspond to the Spanish originals |
+| [Ability and economy glossary](glossary.md) | USDC terms and original Spanish ability names |
 | [Arena controls](06-match-flow.md#playing-in-unity) · [Movement audit](art/movement-audit.md) · [Practice tests](art/qa-report.md#local-practice) | How to explore the 160 m arena, fight camps and rivals, and reproduce traversal checks |
 | [Art direction](art/style-guide.md) · [Manifest](art/asset-manifest.md) | Pantheon palettes, original sources, Unity paths and per-asset budgets |
 | [Art pipeline](art/pipeline.md) · [QA](art/qa-report.md) · [Progress](art/PROGRESS.md) | How to generate and verify models, animation, arena, particles and sprites |
@@ -25,6 +25,8 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the source of trut
 | [Project overview](../README.md) | Match summary, team, and implementation status |
 
 ## Decision records
+
+December 16, 2026 · [Wallet USDC and settlement](decisions/2026-12-16-wallet-usdc.md) updates the competitive economy. The planned hackathon build uses Devnet test USDC only. Neither local scene handles payments.
 
 December 16, 2026 · [Arena expansion](decisions/2026-12-16-arena-expansion.md) · [Terrain and visibility](decisions/2026-12-16-regional-terrain.md) · [Jungle encounters](decisions/2026-12-16-jungle-encounters.md) · [Local practice](decisions/2026-12-16-arena-practice.md). These decisions update the English rules. The source preserves the original design.
 
@@ -42,7 +44,7 @@ The dates record when the decisions were documented. The source incorporates rou
 | [§4 · Pantheons and champions](04-pantheons-and-champions.md) | [Champion roles and abilities](decisions/2026-12-16-champion-roster.md) · [Base stats by class](decisions/2026-12-16-class-stats.md) · [Progression and XP](decisions/2026-12-16-progression.md) · [Initial MVP ability parameters](decisions/2026-12-16-mvp-abilities.md) · [Initial hitboxes and range](decisions/2026-12-16-hitboxes.md) |
 | [§5 · Map and eclipse](05-map-and-eclipse.md) | [Arena layout](decisions/2026-12-16-arena-layout.md) · [Regional events](decisions/2026-12-16-regional-events.md) · [Initial safe-zone schedule](decisions/2026-12-16-safe-zone.md) |
 | [§6 · Match flow](06-match-flow.md) | [Match phases](decisions/2026-12-16-match-phases.md) · [Sudden death and standings](decisions/2026-12-16-tiebreakers.md) |
-| [§7 · The Divine Treasury System](07-economy.md) | [Tickets and pot distribution](decisions/2026-12-16-pot-distribution.md) · [Divine Contracts](decisions/2026-12-16-divine-contracts.md) · [Contract visibility and cooperative splits](decisions/2026-12-16-cooperative-splits.md) · [Divine Loot](decisions/2026-12-16-divine-loot.md) · [Divine Ascension](decisions/2026-12-16-divine-ascension.md) · [The Final Eclipse and pot closure](decisions/2026-12-16-final-eclipse.md) · [Gold precision and rounding](decisions/2026-12-16-gold-precision.md) · [Competitive fairness](decisions/2026-12-16-competitive-fairness.md) |
+| [§7 · The Divine Treasury System](07-economy.md) | [Tickets and pot distribution](decisions/2026-12-16-pot-distribution.md) · [Divine Contracts](decisions/2026-12-16-divine-contracts.md) · [Contract visibility and cooperative splits](decisions/2026-12-16-cooperative-splits.md) · [Divine Loot](decisions/2026-12-16-divine-loot.md) · [Divine Ascension](decisions/2026-12-16-divine-ascension.md) · [The Final Eclipse and pot closure](decisions/2026-12-16-final-eclipse.md) · [Historical precision rule, superseded](decisions/2026-12-16-gold-precision.md) · [Competitive fairness](decisions/2026-12-16-competitive-fairness.md) |
 | [§8 · Architecture](08-architecture.md) | [Component responsibilities](decisions/2026-12-16-architecture.md) · [Multiplayer synchronization](decisions/2026-12-16-multiplayer-sync.md) · [Delegated match ledger](decisions/2026-12-16-delegated-ledger.md) · [Manipulation and collusion](decisions/2026-12-16-integrity.md) |
 | [§9 · MVP scope](09-mvp-scope.md) | [Hackathon MVP](decisions/2026-12-16-mvp-scope.md) · [MVP acceptance criteria](decisions/2026-12-16-acceptance.md) |
 | [§10 · Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) | [Reconnection and abandonment](decisions/2026-12-16-reconnection.md) · [Server failure and refunds](decisions/2026-12-16-cancellation-refunds.md) |

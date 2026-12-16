@@ -17,3 +17,5 @@ Keep game validation on the server, delegated match records on the rollup, and p
 ## Source section
 
 [Design doc §8 · Architecture](../08-architecture.md) · [Spanish original](../source/Divine_Eclipse.es.md)
+
+> **Update · December 16, 2026.** The [wallet USDC decision](2026-12-16-wallet-usdc.md) supersedes conflicting currency, altar, abandonment and payment terms. All other rules in this record stand.

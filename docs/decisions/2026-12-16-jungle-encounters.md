@@ -17,3 +17,5 @@ Olympus adds 10% damage, Egypt reduces incoming damage by 10%, Japan adds 10% he
 ## Source section
 
 [§4 · Champions](../04-pantheons-and-champions.md), [§6 · Match flow](../06-match-flow.md) and [§7 · Economy](../07-economy.md) · [Approved practice brief](https://chatgpt.com/space/page_90f1239e762c819190dc8c51570b0ec3)
+
+> **Update · December 16, 2026.** The [wallet USDC decision](2026-12-16-wallet-usdc.md) supersedes conflicting currency, altar, abandonment and payment terms. All other rules in this record stand.

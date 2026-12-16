@@ -2,6 +2,20 @@
 
 This glossary maps each English ability name to its original Spanish wording by champion and slot.
 
+## Economy terms
+
+| Term | Meaning in the [planned economy](07-economy.md) |
+| --- | --- |
+| USDC | Ticket and settlement token. The hackathon build will use only Devnet test USDC without real value. |
+| Base unit | One millionth of a USDC. All calculations use integers. |
+| Tick | One secured Altar of Faith credit of 0.05 USDC per 15 seconds of control, up to eight per contract. |
+| Match balance | Live rollup credits that survive combat elimination and can be forfeited on abandonment. |
+| Forfeit | A uniquely identified transfer of all match earnings for equal redistribution to other non-abandoning participants. |
+| Settlement | One payment of net amounts to linked wallet token accounts after undelegation. |
+| Guardian | The protection contract previously translated as Custodian. |
+
+## Ability names
+
 Source: design doc §4 · [Spanish original](source/Divine_Eclipse.es.md)
 
 | Champion | Slot | English | Spanish original |

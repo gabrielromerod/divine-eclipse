@@ -10,7 +10,7 @@ Source: design doc §9 · [Spanish original](source/Divine_Eclipse.es.md)
 - One stylized 3D arena with an isometric camera and mobile controls.
 - A match with preparation, combat, and a progressive eclipse.
 - A basic attack, two special abilities, and an Ultimate for each MVP character.
-- A competitive ticket of 200 test G, an 800 G pot, and the same percentage split as the full game.
+- A [wallet ticket](07-economy.md) of 2.00 test USDC, an 8.00 USDC pot in program custody, and the same percentage split as the full game.
 - Public, personal, and cooperative contracts. Prioritize functional altar capture, loot collection and securing, and settlement.
 - Show MagicBlock ledger changes and their verifiable consolidation on Solana Devnet.
 - Android and iOS builds.
@@ -21,9 +21,13 @@ Source: design doc §9 · [Spanish original](source/Divine_Eclipse.es.md)
 - [ ] Validate the 60 FPS target on supported devices and verify the 30 FPS mode.
 - [ ] Demonstrate the game on Android and iOS with builds and tests on both systems.
 - [ ] Verify reconnection within 60 seconds and abandonment when the window expires.
-- [ ] Verify MagicBlock event recording and checkpoints, and pot settlement on Solana Devnet.
+- [ ] Check the [Devnet mint](decisions/2026-12-16-wallet-usdc.md), SDK wallet linkage, four player-funded tickets and program custody. Use no real funds.
+- [ ] Verify 0.05 USDC per 15 seconds of altar control, immediate credit, stop and resume, eight-tick cap, and release of unpaid reserves at expiry.
+- [ ] Verify live MagicBlock balances, 30-second checkpoints and a single settlement to wallet USDC token accounts after undelegation.
+- [ ] Test voluntary exit and timeout forfeits, unique event IDs, replay protection, unsecured drops, no ticket refund and equal redistribution in integer base units. Verify combat elimination preserves credits and server cancellations follow [§10](10-reconnection-and-failures.md).
+- [ ] Check largest remainders and stable ordering for splits, ties, forfeits and refunds. Confirm mobs never award USDC.
 - [ ] Test event and settlement retries, including cancellations and refunds. Require zero duplicate payments and no distribution exceeding the pot.
-- [ ] Confirm the pot closes at zero after rewards, refunds, and the operating reserve where applicable.
+- [ ] Confirm the pot closes at zero after net rewards including redistributed forfeits, refunds, and the operating reserve where applicable.
 
 ## Full game and MVP preparation
 

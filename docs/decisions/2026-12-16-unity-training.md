@@ -17,3 +17,5 @@ The exercise can run independently of the competitive match. Its timer, slowdown
 ## Source section
 
 [Free training in §3](../03-game-mode.md) · [Lost Relic in §7](../07-economy.md#divine-contracts) · [MVP checklist in §9](../09-mvp-scope.md) · [Implementation notes](../11-open-items.md#training-prototype)
+
+> **Update · December 16, 2026.** The [wallet USDC decision](2026-12-16-wallet-usdc.md) supersedes conflicting currency, altar, abandonment and payment terms. All other rules in this record stand.

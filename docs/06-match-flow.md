@@ -26,7 +26,7 @@ flowchart TD
 
 ## 1. Entry and assignment
 
-Each participant pays the competitive ticket. The tickets form the shared pot, and champions are assigned at random.
+Each participant pays [2.00 USDC](07-economy.md) from their own linked wallet into program custody on Solana. The hackathon build will use Devnet test USDC only. Champions are assigned at random.
 
 ## 2. Preparation · minutes 0–5
 
@@ -48,13 +48,13 @@ The last survivor wins. If several champions remain at minute 15, sudden death l
 2. Most effective damage dealt to enemies.
 3. Most eliminations.
 
-An exact tie after all three criteria means the tied players share the position and the prizes for the tied places. Record the standings and settle the pot.
+An exact tie after all three criteria means the tied players share the position and the prizes for the tied places. Record the standings. Combat elimination preserves earnings. [Abandonment](10-reconnection-and-failures.md) forfeits all credited earnings without a ticket refund. Split forfeits equally among other participants who did not abandon, using [largest remainders](07-economy.md#usdc-precision-and-rounding). Include the shares in the [single wallet settlement](08-architecture.md) after undelegation.
 
 ## Local arena practice
 
 The [practice decision](decisions/2026-12-16-arena-practice.md) lets a player choose any of the 16 champions alongside 11 AI champions by default, or three. Each pantheon has three champions or one. Everyone uses the same rules for movement, vision, XP, damage and cooldowns. Local XP lasts one session and cannot grant competitive rewards.
 
-The automatic clock switches to lethal combat at minute 5. **Skip to combat** advances the phase and Eclipse to 5:00. Positions, HP, XP, active effects, cooldowns and remaining camp timers carry over. Damage uses the phase when it lands. Defeat or the 15-minute limit offers a restart or a return to champion selection. Practice has no ticket, standings, settlement or sudden death. Loot, contract props, altars and relics are visual landmarks. They cannot award XP or Gold in practice.
+The automatic clock switches to lethal combat at minute 5. **Skip to combat** advances the phase and Eclipse to 5:00. Positions, HP, XP, active effects, cooldowns and remaining camp timers carry over. Damage uses the phase when it lands. Defeat or the 15-minute limit offers a restart or a return to champion selection. Practice has no ticket, standings, settlement or sudden death. Loot, contract props, altars and relics are visual landmarks. They cannot award XP or USDC in practice.
 
 ### Playing in Unity
 

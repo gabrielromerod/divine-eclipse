@@ -17,3 +17,5 @@ Process payments and refunds idempotently. Use largest remainders to conserve th
 ## Source section
 
 [Design doc §10 · Reconnection, failures, and safe settlement](../10-reconnection-and-failures.md) · [Spanish original](../source/Divine_Eclipse.es.md)
+
+> **Update · December 16, 2026.** The [wallet USDC decision](2026-12-16-wallet-usdc.md) supersedes conflicting currency, altar, abandonment and payment terms. All other rules in this record stand.

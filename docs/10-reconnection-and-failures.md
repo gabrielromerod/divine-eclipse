@@ -1,6 +1,6 @@
 # Reconnection, failures, and safe settlement
 
-This section defines player recovery, abandonment, and how to return Gold after a verifiable server failure.
+This section defines player recovery, abandonment, and how to return USDC after a verifiable server failure.
 
 Source: design doc §10 · [Spanish original](source/Divine_Eclipse.es.md)
 
@@ -9,11 +9,15 @@ Source: design doc §10 · [Spanish original](source/Divine_Eclipse.es.md)
 - A player has 60 seconds to reconnect.
 - During combat, the character remains on the map and vulnerable. During preparation, the no-elimination rule still applies.
 - On reconnection, restore the authoritative match state.
-- A disconnect grants no automatic refund and does not remove secured Gold.
-- If the 60-second window expires during combat, eliminate the player for abandonment. If it expires during preparation, apply the elimination when combat begins. In both cases, the player keeps secured Gold and normal unsecured loot rules apply.
+- A temporary disconnect grants no automatic refund. Preserve credits during the reconnect window.
+- Leaving voluntarily or failing to reconnect within 60 seconds constitutes abandonment. Eliminate the player immediately in combat or at combat start if abandonment occurs during preparation.
+- Abandonment forfeits every credited match reward, including altar ticks, contracts and secured loot. The ticket is not refunded. Unsecured loot drops on the map. Combat elimination alone preserves earnings.
+- Immediately move the balance to a unique, idempotent rollup forfeit entry. Divide it equally among all other participants who did not abandon using [largest remainders](07-economy.md#usdc-precision-and-rounding). Pay these shares once in the same end-of-match settlement after undelegation. The [no-recipient case](11-open-items.md) remains open.
 - Recover from authoritative state and available checkpoints without duplicating rewards.
 
 ## Cancellations after a verifiable server failure
+
+A verified cancellation follows these rules instead of abandonment. Live rollup credits remain provisional until wallet settlement. The partial case concerns interruption of the single settlement.
 
 | Settlement state | Treatment |
 | --- | --- |
@@ -27,11 +31,11 @@ Do not charge the operating reserve on a verifiable server failure. Include any 
 - **Refundable balance** = initial pot − rewards already settled.
 - **Individual refund** = refundable balance × (individual ticket / total ticket contributions).
 
-In the MVP example, **800 G − 120 G = 680 G**. Dividing the balance equally among the four players gives each a **170 G** refund in addition to any rewards already received.
+In the MVP example, **8.00 USDC − 1.20 USDC = 6.80 USDC**. Dividing the balance equally among the four players gives each a refund of **1.70 USDC** in addition to any rewards already received.
 
-Every payment and refund must be idempotent. Settled rewards plus refunds must equal the original pot. Allocate rounding remainders using the [largest-remainder method](07-economy.md#gold-precision-and-rounding) in §7.
+Every payment and refund must be idempotent. Settled rewards plus refunds must equal the original pot. Allocate rounding remainders using the [largest-remainder method](07-economy.md#usdc-precision-and-rounding) in §7.
 
-Verify the cancellation flow for partially settled matches before enabling it. These rules apply to the MVP with test Gold on Devnet, which has no real monetary value.
+Verify the cancellation flow for partially settled matches before enabling it. These rules apply to the MVP with test USDC on Devnet, which has no real monetary value.
 
 ---
 

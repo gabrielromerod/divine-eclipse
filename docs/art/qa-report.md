@@ -382,7 +382,7 @@ Each dial has nine walkable samples, one at its center and eight at 76% of its d
 
 ## Local practice
 
-[Play the scene](../06-match-flow.md#playing-in-unity) · [check totals](../../art/evidence/Practice/Gameplay.json) · [serialized parameters](../../art/evidence/Practice/Tuning.json) · [simulation](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeSession.cs) · [scene and input](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeView.cs). The tests use local 30 Hz rules. This pass has no networked match, wallet, Gold, settlement or standings.
+[Play the scene](../06-match-flow.md#playing-in-unity) · [check totals](../../art/evidence/Practice/Gameplay.json) · [serialized parameters](../../art/evidence/Practice/Tuning.json) · [simulation](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeSession.cs) · [scene and input](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeView.cs). The tests use local 30 Hz rules. This pass has no networked match, wallet, USDC, settlement or standings.
 
 | Report | Passed | Coverage |
 | --- | --- | --- |
@@ -602,4 +602,4 @@ The [Git and metadata audit](../../art/evidence/Practice/Scope.json) found no ch
 
 - Review [low preparation HP and XP pace](../11-open-items.md) with human players. Additional ability tuning and presentation shapes are provisional. The local practice clock ends at defeat or 15 minutes. No competitive acceptance test is claimed.
 
-- [Starting resources, Custodian selection and Neith’s class range](../11-open-items.md#art-integration-questions) retain their recorded status. Weapon length, hand grip and wrist motion remain for an art pass. Motion, collision and visibility checks cover sampled states.
+- [Starting resources, Guardian selection and Neith’s class range](../11-open-items.md#art-integration-questions) retain their recorded status. Weapon length, hand grip and wrist motion remain for an art pass. Motion, collision and visibility checks cover sampled states.

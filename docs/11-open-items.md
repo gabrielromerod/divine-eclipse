@@ -21,13 +21,13 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 - Implement the approved XP and level values, stats, controls, animations, hitboxes, and abilities. Define specific effect durations and per-ability exceptions. Balance the other 12 characters when expanding the roster.
 - Implement the arena, altars, sanctuaries, obstacles, regional events, and shrinking safe zone. Validate their interactions and patterns.
 - Implement the six contract types, finalize outstanding conditions, and verify issuance, expiry, reservations, cooperative splits, loot, and capture of The Final Eclipse.
-- Implement Gold in minimum units, the largest-remainder method, and a stable, verifiable rule for equal remainders.
+- Implement USDC in integer base units, the largest-remainder method, and a stable, verifiable rule for equal remainders.
 
 ## Security and integration
 
 - Implement the 30 Hz authoritative server, prediction, interpolation, disconnection handling, abandonment, and failure recovery.
-- Implement and verify the delegated ledger, checkpoints every 30 seconds, and settlement on Solana Devnet.
-- Test cancellations, retries, idempotency, and Gold conservation. Validate protections against objective manipulation, duplicate payments, and collusion.
+- Implement the [wallet decision](decisions/2026-12-16-wallet-usdc.md). Verify SDK ticket payments, custody, live ledger credits, altar ticks, forfeits, 30-second checkpoints and one Devnet wallet settlement after undelegation.
+- Test cancellations, retries, idempotency, and USDC conservation. Validate protections against objective manipulation, duplicate payments, and collusion, including coordinated abandonment.
 - Build and test on Android and iOS.
 
 ## Playtesting and release
@@ -35,7 +35,14 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 - Run at least 20 complete test matches with four simultaneous players. Acceptance requires zero critical settlement errors, zero duplicate payments, and correct pot closure.
 - Measure performance on supported devices against the 60 FPS target and in 30 FPS mode. Measure network stability and assess combat balance, XP, objectives, and the economy.
 - Adjust initial parameters using test evidence. Changes to core decisions require consensus.
-- Evaluate distribution and regulatory requirements before considering an economy with real monetary value. The MVP uses only test Gold on Devnet.
+- Evaluate distribution and regulatory requirements before considering an economy with real monetary value. The hackathon build will use only test USDC on Devnet. Real-money mainnet play is a future target.
+- Future work outside the MVP includes buying cosmetic skins and armor with match earnings. Purchases must never grant [competitive advantages](07-economy.md#competitive-fairness).
+
+## Wallet economy questions
+
+- If everyone abandons, who receives forfeited USDC? No recipient or fallback has been approved.
+- If control breaks partway through a 15-second altar interval, does the unfinished interval pause or restart? Paid ticks always stand.
+- If a participant later abandons after another player forfeits, when should the ledger finalize the eligible recipient list? The final split must exclude all who abandoned.
 
 ## Training prototype
 
@@ -49,7 +56,7 @@ Editor checks covered movement, pickup, delivery, pause, timeout, restart, and C
 
 - Starting resources appear around the central zone in [§5](05-map-and-eclipse.md). Their contents, number and interactions remain undefined. The neutral starting cache is a visual placeholder with no rewards.
 - Neith’s Divine Arrow uses a bow animation at the [Assassin basic range of 2.5 m](04-pantheons-and-champions.md#base-stats-by-class). No exception to the range is approved. Review individual shapes and durations in playtesting.
-- The Guardian display object is for the [Custodian contract](07-economy.md#divine-contracts). Objective selection and verification remain open. Additional champion art does not expand [MVP eligibility](09-mvp-scope.md).
+- The Guardian display object is for the [Guardian contract](07-economy.md#divine-contracts). Objective selection and verification remain open. Additional champion art does not expand [MVP eligibility](09-mvp-scope.md).
 
 ## Questions raised during translation
 
@@ -57,7 +64,7 @@ These notes flag ambiguities in the source. They do not change the design.
 
 - **Standings.** [§6](06-match-flow.md) orders survivors after sudden death. How should simultaneous eliminations be ranked, including a final elimination that leaves no survivor?
 - **Relic funding.** [§6](06-match-flow.md) and [§7](07-economy.md#the-final-eclipse-and-pot-closure) protect active contract reserves at minute 12. Does carried but unsecured loot count as available, and can later expirations increase the relic reward?
-- **Reserved Gold.** [§7](07-economy.md#divine-contracts) reserves the full reward at issue. [§8](08-architecture.md) couples credit with a budget reduction. How should the ledger represent both steps so the same amount is deducted only once?
+- **Reserved USDC.** [§7](07-economy.md#divine-contracts) reserves the full reward at issue. [§8](08-architecture.md) couples credit with a budget reduction. How should the ledger represent both steps so the same amount is deducted only once?
 - **Settlement boundary.** [§8](08-architecture.md) schedules settlement at match end. [§10](10-reconnection-and-failures.md) preserves amounts already settled on cancellation. At what exact point does a credit become final if settlement is interrupted?
 
 ---
