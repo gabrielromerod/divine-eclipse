@@ -1146,3 +1146,6 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Preview sheet · Edge | Generated | [Edge.png](../../art/renders/Arena/Events/Edge.png) |
 | Preview sheet · Landmarks | Generated | [Landmarks.png](../../art/renders/Arena/Events/Landmarks.png) |
 | Arena · Capture visibility | Compared five capture indicators | [CaptureSightlines.json](../../art/evidence/CaptureSightlines.json) |
+| Arena · Placement inventory | Measured | [Placements.json](../../art/evidence/Placements.json) |
+| Arena · Editor rendering | 11 views and 176 frames | [EditorFrames.json](../../art/evidence/EditorFrames.json) |
+| Arena · Material baseline | 11 views and 176 frames | [BeforeAtlas.json](../../art/evidence/BeforeAtlas.json) |
