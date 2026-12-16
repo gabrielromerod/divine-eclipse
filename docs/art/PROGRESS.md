@@ -2,7 +2,13 @@
 
 Current branch `art/full-roster` from `art/mvp-assets` at `79eca18` · started 2026-12-16 · [approved brief](https://chatgpt.com/space/page_516aed26b2888191a51ed0875012ce6d)
 
-## Plan
+## Verification snapshot · December 16
+
+- **Roster** · [16 instances and 160 clips](../../art/evidence/ImportReview.json), [48 keyed releases](qa-report.md#extended-roster), [common-scale lineup](../../art/renders/Roster/All.png). The [four MVP sets](../../art/evidence/Scope.json) remain unchanged.
+- **Arena** · [Positions](asset-manifest.md#map-checklist), [lighting](qa-report.md#lighting), [open, closed and restored navigation](qa-report.md#navigation-and-sightlines) and [47 preview frames](qa-report.md#event-previews) checked. The first arena-only build prompted [28 collision import fixes](../../art/evidence/CollisionReview.json). The repeat passed.
+- **Regression** · [Clean import, SunTrial and both Mac builds](qa-report.md#import-and-regression) passed. See [open issues](qa-report.md#open-issues-and-limits) for services warnings, preview assumptions and deferred physical-device profiling. Nothing was pushed or merged.
+
+## Original MVP plan
 
 1. Record palettes, traditional attributes and silhouette rules before modeling. Set up reproducible Blender and Editor tools.
 2. Verify Zeus, including all ten motions and all UI and effects, before extending the pipeline.
@@ -32,11 +38,11 @@ The baseline includes unrelated Unity preloaded asset changes and an untracked d
 
 - 2026-12-16 · For the final regression, use the existing training controls in Play Mode. The prototype reads its player preferences, syncs the recorded best and may emit its usual training diagnostics. Finish deliberately behind the existing best and check that the recorded time remains unchanged. Use an ignored project snapshot for the clean batch import. Unity can refresh its license and package cache. Build into a separate ignored directory to preserve the existing app.
 
-- 2026-12-16 · The default Mac build includes SunTrial only. Compile Arena_MVP once with a temporary scene override in a second ignored folder to check its shaders, baked resources and visual scripts in a player. Keep the build list unchanged. After QA, close only the clean batch Editor started for this pass.
+- 2026-12-16 · The default Mac build includes SunTrial only. Compile Arena_MVP with a temporary scene override in a second ignored folder to check its shaders, baked resources and visual scripts in a player. Keep the build list unchanged. After QA, close only the clean batch Editor started for this pass.
 
 ## Checklist
 
-Each entry links to its artifact or validation evidence. Recheck existing files before retrying a failed operation.
+Each entry links to its artifact or validation evidence. For example, animation rows link to the review sheet and prefab rows link to their test results. See the [manifest](asset-manifest.md) for the exact asset paths. Recheck existing files before retrying a failed operation.
 
 | Asset | Status | Evidence |
 | --- | --- | --- |
@@ -596,7 +602,7 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Ability previews | 64 glossary slots | [AbilityPreviews.json](../../client/Divine%20Eclipse/Assets/Editor/Art/AbilityPreviews.json) |
 | asset-manifest | Updated | [asset-manifest.md](../../docs/art/asset-manifest.md) |
 | qa-report | Updated | [qa-report.md](../../docs/art/qa-report.md) |
-| Pipeline | Documented | [pipeline.md](../../docs/art/pipeline.md) |
+| Pipeline | Documented and exercised | [pipeline.md](../../docs/art/pipeline.md) |
 | Style | Recorded | [style-guide.md](../../docs/art/style-guide.md) |
 | Poseidon · Source | Saved | [Poseidon.blend](../../art/blender/source/Poseidon.blend) |
 | Poseidon · Model | Exported | [DE_Poseidon_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Models/DE_Poseidon_Humanoid.fbx) |
@@ -1215,3 +1221,42 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Integration · Scope and metadata | Verified | [Scope.json](../../art/evidence/Scope.json) |
 | Integration · Baseline import | Passed before collision baking | [ImportBeforeCollision.json](../../art/evidence/ImportBeforeCollision.json) |
 | Arena · NavMesh restored | 220 paths match open state | [NavMeshReopened.json](../../art/evidence/NavMeshReopened.json) |
+| Project status | Updated | [README.md](../../README.md) |
+| Arena · Module bindings | Verified | [ArenaKit.json](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaKit.json) |
+| DE_Eclipse_Capture · Shader | Compiled in arena build | [DE_Eclipse_Capture.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Capture.shader) |
+| DE_Eclipse_Drift · Shader | Compiled in arena build | [DE_Eclipse_Drift.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Drift.shader) |
+| DE_Eclipse_Ring · Shader | Compiled in arena build | [DE_Eclipse_Ring.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Ring.shader) |
+| DE_Eclipse_Sky · Shader | Compiled in arena build | [DE_Eclipse_Sky.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Sky.shader) |
+| DE_Eclipse_Weather · Shader | Compiled in arena build | [DE_Eclipse_Weather.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Weather.shader) |
+| CaptureAreaVisual · Visual | Verified in Editor | [CaptureAreaVisual.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/CaptureAreaVisual.cs) |
+| ChampionReleaseVisual · Visual | Verified in Editor | [ChampionReleaseVisual.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/ChampionReleaseVisual.cs) |
+| EclipseRingVisual · Visual | Verified in Editor | [EclipseRingVisual.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/EclipseRingVisual.cs) |
+| EnvironmentalEventVisual · Visual | Verified in Editor | [EnvironmentalEventVisual.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/EnvironmentalEventVisual.cs) |
+| ArenaAssembly · Editor | Compiled | [ArenaAssembly.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaAssembly.cs) |
+| ArenaDisplays · Editor | Compiled | [ArenaDisplays.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaDisplays.cs) |
+| ArenaLighting · Editor | Compiled | [ArenaLighting.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaLighting.cs) |
+| ArenaNavigation · Editor | Compiled | [ArenaNavigation.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaNavigation.cs) |
+| ArenaPreview · Editor | Compiled | [ArenaPreview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaPreview.cs) |
+| ArenaReview · Editor | Compiled | [ArenaReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaReview.cs) |
+| ArenaSightlines · Editor | Compiled | [ArenaSightlines.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaSightlines.cs) |
+| ArtEffects · Editor | Compiled | [ArtEffects.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/ArtEffects.cs) |
+| ArtPipeline · Editor | Compiled | [ArtPipeline.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/ArtPipeline.cs) |
+| ArtReview · Editor | Compiled | [ArtReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/ArtReview.cs) |
+| EffectReview · Editor | Compiled | [EffectReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/EffectReview.cs) |
+| FrameReview · Editor | Compiled | [FrameReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/FrameReview.cs) |
+| ImportReview · Editor | Compiled | [ImportReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/ImportReview.cs) |
+| LightingReview · Editor | Compiled | [LightingReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/LightingReview.cs) |
+| PreviewReview · Editor | Compiled | [PreviewReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PreviewReview.cs) |
+| RosterReview · Editor | Compiled | [RosterReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/RosterReview.cs) |
+| SceneInventory · Editor | Compiled | [SceneInventory.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/SceneInventory.cs) |
+| SkinReview · Editor | Compiled | [SkinReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/SkinReview.cs) |
+| TrialReview · Editor | Compiled | [TrialReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/TrialReview.cs) |
+| Baked overdraw check · Shader | Verified in Editor | [DE_Layers.shader](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Layers.shader) |
+| Art · Regression checks | Verified | [verify.py](../../art/blender/scripts/verify.py) |
+| Art · Reports | Generated | [report.py](../../art/blender/scripts/report.py) |
+| Greek · Frame pairs | Release contact sheet | [GreekReleases.png](../../art/renders/Roster/GreekReleases.png) |
+| Egyptian · Frame pairs | Release contact sheet | [EgyptianReleases.png](../../art/renders/Roster/EgyptianReleases.png) |
+| Japanese · Frame pairs | Release contact sheet | [JapaneseReleases.png](../../art/renders/Roster/JapaneseReleases.png) |
+| Inca · Frame pairs | Release contact sheet | [IncaReleases.png](../../art/renders/Roster/IncaReleases.png) |
+| Roster · Portraits | Common framing check | [Portraits.png](../../art/renders/Roster/Portraits.png) |
+| Motion · Stored frame audit | Compared all source frames | [SequenceReview.json](../../art/evidence/SequenceReview.json) |

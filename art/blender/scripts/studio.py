@@ -228,3 +228,74 @@ def compare_atlas():
     write_json(p,dict(baseline='0882540',views=reports))
     print('Measured',len(reports),'views. Largest mean changes',sorted(reports,key=lambda r:-r['mean'])[:3])
     mark('Arena · Material comparison','Measured',p)
+
+def motion_review():
+    """Read every frame back from disk and pair events with adjacent rendered poses."""
+    for realm in list(PALS)[:4]:
+        rows=[]
+        for g in ROSTER:
+            if g in MVP or CHAMPS[g]!=realm:continue
+            casts=json.loads((CHECK/(g+'-releases.json')).read_text())
+            assert casts['playMode'] and len(casts['items'])==4
+            for event in casts['items']:
+                assert event['fired']==1 and abs(30*event['time']-event['releaseFrame'])<.001
+                # Unity's frame 0 is stored as 001.png. Read previous, release and next.
+                center=event['releaseFrame']+1
+                rows.extend(OUT/g/'Motion'/event['move']/f'{k:03}.png' for k in (center-1,center,center+1))
+        assert len(rows)==36
+        p=OUT/'Roster'/(realm+'Releases.png')
+        # Divide each row into four three-frame groups. A short double rule identifies the key.
+        cells=[read(f) for f in rows]
+        bands=np.full((3*218+10,4*634+10,3),[13,16,32],dtype=np.uint8)
+        for k,cell in enumerate(cells):
+            y=10+(k//12)*218
+            x=10+(k%12)*208+10*((k%12)//3)
+            bands[y:y+208,x:x+208]=cell
+            if k%3==1:
+                bands[y+208:y+212,x+14:x+194]=rgb(PALS[realm][2])
+                bands[y+212:y+214,x+29:x+179]=rgb(PALS[realm][3])
+        png(p,bands)
+        mark(realm+' · Frame pairs','Release contact sheet',p)
+    p=OUT/'Roster/Portraits.png'
+    proof_grid([portrait(g) for g in ROSTER],4,p,2)
+    mark('Roster · Portraits','Common framing check',p)
+    # An independently reconstructed empty studio plate lets us detect cut-off silhouettes.
+    edge=208
+    y,x=np.mgrid[0:edge,0:edge].astype(np.float32)
+    x=x/edge-.5;y=y/edge-.5
+    r=np.hypot(x,y+.05)
+    back=np.array([21.,25.,43.])+np.exp(-3*r[...,None]**2)*np.array([57.,68.,83.])
+    back-=np.exp(-60*x[...,None]**2-820*(y[...,None]-.4)**2)*19
+    plate=back.astype(np.int16)
+    reports=[]
+    for g in ROSTER:
+        reference=json.loads((CHECK/f'{g}-Unity.json').read_text())
+        for clip in reference['clips']:
+            name=clip['name'];count=clip['frames']
+            folder=OUT/g/'Motion'/name
+            page=read(folder.with_suffix('.png'))
+            assert page.shape==((count+7)//8*edge,8*edge,3)
+            assert len(list(folder.glob('*.png')))==count
+            deltas=[];margin=edge;coverage=edge**2;worst=0
+            for index in range(count):
+                pixels=read(folder/f'{index+1:03}.png')
+                iy=index//8*edge;ix=index%8*edge
+                assert pixels.shape==(edge,edge,3) and np.array_equal(pixels,page[iy:iy+edge,ix:ix+edge]),(g,name,index)
+                image=pixels.astype(np.int16)
+                y,x=np.where(np.abs(image-plate).max(2)>8)
+                assert len(x)>500,(g,name,index)
+                coverage=min(coverage,len(x))
+                inset=int(min(x.min(),y.min(),edge-1-x.max(),edge-1-y.max()))
+                if inset<margin:margin=inset;worst=index
+                if index==0:first=image
+                else:deltas.append(float(np.abs(image-previous).mean()))
+                previous=image
+            seam=round(float(np.abs(image-first).mean()),5) if name in LOOPS else None
+            reports.append(dict(champion=g,clip=name,frames=count,matchingCells=count,minForegroundPixels=coverage,
+                minMarginPx=margin,closestFrame=worst,peakChange=round(max(deltas),5),
+                peakFrame=1+int(np.argmax(deltas)),loopChange=seam))
+        print('SHEETS',g,min(item['minMarginPx'] for item in reports if item['champion']==g),flush=True)
+    proof=CHECK/'SequenceReview.json'
+    write_json(proof,dict(imageSize=edge,foregroundThreshold=8,frameIndexOrigin=0,records=reports))
+    mark('Motion · Stored frame audit','Compared all source frames',proof)
+    print('FRAMES',sum(v['frames'] for v in reports),'PEAK',max(v['peakChange'] for v in reports))
