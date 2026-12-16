@@ -11,7 +11,7 @@ namespace DivineEclipse.Art
     // Use Play Mode so closing a preview can never serialize closed paths, a tinted ring or camera poses.
     public sealed partial class ArenaPreview : EditorWindow
     {
-        static readonly float[] Radii={85,55,40,25,12,3};
+        static readonly float[] Radii={113,73,53,33,16,4};
         static readonly string[] Owners={"Unclaimed","Greek","Japanese","Inca","Egyptian"};
         static readonly string[] Positions=ArtPipeline.Compass.Append("Final relic").ToArray();
         public static readonly float[] Duration={1,20,15,20}; // The strike length is an art sample.
@@ -23,7 +23,7 @@ namespace DivineEclipse.Art
         int owner;
         int tier;
         float fill;
-        float radius=85;
+        float radius=113;
         Vector2 scroll;
 
         [MenuItem("Divine Eclipse/Art/Arena preview")]
@@ -132,7 +132,7 @@ namespace DivineEclipse.Art
                 if(GUILayout.Button(Radii[j]+" m"))Ring(Radii[j],j);
             EditorGUILayout.EndHorizontal();
             EditorGUI.BeginChangeCheck();
-            radius=EditorGUILayout.Slider("Radius in meters",radius,3,85);
+            radius=EditorGUILayout.Slider("Radius in meters",radius,4,113);
             tier=EditorGUILayout.IntSlider("Color tier",tier,0,5);
             if(EditorGUI.EndChangeCheck())Ring(radius,tier);
             EditorGUILayout.BeginHorizontal();

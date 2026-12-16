@@ -18,7 +18,7 @@ namespace DivineEclipse.Visuals
 
         public void SetRadius(float meters)
         {
-            Radius = Mathf.Max(0, meters);
+            Radius = Mathf.Clamp(meters, 4, 113);
             Draw();
             overlay.enabled = true;
         }
