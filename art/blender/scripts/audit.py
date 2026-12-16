@@ -38,7 +38,7 @@ def geometry_check(sc,obj,rig,clips):
                     hit=tree(a1).overlap(tree(a2))
                     if hit and a1+'-'+a2 not in overlap:
                         print('CONTACT',n,i+1,a1,a2,*[tuple(round(v,3) for v in obj.data.vertices[faces[b][hit[0][idx]][0]].co)
-                                                     for idx,b in enumerate((a1,a2))])
+                                                     for idx,b in enumerate((a1,a2))],tuple(tuple(round(q,2) for q in verts[x]) for x in faces[a1][hit[0][0]]))
                     if hit and i==CLIPS[n]:
                         print('JOIN',a1,a2, [tuple(round(v,3) for v in obj.data.vertices[idx].co) for idx in faces[a1][hit[0][0]]])
                     if hit:overlap.setdefault(a1+'-'+a2,[]).append(i+1)

@@ -7,8 +7,8 @@ def hand(m,g,s,l):
     parent=l+'Hand'
     side='L' if s>0 else 'R'
     w='Grip'+side
-    holds=s<0 or g in ('Raijin','Viracocha','Supay')
-    radius={'Zeus':.033,'Raijin':.021,'Athena':.022,'Pachamama':.024,'Inti':.028,
+    holds=s<0 or g in ('Raijin','Viracocha','Supay','Athena')
+    radius={'Amaterasu':.022,'Zeus':.033,'Raijin':.021,'Athena':.022,'Pachamama':.024,'Inti':.028,
             'Tsukuyomi':.024,'Ra':.029}.get(g,.026)
     r=radius if holds else .019
     base=V((s*1.045,-.049,1.64))
