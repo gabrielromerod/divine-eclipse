@@ -15,8 +15,37 @@ namespace DivineEclipse.Art
     {
         const string MapShots="art/renders/Practice/Map/";
 
+        public static string PrebakePractice()=>CheckMeshBakes(EditableArena(),true);
+        static string CheckMeshBakes(Scene scene,bool configure)
+        {
+            var world=InScene<ArenaWorld>(scene).Single();
+            var meshes=world.GetComponentsInChildren<MeshCollider>(true)
+                .GroupBy(c=>new {path=AssetDatabase.GetAssetPath(c.sharedMesh),convex=c.convex})
+                .OrderBy(g=>g.Key.path).Select(g=>(g.Key.path,g.Key.convex,count:g.Count())).ToArray();
+            int changes=0;
+            var rows=new List<string>{"asset,convex,instances,prebaked"};
+            foreach(var entry in meshes)
+            {
+                var importer=(ModelImporter)AssetImporter.GetAtPath(entry.path);
+                Require(importer,entry.path);
+                if(configure && !BakedCollision(importer,entry.convex,false))
+                {
+                    BakedCollision(importer,entry.convex,true);
+                    importer.SaveAndReimport();
+                    changes++;
+                    importer=(ModelImporter)AssetImporter.GetAtPath(entry.path);
+                }
+                Require(BakedCollision(importer,entry.convex,false),entry.path+" pre-bake");
+                rows.Add($"{entry.path},{entry.convex},{entry.count},True");
+            }
+            Require(meshes.Count(m=>m.convex)==4,"regional convex outcrop bakes");
+            File.WriteAllLines(Output(ProofFolder+"MeshBakes.csv"),rows);
+            return $"{meshes.Length} meshes, {meshes.Sum(m=>m.count)} colliders, {changes} changed";
+        }
+
         public static void CheckPractice(Scene scene)
         {
+            CheckMeshBakes(scene,false);
             var view=InScene<PracticeView>(scene).Single();
             Require(view.enabled && view.lens==Camera.main && view.hud && view.world && view.templeRoof &&
                 view.boundary && view.weather.Length==4 && view.weather.All(f=>f) &&

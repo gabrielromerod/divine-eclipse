@@ -35,19 +35,20 @@ namespace DivineEclipse.Art
         static bool NeedsTriangleCollision(Module part) => part.role=="Floor" || part.role=="Low";
 
         // Unity 6000.7 exposes this importer option in the Inspector through its serialized property.
-        // Only modules used by non-convex MeshColliders should carry the baked data.
-        static bool TriangleCollision(ModelImporter importer,bool configure)
+        static bool TriangleCollision(ModelImporter importer,bool configure)=>BakedCollision(importer,false,configure);
+        static bool BakedCollision(ModelImporter importer,bool convex,bool configure)
         {
             using var settings=new SerializedObject(importer);
-            var triangle=settings.FindProperty("m_PreBakeTriangleCollisionMesh");
-            Require(triangle!=null && triangle.propertyType==SerializedPropertyType.Boolean,
-                importer.assetPath+" triangle baking setting");
-            if(configure && !triangle.boolValue)
+            var key=convex?"m_PreBakeConvexCollisionMesh":"m_PreBakeTriangleCollisionMesh";
+            var field=settings.FindProperty(key);
+            Require(field!=null && field.propertyType==SerializedPropertyType.Boolean,
+                importer.assetPath+" "+key);
+            if(configure && !field.boolValue)
             {
-                triangle.boolValue=true;
+                field.boolValue=true;
                 settings.ApplyModifiedPropertiesWithoutUndo();
             }
-            return triangle.boolValue;
+            return field.boolValue;
         }
 
         public static string PrebakeFloors()

@@ -68,6 +68,7 @@ namespace DivineEclipse.Art
             imp.importAnimation=imp.importCameras=imp.importLights=imp.addCollider=false;
             bool architecture=part.style=="Stone" || part.style=="Rock";
             imp.generateSecondaryUV=architecture;
+            if(part.style=="Rock")BakedCollision(imp,true,true);
             imp.importNormals=ModelImporterNormals.Import;
             if(AssetDatabase.WriteImportSettingsIfDirty(file))
                 AssetDatabase.ImportAsset(file,ImportAssetOptions.ForceSynchronousImport);

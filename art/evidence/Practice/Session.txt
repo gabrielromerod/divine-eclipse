@@ -6,7 +6,7 @@ pass | Right arrow, 2.017 m
 pass | Pause freezes clock and motion
 pass | Resume
 pass | Space fires one assisted basic, target HP 975.00 of 1050.00
-pass | Aimed Q released once, 6.27 s left
+pass | Aimed Q released once, 6.23 s left
 pass | Terrace aim at elevation 4.50 m, error 0.0000 m, sight 24 m
 pass | Hidden target has neither a lock nor a visible model
 pass | Inside the same patch the model returns
@@ -22,7 +22,7 @@ pass | 15-minute limit and 4 m final radius
 pass | Exit during closure restores champion selection and all routes
 pass | Enter 3 AI session
 pass | Pachamama starts with level 1 and 16 camps
-pass | W, 2.200 m in 0.400 s
+pass | W, 2.383 m in 0.433 s
 pass | Right arrow, 2.017 m
 pass | Pause freezes clock and motion
 pass | Resume

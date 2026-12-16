@@ -1,0 +1,38 @@
+{
+  "commit": "678a919ce9b8c20ee81eb5d6a5b907da6ce66c59",
+  "originalBuild": {
+    "engine": "6000.7.0f1",
+    "platform": "StandaloneOSX",
+    "scene": "Assets/Scenes/Arena_MVP.unity",
+    "app": "Build/PracticeArena/Divine Eclipse.app",
+    "result": "Succeeded",
+    "executableSHA256": "8d5a657a01ad8fdebc9776418c04e3c6e02dc5b0a66b6279b31e60f44d7e54ad",
+    "errors": 0,
+    "warnings": 3,
+    "bytes": 244917161,
+    "seconds": 101.038946,
+    "unchangedSceneList": true,
+    "packedScenes": [
+      "Assets/Scenes/Arena_MVP.unity"
+    ],
+    "environmentMeshes": 132,
+    "championMeshes": 16,
+    "guardianMeshes": 9,
+    "abilityIcons": 64
+  },
+  "affected": [
+    "DE_Egyptian_Outcrop.fbx",
+    "DE_Greek_Outcrop.fbx",
+    "DE_Inca_Outcrop.fbx",
+    "DE_Japanese_Outcrop.fbx"
+  ],
+  "before": 0,
+  "logExtract": [
+    "Pre-baked collision is disabled on 4 mesh(es) referenced by Mesh Collider components in this build. In future versions of Unity, the build process will no longer automatically pre-bake collision for these meshes; enable pre-baked collision in the Mesh import settings. Use Project Auditor (Window > Analysis > Project Auditor > Upgrade > Game Objects) to find and fix similar issues across the project. Affected meshes:",
+    " - 'DE_Inca_Outcrop' (convex collision is disabled)",
+    " - 'DE_Egyptian_Outcrop' (convex collision is disabled)",
+    " - 'DE_Japanese_Outcrop' (convex collision is disabled)",
+    " - 'DE_Greek_Outcrop' (convex collision is disabled)"
+  ],
+  "logSHA256": "09f6f6930ae3b60c1b3b2b320e6f1975ada99c761385d767ffb75a6fff271deb"
+}
