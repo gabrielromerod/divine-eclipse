@@ -1,0 +1,7 @@
+{
+    "name": "DivineEclipse.Arena",
+    "rootNamespace": "DivineEclipse.Arena",
+    "references": [
+        "Unity.InputSystem"
+    ]
+}
