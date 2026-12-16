@@ -62,24 +62,24 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Ra · Channel | Played in Unity | [Channel.png](../../art/renders/Ra/Motion/Channel.png) |
 | Ra · Portrait | Rendered | [DE_Ra_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Ra_Portrait.png) |
 | Ra · Turntable | Rendered | [Turntable.png](../../art/renders/Ra/Turntable.png) |
-| Amaterasu · Source | Queued | Pending |
-| Amaterasu · Model | Queued | Pending |
-| Amaterasu · Atlas | Queued | Pending |
-| Amaterasu · Avatar | Queued | Pending |
-| Amaterasu · Controller | Queued | Pending |
-| Amaterasu · Prefab | Queued | Pending |
-| Amaterasu · Idle | Queued | Pending |
-| Amaterasu · Run | Queued | Pending |
-| Amaterasu · BasicAttack | Queued | Pending |
-| Amaterasu · H1 | Queued | Pending |
-| Amaterasu · H2 | Queued | Pending |
-| Amaterasu · Ultimate | Queued | Pending |
-| Amaterasu · HitReact | Queued | Pending |
-| Amaterasu · Death | Queued | Pending |
-| Amaterasu · Victory | Queued | Pending |
-| Amaterasu · Channel | Queued | Pending |
-| Amaterasu · Portrait | Queued | Pending |
-| Amaterasu · Turntable | Queued | Pending |
+| Amaterasu · Source | Saved | [Amaterasu.blend](../../art/blender/source/Amaterasu.blend) |
+| Amaterasu · Model | Exported | [DE_Amaterasu_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Models/DE_Amaterasu_Humanoid.fbx) |
+| Amaterasu · Atlas | Generated | [DE_Amaterasu_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Textures/DE_Amaterasu_Atlas.png) |
+| Amaterasu · Avatar | Valid Humanoid | [DE_Amaterasu_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Models/DE_Amaterasu_Humanoid.fbx) |
+| Amaterasu · Controller | Played 10 clips | [Amaterasu-Unity.json](../../art/evidence/Amaterasu-Unity.json) |
+| Amaterasu · Prefab | Instantiated | [Amaterasu-Unity.json](../../art/evidence/Amaterasu-Unity.json) |
+| Amaterasu · Idle | Played in Unity | [Idle.png](../../art/renders/Amaterasu/Motion/Idle.png) |
+| Amaterasu · Run | Played in Unity | [Run.png](../../art/renders/Amaterasu/Motion/Run.png) |
+| Amaterasu · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Amaterasu/Motion/BasicAttack.png) |
+| Amaterasu · H1 | Played in Unity | [H1.png](../../art/renders/Amaterasu/Motion/H1.png) |
+| Amaterasu · H2 | Played in Unity | [H2.png](../../art/renders/Amaterasu/Motion/H2.png) |
+| Amaterasu · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Amaterasu/Motion/Ultimate.png) |
+| Amaterasu · HitReact | Played in Unity | [HitReact.png](../../art/renders/Amaterasu/Motion/HitReact.png) |
+| Amaterasu · Death | Played in Unity | [Death.png](../../art/renders/Amaterasu/Motion/Death.png) |
+| Amaterasu · Victory | Played in Unity | [Victory.png](../../art/renders/Amaterasu/Motion/Victory.png) |
+| Amaterasu · Channel | Played in Unity | [Channel.png](../../art/renders/Amaterasu/Motion/Channel.png) |
+| Amaterasu · Portrait | Rendered | [DE_Amaterasu_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Amaterasu_Portrait.png) |
+| Amaterasu · Turntable | Rendered | [Turntable.png](../../art/renders/Amaterasu/Turntable.png) |
 | Inti · Source | Queued | Pending |
 | Inti · Model | Queued | Pending |
 | Inti · Atlas | Queued | Pending |
@@ -187,14 +187,14 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Susanoo · H2 · Icon | Queued | Pending |
 | Susanoo · Ultimate · VFX | Queued | Pending |
 | Susanoo · Ultimate · Icon | Queued | Pending |
-| Amaterasu · Basic · VFX | Queued | Pending |
-| Amaterasu · Basic · Icon | Queued | Pending |
-| Amaterasu · H1 · VFX | Queued | Pending |
-| Amaterasu · H1 · Icon | Queued | Pending |
-| Amaterasu · H2 · VFX | Queued | Pending |
-| Amaterasu · H2 · Icon | Queued | Pending |
-| Amaterasu · Ultimate · VFX | Queued | Pending |
-| Amaterasu · Ultimate · Icon | Queued | Pending |
+| Amaterasu · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Japanese/Amaterasu/Basic_Warning.png) |
+| Amaterasu · Basic · Icon | Sprite 256 px | [DE_Icon_Amaterasu_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Amaterasu_Basic.png) |
+| Amaterasu · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Japanese/Amaterasu/H1_Warning.png) |
+| Amaterasu · H1 · Icon | Sprite 256 px | [DE_Icon_Amaterasu_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Amaterasu_H1.png) |
+| Amaterasu · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Japanese/Amaterasu/H2_Warning.png) |
+| Amaterasu · H2 · Icon | Sprite 256 px | [DE_Icon_Amaterasu_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Amaterasu_H2.png) |
+| Amaterasu · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Japanese/Amaterasu/Ultimate_Warning.png) |
+| Amaterasu · Ultimate · Icon | Sprite 256 px | [DE_Icon_Amaterasu_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Amaterasu_Ultimate.png) |
 | Inti · Basic · VFX | Queued | Pending |
 | Inti · Basic · Icon | Queued | Pending |
 | Inti · H1 · VFX | Queued | Pending |
@@ -267,3 +267,23 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | DE_Ra_H1_Seal · Material | Generated | [DE_Ra_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Ra/DE_Ra_H1_Seal.mat) |
 | DE_Ra_H2_Seal · Material | Generated | [DE_Ra_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Ra/DE_Ra_H2_Seal.mat) |
 | DE_Ra_Ultimate_Seal · Material | Generated | [DE_Ra_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Ra/DE_Ra_Ultimate_Seal.mat) |
+| DE_Japanese_Ring | Generated | [DE_Japanese_Ring.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Ring.png) |
+| DE_Japanese_Burst | Generated | [DE_Japanese_Burst.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Burst.png) |
+| DE_Japanese_Spark | Generated | [DE_Japanese_Spark.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Spark.png) |
+| DE_Japanese_Path | Generated | [DE_Japanese_Path.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Path.png) |
+| DE_Japanese_Halo | Generated | [DE_Japanese_Halo.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Halo.png) |
+| DE_Amaterasu_Basic_Seal | Generated | [DE_Amaterasu_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Amaterasu/DE_Amaterasu_Basic_Seal.png) |
+| DE_Amaterasu_H1_Seal | Generated | [DE_Amaterasu_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Amaterasu/DE_Amaterasu_H1_Seal.png) |
+| DE_Amaterasu_H2_Seal | Generated | [DE_Amaterasu_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Amaterasu/DE_Amaterasu_H2_Seal.png) |
+| DE_Amaterasu_Ultimate_Seal | Generated | [DE_Amaterasu_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Amaterasu/DE_Amaterasu_Ultimate_Seal.png) |
+| DE_Amaterasu_Basic_Seal · Material | Generated | [DE_Amaterasu_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Amaterasu/DE_Amaterasu_Basic_Seal.mat) |
+| DE_Japanese_Ring · Material | Generated | [DE_Japanese_Ring.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Ring.mat) |
+| DE_Japanese_Path · Material | Generated | [DE_Japanese_Path.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Path.mat) |
+| DE_Japanese_Spark · Material | Generated | [DE_Japanese_Spark.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Spark.mat) |
+| DE_Japanese_Burst · Material | Generated | [DE_Japanese_Burst.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Burst.mat) |
+| DE_Japanese_Halo · Material | Generated | [DE_Japanese_Halo.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Marks/DE_Japanese_Halo.mat) |
+| DE_Amaterasu_H1_Seal · Material | Generated | [DE_Amaterasu_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Amaterasu/DE_Amaterasu_H1_Seal.mat) |
+| DE_Amaterasu_H2_Seal · Material | Generated | [DE_Amaterasu_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Amaterasu/DE_Amaterasu_H2_Seal.mat) |
+| DE_Amaterasu_Ultimate_Seal · Material | Generated | [DE_Amaterasu_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Japanese/Amaterasu/DE_Amaterasu_Ultimate_Seal.mat) |
+| DE_Amaterasu_Weave | Generated | [DE_Amaterasu_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Materials/DE_Amaterasu_Weave.mat) |
+| DE_Amaterasu_Inlay | Generated | [DE_Amaterasu_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Materials/DE_Amaterasu_Inlay.mat) |

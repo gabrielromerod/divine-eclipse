@@ -24,26 +24,27 @@ def body(m,g):
             (.647,.093,.096,-.035,x,a),(.782,.114,.124,-.005,x,a),(.936,.12,.136,0,x,a),
             (1.025,.104,.11,0,x,duo(h,a,.64))], 'skin' if big else 'ink',a,12)
         # A split hem is bound to each thigh so the cloth travels with the stride.
-        length=.647 if female else .706 if big else .755
-        m.stack([(length,.141,.173,-.024,x),(length+.018,.141,.175,-.023,x),
-                 (length+.082,.14,.169,-.017,x),(.972,.133,.155,0,x),(1.033,.123,.149,0,x,duo(h,a,.6))],
+        length=.55 if female else .706 if big else .755
+        m.stack([(length,.124 if female else .141,.173,-.024,x),(length+.018,.124 if female else .141,.175,-.023,x),
+                 (length+.082,.126 if female else .14,.169,-.017,x),(.972,.133,.155,0,x),(1.033,.123,.149,0,x,duo(h,a,.6))],
                 ['gold','trim2' if female or bird else 'trim','cloth','ink'],a,12,False)
         for side in (-1,1):
             m.sweep([(x+side*.047,-.153,.967),(x+side*.071,-.179,length+.018)],[.008,.006],'edge',a,5)
         # Pointed front panels and brass tabs break the hem into long planes.
         def tab(width,y,drop,k):
-            m.panel([(x-width,y+.032,1.022),(x+width,y+.032,1.022),
+            offset=s*.021 if female else 0
+            m.panel([(x+offset-width,y+.032,1.022),(x+offset+width,y+.032,1.022),
                      (x+.88*width,y,length+.037),(x,y-.009,length-drop),
                      (x-.88*width,y,length+.037)],k,a,.012)
-        tab(.088,-.199,.058,'gold')
-        tab(.077,-.204,.042,'ink' if big else 'cloth')
+        tab(.095 if female else .088,-.199,.058,'gold')
+        tab(.084 if female else .077,-.204,.042,'ink' if big else 'ivory' if female else 'cloth')
         m.panel([(x,-.199,.934),(x+.033,-.204,.861),(x,-.218,length+.032),
-                 (x-.033,-.204,.861)],'edge',a,.01)
+                 (x-.033,-.204,.861)],'cloth' if female else 'edge',a,.01)
         m.orb((x,-.21,.864),(.019,.013,.037),'gem',a,6,3,smooth=False)
         m.stack([(.087,.059,.066,.001,x,f),(.169,.062,.073,.004,x,b),
           (.238,.068,.066,.004,x,b),(.38,.084,.099,-.004,x,b),(.469,.081,.088,-.023,x,b),
           (.53,.078,.082,-.037,x,b),(.584,.075,.08,-.041,x,duo(b,a,.48))],
-          ['leather','gold','ink','ink','trim','gold'],b,10)
+          ['leather','gold','ivory' if female else 'ink','cloth' if female else 'ink','trim','gold'],b,10)
         m.panel([(x-.062,-.121,.49),(x,-.146,.54),(x+.062,-.121,.49),(x+.036,-.083,.234),(x,-.085,.182),(x-.036,-.083,.234)],'gold' if big else 'cloth',b,.016)
         m.panel([(x,-.15,.509),(x+.035,-.135,.465),(x,-.098,.243),(x-.035,-.135,.465)],'ink' if big else 'gem',b,.011)
         # Heel, instep, toe and flat sole.
@@ -57,10 +58,10 @@ def body(m,g):
         arm([(.216,.111,.099,u),(.301,.13,.134,duo(u,a,.56)),(.357,.134,.127,a),(.428,.112,.116,a),
             (.51,.107,.116,a),(.598,.089,.093,a),(.655,.076,.083,duo(a,b,.53)),(.727,.09,.092,b),
             (.825,.079,.074,b),(.959,.054,.055,b)],('skin' if big or bird or g=='Inti' else 'cloth'))
-        if female or g=='Inti':
+        if g=='Inti':
             arm([(.298,.144,.136,a),(.418,.13,.144,a),(.54,.127,.155,a),(.574,.131,.159,a),(.586,.132,.16,a)],
                 ['cloth','ivory' if female else 'cloth','trim','edge'],12,False)
-        else:
+        elif not female:
             arm([(.442,.114,.124,a),(.455,.115,.123,a),(.497,.112,.123,a),(.509,.112,.121,a)],['gold','ink','gold'])
         arm([(.694,.093,.096,b),(.722,.1,.105,b),(.752,.099,.108,b),(.868,.083,.086,b),(.919,.069,.072,b),(.944,.068,.066,b)],
               ['edge','gold','ink','trim','gold'],10,False)
@@ -128,10 +129,10 @@ def face(m,g):
         R=rot(0,s*-6,s*22)
         m.orb((x,-.148,1.938),(.043,.009,.015),'black',w,10,4,R)
         m.orb((x,-.151,1.937),(.038,.01,.0105),'ivory' if not mask else 'light',w,10,4,R)
-        m.orb((s*.053,-.16,1.937),(.013,.006,.011),'ink' if not mask else 'black',w,8,5,R)
-        m.orb((s*.053,-.164,1.938),(.007,.004,.008),'gem' if female else 'light',w,8,4,R)
+        m.orb((s*.053,-.16,1.937),(.013,.006,.011),'black' if female else 'ink' if not mask else 'black',w,8,5,R)
+        m.orb((s*.053,-.164,1.938),(.007,.004,.008),'gold' if female else 'light',w,8,4,R)
         m.orb((s*.052-.003,-.168,1.942),.0027,'ivory',w,5,3)
-        m.sweep([(s*.017,-.164,1.96),(x,-.157,1.974),(s*.091,-.14,1.978),(s*.119,-.109,1.968)],
+        m.sweep([(s*.017,-.164,1.972 if female else 1.96),(x,-.157,1.974),(s*.091,-.14,1.978),(s*.119,-.109,1.968)],
              [.007 if female else .013,.01 if female else .019,.008 if female else .016,.002],
              'black' if female else 'copper' if mask else 'hair',w,6,True,Z)
     tip=-.183 if female else -.206
@@ -259,3 +260,88 @@ def falcon(m):
     m.sweep([(0,-.125,2.031),(0,-.14,2.084),(0,-.131,2.172),(0,-.154,2.206),(0,-.186,2.198)],
         [.018,.019,.036,.026,.015],'gold',w,9,True,X)
     m.orb((0,-.167,2.157),(.019,.013,.029),'cloth',w,8,4)
+
+def headdress(m,g):
+    if g=='Inti':return rays(m)
+    w='Head'
+    # Lacquer-dark parted locks, hairpins and a rising sun comb.
+    for i in range(-3,4):
+        x=i*.032
+        m.sweep([(x*.69,.064,2.061),(x,.126,1.958),(x,.142,1.846),
+                 (x*.97,.14,1.789),(x*.68,.167,1.728)],
+                [.051,.053,.051,.044,.02],'hair',w,8,True,X)
+    for s in (-1,1):
+        for j in range(3):
+            x=s*(.124+.014*j)
+            m.sweep([(s*.038,.022,2.109),(s*.116,-.034*j,2.068),(x,-.056*j,1.973),
+               (x,-.049*j+.02,1.834),(x*1.15,-.027*j+.068,1.768),(x*1.28,.089,1.688)],
+               [.043,.054,.04,.03,.028,.005],'hair',w,8,True,X)
+        m.sweep([(s*.011,-.114,2.084),(s*.053,-.129,2.064),(s*.108,-.119,2.021),
+                 (s*.136,-.118,1.945)], [.029,.037,.032,.004],'hair',w,9,True,Z)
+        m.orb((s*.147,-.068,1.863),(.015,.016,.044),'gold',w,8,4)
+        m.orb((s*.147,-.073,1.817),(.016,.017,.023),'gem',w,7,4)
+        m.bar((s*.037,.058,2.10),(s*.276,.032,2.146),.008,'edge',w,6)
+        for i in range(5):
+            t=i*TAU/5
+            m.orb((s*(.206+.037*cos(t)),-.032,2.121+.037*sin(t)),(.02,.012,.035),'gem',w,6,3,rot(0,90-math.degrees(t)))
+        m.orb((s*.206,-.046,2.121),.018,'edge',w,7,3)
+        for j in range(2):
+            x=s*(.224+j*.024)
+            m.bar((x,.013,2.117),(x,.013,1.963+j*.048),.0048,'gold',w,5)
+            m.orb((x,.013,1.958+j*.048),(.012,.013,.03),'edge',w,5,3,smooth=False)
+    m.orb((0,.068,2.175),(.105,.096,.092),'hair',w,14,7)
+    m.hoop((0,.062,2.122),.095,.014,'gold',w,16,6,Z)
+    m.stack([(2.041,.145,.161,.003),(2.064,.14,.158,.003),(2.077,.129,.153,.003)],
+            ['gold','edge'],w,18)
+    for i in range(-4,5):
+        t=i*.295
+        m.panel([(sin(t-.168)*.082,-.093,2.089+cos(t-.168)*.07),
+             (sin(t)*.185,-.087,2.077+cos(t)*(.227 if i%2==0 else .201)),
+             (sin(t+.168)*.082,-.093,2.089+cos(t+.168)*.07)],'gold' if i%2==0 else 'edge',w,.017)
+    m.orb((0,-.128,2.128),(.093,.03,.093),'gold',w,16,5)
+    m.orb((0,-.154,2.128),(.071,.021,.071),'cloth',w,16,5)
+    m.orb((0,-.169,2.123),(.041,.014,.041),'gem',w,14,4)
+    m.orb((0,-.162,2.003),(.012,.012,.026),'gold',w,6,3,smooth=False)
+
+def dawn_body(m):
+    u='UpperChest';h='Hips'
+    # Layered court collar and crossover fronts.
+    for s in (-1,1):
+        arm=('Left' if s>0 else 'Right')+'UpperArm'
+        for j in range(2):
+            m.sweep([(s*(.093+.034*j),.025,1.718),(s*(.161+.034*j),-.108,1.687),
+                (s*(.079+.033*j),-.202-.008*s,1.562),(-s*(.077-.018*j),-.211-.01*s,1.399),
+                (-s*.156,-.128,1.287)],[(.019,.026),(.031,.03),(.034,.021),(.028,.019),(.017,.018)],
+                 'cloth' if j==0 else 'gold',u,8,True,X,[u,u,u,'Chest','Spine'])
+        # Bell sleeves over an ivory lining. Hand stays uncovered for casting.
+        m.loft([((s*x,0,1.64),Y*y,Z*(s*z),arm) for x,y,z in
+            [(.28,.134,.123),(.368,.144,.149),(.501,.176,.182),(.542,.184,.195),(.585,.192,.198),(.602,.193,.193)]],
+            ['ivory','cloth','ivory','trim','gold'],14,True)
+        m.sweep([(s*.14,.061,1.68),(s*.249,.08,1.706),(s*.342,.074,1.683)],
+            [.026,.05,.028],'gem',u,8)
+        # Pleated outer panels on the same bone as the matching thigh.
+        thigh=('Left' if s>0 else 'Right')+'UpperLeg'
+        for i in range(4):
+            top=s*(.18+.025*i);end=s*(.207+.039*i)
+            y=-.18+.064*i
+            m.panel([(top,y+.021,1.016),(top+s*.03,y+.014,1.002),(end+s*.023,y-.018,.544-.011*i),
+                (end,y-.011,.469-.016*i),(end-s*.035,y-.028,.536)],'cloth' if i%2==0 else 'gem',thigh,.027)
+            m.bar((end-s*.029,y-.033,.537),(end+s*.021,y-.023,.554),.008,'gold',thigh,6)
+        m.panel([(s*.023,.269,1.217),(s*.209,.233,1.362),(s*.218,.253,1.177),(s*.024,.275,1.142)],'cloth',h,.033,-Y)
+        m.sweep([(s*.021,.294,1.204),(s*.191,.272,1.316),(s*.202,.281,1.18),(s*.03,.299,1.176)],.009,'gold',h,6)
+        m.panel([(0,.312,1.202),(s*.065,.31,1.163),(s*.158,.325,.835),(s*.102,.326,.888),(s*.048,.325,.828)],'ink',h,.017,-Y)
+    m.orb((0,.313,1.204),(.049,.021,.047),'edge',h,8,3,smooth=False)
+    m.stack([(1.113,.221,.161),(1.156,.211,.161),(1.246,.21,.156),(1.266,.208,.156)],
+            ['edge','trim','gold'],h,16)
+    m.orb((0,-.16,1.192),(.084,.045,.056),'cloth',h,12,4)
+    m.orb((0,-.201,1.19),(.032,.013,.034),'edge',h,10,4)
+    # Mirror surface is a stylized reflection, with an original petal border.
+    sign='Sign';p=V((-1.045,-.059,1.946))
+    m.bar((-1.045,-.049,1.462),(-1.045,-.049,1.831),.022,'gold',sign,9)
+    m.orb(p,(.15,.024,.15),'light',sign,22,6)
+    m.hoop(p,.157,.024,'gold',sign,26,6)
+    m.hoop(p-Y*.019,.128,.007,'gem',sign,22,5)
+    for j in range(8):
+        t=TAU*j/8
+        m.orb(p+V((.169*sin(t),-.013,.169*cos(t))),(.017,.015,.039),'gem',sign,6,3,rot(0,j*45),False)
+    m.orb((-1.045,-.05,1.45),(.021,.021,.066),'cloth',sign,7,4)

@@ -1,0 +1,83 @@
+{
+  "champion": "Amaterasu",
+  "triangles": 11878,
+  "vertices": 6312,
+  "materials": 2,
+  "maxWeights": 2,
+  "texture": [
+    1024,
+    1024
+  ],
+  "animation": {
+    "Idle": {
+      "frames": 73,
+      "seconds": 2.4,
+      "loopJointGapMm": 0.0,
+      "stanceSlideMm": null,
+      "reachOverflowMm": 0
+    },
+    "Run": {
+      "frames": 19,
+      "seconds": 0.6,
+      "loopJointGapMm": 0.0,
+      "stanceSlideMm": 0.0141,
+      "reachOverflowMm": 0
+    },
+    "BasicAttack": {
+      "frames": 28,
+      "seconds": 0.9,
+      "loopJointGapMm": null,
+      "stanceSlideMm": null,
+      "reachOverflowMm": 0
+    },
+    "H1": {
+      "frames": 34,
+      "seconds": 1.1,
+      "loopJointGapMm": null,
+      "stanceSlideMm": null,
+      "reachOverflowMm": 0
+    },
+    "H2": {
+      "frames": 41,
+      "seconds": 1.33333,
+      "loopJointGapMm": null,
+      "stanceSlideMm": null,
+      "reachOverflowMm": 0
+    },
+    "Ultimate": {
+      "frames": 57,
+      "seconds": 1.86667,
+      "loopJointGapMm": null,
+      "stanceSlideMm": null,
+      "reachOverflowMm": 0
+    },
+    "HitReact": {
+      "frames": 18,
+      "seconds": 0.56667,
+      "loopJointGapMm": null,
+      "stanceSlideMm": null,
+      "reachOverflowMm": 0
+    },
+    "Death": {
+      "frames": 51,
+      "seconds": 1.66667,
+      "loopJointGapMm": null,
+      "stanceSlideMm": null,
+      "reachOverflowMm": 0
+    },
+    "Victory": {
+      "frames": 79,
+      "seconds": 2.6,
+      "loopJointGapMm": null,
+      "stanceSlideMm": null,
+      "reachOverflowMm": 0
+    },
+    "Channel": {
+      "frames": 49,
+      "seconds": 1.6,
+      "loopJointGapMm": 0.0,
+      "stanceSlideMm": null,
+      "reachOverflowMm": 0
+    }
+  }
+}

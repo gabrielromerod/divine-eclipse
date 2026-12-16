@@ -86,7 +86,7 @@ def pose(g,name,t):
         death=soft((t-.16)/.65)
         fall=env(t,.0,.24,.26,.70)
         lean=-94*death+19*fall;pitch=-85*death+25*fall;tilt*=1-death;yaw*=1-death
-        offset=V((.02*fall,.095*fall+.28*death,-.044-.19*fall-.672*death+.03*env(t,.79,.84,.86,.97)))
+        offset=V((.02*fall,.095*fall+.28*death,-.044-.19*fall-(.639 if g=="Amaterasu" else .672)*death+.03*env(t,.79,.84,.86,.97)))
         look=0
         for i,r in enumerate(arm):
             r[:]=[26+33*death,3+58*death-30*fall,30+23*death,32+44*death+17*fall]

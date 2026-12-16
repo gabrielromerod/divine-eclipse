@@ -1,0 +1,16 @@
+{
+    "god": "Amaterasu",
+    "slot": "H1",
+    "ability": "Solar Blessing",
+    "shape": "Guard",
+    "meters": 1.0499999523162842,
+    "footprintM": 1.0499999523162842,
+    "warning": 0.3799999952316284,
+    "peakScreenLayers": 0.0363006591796875,
+    "peakCoveredLayers": 2.805424451828003,
+    "peakParticles": 14,
+    "cap": 15,
+    "peakOverdraw": 9,
+    "peakVisibleLayers": 8,
+    "samples": 30
+}

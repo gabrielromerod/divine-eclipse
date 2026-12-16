@@ -103,6 +103,58 @@
       "accent": "EE812B",
       "light": "FFE49B",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Amaterasu",
+      "realm": "Japanese",
+      "role": "Support",
+      "slot": "Basic",
+      "ability": "Radiant Light",
+      "shape": "Line",
+      "meters": 7,
+      "warning": 0.19,
+      "accent": "F3958B",
+      "light": "FFF1DA",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Amaterasu",
+      "realm": "Japanese",
+      "role": "Support",
+      "slot": "H1",
+      "ability": "Solar Blessing",
+      "shape": "Guard",
+      "meters": 1.05,
+      "warning": 0.38,
+      "accent": "F3958B",
+      "light": "FFF1DA",
+      "preview": "Shape and timing are provisional. Decorative aura only."
+    },
+    {
+      "god": "Amaterasu",
+      "realm": "Japanese",
+      "role": "Support",
+      "slot": "H2",
+      "ability": "Sacred Mirror",
+      "shape": "Guard",
+      "meters": 1.05,
+      "warning": 0.45,
+      "accent": "F3958B",
+      "light": "FFF1DA",
+      "preview": "Shape and timing are provisional. Decorative aura only."
+    },
+    {
+      "god": "Amaterasu",
+      "realm": "Japanese",
+      "role": "Support",
+      "slot": "Ultimate",
+      "ability": "Celestial Dawn",
+      "shape": "Ultimate",
+      "meters": 5,
+      "warning": 0.64,
+      "accent": "F3958B",
+      "light": "FFF1DA",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
     }
   ]
 }
