@@ -61,7 +61,7 @@ Increases add up against the base value. The bonus is +10% at level 3 and +20% i
 | Secure loot | 30 |
 | Eliminate an enemy | 100 |
 
-The same action or objective cannot award XP repeatedly. Progression and combat parameters will be configurable for playtesting.
+The same action or objective cannot award XP repeatedly. The [local practice settings](../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) expose progression and combat parameters for playtesting. The [practice controls](06-match-flow.md#playing-in-unity) cover all 16 champions. Contract and loot XP still require competitive systems.
 
 ## Jungle encounters
 
@@ -74,6 +74,8 @@ The [approved encounter rules](decisions/2026-12-16-jungle-encounters.md) use th
 | 1 boss beside the landmark | 120 once | Regional blessing for 90 seconds | Never |
 
 Only the killer earns XP. In the 12-champion format, the killer’s allied pantheon champions also receive the blessing. Olympus grants strength (+10% damage), Egypt resistance (−10% damage taken), Japan healing (+10% healing power) and the Inca region vitality (+10% maximum HP). Values are configurable. Creatures guard their camps, engage on approach or attack, return home and reset health beyond their leash. Bosses warn before a special attack.
+
+The [local arena](art/asset-manifest.md#jungle-encounters) has two minor camps, one buff camp and one boss in each region. The same regional creatures guard the minor and buff camps. All 16 encounters are available in both phases. In a 12-champion practice session the killer shares a new boss blessing with living allies during preparation. Only the killer receives a new blessing once alliances end.
 
 ## MVP ability parameters
 

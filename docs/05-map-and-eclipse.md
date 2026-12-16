@@ -21,6 +21,16 @@ Each region has its own visual identity, mechanics, and environmental conditions
 - 1 central Eclipse Sanctuary.
 - At least 2 access points per region.
 
+The [practice scene](art/asset-manifest.md#map-checklist) has twelve distinct starting positions in four groups around the sanctuary. The smaller session uses the middle position of each group. [Measured routes](art/qa-report.md#navigation-and-sightlines) connect the spawns, objectives, settlements, landmarks and encounters. Both Inca passes can close together. Their alternate approaches stay open.
+
+| Region | Landmark and route |
+| --- | --- |
+| Olympus | Climb past the whitewashed village to the marble temple. Olive and laurel groves flank the approach. |
+| Japanese shrines | Follow the torii toward the shrine, with the castle, wooden houses and pond to either side of the road network. |
+| Inca Empire | Stone stairs cross planted terraces toward the hilltop settlement and sun stone above the stream. |
+| Egyptian desert | Pass the oasis and reed beds to reach the pylons and obelisk. The pyramids mark the horizon. |
+| Eclipse Sanctuary | The dark, gold-inlaid center leads to all four regions. The innermost 4 m remain traversable. |
+
 ## Terrain and trails
 
 The [terrain decision](decisions/2026-12-16-regional-terrain.md) applies to all champions. Each trail connects at both ends. Keep visible shortcuts at least 1.5 m wide and retain an alternate route during a landslide. Each region has a settlement, a landmark with a boss arena, and a forest or jungle pocket with [neutral camps](04-pantheons-and-champions.md#jungle-encounters).

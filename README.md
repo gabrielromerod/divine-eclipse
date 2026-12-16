@@ -11,12 +11,14 @@
 [![Chain](https://img.shields.io/badge/Chain-Solana_Devnet-423A83?style=flat-square)](docs/08-architecture.md)
 [![MagicBlock](https://img.shields.io/badge/MagicBlock-Ephemeral_Rollups-982C46?style=flat-square)](docs/08-architecture.md)
 [![Engine](https://img.shields.io/badge/Engine-Unity-423A83?style=flat-square)](docs/08-architecture.md)
-[![Status](https://img.shields.io/badge/Status-Training_prototype-916310?style=flat-square)](#project-status)
+[![Status](https://img.shields.io/badge/Status-Arena_practice-916310?style=flat-square)](#project-status)
 [![License](https://img.shields.io/badge/Code_license-MIT-982C46?style=flat-square)](LICENSE)
 
 **In this [mobile battle royale](docs/01-concept.md), entry tickets fund the rewards players can secure while the fight is still underway.**
 
 In the [planned four-player MVP](docs/09-mvp-scope.md), Zeus, Ra, Amaterasu, and Inti share one isometric arena. A champion can lose the fight and still keep the [Gold earned from a contract or secured at a sanctuary](docs/07-economy.md).
+
+[Play locally in Unity](#2-play-the-arena) with any of the [16 champions](docs/06-match-flow.md#local-arena-practice) and up to 11 AI opponents.
 
 **[The challenge](#the-challenge)** · **[How a match plays](#how-a-match-plays)** · **[The Divine Treasury](#the-divine-treasury)** · **[How we use MagicBlock](#how-we-use-magicblock)** · **[Get started](#get-started)** · **[Team](#team)** · **[Documentation](#documentation)**
 
@@ -91,23 +93,25 @@ flowchart LR
 
 ## Project status
 
-**Training prototype · December 16, 2026**
+**Local arena practice · December 16, 2026**
 
-The [first playable scene](docs/11-open-items.md#training-prototype) is a solo practice run. The competitive match and treasury described above are planned.
+[Arena practice](docs/06-match-flow.md#playing-in-unity) and [Sun Trial](docs/11-open-items.md#training-prototype) run in Unity. The [competitive match](docs/09-mvp-scope.md) and [treasury](docs/08-architecture.md) are planned.
+
+[![The 160 m arena at the eclipse, from the isometric camera](art/renders/Practice/Map/Isometric.png)](docs/art/qa-report.md#arena)
 
 | Area | Current state |
 | --- | --- |
 | [Game design](docs/README.md) | Complete and documented |
-| [Unity client](docs/11-open-items.md#training-prototype) | Sun Trial passed [Play Mode and macOS build checks](docs/art/qa-report.md#import-and-regression) |
+| [Unity client](docs/06-match-flow.md#playing-in-unity) | Both scenes passed [Play Mode and macOS build checks](docs/art/qa-report.md#import-and-regression). Sun Trial remains the default build. |
 | [Champion art](docs/art/asset-manifest.md#champions) | [16 Humanoid prefabs, 16 portraits and 160 clips](docs/art/qa-report.md#character-budgets). The 12 additions have [48 verified effect releases](docs/art/qa-report.md#extended-roster). The [competitive MVP](docs/09-mvp-scope.md) keeps its four champions. |
 | [Abilities](docs/art/asset-manifest.md#ability-previews-and-icons) | 64 standalone [effect previews](docs/art/qa-report.md#effect-budgets) and 64 icons |
-| [Local arena practice](docs/06-match-flow.md#local-arena-practice) | [160 m expansion and practice rules](docs/decisions/2026-12-16-arena-expansion.md) approved. Implementation and validation pending. |
-| [Arena_MVP](docs/art/qa-report.md#arena) | Separate 120 × 120 m scene with [baked lighting](docs/art/qa-report.md#lighting) and [navigation](docs/art/qa-report.md#navigation-and-sightlines), placed [objectives](docs/art/asset-manifest.md#map-checklist) and [visual previews](docs/art/qa-report.md#event-previews) |
+| [Local arena practice](docs/06-match-flow.md#local-arena-practice) | Play any champion with 11 or 3 AI. [All 64 actions](docs/art/qa-report.md#local-practice) tested with both groups. [36 special abilities](docs/04-pantheons-and-champions.md#provisional-abilities-for-local-practice) have provisional tuning. |
+| [Arena_MVP](docs/art/qa-report.md#arena) | 160 × 160 m with [regional terrain](docs/05-map-and-eclipse.md#terrain-and-trails), [12 camps and four bosses](docs/art/asset-manifest.md#jungle-encounters), [baked routes](docs/art/qa-report.md#navigation-and-sightlines) and a [shrinking eclipse](docs/05-map-and-eclipse.md#safe-zone) |
 | [Game server](docs/11-open-items.md#security-and-integration) | Not implemented yet |
 | [Anchor programs](docs/08-architecture.md) | Not implemented yet |
 | [MagicBlock integration](docs/11-open-items.md#security-and-integration) | Not implemented yet |
 | [Android/iOS builds](docs/09-mvp-scope.md) | Not implemented yet. [Mobile quality checks](docs/art/qa-report.md#editor-rendering) ran in the Mac Editor. Device FPS is unmeasured. |
-| [Playtesting](docs/11-open-items.md#playtesting-and-release) | Pending |
+| [Playtesting](docs/11-open-items.md#playtesting-and-release) | [Local simulation checks](docs/art/qa-report.md#local-practice) completed. Balance and competitive acceptance tests pending. |
 
 ## Get started
 
@@ -115,7 +119,7 @@ The [first playable scene](docs/11-open-items.md#training-prototype) is a solo p
 
 Start with the [documentation index](docs/README.md), [MVP acceptance checklist](docs/09-mvp-scope.md#mvp-acceptance-criteria), and [working instructions](AGENTS.md). Review the [open items](docs/11-open-items.md) and record a short plan before implementation.
 
-### 2. Play Sun Trial
+### 2. Play the arena
 
 Open [the Unity project](client/Divine%20Eclipse) in Unity 6000.7.0f1. With Unity CLI installed, run this from the repository root.
 
@@ -123,13 +127,19 @@ Open [the Unity project](client/Divine%20Eclipse) in Unity 6000.7.0f1. With Unit
 unity open "client/Divine Eclipse"
 ```
 
+Open [Arena_MVP](client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) and press **Play**. Choose a champion and select **Enter arena**. The [practice controls](docs/06-match-flow.md#playing-in-unity) support keyboard, mouse and touch.
+
+- Move with **WASD** or the arrow keys. Hold **Space** for assisted basic attacks.
+- Hold **Q**, **E** or **R** to aim. Point at the ground and release. Explore and clear camps to [unlock abilities](docs/04-pantheons-and-champions.md).
+- Click the minimap to expand it. Use **Escape** to pause or **Skip to combat** to [start lethal combat](docs/06-match-flow.md#local-arena-practice).
+
+[Champion selection](art/renders/Practice/HUD/roster.png) · [In play](art/renders/Practice/HUD/local.png) · [Landmarks](art/renders/Practice/Map/LandmarkComparison.png) · [Editor preview](docs/art/pipeline.md#preview-the-arena)
+
+### 3. Play Sun Trial
+
 Open [SunTrial](client/Divine%20Eclipse/Assets/Scenes/SunTrial.unity) in the Project window and press **Play**, then **Begin trial**. Click or tap the golden relic and then the turquoise gate. You can also move with WASD or the arrow keys. Use Escape to pause or resume.
 
 Read the [training notes](docs/11-open-items.md#training-prototype) for the time limit, Cloud services, and test coverage. The [server and programs](docs/08-architecture.md) are still planned.
-
-### 3. Preview the arena
-
-Open [Arena_MVP](client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity), enter Play Mode and choose **Divine Eclipse → Art → Arena preview**. The [preview controls](docs/art/pipeline.md#preview-the-arena) show regional warnings, events, the eclipse boundary and capture progress. Sun Trial remains the [default build scene](docs/art/qa-report.md#import-and-regression).
 
 ## Repository map
 
@@ -138,7 +148,7 @@ divine-eclipse/
 ├── README.md                      Project overview
 ├── AGENTS.md                      Working instructions
 ├── LICENSE                        MIT license for project code
-├── client/Divine Eclipse/         Unity training project and isolated arena scene
+├── client/Divine Eclipse/         Unity arena practice, Editor tools and Sun Trial
 ├── art/                          Blender scripts, editable sources, renders and measurements
 ├── server/                        Authoritative game server · planned
 ├── programs/                      Anchor programs and tests · planned
@@ -170,6 +180,7 @@ divine-eclipse/
 | [Story](docs/02-story.md) and [game mode](docs/03-game-mode.md) | The four realms and the full match format |
 | [Champions](docs/04-pantheons-and-champions.md) and [glossary](docs/glossary.md) | Class stats, ability parameters, and original names |
 | [Match flow](docs/06-match-flow.md) and [arena](docs/05-map-and-eclipse.md) | Preparation, environmental hazards, and victory |
+| [Practice](docs/06-match-flow.md#playing-in-unity) and [traversal audit](docs/art/movement-audit.md) | Controls, exploration, cover, movement fixes and tests |
 | [Economy](docs/07-economy.md) and [failure handling](docs/10-reconnection-and-failures.md) | Pot distribution, precision, recovery, and refunds |
 | [Architecture](docs/08-architecture.md) and [decisions](docs/README.md#decision-records) | System responsibilities and approved design choices |
 | [MVP scope](docs/09-mvp-scope.md) and [open items](docs/11-open-items.md) | Acceptance criteria and pending verification |
@@ -181,7 +192,7 @@ Project documentation is written in English. The translations are working copies
 
 Thanks to [MagicBlock](docs/reference/blitz-v11-rules.md) for Solana Blitz v11 and to the MagicBlock and Solana teams for the [infrastructure selected for the MVP](docs/08-architecture.md).
 
-**AI assistance** — OpenAI Codex assisted with translation, repository organization, contributor guidance, README presentation, Unity setup, training gameplay, Cloud integration, prototype testing, procedural art, Editor tools and [art validation](docs/art/qa-report.md).
+**AI assistance** — OpenAI Codex assisted with translation, repository organization, contributor guidance, README presentation, Unity setup, training gameplay, Cloud integration, prototype testing, procedural art, Editor tools, [local gameplay and AI](docs/06-match-flow.md#local-arena-practice), interface design and [validation](docs/art/qa-report.md).
 
 The [MVP](docs/07-economy.md#competitive-fairness) uses only Solana Devnet test tokens with no real monetary value. Project code is covered by the [MIT License](LICENSE).
 

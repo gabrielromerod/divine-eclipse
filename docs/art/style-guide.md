@@ -16,6 +16,21 @@ Use deep, cool shadows with warm reflected light under chins and eaves. Reserve 
 
 The palette is a game convention. The artists make no claim that these colors or invented ornaments are historical reconstructions.
 
+## Reading the landscape
+
+A landmark identifies the destination. Houses give it scale. Let the angle and color of a road lead the player to the next useful turn. Keep the visible trail inside the safe strip. Use a moving silhouette near a quiet edge of the image. Reserve rapid flashes and high-contrast ground marks for warnings.
+
+| Region | Architectural reference | Interpretation from the camera |
+| --- | --- | --- |
+| North | [Acropolis, Athens](https://whc.unesco.org/en/list/404/) | A pale colonnade breaks the hill line above white houses, scattered olives, laurel and a bank of clouds. Cut away the roof when it hides the player. |
+| East | [Himeji-jo](https://whc.unesco.org/en/list/661/) | Stagger the dark eaves above a heavy base. Let torii lead away from the wooden village. Group cherry blossoms around open grass, bamboo and water. |
+| South | [Historic Sanctuary of Machu Picchu](https://whc.unesco.org/en/list/274/) | Step the planted hillside around stone stairs. Leave a broad landing by the sun stone, and show the alternatives to the two exposed passes. |
+| West | [Ancient Thebes](https://whc.unesco.org/en/list/87/) | Two massive tapering pylons frame the entrance. Separate river green from windblown sand and show distant pyramids beyond the paths. |
+
+The center uses a dark astronomical floor with concentric inlay. The four approaches stay clear of its armillary frames. These original [landmarks](../../art/renders/Practice/Map/LandmarkComparison.png) use procedural geometry. Real sites guide the massing and silhouette. No site plans, scans or art files enter the project.
+
+Use only mythic creatures or spirits as opponents in the [jungle camps](asset-manifest.md#jungle-encounters). Give each boss a large outline, a distinct windup and room for a readable attack marker. Keep ambient motion slow around concealment patches so moving leaves cannot be mistaken for a reveal.
+
 ## Silhouettes
 
 - **Zeus** carries a luminous fork beyond one hand. A broad storm mantle, swept silver locks and a heavy beard form a second, triangular shape. Keep his gaze level. The [Met’s account of the thunderbolt](https://www.metmuseum.org/art/collection/search/251078) illustrates why the held attribute matters.
@@ -56,4 +71,4 @@ Comparing the [Zeus](https://smite.fandom.com/wiki/Zeus) and [Amaterasu](https:/
 
 Keep bodies upright and balanced over contact points. Wind up through hips and shoulders before extending a hand. Let the head and mantle settle afterwards. Compare the in-place run with travel at 5 m/s for Tanks, 6 m/s for Assassins and 5.5 m/s for Mages and Supports. Check the channel loop over repeated cycles. A death pose should settle with weight.
 
-Use [class ranges and area sizes](../04-pantheons-and-champions.md#hitboxes-and-range). Draw a line to express range and a circumference to express radius. Mark inferred shapes and timings as preview choices. Keep shields and blessings distinct from damage markers. The [map](../05-map-and-eclipse.md) sets the compass. Place the strongest neutral contrast at the relic and keep the final 3 m radius open.
+Use [class ranges and area sizes](../04-pantheons-and-champions.md#hitboxes-and-range). Draw a line to express range and a circumference to express radius. Mark inferred shapes and timings as preview choices. Keep shields and blessings distinct from damage markers. The [map](../05-map-and-eclipse.md) sets the compass. Place the strongest neutral contrast at the relic and keep the final [4 m radius](../decisions/2026-12-16-arena-expansion.md) open.

@@ -1,6 +1,6 @@
 # Divine Eclipse documentation
 
-The [original Spanish design](source/Divine_Eclipse.es.md) is the source of truth. Each numbered file is an English working copy of one source section. The design is complete. A [solo training prototype](11-open-items.md#training-prototype) is available. Competitive implementation and four-player playtesting are pending.
+The [original Spanish design](source/Divine_Eclipse.es.md) is the source of truth. Each numbered file is an English working copy of one source section. The [dated decisions](#decision-records) record later changes to the design. [Arena practice](06-match-flow.md#playing-in-unity) and [Sun Trial](11-open-items.md#training-prototype) run locally. The competitive match and four-player acceptance tests are pending.
 
 | Read this | To understand |
 | --- | --- |
@@ -17,6 +17,7 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the source of trut
 | [§10 · Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) | Abandonment, cancellation, and refund calculations |
 | [§11 · Open items](11-open-items.md) | Pending implementation, playtesting, and unresolved questions |
 | [Ability glossary](glossary.md) | How English names correspond to the Spanish originals |
+| [Arena controls](06-match-flow.md#playing-in-unity) · [Movement audit](art/movement-audit.md) · [Practice tests](art/qa-report.md#local-practice) | How to explore the 160 m arena, fight camps and rivals, and reproduce traversal checks |
 | [Art direction](art/style-guide.md) · [Manifest](art/asset-manifest.md) | Pantheon palettes, original sources, Unity paths and per-asset budgets |
 | [Art pipeline](art/pipeline.md) · [QA](art/qa-report.md) · [Progress](art/PROGRESS.md) | How to generate and verify models, animation, arena, particles and sprites |
 | [Decision records](#decision-records) | Which rules are settled and which parameters still need testing |

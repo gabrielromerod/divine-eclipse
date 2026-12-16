@@ -4,15 +4,19 @@ This section tracks implementation, balance, integration, and validation work th
 
 Source: design doc §11 · [Spanish original](source/Divine_Eclipse.es.md)
 
-The functional decisions and initial parameters from rounds 1 through 8 are incorporated. The MVP design is defined. Implementation and verification remain pending.
+The functional decisions and initial parameters from rounds 1 through 8 are incorporated. The competitive MVP design is defined. Its implementation and verification remain pending. Local prototypes are tracked separately below.
 
 ## Arena practice · December 16, 2026
 
-- Check the [new map and ring](decisions/2026-12-16-arena-expansion.md), [terrain and cover](decisions/2026-12-16-regional-terrain.md), [camps and bosses](decisions/2026-12-16-jungle-encounters.md) and [local AI practice](decisions/2026-12-16-arena-practice.md) against playtest evidence. Keep server validation pending.
-- Tune the 36 additional special abilities separately from competitive approval. Verify every slot in both populations. Review the pace of XP gains with twelve participants.
+- The [new map and ring](decisions/2026-12-16-arena-expansion.md), [terrain and cover](decisions/2026-12-16-regional-terrain.md), [camps and bosses](decisions/2026-12-16-jungle-encounters.md) and [local AI practice](decisions/2026-12-16-arena-practice.md) passed [local checks](art/qa-report.md#local-practice). Validate these rules with human players and an authoritative server before competitive use.
+- Tune the [36 additional specials](04-pantheons-and-champions.md#provisional-abilities-for-local-practice) and provisional targeting, sight and event settings with players. [All 128 action cases](../art/evidence/Practice/PlayCasts.csv) used controlled unlocks. Measure how often players reach 450 XP through normal exploration and combat.
+- In the four [12-champion simulations](../art/evidence/Practice/Journeys.csv), three to six champions entered lethal combat with 1 HP. The human slot stood still. Test with moving players before adjusting damage, recovery or retreat behavior. Keep the preparation floor and class stats.
+- Profile the arena on Android and iOS before setting device quality defaults. The [Mac measurements](art/qa-report.md#editor-rendering) include close-range fights around each boss.
 - Leave weapon length, hand grip and wrist motion for a later champion art pass.
 
 ## Implementation and balance
+
+The following tasks concern the competitive game. [Local practice](06-match-flow.md#local-arena-practice) keeps combat, exploration and progression in memory. Contract, loot and sanctuary objects have no settlement behavior.
 
 - Implement the approved XP and level values, stats, controls, animations, hitboxes, and abilities. Define specific effect durations and per-ability exceptions. Balance the other 12 characters when expanding the roster.
 - Implement the arena, altars, sanctuaries, obstacles, regional events, and shrinking safe zone. Validate their interactions and patterns.

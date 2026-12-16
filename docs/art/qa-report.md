@@ -1,14 +1,14 @@
 # Art QA report
 
-[Champions](#character-budgets) · [Motion](#motion-review) · [Releases](#extended-roster) · [Arena](#arena) · [Lighting](#lighting) · [Event previews](#event-previews) · [Rendering](#editor-rendering) · [Particles](#effect-budgets) · [Regression](#import-and-regression) · [Limits](#open-issues-and-limits)
+[Champions](#character-budgets) · [Motion](#motion-review) · [Releases](#extended-roster) · [Arena](#arena) · [Practice](#local-practice) · [Lighting](#lighting) · [Event previews](#event-previews) · [Rendering](#editor-rendering) · [Particles](#effect-budgets) · [Regression](#import-and-regression) · [Limits](#open-issues-and-limits)
 
-Recorded December 16, 2026 on Apple Silicon with Blender 5.2.2 LTS, Unity 6000.7.0f1 and URP 17.7.0. Arena captures and frame measurements used the Mobile quality tier. [Pipeline](pipeline.md) · [asset paths](asset-manifest.md) · [production log](PROGRESS.md).
+Recorded December 16, 2026 on Apple Silicon with Blender 5.2.2 LTS, Unity 6000.7.0f1 and URP 17.7.0. The paired map profiles used the Mobile quality tier. The populated Play Mode profile used the same render pipeline on the Standalone PC tier. [Pipeline](pipeline.md) · [asset paths](asset-manifest.md) · [production log](PROGRESS.md).
 
-All 16 Humanoid prefabs loaded in Arena_MVP. The [batch review](../../art/evidence/ImportReview.json) played 160 states and verified 48 releases on the twelve additions. [Unity lineup](../../art/renders/Roster/UnityArena.png) · [Arena overview](../../art/renders/Arena/Isometric.png) · [Four events](../../art/renders/Arena/Events/Weather.png). Device frame rates remain unmeasured.
+All 16 Humanoid prefabs loaded in Arena_MVP. The [batch review](../../art/evidence/Practice/ImportReview.json) played 160 states and verified 48 releases on the twelve additions. [Earlier Unity lineup](../../art/renders/Roster/UnityArena.png) · [Arena overview](../../art/renders/Practice/Map/Isometric.png) · [In play](../../art/renders/Practice/HUD/local.png). Device frame rates remain unmeasured.
 
 ## Character budgets
 
-![The sixteen champions at their spawn points in Arena_MVP](../../art/renders/Roster/UnityArena.png)
+![Earlier art comparison of all sixteen champions on the 120 m map](../../art/renders/Roster/UnityArena.png)
 
 Unity and Blender triangle counts agree. Each character has a valid Humanoid avatar and two URP Lit materials sharing one square atlas. Vertex influence count is at most two. Height includes regalia in the imported idle pose.
 
@@ -241,116 +241,258 @@ The following sheets group three consecutive Blender frames for Basic, H1, H2 an
 
 Common-scale [lineup of sixteen](../../art/renders/Roster/All.png) and [four rows](../../art/renders/Roster/ByPantheon.png) use one Blender camera and light rig. The rows show Mage, Tank, Assassin and Support from left to right. The [portrait sheet](../../art/renders/Roster/Portraits.png) compares the 512 px portraits at half size. Expanding the roster did not change the four original prefabs.
 
-Neith’s [draw](../../art/renders/Neith/Unity/BasicAttackDraw.png) and [release](../../art/renders/Neith/Unity/BasicAttackReleased.png) use an animated bowstring. The [Poseidon thrust](../../art/renders/Poseidon/Motion/BasicAttack.png) and [Susanoo sweep](../../art/renders/Susanoo/Motion/BasicAttack.png) are contact attacks. The [protected file check](../../art/evidence/Scope.json) covers original model sources, Unity assets, effects, icon sets and review images.
+Neith’s [draw](../../art/renders/Neith/Unity/BasicAttackDraw.png) and [release](../../art/renders/Neith/Unity/BasicAttackReleased.png) use an animated bowstring. The [Poseidon thrust](../../art/renders/Poseidon/Motion/BasicAttack.png) and [Susanoo sweep](../../art/renders/Susanoo/Motion/BasicAttack.png) are contact attacks. The [protected file check](../../art/evidence/Practice/Scope.json) covers original model sources, Unity assets, effects and icon sets.
 
 ## Arena
 
-![Four regional approaches and the central sanctuary beneath the eclipse](../../art/renders/Arena/Isometric.png)
+The [walkable surface bounds](../../art/evidence/Practice/PracticeOpen.txt) measure **160 × 160 m** across X and Z. The height span is 4.66 m. Horizons extend beyond that footprint. The [saved scene](../../art/evidence/Practice/Placements.json) has 854 placed modules, 856 active renderers and 490,995 active triangles. Including inactive objects gives 503,659 triangles. Actors spawn after selection.
 
-[Unity measurement](../../art/evidence/Arena.json) · 120.000 × 120.000 m · 74 kit parts · 557 instances · 278,604 environment triangles. The scene contains 4 regional altars, 4 regional sanctuaries, 1 central sanctuary, 1 central relic and 8 gates. Four MVP prefabs instantiated.
+![Four landmark views from the game camera](../../art/renders/Practice/Map/LandmarkComparison.png)
 
-[TopDown](../../art/renders/Arena/TopDown.png) · [Isometric](../../art/renders/Arena/Isometric.png) · [Gameplay](../../art/renders/Arena/Gameplay.png) · [Greek](../../art/renders/Arena/Greek.png) · [Japanese](../../art/renders/Arena/Japanese.png) · [Inca](../../art/renders/Arena/Inca.png) · [Egyptian](../../art/renders/Arena/Egyptian.png)
+Compare the [top-down](../../art/renders/Practice/Map/TopDownComparison.png) and [isometric](../../art/renders/Practice/Map/IsometricComparison.png) sets in compass order. Marble columns, layered eaves, planted Andean terraces and the pylon entrance are the main orientation cues. [Site list](asset-manifest.md#map-checklist) · [style references](style-guide.md#reading-the-landscape).
 
-See [all overhead, oblique and close views](asset-manifest.md#regional-dressing) and the [map checklist and positions](asset-manifest.md#map-checklist).
+| Region | Overhead | Isometric | Landmark | Village | Altar | Sanctuary |
+| --- | --- | --- | --- | --- | --- | --- |
+| Greek | [TopDown](../../art/renders/Practice/Map/GreekTopDown.png) | [Isometric](../../art/renders/Practice/Map/GreekIsometric.png) | [Landmark](../../art/renders/Practice/Map/GreekLandmark.png) | [Village](../../art/renders/Practice/Map/GreekVillage.png) | [Altar](../../art/renders/Practice/Map/GreekAltar.png) | [Sanctuary](../../art/renders/Practice/Map/GreekSanctuary.png) |
+| Japanese | [TopDown](../../art/renders/Practice/Map/JapaneseTopDown.png) | [Isometric](../../art/renders/Practice/Map/JapaneseIsometric.png) | [Landmark](../../art/renders/Practice/Map/JapaneseLandmark.png) | [Village](../../art/renders/Practice/Map/JapaneseVillage.png) | [Altar](../../art/renders/Practice/Map/JapaneseAltar.png) | [Sanctuary](../../art/renders/Practice/Map/JapaneseSanctuary.png) |
+| Inca | [TopDown](../../art/renders/Practice/Map/IncaTopDown.png) | [Isometric](../../art/renders/Practice/Map/IncaIsometric.png) | [Landmark](../../art/renders/Practice/Map/IncaLandmark.png) | [Village](../../art/renders/Practice/Map/IncaVillage.png) | [Altar](../../art/renders/Practice/Map/IncaAltar.png) | [Sanctuary](../../art/renders/Practice/Map/IncaSanctuary.png) |
+| Egyptian | [TopDown](../../art/renders/Practice/Map/EgyptianTopDown.png) | [Isometric](../../art/renders/Practice/Map/EgyptianIsometric.png) | [Landmark](../../art/renders/Practice/Map/EgyptianLandmark.png) | [Village](../../art/renders/Practice/Map/EgyptianVillage.png) | [Altar](../../art/renders/Practice/Map/EgyptianAltar.png) | [Sanctuary](../../art/renders/Practice/Map/EgyptianSanctuary.png) |
+| Eclipse | [TopDown](../../art/renders/Practice/Map/EclipseTopDown.png) | [Isometric](../../art/renders/Practice/Map/EclipseIsometric.png) | — | — | — | — |
+| Whole map | [TopDown](../../art/renders/Practice/Map/TopDown.png) | [Isometric](../../art/renders/Practice/Map/Isometric.png) | — | — | — | — |
 
-A 0.5 m flood fill uses floor raycasts and a capsule to test structure approaches, access points and spawns from the center. This physics test is independent of pathfinding.
+[Scene inventory](../../art/evidence/Practice/RegionGeometry.csv) counts the saved geometry by root. The separate display layer adds five active two-triangle dials plus inactive weather and ring geometry. Camera-dependent costs appear in [Editor rendering](#editor-rendering).
 
-| Configuration | Reachable cells | Missing floor cells | Routes |
-| --- | --- | --- | --- |
-| [open](../../art/renders/Arena/PathsOpen.png) | 41,744 | 0 | 44 |
-| [landslides](../../art/renders/Arena/PathsBlocked.png) | 41,576 | 0 | 44 |
+| Group | Active renderers | Active triangles | All triangles | Colliders |
+| --- | --- | --- | --- | --- |
+| Greek | 207 | 95,321 | 95,321 | 195 |
+| Japanese | 247 | 158,580 | 158,580 | 230 |
+| Inca | 210 | 93,538 | 94,198 | 181 |
+| Egyptian | 173 | 129,464 | 129,464 | 156 |
+| Eclipse | 14 | 14,082 | 15,522 | 14 |
+| Display layer | 5 | 10 | 10,574 | 0 |
 
 ### Navigation and sightlines
 
-Unity AI Navigation 2.0.17. DE_Eclipse_Arena uses the Humanoid profile with 0.5 m radius, 2 m height and 0.75 m climb. Its NavMeshSurface collects child colliders at 0.125 m per voxel in tiles of 128 voxels. Two stationary box obstacles carve the terraces. No movement agents or links are needed for the art pass.
+The [pre-change audit](movement-audit.md) records the old faults by position. The current [motor](../../client/Divine%20Eclipse/Assets/Scripts/Arena/ArenaFooting.cs) sweeps a 0.46 m radius, 2 m tall capsule. [3048 approaches](../../art/evidence/Practice/TraversalSolids.csv) stopped at 762 solids. [1067 passages](../../art/evidence/Practice/TraversalGaps.csv) passed both ways. Narrowest gap 1.561 m against a 1.5 m minimum. South Japanese path at (49, −42) measured 4.337 m. [No narrow pairs flagged](../../art/evidence/Practice/TraversalNarrow.csv).
 
-Each of four spawns reached the other three and every designated objective and route sample. Tested 220 paths per state in Play Mode. The nearest walkable point must be within 0.24 m horizontally. [Open](../../art/evidence/NavMeshOpen.json) had 2,257 navigation triangles. [Blocked](../../art/evidence/NavMeshClosed.json) had 2,265. 8 routes lengthened by more than 0.1 m. The longest detour added 12.72 m. Reopening restored both terrace centers.
+The [endpoint survey](../../art/evidence/Practice/Exits.csv) and [graph audit](../../art/evidence/Practice/Gameplay.json) show 152 connected trails through 100 nodes, zero unused ends and zero exitless platforms. The temple is the only single-connection destination. All 6 stairs have two ends. All 9 decks have at least 7 exits. [Terrain seams](../../art/evidence/Practice/Seams.csv) differ by at most 1.21 mm. [Thirty corner walks](../../art/evidence/Practice/CornerWalks.csv) passed across the three class speeds.
 
-[Visibility](../../art/evidence/Sightlines.json) compares 256 px white silhouettes before and after restoring surrounding geometry as black occluders. View angle matches gameplay. Lowest retained area across 19 active pickups, markers and relics was 99.99%. Moving a Gold pickup along its lane and reducing a tree restored the Japanese sightlines. This measures static geometry at rest.
+All 12 spawns reached the other 11 starts and every available site, including trail nodes, landmarks, camps and bosses. The two closed passes alone drop out while carved. All 5,016 paths also passed separate stepwise capsule traversal. Blocking the passes lengthened 50 routes by more than 0.1 m. The largest increase was 6.43 m. The restored navigation CSV matches the open one byte for byte.
 
-The four spawns sit 5.98 m from center at 90° intervals. Each state contains exactly 55 complete paths from each spawn, including both Gold positions per region. The [restored path report](../../art/evidence/NavMeshReopened.json) matches the original open report, including lengths and corner counts.
+| State | Nav triangles | Sites | Direct trails | NavMesh | Capsule steps | Issues |
+| --- | --- | --- | --- | --- | --- | --- |
+| Open | 8441 | 141 | 152 | [1680 paths](../../art/evidence/Practice/PracticeOpen.csv) | [415,406](../../art/evidence/Practice/WalkOpen.csv) | 0 flags |
+| Closed | 8453 | 139 | 144 | [1656 paths](../../art/evidence/Practice/PracticeClosed.csv) | [409,490](../../art/evidence/Practice/WalkClosed.csv) | 0 flags |
+| Restored | 8441 | 141 | 152 | [1680 paths](../../art/evidence/Practice/PracticeRestored.csv) | [415,406](../../art/evidence/Practice/WalkRestored.csv) | 0 flags |
 
-The least visible of the five [capture indicators](../../art/evidence/CaptureSightlines.json) retained 99.00% of its projected area after reducing and lowering the floating part of the relic. The relic pivot stayed fixed.
+Static sightline checks compare a white target in isolation and with its surroundings as occluders. The [19 pickups, markers and relics](../../art/evidence/Practice/Sightlines.json) retained 100% at rest. The least visible of [five dials](../../art/evidence/Practice/CaptureSightlines.json) retained 98.07%. The [Play Mode check](../../art/evidence/Practice/Field.txt) exposed [the player below the roof](../../art/renders/Practice/Field/Acropolis.png) and found no overlap among [clustered labels](../../art/renders/Practice/Field/Cluster.png) or with controls in the test view.
 
 ### Lighting
 
-The [reloaded bake](../../art/evidence/Lighting.json) uses one real-time directional light, 9 baked point lights, 902 light probes and a 128 px reflection probe. 351 static surfaces map to 4 non-directional lightmaps. 206 mesh renderers and the four champion skins use blended probes. See [lighting paths](asset-manifest.md#baked-lighting) and the [eclipse sky](../../art/renders/Arena/EclipseSky.png).
+The [Progressive GPU bake](../../art/evidence/Practice/Lighting.json) covers 257 renderers with three non-directional BC6H lightmaps at 5 texels/m. The scene has 1,298 probes, 597 probe receivers, 9 baked lights, one real-time directional light and a 128 px reflection probe. [Eclipse sky](../../art/renders/Practice/Map/EclipseSky.png) · [baked files](asset-manifest.md#baked-lighting).
 
-Each reading samples upward incident RGB at 1.6 m above the center or regional altar. The last column measures mean absolute 8-bit RGB change with that volume toggled. The camera samples each grade at its ground focus.
+The last column measures the mean RGB difference on a 0–255 scale when toggling the local volume at the sample position.
 
-| Profile | Temperature | Tint | Probe RGB | Mean change / 255 |
+| Region | Profile | Temperature | Tint | Mean change |
 | --- | --- | --- | --- | --- |
-| [Eclipse](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Eclipse_Dawn.asset) | 0 | 0 | 0.414, 0.353, 0.886 | 3.02 |
-| [Greek](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Greek_Dawn.asset) | -12 | -3 | 0.212, 0.390, 0.702 | 6.20 |
-| [Japanese](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Japanese_Dawn.asset) | 5 | 10 | 0.568, 0.203, 0.319 | 1.28 |
-| [Inca](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Inca_Dawn.asset) | -6 | -10 | 0.180, 0.542, 0.450 | 2.68 |
-| [Egyptian](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Egyptian_Dawn.asset) | 15 | 1 | 0.593, 0.298, 0.197 | 3.08 |
+| Eclipse | [DE_Eclipse_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Eclipse_Dawn.asset) | 0 | 0 | 4.390 |
+| Greek | [DE_Greek_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Greek_Dawn.asset) | -12 | -3 | 6.468 |
+| Japanese | [DE_Japanese_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Japanese_Dawn.asset) | 5 | 10 | 1.761 |
+| Inca | [DE_Inca_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Inca_Dawn.asset) | -6 | -10 | 2.825 |
+| Egyptian | [DE_Egyptian_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Egyptian_Dawn.asset) | 15 | 1 | 3.687 |
+
+### Ambient motion
+
+All [28 regional material groups](../../art/evidence/Practice/Ambient.csv) changed between paired captures. Each 384 × 240 comparison counts pixels whose summed RGB difference exceeded 12 between 0.23 s and 1.27 s. The [probe](../../client/Divine%20Eclipse/ArenaTools/AmbientReview.cs) isolates a representative mesh from each group.
+
+| Region | Motion | Instances | Example | Changed pixels |
+| --- | --- | --- | --- | --- |
+| Greek | Banner | 4 | [DE_Greek_Pennant](../../art/renders/Practice/Ambient/GreekBanner.png) | 8712 |
+| Greek | Cloud | 9 | [DE_Greek_CloudBank](../../art/renders/Practice/Ambient/GreekCloud.png) | 2890 |
+| Greek | Flight | 9 | [DE_Greek_Swallow](../../art/renders/Practice/Ambient/GreekFlight.png) | 145 |
+| Greek | Grass | 4 | [DE_Greek_Thyme3](../../art/renders/Practice/Ambient/GreekGrass.png) | 343 |
+| Greek | Leaves | 107 | [DE_Greek_OliveTree](../../art/renders/Practice/Ambient/GreekLeaves.png) | 1138 |
+| Greek | Pulse | 1 | [DE_Greek_StormMark](../../art/renders/Practice/Ambient/GreekPulse.png) | 227 |
+| Greek | Smoke | 3 | [DE_Greek_Hearth](../../art/renders/Practice/Ambient/GreekSmoke.png) | 7579 |
+| Japanese | Banner | 2 | [DE_Japanese_Pennant](../../art/renders/Practice/Ambient/JapaneseBanner.png) | 4082 |
+| Japanese | Flight | 9 | [DE_Japanese_Swallow](../../art/renders/Practice/Ambient/JapaneseFlight.png) | 155 |
+| Japanese | Grass | 11 | [DE_Japanese_Sedge3](../../art/renders/Practice/Ambient/JapaneseGrass.png) | 231 |
+| Japanese | Koi | 1 | [DE_Japanese_Koi](../../art/renders/Practice/Ambient/JapaneseKoi.png) | 1647 |
+| Japanese | Leaves | 151 | [DE_Japanese_Sakura](../../art/renders/Practice/Ambient/JapaneseLeaves.png) | 1839 |
+| Japanese | Pulse | 13 | [DE_Japanese_Toro](../../art/renders/Practice/Ambient/JapanesePulse.png) | 4658 |
+| Japanese | Smoke | 2 | [DE_Japanese_Hearth](../../art/renders/Practice/Ambient/JapaneseSmoke.png) | 8162 |
+| Japanese | Water | 2 | [DE_Japanese_InlandSea](../../art/renders/Practice/Ambient/JapaneseWater.png) | 2329 |
+| Inca | Banner | 4 | [DE_Inca_Pennant](../../art/renders/Practice/Ambient/IncaBanner.png) | 8088 |
+| Inca | Flight | 9 | [DE_Inca_Swallow](../../art/renders/Practice/Ambient/IncaFlight.png) | 172 |
+| Inca | Grass | 10 | [DE_Inca_Ichu2](../../art/renders/Practice/Ambient/IncaGrass.png) | 954 |
+| Inca | Leaves | 108 | [DE_Inca_Quenua](../../art/renders/Practice/Ambient/IncaLeaves.png) | 1176 |
+| Inca | Smoke | 2 | [DE_Inca_Hearth](../../art/renders/Practice/Ambient/IncaSmoke.png) | 7704 |
+| Inca | Water | 1 | [DE_Inca_Urubamba](../../art/renders/Practice/Ambient/IncaWater.png) | 1653 |
+| Egyptian | Banner | 2 | [DE_Egyptian_Pennant](../../art/renders/Practice/Ambient/EgyptianBanner.png) | 7023 |
+| Egyptian | Flight | 9 | [DE_Egyptian_Swallow](../../art/renders/Practice/Ambient/EgyptianFlight.png) | 219 |
+| Egyptian | Grass | 9 | [DE_Egyptian_OasisGrass2](../../art/renders/Practice/Ambient/EgyptianGrass.png) | 179 |
+| Egyptian | Leaves | 73 | [DE_Egyptian_DatePalm](../../art/renders/Practice/Ambient/EgyptianLeaves.png) | 2824 |
+| Egyptian | Smoke | 4 | [DE_Egyptian_Hearth](../../art/renders/Practice/Ambient/EgyptianSmoke.png) | 8807 |
+| Egyptian | Water | 1 | [DE_Egyptian_Oasis](../../art/renders/Practice/Ambient/EgyptianWater.png) | 3789 |
+| Eclipse | Pulse | 5 | [DE_Eclipse_Meridian](../../art/renders/Practice/Ambient/EclipsePulse.png) | 161 |
 
 ## Event previews
 
-The [preview window](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaPreview.cs) drove [47 captures](../../art/evidence/EventPreviews.json) in the Mobile profile of the Mac Editor. CaptureMobile exercised the same controls on a temporary scene load outside Play Mode. The NavMesh closure tests ran in Play Mode. The visuals have no event schedule, damage, chance or scoring logic.
+The [preview window](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaPreview.cs) drove [47 captures](../../art/evidence/Practice/EventPreviews.json) in the Mobile profile of the Mac Editor. CaptureMobile exercised the same controls on a temporary scene load outside Play Mode. The NavMesh closure tests ran in Play Mode. The visuals have no event schedule, damage, chance or scoring logic.
 
 ### Regional events
 
-All four received a five-second warning. Lightning uses a one-second sample for art review. The other durations match [the event table](../05-map-and-eclipse.md#advanced-environmental-mechanics). The caller controls each transition. Only the two Inca obstacles were active during a collapse. [Four-state comparison](../../art/renders/Arena/Events/Weather.png) · [Regional coverage](../../art/renders/Arena/Events/Landmarks.png).
+All four received a five-second warning. Lightning uses a one-second sample for art review. The other durations match [the event table](../05-map-and-eclipse.md#advanced-environmental-mechanics). The caller controls each transition. Only the two Inca obstacles were active during a collapse.
 
 Motion change compares two samples while the effect plays. Stop change compares the final frame with the clear region. Both are mean absolute differences per RGB channel on a 0–255 scale.
 
 | Region | Effect | Zones | Play input (s) | Telegraph | Active | Next | Coverage | Clear | Motion change | Stop change |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Greek | Lightning | 4 | 1 | [Warning](../../art/renders/Arena/Events/Greek_Warning.png) | [Play](../../art/renders/Arena/Events/Greek_Play.png) | [Motion](../../art/renders/Arena/Events/Greek_Motion.png) | [Coverage](../../art/renders/Arena/Events/Greek_Coverage.png) | [Stop](../../art/renders/Arena/Events/Greek_Stop.png) | 0.81 | 0.00 |
-| Japanese | Fog | 4 | 20 | [Warning](../../art/renders/Arena/Events/Japanese_Warning.png) | [Play](../../art/renders/Arena/Events/Japanese_Play.png) | [Motion](../../art/renders/Arena/Events/Japanese_Motion.png) | [Coverage](../../art/renders/Arena/Events/Japanese_Coverage.png) | [Stop](../../art/renders/Arena/Events/Japanese_Stop.png) | 1.65 | 0.00 |
-| Inca | Landslide | 2 | 15 | [Warning](../../art/renders/Arena/Events/Inca_Warning.png) | [Play](../../art/renders/Arena/Events/Inca_Play.png) | [Motion](../../art/renders/Arena/Events/Inca_Motion.png) | [Coverage](../../art/renders/Arena/Events/Inca_Coverage.png) | [Stop](../../art/renders/Arena/Events/Inca_Stop.png) | 1.23 | 0.00 |
-| Egyptian | Sandstorm | 4 | 20 | [Warning](../../art/renders/Arena/Events/Egyptian_Warning.png) | [Play](../../art/renders/Arena/Events/Egyptian_Play.png) | [Motion](../../art/renders/Arena/Events/Egyptian_Motion.png) | [Coverage](../../art/renders/Arena/Events/Egyptian_Coverage.png) | [Stop](../../art/renders/Arena/Events/Egyptian_Stop.png) | 5.42 | 0.00 |
+| Greek | Lightning | 4 | 1 | [Warning](../../art/renders/Practice/Events/Greek_Warning.png) | [Play](../../art/renders/Practice/Events/Greek_Play.png) | [Motion](../../art/renders/Practice/Events/Greek_Motion.png) | [Coverage](../../art/renders/Practice/Events/Greek_Coverage.png) | [Stop](../../art/renders/Practice/Events/Greek_Stop.png) | 0.76 | 0.00 |
+| Japanese | Fog | 4 | 20 | [Warning](../../art/renders/Practice/Events/Japanese_Warning.png) | [Play](../../art/renders/Practice/Events/Japanese_Play.png) | [Motion](../../art/renders/Practice/Events/Japanese_Motion.png) | [Coverage](../../art/renders/Practice/Events/Japanese_Coverage.png) | [Stop](../../art/renders/Practice/Events/Japanese_Stop.png) | 1.47 | 0.00 |
+| Inca | Landslide | 2 | 15 | [Warning](../../art/renders/Practice/Events/Inca_Warning.png) | [Play](../../art/renders/Practice/Events/Inca_Play.png) | [Motion](../../art/renders/Practice/Events/Inca_Motion.png) | [Coverage](../../art/renders/Practice/Events/Inca_Coverage.png) | [Stop](../../art/renders/Practice/Events/Inca_Stop.png) | 1.15 | 0.00 |
+| Egyptian | Sandstorm | 4 | 20 | [Warning](../../art/renders/Practice/Events/Egyptian_Warning.png) | [Play](../../art/renders/Practice/Events/Egyptian_Play.png) | [Motion](../../art/renders/Practice/Events/Egyptian_Motion.png) | [Coverage](../../art/renders/Practice/Events/Egyptian_Coverage.png) | [Stop](../../art/renders/Practice/Events/Egyptian_Stop.png) | 3.57 | 0.00 |
 
 ### Eclipse boundary
 
-Each 1,536 px overhead image measures the brightest added radial band against the same view without the boundary. Interior change excludes the 0.85 m nearest the band. To isolate tint strength, a separate test held the radius at 25 m and measured mean RGB from 28 to 53 m for each tier. The exterior darkens at every step. [Six radii](../../art/renders/Arena/Events/Radii.png) · [Edge views](../../art/renders/Arena/Events/Edge.png).
+Each 1,536 px overhead image measures the brightest added radial band against the same view without the boundary. Interior change excludes the 0.85 m nearest the band. To isolate tint strength, a separate test held the radius at 33 m and measured mean RGB from 36 to 67 m for each tier. The exterior darkens at every step.
 
-| Requested m | Tier | Peak m | Error m | m/px | Interior change | Exterior at 25 m | Overhead | Isometric |
+| Requested m | Tier | Peak m | Error m | m/px | Interior change | Exterior at 33 m | Overhead | Isometric |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 85 | 0 | 85.076 | 0.076 | 0.1212 | 0.002 | 103.93 | [Top](../../art/renders/Arena/Events/Radius_85m.png) | [Edge](../../art/renders/Arena/Events/Edge_85m.png) |
-| 55 | 1 | 55.049 | 0.049 | 0.0784 | 0.004 | 99.06 | [Top](../../art/renders/Arena/Events/Radius_55m.png) | [Edge](../../art/renders/Arena/Events/Edge_55m.png) |
-| 40 | 2 | 39.979 | 0.021 | 0.0570 | 0.006 | 93.69 | [Top](../../art/renders/Arena/Events/Radius_40m.png) | [Edge](../../art/renders/Arena/Events/Edge_40m.png) |
-| 25 | 3 | 25.022 | 0.022 | 0.0356 | 0.009 | 87.69 | [Top](../../art/renders/Arena/Events/Radius_25m.png) | [Edge](../../art/renders/Arena/Events/Edge_25m.png) |
-| 12 | 4 | 11.959 | 0.041 | 0.0171 | 0.003 | 80.80 | [Top](../../art/renders/Arena/Events/Radius_12m.png) | [Edge](../../art/renders/Arena/Events/Edge_12m.png) |
-| 3 | 5 | 2.960 | 0.040 | 0.0076 | 0.032 | 72.73 | [Top](../../art/renders/Arena/Events/Radius_3m.png) | [Edge](../../art/renders/Arena/Events/Edge_3m.png) |
+| 113 | 0 | 113.102 | 0.102 | 0.1611 | 0.002 | 112.30 | [Top](../../art/renders/Practice/Events/Radius_113m.png) | [Edge](../../art/renders/Practice/Events/Edge_113m.png) |
+| 73 | 1 | 73.066 | 0.066 | 0.1041 | 0.003 | 107.15 | [Top](../../art/renders/Practice/Events/Radius_73m.png) | [Edge](../../art/renders/Practice/Events/Edge_73m.png) |
+| 53 | 2 | 52.972 | 0.028 | 0.0756 | 0.005 | 101.38 | [Top](../../art/renders/Practice/Events/Radius_53m.png) | [Edge](../../art/renders/Practice/Events/Edge_53m.png) |
+| 33 | 3 | 33.030 | 0.030 | 0.0471 | 0.008 | 94.87 | [Top](../../art/renders/Practice/Events/Radius_33m.png) | [Edge](../../art/renders/Practice/Events/Edge_33m.png) |
+| 16 | 4 | 15.969 | 0.031 | 0.0228 | 0.006 | 87.41 | [Top](../../art/renders/Practice/Events/Radius_16m.png) | [Edge](../../art/renders/Practice/Events/Edge_16m.png) |
+| 4 | 5 | 4.063 | 0.063 | 0.0076 | 0.061 | 78.56 | [Top](../../art/renders/Practice/Events/Radius_4m.png) | [Edge](../../art/renders/Practice/Events/Edge_4m.png) |
 
 ### Capture areas
 
-Each [dial](../../art/renders/Arena/Events/Dials.png) has nine walkable samples, one at its center and eight at 76% of its displayed radius. The visual radius follows the dais. The [relic](../07-economy.md#the-final-eclipse-and-pot-closure) represents a 20-second capture. The four [Altar of Faith](../07-economy.md#divine-contracts) displays accept the same normalized fill input. Only the caller determines eligibility, elapsed time and ownership. Resetting fill preserved the given owner. Restoring the neutral color then reproduced the initial frame.
+Each dial has nine walkable samples, one at its center and eight at 76% of its displayed radius. The visual radius follows the dais. The [relic](../07-economy.md#the-final-eclipse-and-pot-closure) represents a 20-second capture. The four [Altar of Faith](../07-economy.md#divine-contracts) displays accept the same normalized fill input. Only the caller determines eligibility, elapsed time and ownership. Resetting fill preserved the given owner. Restoring the neutral color then reproduced the initial frame.
 
 | Region | Visual m | Walkable | Swatch | Empty | Half | Full | Reset change |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Greek | 1.93 | 9 | 1 | [0%](../../art/renders/Arena/Events/Greek_Claim_000.png) | [50%](../../art/renders/Arena/Events/Greek_Claim_050.png) | [100%](../../art/renders/Arena/Events/Greek_Claim_100.png) | 0.00 |
-| Japanese | 1.93 | 9 | 2 | [0%](../../art/renders/Arena/Events/Japanese_Claim_000.png) | [50%](../../art/renders/Arena/Events/Japanese_Claim_050.png) | [100%](../../art/renders/Arena/Events/Japanese_Claim_100.png) | 0.00 |
-| Inca | 1.93 | 9 | 3 | [0%](../../art/renders/Arena/Events/Inca_Claim_000.png) | [50%](../../art/renders/Arena/Events/Inca_Claim_050.png) | [100%](../../art/renders/Arena/Events/Inca_Claim_100.png) | 0.00 |
-| Egyptian | 1.93 | 9 | 0 | [0%](../../art/renders/Arena/Events/Egyptian_Claim_000.png) | [50%](../../art/renders/Arena/Events/Egyptian_Claim_050.png) | [100%](../../art/renders/Arena/Events/Egyptian_Claim_100.png) | 0.00 |
-| Eclipse | 2.68 | 9 | 2 | [0%](../../art/renders/Arena/Events/Eclipse_Claim_000.png) | [50%](../../art/renders/Arena/Events/Eclipse_Claim_050.png) | [100%](../../art/renders/Arena/Events/Eclipse_Claim_100.png) | 0.00 |
+| Greek | 1.93 | 9 | 1 | [0%](../../art/renders/Practice/Events/Greek_Claim_000.png) | [50%](../../art/renders/Practice/Events/Greek_Claim_050.png) | [100%](../../art/renders/Practice/Events/Greek_Claim_100.png) | 0.00 |
+| Japanese | 1.93 | 9 | 2 | [0%](../../art/renders/Practice/Events/Japanese_Claim_000.png) | [50%](../../art/renders/Practice/Events/Japanese_Claim_050.png) | [100%](../../art/renders/Practice/Events/Japanese_Claim_100.png) | 0.00 |
+| Inca | 1.93 | 9 | 3 | [0%](../../art/renders/Practice/Events/Inca_Claim_000.png) | [50%](../../art/renders/Practice/Events/Inca_Claim_050.png) | [100%](../../art/renders/Practice/Events/Inca_Claim_100.png) | 0.00 |
+| Egyptian | 1.93 | 9 | 0 | [0%](../../art/renders/Practice/Events/Egyptian_Claim_000.png) | [50%](../../art/renders/Practice/Events/Egyptian_Claim_050.png) | [100%](../../art/renders/Practice/Events/Egyptian_Claim_100.png) | 0.00 |
+| Eclipse | 2.68 | 9 | 2 | [0%](../../art/renders/Practice/Events/Eclipse_Claim_000.png) | [50%](../../art/renders/Practice/Events/Eclipse_Claim_050.png) | [100%](../../art/renders/Practice/Events/Eclipse_Claim_100.png) | 0.00 |
+
+## Local practice
+
+[Play the scene](../06-match-flow.md#playing-in-unity) · [check totals](../../art/evidence/Practice/Gameplay.json) · [serialized parameters](../../art/evidence/Practice/Tuning.json) · [simulation](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeSession.cs) · [scene and input](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeView.cs). The tests use local 30 Hz rules. This pass has no networked match, wallet, Gold, settlement or standings.
+
+| Report | Passed | Coverage |
+| --- | --- | --- |
+| [Terrain and progression](../../art/evidence/Practice/Rules.txt) | 45 | 0.8× sand, 1× road, 2% storm per second, 8% lightning, 19/24 m vision, XP boundaries, warning, skip, six radii and interpolation |
+| [Combat and rewards](../../art/evidence/Practice/Combat.txt) | 169 | Both roster sizes, ally protection, lethal hits, 20/30/120 XP, buff refresh and respawn, 90 s blessings, contested last hit |
+| [Encounter and visibility cases](../../art/evidence/Practice/Encounters.txt) | 139 | Approach, retaliation, reset, telegraphed specials, loss of targeting, in-flight shots, 1 HP floor, simultaneous impacts, 48 dashes at obstacles |
+| [Play Mode input](../../art/evidence/Practice/Session.txt) | 43 | Selection, movement, basic and aimed special, terrace aim, cover, escape from closure, pause, skip, automatic phase, defeat, minute 15, restart and reset |
+| [In-scene visual checks](../../art/evidence/Practice/Field.txt) | 18 | Roof cutaway, clustered labels and all four boss attacks |
+| [All actions in simulation](../../art/evidence/Practice/Combat.csv) | 128 | 16 champions × four slots × two roster sizes, cooldown and single-release checks |
+| [All actions in Play Mode](../../art/evidence/Practice/PlayCasts.csv) | 128 | Actual controllers and emitters, release count, target HP, healing, shields and cooldown locks |
+
+The action matrix grants 450 XP to each champion through progression in a disposable test. Normal runs start at zero. Separate checks cover 99/100, 249/250, 449/450 and 699/700 XP. Time-boundary cases advance the test clock directly. [36 provisional specials](../04-pantheons-and-champions.md#provisional-abilities-for-local-practice) and the four original kits use the same rules for player and AI.
+
+All ten concealment patches broke targeting from outside. Pursuers in the same patch could see the target. Attacks revealed champions through tick 59 and cover resumed at tick 60. AI retained the last sighting. In-flight projectiles kept their original direction. The player could target the 4.5 m terrace with zero measured aim error. [Bamboo](../../art/renders/Practice/Session/Bamboo.png) · [Terrace](../../art/renders/Practice/Session/Terrace.png) · [Warning](../../art/renders/Practice/Session/LandslideWarning.png) · [Blocked passes](../../art/renders/Practice/Session/Landslide.png).
+
+### Creatures and encounters
+
+Blender and the [Unity Animator measurements](../../art/evidence/Practice/Guardians.csv) agree on triangles, the single material and one 1,024 px atlas per creature. Idle and Run loop. Endpoint is the greater of the two measured loop displacements. Boss warnings locked the target 1.167 s before impact in the dodge tests. Standing in each marked area in the separate field test produced one 128 HP hit.
+
+| Rig | Tri budget | Triangles | Materials | Atlas px | Clips | Endpoint mm | Idle | Attack | Special | In play |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Harpy](../../art/evidence/Practice/Guardians/Harpy.json) | 1.5–4k | 1,740 | 1 | 1024 | 5 | 0.001 | [Idle](../../art/renders/Practice/Guardians/Harpy_Idle.png) | [Attack](../../art/renders/Practice/Guardians/Harpy_Attack.png) | — | — |
+| [Cyclops](../../art/evidence/Practice/Guardians/Cyclops.json) | 8–15k | 10,040 | 1 | 1024 | 6 | 0.000 | [Idle](../../art/renders/Practice/Guardians/Cyclops_Idle.png) | [Attack](../../art/renders/Practice/Guardians/Cyclops_Attack.png) | [Special](../../art/renders/Practice/Guardians/Cyclops_Special.png) | [Warning](../../art/renders/Practice/Field/Cyclops.png) |
+| [Kappa](../../art/evidence/Practice/Guardians/Kappa.json) | 1.5–4k | 1,820 | 1 | 1024 | 5 | 0.000 | [Idle](../../art/renders/Practice/Guardians/Kappa_Idle.png) | [Attack](../../art/renders/Practice/Guardians/Kappa_Attack.png) | — | — |
+| [Oni](../../art/evidence/Practice/Guardians/Oni.json) | 8–15k | 8,402 | 1 | 1024 | 6 | 0.000 | [Idle](../../art/renders/Practice/Guardians/Oni_Idle.png) | [Attack](../../art/renders/Practice/Guardians/Oni_Attack.png) | [Special](../../art/renders/Practice/Guardians/Oni_Special.png) | [Warning](../../art/renders/Practice/Field/Oni.png) |
+| [Condor](../../art/evidence/Practice/Guardians/Condor.json) | 1.5–4k | 1,716 | 1 | 1024 | 5 | 0.001 | [Idle](../../art/renders/Practice/Guardians/Condor_Idle.png) | [Attack](../../art/renders/Practice/Guardians/Condor_Attack.png) | — | — |
+| [Puma](../../art/evidence/Practice/Guardians/Puma.json) | 1.5–4k | 2,024 | 1 | 1024 | 5 | 0.001 | [Idle](../../art/renders/Practice/Guardians/Puma_Idle.png) | [Attack](../../art/renders/Practice/Guardians/Puma_Attack.png) | — | — |
+| [Amaru](../../art/evidence/Practice/Guardians/Amaru.json) | 8–15k | 8,976 | 1 | 1024 | 6 | 0.000 | [Idle](../../art/renders/Practice/Guardians/Amaru_Idle.png) | [Attack](../../art/renders/Practice/Guardians/Amaru_Attack.png) | [Special](../../art/renders/Practice/Guardians/Amaru_Special.png) | [Warning](../../art/renders/Practice/Field/Amaru.png) |
+| [Scarab](../../art/evidence/Practice/Guardians/Scarab.json) | 1.5–4k | 1,558 | 1 | 1024 | 5 | 0.000 | [Idle](../../art/renders/Practice/Guardians/Scarab_Idle.png) | [Attack](../../art/renders/Practice/Guardians/Scarab_Attack.png) | — | — |
+| [Sphinx](../../art/evidence/Practice/Guardians/Sphinx.json) | 8–15k | 8,264 | 1 | 1024 | 6 | 0.001 | [Idle](../../art/renders/Practice/Guardians/Sphinx_Idle.png) | [Attack](../../art/renders/Practice/Guardians/Sphinx_Attack.png) | [Special](../../art/renders/Practice/Guardians/Sphinx_Special.png) | [Warning](../../art/renders/Practice/Field/Sphinx.png) |
+
+Minor camps stayed cleared. Buff camps reduced cooldowns by 15% for 60 s, reappeared at 90 s and refreshed without more XP. Each boss stayed down. The killer received XP. The four 10% effects changed damage, resistance, healing or maximum HP for 90 s. Eligible allies shared the blessing during preparation. A nearer late projectile won the contested Amaru hit.
+
+### Rival exploration
+
+[Eight accelerated sessions](../../art/evidence/Practice/Journeys.csv) used normal progression, a stationary human slot and either three or eleven AI. Each ran until defeat or the time limit. All 56 [AI participants](../../art/evidence/Practice/JourneysActors.csv) visited all four regions and cast abilities. Longest observed idle interval was 3.97 s. Multiple attackers on the same boss count as a contest. Camp counts include returning buff camps.
+
+| Player | AI | End s | Min prep HP | At 1 HP before combat | Clears | Boss kills | Contested | PvP hits | Hits on player | Top XP |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Zeus | 3 | 307.83 | 1.00 | 1 | 15 | 3 | 2 | 50 | 14 | 500 |
+| Zeus | 11 | 309.30 | 1.00 | 3 | 21 | 4 | 4 | 221 | 10 | 480 |
+| Athena | 3 | 304.20 | 1.00 | 2 | 18 | 3 | 1 | 37 | 12 | 570 |
+| Athena | 11 | 315.73 | 1.00 | 5 | 21 | 4 | 3 | 195 | 15 | 460 |
+| Supay | 3 | 305.27 | 1.00 | 1 | 13 | 2 | 3 | 48 | 11 | 530 |
+| Supay | 11 | 312.90 | 1.00 | 6 | 22 | 4 | 3 | 235 | 11 | 520 |
+| Horus | 3 | 345.43 | 1.00 | 1 | 16 | 3 | 3 | 26 | 13 | 690 |
+| Horus | 11 | 312.17 | 1.00 | 3 | 20 | 4 | 4 | 294 | 19 | 580 |
+
+Earlier five-second position traces cover [three](../../art/evidence/Practice/Roam3.csv) and [eleven](../../art/evidence/Practice/Roam11.csv) rivals. The initial [patrol audit](../../art/evidence/Practice/PatrolAudit.csv) found six to nine champions at the floor in the larger group. After withdrawal and healing changes, three to six still entered combat at 1 HP. [Human playtesting](../11-open-items.md) should address this before balance changes.
+
+### Unity UI review
+
+The interface follows the project’s existing UI Toolkit setup. [Layout](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Practice.uxml) · [styles](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Practice.uss) · [controller](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/PracticeHud.cs) · [map and indicators](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Compass.cs) · [test fixture](../../client/Divine%20Eclipse/Assets/Scripts/Arena/Tests/ArenaHudStates.cs). The only package addition was the bundled UI Test Framework 6.7.0 for the fixture.
+
+The [Play Mode UI test](../../art/evidence/Practice/UIStates.json) passed selection, both group sizes, interaction and layout checks, drag aiming, attack hold, map expansion, skip, pause, defeat and restart. The initial attempt exposed an incorrectly sized root. After fixing the hit bounds, the first visual pass introduced the star chart, larger type and pantheon selection cues. New images showed weak cooldown contrast and an unclear map. A second pass strengthened the controls and corrected the inverted map axis. Final captures aligned the map with camera-relative movement.
+
+| Mock state | Dark | Light |
+| --- | --- | --- |
+| initial | [Dark](../../art/renders/Practice/HUD/initial-dark.png) | [Light](../../art/renders/Practice/HUD/initial-light.png) |
+| choose | [Dark](../../art/renders/Practice/HUD/choose-dark.png) | [Light](../../art/renders/Practice/HUD/choose-light.png) |
+| prepare | [Dark](../../art/renders/Practice/HUD/prepare-dark.png) | [Light](../../art/renders/Practice/HUD/prepare-light.png) |
+| navigation | [Dark](../../art/renders/Practice/HUD/navigation-dark.png) | [Light](../../art/renders/Practice/HUD/navigation-light.png) |
+| combat | [Dark](../../art/renders/Practice/HUD/combat-dark.png) | [Light](../../art/renders/Practice/HUD/combat-light.png) |
+| defeat | [Dark](../../art/renders/Practice/HUD/defeat-dark.png) | [Light](../../art/renders/Practice/HUD/defeat-light.png) |
+
+Actual Game views show [all 16 choices](../../art/renders/Practice/HUD/roster.png), [movement and XP controls](../../art/renders/Practice/HUD/local.png) and [the boundary](../../art/renders/Practice/HUD/eclipse.png). The final checks placed labels outside the controls and verified the cutaway above the player. Pointer tests cover touch-style input. A phone has yet to be tested.
+
+Unity 6000.7 references consulted for the interface
+
+[Panel Renderer component](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-support-for-runtime-ui/uie-render-runtime-ui/panel-renderer-component.md) · [Panel Settings](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-support-for-runtime-ui/uie-render-runtime-ui/uie-runtime-panel-settings.md) · [Theme Style Sheet](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/uie-tss.md) · [USS properties reference](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/properties/reference.md) · [USS custom properties](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/variables/custom-properties.md) · [Transitions](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/properties/uie-transitions.md)
+
+[Set background images](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/properties/uib-styling-ui-backgrounds.md) · [Visual elements](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-element-ref.md) · [Work with text](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-work-with-text.md) · [Events](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-events.md) · [Manipulators](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-events/uie-manipulators.md)
+
+[Generate 2D visual content](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-ui-renderer/uie-generate-2d-visual-content.md) · [Radial progress](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-ui-renderer/uie-radial-progress-use-vector-api.md) · [USS selectors](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/selectors.md) · [Painter2D](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/uielements/painter2d.md) · [FillGradient](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/uielements/fillgradient.md)
 
 ## Editor rendering
 
-At gameplay zoom, the ten sampled views took **143–192 draw calls**. The whole-map review took 590. The [scene inventory](../../art/evidence/Placements.json) has 324,802 active mesh triangles at rest. That includes 278,604 triangles for the environment, 46,188 for four champions and 10 for five capture indicators. All enabled and disabled geometry totals 337,466 triangles. Submitted triangles below vary with culling and render passes.
+[120 m baseline](../../art/evidence/Practice/BeforeFrames.json) and [160 m map](../../art/evidence/Practice/EditorFrames.json) used Apple M5 Pro and Metal in the multithreaded Editor. Each used the Mobile profile at 1920 × 1080 and 0.8 render scale. One isometric camera, eight warmups and sixteen sampled frames per view. A separate [Frame Debugger capture](https://docs.unity.com/en-us/engine/6000.6/manual/analysis/graphics-performance-profiling/in-urp/reduce-draw-calls-urp/srpbatcher/srpbatcher-profile) per view confirmed that the count of SRP batches agreed with the SRPBatcher.Flush counter in all 352 frames.
 
-Unity 6000.7.0f1 on Apple M5 Pro with Metal, Mobile_RPAsset, render scale 0.8, one 1920 × 1080 camera target and SRP Batcher enabled. The [Editor sampler](../../client/Divine%20Eclipse/Assets/Editor/Art/FrameReview.cs) skipped 8 warm-up frames and recorded 16 frames per view. Each cell gives the peak for that counter. Event views include a boundary at 40 m. The final view at play scale includes a half-filled relic and the 3 m boundary.
+[Paired measurements](../../art/evidence/Practice/Comparison.csv) report triangles and draw calls from the render counters. SRP columns count batches. The debugger reported zero static, dynamic, instanced and hybrid batches in these views. SetPass is a separate counter. Both scenes use the same gameplay framing at corresponding locations. Whole-map framing and ring radii scale with the arena. The old scene had four static champion previews and 324,802 active triangles. The new scene starts with no actors and 490,995 active triangles.
 
-Batch columns use the Render profiler category. SRP draws count calls handled by the SRP Batcher. Flushes count occurrences of the SRPBatcher.Flush marker. S / D / I gives static, dynamic and instanced batches separately. The editor reported zeros for those three counters. 535 renderers carry the static batching flag. The Batches Count counter in this Editor belongs to UI Toolkit. It cannot measure scene batches.
+| Camera | 120 m tris | 160 m tris | 120 m draws | 160 m draws | 120 m SRP | 160 m SRP | 160 m SetPass |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Center | 172,541 | 124,848 | 191 | 125 | 6 | 11 | 15 |
+| Greek altar | 129,085 | 123,516 | 161 | 119 | 8 | 10 | 14 |
+| Japanese altar | 137,951 | 189,095 | 172 | 172 | 8 | 10 | 14 |
+| Inca altar | 104,231 | 146,296 | 153 | 146 | 8 | 12 | 16 |
+| Egyptian altar | 109,613 | 131,035 | 156 | 131 | 8 | 11 | 15 |
+| Greek event and boundary | 90,075 | 138,492 | 146 | 129 | 8 | 8 | 16 |
+| Japanese event and boundary | 126,295 | 160,408 | 163 | 167 | 8 | 8 | 15 |
+| Inca event and boundary | 81,853 | 132,003 | 146 | 136 | 8 | 12 | 19 |
+| Egyptian event and boundary | 81,911 | 130,750 | 143 | 119 | 8 | 10 | 17 |
+| Final relic and boundary | 172,543 | 124,850 | 192 | 126 | 5 | 11 | 17 |
+| Whole map | 326,485 | 492,678 | 590 | 879 | 11 | 14 | 19 |
 
-| View | Draws before | Draws now | Triangles | SRP draws | Flushes | S / D / I | SetPass before | SetPass now |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Center | 291 | 191 | 172,541 | 187 | 6 | 0 / 0 / 0 | 8 | 10 |
-| Greek altar | 264 | 161 | 129,085 | 157 | 8 | 0 / 0 / 0 | 8 | 12 |
-| Japanese altar | 280 | 172 | 137,951 | 168 | 8 | 0 / 0 / 0 | 8 | 12 |
-| Inca altar | 254 | 153 | 104,231 | 149 | 8 | 0 / 0 / 0 | 8 | 12 |
-| Egyptian altar | 256 | 156 | 109,613 | 152 | 8 | 0 / 0 / 0 | 8 | 12 |
-| Greek event and boundary | 244 | 146 | 90,075 | 135 | 8 | 0 / 0 / 0 | 15 | 19 |
-| Japanese event and boundary | 264 | 163 | 126,295 | 152 | 8 | 0 / 0 / 0 | 11 | 15 |
-| Inca event and boundary | 241 | 146 | 81,853 | 138 | 8 | 0 / 0 / 0 | 11 | 15 |
-| Egyptian event and boundary | 242 | 143 | 81,911 | 134 | 8 | 0 / 0 / 0 | 11 | 15 |
-| Final relic and boundary | 292 | 192 | 172,543 | 186 | 5 | 0 / 0 / 0 | 9 | 11 |
-| Whole map | 965 | 590 | 326,485 | 585 | 11 | 0 / 0 / 0 | 12 | 16 |
+Gameplay views ranged from 143–192 draws before and 119–172 afterward. The Inca event view rose from 146 to 167. Framing the entire scene increased the draw count from 590 to 879. The camera, region and visible actors all affect cost.
 
-Combining the stone and inlay finish on 50 modules brought the [original](../../art/evidence/BeforeAtlas.json) 241–292 gameplay draws down to the [current counts](../../art/evidence/EditorFrames.json). SetPass calls increased. Across [87 camera pairs](../../art/evidence/MaterialComparison.json) the mean absolute RGB difference averaged 0.94/255 per view and reached 1.59/255 in the most changed view. These samples do not establish mobile FPS.
+### Populated camera views
+
+The [Play Mode probe](../../client/Divine%20Eclipse/ArenaTools/PopulationReview.cs) recorded [600 additional samples](../../art/evidence/Practice/Populated.csv) in an isolated Standalone Editor. The PC quality tier used Mobile_RPAsset, a 1,920 × 1,080 offscreen camera and ten warmups before each 120-frame run. A fixed 1/60 s capture step advances the 30 Hz simulation. The capture step is synthetic. These counters measure rendering work. The offscreen camera excludes the overlay interface.
+
+The first run began at the normal spawn. In each stress run, a fresh Zeus and 11 AI started at level one, 4.35 m from one boss, then used normal AI and combat. The Actors column counts active Animators. Starts and damage count simulation events since entering the scene. SRP flushes and dynamic batches come from the Profiler Recorder. No device FPS was measured.
+
+| Start | Frame 78 | Actors | Triangles | Draws | Median draws | SRP flushes | Dynamic batches | Starts | Damage events |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Spawn](../../art/renders/Practice/Populated/Spawn28.png) | [Later](../../art/renders/Practice/Populated/Spawn78.png) | 6–8 | 247,330–277,934 | 118–124 | 124 | 8 | 0 | 0 | 0 |
+| [Greek](../../art/renders/Practice/Populated/Greek28.png) | [Later](../../art/renders/Practice/Populated/Greek78.png) | 13 | 402,930–404,214 | 163–220 | 187 | 8 | 1–61 | 33 | 23 |
+| [Japanese](../../art/renders/Practice/Populated/Japanese28.png) | [Later](../../art/renders/Practice/Populated/Japanese78.png) | 13 | 443,229–444,513 | 186–243 | 210 | 9 | 1–61 | 33 | 23 |
+| [Inca](../../art/renders/Practice/Populated/Inca28.png) | [Later](../../art/renders/Practice/Populated/Inca78.png) | 13 | 410,883–415,545 | 204–276 | 243 | 9 | 1–59 | 33 | 23 |
+| [Egyptian](../../art/renders/Practice/Populated/Egyptian28.png) | [Later](../../art/renders/Practice/Populated/Egyptian78.png) | 13 | 409,029–410,313 | 163–220 | 187 | 8 | 1–61 | 33 | 23 |
+
+The highest draw count was 276 near Amaru. The largest triangle count was 444,513 near the Oni. These are separate peaks in controlled encounters. Measure device performance with concurrent effects, health labels and the map before approving 30 or 60 FPS.
 
 ## Effect budgets
 
@@ -429,27 +571,29 @@ The Editor draws baked Particle System quads into a 256 × 256 floating-point co
 
 ## Import and regression
 
-A [fresh batch import](../../art/evidence/CleanImport.json) of 65998f7 started without a Library folder. Unity rebuilt the asset database in 48.642 s, returned code 0 and reported zero asset import errors and zero art warnings. Its [integration report](../../art/evidence/ImportReview.json) and open path report matched the working Editor byte for byte. The clean copy emitted two existing compiler warnings in PlayerAuthentication. The import record lists the licensing refresh and unsupported built-in shader notices.
+A [fresh batch import](../../art/evidence/Practice/CleanImport.json) of dc39500 started without a Library folder. Unity refreshed 1,398 asset paths in 63.974 s, returned code 0 and reported zero import errors and zero art warnings. Sites, collision settings and open path measurements match the working Editor. The report preserves two existing PlayerAuthentication warnings, built-in shader notices and a licensing refresh notice. Local entitlements resolved.
 
-The test opened both scenes with no missing scripts. It checked 74 modules, 167 materials, 7 custom shaders, 16 portraits, 64 icons and 64 effects with 423 Particle Systems. It loaded and exercised each prefab in a temporary copy of the arena. The saved scene retains the four original models.
+The [batch check](../../art/evidence/Practice/ImportReview.json) opened both scenes with no missing scripts. It verified 74 shared kit modules, 223 materials, 10 custom shaders, 16 portraits, 64 icons and 64 effects with 423 Particle Systems. Each prefab loaded at a spawn in a temporary scene, with a valid Humanoid avatar, root motion disabled and ten played clips.
 
-The [SunTrial Play Mode run](../../art/evidence/TrainingRegression.json) covered 11 observations. The UI pause held movement and the clock for 18 frames. Start, movement, pickup, delivery, restart, timeout and retry passed. The existing best time was unchanged.
+[Zeus](../../art/renders/Practice/InArena/Zeus.png) · [Poseidon](../../art/renders/Practice/InArena/Poseidon.png) · [Ares](../../art/renders/Practice/InArena/Ares.png) · [Athena](../../art/renders/Practice/InArena/Athena.png) · [Ra](../../art/renders/Practice/InArena/Ra.png) · [Horus](../../art/renders/Practice/InArena/Horus.png) · [Neith](../../art/renders/Practice/InArena/Neith.png) · [Anubis](../../art/renders/Practice/InArena/Anubis.png) · [Tsukuyomi](../../art/renders/Practice/InArena/Tsukuyomi.png) · [Raijin](../../art/renders/Practice/InArena/Raijin.png) · [Susanoo](../../art/renders/Practice/InArena/Susanoo.png) · [Amaterasu](../../art/renders/Practice/InArena/Amaterasu.png) · [Inti](../../art/renders/Practice/InArena/Inti.png) · [Viracocha](../../art/renders/Practice/InArena/Viracocha.png) · [Supay](../../art/renders/Practice/InArena/Supay.png) · [Pachamama](../../art/renders/Practice/InArena/Pachamama.png)
 
-| Mac arm64 player | Scene list | Result | Seconds | Bytes | Errors | Warnings |
-| --- | --- | --- | --- | --- | --- | --- |
-| [SunTrial](../../art/evidence/MacBuild.json) | Default | Succeeded | 26.99 | 86,613,676 | 0 | 2 |
-| [Arena_MVP](../../art/evidence/ArenaBuild.json) | Override | Succeeded | 21.15 | 125,782,180 | 0 | 2 |
+The [Sun Trial Play Mode run](../../art/evidence/Practice/TrainingRegression.json) covered 11 observations with a 18-frame pause. Start, movement, pickup, delivery, restart, timeout and retry passed. The existing best time was unchanged.
 
-The first arena-only build flagged [28 missing collision bake settings](../../art/evidence/CollisionReview.json). The importer now pre-bakes those triangle meshes. The repeat build packed all 77 environment FBXs, five arena shaders, baked maps, navigation and display scripts with no collision warning. The default build still ships only SunTrial. Neither player was distributed.
+| Mac arm64 player | Revision | Scene list | Result | Seconds | Bytes | Errors | Warnings |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [SunTrial](../../art/evidence/Practice/TrainingBuild.json) | 678a919 | Default | Succeeded | 5.53 | 86,707,517 | 0 | 2 |
+| [Arena_MVP](../../art/evidence/Practice/ArenaBuild.json) | dc39500 | Override | Succeeded | 105.24 | 244,917,218 | 0 | 2 |
 
-The [Git and metadata audit](../../art/evidence/Scope.json) compared 2,104 protected champion files and 879 effect and icon files with the MVP art baseline. No protected files changed. The audit found 1,053 unique Unity asset IDs and no missing metadata. The training scene, build list, gameplay, services code, server, programs and design tables remain unchanged. The sole dependency addition was AI Navigation 2.0.17.
+The first arena-only build identified [four missing convex bake settings](../../art/evidence/Practice/OutcropAudit.json). The final build had [107 pre-baked mesh colliders](../../art/evidence/Practice/MeshBakes.csv) and packed 132 environment, 16 champion and nine creature FBXs plus 64 icons. The collision warning cleared. Only the four collision import flags and three Editor files changed in Unity after the frame and default build tests. Sun Trial remains the sole default scene.
+
+The [Git and metadata audit](../../art/evidence/Practice/Scope.json) found no changes in 628 protected champion files or 714 effects, icons and portraits relative to 5dd0f6c. The check found 1,455 distinct asset GUIDs and no missing metadata. The original design, economy, training assets, default scene list, telemetry registry, server and programs are untouched.
 
 ## Open issues and limits
 
-- Physical Android and iOS testing at 60 and 30 FPS is deferred by agreement. Profile concurrent casts, thermal behavior and memory on hardware before claiming those targets.
+- Device FPS, thermal behavior, memory and real touch input remain unmeasured. The PC and Mobile Editor profiles serve different checks.
 
-- Both Mac builds reported a Unity Services project-link warning and a native symbol upload warning. Training Play Mode also reported inactive Engine Diagnostics in the batch process. The regression covers local behavior. It does not verify Cloud or telemetry delivery.
+- The two warnings in each isolated Mac build concern a missing Services project link and missing credentials for native symbol upload. The training test covers local behavior. Cloud delivery was outside this pass. The isolated populated probe also logged a Package Manager pipe error on shutdown after the complete samples and images were written.
 
-- [Starting resources, Guardian selection and Neith’s class range](../11-open-items.md#art-integration-questions) retain their documented status. Presentation radii, inferred ability shapes and visual timing are configurable previews. Game code must supply transitions and progress.
+- Review [low preparation HP and XP pace](../11-open-items.md) with human players. Additional ability tuning and presentation shapes are provisional. The local practice clock ends at defeat or 15 minutes. No competitive acceptance test is claimed.
 
-- Motion checks sampled rendered frames and selected surface pairs. They cannot guarantee every possible transition or camera angle. No unresolved art defect was observed in the tested states.
+- [Starting resources, Custodian selection and Neith’s class range](../11-open-items.md#art-integration-questions) retain their recorded status. Weapon length, hand grip and wrist motion remain for an art pass. Motion, collision and visibility checks cover sampled states.

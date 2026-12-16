@@ -1,12 +1,12 @@
 # Art asset manifest
 
-[Champions](#champions) · [Clips](#animation-inventory) · [Ability previews](#ability-previews-and-icons) · [Arena](#arena) · [Objectives and spawns](#map-checklist) · [Lighting](#baked-lighting) · [Displays](#scene-displays) · [All positions](#all-scene-placements)
+[Champions](#champions) · [Clips](#animation-inventory) · [Ability previews](#ability-previews-and-icons) · [Arena](#arena) · [Creatures](#jungle-encounters) · [Objectives and spawns](#map-checklist) · [Lighting](#baked-lighting) · [Displays](#scene-displays) · [All positions](#all-scene-placements)
 
 The [glossary](../glossary.md) supplies ability names. The asset IDs Poseidon and Athena correspond to Poseidón and Atenea. Links resolve to the exact source or Unity path. Each Unity asset travels with its .meta file. See [production log](PROGRESS.md), [pipeline](pipeline.md) and [measurements](qa-report.md).
 
 ## Champions
 
-The [MVP](../09-mvp-scope.md) still has four champions. The [art extension](../decisions/2026-12-16-full-roster-art.md) adds twelve sets with [release frames](../../client/Divine%20Eclipse/Assets/Editor/Art/Roster.json) and a [receiver](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/ChampionReleaseVisual.cs) for the four existing effects per god. [Lineup](../../art/renders/Roster/All.png) · [Arena comparison](../../art/renders/Roster/UnityArena.png) · [Portraits](../../art/renders/Roster/Portraits.png).
+The competitive [MVP](../09-mvp-scope.md) has four champions. All 16 are selectable in [local practice](../06-match-flow.md#playing-in-unity). The [art extension](../decisions/2026-12-16-full-roster-art.md) adds twelve sets with [release frames](../../client/Divine%20Eclipse/Assets/Editor/Art/Roster.json) and a [receiver](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/ChampionReleaseVisual.cs) for the four existing effects per god. [Lineup](../../art/renders/Roster/All.png) · [Earlier 120 m comparison](../../art/renders/Roster/UnityArena.png) · [Portraits](../../art/renders/Roster/Portraits.png).
 
 Every row uses one shared Humanoid layout. The FBX contains the avatar and ten takes. The Animator uses in-place native clips. The triangle limit is 8,000–15,000 including attributes, with at most two materials and two 1,024 px atlases. Each portrait is a 512 px sprite.
 
@@ -310,876 +310,466 @@ One 256 px texture per material. All use [DE_Additive.shader](../../client/Divin
 
 ## Arena
 
-Editable [Arena.blend](../../art/blender/source/Arena.blend) · [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) · [Import map](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaKit.json) · [Scene measurements](../../art/evidence/Arena.json). Triangles describe one module. Repeat placements share the same source. Paving and color atlases are 1,024 px. The linear finish mask is 128 px. Its red and alpha channels set metallic response and smoothness. Wind and warning masks are 512 px. The sky is 2,048 × 1,024 px.
+The [160 × 160 m practice scene](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) uses [one trail graph](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Eclipse_Layout.json), [five terrain meshes](../../art/blender/source/DE_Eclipse_Landscape.blend) and a [baked Humanoid surface](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Navigation/DE_Eclipse_Walkable.asset). The [runtime catalog](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_PracticeCatalog.asset) binds prefabs, icons and display assets. [Practice settings](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) supply the numerical rules.
 
-| Realm | Texture | Material | Status |
-| --- | --- | --- | --- |
-| Greek | [DE_Greek_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Atlas.png) · [DE_Greek_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Caution.png) · [DE_Greek_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Paving.png) | [DE_Greek_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Caution.mat) · [DE_Greek_Discharge.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Discharge.mat) · [DE_Greek_Fork.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Fork.mat) · [DE_Greek_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Inlay.mat) · [DE_Greek_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Patina.mat) · [DE_Greek_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Paving.mat) · [DE_Greek_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Weave.mat) | Imported |
-| Egyptian | [DE_Egyptian_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Atlas.png) · [DE_Egyptian_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Caution.png) · [DE_Egyptian_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Paving.png) | [DE_Egyptian_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Caution.mat) · [DE_Egyptian_Drift.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Drift.mat) · [DE_Egyptian_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Inlay.mat) · [DE_Egyptian_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Patina.mat) · [DE_Egyptian_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Paving.mat) · [DE_Egyptian_Sirocco.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Sirocco.mat) · [DE_Egyptian_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Weave.mat) | Imported |
-| Japanese | [DE_Japanese_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Atlas.png) · [DE_Japanese_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Caution.png) · [DE_Japanese_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Paving.png) | [DE_Japanese_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Caution.mat) · [DE_Japanese_Drift.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Drift.mat) · [DE_Japanese_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Inlay.mat) · [DE_Japanese_Mist.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Mist.mat) · [DE_Japanese_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Patina.mat) · [DE_Japanese_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Paving.mat) · [DE_Japanese_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Weave.mat) | Imported |
-| Inca | [DE_Inca_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Atlas.png) · [DE_Inca_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Caution.png) · [DE_Inca_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Paving.png) | [DE_Inca_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Caution.mat) · [DE_Inca_Debris.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Debris.mat) · [DE_Inca_Dust.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Dust.mat) · [DE_Inca_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Inlay.mat) · [DE_Inca_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Patina.mat) · [DE_Inca_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Paving.mat) · [DE_Inca_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Weave.mat) | Imported |
-| Eclipse | [DE_Eclipse_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Atlas.png) · [DE_Eclipse_Corona.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Corona.png) · [DE_Eclipse_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Paving.png) · [DE_Eclipse_Surface.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Surface.png) · [DE_Eclipse_Wind.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Wind.png) | [DE_Eclipse_Boundary.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Boundary.mat) · [DE_Eclipse_Claim.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Claim.mat) · [DE_Eclipse_Corona.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Corona.mat) · [DE_Eclipse_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Inlay.mat) · [DE_Eclipse_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Patina.mat) · [DE_Eclipse_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Paving.mat) · [DE_Eclipse_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Weave.mat) | Imported |
-
-| Kit part | Role | Count | Triangles | Materials | Model | Prefab | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| DE_Eclipse_Ground | Floor | 16 | 2 | 1 | [DE_Eclipse_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Ground.fbx) | [DE_Eclipse_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Ground.prefab) | Built |
-| DE_Eclipse_Way | Low | 16 | 468 | 1 | [DE_Eclipse_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Way.fbx) | [DE_Eclipse_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Way.prefab) | Built |
-| DE_Eclipse_Sanctuary | Low | 1 | 2416 | 1 | [DE_Eclipse_Sanctuary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Sanctuary.fbx) | [DE_Eclipse_Sanctuary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Sanctuary.prefab) | Built |
-| DE_Eclipse_Relic | Relic | 1 | 2228 | 2 | [DE_Eclipse_Relic.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Relic.fbx) | [DE_Eclipse_Relic.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Relic.prefab) | Built |
-| DE_Eclipse_Seat | Low | 4 | 420 | 1 | [DE_Eclipse_Seat.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Seat.fbx) | [DE_Eclipse_Seat.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Seat.prefab) | Built |
-| DE_Eclipse_Spire | Detail | 8 | 360 | 1 | [DE_Eclipse_Spire.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Spire.fbx) | [DE_Eclipse_Spire.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Spire.prefab) | Built |
-| DE_Eclipse_Gold10G | Pickup | 8 | 1520 | 2 | [DE_Eclipse_Gold10G.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Gold10G.fbx) | [DE_Eclipse_Gold10G.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Gold10G.prefab) | Built |
-| DE_Eclipse_DroppedGold | Pickup | 1 | 1440 | 2 | [DE_Eclipse_DroppedGold.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_DroppedGold.fbx) | [DE_Eclipse_DroppedGold.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_DroppedGold.prefab) | Built |
-| DE_Eclipse_LostRelic | Pickup | 1 | 594 | 2 | [DE_Eclipse_LostRelic.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_LostRelic.fbx) | [DE_Eclipse_LostRelic.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_LostRelic.prefab) | Built |
-| DE_Eclipse_Guardian | Pickup | 1 | 932 | 2 | [DE_Eclipse_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Guardian.fbx) | [DE_Eclipse_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Guardian.prefab) | Built |
-| DE_Eclipse_StartingCache | Pickup | 4 | 494 | 2 | [DE_Eclipse_StartingCache.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_StartingCache.fbx) | [DE_Eclipse_StartingCache.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_StartingCache.prefab) | Built |
-| DE_Greek_Ground | Floor | 28 | 2 | 1 | [DE_Greek_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Ground.fbx) | [DE_Greek_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Ground.prefab) | Built |
-| DE_Greek_Way | Low | 16 | 488 | 1 | [DE_Greek_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Way.fbx) | [DE_Greek_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Way.prefab) | Built |
-| DE_Greek_Explorer | Pickup | 1 | 452 | 2 | [DE_Greek_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Explorer.fbx) | [DE_Greek_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Explorer.prefab) | Built |
-| DE_Greek_CornerR | Floor | 4 | 1 | 1 | [DE_Greek_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CornerR.fbx) | [DE_Greek_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CornerR.prefab) | Built |
-| DE_Greek_CornerL | Floor | 4 | 1 | 1 | [DE_Greek_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CornerL.fbx) | [DE_Greek_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CornerL.prefab) | Built |
-| DE_Greek_Wall | Detail | 19 | 336 | 1 | [DE_Greek_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Wall.fbx) | [DE_Greek_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Wall.prefab) | Built |
-| DE_Greek_Gate | Detail | 2 | 832 | 1 | [DE_Greek_Gate.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Gate.fbx) | [DE_Greek_Gate.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Gate.prefab) | Built |
-| DE_Greek_Altar | Low | 1 | 1146 | 1 | [DE_Greek_Altar.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Altar.fbx) | [DE_Greek_Altar.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Altar.prefab) | Built |
-| DE_Greek_Sanctuary | Low | 1 | 4004 | 1 | [DE_Greek_Sanctuary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Sanctuary.fbx) | [DE_Greek_Sanctuary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Sanctuary.prefab) | Built |
-| DE_Greek_Terrain | Detail | 8 | 936 | 1 | [DE_Greek_Terrain.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Terrain.fbx) | [DE_Greek_Terrain.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Terrain.prefab) | Built |
-| DE_Greek_Lightning | Detail | 4 | 212 | 1 | [DE_Greek_Lightning.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Lightning.fbx) | [DE_Greek_Lightning.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Lightning.prefab) | Built |
-| DE_Greek_Grove | Detail | 8 | 1706 | 1 | [DE_Greek_Grove.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Grove.fbx) | [DE_Greek_Grove.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Grove.prefab) | Built |
-| DE_Greek_Laurel | Detail | 6 | 1386 | 1 | [DE_Greek_Laurel.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Laurel.fbx) | [DE_Greek_Laurel.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Laurel.prefab) | Built |
-| DE_Greek_Ruin | Detail | 4 | 1688 | 1 | [DE_Greek_Ruin.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Ruin.fbx) | [DE_Greek_Ruin.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Ruin.prefab) | Built |
-| DE_Greek_Verge | Detail | 18 | 370 | 1 | [DE_Greek_Verge.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Verge.fbx) | [DE_Greek_Verge.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Verge.prefab) | Built |
-| DE_Japanese_Ground | Floor | 28 | 2 | 1 | [DE_Japanese_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Ground.fbx) | [DE_Japanese_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Ground.prefab) | Built |
-| DE_Japanese_Way | Low | 16 | 488 | 1 | [DE_Japanese_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Way.fbx) | [DE_Japanese_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Way.prefab) | Built |
-| DE_Japanese_Explorer | Pickup | 1 | 452 | 2 | [DE_Japanese_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Explorer.fbx) | [DE_Japanese_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Explorer.prefab) | Built |
-| DE_Japanese_CornerR | Floor | 4 | 1 | 1 | [DE_Japanese_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CornerR.fbx) | [DE_Japanese_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_CornerR.prefab) | Built |
-| DE_Japanese_CornerL | Floor | 4 | 1 | 1 | [DE_Japanese_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CornerL.fbx) | [DE_Japanese_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_CornerL.prefab) | Built |
-| DE_Japanese_Wall | Detail | 19 | 336 | 1 | [DE_Japanese_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Wall.fbx) | [DE_Japanese_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Wall.prefab) | Built |
-| DE_Japanese_Gate | Detail | 2 | 640 | 1 | [DE_Japanese_Gate.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Gate.fbx) | [DE_Japanese_Gate.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Gate.prefab) | Built |
-| DE_Japanese_Altar | Low | 1 | 922 | 1 | [DE_Japanese_Altar.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Altar.fbx) | [DE_Japanese_Altar.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Altar.prefab) | Built |
-| DE_Japanese_Sanctuary | Low | 1 | 3316 | 1 | [DE_Japanese_Sanctuary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sanctuary.fbx) | [DE_Japanese_Sanctuary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sanctuary.prefab) | Built |
-| DE_Japanese_Terrain | Detail | 8 | 936 | 1 | [DE_Japanese_Terrain.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Terrain.fbx) | [DE_Japanese_Terrain.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Terrain.prefab) | Built |
-| DE_Japanese_Fog | Detail | 4 | 560 | 1 | [DE_Japanese_Fog.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Fog.fbx) | [DE_Japanese_Fog.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Fog.prefab) | Built |
-| DE_Japanese_Grove | Detail | 5 | 1412 | 1 | [DE_Japanese_Grove.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Grove.fbx) | [DE_Japanese_Grove.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Grove.prefab) | Built |
-| DE_Japanese_Pine | Detail | 3 | 1418 | 1 | [DE_Japanese_Pine.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Pine.fbx) | [DE_Japanese_Pine.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Pine.prefab) | Built |
-| DE_Japanese_Bamboo | Detail | 6 | 1760 | 1 | [DE_Japanese_Bamboo.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Bamboo.fbx) | [DE_Japanese_Bamboo.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Bamboo.prefab) | Built |
-| DE_Japanese_Ruin | Detail | 4 | 1860 | 1 | [DE_Japanese_Ruin.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Ruin.fbx) | [DE_Japanese_Ruin.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Ruin.prefab) | Built |
-| DE_Japanese_Verge | Detail | 18 | 370 | 1 | [DE_Japanese_Verge.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Verge.fbx) | [DE_Japanese_Verge.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Verge.prefab) | Built |
-| DE_Egyptian_Ground | Floor | 28 | 2 | 1 | [DE_Egyptian_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Ground.fbx) | [DE_Egyptian_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Ground.prefab) | Built |
-| DE_Egyptian_Way | Low | 16 | 468 | 1 | [DE_Egyptian_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Way.fbx) | [DE_Egyptian_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Way.prefab) | Built |
-| DE_Egyptian_Explorer | Pickup | 1 | 452 | 2 | [DE_Egyptian_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Explorer.fbx) | [DE_Egyptian_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Explorer.prefab) | Built |
-| DE_Egyptian_CornerR | Floor | 4 | 1 | 1 | [DE_Egyptian_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_CornerR.fbx) | [DE_Egyptian_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_CornerR.prefab) | Built |
-| DE_Egyptian_CornerL | Floor | 4 | 1 | 1 | [DE_Egyptian_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_CornerL.fbx) | [DE_Egyptian_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_CornerL.prefab) | Built |
-| DE_Egyptian_Wall | Detail | 19 | 336 | 1 | [DE_Egyptian_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Wall.fbx) | [DE_Egyptian_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Wall.prefab) | Built |
-| DE_Egyptian_Gate | Detail | 2 | 1348 | 1 | [DE_Egyptian_Gate.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Gate.fbx) | [DE_Egyptian_Gate.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Gate.prefab) | Built |
-| DE_Egyptian_Altar | Low | 1 | 938 | 1 | [DE_Egyptian_Altar.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Altar.fbx) | [DE_Egyptian_Altar.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Altar.prefab) | Built |
-| DE_Egyptian_Sanctuary | Low | 1 | 4868 | 1 | [DE_Egyptian_Sanctuary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Sanctuary.fbx) | [DE_Egyptian_Sanctuary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Sanctuary.prefab) | Built |
-| DE_Egyptian_Terrain | Detail | 8 | 384 | 1 | [DE_Egyptian_Terrain.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Terrain.fbx) | [DE_Egyptian_Terrain.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Terrain.prefab) | Built |
-| DE_Egyptian_Sandstorm | Detail | 4 | 756 | 1 | [DE_Egyptian_Sandstorm.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Sandstorm.fbx) | [DE_Egyptian_Sandstorm.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Sandstorm.prefab) | Built |
-| DE_Egyptian_Grove | Detail | 10 | 1146 | 1 | [DE_Egyptian_Grove.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Grove.fbx) | [DE_Egyptian_Grove.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Grove.prefab) | Built |
-| DE_Egyptian_Obelisk | Detail | 4 | 1024 | 1 | [DE_Egyptian_Obelisk.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Obelisk.fbx) | [DE_Egyptian_Obelisk.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Obelisk.prefab) | Built |
-| DE_Egyptian_Ruin | Detail | 4 | 1636 | 1 | [DE_Egyptian_Ruin.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Ruin.fbx) | [DE_Egyptian_Ruin.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Ruin.prefab) | Built |
-| DE_Egyptian_Verge | Detail | 18 | 370 | 1 | [DE_Egyptian_Verge.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Verge.fbx) | [DE_Egyptian_Verge.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Verge.prefab) | Built |
-| DE_Inca_Ground | Floor | 28 | 2 | 1 | [DE_Inca_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ground.fbx) | [DE_Inca_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ground.prefab) | Built |
-| DE_Inca_Way | Low | 16 | 468 | 1 | [DE_Inca_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Way.fbx) | [DE_Inca_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Way.prefab) | Built |
-| DE_Inca_Explorer | Pickup | 1 | 452 | 2 | [DE_Inca_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Explorer.fbx) | [DE_Inca_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Explorer.prefab) | Built |
-| DE_Inca_CornerR | Floor | 4 | 1 | 1 | [DE_Inca_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerR.fbx) | [DE_Inca_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_CornerR.prefab) | Built |
-| DE_Inca_CornerL | Floor | 4 | 1 | 1 | [DE_Inca_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerL.fbx) | [DE_Inca_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_CornerL.prefab) | Built |
-| DE_Inca_Wall | Detail | 19 | 336 | 1 | [DE_Inca_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Wall.fbx) | [DE_Inca_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Wall.prefab) | Built |
-| DE_Inca_Gate | Detail | 2 | 560 | 1 | [DE_Inca_Gate.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Gate.fbx) | [DE_Inca_Gate.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Gate.prefab) | Built |
-| DE_Inca_Altar | Low | 1 | 930 | 1 | [DE_Inca_Altar.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Altar.fbx) | [DE_Inca_Altar.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Altar.prefab) | Built |
-| DE_Inca_Sanctuary | Low | 1 | 3172 | 1 | [DE_Inca_Sanctuary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Sanctuary.fbx) | [DE_Inca_Sanctuary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Sanctuary.prefab) | Built |
-| DE_Inca_Terrain | Detail | 8 | 936 | 1 | [DE_Inca_Terrain.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Terrain.fbx) | [DE_Inca_Terrain.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Terrain.prefab) | Built |
-| DE_Inca_Landslide | Detail | 2 | 330 | 2 | [DE_Inca_Landslide.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Landslide.fbx) | [DE_Inca_Landslide.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Landslide.prefab) | Built |
-| DE_Inca_Grove | Detail | 8 | 1204 | 1 | [DE_Inca_Grove.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Grove.fbx) | [DE_Inca_Grove.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Grove.prefab) | Built |
-| DE_Inca_StoneWall | Detail | 6 | 964 | 1 | [DE_Inca_StoneWall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_StoneWall.fbx) | [DE_Inca_StoneWall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_StoneWall.prefab) | Built |
-| DE_Inca_Ruin | Detail | 4 | 1260 | 1 | [DE_Inca_Ruin.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ruin.fbx) | [DE_Inca_Ruin.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ruin.prefab) | Built |
-| DE_Inca_Verge | Detail | 14 | 370 | 1 | [DE_Inca_Verge.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Verge.fbx) | [DE_Inca_Verge.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Verge.prefab) | Built |
-| DE_Inca_Terrace | Terrace | 2 | 608 | 1 | [DE_Inca_Terrace.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Terrace.fbx) | [DE_Inca_Terrace.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Terrace.prefab) | Built |
-| DE_Inca_Ramp | Ramp | 4 | 840 | 1 | [DE_Inca_Ramp.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ramp.fbx) | [DE_Inca_Ramp.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ramp.prefab) | Built |
+Original [kit](../../art/blender/source/Arena.blend) · [shared module catalog](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaKit.json) · [event meshes](../../art/blender/source/Weather.blend) · [collision settings](../../art/evidence/Practice/MeshBakes.csv). The scene instantiates champions and creatures at runtime. The saved map has 490,995 active triangles at rest. [Editor budgets](qa-report.md#editor-rendering) cover individual views.
 
 ### Regional dressing
 
-Grove is an olive in Olympus, a cherry tree in the east, a palm in the west and ichu on a rock bank in the south. Greek laurel, Japanese pines, bamboo and torii, Inca terraces and stone walls, Egyptian obelisks and dunes flank open approaches. Terrain, ruins, rocks and low edging use the regional palettes.
+Olympus has a colonnade, white houses, olives, laurel and a cloud edge. In the east, tiered eaves, torii and wooden homes overlook bamboo, meadow and koi. Stone steps and fields connect the Inca settlement to the sun stone above the stream. In the west, pylons and an obelisk overlook reeds, palms, dunes and a riverside village. The neutral sanctuary has a concentric floor and armillary frames.
 
-| Region | Overhead | Isometric | Altar | Sanctuary | Dressing |
-| --- | --- | --- | --- | --- | --- |
-| Greek | [TopDown](../../art/renders/Arena/GreekTopDown.png) | [Isometric](../../art/renders/Arena/GreekIsometric.png) | [Altar](../../art/renders/Arena/GreekAltar.png) | [Sanctuary](../../art/renders/Arena/GreekSanctuary.png) | [Garden](../../art/renders/Arena/GreekGarden.png) |
-| Egyptian | [TopDown](../../art/renders/Arena/EgyptianTopDown.png) | [Isometric](../../art/renders/Arena/EgyptianIsometric.png) | [Altar](../../art/renders/Arena/EgyptianAltar.png) | [Sanctuary](../../art/renders/Arena/EgyptianSanctuary.png) | [Garden](../../art/renders/Arena/EgyptianGarden.png) |
-| Japanese | [TopDown](../../art/renders/Arena/JapaneseTopDown.png) | [Isometric](../../art/renders/Arena/JapaneseIsometric.png) | [Altar](../../art/renders/Arena/JapaneseAltar.png) | [Sanctuary](../../art/renders/Arena/JapaneseSanctuary.png) | [Garden](../../art/renders/Arena/JapaneseGarden.png) |
-| Inca | [TopDown](../../art/renders/Arena/IncaTopDown.png) | [Isometric](../../art/renders/Arena/IncaIsometric.png) | [Altar](../../art/renders/Arena/IncaAltar.png) | [Sanctuary](../../art/renders/Arena/IncaSanctuary.png) | [Garden](../../art/renders/Arena/IncaGarden.png) |
+| Region | Overhead | Isometric | Landmark | Village | Altar | Sanctuary |
+| --- | --- | --- | --- | --- | --- | --- |
+| Greek | [TopDown](../../art/renders/Practice/Map/GreekTopDown.png) | [Isometric](../../art/renders/Practice/Map/GreekIsometric.png) | [Landmark](../../art/renders/Practice/Map/GreekLandmark.png) | [Village](../../art/renders/Practice/Map/GreekVillage.png) | [Altar](../../art/renders/Practice/Map/GreekAltar.png) | [Sanctuary](../../art/renders/Practice/Map/GreekSanctuary.png) |
+| Japanese | [TopDown](../../art/renders/Practice/Map/JapaneseTopDown.png) | [Isometric](../../art/renders/Practice/Map/JapaneseIsometric.png) | [Landmark](../../art/renders/Practice/Map/JapaneseLandmark.png) | [Village](../../art/renders/Practice/Map/JapaneseVillage.png) | [Altar](../../art/renders/Practice/Map/JapaneseAltar.png) | [Sanctuary](../../art/renders/Practice/Map/JapaneseSanctuary.png) |
+| Inca | [TopDown](../../art/renders/Practice/Map/IncaTopDown.png) | [Isometric](../../art/renders/Practice/Map/IncaIsometric.png) | [Landmark](../../art/renders/Practice/Map/IncaLandmark.png) | [Village](../../art/renders/Practice/Map/IncaVillage.png) | [Altar](../../art/renders/Practice/Map/IncaAltar.png) | [Sanctuary](../../art/renders/Practice/Map/IncaSanctuary.png) |
+| Egyptian | [TopDown](../../art/renders/Practice/Map/EgyptianTopDown.png) | [Isometric](../../art/renders/Practice/Map/EgyptianIsometric.png) | [Landmark](../../art/renders/Practice/Map/EgyptianLandmark.png) | [Village](../../art/renders/Practice/Map/EgyptianVillage.png) | [Altar](../../art/renders/Practice/Map/EgyptianAltar.png) | [Sanctuary](../../art/renders/Practice/Map/EgyptianSanctuary.png) |
+| Eclipse | [TopDown](../../art/renders/Practice/Map/EclipseTopDown.png) | [Isometric](../../art/renders/Practice/Map/EclipseIsometric.png) | — | — | — | — |
+| Whole map | [TopDown](../../art/renders/Practice/Map/TopDown.png) | [Isometric](../../art/renders/Practice/Map/Isometric.png) | — | — | — | — |
 
-Central sanctuary · [Overhead](../../art/renders/Arena/EclipseTopDown.png) · [Isometric](../../art/renders/Arena/EclipseIsometric.png)
+| Region | Blender collection | Placement list | Authored spots | Runtime materials |
+| --- | --- | --- | --- | --- |
+| Greek | [DE_Greek_Countryside.blend](../../art/blender/source/DE_Greek_Countryside.blend) | [DE_Greek_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Greek_Scenery.json) | 183 | [DE_Greek_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Caution.mat) · [DE_Greek_Countryside_Banner.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Countryside_Banner.mat) · [DE_Greek_Countryside_Cloud.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Countryside_Cloud.mat) · [DE_Greek_Countryside_Flight.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Countryside_Flight.mat) · [DE_Greek_Countryside_Grass.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Countryside_Grass.mat) · [DE_Greek_Countryside_Horizon.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Countryside_Horizon.mat) · [DE_Greek_Countryside_Leaves.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Countryside_Leaves.mat) · [DE_Greek_Countryside_Pulse.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Countryside_Pulse.mat) · [DE_Greek_Countryside_Rock.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Countryside_Rock.mat) · [DE_Greek_Countryside_Smoke.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Countryside_Smoke.mat) · [DE_Greek_Countryside_Stone.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Countryside_Stone.mat) · [DE_Greek_Discharge.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Discharge.mat) · [DE_Greek_Fork.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Fork.mat) · [DE_Greek_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Inlay.mat) · [DE_Greek_Landscape.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Landscape.mat) · [DE_Greek_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Patina.mat) · [DE_Greek_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Paving.mat) · [DE_Greek_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Weave.mat) |
+| Japanese | [DE_Japanese_Countryside.blend](../../art/blender/source/DE_Japanese_Countryside.blend) | [DE_Japanese_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Japanese_Scenery.json) | 223 | [DE_Japanese_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Caution.mat) · [DE_Japanese_Countryside_Banner.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Countryside_Banner.mat) · [DE_Japanese_Countryside_Flight.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Countryside_Flight.mat) · [DE_Japanese_Countryside_Grass.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Countryside_Grass.mat) · [DE_Japanese_Countryside_Horizon.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Countryside_Horizon.mat) · [DE_Japanese_Countryside_Koi.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Countryside_Koi.mat) · [DE_Japanese_Countryside_Leaves.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Countryside_Leaves.mat) · [DE_Japanese_Countryside_Pulse.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Countryside_Pulse.mat) · [DE_Japanese_Countryside_Rock.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Countryside_Rock.mat) · [DE_Japanese_Countryside_Smoke.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Countryside_Smoke.mat) · [DE_Japanese_Countryside_Stone.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Countryside_Stone.mat) · [DE_Japanese_Countryside_Water.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Countryside_Water.mat) · [DE_Japanese_Drift.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Drift.mat) · [DE_Japanese_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Inlay.mat) · [DE_Japanese_Landscape.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Landscape.mat) · [DE_Japanese_Mist.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Mist.mat) · [DE_Japanese_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Patina.mat) · [DE_Japanese_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Paving.mat) · [DE_Japanese_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Weave.mat) |
+| Inca | [DE_Inca_Countryside.blend](../../art/blender/source/DE_Inca_Countryside.blend) | [DE_Inca_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Inca_Scenery.json) | 186 | [DE_Inca_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Caution.mat) · [DE_Inca_Countryside_Banner.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Countryside_Banner.mat) · [DE_Inca_Countryside_Flight.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Countryside_Flight.mat) · [DE_Inca_Countryside_Grass.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Countryside_Grass.mat) · [DE_Inca_Countryside_Horizon.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Countryside_Horizon.mat) · [DE_Inca_Countryside_Leaves.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Countryside_Leaves.mat) · [DE_Inca_Countryside_Rock.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Countryside_Rock.mat) · [DE_Inca_Countryside_Smoke.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Countryside_Smoke.mat) · [DE_Inca_Countryside_Stone.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Countryside_Stone.mat) · [DE_Inca_Countryside_Water.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Countryside_Water.mat) · [DE_Inca_Debris.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Debris.mat) · [DE_Inca_Dust.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Dust.mat) · [DE_Inca_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Inlay.mat) · [DE_Inca_Landscape.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Landscape.mat) · [DE_Inca_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Patina.mat) · [DE_Inca_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Paving.mat) · [DE_Inca_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Weave.mat) |
+| Egyptian | [DE_Egyptian_Countryside.blend](../../art/blender/source/DE_Egyptian_Countryside.blend) | [DE_Egyptian_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Egyptian_Scenery.json) | 149 | [DE_Egyptian_Caution.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Caution.mat) · [DE_Egyptian_Countryside_Banner.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Countryside_Banner.mat) · [DE_Egyptian_Countryside_Flight.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Countryside_Flight.mat) · [DE_Egyptian_Countryside_Grass.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Countryside_Grass.mat) · [DE_Egyptian_Countryside_Horizon.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Countryside_Horizon.mat) · [DE_Egyptian_Countryside_Leaves.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Countryside_Leaves.mat) · [DE_Egyptian_Countryside_Rock.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Countryside_Rock.mat) · [DE_Egyptian_Countryside_Smoke.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Countryside_Smoke.mat) · [DE_Egyptian_Countryside_Stone.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Countryside_Stone.mat) · [DE_Egyptian_Countryside_Water.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Countryside_Water.mat) · [DE_Egyptian_Drift.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Drift.mat) · [DE_Egyptian_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Inlay.mat) · [DE_Egyptian_Landscape.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Landscape.mat) · [DE_Egyptian_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Patina.mat) · [DE_Egyptian_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Paving.mat) · [DE_Egyptian_Sirocco.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Sirocco.mat) · [DE_Egyptian_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Weave.mat) |
+| Eclipse | [DE_Eclipse_Countryside.blend](../../art/blender/source/DE_Eclipse_Countryside.blend) | [DE_Eclipse_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Eclipse_Scenery.json) | 5 | [DE_Eclipse_Boundary.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Boundary.mat) · [DE_Eclipse_Claim.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Claim.mat) · [DE_Eclipse_Corona.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Corona.mat) · [DE_Eclipse_Countryside_Pulse.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Countryside_Pulse.mat) · [DE_Eclipse_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Inlay.mat) · [DE_Eclipse_Landscape.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Landscape.mat) · [DE_Eclipse_Marks.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Marks.mat) · [DE_Eclipse_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Patina.mat) · [DE_Eclipse_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Paving.mat) · [DE_Eclipse_Silhouette.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Silhouette.mat) · [DE_Eclipse_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Weave.mat) |
+
+| Texture | Width px | Height px |
+| --- | --- | --- |
+| [DE_Eclipse_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Atlas.png) | 1024 | 1024 |
+| [DE_Eclipse_Corona.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Corona.png) | 2048 | 1024 |
+| [DE_Eclipse_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Countryside.png) | 1024 | 1024 |
+| [DE_Eclipse_Landscape.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Landscape.png) | 1024 | 1024 |
+| [DE_Eclipse_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Paving.png) | 1024 | 1024 |
+| [DE_Eclipse_Surface.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Surface.png) | 128 | 128 |
+| [DE_Eclipse_Wind.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Wind.png) | 512 | 512 |
+| [DE_Egyptian_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Atlas.png) | 1024 | 1024 |
+| [DE_Egyptian_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Caution.png) | 512 | 512 |
+| [DE_Egyptian_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Countryside.png) | 1024 | 1024 |
+| [DE_Egyptian_Landscape.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Landscape.png) | 2048 | 1024 |
+| [DE_Egyptian_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Paving.png) | 1024 | 1024 |
+| [DE_Greek_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Atlas.png) | 1024 | 1024 |
+| [DE_Greek_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Caution.png) | 512 | 512 |
+| [DE_Greek_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Countryside.png) | 1024 | 1024 |
+| [DE_Greek_Landscape.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Landscape.png) | 2048 | 1024 |
+| [DE_Greek_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Paving.png) | 1024 | 1024 |
+| [DE_Inca_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Atlas.png) | 1024 | 1024 |
+| [DE_Inca_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Caution.png) | 512 | 512 |
+| [DE_Inca_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Countryside.png) | 1024 | 1024 |
+| [DE_Inca_Landscape.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Landscape.png) | 2048 | 1024 |
+| [DE_Inca_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Paving.png) | 1024 | 1024 |
+| [DE_Japanese_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Atlas.png) | 1024 | 1024 |
+| [DE_Japanese_Caution.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Caution.png) | 512 | 512 |
+| [DE_Japanese_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Countryside.png) | 1024 | 1024 |
+| [DE_Japanese_Landscape.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Landscape.png) | 2048 | 1024 |
+| [DE_Japanese_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Paving.png) | 1024 | 1024 |
 
 ### Map checklist
 
-Unity world coordinates in meters, with +Z north and +X east. [Measured pivots and routes](../../art/evidence/NavMeshOpen.json) · [Both landslides active](../../art/evidence/NavMeshClosed.json). The [contract and loot amounts](../07-economy.md) identify the art. No component applies a reward or times a capture. Four placements share one neutral [starting cache](../11-open-items.md#art-integration-questions). Each of the eight Gold pickups represents 10 G. The inactive dropped variant is outside that count. The Guardian marks the Custodian objective.
+[141 site coordinates](../../art/evidence/Practice/Sites.csv) in Unity world meters. North is +Z and east is +X. Twelve starts lie 12.4 m from center, in four groups of three. The radius column is a layout parameter. The dials, abilities and navigation capsule have their own dimensions. Direct trail degree can be zero for a site accessed from nearby terrain. All starts reached every open destination in the [walk tests](qa-report.md#navigation-and-sightlines).
 
-| Element | X | Y | Z | Use | Check |
-| --- | --- | --- | --- | --- | --- |
-| Greek Gate | -10.000 | 0 | 20.000 | Access | Path complete |
-| Greek Gate 2 | 10.000 | 0 | 20.000 | Access | Path complete |
-| Greek Altar | 0 | 0.105 | 31.000 | Altar of Faith · 120 s | Path complete |
-| Greek Sanctuary | 0 | 0.105 | 49.000 | Secure loot and Lost Relic | Path complete |
-| Greek Explorer | 0 | 0.108 | 24.300 | Discovery and Explorer | Path complete |
-| Greek Gold10G | -10.000 | 0.108 | 32.800 | Unsecured 10 G | Path complete |
-| Greek Gold10G 2 | 10.850 | 0.108 | 41.000 | Unsecured 10 G | Path complete |
-| Greek Lightning | -16.000 | 0 | 35.000 | Event landmark | Path complete |
-| Greek Lightning 2 | -32.000 | 0 | 43.000 | Event landmark | Path complete |
-| Greek Lightning 3 | 16.000 | 0 | 35.000 | Event landmark | Path complete |
-| Greek Lightning 4 | 32.000 | 0 | 43.000 | Event landmark | Path complete |
-| Japanese Gate | 20.000 | 0 | 10.000 | Access | Path complete |
-| Japanese Gate 2 | 20.000 | 0 | -10.000 | Access | Path complete |
-| Japanese Altar | 31.000 | 0.105 | 0 | Altar of Faith · 120 s | Path complete |
-| Japanese Sanctuary | 49.000 | 0.105 | 0 | Secure loot and Lost Relic | Path complete |
-| Japanese Explorer | 24.300 | 0.108 | 0 | Discovery and Explorer | Path complete |
-| Japanese Gold10G | 32.800 | 0.108 | 10.000 | Unsecured 10 G | Path complete |
-| Japanese Gold10G 2 | 41.000 | 0.108 | -10.850 | Unsecured 10 G | Path complete |
-| Japanese Fog | 35.000 | 0 | 16.000 | Event landmark | Path complete |
-| Japanese Fog 2 | 43.000 | 0 | 32.000 | Event landmark | Path complete |
-| Japanese Fog 3 | 35.000 | 0 | -16.000 | Event landmark | Path complete |
-| Japanese Fog 4 | 43.000 | 0 | -32.000 | Event landmark | Path complete |
-| Inca Gate | 10.000 | 0 | -20.000 | Access | Path complete |
-| Inca Gate 2 | -10.000 | 0 | -20.000 | Access | Path complete |
-| Inca Altar | 0 | 0.105 | -31.000 | Altar of Faith · 120 s | Path complete |
-| Inca Sanctuary | 0 | 0.105 | -49.000 | Secure loot and Lost Relic | Path complete |
-| Inca Explorer | 0 | 0.108 | -24.300 | Discovery and Explorer | Path complete |
-| Inca Gold10G | 10.000 | 0.108 | -32.800 | Unsecured 10 G | Path complete |
-| Inca Gold10G 2 | -10.850 | 0.108 | -41.000 | Unsecured 10 G | Path complete |
-| Inca Terrace | 16.000 | 0 | -36.000 | Elevated path | Placed |
-| Inca Terrace end | 16.000 | 1.500 | -32.500 | Navigation sample | Path complete |
-| Inca Terrace end 2 | 16.000 | 1.500 | -39.500 | Navigation sample | Path complete |
-| Inca Ramp | 16.000 | 0 | -27.000 | Walkable incline | Placed |
-| Inca Ramp 2 | 16.000 | 0 | -45.000 | Walkable incline | Placed |
-| Inca Landslide | 16.000 | 1.520 | -36.000 | Inactive, carving box | Placed |
-| Inca Terrace 2 | -16.000 | 0 | -36.000 | Elevated path | Placed |
-| Inca Terrace end 3 | -16.000 | 1.500 | -32.500 | Navigation sample | Path complete |
-| Inca Terrace end 4 | -16.000 | 1.500 | -39.500 | Navigation sample | Path complete |
-| Inca Ramp 3 | -16.000 | 0 | -27.000 | Walkable incline | Placed |
-| Inca Ramp 4 | -16.000 | 0 | -45.000 | Walkable incline | Placed |
-| Inca Landslide 2 | -16.000 | 1.520 | -36.000 | Inactive, carving box | Placed |
-| Egyptian Gate | -20.000 | 0 | -10.000 | Access | Path complete |
-| Egyptian Gate 2 | -20.000 | 0 | 10.000 | Access | Path complete |
-| Egyptian Altar | -31.000 | 0.105 | 0 | Altar of Faith · 120 s | Path complete |
-| Egyptian Sanctuary | -49.000 | 0.105 | 0 | Secure loot and Lost Relic | Path complete |
-| Egyptian Explorer | -24.300 | 0.108 | 0 | Discovery and Explorer | Path complete |
-| Egyptian Gold10G | -32.800 | 0.108 | -10.000 | Unsecured 10 G | Path complete |
-| Egyptian Gold10G 2 | -41.000 | 0.108 | 10.850 | Unsecured 10 G | Path complete |
-| Egyptian Sandstorm | -35.000 | 0 | -16.000 | Event landmark | Path complete |
-| Egyptian Sandstorm 2 | -43.000 | 0 | -32.000 | Event landmark | Path complete |
-| Egyptian Sandstorm 3 | -35.000 | 0 | 16.000 | Event landmark | Path complete |
-| Egyptian Sandstorm 4 | -43.000 | 0 | 32.000 | Event landmark | Path complete |
-| Eclipse Sanctuary | 0 | 0 | 0 | Eclipse Sanctuary | Path complete |
-| Eclipse Relic | 0 | 0.232 | 0 | The Final Eclipse · 20 s | Path complete |
-| Eclipse Guardian | -12.300 | 0 | -4.100 | Custodian objective | Path complete |
-| Eclipse LostRelic | 12.300 | 0 | 4.100 | Carry to a sanctuary | Path complete |
-| Eclipse DroppedGold | 13.000 | 0 | -5.500 | Unsecured replacement, inactive | Placed |
-| Eclipse StartingCache | 0 | 0.108 | 12.000 | One neutral design, contents undefined | Path complete |
-| Eclipse Spawn Greek | 0 | 0.327 | 5.980 | Spawn | Path complete |
-| Eclipse StartingCache 2 | 12.000 | 0.108 | 0 | One neutral design, contents undefined | Path complete |
-| Eclipse Spawn Japanese | 5.980 | 0.327 | 0 | Spawn | Path complete |
-| Eclipse StartingCache 3 | 0 | 0.108 | -12.000 | One neutral design, contents undefined | Path complete |
-| Eclipse Spawn Inca | 0 | 0.327 | -5.980 | Spawn | Path complete |
-| Eclipse StartingCache 4 | -12.000 | 0.108 | 0 | One neutral design, contents undefined | Path complete |
-| Eclipse Spawn Egyptian | -5.980 | 0.327 | 0 | Spawn | Path complete |
+| Site | X | Y | Z | Radius m | Trails | Occupant |
+| --- | --- | --- | --- | --- | --- | --- |
+| Eclipse.Relic.0 | 0.000 | 0.169 | 0.000 | 2.70 | 4 | — |
+| Eclipse.Sanctuary.1 | 0.000 | 0.169 | 0.000 | 8.30 | 0 | — |
+| Greek.Altar.altar | 0.000 | 0.169 | 31.000 | 3.53 | 3 | — |
+| Greek.Village.town | -17.000 | 0.000 | 41.000 | 3.00 | 4 | — |
+| Greek.Sanctuary.shrine | -1.000 | 3.709 | 59.000 | 5.60 | 4 | — |
+| Greek.Boss.boss | 19.000 | 1.246 | 59.000 | 6.90 | 3 | Cyclops |
+| Greek.Landmark.temple | -1.000 | 3.540 | 67.000 | 3.00 | 1 | — |
+| Greek.Minor.m1 | -41.000 | 0.000 | 56.000 | 3.00 | 3 | Harpy |
+| Greek.Minor.m2 | -21.000 | 0.818 | 65.000 | 3.00 | 3 | Harpy |
+| Greek.Buff.buff | -39.000 | 0.000 | 70.000 | 3.60 | 3 | Harpy |
+| Greek.Junction.lookout | 47.000 | 0.000 | 65.000 | 0.00 | 3 | — |
+| Greek.Junction.cross | 21.000 | 0.000 | 42.000 | 0.00 | 4 | — |
+| Greek.Junction.hill | 0.000 | 3.540 | 46.000 | 0.00 | 4 | — |
+| Greek.Explorer.discovery | -8.000 | 0.000 | 25.000 | 1.60 | 3 | — |
+| Greek.Gold10G.gold1 | -23.000 | 0.000 | 49.000 | 1.00 | 3 | — |
+| Greek.Gold10G.gold2 | 29.000 | 0.000 | 52.000 | 1.00 | 3 | — |
+| Greek.Gate.L | -9.000 | 0.000 | 18.000 | 2.00 | 2 | — |
+| Greek.Gate.R | 9.000 | 0.000 | 18.000 | 2.00 | 3 | — |
+| Greek.Junction.W | -42.000 | 0.000 | 42.000 | 0.00 | 3 | — |
+| Greek.Junction.E | 42.000 | 0.000 | 42.000 | 0.00 | 2 | — |
+| Greek.Junction.NW | -66.000 | 0.000 | 66.000 | 0.00 | 2 | — |
+| Greek.Junction.NE | 66.000 | 0.000 | 66.000 | 0.00 | 2 | — |
+| Eclipse.Junction.22 | 0.000 | 0.000 | 11.000 | 0.00 | 3 | — |
+| Eclipse.Junction.23 | 0.000 | 0.169 | 7.300 | 0.00 | 2 | — |
+| Eclipse.Junction.24 | -8.500 | 0.000 | 11.800 | 0.00 | 3 | — |
+| Eclipse.Junction.25 | -11.800 | 0.000 | 11.800 | 0.00 | 2 | — |
+| Eclipse.Spawn.0_-1 | -3.832 | 0.000 | 11.793 | 0.50 | 0 | — |
+| Eclipse.Junction.27 | 8.500 | 0.000 | 11.800 | 0.00 | 3 | — |
+| Eclipse.Junction.28 | 11.800 | 0.000 | 11.800 | 0.00 | 2 | — |
+| Eclipse.Spawn.0_1 | 3.832 | 0.000 | 11.793 | 0.50 | 0 | — |
+| Eclipse.Spawn.0_0 | 0.000 | 0.000 | 12.400 | 0.50 | 0 | — |
+| Eclipse.StartingCache.31 | 0.000 | 0.000 | 15.550 | 0.70 | 0 | — |
+| Japanese.Altar.altar | 30.000 | 0.169 | -6.000 | 3.53 | 4 | — |
+| Japanese.Village.town | 44.000 | 0.021 | -23.000 | 3.00 | 3 | — |
+| Japanese.Sanctuary.shrine | 55.000 | 0.169 | 21.000 | 5.60 | 4 | — |
+| Japanese.Boss.boss | 65.000 | 0.000 | 12.000 | 6.90 | 2 | Oni |
+| Japanese.Landmark.temple | 58.000 | 1.520 | -11.000 | 3.00 | 3 | — |
+| Japanese.Minor.m1 | 57.000 | 0.000 | -42.000 | 3.00 | 3 | Kappa |
+| Japanese.Minor.m2 | 67.000 | 0.000 | -28.000 | 3.00 | 4 | Kappa |
+| Japanese.Buff.buff | 69.000 | 0.000 | -48.000 | 3.60 | 3 | Kappa |
+| Japanese.Junction.spine | 39.000 | 0.000 | 13.000 | 0.00 | 4 | — |
+| Japanese.Junction.pond | 48.000 | 0.000 | 34.000 | 0.00 | 4 | — |
+| Japanese.Junction.north | 68.000 | 1.179 | -2.000 | 0.00 | 3 | — |
+| Japanese.Explorer.discovery | 26.000 | 0.000 | 10.000 | 1.60 | 3 | — |
+| Japanese.Gold10G.gold1 | 54.000 | 1.487 | -22.000 | 1.00 | 4 | — |
+| Japanese.Gold10G.gold2 | 65.000 | 0.000 | 37.000 | 1.00 | 3 | — |
+| Japanese.Gate.L | 18.000 | 0.000 | 9.000 | 2.00 | 2 | — |
+| Japanese.Gate.R | 18.000 | 0.000 | -9.000 | 2.00 | 2 | — |
+| Japanese.Junction.E | 42.000 | 0.000 | -42.000 | 0.00 | 4 | — |
+| Japanese.Junction.NE | 66.000 | 0.000 | -66.000 | 0.00 | 2 | — |
+| Eclipse.Junction.50 | 11.000 | 0.000 | 0.000 | 0.00 | 3 | — |
+| Eclipse.Junction.51 | 7.300 | 0.169 | 0.000 | 0.00 | 2 | — |
+| Eclipse.Junction.52 | 11.800 | 0.000 | 8.500 | 0.00 | 3 | — |
+| Eclipse.Spawn.1_-1 | 11.793 | 0.000 | 3.832 | 0.50 | 0 | — |
+| Eclipse.Junction.54 | 11.800 | 0.000 | -8.500 | 0.00 | 3 | — |
+| Eclipse.Junction.55 | 11.800 | 0.000 | -11.800 | 0.00 | 2 | — |
+| Eclipse.Spawn.1_1 | 11.793 | 0.000 | -3.832 | 0.50 | 0 | — |
+| Eclipse.Spawn.1_0 | 12.400 | 0.000 | 0.000 | 0.50 | 0 | — |
+| Eclipse.StartingCache.58 | 15.550 | 0.000 | 0.000 | 0.70 | 0 | — |
+| Inca.Altar.altar | 0.000 | 0.169 | -24.000 | 3.53 | 2 | — |
+| Inca.Village.town | 22.000 | 4.500 | -55.000 | 3.00 | 5 | — |
+| Inca.Sanctuary.shrine | 0.000 | 4.669 | -64.000 | 5.60 | 3 | — |
+| Inca.Boss.boss | -17.000 | 4.500 | -60.000 | 6.90 | 3 | Amaru |
+| Inca.Landmark.temple | 8.000 | 4.500 | -68.000 | 3.00 | 2 | — |
+| Inca.Minor.m1 | 44.000 | 0.000 | -54.000 | 3.00 | 4 | Condor |
+| Inca.Minor.m2 | 27.000 | 3.789 | -68.000 | 3.00 | 3 | Puma |
+| Inca.Buff.buff | 48.000 | 0.000 | -68.000 | 3.60 | 3 | Puma |
+| Inca.Junction.a | 9.000 | 0.000 | -26.000 | 0.00 | 4 | — |
+| Inca.Junction.b | -9.000 | 0.000 | -26.000 | 0.00 | 4 | — |
+| Inca.Junction.c | 9.000 | 1.500 | -35.000 | 0.00 | 4 | — |
+| Inca.Junction.d | -9.000 | 1.500 | -35.000 | 0.00 | 4 | — |
+| Inca.Junction.e | 9.000 | 4.500 | -55.000 | 0.00 | 3 | — |
+| Inca.Junction.f | -9.000 | 4.500 | -55.000 | 0.00 | 3 | — |
+| Inca.Pass.pass1 | 9.000 | 3.000 | -45.000 | 1.70 | 4 | — |
+| Inca.Pass.pass2 | -9.000 | 3.000 | -45.000 | 1.70 | 4 | — |
+| Inca.Junction.terrace | 22.000 | 3.000 | -44.000 | 0.00 | 4 | — |
+| Inca.Junction.river | -32.000 | 1.737 | -47.000 | 0.00 | 5 | — |
+| Inca.Explorer.discovery | 0.000 | 1.500 | -35.000 | 1.60 | 4 | — |
+| Inca.Gold10G.gold1 | 0.000 | 3.000 | -45.000 | 1.00 | 2 | — |
+| Inca.Gold10G.gold2 | -39.000 | 0.947 | -65.000 | 1.00 | 3 | — |
+| Inca.Gate.L | 9.000 | 0.000 | -18.000 | 2.00 | 2 | — |
+| Inca.Gate.R | -9.000 | 0.000 | -18.000 | 2.00 | 2 | — |
+| Inca.Junction.E | -42.000 | 0.000 | -42.000 | 0.00 | 2 | — |
+| Inca.Junction.NE | -66.000 | 0.000 | -66.000 | 0.00 | 2 | — |
+| Eclipse.Junction.84 | 0.000 | 0.000 | -11.000 | 0.00 | 3 | — |
+| Eclipse.Junction.85 | 0.000 | 0.169 | -7.300 | 0.00 | 2 | — |
+| Eclipse.Junction.86 | 8.500 | 0.000 | -11.800 | 0.00 | 3 | — |
+| Eclipse.Spawn.2_-1 | 3.832 | 0.000 | -11.793 | 0.50 | 0 | — |
+| Eclipse.Junction.88 | -8.500 | 0.000 | -11.800 | 0.00 | 3 | — |
+| Eclipse.Junction.89 | -11.800 | 0.000 | -11.800 | 0.00 | 2 | — |
+| Eclipse.Spawn.2_1 | -3.832 | 0.000 | -11.793 | 0.50 | 0 | — |
+| Eclipse.Spawn.2_0 | 0.000 | 0.000 | -12.400 | 0.50 | 0 | — |
+| Eclipse.StartingCache.92 | 0.000 | 0.000 | -15.550 | 0.70 | 0 | — |
+| Egyptian.Altar.altar | -32.000 | 0.169 | -6.000 | 3.53 | 4 | — |
+| Egyptian.Village.town | -35.000 | 0.751 | 16.000 | 3.00 | 4 | — |
+| Egyptian.Sanctuary.shrine | -57.000 | 0.169 | 8.000 | 5.60 | 4 | — |
+| Egyptian.Boss.boss | -61.000 | 0.000 | -13.000 | 6.90 | 3 | Sphinx |
+| Egyptian.Landmark.temple | -66.000 | 0.022 | 12.000 | 3.00 | 2 | — |
+| Egyptian.Minor.m1 | -54.000 | 0.828 | 41.000 | 3.00 | 3 | Scarab |
+| Egyptian.Minor.m2 | -66.000 | 0.000 | 28.000 | 3.00 | 3 | Scarab |
+| Egyptian.Buff.buff | -65.000 | 1.218 | 49.000 | 3.60 | 3 | Scarab |
+| Egyptian.Junction.market | -49.000 | 1.249 | -30.000 | 0.00 | 5 | — |
+| Egyptian.Junction.bend | -45.000 | 0.253 | 3.000 | 0.00 | 4 | — |
+| Egyptian.Junction.bank | -45.000 | 0.617 | 31.000 | 0.00 | 3 | — |
+| Egyptian.Explorer.discovery | -25.000 | 0.008 | 4.000 | 1.60 | 3 | — |
+| Egyptian.Gold10G.gold1 | -63.000 | 1.335 | -35.000 | 1.00 | 3 | — |
+| Egyptian.Gold10G.gold2 | -53.000 | 0.787 | 23.000 | 1.00 | 4 | — |
+| Egyptian.Gate.L | -18.000 | 0.000 | -9.000 | 2.00 | 2 | — |
+| Egyptian.Gate.R | -18.000 | 0.000 | 9.000 | 2.00 | 2 | — |
+| Eclipse.Junction.109 | -11.000 | 0.000 | 0.000 | 0.00 | 3 | — |
+| Eclipse.Junction.110 | -7.300 | 0.169 | 0.000 | 0.00 | 2 | — |
+| Eclipse.Junction.111 | -11.800 | 0.000 | -8.500 | 0.00 | 3 | — |
+| Eclipse.Spawn.3_-1 | -11.793 | 0.000 | -3.832 | 0.50 | 0 | — |
+| Eclipse.Junction.113 | -11.800 | 0.000 | 8.500 | 0.00 | 3 | — |
+| Eclipse.Spawn.3_1 | -11.793 | 0.000 | 3.832 | 0.50 | 0 | — |
+| Eclipse.Spawn.3_0 | -12.400 | 0.000 | 0.000 | 0.50 | 0 | — |
+| Eclipse.StartingCache.116 | -15.550 | 0.000 | 0.000 | 0.70 | 0 | — |
+| Eclipse.Guardian.117 | -13.600 | 0.000 | -4.200 | 0.70 | 0 | — |
+| Eclipse.LostRelic.118 | 13.600 | 0.000 | 4.200 | 0.70 | 0 | — |
+| Greek.Lightning.119 | -23.000 | 0.000 | 34.000 | 4.15 | 0 | — |
+| Greek.Lightning.120 | 12.000 | 0.000 | 34.000 | 4.15 | 0 | — |
+| Greek.Lightning.121 | -32.000 | 0.000 | 61.000 | 4.15 | 0 | — |
+| Greek.Lightning.122 | 35.000 | 0.000 | 60.000 | 4.15 | 0 | — |
+| Japanese.Fog.123 | 31.000 | 0.000 | 23.000 | 4.15 | 0 | — |
+| Japanese.Fog.124 | 42.000 | 0.473 | -12.000 | 4.15 | 0 | — |
+| Japanese.Fog.125 | 57.000 | 0.000 | -34.000 | 4.15 | 0 | — |
+| Japanese.Fog.126 | 63.000 | 0.000 | 44.000 | 4.15 | 0 | — |
+| Egyptian.Sandstorm.127 | -35.000 | 0.000 | 1.000 | 4.15 | 0 | — |
+| Egyptian.Sandstorm.128 | -42.000 | 0.836 | -22.000 | 4.15 | 0 | — |
+| Egyptian.Sandstorm.129 | -54.000 | 0.034 | -35.000 | 4.15 | 0 | — |
+| Egyptian.Sandstorm.130 | -63.000 | 0.346 | 40.000 | 4.15 | 0 | — |
+| Japanese.Cover.131 | 31.000 | 0.000 | 23.000 | 4.10 | 0 | — |
+| Japanese.Cover.132 | 42.000 | 0.473 | -12.000 | 4.10 | 0 | — |
+| Japanese.Cover.133 | 57.000 | 0.000 | -34.000 | 4.10 | 0 | — |
+| Japanese.Cover.134 | 63.000 | 0.000 | 44.000 | 4.10 | 0 | — |
+| Japanese.Cover.135 | 49.000 | 1.520 | -6.000 | 4.10 | 0 | — |
+| Japanese.Cover.136 | 37.000 | 0.000 | -32.000 | 3.90 | 0 | — |
+| Egyptian.Cover.137 | -60.000 | 0.008 | 38.000 | 3.85 | 0 | — |
+| Egyptian.Cover.138 | -57.000 | 0.000 | 29.000 | 3.85 | 0 | — |
+| Egyptian.Cover.139 | -39.000 | -0.085 | -17.000 | 3.85 | 0 | — |
+| Egyptian.Cover.140 | -67.000 | 0.528 | 4.000 | 3.85 | 0 | — |
 
 ### Contract, discovery and loot views
 
-[DE_Eclipse_DroppedGold](../../art/renders/Arena/Objects/DE_Eclipse_DroppedGold.png) · [DE_Eclipse_Gold10G](../../art/renders/Arena/Objects/DE_Eclipse_Gold10G.png) · [DE_Eclipse_Guardian](../../art/renders/Arena/Objects/DE_Eclipse_Guardian.png) · [DE_Eclipse_LostRelic](../../art/renders/Arena/Objects/DE_Eclipse_LostRelic.png) · [DE_Eclipse_Relic](../../art/renders/Arena/Objects/DE_Eclipse_Relic.png) · [DE_Eclipse_StartingCache](../../art/renders/Arena/Objects/DE_Eclipse_StartingCache.png) · [DE_Egyptian_Explorer](../../art/renders/Arena/Objects/DE_Egyptian_Explorer.png) · [DE_Greek_Explorer](../../art/renders/Arena/Objects/DE_Greek_Explorer.png) · [DE_Inca_Explorer](../../art/renders/Arena/Objects/DE_Inca_Explorer.png) · [DE_Japanese_Explorer](../../art/renders/Arena/Objects/DE_Japanese_Explorer.png)
+The eight 10 G markers, Lost Relic, Custodian objective, four Explorer markers, four [starting caches](../11-open-items.md#art-integration-questions) and central relic are visible in the [sightline inventory](../../art/evidence/Practice/Sightlines.json). The [dropped variant](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_DroppedGold.prefab) starts inactive. Practice grants [exploration XP](../04-pantheons-and-champions.md) on region entry. The props are visual references for the [planned economy](../07-economy.md).
 
-Humanoid [baked navigation data](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Navigation/DE_Eclipse_Walkable.asset) · [bake and path checks](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaNavigation.cs)
+Earlier isolated prop views · [DE_Eclipse_DroppedGold](../../art/renders/Arena/Objects/DE_Eclipse_DroppedGold.png) · [DE_Eclipse_Gold10G](../../art/renders/Arena/Objects/DE_Eclipse_Gold10G.png) · [DE_Eclipse_Guardian](../../art/renders/Arena/Objects/DE_Eclipse_Guardian.png) · [DE_Eclipse_LostRelic](../../art/renders/Arena/Objects/DE_Eclipse_LostRelic.png) · [DE_Eclipse_Relic](../../art/renders/Arena/Objects/DE_Eclipse_Relic.png) · [DE_Eclipse_StartingCache](../../art/renders/Arena/Objects/DE_Eclipse_StartingCache.png) · [DE_Egyptian_Explorer](../../art/renders/Arena/Objects/DE_Egyptian_Explorer.png) · [DE_Greek_Explorer](../../art/renders/Arena/Objects/DE_Greek_Explorer.png) · [DE_Inca_Explorer](../../art/renders/Arena/Objects/DE_Inca_Explorer.png) · [DE_Japanese_Explorer](../../art/renders/Arena/Objects/DE_Japanese_Explorer.png)
 
 ### Baked lighting
 
-One real-time directional light, nine baked points and one sky. [Light samples](../../art/evidence/Lighting.json) · [Sky view](../../art/renders/Arena/EclipseSky.png).
+[Bake results](../../art/evidence/Practice/Lighting.json) · [Eclipse sky](../../art/renders/Practice/Map/EclipseSky.png) · [per-region response](qa-report.md#lighting).
 
-| Asset | Use | Setting |
-| --- | --- | --- |
-| [DE_Eclipse_Dawn.lighting](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Eclipse_Dawn.lighting) | Bake settings | 5 texels/m |
-| [LightingData.asset](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/LightingData.asset) | Baked scene data | 902 probes |
-| [DE_Eclipse_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Eclipse_Dawn.asset) | Eclipse volume | Global |
-| [DE_Greek_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Greek_Dawn.asset) | Greek volume | 4 m blend |
-| [DE_Japanese_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Japanese_Dawn.asset) | Japanese volume | 4 m blend |
-| [DE_Inca_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Inca_Dawn.asset) | Inca volume | 4 m blend |
-| [DE_Egyptian_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Egyptian_Dawn.asset) | Egyptian volume | 4 m blend |
-| [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) | BC6H lightmap | 1024 × 1024 px · 167 receivers |
-| [Lightmap-1_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr) | BC6H lightmap | 512 × 512 px · 70 receivers |
-| [Lightmap-2_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr) | BC6H lightmap | 512 × 512 px · 77 receivers |
-| [Lightmap-3_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-3_comp_light.exr) | BC6H lightmap | 512 × 512 px · 37 receivers |
-| [ReflectionProbe-0.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-0.exr) | Baked reflection | 128 px per face |
-| [ReflectionProbe-1.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-1.exr) | Baked reflection | 128 px per face |
+| Lighting resource | Use |
+| --- | --- |
+| [DE_Eclipse_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Eclipse_Dawn.asset) | Settings |
+| [DE_Eclipse_Dawn.lighting](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Eclipse_Dawn.lighting) | Settings |
+| [DE_Egyptian_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Egyptian_Dawn.asset) | Settings |
+| [DE_Greek_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Greek_Dawn.asset) | Settings |
+| [DE_Inca_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Inca_Dawn.asset) | Settings |
+| [DE_Japanese_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Japanese_Dawn.asset) | Settings |
+| [LightingData.asset](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/LightingData.asset) | Baked data |
+| [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) | Baked data |
+| [Lightmap-1_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr) | Baked data |
+| [Lightmap-2_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr) | Baked data |
+| [Lightmap-3_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-3_comp_light.exr) | Baked data |
+| [ReflectionProbe-0.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-0.exr) | Baked data |
+| [ReflectionProbe-1.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-1.exr) | Baked data |
 
 ### Scene displays
 
-Three meshes from [Weather.blend](../../art/blender/source/Weather.blend) are bound directly in Arena_MVP. [Assembly](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaDisplays.cs) · [Preview controls](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaPreview.cs) · [Verification](../../client/Divine%20Eclipse/Assets/Editor/Art/PreviewReview.cs) · [Measurements](../../art/evidence/EventPreviews.json).
+One lightning, fog, sandstorm and landslide display, four altar dials, one central dial and one ring. [47 verified states](../../art/evidence/Practice/EventPreviews.json) · [images](qa-report.md#event-previews) · [animated scenery](../../art/evidence/Practice/Ambient.csv) · [selection backdrop](../../client/Divine%20Eclipse/Assets/Art/UI/DE_Eclipse_Chart.png).
 
-| Mesh | Purpose | Triangles | Instances |
-| --- | --- | --- | --- |
-| [DE_Eclipse_Footprint.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Footprint.fbx) | Ground marks, capture and boundary | 2 | 31 |
-| [DE_Eclipse_Fork.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Fork.fbx) | Lightning | 228 | 4 |
-| [DE_Eclipse_Veil.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Veil.fbx) | Moving atmospheric layers | 960 | 10 |
-
-URP shaders · [DE_Eclipse_Capture.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Capture.shader) · [DE_Eclipse_Drift.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Drift.shader) · [DE_Eclipse_Ring.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Ring.shader) · [DE_Eclipse_Sky.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Sky.shader) · [DE_Eclipse_Weather.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Weather.shader)
-
-| Component | Count | Role |
-| --- | --- | --- |
-| [EnvironmentalEventVisual.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/EnvironmentalEventVisual.cs) | 4 | Warn, show and clear a regional event. The Inca assembly toggles two carving obstacles. |
-| [EclipseRingVisual.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/EclipseRingVisual.cs) | 1 | Depth-aware safe boundary and exterior shade |
-| [CaptureAreaVisual.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/CaptureAreaVisual.cs) | 5 | Four regional altars and the central relic. Fill and owner come from the caller. |
+[DE_Eclipse_Capture.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Capture.shader) · [DE_Eclipse_Drift.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Drift.shader) · [DE_Eclipse_Living.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Living.shader) · [DE_Eclipse_Ring.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Ring.shader) · [DE_Eclipse_Sky.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Sky.shader) · [DE_Eclipse_Weather.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Weather.shader)
 
 ### All scene placements
 
-[Full renderer inventory](../../art/evidence/Placements.json) includes FBX, transform, active state, colliders, lightmap, material count, static batching flag and triangle count. The tables below give every renderer pivot in meters. Indices distinguish repeated names. The [map checklist](#map-checklist) also includes empty spawn transforms and route samples. The four original champions occupy the seats for scale. The scene contains no mobs.
+[All 899 renderers](../../art/evidence/Practice/Placements.json) records hierarchy, FBX path, kind, pivot, rotation, scale, triangle count, materials, colliders, lightmap, active state and static batching. [Regional totals](../../art/evidence/Practice/RegionGeometry.csv) · [solid positions](../../art/evidence/Practice/TraversalSolids.csv) · [trail ends, stairs and exits](../../art/evidence/Practice/Exits.csv).
 
-<details>
-<summary>DE_Eclipse_Arena[0]/North · Greek[0] · 126 renderers</summary>
+Active and total counts are renderer instances. The geometry and material columns are per model. Direct mesh bindings have no separate prefab. Library parts are available for authoring. Collider-only decks have no visible renderer.
 
-| Path | X | Y | Z | At rest |
-| --- | --- | --- | --- | --- |
-| `Paving[0]/DE_Greek_CornerL[0]` | -25.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[1]` | -15.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[2]` | -5.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[3]` | 5.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[4]` | 15.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Greek_CornerR[5]` | 25.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Greek_CornerL[6]` | -35.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[7]` | -25.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[8]` | -15.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[9]` | -5.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[10]` | 5.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[11]` | 15.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[12]` | 25.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Greek_CornerR[13]` | 35.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Greek_CornerL[14]` | -45.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[15]` | -35.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[16]` | -25.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[17]` | -15.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[18]` | -5.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[19]` | 5.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[20]` | 15.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[21]` | 25.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[22]` | 35.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Greek_CornerR[23]` | 45.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Greek_CornerL[24]` | -55.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[25]` | -45.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[26]` | -35.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[27]` | -25.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[28]` | -15.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[29]` | -5.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[30]` | 5.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[31]` | 15.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[32]` | 25.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[33]` | 35.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Greek_Ground[34]` | 45.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Greek_CornerR[35]` | 55.000 | 0 | 55.000 | Shown |
-| `Boundary[1]/DE_Greek_Wall[0]` | -55.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[1]` | -45.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[2]` | -35.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[3]` | -25.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[4]` | -15.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[5]` | -5.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[6]` | 5.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[7]` | 15.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[8]` | 25.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[9]` | 35.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[10]` | 45.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[11]` | 55.000 | 0 | 59.500 | Shown |
-| `Boundary[1]/DE_Greek_Wall[12]` | 23.920 | 0 | 23.920 | Shown |
-| `Boundary[1]/DE_Greek_Wall[13]` | 35.600 | 0 | 35.600 | Shown |
-| `Boundary[1]/DE_Greek_Wall[14]` | 42.670 | 0 | 42.670 | Shown |
-| `Boundary[1]/DE_Greek_Wall[15]` | 54.300 | 0 | 54.300 | Shown |
-| `Boundary[1]/DE_Greek_Wall[16]` | 0 | 0 | 20.000 | Shown |
-| `Boundary[1]/DE_Greek_Gate[17]` | -10.000 | 0 | 20.000 | Shown |
-| `Boundary[1]/DE_Greek_Wall[18]` | -17.950 | 0 | 20.000 | Shown |
-| `Boundary[1]/DE_Greek_Gate[19]` | 10.000 | 0 | 20.000 | Shown |
-| `Boundary[1]/DE_Greek_Wall[20]` | 17.950 | 0 | 20.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[0]` | 0 | 0 | 25.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[1]` | 0 | 0 | 35.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[2]` | 0 | 0 | 45.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[3]` | 0 | 0 | 55.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[4]` | -10.000 | 0 | 25.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[5]` | -10.000 | 0.017 | 50.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[6]` | -20.000 | 0.017 | 50.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[7]` | -30.000 | 0.017 | 50.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[8]` | -10.000 | 0 | 35.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[9]` | -10.000 | 0 | 45.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[10]` | 10.000 | 0 | 25.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[11]` | 10.000 | 0.017 | 50.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[12]` | 20.000 | 0.017 | 50.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[13]` | 30.000 | 0.017 | 50.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[14]` | 10.000 | 0 | 35.000 | Shown |
-| `Approaches[2]/DE_Greek_Way[15]` | 10.000 | 0 | 45.000 | Shown |
-| `DE_Greek_Altar[3]` | 0 | 0.105 | 31.000 | Shown |
-| `DE_Greek_Sanctuary[4]` | 0 | 0.105 | 49.000 | Shown |
-| `Contracts and Divine Loot[5]/DE_Greek_Explorer[0]` | 0 | 0.108 | 24.300 | Shown |
-| `Contracts and Divine Loot[5]/DE_Eclipse_Gold10G[1]` | -10.000 | 0.108 | 32.800 | Shown |
-| `Contracts and Divine Loot[5]/DE_Eclipse_Gold10G[2]` | 10.850 | 0.108 | 41.000 | Shown |
-| `Event landmarks[6]/DE_Greek_Lightning[0]` | -16.000 | 0 | 35.000 | Shown |
-| `Event landmarks[6]/DE_Greek_Lightning[1]` | -32.000 | 0 | 43.000 | Shown |
-| `Event landmarks[6]/DE_Greek_Lightning[2]` | 16.000 | 0 | 35.000 | Shown |
-| `Event landmarks[6]/DE_Greek_Lightning[3]` | 32.000 | 0 | 43.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Terrain[0]` | -23.000 | 0 | 30.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Terrain[1]` | -25.000 | 0 | 39.400 | Shown |
-| `Boundary terrain[7]/DE_Greek_Terrain[2]` | -41.000 | 0 | 47.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Ruin[3]` | -28.000 | 0 | 56.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Ruin[4]` | -50.000 | 0 | 56.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Terrain[5]` | -5.130 | 0 | 39.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Laurel[6]` | -18.700 | 0 | 24.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Laurel[7]` | -6.200 | 0 | 30.500 | Shown |
-| `Boundary terrain[7]/DE_Greek_Grove[8]` | -23.500 | 0 | 35.100 | Shown |
-| `Boundary terrain[7]/DE_Greek_Laurel[9]` | -23.000 | 0 | 45.100 | Shown |
-| `Boundary terrain[7]/DE_Greek_Grove[10]` | -12.000 | 0 | 55.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Grove[11]` | -38.500 | 0 | 53.600 | Shown |
-| `Boundary terrain[7]/DE_Greek_Grove[12]` | -46.000 | 0 | 55.400 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[13]` | -3.870 | 0 | 25.100 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[14]` | -6.160 | 0 | 34.890 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[15]` | -6.130 | 0 | 43.100 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[16]` | -3.960 | 0 | 39.047 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[17]` | -9.800 | 0 | 54.360 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[18]` | -17.300 | 0 | 54.520 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[19]` | -31.200 | 0 | 54.070 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[20]` | -17.900 | 0 | 27.070 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[21]` | -17.100 | 0 | 44.080 | Shown |
-| `Boundary terrain[7]/DE_Greek_Terrain[22]` | 23.000 | 0 | 30.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Terrain[23]` | 25.000 | 0 | 39.400 | Shown |
-| `Boundary terrain[7]/DE_Greek_Ruin[24]` | 41.000 | 0 | 47.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Ruin[25]` | 28.000 | 0 | 56.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Terrain[26]` | 50.000 | 0 | 56.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Terrain[27]` | 5.130 | 0 | 39.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Laurel[28]` | 18.700 | 0 | 24.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Laurel[29]` | 6.200 | 0 | 30.500 | Shown |
-| `Boundary terrain[7]/DE_Greek_Grove[30]` | 23.500 | 0 | 35.100 | Shown |
-| `Boundary terrain[7]/DE_Greek_Grove[31]` | 23.000 | 0 | 45.100 | Shown |
-| `Boundary terrain[7]/DE_Greek_Grove[32]` | 12.000 | 0 | 55.000 | Shown |
-| `Boundary terrain[7]/DE_Greek_Laurel[33]` | 38.500 | 0 | 53.600 | Shown |
-| `Boundary terrain[7]/DE_Greek_Grove[34]` | 46.000 | 0 | 55.400 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[35]` | 3.870 | 0 | 25.100 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[36]` | 6.160 | 0 | 34.890 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[37]` | 6.130 | 0 | 43.100 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[38]` | 3.960 | 0 | 39.047 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[39]` | 9.800 | 0 | 54.360 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[40]` | 17.300 | 0 | 54.520 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[41]` | 31.200 | 0 | 54.070 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[42]` | 17.900 | 0 | 27.070 | Shown |
-| `Boundary terrain[7]/DE_Greek_Verge[43]` | 17.100 | 0 | 44.080 | Shown |
+| Model | Role | Active | Total | Triangles | Slots | Source | Binding | Use |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DE_Eclipse_AltarDeck | Walk | 0 | 0 | 76 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_AltarDeck.fbx) | Direct | Collider × 4 |
+| DE_Eclipse_Armillary | Pulse | 4 | 4 | 824 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Armillary.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Armillary.prefab) | Placed |
+| DE_Eclipse_CentralDeck | Walk | 0 | 0 | 124 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_CentralDeck.fbx) | Direct | Collider × 1 |
+| DE_Eclipse_DroppedGold | DroppedGold | 0 | 1 | 1,440 | 2 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_DroppedGold.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_DroppedGold.prefab) | Inactive |
+| DE_Eclipse_Footprint | Visual | 5 | 31 | 2 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Footprint.fbx) | Direct | Placed |
+| DE_Eclipse_Fork | Visual | 0 | 4 | 228 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Fork.fbx) | Direct | Inactive |
+| DE_Eclipse_Gold10G | Gold10G | 8 | 8 | 1,520 | 2 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Gold10G.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Gold10G.prefab) | Placed |
+| DE_Eclipse_Ground | Floor | 0 | 0 | 2 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Ground.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Ground.prefab) | Library |
+| DE_Eclipse_Guardian | Guardian | 1 | 1 | 932 | 2 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Guardian.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Guardian.prefab) | Placed |
+| DE_Eclipse_Landscape | Terrain | 1 | 1 | 2,592 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Landscape.fbx) | Direct | Placed |
+| DE_Eclipse_LostRelic | LostRelic | 1 | 1 | 594 | 2 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_LostRelic.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_LostRelic.prefab) | Placed |
+| DE_Eclipse_Meridian | Pulse | 1 | 1 | 48 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Meridian.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Meridian.prefab) | Placed |
+| DE_Eclipse_Relic | Relic | 1 | 1 | 2,228 | 2 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Relic.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Relic.prefab) | Placed |
+| DE_Eclipse_Sanctuary | Sanctuary | 1 | 1 | 2,416 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Sanctuary.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Sanctuary.prefab) | Placed |
+| DE_Eclipse_Seat | Low | 0 | 0 | 420 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Seat.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Seat.prefab) | Library |
+| DE_Eclipse_Spire | Detail | 0 | 0 | 360 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Spire.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Spire.prefab) | Library |
+| DE_Eclipse_StartingCache | StartingCache | 4 | 4 | 494 | 2 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_StartingCache.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_StartingCache.prefab) | Placed |
+| DE_Eclipse_TempleDeck | Walk | 0 | 0 | 124 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_TempleDeck.fbx) | Direct | Collider × 4 |
+| DE_Eclipse_Veil | Visual | 0 | 10 | 960 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Veil.fbx) | Direct | Inactive |
+| DE_Eclipse_Way | Low | 0 | 0 | 468 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Way.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Way.prefab) | Library |
+| DE_Egyptian_Altar | Altar | 1 | 1 | 938 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Altar.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Altar.prefab) | Placed |
+| DE_Egyptian_CornerL | Floor | 0 | 0 | 1 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_CornerL.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_CornerL.prefab) | Library |
+| DE_Egyptian_CornerR | Floor | 0 | 0 | 1 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_CornerR.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_CornerR.prefab) | Library |
+| DE_Egyptian_DatePalm | Leaves | 73 | 73 | 832 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_DatePalm.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_DatePalm.prefab) | Placed |
+| DE_Egyptian_DuneSea | Horizon | 1 | 1 | 990 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_DuneSea.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_DuneSea.prefab) | Placed |
+| DE_Egyptian_Explorer | Explorer | 1 | 1 | 452 | 2 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Explorer.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Explorer.prefab) | Placed |
+| DE_Egyptian_Gate | Gate | 2 | 2 | 1,348 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Gate.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Gate.prefab) | Placed |
+| DE_Egyptian_Ground | Floor | 0 | 0 | 2 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Ground.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Ground.prefab) | Library |
+| DE_Egyptian_Grove | Detail | 0 | 0 | 1,146 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Grove.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Grove.prefab) | Library |
+| DE_Egyptian_Hearth | Smoke | 4 | 4 | 144 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Hearth.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Hearth.prefab) | Placed |
+| DE_Egyptian_HorizonPyramid | Horizon | 2 | 2 | 288 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_HorizonPyramid.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_HorizonPyramid.prefab) | Placed |
+| DE_Egyptian_Landscape | Terrain | 1 | 1 | 12,152 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Landscape.fbx) | Direct | Placed |
+| DE_Egyptian_Oasis | Water | 1 | 1 | 2,352 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Oasis.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Oasis.prefab) | Placed |
+| DE_Egyptian_OasisBank | Grass | 1 | 1 | 2,972 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisBank.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisBank.prefab) | Placed |
+| DE_Egyptian_OasisFord | Horizon | 1 | 1 | 560 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisFord.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisFord.prefab) | Placed |
+| DE_Egyptian_OasisGrass0 | Grass | 1 | 1 | 600 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass0.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass0.prefab) | Placed |
+| DE_Egyptian_OasisGrass1 | Grass | 1 | 1 | 1,344 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass1.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass1.prefab) | Placed |
+| DE_Egyptian_OasisGrass2 | Grass | 1 | 1 | 1,344 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass2.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass2.prefab) | Placed |
+| DE_Egyptian_OasisGrass3 | Grass | 1 | 1 | 1,344 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass3.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass3.prefab) | Placed |
+| DE_Egyptian_Obelisk | Detail | 0 | 0 | 1,024 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Obelisk.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Obelisk.prefab) | Library |
+| DE_Egyptian_Outcrop | Rock | 32 | 32 | 60 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Outcrop.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Outcrop.prefab) | Placed |
+| DE_Egyptian_Pennant | Banner | 2 | 2 | 22 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Pennant.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Pennant.prefab) | Placed |
+| DE_Egyptian_PylonCourt | Stone | 1 | 1 | 1,960 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_PylonCourt.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_PylonCourt.prefab) | Placed |
+| DE_Egyptian_ReedBed0 | Grass | 1 | 1 | 4,672 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_ReedBed0.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_ReedBed0.prefab) | Placed |
+| DE_Egyptian_ReedBed1 | Grass | 1 | 1 | 3,184 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_ReedBed1.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_ReedBed1.prefab) | Placed |
+| DE_Egyptian_ReedBed2 | Grass | 1 | 1 | 2,272 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_ReedBed2.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_ReedBed2.prefab) | Placed |
+| DE_Egyptian_ReedBed3 | Grass | 1 | 1 | 4,672 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_ReedBed3.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_ReedBed3.prefab) | Placed |
+| DE_Egyptian_RiverHouse | Stone | 10 | 10 | 644 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_RiverHouse.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_RiverHouse.prefab) | Placed |
+| DE_Egyptian_Ruin | Detail | 0 | 0 | 1,636 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Ruin.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Ruin.prefab) | Library |
+| DE_Egyptian_Sanctuary | Sanctuary | 1 | 1 | 4,868 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Sanctuary.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Sanctuary.prefab) | Placed |
+| DE_Egyptian_Sandstorm | Detail | 0 | 0 | 756 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Sandstorm.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Sandstorm.prefab) | Library |
+| DE_Egyptian_SolarObelisk | Stone | 2 | 2 | 368 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_SolarObelisk.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_SolarObelisk.prefab) | Placed |
+| DE_Egyptian_Standard | Stone | 2 | 2 | 108 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Standard.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Standard.prefab) | Placed |
+| DE_Egyptian_Swallow | Flight | 9 | 9 | 48 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Swallow.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Swallow.prefab) | Placed |
+| DE_Egyptian_Terrain | Detail | 0 | 0 | 384 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Terrain.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Terrain.prefab) | Library |
+| DE_Egyptian_Verge | Detail | 0 | 0 | 370 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Verge.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Verge.prefab) | Library |
+| DE_Egyptian_Wall | Wall | 16 | 16 | 336 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Wall.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Wall.prefab) | Placed |
+| DE_Egyptian_Way | Low | 0 | 0 | 468 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Way.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Way.prefab) | Library |
+| DE_Greek_Acropolis | Stone | 1 | 1 | 1,056 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Acropolis.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Acropolis.prefab) | Placed |
+| DE_Greek_Altar | Altar | 1 | 1 | 1,146 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Altar.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Altar.prefab) | Placed |
+| DE_Greek_CloudBank | Cloud | 9 | 9 | 364 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CloudBank.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CloudBank.prefab) | Placed |
+| DE_Greek_CornerL | Floor | 0 | 0 | 1 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CornerL.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CornerL.prefab) | Library |
+| DE_Greek_CornerR | Floor | 0 | 0 | 1 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CornerR.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CornerR.prefab) | Library |
+| DE_Greek_Explorer | Explorer | 1 | 1 | 452 | 2 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Explorer.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Explorer.prefab) | Placed |
+| DE_Greek_Gate | Gate | 2 | 2 | 832 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Gate.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Gate.prefab) | Placed |
+| DE_Greek_Ground | Floor | 0 | 0 | 2 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Ground.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Ground.prefab) | Library |
+| DE_Greek_Grove | Detail | 0 | 0 | 1,706 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Grove.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Grove.prefab) | Library |
+| DE_Greek_Hearth | Smoke | 3 | 3 | 144 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Hearth.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Hearth.prefab) | Placed |
+| DE_Greek_Landscape | Terrain | 1 | 1 | 12,152 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Landscape.fbx) | Direct | Placed |
+| DE_Greek_Laurel | Detail | 0 | 0 | 1,386 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Laurel.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Laurel.prefab) | Library |
+| DE_Greek_LaurelTree | Leaves | 47 | 47 | 288 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_LaurelTree.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_LaurelTree.prefab) | Placed |
+| DE_Greek_Lightning | Detail | 0 | 0 | 212 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Lightning.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Lightning.prefab) | Library |
+| DE_Greek_MarbleCliffs | Horizon | 1 | 1 | 696 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_MarbleCliffs.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_MarbleCliffs.prefab) | Placed |
+| DE_Greek_OliveTree | Leaves | 60 | 60 | 352 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_OliveTree.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_OliveTree.prefab) | Placed |
+| DE_Greek_Outcrop | Rock | 18 | 18 | 60 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Outcrop.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Outcrop.prefab) | Placed |
+| DE_Greek_Pennant | Banner | 4 | 4 | 22 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Pennant.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Pennant.prefab) | Placed |
+| DE_Greek_Peristyle | Stone | 1 | 1 | 5,088 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Peristyle.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Peristyle.prefab) | Placed |
+| DE_Greek_Ruin | Detail | 0 | 0 | 1,688 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Ruin.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Ruin.prefab) | Library |
+| DE_Greek_RuinedShaft | Stone | 14 | 14 | 424 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_RuinedShaft.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_RuinedShaft.prefab) | Placed |
+| DE_Greek_Sanctuary | Sanctuary | 1 | 1 | 4,004 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Sanctuary.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Sanctuary.prefab) | Placed |
+| DE_Greek_Standard | Stone | 4 | 4 | 108 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Standard.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Standard.prefab) | Placed |
+| DE_Greek_StormMark | Pulse | 1 | 1 | 383 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_StormMark.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_StormMark.prefab) | Placed |
+| DE_Greek_Swallow | Flight | 9 | 9 | 48 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Swallow.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Swallow.prefab) | Placed |
+| DE_Greek_Terrain | Detail | 0 | 0 | 936 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Terrain.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Terrain.prefab) | Library |
+| DE_Greek_Thyme0 | Grass | 1 | 1 | 1,460 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme0.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme0.prefab) | Placed |
+| DE_Greek_Thyme1 | Grass | 1 | 1 | 1,460 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme1.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme1.prefab) | Placed |
+| DE_Greek_Thyme2 | Grass | 1 | 1 | 1,460 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme2.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme2.prefab) | Placed |
+| DE_Greek_Thyme3 | Grass | 1 | 1 | 1,460 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme3.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme3.prefab) | Placed |
+| DE_Greek_Verge | Detail | 0 | 0 | 370 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Verge.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Verge.prefab) | Library |
+| DE_Greek_Wall | Wall | 16 | 16 | 336 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Wall.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Wall.prefab) | Placed |
+| DE_Greek_Way | Low | 0 | 0 | 488 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Way.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Way.prefab) | Library |
+| DE_Greek_WhiteHouse | Stone | 7 | 7 | 1,156 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_WhiteHouse.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_WhiteHouse.prefab) | Placed |
+| DE_Inca_Altar | Altar | 1 | 1 | 930 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Altar.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Altar.prefab) | Placed |
+| DE_Inca_AndenesStair | Stone | 6 | 6 | 520 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AndenesStair.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AndenesStair.prefab) | Placed |
+| DE_Inca_AylluHouse | Stone | 4 | 4 | 1,972 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AylluHouse.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AylluHouse.prefab) | Placed |
+| DE_Inca_Cordillera | Horizon | 1 | 1 | 1,360 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Cordillera.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Cordillera.prefab) | Placed |
+| DE_Inca_CornerL | Floor | 0 | 0 | 1 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerL.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_CornerL.prefab) | Library |
+| DE_Inca_CornerR | Floor | 0 | 0 | 1 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerR.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_CornerR.prefab) | Library |
+| DE_Inca_Explorer | Explorer | 1 | 1 | 452 | 2 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Explorer.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Explorer.prefab) | Placed |
+| DE_Inca_FarmTerrace | Stone | 5 | 5 | 840 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FarmTerrace.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FarmTerrace.prefab) | Placed |
+| DE_Inca_FittedWall | Stone | 3 | 3 | 504 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FittedWall.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FittedWall.prefab) | Placed |
+| DE_Inca_Foothills | Horizon | 1 | 1 | 560 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Foothills.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Foothills.prefab) | Placed |
+| DE_Inca_Gate | Gate | 2 | 2 | 560 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Gate.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Gate.prefab) | Placed |
+| DE_Inca_Ground | Floor | 0 | 0 | 2 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ground.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ground.prefab) | Library |
+| DE_Inca_Grove | Detail | 0 | 0 | 1,204 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Grove.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Grove.prefab) | Library |
+| DE_Inca_Hearth | Smoke | 2 | 2 | 144 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Hearth.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Hearth.prefab) | Placed |
+| DE_Inca_Ichu0 | Grass | 1 | 1 | 1,372 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu0.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu0.prefab) | Placed |
+| DE_Inca_Ichu1 | Grass | 1 | 1 | 912 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu1.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu1.prefab) | Placed |
+| DE_Inca_Ichu2 | Grass | 1 | 1 | 2,552 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu2.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu2.prefab) | Placed |
+| DE_Inca_Ichu3 | Grass | 1 | 1 | 912 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu3.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu3.prefab) | Placed |
+| DE_Inca_Kallanka | Stone | 4 | 4 | 1,972 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Kallanka.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Kallanka.prefab) | Placed |
+| DE_Inca_Landscape | Terrain | 1 | 1 | 12,152 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Landscape.fbx) | Direct | Placed |
+| DE_Inca_Landslide | Landslide | 0 | 2 | 330 | 2 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Landslide.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Landslide.prefab) | Inactive |
+| DE_Inca_Outcrop | Rock | 22 | 22 | 60 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Outcrop.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Outcrop.prefab) | Placed |
+| DE_Inca_Pennant | Banner | 4 | 4 | 22 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Pennant.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Pennant.prefab) | Placed |
+| DE_Inca_Quenua | Leaves | 39 | 39 | 412 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Quenua.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Quenua.prefab) | Placed |
+| DE_Inca_Quinoa | Grass | 5 | 5 | 900 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Quinoa.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Quinoa.prefab) | Placed |
+| DE_Inca_Ramp | Ramp | 0 | 0 | 840 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ramp.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ramp.prefab) | Library |
+| DE_Inca_Ruin | Detail | 0 | 0 | 1,260 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ruin.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ruin.prefab) | Library |
+| DE_Inca_Sanctuary | Sanctuary | 1 | 1 | 3,172 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Sanctuary.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Sanctuary.prefab) | Placed |
+| DE_Inca_Standard | Stone | 4 | 4 | 108 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Standard.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Standard.prefab) | Placed |
+| DE_Inca_StoneWall | Detail | 0 | 0 | 964 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_StoneWall.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_StoneWall.prefab) | Library |
+| DE_Inca_SunStone | Stone | 1 | 1 | 144 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_SunStone.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_SunStone.prefab) | Placed |
+| DE_Inca_Swallow | Flight | 9 | 9 | 48 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Swallow.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Swallow.prefab) | Placed |
+| DE_Inca_Terrace | Terrace | 0 | 0 | 608 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Terrace.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Terrace.prefab) | Library |
+| DE_Inca_Terrain | Detail | 0 | 0 | 936 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Terrain.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Terrain.prefab) | Library |
+| DE_Inca_TreeFern | Leaves | 69 | 69 | 84 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_TreeFern.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_TreeFern.prefab) | Placed |
+| DE_Inca_Urubamba | Water | 1 | 1 | 2,240 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Urubamba.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Urubamba.prefab) | Placed |
+| DE_Inca_UrubambaBank | Grass | 1 | 1 | 3,480 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_UrubambaBank.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_UrubambaBank.prefab) | Placed |
+| DE_Inca_UrubambaFord | Horizon | 1 | 1 | 232 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_UrubambaFord.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_UrubambaFord.prefab) | Placed |
+| DE_Inca_Verge | Detail | 0 | 0 | 370 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Verge.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Verge.prefab) | Library |
+| DE_Inca_Wall | Wall | 16 | 16 | 336 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Wall.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Wall.prefab) | Placed |
+| DE_Inca_Way | Low | 0 | 0 | 468 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Way.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Way.prefab) | Library |
+| DE_Japanese_Altar | Altar | 1 | 1 | 922 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Altar.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Altar.prefab) | Placed |
+| DE_Japanese_Bamboo | Detail | 0 | 0 | 1,760 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Bamboo.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Bamboo.prefab) | Library |
+| DE_Japanese_BambooBrush0 | Grass | 1 | 1 | 1,984 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_BambooBrush0.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_BambooBrush0.prefab) | Placed |
+| DE_Japanese_BambooBrush2 | Grass | 1 | 1 | 1,304 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_BambooBrush2.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_BambooBrush2.prefab) | Placed |
+| DE_Japanese_BambooBrush4 | Grass | 1 | 1 | 1,984 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_BambooBrush4.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_BambooBrush4.prefab) | Placed |
+| DE_Japanese_CornerL | Floor | 0 | 0 | 1 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CornerL.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_CornerL.prefab) | Library |
+| DE_Japanese_CornerR | Floor | 0 | 0 | 1 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CornerR.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_CornerR.prefab) | Library |
+| DE_Japanese_Explorer | Explorer | 1 | 1 | 452 | 2 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Explorer.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Explorer.prefab) | Placed |
+| DE_Japanese_Fog | Detail | 0 | 0 | 560 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Fog.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Fog.prefab) | Library |
+| DE_Japanese_Gate | Gate | 2 | 2 | 640 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Gate.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Gate.prefab) | Placed |
+| DE_Japanese_Ground | Floor | 0 | 0 | 2 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Ground.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Ground.prefab) | Library |
+| DE_Japanese_Grove | Detail | 0 | 0 | 1,412 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Grove.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Grove.prefab) | Library |
+| DE_Japanese_Hearth | Smoke | 2 | 2 | 144 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Hearth.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Hearth.prefab) | Placed |
+| DE_Japanese_InlandSea | Water | 1 | 1 | 216 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_InlandSea.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_InlandSea.prefab) | Placed |
+| DE_Japanese_Koi | Koi | 1 | 1 | 776 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Koi.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Koi.prefab) | Placed |
+| DE_Japanese_KoiPond | Water | 1 | 1 | 952 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_KoiPond.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_KoiPond.prefab) | Placed |
+| DE_Japanese_KoiPondBank | Grass | 1 | 1 | 876 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_KoiPondBank.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_KoiPondBank.prefab) | Placed |
+| DE_Japanese_KoiPondFord | Horizon | 1 | 1 | 344 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_KoiPondFord.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_KoiPondFord.prefab) | Placed |
+| DE_Japanese_Landscape | Terrain | 1 | 1 | 12,152 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Landscape.fbx) | Direct | Placed |
+| DE_Japanese_Machiya | Stone | 4 | 4 | 2,916 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Machiya.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Machiya.prefab) | Placed |
+| DE_Japanese_Madake | Leaves | 27 | 27 | 248 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Madake.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Madake.prefab) | Placed |
+| DE_Japanese_Outcrop | Rock | 21 | 21 | 60 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Outcrop.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Outcrop.prefab) | Placed |
+| DE_Japanese_Pennant | Banner | 2 | 2 | 22 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Pennant.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Pennant.prefab) | Placed |
+| DE_Japanese_Pine | Detail | 0 | 0 | 1,418 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Pine.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Pine.prefab) | Library |
+| DE_Japanese_PineIslands | Horizon | 1 | 1 | 2,852 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_PineIslands.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_PineIslands.prefab) | Placed |
+| DE_Japanese_RedPine | Leaves | 62 | 62 | 556 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_RedPine.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_RedPine.prefab) | Placed |
+| DE_Japanese_Ruin | Detail | 0 | 0 | 1,860 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Ruin.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Ruin.prefab) | Library |
+| DE_Japanese_Sakura | Leaves | 62 | 62 | 628 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sakura.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sakura.prefab) | Placed |
+| DE_Japanese_Sanctuary | Sanctuary | 1 | 1 | 3,316 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sanctuary.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sanctuary.prefab) | Placed |
+| DE_Japanese_Sedge0 | Grass | 1 | 1 | 1,440 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge0.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sedge0.prefab) | Placed |
+| DE_Japanese_Sedge1 | Grass | 1 | 1 | 1,440 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge1.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sedge1.prefab) | Placed |
+| DE_Japanese_Sedge2 | Grass | 1 | 1 | 1,440 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge2.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sedge2.prefab) | Placed |
+| DE_Japanese_Sedge3 | Grass | 1 | 1 | 1,440 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge3.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sedge3.prefab) | Placed |
+| DE_Japanese_SilverGrass1 | Grass | 1 | 1 | 1,984 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_SilverGrass1.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_SilverGrass1.prefab) | Placed |
+| DE_Japanese_SilverGrass3 | Grass | 1 | 1 | 1,384 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_SilverGrass3.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_SilverGrass3.prefab) | Placed |
+| DE_Japanese_SilverGrass5 | Grass | 1 | 1 | 1,984 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_SilverGrass5.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_SilverGrass5.prefab) | Placed |
+| DE_Japanese_Standard | Stone | 2 | 2 | 108 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Standard.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Standard.prefab) | Placed |
+| DE_Japanese_Swallow | Flight | 9 | 9 | 48 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Swallow.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Swallow.prefab) | Placed |
+| DE_Japanese_Tenshu | Stone | 1 | 1 | 12,150 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Tenshu.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Tenshu.prefab) | Placed |
+| DE_Japanese_Terrain | Detail | 0 | 0 | 936 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Terrain.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Terrain.prefab) | Library |
+| DE_Japanese_Toro | Pulse | 13 | 13 | 172 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Toro.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Toro.prefab) | Placed |
+| DE_Japanese_Verge | Detail | 0 | 0 | 370 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Verge.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Verge.prefab) | Library |
+| DE_Japanese_VermilionTorii | Stone | 2 | 2 | 624 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_VermilionTorii.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_VermilionTorii.prefab) | Placed |
+| DE_Japanese_Wall | Wall | 16 | 16 | 336 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Wall.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Wall.prefab) | Placed |
+| DE_Japanese_Way | Low | 0 | 0 | 488 | 1 | [FBX](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Way.fbx) | [Prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Way.prefab) | Library |
 
-</details>
+## Jungle encounters
 
-<details>
-<summary>DE_Eclipse_Arena[0]/East · Japanese[1] · 126 renderers</summary>
+Eight minor camps, four buff camps and four bosses use nine original rigs. Each uses one material and one 1,024 px atlas. Minor and buff creatures share a 1,500–4,000 triangle budget. Bosses use 8,000–15,000. [Import catalog](../../client/Divine%20Eclipse/Assets/Editor/Art/Guardians.json) · [Blender source](../../art/blender/scripts/creatures.py) · [rewards](../04-pantheons-and-champions.md#jungle-encounters).
 
-| Path | X | Y | Z | At rest |
-| --- | --- | --- | --- | --- |
-| `Paving[0]/DE_Japanese_CornerL[0]` | 25.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[1]` | 25.000 | 0 | 15.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[2]` | 25.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[3]` | 25.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[4]` | 25.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Japanese_CornerR[5]` | 25.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Japanese_CornerL[6]` | 35.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[7]` | 35.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[8]` | 35.000 | 0 | 15.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[9]` | 35.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[10]` | 35.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[11]` | 35.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[12]` | 35.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Japanese_CornerR[13]` | 35.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Japanese_CornerL[14]` | 45.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[15]` | 45.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[16]` | 45.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[17]` | 45.000 | 0 | 15.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[18]` | 45.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[19]` | 45.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[20]` | 45.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[21]` | 45.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[22]` | 45.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Japanese_CornerR[23]` | 45.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Japanese_CornerL[24]` | 55.000 | 0 | 55.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[25]` | 55.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[26]` | 55.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[27]` | 55.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[28]` | 55.000 | 0 | 15.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[29]` | 55.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[30]` | 55.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[31]` | 55.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[32]` | 55.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[33]` | 55.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Japanese_Ground[34]` | 55.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Japanese_CornerR[35]` | 55.000 | 0 | -55.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[0]` | 59.500 | 0 | 55.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[1]` | 59.500 | 0 | 45.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[2]` | 59.500 | 0 | 35.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[3]` | 59.500 | 0 | 25.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[4]` | 59.500 | 0 | 15.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[5]` | 59.500 | 0 | 5.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[6]` | 59.500 | 0 | -5.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[7]` | 59.500 | 0 | -15.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[8]` | 59.500 | 0 | -25.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[9]` | 59.500 | 0 | -35.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[10]` | 59.500 | 0 | -45.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[11]` | 59.500 | 0 | -55.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[12]` | 23.920 | 0 | -23.920 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[13]` | 35.600 | 0 | -35.600 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[14]` | 42.670 | 0 | -42.670 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[15]` | 54.300 | 0 | -54.300 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[16]` | 20.000 | 0 | 0 | Shown |
-| `Boundary[1]/DE_Japanese_Gate[17]` | 20.000 | 0 | 10.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[18]` | 20.000 | 0 | 17.950 | Shown |
-| `Boundary[1]/DE_Japanese_Gate[19]` | 20.000 | 0 | -10.000 | Shown |
-| `Boundary[1]/DE_Japanese_Wall[20]` | 20.000 | 0 | -17.950 | Shown |
-| `Approaches[2]/DE_Japanese_Way[0]` | 25.000 | 0 | 0 | Shown |
-| `Approaches[2]/DE_Japanese_Way[1]` | 35.000 | 0 | 0 | Shown |
-| `Approaches[2]/DE_Japanese_Way[2]` | 45.000 | 0 | 0 | Shown |
-| `Approaches[2]/DE_Japanese_Way[3]` | 55.000 | 0 | 0 | Shown |
-| `Approaches[2]/DE_Japanese_Way[4]` | 25.000 | 0 | 10.000 | Shown |
-| `Approaches[2]/DE_Japanese_Way[5]` | 50.000 | 0.017 | 10.000 | Shown |
-| `Approaches[2]/DE_Japanese_Way[6]` | 50.000 | 0.017 | 20.000 | Shown |
-| `Approaches[2]/DE_Japanese_Way[7]` | 50.000 | 0.017 | 30.000 | Shown |
-| `Approaches[2]/DE_Japanese_Way[8]` | 35.000 | 0 | 10.000 | Shown |
-| `Approaches[2]/DE_Japanese_Way[9]` | 45.000 | 0 | 10.000 | Shown |
-| `Approaches[2]/DE_Japanese_Way[10]` | 25.000 | 0 | -10.000 | Shown |
-| `Approaches[2]/DE_Japanese_Way[11]` | 50.000 | 0.017 | -10.000 | Shown |
-| `Approaches[2]/DE_Japanese_Way[12]` | 50.000 | 0.017 | -20.000 | Shown |
-| `Approaches[2]/DE_Japanese_Way[13]` | 50.000 | 0.017 | -30.000 | Shown |
-| `Approaches[2]/DE_Japanese_Way[14]` | 35.000 | 0 | -10.000 | Shown |
-| `Approaches[2]/DE_Japanese_Way[15]` | 45.000 | 0 | -10.000 | Shown |
-| `DE_Japanese_Altar[3]` | 31.000 | 0.105 | 0 | Shown |
-| `DE_Japanese_Sanctuary[4]` | 49.000 | 0.105 | 0 | Shown |
-| `Contracts and Divine Loot[5]/DE_Japanese_Explorer[0]` | 24.300 | 0.108 | 0 | Shown |
-| `Contracts and Divine Loot[5]/DE_Eclipse_Gold10G[1]` | 32.800 | 0.108 | 10.000 | Shown |
-| `Contracts and Divine Loot[5]/DE_Eclipse_Gold10G[2]` | 41.000 | 0.108 | -10.850 | Shown |
-| `Event landmarks[6]/DE_Japanese_Fog[0]` | 35.000 | 0 | 16.000 | Shown |
-| `Event landmarks[6]/DE_Japanese_Fog[1]` | 43.000 | 0 | 32.000 | Shown |
-| `Event landmarks[6]/DE_Japanese_Fog[2]` | 35.000 | 0 | -16.000 | Shown |
-| `Event landmarks[6]/DE_Japanese_Fog[3]` | 43.000 | 0 | -32.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Terrain[0]` | 30.000 | 0 | 23.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Terrain[1]` | 39.400 | 0 | 25.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Terrain[2]` | 47.000 | 0 | 41.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Ruin[3]` | 56.000 | 0 | 28.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Ruin[4]` | 56.000 | 0 | 50.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Terrain[5]` | 39.000 | 0 | 5.130 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Bamboo[6]` | 24.000 | 0 | 18.700 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Bamboo[7]` | 30.500 | 0 | 6.200 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Pine[8]` | 35.100 | 0 | 23.500 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Bamboo[9]` | 45.100 | 0 | 23.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Grove[10]` | 55.000 | 0 | 12.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Pine[11]` | 53.600 | 0 | 38.500 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Grove[12]` | 55.400 | 0 | 46.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[13]` | 25.100 | 0 | 3.870 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[14]` | 34.890 | 0 | 6.160 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[15]` | 43.100 | 0 | 6.130 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[16]` | 39.047 | 0 | 3.960 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[17]` | 54.360 | 0 | 9.800 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[18]` | 54.520 | 0 | 17.300 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[19]` | 54.070 | 0 | 31.200 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[20]` | 27.070 | 0 | 17.900 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[21]` | 44.080 | 0 | 17.100 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Terrain[22]` | 30.000 | 0 | -23.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Terrain[23]` | 39.400 | 0 | -25.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Ruin[24]` | 47.000 | 0 | -41.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Ruin[25]` | 56.000 | 0 | -28.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Terrain[26]` | 56.000 | 0 | -50.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Terrain[27]` | 39.000 | 0 | -5.130 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Bamboo[28]` | 24.000 | 0 | -18.700 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Bamboo[29]` | 30.500 | 0 | -6.200 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Pine[30]` | 35.100 | 0 | -23.500 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Grove[31]` | 45.100 | 0 | -23.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Grove[32]` | 55.000 | 0 | -12.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Bamboo[33]` | 53.600 | 0 | -38.500 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Grove[34]` | 55.400 | 0 | -46.000 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[35]` | 25.100 | 0 | -3.870 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[36]` | 34.890 | 0 | -6.160 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[37]` | 43.100 | 0 | -6.130 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[38]` | 39.047 | 0 | -3.960 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[39]` | 54.360 | 0 | -9.800 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[40]` | 54.520 | 0 | -17.300 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[41]` | 54.070 | 0 | -31.200 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[42]` | 27.070 | 0 | -17.900 | Shown |
-| `Boundary terrain[7]/DE_Japanese_Verge[43]` | 44.080 | 0 | -17.100 | Shown |
+| Creature | Region | Use | Sites | Triangles | Source | FBX | Animator | Prefab | Material | Atlas | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Harpy | Greek | Camp | 3 | 1,740 | [DE_Harpy.blend](../../art/blender/source/DE_Harpy.blend) | [DE_Harpy_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Models/DE_Harpy_Guardian.fbx) | [DE_Harpy_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Animations/DE_Harpy_Controller.controller) | [DE_Harpy_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Prefabs/DE_Harpy_Guardian.prefab) | [DE_Harpy_Coat.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Materials/DE_Harpy_Coat.mat) | [DE_Harpy_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Textures/DE_Harpy_Atlas.png) | [Measured](../../art/evidence/Practice/Guardians/Harpy.json) |
+| Cyclops | Greek | Boss | 1 | 10,040 | [DE_Cyclops.blend](../../art/blender/source/DE_Cyclops.blend) | [DE_Cyclops_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Models/DE_Cyclops_Guardian.fbx) | [DE_Cyclops_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Animations/DE_Cyclops_Controller.controller) | [DE_Cyclops_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Prefabs/DE_Cyclops_Guardian.prefab) | [DE_Cyclops_Coat.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Materials/DE_Cyclops_Coat.mat) | [DE_Cyclops_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Textures/DE_Cyclops_Atlas.png) | [Measured](../../art/evidence/Practice/Guardians/Cyclops.json) |
+| Kappa | Japanese | Camp | 3 | 1,820 | [DE_Kappa.blend](../../art/blender/source/DE_Kappa.blend) | [DE_Kappa_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Models/DE_Kappa_Guardian.fbx) | [DE_Kappa_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Animations/DE_Kappa_Controller.controller) | [DE_Kappa_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Prefabs/DE_Kappa_Guardian.prefab) | [DE_Kappa_Coat.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Materials/DE_Kappa_Coat.mat) | [DE_Kappa_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Textures/DE_Kappa_Atlas.png) | [Measured](../../art/evidence/Practice/Guardians/Kappa.json) |
+| Oni | Japanese | Boss | 1 | 8,402 | [DE_Oni.blend](../../art/blender/source/DE_Oni.blend) | [DE_Oni_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Models/DE_Oni_Guardian.fbx) | [DE_Oni_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Animations/DE_Oni_Controller.controller) | [DE_Oni_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Prefabs/DE_Oni_Guardian.prefab) | [DE_Oni_Coat.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Materials/DE_Oni_Coat.mat) | [DE_Oni_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Textures/DE_Oni_Atlas.png) | [Measured](../../art/evidence/Practice/Guardians/Oni.json) |
+| Condor | Inca | Camp | 1 | 1,716 | [DE_Condor.blend](../../art/blender/source/DE_Condor.blend) | [DE_Condor_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Models/DE_Condor_Guardian.fbx) | [DE_Condor_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Animations/DE_Condor_Controller.controller) | [DE_Condor_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Prefabs/DE_Condor_Guardian.prefab) | [DE_Condor_Coat.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Materials/DE_Condor_Coat.mat) | [DE_Condor_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Textures/DE_Condor_Atlas.png) | [Measured](../../art/evidence/Practice/Guardians/Condor.json) |
+| Puma | Inca | Camp | 2 | 2,024 | [DE_Puma.blend](../../art/blender/source/DE_Puma.blend) | [DE_Puma_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Models/DE_Puma_Guardian.fbx) | [DE_Puma_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Animations/DE_Puma_Controller.controller) | [DE_Puma_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Prefabs/DE_Puma_Guardian.prefab) | [DE_Puma_Coat.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Materials/DE_Puma_Coat.mat) | [DE_Puma_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Textures/DE_Puma_Atlas.png) | [Measured](../../art/evidence/Practice/Guardians/Puma.json) |
+| Amaru | Inca | Boss | 1 | 8,976 | [DE_Amaru.blend](../../art/blender/source/DE_Amaru.blend) | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) | [DE_Amaru_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Animations/DE_Amaru_Controller.controller) | [DE_Amaru_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Prefabs/DE_Amaru_Guardian.prefab) | [DE_Amaru_Coat.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Materials/DE_Amaru_Coat.mat) | [DE_Amaru_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Textures/DE_Amaru_Atlas.png) | [Measured](../../art/evidence/Practice/Guardians/Amaru.json) |
+| Scarab | Egyptian | Camp | 3 | 1,558 | [DE_Scarab.blend](../../art/blender/source/DE_Scarab.blend) | [DE_Scarab_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Models/DE_Scarab_Guardian.fbx) | [DE_Scarab_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Animations/DE_Scarab_Controller.controller) | [DE_Scarab_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Prefabs/DE_Scarab_Guardian.prefab) | [DE_Scarab_Coat.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Materials/DE_Scarab_Coat.mat) | [DE_Scarab_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Textures/DE_Scarab_Atlas.png) | [Measured](../../art/evidence/Practice/Guardians/Scarab.json) |
+| Sphinx | Egyptian | Boss | 1 | 8,264 | [DE_Sphinx.blend](../../art/blender/source/DE_Sphinx.blend) | [DE_Sphinx_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Models/DE_Sphinx_Guardian.fbx) | [DE_Sphinx_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Animations/DE_Sphinx_Controller.controller) | [DE_Sphinx_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Prefabs/DE_Sphinx_Guardian.prefab) | [DE_Sphinx_Coat.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Materials/DE_Sphinx_Coat.mat) | [DE_Sphinx_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Textures/DE_Sphinx_Atlas.png) | [Measured](../../art/evidence/Practice/Guardians/Sphinx.json) |
 
-</details>
+The FBX contains the clips. Idle and Run loop. Durations below come from [49 imported clips](../../art/evidence/Practice/Guardians.csv) in seconds.
 
-<details>
-<summary>DE_Eclipse_Arena[0]/South · Inca[2] · 126 renderers</summary>
+| Creature | Bones | Idle | Run | Attack | Hit react | Death | Special |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Harpy | 9 | 2.000 | 0.700 | 0.900 | 0.433 | 1.267 | — |
+| Cyclops | 9 | 2.000 | 0.700 | 0.900 | 0.433 | 1.267 | 1.500 |
+| Kappa | 9 | 2.000 | 0.700 | 0.900 | 0.433 | 1.267 | — |
+| Oni | 9 | 2.000 | 0.700 | 0.900 | 0.433 | 1.267 | 1.500 |
+| Condor | 9 | 2.000 | 0.700 | 0.900 | 0.433 | 1.267 | — |
+| Puma | 11 | 2.000 | 0.700 | 0.900 | 0.433 | 1.267 | — |
+| Amaru | 7 | 2.000 | 0.700 | 0.900 | 0.433 | 1.267 | 1.500 |
+| Scarab | 11 | 2.000 | 0.700 | 0.900 | 0.433 | 1.267 | — |
+| Sphinx | 15 | 2.000 | 0.700 | 0.900 | 0.433 | 1.267 | 1.500 |
 
-| Path | X | Y | Z | At rest |
-| --- | --- | --- | --- | --- |
-| `Paving[0]/DE_Inca_CornerL[0]` | 25.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[1]` | 15.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[2]` | 5.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[3]` | -5.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[4]` | -15.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Inca_CornerR[5]` | -25.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Inca_CornerL[6]` | 35.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[7]` | 25.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[8]` | 15.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[9]` | 5.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[10]` | -5.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[11]` | -15.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[12]` | -25.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Inca_CornerR[13]` | -35.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Inca_CornerL[14]` | 45.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[15]` | 35.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[16]` | 25.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[17]` | 15.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[18]` | 5.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[19]` | -5.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[20]` | -15.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[21]` | -25.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[22]` | -35.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Inca_CornerR[23]` | -45.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Inca_CornerL[24]` | 55.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[25]` | 45.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[26]` | 35.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[27]` | 25.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[28]` | 15.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[29]` | 5.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[30]` | -5.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[31]` | -15.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[32]` | -25.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[33]` | -35.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Inca_Ground[34]` | -45.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Inca_CornerR[35]` | -55.000 | 0 | -55.000 | Shown |
-| `Boundary[1]/DE_Inca_Wall[0]` | 55.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[1]` | 45.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[2]` | 35.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[3]` | 25.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[4]` | 15.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[5]` | 5.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[6]` | -5.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[7]` | -15.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[8]` | -25.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[9]` | -35.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[10]` | -45.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[11]` | -55.000 | 0 | -59.500 | Shown |
-| `Boundary[1]/DE_Inca_Wall[12]` | -23.920 | 0 | -23.920 | Shown |
-| `Boundary[1]/DE_Inca_Wall[13]` | -35.600 | 0 | -35.600 | Shown |
-| `Boundary[1]/DE_Inca_Wall[14]` | -42.670 | 0 | -42.670 | Shown |
-| `Boundary[1]/DE_Inca_Wall[15]` | -54.300 | 0 | -54.300 | Shown |
-| `Boundary[1]/DE_Inca_Wall[16]` | 0 | 0 | -20.000 | Shown |
-| `Boundary[1]/DE_Inca_Gate[17]` | 10.000 | 0 | -20.000 | Shown |
-| `Boundary[1]/DE_Inca_Wall[18]` | 17.950 | 0 | -20.000 | Shown |
-| `Boundary[1]/DE_Inca_Gate[19]` | -10.000 | 0 | -20.000 | Shown |
-| `Boundary[1]/DE_Inca_Wall[20]` | -17.950 | 0 | -20.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[0]` | 0 | 0 | -25.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[1]` | 0 | 0 | -35.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[2]` | 0 | 0 | -45.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[3]` | 0 | 0 | -55.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[4]` | 10.000 | 0 | -25.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[5]` | 10.000 | 0.017 | -50.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[6]` | 20.000 | 0.017 | -50.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[7]` | 30.000 | 0.017 | -50.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[8]` | 10.000 | 0 | -35.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[9]` | 10.000 | 0 | -45.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[10]` | -10.000 | 0 | -25.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[11]` | -10.000 | 0.017 | -50.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[12]` | -20.000 | 0.017 | -50.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[13]` | -30.000 | 0.017 | -50.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[14]` | -10.000 | 0 | -35.000 | Shown |
-| `Approaches[2]/DE_Inca_Way[15]` | -10.000 | 0 | -45.000 | Shown |
-| `DE_Inca_Altar[3]` | 0 | 0.105 | -31.000 | Shown |
-| `DE_Inca_Sanctuary[4]` | 0 | 0.105 | -49.000 | Shown |
-| `Contracts and Divine Loot[5]/DE_Inca_Explorer[0]` | 0 | 0.108 | -24.300 | Shown |
-| `Contracts and Divine Loot[5]/DE_Eclipse_Gold10G[1]` | 10.000 | 0.108 | -32.800 | Shown |
-| `Contracts and Divine Loot[5]/DE_Eclipse_Gold10G[2]` | -10.850 | 0.108 | -41.000 | Shown |
-| `Event landmarks[6]/DE_Inca_Terrace[0]` | 16.000 | 0 | -36.000 | Shown |
-| `Event landmarks[6]/DE_Inca_Ramp[1]` | 16.000 | 0 | -27.000 | Shown |
-| `Event landmarks[6]/DE_Inca_Ramp[2]` | 16.000 | 0 | -45.000 | Shown |
-| `Event landmarks[6]/DE_Inca_Landslide[3]` | 16.000 | 1.520 | -36.000 | Off |
-| `Event landmarks[6]/DE_Inca_Terrace[4]` | -16.000 | 0 | -36.000 | Shown |
-| `Event landmarks[6]/DE_Inca_Ramp[5]` | -16.000 | 0 | -27.000 | Shown |
-| `Event landmarks[6]/DE_Inca_Ramp[6]` | -16.000 | 0 | -45.000 | Shown |
-| `Event landmarks[6]/DE_Inca_Landslide[7]` | -16.000 | 1.520 | -36.000 | Off |
-| `Boundary terrain[7]/DE_Inca_Terrain[0]` | 23.000 | 0 | -30.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_Terrain[1]` | 25.000 | 0 | -39.400 | Shown |
-| `Boundary terrain[7]/DE_Inca_Terrain[2]` | 41.000 | 0 | -47.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_Ruin[3]` | 28.000 | 0 | -56.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_Ruin[4]` | 50.000 | 0 | -56.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_Terrain[5]` | 5.130 | 0 | -39.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_StoneWall[6]` | 18.700 | 0 | -24.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_StoneWall[7]` | 6.200 | 0 | -30.500 | Shown |
-| `Boundary terrain[7]/DE_Inca_Grove[8]` | 23.500 | 0 | -35.100 | Shown |
-| `Boundary terrain[7]/DE_Inca_StoneWall[9]` | 23.000 | 0 | -45.100 | Shown |
-| `Boundary terrain[7]/DE_Inca_Grove[10]` | 12.000 | 0 | -55.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_Grove[11]` | 38.500 | 0 | -53.600 | Shown |
-| `Boundary terrain[7]/DE_Inca_Grove[12]` | 46.000 | 0 | -55.400 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[13]` | 3.870 | 0 | -25.100 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[14]` | 6.160 | 0 | -34.890 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[15]` | 6.130 | 0 | -43.100 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[16]` | 3.960 | 0 | -39.047 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[17]` | 9.800 | 0 | -54.360 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[18]` | 17.300 | 0 | -54.520 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[19]` | 31.200 | 0 | -54.070 | Shown |
-| `Boundary terrain[7]/DE_Inca_Terrain[20]` | -23.000 | 0 | -30.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_Terrain[21]` | -25.000 | 0 | -39.400 | Shown |
-| `Boundary terrain[7]/DE_Inca_Ruin[22]` | -41.000 | 0 | -47.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_Ruin[23]` | -28.000 | 0 | -56.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_Terrain[24]` | -50.000 | 0 | -56.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_Terrain[25]` | -5.130 | 0 | -39.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_StoneWall[26]` | -18.700 | 0 | -24.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_StoneWall[27]` | -6.200 | 0 | -30.500 | Shown |
-| `Boundary terrain[7]/DE_Inca_Grove[28]` | -23.500 | 0 | -35.100 | Shown |
-| `Boundary terrain[7]/DE_Inca_Grove[29]` | -23.000 | 0 | -45.100 | Shown |
-| `Boundary terrain[7]/DE_Inca_Grove[30]` | -12.000 | 0 | -55.000 | Shown |
-| `Boundary terrain[7]/DE_Inca_StoneWall[31]` | -38.500 | 0 | -53.600 | Shown |
-| `Boundary terrain[7]/DE_Inca_Grove[32]` | -46.000 | 0 | -55.400 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[33]` | -3.870 | 0 | -25.100 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[34]` | -6.160 | 0 | -34.890 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[35]` | -6.130 | 0 | -43.100 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[36]` | -3.960 | 0 | -39.047 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[37]` | -9.800 | 0 | -54.360 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[38]` | -17.300 | 0 | -54.520 | Shown |
-| `Boundary terrain[7]/DE_Inca_Verge[39]` | -31.200 | 0 | -54.070 | Shown |
+## Practice scripts and interface
 
-</details>
+The [scene binding](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeBindings.cs) connects the map and catalog to the practice interface. [Controls](../06-match-flow.md#playing-in-unity) · [UI checks](qa-report.md#unity-ui-review).
 
-<details>
-<summary>DE_Eclipse_Arena[0]/West · Egyptian[3] · 126 renderers</summary>
-
-| Path | X | Y | Z | At rest |
-| --- | --- | --- | --- | --- |
-| `Paving[0]/DE_Egyptian_CornerL[0]` | -25.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[1]` | -25.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[2]` | -25.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[3]` | -25.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[4]` | -25.000 | 0 | 15.000 | Shown |
-| `Paving[0]/DE_Egyptian_CornerR[5]` | -25.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Egyptian_CornerL[6]` | -35.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[7]` | -35.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[8]` | -35.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[9]` | -35.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[10]` | -35.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[11]` | -35.000 | 0 | 15.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[12]` | -35.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Egyptian_CornerR[13]` | -35.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Egyptian_CornerL[14]` | -45.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[15]` | -45.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[16]` | -45.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[17]` | -45.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[18]` | -45.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[19]` | -45.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[20]` | -45.000 | 0 | 15.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[21]` | -45.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[22]` | -45.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Egyptian_CornerR[23]` | -45.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Egyptian_CornerL[24]` | -55.000 | 0 | -55.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[25]` | -55.000 | 0 | -45.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[26]` | -55.000 | 0 | -35.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[27]` | -55.000 | 0 | -25.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[28]` | -55.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[29]` | -55.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[30]` | -55.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[31]` | -55.000 | 0 | 15.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[32]` | -55.000 | 0 | 25.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[33]` | -55.000 | 0 | 35.000 | Shown |
-| `Paving[0]/DE_Egyptian_Ground[34]` | -55.000 | 0 | 45.000 | Shown |
-| `Paving[0]/DE_Egyptian_CornerR[35]` | -55.000 | 0 | 55.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[0]` | -59.500 | 0 | -55.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[1]` | -59.500 | 0 | -45.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[2]` | -59.500 | 0 | -35.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[3]` | -59.500 | 0 | -25.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[4]` | -59.500 | 0 | -15.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[5]` | -59.500 | 0 | -5.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[6]` | -59.500 | 0 | 5.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[7]` | -59.500 | 0 | 15.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[8]` | -59.500 | 0 | 25.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[9]` | -59.500 | 0 | 35.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[10]` | -59.500 | 0 | 45.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[11]` | -59.500 | 0 | 55.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[12]` | -23.920 | 0 | 23.920 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[13]` | -35.600 | 0 | 35.600 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[14]` | -42.670 | 0 | 42.670 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[15]` | -54.300 | 0 | 54.300 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[16]` | -20.000 | 0 | 0 | Shown |
-| `Boundary[1]/DE_Egyptian_Gate[17]` | -20.000 | 0 | -10.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[18]` | -20.000 | 0 | -17.950 | Shown |
-| `Boundary[1]/DE_Egyptian_Gate[19]` | -20.000 | 0 | 10.000 | Shown |
-| `Boundary[1]/DE_Egyptian_Wall[20]` | -20.000 | 0 | 17.950 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[0]` | -25.000 | 0 | 0 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[1]` | -35.000 | 0 | 0 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[2]` | -45.000 | 0 | 0 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[3]` | -55.000 | 0 | 0 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[4]` | -25.000 | 0 | -10.000 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[5]` | -50.000 | 0.017 | -10.000 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[6]` | -50.000 | 0.017 | -20.000 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[7]` | -50.000 | 0.017 | -30.000 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[8]` | -35.000 | 0 | -10.000 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[9]` | -45.000 | 0 | -10.000 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[10]` | -25.000 | 0 | 10.000 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[11]` | -50.000 | 0.017 | 10.000 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[12]` | -50.000 | 0.017 | 20.000 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[13]` | -50.000 | 0.017 | 30.000 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[14]` | -35.000 | 0 | 10.000 | Shown |
-| `Approaches[2]/DE_Egyptian_Way[15]` | -45.000 | 0 | 10.000 | Shown |
-| `DE_Egyptian_Altar[3]` | -31.000 | 0.105 | 0 | Shown |
-| `DE_Egyptian_Sanctuary[4]` | -49.000 | 0.105 | 0 | Shown |
-| `Contracts and Divine Loot[5]/DE_Egyptian_Explorer[0]` | -24.300 | 0.108 | 0 | Shown |
-| `Contracts and Divine Loot[5]/DE_Eclipse_Gold10G[1]` | -32.800 | 0.108 | -10.000 | Shown |
-| `Contracts and Divine Loot[5]/DE_Eclipse_Gold10G[2]` | -41.000 | 0.108 | 10.850 | Shown |
-| `Event landmarks[6]/DE_Egyptian_Sandstorm[0]` | -35.000 | 0 | -16.000 | Shown |
-| `Event landmarks[6]/DE_Egyptian_Sandstorm[1]` | -43.000 | 0 | -32.000 | Shown |
-| `Event landmarks[6]/DE_Egyptian_Sandstorm[2]` | -35.000 | 0 | 16.000 | Shown |
-| `Event landmarks[6]/DE_Egyptian_Sandstorm[3]` | -43.000 | 0 | 32.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Terrain[0]` | -30.000 | 0 | -23.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Terrain[1]` | -39.400 | 0 | -25.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Terrain[2]` | -47.000 | 0 | -41.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Ruin[3]` | -56.000 | 0 | -28.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Ruin[4]` | -56.000 | 0 | -50.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Terrain[5]` | -39.000 | 0 | -5.130 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Obelisk[6]` | -24.000 | 0 | -18.700 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Grove[7]` | -30.500 | 0 | -6.200 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Grove[8]` | -35.100 | 0 | -23.500 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Obelisk[9]` | -45.100 | 0 | -23.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Grove[10]` | -55.000 | 0 | -12.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Grove[11]` | -53.600 | 0 | -38.500 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Grove[12]` | -55.400 | 0 | -46.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[13]` | -25.100 | 0 | -3.870 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[14]` | -34.890 | 0 | -6.160 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[15]` | -43.100 | 0 | -6.130 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[16]` | -39.047 | 0 | -3.960 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[17]` | -54.360 | 0 | -9.800 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[18]` | -54.520 | 0 | -17.300 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[19]` | -54.070 | 0 | -31.200 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[20]` | -27.070 | 0 | -17.900 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[21]` | -44.080 | 0 | -17.100 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Terrain[22]` | -30.000 | 0 | 23.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Terrain[23]` | -39.400 | 0 | 25.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Ruin[24]` | -47.000 | 0 | 41.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Ruin[25]` | -56.000 | 0 | 28.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Terrain[26]` | -56.000 | 0 | 50.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Terrain[27]` | -39.000 | 0 | 5.130 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Obelisk[28]` | -24.000 | 0 | 18.700 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Grove[29]` | -30.500 | 0 | 6.200 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Grove[30]` | -35.100 | 0 | 23.500 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Grove[31]` | -45.100 | 0 | 23.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Grove[32]` | -55.000 | 0 | 12.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Obelisk[33]` | -53.600 | 0 | 38.500 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Grove[34]` | -55.400 | 0 | 46.000 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[35]` | -25.100 | 0 | 3.870 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[36]` | -34.890 | 0 | 6.160 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[37]` | -43.100 | 0 | 6.130 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[38]` | -39.047 | 0 | 3.960 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[39]` | -54.360 | 0 | 9.800 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[40]` | -54.520 | 0 | 17.300 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[41]` | -54.070 | 0 | 31.200 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[42]` | -27.070 | 0 | 17.900 | Shown |
-| `Boundary terrain[7]/DE_Egyptian_Verge[43]` | -44.080 | 0 | 17.100 | Shown |
-
-</details>
-
-<details>
-<summary>DE_Eclipse_Arena[0]/Center · Eclipse[4] · 57 renderers</summary>
-
-| Path | X | Y | Z | At rest |
-| --- | --- | --- | --- | --- |
-| `Paving[0]/DE_Eclipse_Ground[0]` | -15.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[1]` | -15.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[2]` | -15.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[3]` | -15.000 | 0 | 15.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[4]` | -5.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[5]` | -5.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[6]` | -5.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[7]` | -5.000 | 0 | 15.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[8]` | 5.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[9]` | 5.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[10]` | 5.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[11]` | 5.000 | 0 | 15.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[12]` | 15.000 | 0 | -15.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[13]` | 15.000 | 0 | -5.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[14]` | 15.000 | 0 | 5.000 | Shown |
-| `Paving[0]/DE_Eclipse_Ground[15]` | 15.000 | 0 | 15.000 | Shown |
-| `DE_Eclipse_Sanctuary[1]` | 0 | 0 | 0 | Shown |
-| `DE_Eclipse_Relic[2]` | 0 | 0.232 | 0 | Shown |
-| `Contract objects[3]/DE_Eclipse_Guardian[0]` | -12.300 | 0 | -4.100 | Shown |
-| `Contract objects[3]/DE_Eclipse_LostRelic[1]` | 12.300 | 0 | 4.100 | Shown |
-| `Dropped loot example[4]/DE_Eclipse_DroppedGold[0]` | 13.000 | 0 | -5.500 | Off |
-| `Greek approach[5]/DE_Eclipse_Spire[0]` | 10.000 | 0.125 | 10.000 | Shown |
-| `Greek approach[5]/DE_Eclipse_Spire[1]` | 16.900 | 0 | 16.900 | Shown |
-| `Greek approach[5]/DE_Eclipse_Way[2]` | 0 | 0 | 13.650 | Shown |
-| `Greek approach[5]/DE_Eclipse_StartingCache[3]` | 0 | 0.108 | 12.000 | Shown |
-| `Greek approach[5]/DE_Eclipse_Way[4]` | -10.000 | 0 | 15.000 | Shown |
-| `Greek approach[5]/DE_Eclipse_Way[5]` | 10.000 | 0 | 15.000 | Shown |
-| `Greek approach[5]/DE_Eclipse_Way[6]` | 7.620 | 0.015 | 7.620 | Shown |
-| `Greek approach[5]/DE_Eclipse_Seat[7]` | 0 | 0.161 | 5.980 | Shown |
-| `Greek approach[5]/DE_Eclipse_Spawn_Greek[8]/DE_Zeus_Champion[0]` | 0 | 0.327 | 5.980 | Shown |
-| `Japanese approach[6]/DE_Eclipse_Spire[0]` | 10.000 | 0.125 | -10.000 | Shown |
-| `Japanese approach[6]/DE_Eclipse_Spire[1]` | 16.900 | 0 | -16.900 | Shown |
-| `Japanese approach[6]/DE_Eclipse_Way[2]` | 13.650 | 0 | 0 | Shown |
-| `Japanese approach[6]/DE_Eclipse_StartingCache[3]` | 12.000 | 0.108 | 0 | Shown |
-| `Japanese approach[6]/DE_Eclipse_Way[4]` | 15.000 | 0 | 10.000 | Shown |
-| `Japanese approach[6]/DE_Eclipse_Way[5]` | 15.000 | 0 | -10.000 | Shown |
-| `Japanese approach[6]/DE_Eclipse_Way[6]` | 7.620 | 0.015 | -7.620 | Shown |
-| `Japanese approach[6]/DE_Eclipse_Seat[7]` | 5.980 | 0.161 | 0 | Shown |
-| `Japanese approach[6]/DE_Eclipse_Spawn_Japanese[8]/DE_Amaterasu_Champion[0]` | 5.980 | 0.327 | 0 | Shown |
-| `Inca approach[7]/DE_Eclipse_Spire[0]` | -10.000 | 0.125 | -10.000 | Shown |
-| `Inca approach[7]/DE_Eclipse_Spire[1]` | -16.900 | 0 | -16.900 | Shown |
-| `Inca approach[7]/DE_Eclipse_Way[2]` | 0 | 0 | -13.650 | Shown |
-| `Inca approach[7]/DE_Eclipse_StartingCache[3]` | 0 | 0.108 | -12.000 | Shown |
-| `Inca approach[7]/DE_Eclipse_Way[4]` | 10.000 | 0 | -15.000 | Shown |
-| `Inca approach[7]/DE_Eclipse_Way[5]` | -10.000 | 0 | -15.000 | Shown |
-| `Inca approach[7]/DE_Eclipse_Way[6]` | -7.620 | 0.015 | -7.620 | Shown |
-| `Inca approach[7]/DE_Eclipse_Seat[7]` | 0 | 0.161 | -5.980 | Shown |
-| `Inca approach[7]/DE_Eclipse_Spawn_Inca[8]/DE_Inti_Champion[0]` | 0 | 0.327 | -5.980 | Shown |
-| `Egyptian approach[8]/DE_Eclipse_Spire[0]` | -10.000 | 0.125 | 10.000 | Shown |
-| `Egyptian approach[8]/DE_Eclipse_Spire[1]` | -16.900 | 0 | 16.900 | Shown |
-| `Egyptian approach[8]/DE_Eclipse_Way[2]` | -13.650 | 0 | 0 | Shown |
-| `Egyptian approach[8]/DE_Eclipse_StartingCache[3]` | -12.000 | 0.108 | 0 | Shown |
-| `Egyptian approach[8]/DE_Eclipse_Way[4]` | -15.000 | 0 | -10.000 | Shown |
-| `Egyptian approach[8]/DE_Eclipse_Way[5]` | -15.000 | 0 | 10.000 | Shown |
-| `Egyptian approach[8]/DE_Eclipse_Way[6]` | -7.620 | 0.015 | 7.620 | Shown |
-| `Egyptian approach[8]/DE_Eclipse_Seat[7]` | -5.980 | 0.161 | 0 | Shown |
-| `Egyptian approach[8]/DE_Eclipse_Spawn_Egyptian[8]/DE_Ra_Champion[0]` | -5.980 | 0.327 | 0 | Shown |
-
-</details>
-
-<details>
-<summary>DE_Eclipse_Visuals[4] · 45 renderers</summary>
-
-| Path | X | Y | Z | At rest |
-| --- | --- | --- | --- | --- |
-| `DE_Greek_LightningVisual[0]/Warning[0]/DE_Greek_Caution[0]` | -16.000 | 0.114 | 35.000 | Off |
-| `DE_Greek_LightningVisual[0]/Warning[0]/DE_Greek_Caution[1]` | -32.000 | 0.114 | 43.000 | Off |
-| `DE_Greek_LightningVisual[0]/Warning[0]/DE_Greek_Caution[2]` | 16.000 | 0.114 | 35.000 | Off |
-| `DE_Greek_LightningVisual[0]/Warning[0]/DE_Greek_Caution[3]` | 32.000 | 0.114 | 43.000 | Off |
-| `DE_Greek_LightningVisual[0]/Playing[1]/DE_Greek_Discharge[0]` | -16.000 | 0.114 | 35.000 | Off |
-| `DE_Greek_LightningVisual[0]/Playing[1]/DE_Greek_Fork[1]` | -16.000 | 0.128 | 35.000 | Off |
-| `DE_Greek_LightningVisual[0]/Playing[1]/DE_Greek_Discharge[2]` | -32.000 | 0.114 | 43.000 | Off |
-| `DE_Greek_LightningVisual[0]/Playing[1]/DE_Greek_Fork[3]` | -32.000 | 0.128 | 43.000 | Off |
-| `DE_Greek_LightningVisual[0]/Playing[1]/DE_Greek_Discharge[4]` | 16.000 | 0.114 | 35.000 | Off |
-| `DE_Greek_LightningVisual[0]/Playing[1]/DE_Greek_Fork[5]` | 16.000 | 0.128 | 35.000 | Off |
-| `DE_Greek_LightningVisual[0]/Playing[1]/DE_Greek_Discharge[6]` | 32.000 | 0.114 | 43.000 | Off |
-| `DE_Greek_LightningVisual[0]/Playing[1]/DE_Greek_Fork[7]` | 32.000 | 0.128 | 43.000 | Off |
-| `DE_Japanese_FogVisual[1]/Warning[0]/DE_Japanese_Caution[0]` | 35.000 | 0.114 | 16.000 | Off |
-| `DE_Japanese_FogVisual[1]/Warning[0]/DE_Japanese_Caution[1]` | 43.000 | 0.114 | 32.000 | Off |
-| `DE_Japanese_FogVisual[1]/Warning[0]/DE_Japanese_Caution[2]` | 35.000 | 0.114 | -16.000 | Off |
-| `DE_Japanese_FogVisual[1]/Warning[0]/DE_Japanese_Caution[3]` | 43.000 | 0.114 | -32.000 | Off |
-| `DE_Japanese_FogVisual[1]/Playing[1]/DE_Japanese_Mist[0]` | 35.000 | 0 | 16.000 | Off |
-| `DE_Japanese_FogVisual[1]/Playing[1]/DE_Japanese_Drift[1]` | 35.000 | 1.270 | 16.000 | Off |
-| `DE_Japanese_FogVisual[1]/Playing[1]/DE_Japanese_Mist[2]` | 43.000 | 0 | 32.000 | Off |
-| `DE_Japanese_FogVisual[1]/Playing[1]/DE_Japanese_Drift[3]` | 43.000 | 1.270 | 32.000 | Off |
-| `DE_Japanese_FogVisual[1]/Playing[1]/DE_Japanese_Mist[4]` | 35.000 | 0 | -16.000 | Off |
-| `DE_Japanese_FogVisual[1]/Playing[1]/DE_Japanese_Drift[5]` | 35.000 | 1.270 | -16.000 | Off |
-| `DE_Japanese_FogVisual[1]/Playing[1]/DE_Japanese_Mist[6]` | 43.000 | 0 | -32.000 | Off |
-| `DE_Japanese_FogVisual[1]/Playing[1]/DE_Japanese_Drift[7]` | 43.000 | 1.270 | -32.000 | Off |
-| `DE_Inca_LandslideVisual[2]/Warning[0]/DE_Inca_Caution[0]` | 16.000 | 1.597 | -36.000 | Off |
-| `DE_Inca_LandslideVisual[2]/Warning[0]/DE_Inca_Caution[1]` | -16.000 | 1.597 | -36.000 | Off |
-| `DE_Inca_LandslideVisual[2]/Playing[1]/DE_Inca_Debris[0]` | 16.000 | 1.520 | -36.000 | Off |
-| `DE_Inca_LandslideVisual[2]/Playing[1]/DE_Inca_Dust[1]` | 16.000 | 2.208 | -36.000 | Off |
-| `DE_Inca_LandslideVisual[2]/Playing[1]/DE_Inca_Debris[2]` | -16.000 | 1.520 | -36.000 | Off |
-| `DE_Inca_LandslideVisual[2]/Playing[1]/DE_Inca_Dust[3]` | -16.000 | 2.208 | -36.000 | Off |
-| `DE_Egyptian_SandstormVisual[3]/Warning[0]/DE_Egyptian_Caution[0]` | -35.000 | 0.114 | -16.000 | Off |
-| `DE_Egyptian_SandstormVisual[3]/Warning[0]/DE_Egyptian_Caution[1]` | -43.000 | 0.114 | -32.000 | Off |
-| `DE_Egyptian_SandstormVisual[3]/Warning[0]/DE_Egyptian_Caution[2]` | -35.000 | 0.114 | 16.000 | Off |
-| `DE_Egyptian_SandstormVisual[3]/Warning[0]/DE_Egyptian_Caution[3]` | -43.000 | 0.114 | 32.000 | Off |
-| `DE_Egyptian_SandstormVisual[3]/Playing[1]/DE_Egyptian_Drift[0]` | -40.000 | 2.180 | 0 | Off |
-| `DE_Egyptian_SandstormVisual[3]/Playing[1]/DE_Egyptian_Sirocco[1]` | -35.000 | 0 | -16.000 | Off |
-| `DE_Egyptian_SandstormVisual[3]/Playing[1]/DE_Egyptian_Sirocco[2]` | -43.000 | 0 | -32.000 | Off |
-| `DE_Egyptian_SandstormVisual[3]/Playing[1]/DE_Egyptian_Sirocco[3]` | -35.000 | 0 | 16.000 | Off |
-| `DE_Egyptian_SandstormVisual[3]/Playing[1]/DE_Egyptian_Sirocco[4]` | -43.000 | 0 | 32.000 | Off |
-| `DE_Greek_AltarCapture[4]/DE_Eclipse_Claim[0]` | 0 | 0.309 | 31.000 | Shown |
-| `DE_Japanese_AltarCapture[5]/DE_Eclipse_Claim[0]` | 31.000 | 0.309 | 0 | Shown |
-| `DE_Inca_AltarCapture[6]/DE_Eclipse_Claim[0]` | 0 | 0.309 | -31.000 | Shown |
-| `DE_Egyptian_AltarCapture[7]/DE_Eclipse_Claim[0]` | -31.000 | 0.309 | 0 | Shown |
-| `DE_Eclipse_RelicCapture[8]/DE_Eclipse_Claim[0]` | 0 | 0.278 | 0 | Shown |
-| `DE_Eclipse_Ring[9]/DE_Eclipse_Boundary[0]` | 0 | 0 | 0 | Off |
-
-</details>
+| Folder | Files |
+| --- | --- |
+| Scripts/Arena | [ArenaFooting.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/ArenaFooting.cs) · [ArenaMap.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/ArenaMap.cs) · [ArenaWorld.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/ArenaWorld.cs) · [ClosingPass.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/ClosingPass.cs) · [CombatTuning.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/CombatTuning.cs) · [DivineEclipse.Arena.asmdef](../../client/Divine%20Eclipse/Assets/Scripts/Arena/DivineEclipse.Arena.asmdef) · [Fighter.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/Fighter.cs) · [PracticeActions.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeActions.cs) · [PracticeBrains.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeBrains.cs) · [PracticeCatalog.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeCatalog.cs) · [PracticeRules.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeRules.cs) · [PracticeSession.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeSession.cs) · [PracticeSettings.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeSettings.cs) · [UnitySurface.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UnitySurface.cs) |
+| Scripts/Arena/UI | [Compass.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Compass.cs) · [Practice.uss](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Practice.uss) · [Practice.uxml](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Practice.uxml) · [PracticeHud.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/PracticeHud.cs) |
+| Scripts/Arena/Tests | [ArenaHudStates.cs](../../client/Divine%20Eclipse/Assets/Scripts/Arena/Tests/ArenaHudStates.cs) · [DivineEclipse.Arena.Tests.asmdef](../../client/Divine%20Eclipse/Assets/Scripts/Arena/Tests/DivineEclipse.Arena.Tests.asmdef) |
+| Scripts/Visuals | [CaptureAreaVisual.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/CaptureAreaVisual.cs) · [ChampionReleaseVisual.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/ChampionReleaseVisual.cs) · [DE_Marks.shader](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/DE_Marks.shader) · [DE_Silhouette.shader](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/DE_Silhouette.shader) · [EclipseRingVisual.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/EclipseRingVisual.cs) · [EnvironmentalEventVisual.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/EnvironmentalEventVisual.cs) · [PracticeActor.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeActor.cs) · [PracticeMarks.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeMarks.cs) · [PracticeView.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeView.cs) |
+| client/Divine Eclipse/ArenaTools | [AltarProbe.cs](../../client/Divine%20Eclipse/ArenaTools/AltarProbe.cs) · [AmbientReview.cs](../../client/Divine%20Eclipse/ArenaTools/AmbientReview.cs) · [CombatCases.cs](../../client/Divine%20Eclipse/ArenaTools/CombatCases.cs) · [EncounterRules.cs](../../client/Divine%20Eclipse/ArenaTools/EncounterRules.cs) · [Exits.cs](../../client/Divine%20Eclipse/ArenaTools/Exits.cs) · [FieldReview.cs](../../client/Divine%20Eclipse/ArenaTools/FieldReview.cs) · [Journeys.cs](../../client/Divine%20Eclipse/ArenaTools/Journeys.cs) · [LegacyMovementAudit.cs](../../client/Divine%20Eclipse/ArenaTools/LegacyMovementAudit.cs) · [LiveCasts.cs](../../client/Divine%20Eclipse/ArenaTools/LiveCasts.cs) · [Look.cs](../../client/Divine%20Eclipse/ArenaTools/Look.cs) · [Passages.cs](../../client/Divine%20Eclipse/ArenaTools/Passages.cs) · [PopulationReview.cs](../../client/Divine%20Eclipse/ArenaTools/PopulationReview.cs) · [PracticeFlow.cs](../../client/Divine%20Eclipse/ArenaTools/PracticeFlow.cs) · [Rivals.cs](../../client/Divine%20Eclipse/ArenaTools/Rivals.cs) · [RouteTrace.cs](../../client/Divine%20Eclipse/ArenaTools/RouteTrace.cs) · [RuleChecks.cs](../../client/Divine%20Eclipse/ArenaTools/RuleChecks.cs) · [Seams.cs](../../client/Divine%20Eclipse/ArenaTools/Seams.cs) · [WalkRoutes.cs](../../client/Divine%20Eclipse/ArenaTools/WalkRoutes.cs) |

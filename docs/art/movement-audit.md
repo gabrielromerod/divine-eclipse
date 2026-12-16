@@ -21,3 +21,20 @@ December 16, 2026 · Editor 6000.7.0f1 · saved 120 m arena at `5dd0f6c`. This s
 ## Replacement criteria
 
 Eliminate disconnected strips, build a connected route graph, derive terrain and traversal from one surface, and give each rigid trunk or boulder a matching collider. Keep openings at least 1.5 m wide. Verify both clear and blocked paths in Play Mode with the actual movement code and capsule. Track the south Japanese shortcut explicitly. Keep the old evidence for comparison.
+
+## Checks after rebuilding
+
+The [160 m map](../05-map-and-eclipse.md) replaces the tile network. The new world coordinates below do not scale the old positions. Positive X is east, positive Z north. The capsule tests exercise the movement code used by the player and AI.
+
+| Position or test | Finding and repair | Final check |
+| --- | --- | --- |
+| Japanese south path toward Inca, (49, −42) | The old canopy boxes blocked open-looking ground. Trunk colliders now leave the shortcut open. | [4.337 m clear, both directions](../../art/evidence/Practice/TraversalGaps.csv) |
+| Acropolis (−1, 71.26) and sun stone (8, −72) | Part of each base stood above the hillside. Level landings now support both. | [Landmarks](../../art/renders/Practice/Map/LandmarkComparison.png) · [site coordinates](../../art/evidence/Practice/Sites.csv) |
+| Kallanka (27.376, −45.136) | An AI stalled for 19.77 s against a tangent. The movement code keeps a small margin when sliding. | [Trace](../../art/evidence/Practice/KallankaBefore.csv) · [final patrols](../../art/evidence/Practice/JourneysActors.csv) |
+| Center (±0.015, 0), (0, ±0.015) | Eight [axial walks](../../art/evidence/Practice/WalkAudit.csv) stopped on a navigation seam. Check the nearest real edge when a cast returns no normal. Keep the physical sweep. | [30 crossings](../../art/evidence/Practice/CornerWalks.csv) at 5, 5.5 and 6 m/s |
+| Carved corners (±5.345, −43.515) | Eight [blocked-route walks](../../art/evidence/Practice/WalkSlideAudit.csv) discarded a turn too early. Offset the approach from the carved edge using capsule clearance. | [1,656 closed walks](../../art/evidence/Practice/WalkClosed.csv) and [1,680 restored](../../art/evidence/Practice/WalkRestored.csv) |
+| Inca stairs (±9, −27.3), (±9, −37.3), (±9, −47.3) | Tested both ends of each run and checked the nine platforms. | [Six through staircases and 7–12 open directions per platform](../../art/evidence/Practice/Exits.csv) |
+
+The [trail graph](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Eclipse_Layout.json) contains 152 segments in one connected component. Its only single-connection vertex is the temple destination at (−1, 67). Every other trail node has at least two connections. There are zero unused ends and zero trapped platforms.
+
+[3,048 approaches](../../art/evidence/Practice/TraversalSolids.csv) stopped at 762 solid colliders. [1,067 passages](../../art/evidence/Practice/TraversalGaps.csv) passed, with 1.561 m the narrowest. [392 seam samples](../../art/evidence/Practice/Seams.csv) include 309 open crossings, 67 beside solids and 16 at the perimeter. Worst height difference was 1.21 mm. These are sampled geometric checks. [Play Mode routes and visibility](qa-report.md#navigation-and-sightlines) cover the saved map.

@@ -54,7 +54,21 @@ An exact tie after all three criteria means the tied players share the position 
 
 The [practice decision](decisions/2026-12-16-arena-practice.md) lets a player choose any of the 16 champions alongside 11 AI champions by default, or three. Each pantheon has three champions or one. Everyone uses the same rules for movement, vision, XP, damage and cooldowns. Local XP lasts one session and cannot grant competitive rewards.
 
-The automatic clock switches to lethal combat at minute 5. **Skip to combat** advances the phase and Eclipse to 5:00. Positions, HP, XP, active effects, cooldowns and remaining camp timers carry over. Damage uses the phase when it lands. Defeat or the 15-minute limit offers a restart or a return to champion selection. Practice has no ticket, standings, settlement or sudden death.
+The automatic clock switches to lethal combat at minute 5. **Skip to combat** advances the phase and Eclipse to 5:00. Positions, HP, XP, active effects, cooldowns and remaining camp timers carry over. Damage uses the phase when it lands. Defeat or the 15-minute limit offers a restart or a return to champion selection. Practice has no ticket, standings, settlement or sudden death. Loot, contract props, altars and relics are visual landmarks. They cannot award XP or Gold in practice.
+
+### Playing in Unity
+
+Open [Arena_MVP](../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) and press **Play**. Select a [champion](04-pantheons-and-champions.md), choose **11** or **3** AI champions, then select **Enter arena**. Move out of the center to discover a region. Explore three different regions for 120 XP and a second ability, or fight [camps](04-pantheons-and-champions.md#jungle-encounters) along the way. The Ultimate unlocks at 450 XP.
+
+| Action | Keyboard and mouse | Touch |
+| --- | --- | --- |
+| Move relative to the camera | WASD or arrow keys | Drag the left stick |
+| Use the basic attack | Hold Space or the left mouse button over the arena | Hold the basic icon |
+| Aim H1, H2 or Ultimate | Hold Q, E or R, point at the ground and release. Right-click to cancel. | Drag the icon and release, or tap for assistance |
+| Inspect the map | Click the minimap | Tap the minimap |
+| Pause or resume | Escape or the pause and resume controls | Tap pause or resume |
+
+The closest visible rival or creature within range can be targeted by an assisted basic. Aim healing and defense at yourself or an ally during preparation. An assisted heal defaults to the caster. [Cover](05-map-and-eclipse.md#terrain-and-trails) breaks enemy locks. Leave a boss’s marked circle before the special attack lands. [Play Mode evidence](art/qa-report.md#local-practice).
 
 ---
 
