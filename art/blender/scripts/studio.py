@@ -206,3 +206,25 @@ def arena_proofs():
         p=area/(name+'.png')
         proof_grid([area/(item+'.png') for item in files],columns,p,factor)
         mark('Preview sheet · '+name,'Generated',p)
+
+def compare_atlas():
+    """Compare the fixed arena cameras with the pre-optimization captures in 0882540."""
+    source=TMP/'TwoSlot'
+    reports=[]
+    base=OUT/'Arena'
+    for path in sorted(base.rglob('*.png')):
+        name=path.relative_to(base)
+        if not (source/name).is_file() or path.stem.startswith('Paths'):continue
+        if path.parent.name=='Events' and '_' not in path.stem:continue
+        a=read(source/name)[:,:,:3]
+        b=read(path)[:,:,:3]
+        assert a.shape==b.shape,name
+        delta=np.abs(a.astype(np.int16)-b.astype(np.int16))
+        reports.append(dict(name=name.as_posix(),pixels=int(np.prod(a.shape[:2])),
+             mean=float(delta.mean()),percentile99=float(np.percentile(delta,99)),
+             maxChange=int(delta.max()),changedOver32=float((np.max(delta,axis=-1)>32).mean())))
+    assert len(reports)>=80
+    p=CHECK/'MaterialComparison.json'
+    write_json(p,dict(baseline='0882540',views=reports))
+    print('Measured',len(reports),'views. Largest mean changes',sorted(reports,key=lambda r:-r['mean'])[:3])
+    mark('Arena · Material comparison','Measured',p)

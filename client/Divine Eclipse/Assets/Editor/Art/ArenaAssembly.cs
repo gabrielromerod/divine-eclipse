@@ -40,6 +40,8 @@ namespace DivineEclipse.Art
             imp.animationType=ModelImporterAnimationType.None;
             imp.importNormals=ModelImporterNormals.Import;
             imp.isReadable=false;imp.addCollider=false;
+            foreach(var map in imp.GetExternalObjectMap())
+                if(map.Key.type==typeof(Material) && mats.All(m=>m.name!=map.Key.name))imp.RemoveRemap(map.Key);
             BindMaterials(imp,mats);
             if(AssetDatabase.WriteImportSettingsIfDirty(part.File))
                 AssetDatabase.ImportAsset(part.File,ImportAssetOptions.ForceSynchronousImport);
@@ -49,7 +51,8 @@ namespace DivineEclipse.Art
                 obj.name=part.id;
                 var mesh=obj.GetComponentInChildren<MeshFilter>();
                 var ren=mesh.GetComponent<MeshRenderer>();
-                Require(mesh.sharedMesh!=null,part.id);
+                Require(mesh.sharedMesh!=null && ren.sharedMaterials.Length==part.materials &&
+                    mesh.sharedMesh.subMeshCount==part.materials,part.id+" material groups");
                 var sub=Enumerable.Range(0,mesh.sharedMesh.subMeshCount).ToArray();
                 Require(sub.Sum(i=>(int)mesh.sharedMesh.GetIndexCount(i)/3)==part.triangles,part.id+" geometry");
                 ren.sharedMaterials=ren.sharedMaterials.Select(m=>mats.FirstOrDefault(a=>a.name==m.name)??mats[0]).ToArray();
@@ -94,6 +97,33 @@ namespace DivineEclipse.Art
         [MenuItem("Divine Eclipse/Art/Build arena modules")]
         public static void BuildKit() => ImportModules(_=>true);
         public static void BuildPickups() => ImportModules(m=>m.role=="Pickup");
+        public static void BuildPatina()
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            foreach(var group in Modules().Where(Patina).GroupBy(p=>p.realm))
+            {
+                string r=group.Key;
+                var atlas=Load<Texture2D>($"{EnvironmentRoot}/Textures/DE_{r}_Atlas.png");
+                var fused=DetailedStone(EnvironmentRoot+"/Materials",r,atlas);
+                Record(fused.name+" · Material","Generated",AssetDatabase.GetAssetPath(fused));
+                foreach(var part in group)MakeModule(part,new[]{fused});
+            }
+            AssetDatabase.SaveAssets();
+        }
+        static bool Patina(Module module)=>module.role!="Floor" && module.materials==1;
+
+        // A single linear red/alpha map shares the same cell layout as all five base atlases.
+        static Material DetailedStone(string folder,string realm,Texture2D atlas)
+        {
+            var surface=Pattern("Eclipse_Surface");
+            var id=$"DE_{realm}_Patina";
+            var source=new Material(Shader.Find("Universal Render Pipeline/Lit")){name=id};
+            source.SetTexture("_BaseMap",atlas);
+            source.SetFloat("_Smoothness",1);
+            source.SetTexture("_MetallicGlossMap",surface);
+            source.EnableKeyword("_METALLICSPECGLOSSMAP");
+            return Save(source,$"{folder}/{id}.mat");
+        }
         static void ImportModules(Func<Module,bool> keep)
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
@@ -104,14 +134,16 @@ namespace DivineEclipse.Art
                 string r=group.Key;
                 var atlas=Texture($"{EnvironmentRoot}/Textures/DE_{r}_Atlas.png");
                 var kit=Surface(matDir,r,atlas);
+                var fused=DetailedStone(matDir,r,atlas);
                 var stone=Texture($"{EnvironmentRoot}/Textures/DE_{r}_Paving.png",false,1024,true);
                 var id="DE_"+r+"_Paving";
                 var floor=new Material(Shader.Find("Universal Render Pipeline/Lit")){name=id};
                 floor.SetTexture("_BaseMap",stone);floor.SetFloat("_Smoothness",.065f);
                 floor=Save(floor,$"{matDir}/{id}.mat");
-                foreach(var mat in kit.Append(floor))
+                foreach(var mat in kit.Append(floor).Append(fused))
                     Record(mat.name+" · Material","Generated",AssetDatabase.GetAssetPath(mat));
-                foreach(var part in group) MakeModule(part,part.role=="Floor"?new[]{floor}:kit);
+                foreach(var part in group)
+                    MakeModule(part,part.role=="Floor"?new[]{floor}:Patina(part)?new[]{fused}:kit);
             }
             AssetDatabase.SaveAssets();
         }
