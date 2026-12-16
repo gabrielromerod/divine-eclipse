@@ -14,7 +14,7 @@ def build(g,quick):
     obj=m.object(f'DE_{g}_Regalia',mats,rig)
     clips,report=animate(rig,g)
     data=dict(champion=g,triangles=len(obj.data.loop_triangles),vertices=len(obj.data.vertices),materials=len(obj.data.materials),
-        maxWeights=max(len(v.groups) for v in obj.data.vertices),texture=list(bpy.data.images.get(tex.name).size),animation=report)
+        speed=speed(g),releaseFrames=releases(g) if g not in MVP else {},maxWeights=max(len(v.groups) for v in obj.data.vertices),texture=list(bpy.data.images.get(tex.name).size),animation=report)
     write_json(CHECK/f'{g}.json',data)
     if quick=='audit':
         import audit
@@ -41,6 +41,7 @@ def build(g,quick):
     studio.show(g,sc,rig,clips,quick)
 def main(argv):
     task,g,*options=argv
+    actor(g)
     if task=='release':
         for step in ('build','audit','motion'):main([step,g])
     elif task=='check':build(g,'audit')
