@@ -83,9 +83,9 @@ def generate(g):
     spec={}
     if config.exists():
         spec={(r['god'],r['slot']):r for r in json.loads(config.read_text())['items']}
-    for key in ([g] if g!='All' else [k for k in ROSTER if k not in CHAMPS]):
+    for key in ([g] if g!='All' else [k for k in ROSTER if k not in MVP]):
         realm,role=ROSTER[key]
-        if key in CHAMPS:extras(realm)
+        if key in MVP:extras(realm)
         else:field_mark(key)
         if 'Sweep' in SHAPES[key]:
             # A close-range fan cut into the floor. The near and far tips match the range.

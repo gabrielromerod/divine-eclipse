@@ -35,6 +35,12 @@ The [Unity client](../client/Divine%20Eclipse/Assets/Training/SunTrial.cs) store
 
 Editor checks covered movement, pickup, delivery, pause, timeout, restart, and Cloud Save. The standalone macOS build launched successfully. Unity verified 24 sandbox telemetry records. These checks are separate from the [MVP acceptance tests](09-mvp-scope.md#mvp-acceptance-criteria). Physical device testing remains pending.
 
+## Art integration questions
+
+- Starting resources appear around the central zone in [§5](05-map-and-eclipse.md). Their contents, number and interactions remain undefined. The neutral starting cache is a visual placeholder with no rewards.
+- Neith’s Divine Arrow uses a bow animation at the [Assassin basic range of 2.5 m](04-pantheons-and-champions.md#base-stats-by-class). No exception to the range is approved. Review individual shapes and durations in playtesting.
+- The Guardian display object is for the [Custodian contract](07-economy.md#divine-contracts). Objective selection and verification remain open. Additional champion art does not expand [MVP eligibility](09-mvp-scope.md).
+
 ## Questions raised during translation
 
 These notes flag ambiguities in the source. They do not change the design.

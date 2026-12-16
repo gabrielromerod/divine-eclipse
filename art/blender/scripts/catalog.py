@@ -16,7 +16,7 @@ PALS={
     'Japanese': ('431537','BA2943','F3958B','FFF1DA'),
     'Inca':     ('342044','763888','FFB433','76E9CA'),
     'Eclipse':  ('16182F','484665','D6A95D','E2DDFF')}
-CHAMPS={'Zeus':'Greek','Ra':'Egyptian','Amaterasu':'Japanese','Inti':'Inca'}
+MVP={'Zeus':'Greek','Ra':'Egyptian','Amaterasu':'Japanese','Inti':'Inca'}
 SLOTS=['Basic','H1','H2','Ultimate']
 CLIPS={'Idle':72,'Run':18,'BasicAttack':27,'H1':33,'H2':40,'Ultimate':56,
        'HitReact':17,'Death':50,'Victory':78,'Channel':48}
@@ -30,6 +30,15 @@ def identity(g):return IDS.get(g,g)
 ROSTER={identity(r[1]):(r[0],r[2]) for r in rows('04-pantheons-and-champions.md') if r[0] in PALS}
 NAMES={(identity(g),'Basic' if s=='Basic attack' else s):n for g,s,n,es in rows('glossary.md') if identity(g) in ROSTER}
 assert len(ROSTER)==16 and len(NAMES)==64
+CHAMPS={**MVP,**{g:r for g,(r,role) in ROSTER.items()}}
+def speed(g):return {'Tank':5.,'Assassin':6.}.get(ROSTER[g][1],5.5)
+def basic_frames(g):return {'Tank':32,'Assassin':24}.get(ROSTER[g][1],27)
+def releases(g):
+    f=basic_frames(g)
+    return {'BasicAttack':round(f*(.51 if ROSTER[g][1] in ('Tank','Assassin') else .45)),
+            'H1':17,'H2':23,'Ultimate':36}
+def actor(g):
+    if g in CHAMPS:CLIPS['BasicAttack']=basic_frames(g)
 def champ(g): return UNITY/'Characters'/CHAMPS[g]/g
 def vfx(g,s): return UNITY/'VFX'/ROSTER[g][0]/g/f'DE_VFX_{g}_{s}.prefab'
 def icon(g,s): return UNITY/'UI/AbilityIcons'/f'DE_Icon_{g}_{s}.png'

@@ -132,7 +132,7 @@ def shade(g,slot):
     out=np.dstack([back,255*clamp((.99-border)*260)])
     return np.clip(out.reshape(256,2,256,2,4).mean(axis=(1,3)),0,255).astype('uint8')
 def generate(g):
-    names=[g] if g!='All' else [key for key in ROSTER if key not in CHAMPS]
+    names=[g] if g!='All' else [key for key in ROSTER if key not in MVP]
     for key in names:
         for s in SLOTS:
             p=icon(key,s);png(p,shade(key,s))

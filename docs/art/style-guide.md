@@ -22,7 +22,26 @@ The palette is a game convention. The artists make no claim that these colors or
 - **Ra** has a falcon’s profile, a high disc, a flared collar and a tapering lower silhouette. Separate his circular crown from Inti’s stepped rays. See [the Met’s inlay of Re](https://www.metmuseum.org/art/collection/search/551336).
 - **Amaterasu** wears layered, opaque court robes. Frame her face with dark hair, an upright headdress and reflected light. A circular mirror catches the dawn. Use an invented reflective surface without sacred inscriptions. See [Japan’s account of mirrors and the cave](https://www.mlit.go.jp/tagengo-db/common/001561227.pdf).
 - **Inti** wears a sun mask, a wide stepped corona and a mantle with a woven border. The face stays calm and human in proportion. See [Inti in Andean art](https://www.worldhistory.org/Inti/).
-- Respect living traditions. Give Amaterasu, Inti and Pachamama dignified signs of light, radiance and growth. Avoid caricature, sexualization, imitated ritual text and sacred faces on walkable surfaces. Use an original sprouting form for Pachamama’s effects. Only the four MVP gods receive models.
+- Respect living traditions. Give Amaterasu, Inti and Pachamama dignified signs of light, radiance and growth. Avoid caricature, sexualization, imitated ritual text and sacred faces on walkable surfaces. Use an original sprouting form for Pachamama’s effects. Preserve the four original models. Art for the next twelve follows the [full roster decision](../decisions/2026-12-16-full-roster-art.md).
+
+## Extended silhouettes
+
+Tanks carry broad shoulder armor and a strong vertical line. Assassins carry a thinner, forward-slanted outline. Supports frame an open chest with a protective mantle or a halo. Mages concentrate the brightest material around one element. The following are original interpretations. The reference links give context for the chosen attributes.
+
+| God | Dominant attribute | Secondary read |
+| --- | --- | --- |
+| [Poseidon](https://www.theoi.com/Olympios/Poseidon.html) | Long three-pronged sea emblem | Wave crest, curling blue beard and overlapping shell pauldrons |
+| [Ares](https://www.theoi.com/Olympios/AresTreasures.html) | Vermilion crest on a close bronze helm | Lean, layered armor and a single sweeping edge |
+| [Athena](https://www.theoi.com/Gallery/T1.7.html) | Round aegis and owl-like angular brows | Ivory mantle, high swept helm and luminous spear |
+| [Horus](https://www.metmuseum.org/art/collection/search/570710) | Two-part crown over a falcon head | Wide, feathered shoulders distinguish him from Ra |
+| [Neith](https://collection.barnesfoundation.org/objects/6668/barnes-collection-object/) | Tall red crown and curved bow | Paired diagonal bands on dark linen |
+| [Anubis](https://www.metmuseum.org/art/collection/search/329798) | Upright jackal ears and a narrow muzzle | Layered collar and a balance motif |
+| [Raijin](https://digital.kenyon.edu/arthistorystudycollection/733/) | Thunder drums in a high arc | Broad plated sleeves, storm hair and mallet |
+| [Susanoo](https://www.kokugakuin.ac.jp/assets/uploads/2024/03/Kenkyukaihatsusuisinkikou_kiyouNo16.pdf#page=192) | Wind-swept hair above a single bright edge | Split storm coat, short swept shoulder plates |
+| [Tsukuyomi](https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9136) | Open silver crescent | Dark court dress and a pale lunar focus |
+| [Viracocha](https://www.worldhistory.org/image/2320/viracocha/) | Paired stepped staves | Wide stone-colored cuirass and rain inlays |
+| [Supay](https://revistamusicalchilena.uchile.cl/index.php/RMCH/article/download/18583/19638/55908#page=17) | Descending terraces on a dark mineral mask | Veins of reflected green light evoke Ukhu Pacha. Exclude Christian devil imagery. |
+| [Pachamama](https://repositorio.minedu.gob.pe/handle/20.500.12799/11368) | An unfurling plant above woven folds | Maize gold, living green, a luminous seed and a protective shawl |
 
 ## Lessons from SMITE
 
@@ -35,6 +54,6 @@ Comparing the [Zeus](https://smite.fandom.com/wiki/Zeus) and [Amaterasu](https:/
 
 ## Motion and scale
 
-Keep bodies upright and balanced over contact points. Wind up through hips and shoulders before extending a hand. Let the head and mantle settle afterwards. Compare the in-place run with travel at 5.5 m/s. Check the channel loop over repeated cycles. A death pose should settle with weight.
+Keep bodies upright and balanced over contact points. Wind up through hips and shoulders before extending a hand. Let the head and mantle settle afterwards. Compare the in-place run with travel at 5 m/s for Tanks, 6 m/s for Assassins and 5.5 m/s for Mages and Supports. Check the channel loop over repeated cycles. A death pose should settle with weight.
 
 Use [class ranges and area sizes](../04-pantheons-and-champions.md#hitboxes-and-range). Draw a line to express range and a circumference to express radius. Mark inferred shapes and timings as preview choices. Keep shields and blessings distinct from damage markers. The [map](../05-map-and-eclipse.md) sets the compass. Place the strongest neutral contrast at the relic and keep the final 3 m radius open.

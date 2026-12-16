@@ -25,6 +25,8 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the source of trut
 
 ## Decision records
 
+[Full roster art and detailed arena](decisions/2026-12-16-full-roster-art.md) extends visual production to the remaining 12 champions.
+
 [MVP art and validation](decisions/2026-12-16-mvp-art.md) describes the asset pipeline and Mac test scope.
 
 [Unity project setup](decisions/2026-12-16-unity-training.md) records the first implementation separately from the original design.

@@ -1,6 +1,6 @@
 # Art production log
 
-Local branch `art/mvp-assets` · started 2026-12-16 · [approved brief](https://chatgpt.com/space/page_516aed26b2888191a51ed0875012ce6d)
+Current branch `art/full-roster` from `art/mvp-assets` at `79eca18` · started 2026-12-16 · [approved brief](https://chatgpt.com/space/page_516aed26b2888191a51ed0875012ce6d)
 
 ## Plan
 
@@ -13,12 +13,22 @@ Local branch `art/mvp-assets` · started 2026-12-16 · [approved brief](https://
 
 The baseline includes unrelated Unity preloaded asset changes and an untracked dedicated-server settings folder. Exclude both from commits. Keep SunTrial, build scenes and all gameplay unchanged.
 
+## Full roster plan · December 16
+
+1. Baseline review complete. No unresolved art defects in the measured baseline. Preserve all four originals byte for byte. Keep physical device tests deferred.
+2. Calibrate Poseidon against Zeus. Prove 5 m/s foot contacts, Humanoid import, ten clips, four release events, effects, portrait and rendering before scaling to eleven more.
+3. Complete remaining models in pantheon batches. Verify the lineup, scale, timings, cloth clearance and each release.
+4. Bake and exercise the NavMesh before adding all objectives, set dressing, regional lighting, probes and sky. Retest blocked and open layouts.
+5. Add externally driven display components, Editor preview controls and captures. Measure the Editor scene and run clean import, training regression, macOS build and documentation checks.
+
 ## Operations outside the checkout
 
 - 2026-12-16 · Close the approved plan on its existing private Page and remove the planning prefix from the task title.
 - 2026-12-16 · Headless Blender runs may write temporary files and shader caches. Use factory startup, leave preferences unchanged and keep sources, exports and QA inside the checkout.
 - 2026-12-16 · Check Unity CLI status, then use the installed Editor for import, tests, renders and a local Mac build. Editor sessions may refresh local licensing, caches, logs and Hub history. The existing training scene can contact its configured Unity services during regression tests. Do not change service settings, install modules or publish.
 - 2026-12-16 · If Unity has the project open, use an isolated project copy under ignored build storage for batch work to avoid closing anyone’s working scene.
+
+- 2026-12-16 · Install the Unity AI Navigation code package in this project through Unity Package Manager. It may update the local package cache. Do not install samples or assets. Lighting and NavMesh bakes may update Unity’s local GI cache. Keep scene outputs in the project.
 
 ## Checklist
 
@@ -584,3 +594,219 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | qa-report | Updated | [qa-report.md](../../docs/art/qa-report.md) |
 | Pipeline | Documented | [pipeline.md](../../docs/art/pipeline.md) |
 | Style | Recorded | [style-guide.md](../../docs/art/style-guide.md) |
+| Poseidon · Source | Queued | Pending |
+| Poseidon · Model | Queued | Pending |
+| Poseidon · Atlas | Queued | Pending |
+| Poseidon · Avatar | Queued | Pending |
+| Poseidon · Controller | Queued | Pending |
+| Poseidon · Prefab | Queued | Pending |
+| Poseidon · Idle | Queued | Pending |
+| Poseidon · Run | Queued | Pending |
+| Poseidon · BasicAttack | Queued | Pending |
+| Poseidon · H1 | Queued | Pending |
+| Poseidon · H2 | Queued | Pending |
+| Poseidon · Ultimate | Queued | Pending |
+| Poseidon · HitReact | Queued | Pending |
+| Poseidon · Death | Queued | Pending |
+| Poseidon · Victory | Queued | Pending |
+| Poseidon · Channel | Queued | Pending |
+| Poseidon · Portrait | Queued | Pending |
+| Poseidon · Turntable | Queued | Pending |
+| Ares · Source | Queued | Pending |
+| Ares · Model | Queued | Pending |
+| Ares · Atlas | Queued | Pending |
+| Ares · Avatar | Queued | Pending |
+| Ares · Controller | Queued | Pending |
+| Ares · Prefab | Queued | Pending |
+| Ares · Idle | Queued | Pending |
+| Ares · Run | Queued | Pending |
+| Ares · BasicAttack | Queued | Pending |
+| Ares · H1 | Queued | Pending |
+| Ares · H2 | Queued | Pending |
+| Ares · Ultimate | Queued | Pending |
+| Ares · HitReact | Queued | Pending |
+| Ares · Death | Queued | Pending |
+| Ares · Victory | Queued | Pending |
+| Ares · Channel | Queued | Pending |
+| Ares · Portrait | Queued | Pending |
+| Ares · Turntable | Queued | Pending |
+| Athena · Source | Queued | Pending |
+| Athena · Model | Queued | Pending |
+| Athena · Atlas | Queued | Pending |
+| Athena · Avatar | Queued | Pending |
+| Athena · Controller | Queued | Pending |
+| Athena · Prefab | Queued | Pending |
+| Athena · Idle | Queued | Pending |
+| Athena · Run | Queued | Pending |
+| Athena · BasicAttack | Queued | Pending |
+| Athena · H1 | Queued | Pending |
+| Athena · H2 | Queued | Pending |
+| Athena · Ultimate | Queued | Pending |
+| Athena · HitReact | Queued | Pending |
+| Athena · Death | Queued | Pending |
+| Athena · Victory | Queued | Pending |
+| Athena · Channel | Queued | Pending |
+| Athena · Portrait | Queued | Pending |
+| Athena · Turntable | Queued | Pending |
+| Horus · Source | Queued | Pending |
+| Horus · Model | Queued | Pending |
+| Horus · Atlas | Queued | Pending |
+| Horus · Avatar | Queued | Pending |
+| Horus · Controller | Queued | Pending |
+| Horus · Prefab | Queued | Pending |
+| Horus · Idle | Queued | Pending |
+| Horus · Run | Queued | Pending |
+| Horus · BasicAttack | Queued | Pending |
+| Horus · H1 | Queued | Pending |
+| Horus · H2 | Queued | Pending |
+| Horus · Ultimate | Queued | Pending |
+| Horus · HitReact | Queued | Pending |
+| Horus · Death | Queued | Pending |
+| Horus · Victory | Queued | Pending |
+| Horus · Channel | Queued | Pending |
+| Horus · Portrait | Queued | Pending |
+| Horus · Turntable | Queued | Pending |
+| Neith · Source | Queued | Pending |
+| Neith · Model | Queued | Pending |
+| Neith · Atlas | Queued | Pending |
+| Neith · Avatar | Queued | Pending |
+| Neith · Controller | Queued | Pending |
+| Neith · Prefab | Queued | Pending |
+| Neith · Idle | Queued | Pending |
+| Neith · Run | Queued | Pending |
+| Neith · BasicAttack | Queued | Pending |
+| Neith · H1 | Queued | Pending |
+| Neith · H2 | Queued | Pending |
+| Neith · Ultimate | Queued | Pending |
+| Neith · HitReact | Queued | Pending |
+| Neith · Death | Queued | Pending |
+| Neith · Victory | Queued | Pending |
+| Neith · Channel | Queued | Pending |
+| Neith · Portrait | Queued | Pending |
+| Neith · Turntable | Queued | Pending |
+| Anubis · Source | Queued | Pending |
+| Anubis · Model | Queued | Pending |
+| Anubis · Atlas | Queued | Pending |
+| Anubis · Avatar | Queued | Pending |
+| Anubis · Controller | Queued | Pending |
+| Anubis · Prefab | Queued | Pending |
+| Anubis · Idle | Queued | Pending |
+| Anubis · Run | Queued | Pending |
+| Anubis · BasicAttack | Queued | Pending |
+| Anubis · H1 | Queued | Pending |
+| Anubis · H2 | Queued | Pending |
+| Anubis · Ultimate | Queued | Pending |
+| Anubis · HitReact | Queued | Pending |
+| Anubis · Death | Queued | Pending |
+| Anubis · Victory | Queued | Pending |
+| Anubis · Channel | Queued | Pending |
+| Anubis · Portrait | Queued | Pending |
+| Anubis · Turntable | Queued | Pending |
+| Tsukuyomi · Source | Queued | Pending |
+| Tsukuyomi · Model | Queued | Pending |
+| Tsukuyomi · Atlas | Queued | Pending |
+| Tsukuyomi · Avatar | Queued | Pending |
+| Tsukuyomi · Controller | Queued | Pending |
+| Tsukuyomi · Prefab | Queued | Pending |
+| Tsukuyomi · Idle | Queued | Pending |
+| Tsukuyomi · Run | Queued | Pending |
+| Tsukuyomi · BasicAttack | Queued | Pending |
+| Tsukuyomi · H1 | Queued | Pending |
+| Tsukuyomi · H2 | Queued | Pending |
+| Tsukuyomi · Ultimate | Queued | Pending |
+| Tsukuyomi · HitReact | Queued | Pending |
+| Tsukuyomi · Death | Queued | Pending |
+| Tsukuyomi · Victory | Queued | Pending |
+| Tsukuyomi · Channel | Queued | Pending |
+| Tsukuyomi · Portrait | Queued | Pending |
+| Tsukuyomi · Turntable | Queued | Pending |
+| Raijin · Source | Queued | Pending |
+| Raijin · Model | Queued | Pending |
+| Raijin · Atlas | Queued | Pending |
+| Raijin · Avatar | Queued | Pending |
+| Raijin · Controller | Queued | Pending |
+| Raijin · Prefab | Queued | Pending |
+| Raijin · Idle | Queued | Pending |
+| Raijin · Run | Queued | Pending |
+| Raijin · BasicAttack | Queued | Pending |
+| Raijin · H1 | Queued | Pending |
+| Raijin · H2 | Queued | Pending |
+| Raijin · Ultimate | Queued | Pending |
+| Raijin · HitReact | Queued | Pending |
+| Raijin · Death | Queued | Pending |
+| Raijin · Victory | Queued | Pending |
+| Raijin · Channel | Queued | Pending |
+| Raijin · Portrait | Queued | Pending |
+| Raijin · Turntable | Queued | Pending |
+| Susanoo · Source | Queued | Pending |
+| Susanoo · Model | Queued | Pending |
+| Susanoo · Atlas | Queued | Pending |
+| Susanoo · Avatar | Queued | Pending |
+| Susanoo · Controller | Queued | Pending |
+| Susanoo · Prefab | Queued | Pending |
+| Susanoo · Idle | Queued | Pending |
+| Susanoo · Run | Queued | Pending |
+| Susanoo · BasicAttack | Queued | Pending |
+| Susanoo · H1 | Queued | Pending |
+| Susanoo · H2 | Queued | Pending |
+| Susanoo · Ultimate | Queued | Pending |
+| Susanoo · HitReact | Queued | Pending |
+| Susanoo · Death | Queued | Pending |
+| Susanoo · Victory | Queued | Pending |
+| Susanoo · Channel | Queued | Pending |
+| Susanoo · Portrait | Queued | Pending |
+| Susanoo · Turntable | Queued | Pending |
+| Viracocha · Source | Queued | Pending |
+| Viracocha · Model | Queued | Pending |
+| Viracocha · Atlas | Queued | Pending |
+| Viracocha · Avatar | Queued | Pending |
+| Viracocha · Controller | Queued | Pending |
+| Viracocha · Prefab | Queued | Pending |
+| Viracocha · Idle | Queued | Pending |
+| Viracocha · Run | Queued | Pending |
+| Viracocha · BasicAttack | Queued | Pending |
+| Viracocha · H1 | Queued | Pending |
+| Viracocha · H2 | Queued | Pending |
+| Viracocha · Ultimate | Queued | Pending |
+| Viracocha · HitReact | Queued | Pending |
+| Viracocha · Death | Queued | Pending |
+| Viracocha · Victory | Queued | Pending |
+| Viracocha · Channel | Queued | Pending |
+| Viracocha · Portrait | Queued | Pending |
+| Viracocha · Turntable | Queued | Pending |
+| Supay · Source | Queued | Pending |
+| Supay · Model | Queued | Pending |
+| Supay · Atlas | Queued | Pending |
+| Supay · Avatar | Queued | Pending |
+| Supay · Controller | Queued | Pending |
+| Supay · Prefab | Queued | Pending |
+| Supay · Idle | Queued | Pending |
+| Supay · Run | Queued | Pending |
+| Supay · BasicAttack | Queued | Pending |
+| Supay · H1 | Queued | Pending |
+| Supay · H2 | Queued | Pending |
+| Supay · Ultimate | Queued | Pending |
+| Supay · HitReact | Queued | Pending |
+| Supay · Death | Queued | Pending |
+| Supay · Victory | Queued | Pending |
+| Supay · Channel | Queued | Pending |
+| Supay · Portrait | Queued | Pending |
+| Supay · Turntable | Queued | Pending |
+| Pachamama · Source | Queued | Pending |
+| Pachamama · Model | Queued | Pending |
+| Pachamama · Atlas | Queued | Pending |
+| Pachamama · Avatar | Queued | Pending |
+| Pachamama · Controller | Queued | Pending |
+| Pachamama · Prefab | Queued | Pending |
+| Pachamama · Idle | Queued | Pending |
+| Pachamama · Run | Queued | Pending |
+| Pachamama · BasicAttack | Queued | Pending |
+| Pachamama · H1 | Queued | Pending |
+| Pachamama · H2 | Queued | Pending |
+| Pachamama · Ultimate | Queued | Pending |
+| Pachamama · HitReact | Queued | Pending |
+| Pachamama · Death | Queued | Pending |
+| Pachamama · Victory | Queued | Pending |
+| Pachamama · Channel | Queued | Pending |
+| Pachamama · Portrait | Queued | Pending |
+| Pachamama · Turntable | Queued | Pending |
