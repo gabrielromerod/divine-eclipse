@@ -121,10 +121,10 @@ namespace DivineEclipse.Art
             return t;
         }
         public static readonly string[] Compass={"Greek","Japanese","Inca","Egyptian"};
-        static void Sector(int i)
+        static void Sector(int i,Transform board)
         {
             string r=Compass[i];
-            var root=Group(new[]{"North","East","South","West"}[i]+" · "+r);
+            var root=Group(new[]{"North","East","South","West"}[i]+" · "+r,board);
             root.localRotation=Quaternion.Euler(0,i*90,0);
             var ground=Group("Paving",root);
             for(int z=25;z<=55;z+=10)
@@ -180,9 +180,9 @@ namespace DivineEclipse.Art
                 Place(nature,r,"Grove",46*s,55.4f,17*s);
             }
         }
-        static void Center()
+        static void Center(Transform board)
         {
-            var root=Group("Center · Eclipse");
+            var root=Group("Center · Eclipse",board);
             var floor=Group("Paving",root);
             for(int x=-15;x<=15;x+=10)for(int z=-15;z<=15;z+=10)Place(floor,"Eclipse","Ground",x,z);
             Place(root,"Eclipse","Sanctuary",0,0);
@@ -200,9 +200,12 @@ namespace DivineEclipse.Art
                     if(s==1)Place(corner,"Eclipse","Way",7.62f,7.62f,45,.015f);
                 }
                 Place(corner,"Eclipse","Seat",0,5.98f,0,.161f);
-                var champ=(GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>(Prefab(Gods[Array.IndexOf(Realms,Compass[j])])),corner);
-                champ.transform.localPosition=new Vector3(0,.327f,5.98f);
-                champ.transform.localRotation=Quaternion.Euler(0,180,0);
+                var spawn=Group("DE_Eclipse_Spawn_"+Compass[j],corner);
+                spawn.localPosition=new Vector3(0,.327f,5.98f);
+                spawn.localRotation=Quaternion.Euler(0,180,0);
+                var champion=Gods[Array.IndexOf(Realms,Compass[j])];
+                var champ=(GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>(Prefab(champion)),spawn);
+                champ.transform.SetLocalPositionAndRotation(Vector3.zero,Quaternion.identity);
             }
         }
         public static Quaternion Iso=>Quaternion.Euler(40,-45,0);
@@ -242,8 +245,11 @@ namespace DivineEclipse.Art
             try
             {
                 SceneManager.SetActiveScene(scene);
-                for(int i=0;i<4;i++)Sector(i);
-                Center();LightArena();
+                var board=Group("DE_Eclipse_Arena");
+                for(int i=0;i<4;i++)Sector(i,board);
+                Center(board);
+                LightArena();
+                BakeNavigation(board);
                 Require(EditorSceneManager.SaveScene(scene,ArenaPath),"scene save");
                 Record("Arena · Scene","Assembled",ArenaPath);
             }
