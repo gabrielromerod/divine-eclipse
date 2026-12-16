@@ -34,7 +34,20 @@ namespace DivineEclipse.Art
             w.Show();
         }
         bool mobileReview;
-        bool Ready => (Application.isPlaying || mobileReview) && SceneManager.GetActiveScene().path==ArenaPath;
+        PracticeView view;
+        bool Ready
+        {
+            get
+            {
+                if((!Application.isPlaying&&!mobileReview) || SceneManager.GetActiveScene().path!=ArenaPath)return false;
+                if(!view)view=UnityEngine.Object.FindAnyObjectByType<PracticeView>();
+                return !view||!view.Running;
+            }
+        }
+        void ExposeArena()
+        {
+            if(view&&view.hud.Root!=null)view.hud.Root.visible=false;
+        }
         void Attach()
         {
             Require(Ready,"open Arena_MVP and enter Play Mode");
@@ -57,6 +70,7 @@ namespace DivineEclipse.Art
 
         void Event(int index,int phase)
         {
+            ExposeArena();
             var display=events[index];
             if(phase==0)display.Stop();
             else if(phase==1)display.ShowWarning(5);
@@ -67,6 +81,7 @@ namespace DivineEclipse.Art
 
         void CaptureArea(int area,int swatch,float progress)
         {
+            ExposeArena();
             slot=area;
             fill=progress;
             owner=swatch+1;
@@ -78,6 +93,7 @@ namespace DivineEclipse.Art
 
         void Ring(float meters,int step,bool top=true)
         {
+            ExposeArena();
             radius=meters;
             tier=step;
             boundary.SetDamageTier(step);
@@ -99,6 +115,7 @@ namespace DivineEclipse.Art
                 item.SetOwner(-1);
                 item.ResetProgress();
             }
+            if(view&&view.hud.Root!=null)view.hud.Root.visible=true;
             fill=0;owner=0;
             boundary.Hide();
             Look(Vector3.zero);
@@ -109,7 +126,7 @@ namespace DivineEclipse.Art
         {
             if(!Ready)
             {
-                EditorGUILayout.HelpBox("Open Arena_MVP and enter Play Mode. The preview only affects the running scene.",MessageType.Info);
+                EditorGUILayout.HelpBox("Open Arena_MVP in Play Mode and stay on champion selection. Leave an active practice session before previewing events.",MessageType.Info);
                 return;
             }
             if(!cam || !boundary)Attach();

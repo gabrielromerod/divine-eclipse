@@ -1,0 +1,265 @@
+using System;
+using DivineEclipse.Arena;
+using DivineEclipse.Arena.UI;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace DivineEclipse.Visuals
+{
+    [DisallowMultipleComponent]
+    public sealed class PracticeView : MonoBehaviour
+    {
+        public ArenaWorld world;
+        public PracticeHud hud;
+        public Camera lens;
+        public EnvironmentalEventVisual[] weather;
+        public EclipseRingVisual boundary;
+        public CaptureAreaVisual[] objectives;
+        public PracticeSession Session { get; private set; }
+        public bool Running=>Session!=null;
+        public bool Paused { get; private set; }
+
+        readonly Weather[] shown=new Weather[4];
+        readonly string[] blessings={"Strength","Healing","Vitality","Resistance"};
+        PracticeActor[] actors;
+        PracticeMarks marks;
+        Transform stage,focus;
+        float accrued,nextHud,zoom;
+        bool mouseBasic,attackTap,ended;
+        int aimKey=-1;
+        GroundPoint aim;
+        int selectedSlot=-1;
+        const float Distance=29.56f;
+        static readonly Quaternion View=Quaternion.Euler(40,-45,0);
+
+        void Awake()
+        {
+            focus=lens.transform.Find("Ground focus");
+            hud.Enter+=Begin;
+            hud.Skip+=Skip;
+            hud.Pause+=Pause;
+            hud.Resume+=Resume;
+            hud.Exit+=Choose;
+            hud.ActionReleased+=ReleaseTouch;
+        }
+        void OnDestroy()
+        {
+            if(hud)
+            {
+                hud.Enter-=Begin;
+                hud.Skip-=Skip;
+                hud.Pause-=Pause;
+                hud.Resume-=Resume;
+                hud.Exit-=Choose;
+                hud.ActionReleased-=ReleaseTouch;
+            }
+            if(Session!=null)Session.OnNotice-=Notice;
+        }
+        void ResetStage()
+        {
+            if(Session!=null)Session.OnNotice-=Notice;
+            if(stage){stage.gameObject.SetActive(false);Destroy(stage.gameObject);}
+            Session=null;actors=null;marks=null;
+            aimKey=selectedSlot=-1;
+            mouseBasic=attackTap=ended=Paused=false;
+            accrued=nextHud=0;zoom=9.2f;
+            boundary.Hide();
+            for(int i=0;i<weather.Length;i++){weather[i].Stop();shown[i]=Weather.Quiet;}
+            foreach(var v in objectives){v.SetOwner(-1);v.ResetProgress();}
+        }
+        public void Begin(string champion,int rivals)
+        {
+            ResetStage();
+            var config=hud.catalog.settings;
+            Session=new PracticeSession(world.Map,new UnitySurface(),config.climate,config.progression,
+                config.combat,champion,rivals);
+            Session.OnNotice+=Notice;
+            stage=new GameObject("Local practice").transform;
+            stage.SetParent(transform,false);
+            actors=new PracticeActor[Session.Units.Length];
+            for(int i=0;i<actors.Length;i++)
+                actors[i]=new PracticeActor(Session.Units[i],hud.catalog,stage);
+            marks=new PracticeMarks(hud.catalog,stage);
+            hud.Select(champion);hud.Population(rivals);hud.Show(Session);
+            Present(0,true);
+            hud.Toast("Explore regions and clear camps for XP",3.25f);
+        }
+        public void Choose()
+        {
+            ResetStage();hud.Show(null);
+            lens.orthographicSize=11.2f;
+            lens.transform.SetPositionAndRotation(View*Vector3.back*Distance,View);
+            if(focus)focus.position=Vector3.zero;
+        }
+        public void Skip()
+        {
+            if(!Running||Session.Finished||Paused||Session.Clock.Combat)return;
+            Session.Skip();
+            hud.Toast("Combat begins   ·   Alliances have ended");
+            WeatherDisplay();hud.Refresh();
+        }
+        void Pause()=>SetPause(true);
+        void Resume()=>SetPause(false);
+        public void SetPause(bool value)
+        {
+            if(!Running || Session.Finished || Paused==value)return;
+            Paused=value;
+            aimKey=selectedSlot=-1;mouseBasic=attackTap=false;
+            foreach(var actor in actors)actor.Freeze(value);
+            marks.Freeze(value);hud.Show(Session,value);
+        }
+        void OnApplicationFocus(bool gained)
+        {
+            if(!gained && hud)
+            {
+                aimKey=selectedSlot=-1;mouseBasic=attackTap=false;
+                hud.CancelGestures();
+            }
+        }
+        void Notice(Notice n)
+        {
+            actors[n.subject].Cue(n,Session.Clock.Now);
+            marks.Cue(Session,n);
+            if(n.subject==0)
+            {
+                if(n.kind==Signal.Level)hud.Toast("Level "+(int)n.amount+
+                    (n.amount==2?"   ·   Second ability unlocked":n.amount==4?"   ·   Ultimate unlocked":"   ·   HP, damage and healing increased"));
+                if(n.kind==Signal.Experience)hud.Toast("+"+(int)n.amount+" XP",1.5f);
+                if(n.kind==Signal.Blessing)hud.Toast(blessings[n.slot]+" blessing   ·   "+(int)n.amount+"s");
+                if(n.kind==Signal.Buff)hud.Toast("Cooldowns reduced   ·   "+(int)n.amount+"s");
+            }
+            if(n.kind==Signal.Warning && n.other==0)
+                hud.Toast(Session.Units[n.subject].Name+"   ·   Dodge the marked area",1.15f);
+        }
+        void WeatherDisplay()
+        {
+            var clock=Session.Clock;
+            for(int i=0;i<4;i++)
+            {
+                var now=clock.Event(i);
+                if(shown[i]==now)continue;
+                if(now==Weather.Warning)weather[i].ShowWarning(Session.Climate.warning);
+                else if(now==Weather.Active)weather[i].Play(clock.EventDuration(i));
+                else weather[i].Stop();
+                shown[i]=now;
+            }
+            if(!clock.Combat)return;
+            boundary.SetRadius(clock.Radius);
+            if(boundary.DamageTier!=clock.Tier)boundary.SetDamageTier(clock.Tier);
+        }
+        public static GroundPoint Direction(Vector2 input)
+            =>new GroundPoint((input.x-input.y)*.70710678f,(input.x+input.y)*.70710678f);
+        public bool GroundUnder(Vector2 pixel,out GroundPoint point)
+        {
+            var ray=lens.ScreenPointToRay(pixel);
+            if(Physics.Raycast(ray,out var hit,lens.farClipPlane,ArenaFooting.FloorMask,QueryTriggerInteraction.Ignore))
+            {
+                point=ArenaFooting.Flat(hit.point);
+                return true;
+            }
+            point=default;return false;
+        }
+        GroundPoint TouchTarget(int slot,Vector2 motion)
+        {
+            var p=Session.Player;
+            float range=Session.Reach(p,slot);
+            if(motion.sqrMagnitude>.01f)return p.position+Direction(motion)*range;
+            if(p.Kit.actions[slot].shape==Arena.Shape.Aid)return p.position;
+            return Session.Assisted(p,range)?.position??p.position;
+        }
+        void ReleaseTouch(int slot,Vector2 motion)
+        {
+            if(!hud.Active)return;
+            if(slot==0){attackTap=true;return;}
+            Request(slot,TouchTarget(slot,motion),motion.sqrMagnitude<=.01f);
+        }
+        void Request(int slot,GroundPoint target,bool assist)
+        {
+            var p=Session.Player;
+            if(Session.Cast(p,slot,target,assist)){hud.Refresh();return;}
+            if(!p.Xp.Unlocked(slot))hud.Toast("Unlock at "+Session.Awards.thresholds[slot==2?1:3]+" XP",1.1f);
+            else if(p.Ready(slot))hud.Toast(Session.Clock.Now<p.rootEnd?"Rooted":"Aim at clear ground",1);
+        }
+        GroundPoint Controls(Keyboard keyboard)
+        {
+            Vector2 input=hud.Stick;
+            if(keyboard!=null)
+            {
+                if(keyboard.aKey.isPressed||keyboard.leftArrowKey.isPressed)input.x-=1;
+                if(keyboard.dKey.isPressed||keyboard.rightArrowKey.isPressed)input.x+=1;
+                if(keyboard.wKey.isPressed||keyboard.upArrowKey.isPressed)input.y+=1;
+                if(keyboard.sKey.isPressed||keyboard.downArrowKey.isPressed)input.y-=1;
+                if(keyboard.spaceKey.wasPressedThisFrame)attackTap=true;
+                if(keyboard.qKey.wasPressedThisFrame)aimKey=1;
+                if(keyboard.eKey.wasPressedThisFrame)aimKey=2;
+                if(keyboard.rKey.wasPressedThisFrame)aimKey=3;
+            }
+            var mouse=Mouse.current;
+            Vector2 pixel=mouse==null?Vector2.zero:mouse.position.ReadValue();
+            if(mouse!=null)
+            {
+                if(!mouse.leftButton.isPressed)mouseBasic=false;
+                if(mouse.leftButton.wasPressedThisFrame && !hud.OverControl(pixel))mouseBasic=attackTap=true;
+                if(mouse.rightButton.wasPressedThisFrame && aimKey>0){aimKey=-1;hud.Hint(-1);}
+            }
+            selectedSlot=hud.Aiming;
+            if(selectedSlot>0)aim=TouchTarget(selectedSlot,hud.Drag);
+            if(aimKey>0)
+            {
+                selectedSlot=aimKey;
+                hud.Hint(aimKey);
+                bool assist=mouse==null || hud.OverControl(pixel) || !GroundUnder(pixel,out aim);
+                if(assist)aim=TouchTarget(aimKey,default);
+                var key=keyboard==null?null:aimKey==1?keyboard.qKey:aimKey==2?keyboard.eKey:keyboard.rKey;
+                if(key==null || !key.isPressed)
+                {
+                    Request(aimKey,aim,assist);aimKey=selectedSlot=-1;hud.Hint(-1);
+                }
+            }
+            return Direction(Vector2.ClampMagnitude(input,1));
+        }
+        void Update()
+        {
+            var keys=Keyboard.current;
+            if(!Running)
+            {
+                if(hud.Root!=null && hud.Root.visible && keys!=null && keys.enterKey.wasPressedThisFrame)hud.Confirm();
+                return;
+            }
+            if(!Session.Finished && keys!=null && keys.escapeKey.wasPressedThisFrame)SetPause(!Paused);
+            if(Paused || ended)return;
+            var movement=Controls(keys);
+            bool held=mouseBasic || hud.Attacking || keys!=null && keys.spaceKey.isPressed;
+            accrued+=Time.deltaTime;
+            float step=Session.Clock.Step;
+            while(accrued>=step && !Session.Finished)
+            {
+                Session.Tick(movement,held||attackTap);
+                attackTap=false;
+                accrued-=step;
+            }
+            Present(Time.deltaTime,false,held);
+            if(Session.Finished)
+            {
+                ended=true;
+                hud.Show(Session);
+            }
+        }
+        void Present(float dt,bool snap,bool attacking=false)
+        {
+            WeatherDisplay();
+            foreach(var actor in actors)actor.Sync(Session,dt,snap);
+            var at=actors[0].Body.position+Vector3.up*.83f;
+            float size=Session.Player.ground.high?11.7f:9.2f;
+            zoom=Mathf.Lerp(zoom,size,snap?1:1-Mathf.Exp(-5*dt));
+            lens.orthographicSize=zoom;
+            lens.transform.SetPositionAndRotation(at-View*Vector3.forward*Distance,View);
+            if(focus)focus.position=at;
+            foreach(var actor in actors)actor.DrawTag(Session,lens,hud.Tags);
+            marks.Draw(Session,selectedSlot,aim,attacking);
+            nextHud-=dt;
+            if(nextHud<=0){hud.Refresh();nextHud=.08f;}
+        }
+    }
+}
