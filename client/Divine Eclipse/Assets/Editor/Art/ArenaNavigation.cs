@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 using Unity.AI.Navigation;
+using DivineEclipse.Visuals;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -15,7 +16,7 @@ namespace DivineEclipse.Art
     public static partial class ArtPipeline
     {
         const string BakedRoutes=EnvironmentRoot+"/Navigation/DE_Eclipse_Walkable.asset";
-        static T[] InScene<T>(Scene scene) where T:Component =>
+        internal static T[] InScene<T>(Scene scene) where T:Component =>
             scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<T>(true)).ToArray();
 
         static void BakeNavigation(Transform board)
@@ -215,8 +216,9 @@ namespace DivineEclipse.Art
         {
             var s=SceneManager.GetActiveScene();
             Require(Application.isPlaying && s.path==ArenaPath,"run the arena in Play mode");
-            foreach(var slide in InScene<NavMeshObstacle>(s))
-                slide.gameObject.SetActive(closed);
+            var collapse=InScene<EnvironmentalEventVisual>(s).Single(v=>v.name=="DE_Inca_LandslideVisual");
+            if(closed)collapse.Play(15);
+            else collapse.Stop();
             return "Requested landslides "+closed;
         }
     }

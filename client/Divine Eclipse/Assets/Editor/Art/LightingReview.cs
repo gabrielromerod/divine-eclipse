@@ -71,13 +71,13 @@ namespace DivineEclipse.Art
             return report;
         }
 
-        static Color32[] Pixels(Camera cam,int width=512,int height=288)
+        internal static Color32[] Pixels(Camera cam,int width=512,int height=288)
         {
             var tex=Read(cam,width,height);
             try{return tex.GetPixels32();}
             finally{Object.DestroyImmediate(tex);}
         }
-        static float ImageDelta(Color32[] a,Color32[] b)
+        internal static float ImageDelta(Color32[] a,Color32[] b)
         {
             Require(a.Length==b.Length,"image sizes");
             long delta=0;

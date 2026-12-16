@@ -191,3 +191,18 @@ def lineup(names,slug):
         page=OUT/'Roster/ByPantheon.png'
         png(page,np.vstack(np.hsplit(flat,4)))
         mark('Lineup · By pantheon','Rendered',page)
+
+def arena_proofs():
+    evidence=json.loads((CHECK/'EventPreviews.json').read_text())
+    area=OUT/'Arena/Events'
+    regions=[d['region'] for d in evidence['weather']]
+    radii=[int(d['requested']) for d in evidence['rings']]
+    for name,files,columns,factor in [
+        ('Weather',[f'{realm}_{phase}' for realm in regions for phase in ('Warning','Play','Motion','Stop')],4,4),
+        ('Dials',[f'{realm}_Claim_{state}' for realm in [*regions,'Eclipse'] for state in ('000','050','100')],3,4),
+        ('Radii',[f'Radius_{r}m' for r in radii],3,4),
+        ('Edge',[f'Edge_{r}m' for r in radii],3,4),
+        ('Landmarks',[f'{realm}_Coverage' for realm in regions],2,3)]:
+        p=area/(name+'.png')
+        proof_grid([area/(item+'.png') for item in files],columns,p,factor)
+        mark('Preview sheet · '+name,'Generated',p)

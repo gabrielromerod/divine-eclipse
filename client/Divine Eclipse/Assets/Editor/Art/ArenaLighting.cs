@@ -246,7 +246,7 @@ namespace DivineEclipse.Art
             focus.localPosition=Vector3.forward*29.56f;
             urp.volumeTrigger=focus;
         }
-        static void Focus(Camera cam,Vector3 at)
+        internal static void Focus(Camera cam,Vector3 at)
         {
             var data=cam.GetComponent<UniversalAdditionalCameraData>();
             if(data && data.volumeTrigger)data.volumeTrigger.position=at;

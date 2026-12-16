@@ -4,6 +4,7 @@ using System.IO;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using DivineEclipse.Visuals;
 using Object=UnityEngine.Object;
 
 namespace DivineEclipse.Art
@@ -24,9 +25,12 @@ namespace DivineEclipse.Art
         static void InspectSightlines(Camera cam,Dictionary<GameObject,Module> layout)
         {
             var targets=layout.Where(p=>p.Key.activeInHierarchy && (p.Value.role=="Pickup" || p.Value.role=="Relic")).ToArray();
-            var renderers=InScene<Renderer>(cam.gameObject.scene).Where(r=>r is MeshRenderer || r is SkinnedMeshRenderer)
+            // Do not replace transparent indicator quads with solid black occluders.
+            var renderers=InScene<Renderer>(cam.gameObject.scene).Where(r=>r.transform.root.name!=Displays &&
+                (r is MeshRenderer || r is SkinnedMeshRenderer))
                 .ToDictionary(r=>r,r=>(original:r.sharedMaterials,layer:r.gameObject.layer));
             var report=new SightReport();
+            var circles=new SightReport();
             var unlit=Shader.Find("Universal Render Pipeline/Unlit");
             var bright=new Material(unlit){color=Color.white};
             var dark=new Material(unlit){color=Color.black};
@@ -35,11 +39,11 @@ namespace DivineEclipse.Art
             var bg=cam.backgroundColor;
             var additional=cam.GetComponent<UniversalAdditionalCameraData>();
             bool post=additional && additional.renderPostProcessing;
-            int Count(int layerMask)
+            int Count(int layerMask,bool ring=false)
             {
                 cam.cullingMask=layerMask;
                 var tex=Read(cam,256,256);
-                int pixels=tex.GetPixels32().Count(c=>c.r>189 && c.g>189 && c.b>189);
+                int pixels=tex.GetPixels32().Count(c=>ring?c.r>165 && c.g>94:c.r>189 && c.g>189 && c.b>189);
                 Object.DestroyImmediate(tex);
                 return pixels;
             }
@@ -68,6 +72,27 @@ namespace DivineEclipse.Art
                         reference=baseline,visible=actual,fraction=actual/(float)baseline});
                     r.gameObject.layer=0;r.sharedMaterials=old;
                 }
+                foreach(var display in InScene<CaptureAreaVisual>(cam.gameObject.scene))
+                {
+                    var dial=display.GetComponentInChildren<MeshRenderer>();
+                    cam.orthographicSize=dial.transform.lossyScale.x*1.15f;
+                    cam.transform.SetPositionAndRotation(dial.bounds.center-Iso*Vector3.forward*29.56f,Iso);
+                    var layer=dial.gameObject.layer;
+                    try
+                    {
+                        dial.gameObject.layer=Review.Layer;
+                        display.SetProgress(1);
+                        int baseline=Count(1<<Review.Layer,true),actual=Count(~0,true);
+                        Require(baseline>500,"empty ring test "+display.name);
+                        circles.items.Add(new Silhouette{id=display.name,position=display.transform.position,
+                            reference=baseline,visible=actual,fraction=actual/(float)baseline});
+                    }
+                    finally
+                    {
+                        display.ResetProgress();
+                        dial.gameObject.layer=layer;
+                    }
+                }
             }
             finally
             {
@@ -87,6 +112,13 @@ namespace DivineEclipse.Art
             var least=report.items.OrderBy(x=>x.fraction).First();
             Require(least.fraction>.94f,$"sightline {least.id} at {least.position} · {least.fraction:P1}");
             Record("Arena · Pickup visibility","Compared 19 silhouettes",path);
+            if(circles.items.Count>0)
+            {
+                const string rings="art/evidence/CaptureSightlines.json";
+                File.WriteAllText(Output(rings),JsonUtility.ToJson(circles,true)+"\n");
+                Require(circles.items.Count==5 && circles.items.All(c=>c.fraction>.94f),"capture ring visibility");
+                Record("Arena · Capture visibility","Compared five capture indicators",rings);
+            }
         }
     }
 }
