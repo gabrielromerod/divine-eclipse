@@ -108,29 +108,29 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Zeus · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Greek/Zeus/Ultimate_Warning.png) |
 | Zeus · Ultimate · Icon | Sprite 256 px | [DE_Icon_Zeus_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_Ultimate.png) |
 | Poseidon · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Poseidon/Basic_Warning.png) |
-| Poseidon · Basic · Icon | Queued | Pending |
+| Poseidon · Basic · Icon | Sprite 256 px | [DE_Icon_Poseidon_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Poseidon_Basic.png) |
 | Poseidon · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Poseidon/H1_Warning.png) |
-| Poseidon · H1 · Icon | Queued | Pending |
+| Poseidon · H1 · Icon | Sprite 256 px | [DE_Icon_Poseidon_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Poseidon_H1.png) |
 | Poseidon · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Greek/Poseidon/H2_Warning.png) |
-| Poseidon · H2 · Icon | Queued | Pending |
+| Poseidon · H2 · Icon | Sprite 256 px | [DE_Icon_Poseidon_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Poseidon_H2.png) |
 | Poseidon · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Greek/Poseidon/Ultimate_Warning.png) |
-| Poseidon · Ultimate · Icon | Queued | Pending |
+| Poseidon · Ultimate · Icon | Sprite 256 px | [DE_Icon_Poseidon_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Poseidon_Ultimate.png) |
 | Ares · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Ares/Basic_Warning.png) |
-| Ares · Basic · Icon | Queued | Pending |
+| Ares · Basic · Icon | Sprite 256 px | [DE_Icon_Ares_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ares_Basic.png) |
 | Ares · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Ares/H1_Warning.png) |
-| Ares · H1 · Icon | Queued | Pending |
+| Ares · H1 · Icon | Sprite 256 px | [DE_Icon_Ares_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ares_H1.png) |
 | Ares · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Greek/Ares/H2_Warning.png) |
-| Ares · H2 · Icon | Queued | Pending |
+| Ares · H2 · Icon | Sprite 256 px | [DE_Icon_Ares_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ares_H2.png) |
 | Ares · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Greek/Ares/Ultimate_Warning.png) |
-| Ares · Ultimate · Icon | Queued | Pending |
+| Ares · Ultimate · Icon | Sprite 256 px | [DE_Icon_Ares_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ares_Ultimate.png) |
 | Athena · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Athena/Basic_Warning.png) |
-| Athena · Basic · Icon | Queued | Pending |
+| Athena · Basic · Icon | Sprite 256 px | [DE_Icon_Athena_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Athena_Basic.png) |
 | Athena · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Athena/H1_Warning.png) |
-| Athena · H1 · Icon | Queued | Pending |
+| Athena · H1 · Icon | Sprite 256 px | [DE_Icon_Athena_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Athena_H1.png) |
 | Athena · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Greek/Athena/H2_Warning.png) |
-| Athena · H2 · Icon | Queued | Pending |
+| Athena · H2 · Icon | Sprite 256 px | [DE_Icon_Athena_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Athena_H2.png) |
 | Athena · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Greek/Athena/Ultimate_Warning.png) |
-| Athena · Ultimate · Icon | Queued | Pending |
+| Athena · Ultimate · Icon | Sprite 256 px | [DE_Icon_Athena_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Athena_Ultimate.png) |
 | Ra · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Egyptian/Ra/Basic_Warning.png) |
 | Ra · Basic · Icon | Sprite 256 px | [DE_Icon_Ra_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ra_Basic.png) |
 | Ra · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Egyptian/Ra/H1_Warning.png) |
@@ -140,53 +140,53 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Ra · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Egyptian/Ra/Ultimate_Warning.png) |
 | Ra · Ultimate · Icon | Sprite 256 px | [DE_Icon_Ra_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ra_Ultimate.png) |
 | Horus · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Egyptian/Horus/Basic_Warning.png) |
-| Horus · Basic · Icon | Queued | Pending |
+| Horus · Basic · Icon | Sprite 256 px | [DE_Icon_Horus_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Horus_Basic.png) |
 | Horus · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Egyptian/Horus/H1_Warning.png) |
-| Horus · H1 · Icon | Queued | Pending |
+| Horus · H1 · Icon | Sprite 256 px | [DE_Icon_Horus_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Horus_H1.png) |
 | Horus · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Egyptian/Horus/H2_Warning.png) |
-| Horus · H2 · Icon | Queued | Pending |
+| Horus · H2 · Icon | Sprite 256 px | [DE_Icon_Horus_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Horus_H2.png) |
 | Horus · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Egyptian/Horus/Ultimate_Warning.png) |
-| Horus · Ultimate · Icon | Queued | Pending |
+| Horus · Ultimate · Icon | Sprite 256 px | [DE_Icon_Horus_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Horus_Ultimate.png) |
 | Neith · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Egyptian/Neith/Basic_Warning.png) |
-| Neith · Basic · Icon | Queued | Pending |
+| Neith · Basic · Icon | Sprite 256 px | [DE_Icon_Neith_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Neith_Basic.png) |
 | Neith · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Egyptian/Neith/H1_Warning.png) |
-| Neith · H1 · Icon | Queued | Pending |
+| Neith · H1 · Icon | Sprite 256 px | [DE_Icon_Neith_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Neith_H1.png) |
 | Neith · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Egyptian/Neith/H2_Warning.png) |
-| Neith · H2 · Icon | Queued | Pending |
+| Neith · H2 · Icon | Sprite 256 px | [DE_Icon_Neith_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Neith_H2.png) |
 | Neith · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Egyptian/Neith/Ultimate_Warning.png) |
-| Neith · Ultimate · Icon | Queued | Pending |
+| Neith · Ultimate · Icon | Sprite 256 px | [DE_Icon_Neith_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Neith_Ultimate.png) |
 | Anubis · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Egyptian/Anubis/Basic_Warning.png) |
-| Anubis · Basic · Icon | Queued | Pending |
+| Anubis · Basic · Icon | Sprite 256 px | [DE_Icon_Anubis_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Anubis_Basic.png) |
 | Anubis · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Egyptian/Anubis/H1_Warning.png) |
-| Anubis · H1 · Icon | Queued | Pending |
+| Anubis · H1 · Icon | Sprite 256 px | [DE_Icon_Anubis_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Anubis_H1.png) |
 | Anubis · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Egyptian/Anubis/H2_Warning.png) |
-| Anubis · H2 · Icon | Queued | Pending |
+| Anubis · H2 · Icon | Sprite 256 px | [DE_Icon_Anubis_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Anubis_H2.png) |
 | Anubis · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Egyptian/Anubis/Ultimate_Warning.png) |
-| Anubis · Ultimate · Icon | Queued | Pending |
+| Anubis · Ultimate · Icon | Sprite 256 px | [DE_Icon_Anubis_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Anubis_Ultimate.png) |
 | Tsukuyomi · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Japanese/Tsukuyomi/Basic_Warning.png) |
-| Tsukuyomi · Basic · Icon | Queued | Pending |
+| Tsukuyomi · Basic · Icon | Sprite 256 px | [DE_Icon_Tsukuyomi_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Tsukuyomi_Basic.png) |
 | Tsukuyomi · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Japanese/Tsukuyomi/H1_Warning.png) |
-| Tsukuyomi · H1 · Icon | Queued | Pending |
+| Tsukuyomi · H1 · Icon | Sprite 256 px | [DE_Icon_Tsukuyomi_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Tsukuyomi_H1.png) |
 | Tsukuyomi · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Japanese/Tsukuyomi/H2_Warning.png) |
-| Tsukuyomi · H2 · Icon | Queued | Pending |
+| Tsukuyomi · H2 · Icon | Sprite 256 px | [DE_Icon_Tsukuyomi_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Tsukuyomi_H2.png) |
 | Tsukuyomi · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Japanese/Tsukuyomi/Ultimate_Warning.png) |
-| Tsukuyomi · Ultimate · Icon | Queued | Pending |
+| Tsukuyomi · Ultimate · Icon | Sprite 256 px | [DE_Icon_Tsukuyomi_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Tsukuyomi_Ultimate.png) |
 | Raijin · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Japanese/Raijin/Basic_Warning.png) |
-| Raijin · Basic · Icon | Queued | Pending |
+| Raijin · Basic · Icon | Sprite 256 px | [DE_Icon_Raijin_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Raijin_Basic.png) |
 | Raijin · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Japanese/Raijin/H1_Warning.png) |
-| Raijin · H1 · Icon | Queued | Pending |
+| Raijin · H1 · Icon | Sprite 256 px | [DE_Icon_Raijin_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Raijin_H1.png) |
 | Raijin · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Japanese/Raijin/H2_Warning.png) |
-| Raijin · H2 · Icon | Queued | Pending |
+| Raijin · H2 · Icon | Sprite 256 px | [DE_Icon_Raijin_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Raijin_H2.png) |
 | Raijin · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Japanese/Raijin/Ultimate_Warning.png) |
-| Raijin · Ultimate · Icon | Queued | Pending |
+| Raijin · Ultimate · Icon | Sprite 256 px | [DE_Icon_Raijin_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Raijin_Ultimate.png) |
 | Susanoo · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Japanese/Susanoo/Basic_Warning.png) |
-| Susanoo · Basic · Icon | Queued | Pending |
+| Susanoo · Basic · Icon | Sprite 256 px | [DE_Icon_Susanoo_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Susanoo_Basic.png) |
 | Susanoo · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Japanese/Susanoo/H1_Warning.png) |
-| Susanoo · H1 · Icon | Queued | Pending |
+| Susanoo · H1 · Icon | Sprite 256 px | [DE_Icon_Susanoo_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Susanoo_H1.png) |
 | Susanoo · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Japanese/Susanoo/H2_Warning.png) |
-| Susanoo · H2 · Icon | Queued | Pending |
+| Susanoo · H2 · Icon | Sprite 256 px | [DE_Icon_Susanoo_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Susanoo_H2.png) |
 | Susanoo · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Japanese/Susanoo/Ultimate_Warning.png) |
-| Susanoo · Ultimate · Icon | Queued | Pending |
+| Susanoo · Ultimate · Icon | Sprite 256 px | [DE_Icon_Susanoo_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Susanoo_Ultimate.png) |
 | Amaterasu · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Japanese/Amaterasu/Basic_Warning.png) |
 | Amaterasu · Basic · Icon | Sprite 256 px | [DE_Icon_Amaterasu_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Amaterasu_Basic.png) |
 | Amaterasu · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Japanese/Amaterasu/H1_Warning.png) |
@@ -204,29 +204,29 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Inti · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Inca/Inti/Ultimate_Warning.png) |
 | Inti · Ultimate · Icon | Sprite 256 px | [DE_Icon_Inti_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Inti_Ultimate.png) |
 | Viracocha · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Inca/Viracocha/Basic_Warning.png) |
-| Viracocha · Basic · Icon | Queued | Pending |
+| Viracocha · Basic · Icon | Sprite 256 px | [DE_Icon_Viracocha_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Viracocha_Basic.png) |
 | Viracocha · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Inca/Viracocha/H1_Warning.png) |
-| Viracocha · H1 · Icon | Queued | Pending |
+| Viracocha · H1 · Icon | Sprite 256 px | [DE_Icon_Viracocha_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Viracocha_H1.png) |
 | Viracocha · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Inca/Viracocha/H2_Warning.png) |
-| Viracocha · H2 · Icon | Queued | Pending |
+| Viracocha · H2 · Icon | Sprite 256 px | [DE_Icon_Viracocha_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Viracocha_H2.png) |
 | Viracocha · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Inca/Viracocha/Ultimate_Warning.png) |
-| Viracocha · Ultimate · Icon | Queued | Pending |
+| Viracocha · Ultimate · Icon | Sprite 256 px | [DE_Icon_Viracocha_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Viracocha_Ultimate.png) |
 | Supay · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Inca/Supay/Basic_Warning.png) |
-| Supay · Basic · Icon | Queued | Pending |
+| Supay · Basic · Icon | Sprite 256 px | [DE_Icon_Supay_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Supay_Basic.png) |
 | Supay · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Inca/Supay/H1_Warning.png) |
-| Supay · H1 · Icon | Queued | Pending |
+| Supay · H1 · Icon | Sprite 256 px | [DE_Icon_Supay_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Supay_H1.png) |
 | Supay · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Inca/Supay/H2_Warning.png) |
-| Supay · H2 · Icon | Queued | Pending |
+| Supay · H2 · Icon | Sprite 256 px | [DE_Icon_Supay_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Supay_H2.png) |
 | Supay · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Inca/Supay/Ultimate_Warning.png) |
-| Supay · Ultimate · Icon | Queued | Pending |
+| Supay · Ultimate · Icon | Sprite 256 px | [DE_Icon_Supay_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Supay_Ultimate.png) |
 | Pachamama · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Inca/Pachamama/Basic_Warning.png) |
-| Pachamama · Basic · Icon | Queued | Pending |
+| Pachamama · Basic · Icon | Sprite 256 px | [DE_Icon_Pachamama_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Pachamama_Basic.png) |
 | Pachamama · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Inca/Pachamama/H1_Warning.png) |
-| Pachamama · H1 · Icon | Queued | Pending |
+| Pachamama · H1 · Icon | Sprite 256 px | [DE_Icon_Pachamama_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Pachamama_H1.png) |
 | Pachamama · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Inca/Pachamama/H2_Warning.png) |
-| Pachamama · H2 · Icon | Queued | Pending |
+| Pachamama · H2 · Icon | Sprite 256 px | [DE_Icon_Pachamama_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Pachamama_H2.png) |
 | Pachamama · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Inca/Pachamama/Ultimate_Warning.png) |
-| Pachamama · Ultimate · Icon | Queued | Pending |
+| Pachamama · Ultimate · Icon | Sprite 256 px | [DE_Icon_Pachamama_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Pachamama_Ultimate.png) |
 | DE_Zeus_Weave | Generated | [DE_Zeus_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Materials/DE_Zeus_Weave.mat) |
 | DE_Zeus_Inlay | Generated | [DE_Zeus_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Materials/DE_Zeus_Inlay.mat) |
 | DE_Greek_Ring | Generated | [DE_Greek_Ring.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Ring.png) |
@@ -569,3 +569,14 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | DE_Viracocha_Field · Material | Generated | [DE_Viracocha_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Viracocha/DE_Viracocha_Field.mat) |
 | DE_Supay_Field · Material | Generated | [DE_Supay_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Supay/DE_Supay_Field.mat) |
 | DE_Pachamama_Field · Material | Generated | [DE_Pachamama_Field.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Pachamama/DE_Pachamama_Field.mat) |
+| All · Icon review | Checked at 64 px | [Readability64.png](../../art/renders/UI/Readability64.png) |
+| DE_Zeus_Weave · Material | Verified in Unity | [DE_Zeus_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Materials/DE_Zeus_Weave.mat) |
+| DE_Zeus_Inlay · Material | Verified in Unity | [DE_Zeus_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Materials/DE_Zeus_Inlay.mat) |
+| DE_Ra_Weave · Material | Verified in Unity | [DE_Ra_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Ra/Materials/DE_Ra_Weave.mat) |
+| DE_Ra_Inlay · Material | Verified in Unity | [DE_Ra_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Ra/Materials/DE_Ra_Inlay.mat) |
+| DE_Amaterasu_Inlay · Material | Verified in Unity | [DE_Amaterasu_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Materials/DE_Amaterasu_Inlay.mat) |
+| DE_Amaterasu_Weave · Material | Verified in Unity | [DE_Amaterasu_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Materials/DE_Amaterasu_Weave.mat) |
+| DE_Inti_Inlay · Material | Verified in Unity | [DE_Inti_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Materials/DE_Inti_Inlay.mat) |
+| DE_Inti_Weave · Material | Verified in Unity | [DE_Inti_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Materials/DE_Inti_Weave.mat) |
+| DE_Additive · Shader | Rendered | [DE_Additive.shader](../../client/Divine%20Eclipse/Assets/Art/VFX/DE_Additive.shader) |
+| Ability previews | 64 glossary slots | [AbilityPreviews.json](../../client/Divine%20Eclipse/Assets/Editor/Art/AbilityPreviews.json) |
