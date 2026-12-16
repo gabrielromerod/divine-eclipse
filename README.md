@@ -101,6 +101,7 @@ The [first playable scene](docs/11-open-items.md#training-prototype) is a solo p
 | [Unity client](docs/11-open-items.md#training-prototype) | Sun Trial passed [Play Mode and macOS build checks](docs/art/qa-report.md#import-and-regression) |
 | [Champion art](docs/art/asset-manifest.md#champions) | [16 Humanoid prefabs, 16 portraits and 160 clips](docs/art/qa-report.md#character-budgets). The 12 additions have [48 verified effect releases](docs/art/qa-report.md#extended-roster). The [competitive MVP](docs/09-mvp-scope.md) keeps its four champions. |
 | [Abilities](docs/art/asset-manifest.md#ability-previews-and-icons) | 64 standalone [effect previews](docs/art/qa-report.md#effect-budgets) and 64 icons |
+| [Local arena practice](docs/06-match-flow.md#local-arena-practice) | [160 m expansion and practice rules](docs/decisions/2026-12-16-arena-expansion.md) approved. Implementation and validation pending. |
 | [Arena_MVP](docs/art/qa-report.md#arena) | Separate 120 × 120 m scene with [baked lighting](docs/art/qa-report.md#lighting) and [navigation](docs/art/qa-report.md#navigation-and-sightlines), placed [objectives](docs/art/asset-manifest.md#map-checklist) and [visual previews](docs/art/qa-report.md#event-previews) |
 | [Game server](docs/11-open-items.md#security-and-integration) | Not implemented yet |
 | [Anchor programs](docs/08-architecture.md) | Not implemented yet |

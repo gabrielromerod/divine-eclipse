@@ -12,7 +12,7 @@ Source: design doc §5 · [Spanish original](source/Divine_Eclipse.es.md)
 | West | Egyptian desert |
 | Center | Eclipse Sanctuary, a neutral zone |
 
-Each region has its own visual identity, mechanics, and environmental conditions. Champions spawn around the central zone, find their starting resources there, and then spread out. The MVP map measures **120 × 120 meters**.
+Each region has its own visual identity, mechanics, and environmental conditions. Champions spawn around the central zone, find their starting resources there, and then spread out. The MVP map measures [**160 × 160 meters**](decisions/2026-12-16-arena-expansion.md).
 
 ## Arena layout
 
@@ -20,6 +20,19 @@ Each region has its own visual identity, mechanics, and environmental conditions
 - 4 regional sanctuaries for securing loot, one per region.
 - 1 central Eclipse Sanctuary.
 - At least 2 access points per region.
+
+## Terrain and trails
+
+The [terrain decision](decisions/2026-12-16-regional-terrain.md) applies to all champions. Each trail connects at both ends. Keep visible shortcuts at least 1.5 m wide and retain an alternate route during a landslide. Each region has a settlement, a landmark with a boss arena, and a forest or jungle pocket with [neutral camps](04-pantheons-and-champions.md#jungle-encounters).
+
+| Region | Ground rule | What the player can do |
+| --- | --- | --- |
+| Greek Olympus | Marked storm areas off the trail deal 2% of maximum HP each second, an initial value. | Use a trail to avoid standing damage. Lightning strikes remain a separate event. |
+| Japanese shrines | Bamboo groves and tall grass conceal champions. | Break target locks by entering cover. |
+| Inca Empire | Terraces and elevated paths give wider vision. | Spot exposed enemies farther away. Stats and attack ranges stay unchanged. |
+| Egyptian desert | Sand off the trail reduces speed by 20%. Reeds conceal champions. | Take the trail at full speed or hide in a reed bed. |
+
+An enemy in the same patch can see the concealed champion. Attacking reveals a champion for two seconds. AI can investigate the last known point. Shots already released follow their path, and area effects can hit concealed champions. High ground does not reveal them.
 
 ## Advanced environmental mechanics
 
@@ -38,12 +51,12 @@ From minute 5, the eclipse gradually shrinks the safe zone. Outside it, champion
 
 | Minute | Safe-zone radius | Damage per second (% of maximum HP) |
 | ---: | ---: | ---: |
-| 5 | 85 m | 1% |
-| 7 | 55 m | 1.5% |
-| 9 | 40 m | 2% |
-| 11 | 25 m | 3% |
-| 13 | 12 m | 4% |
-| 15 | 3 m | 6% |
+| 5 | 113 m | 1% |
+| 7 | 73 m | 1.5% |
+| 9 | 53 m | 2% |
+| 11 | 33 m | 3% |
+| 13 | 16 m | 4% |
+| 15 | 4 m | 6% |
 
 The radius decreases and damage increases gradually between these milestones. These initial parameters are approved and subject to validation during playtesting.
 

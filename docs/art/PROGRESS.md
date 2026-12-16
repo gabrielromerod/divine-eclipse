@@ -1,6 +1,17 @@
 # Art production log
 
-Current branch `art/full-roster` from `art/mvp-assets` at `79eca18` · started 2026-12-16 · [approved brief](https://chatgpt.com/space/page_516aed26b2888191a51ed0875012ce6d)
+Previous branch `art/full-roster` from `art/mvp-assets` at `79eca18` · started 2026-12-16 · [approved brief](https://chatgpt.com/space/page_516aed26b2888191a51ed0875012ce6d)
+
+## Arena practice · 2026-12-16
+
+[Approved plan](https://chatgpt.com/space/page_90f1239e762c819190dc8c51570b0ec3) · `gameplay/arena-polish` from `5dd0f6c`. Preserve the existing preloaded asset and dedicated-server settings changes. Keep both out of commits.
+
+Plan in order: record decisions, inventory movement defects by position, fix the traversal rules, bake the 160 m trail network, finish the Inca region first, build the other regions and sanctuary, implement terrain, integrate encounters and rivals, run regression and publish evidence locally.
+
+External operations planned for this pass include reading Unity documentation and architectural references, Unity CLI control of the active project, Play Mode, Editor imports, bakes, Blender factory sessions, local caches and logs, and Mac builds under ignored build storage. Use a clean ignored snapshot for batch import if the working Editor is open. No new services or art downloads. The existing SunTrial regression may use its configured Unity services. Do not push or merge.
+
+- Checked the previous art evidence and working tree. Restore point `5dd0f6c` matches the local `origin/main` reference. See [previous QA](qa-report.md).
+- Recorded [four decisions](../README.md#decision-records). Unity 6000.7.0f1 opened the saved arena with 2,257 navigation triangles, zero saved agents and zero errors. The 16 temporary preview agents left with Play Mode. CLI console cursor 1.
 
 ## Verification snapshot · December 16
 

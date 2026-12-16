@@ -6,6 +6,12 @@ Source: design doc §11 · [Spanish original](source/Divine_Eclipse.es.md)
 
 The functional decisions and initial parameters from rounds 1 through 8 are incorporated. The MVP design is defined. Implementation and verification remain pending.
 
+## Arena practice · December 16, 2026
+
+- Check the [new map and ring](decisions/2026-12-16-arena-expansion.md), [terrain and cover](decisions/2026-12-16-regional-terrain.md), [camps and bosses](decisions/2026-12-16-jungle-encounters.md) and [local AI practice](decisions/2026-12-16-arena-practice.md) against playtest evidence. Keep server validation pending.
+- Tune the 36 additional special abilities separately from competitive approval. Verify every slot in both populations. Review the pace of XP gains with twelve participants.
+- Leave weapon length, hand grip and wrist motion for a later champion art pass.
+
 ## Implementation and balance
 
 - Implement the approved XP and level values, stats, controls, animations, hitboxes, and abilities. Define specific effect durations and per-ability exceptions. Balance the other 12 characters when expanding the roster.

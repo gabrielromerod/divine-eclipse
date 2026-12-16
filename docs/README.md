@@ -25,6 +25,8 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the source of trut
 
 ## Decision records
 
+December 16, 2026 · [Arena expansion](decisions/2026-12-16-arena-expansion.md) · [Terrain and visibility](decisions/2026-12-16-regional-terrain.md) · [Jungle encounters](decisions/2026-12-16-jungle-encounters.md) · [Local practice](decisions/2026-12-16-arena-practice.md). These decisions update the English rules. The source preserves the original design.
+
 [Full roster art and detailed arena](decisions/2026-12-16-full-roster-art.md) extends visual production to the remaining 12 champions.
 
 [MVP art and validation](decisions/2026-12-16-mvp-art.md) describes the asset pipeline and Mac test scope.
