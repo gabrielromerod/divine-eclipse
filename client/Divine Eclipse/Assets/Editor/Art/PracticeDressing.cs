@@ -118,6 +118,7 @@ namespace DivineEclipse.Art
                     var obj=(GameObject)PrefabUtility.InstantiatePrefab(prefabs[slot.id],location);
                     obj.transform.SetPositionAndRotation(new Vector3(slot.x,slot.y,slot.z),Quaternion.Euler(0,slot.yaw,0));
                     obj.transform.localScale=Vector3.one*slot.size;
+                    AddRelief(obj);
                 }
             }
         }
