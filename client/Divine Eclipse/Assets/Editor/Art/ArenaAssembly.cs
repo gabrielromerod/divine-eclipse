@@ -155,14 +155,15 @@ namespace DivineEclipse.Art
                 Place(paths,r,"Way",s*10,35);
                 Place(paths,r,"Way",s*10,45);
             }
-            Place(root,r,"Altar",0,31,0,.105f);
-            Place(root,r,"Sanctuary",0,49,0,.105f);
+            // Keep both altar columns behind the standing area from the game camera.
+            Place(root,r,"Altar",0,31,-45-i*90,.105f);
+            Place(root,r,"Sanctuary",0,49,-45-i*90,.105f);
             var markers=Group("Contracts and Divine Loot",root);
             // Preserve the front of the floating compass and the embossed Gold face.
             float facing=-90*i;
             Place(markers,r,"Explorer",0,24.3f,facing,.108f);
             Place(markers,"Eclipse","Gold10G",-10,32.8f,facing,.108f);
-            Place(markers,"Eclipse","Gold10G",10,43,facing,.108f);
+            Place(markers,"Eclipse","Gold10G",10.85f,41,facing,.108f);
             var events=Group("Event landmarks",root);
             var nature=Group("Boundary terrain",root);
             foreach(int s in new[]{-1,1})
@@ -182,19 +183,39 @@ namespace DivineEclipse.Art
                     Place(events,r,phenomenon,32*s,43);
                 }
                 Place(nature,r,"Terrain",23*s,30,32*s);
-                Place(nature,r,"Terrain",26*s,40,-7*s);
-                Place(nature,r,"Terrain",41*s,47,38*s);
-                Place(nature,r,"Terrain",28*s,56,4*s);
-                Place(nature,r,"Terrain",50*s,56,-12*s);
-                Place(nature,r,"Terrain",4.94f*s,39,90);
-                Place(nature,r,"Grove",18.7f*s,24,33*s);
-                var inner=Place(nature,r,"Grove",6.2f*s,30.5f,134*s);
-                inner.transform.localScale=Vector3.one*.67f;
-                Place(nature,r,"Grove",23.5f*s,35.1f,87*s);
-                Place(nature,r,"Grove",23*s,45.1f,62*s);
-                Place(nature,r,"Grove",12*s,55,47*s);
-                Place(nature,r,"Grove",38.5f*s,52.4f,64*s);
-                Place(nature,r,"Grove",46*s,55.4f,17*s);
+                Place(nature,r,"Terrain",25*s,39.4f,-7*s).transform.localScale=Vector3.one*.83f;
+                Place(nature,r,s==1?"Ruin":"Terrain",41*s,47,38*s);
+                Place(nature,r,"Ruin",28*s,56,4*s);
+                Place(nature,r,s==-1?"Ruin":"Terrain",50*s,56,-12*s);
+                Place(nature,r,"Terrain",5.13f*s,39,90).transform.localScale=Vector3.one*.77f;
+                var alternate=new[]{"Laurel","Bamboo","StoneWall","Obelisk"}[i];
+                var canopy=r=="Japanese"?"Pine":"Grove";
+                void Plant(string kind,float x,float z,float angle,float size)
+                {
+                    var tree=Place(nature,r,kind,x*s,z,angle*s);
+                    tree.transform.localScale=Vector3.one*size;
+                }
+                Plant(alternate,18.7f,24,33,.874f);
+                Plant(r=="Egyptian"?"Grove":alternate,6.2f,30.5f,134,.663f);
+                Plant(canopy,23.5f,35.1f,87,.903f);
+                Plant(s==-1?alternate:"Grove",23,45.1f,62,.943f);
+                Plant("Grove",12,55,47,1.077f);
+                Plant(s==1?alternate:canopy,38.5f,53.6f,64,.951f);
+                Plant("Grove",46,55.4f,17,.821f);
+
+                // Cluster the ground cover on the outer side of the painted path trim.
+                Place(nature,r,"Verge",3.87f*s,25.1f,4*s);
+                Place(nature,r,"Verge",6.16f*s,34.89f,-4*s);
+                Place(nature,r,"Verge",6.13f*s,43.1f,3*s);
+                Place(nature,r,"Verge",3.96f*s,39.047f,-5*s);
+                Place(nature,r,"Verge",9.8f*s,54.36f,88);
+                Place(nature,r,"Verge",17.3f*s,54.52f,94);
+                Place(nature,r,"Verge",31.2f*s,54.07f,86);
+                if(r!="Inca")
+                {
+                    Place(nature,r,"Verge",17.9f*s,27.07f,17*s);
+                    Place(nature,r,"Verge",17.1f*s,44.08f,-8*s);
+                }
             }
         }
         static void Center(Transform board)

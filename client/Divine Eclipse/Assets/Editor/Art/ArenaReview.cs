@@ -209,8 +209,16 @@ namespace DivineEclipse.Art
                 for(int i=0;i<4;i++)
                 {
                     var turn=Quaternion.Euler(0,90*i,0);
-                    Snap(Compass[i],1600,900,15.5f,turn*Vector3.forward*40,42,turn*Quaternion.Euler(43,-19,0));
+                    string realm=Compass[i];
+                    Snap(realm,1920,1080,15.5f,turn*Vector3.forward*40,42,turn*Quaternion.Euler(43,-19,0));
+                    Snap(realm+"TopDown",2304,1024,27.8f,turn*Vector3.forward*40,74,turn*Quaternion.Euler(90,0,0));
+                    Snap(realm+"Isometric",2448,1200,33.4f,turn*Vector3.forward*40,89,turn*Quaternion.Euler(40,-13,0));
+                    Snap(realm+"Altar",1440,900,8.6f,turn*Vector3.forward*31,29.56f,Iso);
+                    Snap(realm+"Sanctuary",1440,900,9.8f,turn*Vector3.forward*49+Vector3.up*1.4f,29.56f,Iso);
+                    Snap(realm+"Garden",1440,900,10.8f,turn*new Vector3(24,1.74f,50),29.56f,turn*Iso);
                 }
+                Snap("EclipseTopDown",1440,1440,21,Vector3.zero,64,Quaternion.Euler(90,0,0));
+                Snap("EclipseIsometric",1920,1280,21,Vector3.zero,40,Iso);
                 CaptureObjectives(cam,layout);
                 InspectSightlines(cam,layout);
                 res.open=Survey(layout,false);res.landslides=Survey(layout,true);

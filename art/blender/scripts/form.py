@@ -45,6 +45,16 @@ def atlas(g,realm,p,extra=None):
             tint*=1+.012*(np.cos(x*120*pi)*np.sin(y*142*pi))[:,:,None]
         if k=='hair':tint*=1+.075*(np.sin(x*56*pi+y*1.9))[:,:,None]
         if k=='shadow':tint*=.52
+        if g==realm and k in ('hair','ivory','skin','lips','copper','leather','shadow'):
+            # Environment cells reserve broader, less directional tonal variation for paving.
+            dust=.08*np.sin(7*x+2*np.sin(y*6))+.036*np.sin(15*y+5*x)+.016*np.sin(47*y-23*x)
+            mottled=base*(.937+dust+.043*y)[...,None]
+            if k=='shadow':mottled*=.52
+            if k=='leather':mottled*=1-.157*np.maximum(np.sin(93*x+6*np.cos(14*y+4*x)),0)[...,None]**5
+            if k in ('hair','ivory','copper'):
+                veins=np.abs(np.sin(5*x+4*y+1.22*np.sin(9*y+x)+.195*np.sin(22*x+37*y)))
+                mottled*=1+.066*np.exp(-veins[...,None]*16)
+            tint=mottled
         if k=='light':tint+=15
         tint+=rng.normal(0,1.8,(256,256,1))
         j=3-idx//4;i=idx%4
