@@ -112,7 +112,7 @@ flowchart LR
 | [Wallet and USDC economy](docs/decisions/2026-12-16-wallet-usdc.md) | Design approved. Payments, live balances, forfeits and settlement are not implemented yet. |
 | [Paid armor](docs/decisions/2026-12-16-paid-armor.md) | Design approved. Stake armor, break it for live USDC transfers, with diminishing returns. Not implemented yet. |
 | [Interface contracts](docs/12-interface-contracts.md) , [system map](docs/13-system-map-and-endpoints.md) and [screens and fakes](docs/14-screens-operator-console-and-fakes.md) | Proposed hexagonal design, 26 systems, endpoints, 24 screens, an operator console and the plan to swap fakes for real services. For team review. |
-| [Game server](docs/11-open-items.md#security-and-integration) | Not implemented yet |
+| [Game server](server/AGENTS.md) | Started fake-first in C#. The [money core](server/src/Divine.Core/MatchEconomy.cs) and in-memory ledger pass 28 tests, including 200 random matches that close at zero. Combat, lifecycle and API are not built yet. |
 | [Anchor programs](docs/08-architecture.md) | Not implemented yet |
 | [MagicBlock integration](docs/11-open-items.md#security-and-integration) | Not implemented yet |
 | [Android/iOS builds](docs/09-mvp-scope.md) | Not implemented yet. [Mobile quality checks](docs/art/qa-report.md#editor-rendering) ran in the Mac Editor. Device FPS is unmeasured. |

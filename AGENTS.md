@@ -9,7 +9,7 @@ Start with the [documentation index](docs/README.md) and [MVP checklist](docs/09
 | Path | Responsibility |
 | --- | --- |
 | `client/` | Unity C# training project in `client/Divine Eclipse/`. Solana Unity SDK integration is planned. |
-| `server/` | Planned authoritative game server, initially at 30 Hz |
+| `server/` | Authoritative game server in C# on .NET 10. The money core and in-memory fakes exist. Run `dotnet test` from `server/`. See [server instructions](server/AGENTS.md). |
 | `programs/` | Planned Rust/Anchor programs and tests for custody, delegation, and settlement |
 | `docs/` | Design, source, glossary, decisions, and event reference |
 

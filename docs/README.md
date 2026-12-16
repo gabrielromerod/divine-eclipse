@@ -35,6 +35,8 @@ December 16, 2026 · [Arena expansion](decisions/2026-12-16-arena-expansion.md) 
 
 [Full roster art and detailed arena](decisions/2026-12-16-full-roster-art.md) extends visual production to the remaining 12 champions.
 
+[Fake-first server](decisions/2026-12-16-fake-first-server.md) is proposed. It builds the server on fakes before any Solana service.
+
 [Paid armor and live transfers](decisions/2026-12-16-paid-armor.md) lets players stake armor and win USDC by breaking rivals’ armor. It supersedes the earlier fairness rule on buying power.
 
 [MVP art and validation](decisions/2026-12-16-mvp-art.md) describes the asset pipeline and Mac test scope.
