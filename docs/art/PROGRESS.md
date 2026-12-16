@@ -46,6 +46,9 @@ External operations planned for this pass include reading Unity documentation an
 - First session fixture verified both populations but its first assertion correctly failed because the preceding cast sweep had changed the selection. Run it first next time. A separate occupancy probe found zero movement in eight headings at (9, 3, −45) after the landslide. Check both pass centers at (±9, 3, −45) when carving starts.
 - Landslide occupancy now uses [the obstacle sizes](../../client/Divine%20Eclipse/Assets/Scripts/Arena/ClosingPass.cs) before carving. The fixture now places one champion inside each closure and checks unobstructed exits and a nonzero cooldown at phase skip.
 - From fresh selection [43 session checks](../../art/evidence/Practice/Session.txt) passed, including keyboard movement, elevated aim with zero measured offset, live weather, an occupied collapse at both passes with five clear exit headings, skip, defeat, restart and the time limit. [Session captures](../../art/renders/Practice/Session/).
+- Live locomotion sweeps passed again after integration. Encounter verification found that releasing the 17-tick Chain Lightning refreshed the reveal to 2.5667 s in all ten patches. Start the window once at attack initiation and calculate deadlines in tick space. Added a simultaneous two-area lethal hit fixture for both group sizes.
+- An Editor hot reload reconstructed a zero-site cache even though the JSON still contained 141 sites. Excluded that transient [map field](../../client/Divine%20Eclipse/Assets/Scripts/Arena/ArenaWorld.cs) from serialization and invalidate it when the source changes. Recheck in the same Editor without reopening the scene.
+- Domain reload preserved 141/141 sites. [139 encounter checks](../../art/evidence/Practice/Encounters.txt) passed, including all ten concealment patches, setup for a 2.0000 s reveal, untracked flying shots, a shared hit at tick 23, the pre-combat health floor and 48 dash barriers. The 45 terrain, 167 combat and 128 action checks still pass. All four bosses were contested in the new 11-AI run.
 
 ## Verification snapshot · December 16
 
@@ -1664,8 +1667,8 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Sphinx · Special frame | Captured | [Sphinx_Special.png](../../art/renders/Practice/Guardians/Sphinx_Special.png) |
 | Practice · Guardians | 49 clips played | [Guardians.csv](../../art/evidence/Practice/Guardians.csv) |
 | Practice · Tuning | 16 kits, three camp profiles, climate and progression | [DE_Practice.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) |
-| Practice · Roam11 | 11 of 11 roamed, 17 clears, 84 boss hits, 4 boss kills, 3 contested, 188 PvP hits including 3 on player. 1.80 s CPU | [Roam11.csv](../../art/evidence/Practice/Roam11.csv) |
-| Practice · Roam3 | 3 of 3 roamed, 9 clears, 48 boss hits, 2 boss kills, 1 contested, 62 PvP hits including 3 on player. 0.78 s CPU | [Roam3.csv](../../art/evidence/Practice/Roam3.csv) |
+| Practice · Roam11 | 11 of 11 roamed, 17 clears, 92 boss hits, 4 boss kills, 4 contested, 231 PvP hits including 2 on player. 1.74 s CPU | [Roam11.csv](../../art/evidence/Practice/Roam11.csv) |
+| Practice · Roam3 | 3 of 3 roamed, 9 clears, 48 boss hits, 2 boss kills, 1 contested, 62 PvP hits including 3 on player. 0.81 s CPU | [Roam3.csv](../../art/evidence/Practice/Roam3.csv) |
 | Practice · Combat | 128 actions, 167 checks, 0 failures | [Combat.txt](../../art/evidence/Practice/Combat.txt) |
 | Practice · Star chart | Original 2,048 × 1,024 sky | [DE_Eclipse_Chart.png](../../client/Divine%20Eclipse/Assets/Art/UI/DE_Eclipse_Chart.png) |
 | Practice · Scene | Bound camera, controls, world, weather and roster | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |

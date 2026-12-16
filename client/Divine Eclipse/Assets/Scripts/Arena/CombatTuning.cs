@@ -51,10 +51,10 @@ namespace DivineEclipse.Arena
         public int defaultRivals=11;
         public float castRange=12,areaRadius=3,ultimateRadius=5,boltSpeed=21,boltRadius=.46f;
         public float allyLock=2.2f,trapSeconds=6,chainRange=3,stepLimit=6;
-        public float encounterRecovery=1.31f,homeTolerance=.26f,resetCooldown=1.2f;
+        public float homeTolerance=.26f,resetCooldown=1.2f;
         public float thinkSeconds=.24f,exploreRadius=2.3f,investigate=3,disengage=3.7f;
         public float targetMemory=2.2f,retreatHealth=.19f,formation=.97f,engageRange=10;
-        public float castRecovery=.21f,abilityRetry=.18f,arrival=.36f;
+        public float castRecovery=.21f,arrival=.36f;
         public ClassStats Stats(Role role)=>classes[(int)role];
         public EncounterStats Encounter(Camp kind)=>kind==Camp.Minor?minor:kind==Camp.Buff?buff:boss;
         public float Radius(int slot)=>slot==3?ultimateRadius:areaRadius;

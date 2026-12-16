@@ -8,7 +8,9 @@ namespace DivineEclipse.Arena
     public sealed class ArenaWorld : MonoBehaviour
     {
         public TextAsset layout;
-        ArenaMap map;
+        // Domain reload serializes even private fields. Never restore a transient empty layout.
+        [System.NonSerialized] ArenaMap map;
+        void OnValidate()=>map=null;
         // Capture the two inactive pass colliders in ground coordinates before they start carving.
         public ClosingPass[] Passes()=>GetComponentsInChildren<NavMeshObstacle>(true)
             .Where(o=>o.carving && o.shape==NavMeshObstacleShape.Box).Select(o=>

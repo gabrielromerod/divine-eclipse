@@ -1698,7 +1698,6 @@
         "trapSeconds": 6.0,
         "chainRange": 3.0,
         "stepLimit": 6.0,
-        "encounterRecovery": 1.309999942779541,
         "homeTolerance": 0.25999999046325684,
         "resetCooldown": 1.2000000476837158,
         "thinkSeconds": 0.23999999463558197,
@@ -1710,7 +1709,6 @@
         "formation": 0.9700000286102295,
         "engageRange": 10.0,
         "castRecovery": 0.20999999344348907,
-        "abilityRetry": 0.18000000715255737,
         "arrival": 0.36000001430511475
     },
     "climate": {

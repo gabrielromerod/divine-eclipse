@@ -1513,7 +1513,6 @@ MonoBehaviour:
     trapSeconds: 6
     chainRange: 3
     stepLimit: 6
-    encounterRecovery: 1.31
     homeTolerance: 0.26
     resetCooldown: 1.2
     thinkSeconds: 0.24
@@ -1525,7 +1524,6 @@ MonoBehaviour:
     formation: 0.97
     engageRange: 10
     castRecovery: 0.21
-    abilityRetry: 0.18
     arrival: 0.36
   climate:
     ticksPerSecond: 30
