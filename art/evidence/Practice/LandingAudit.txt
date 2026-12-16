@@ -1,0 +1,4 @@
+762 solids, 1069 passages, 0 narrow pairs for inspection, 3 failures
+DE_Inca_FittedWall,DE_Inca_Sanctuary.Column,0.47,-68.60,1.561 off mesh
+DE_Inca_Kallanka,DE_Inca_Sanctuary.Column,-3.59,-67.34,4.037 diverged at -3.50 -67.45
+DE_Inca_Kallanka,DE_Inca_Sanctuary.Column,-0.10,-69.65,2.310 diverged at -0.54 -70.13

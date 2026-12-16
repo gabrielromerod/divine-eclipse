@@ -44,6 +44,14 @@ def ground(i,graph,fn):
     if i==2:
         courses=(z+2)%10
         grass=tint(grass,rgb('abb654'),((abs(x)<23)&(z>28)&(z<54))*(.14+.14*np.sin(courses*2.2)))
+    if i!=4:
+        # Both sides of a diagonal share the same silt and gravel at the join.
+        # Let broken fingers of soil extend irregularly into each biome.
+        edge=np.maximum(z-abs(x),0)
+        rim=tint(rgb('6f6e59'),rgb('b89b6d'),.43+.22*np.sin((z+abs(x))*1.8)+mid*.14)
+        fringe=np.maximum(1.6,6.9+grain*1.7+mid*1.46+detail*.94)
+        blend=np.clip((edge-.5)/fringe,0,1)
+        grass=tint(rim,grass,blend*blend*(3-2*blend))
     # Use tight boxes to avoid visiting distant pixels for every segment.
     distance=np.full((h,w),200,dtype='f')
     side=np.zeros_like(distance);u=np.zeros_like(distance)
@@ -79,6 +87,9 @@ def ground(i,graph,fn):
         border=(abs(dist+.14)<.10)
         road=tint(road,mortar,border*.95)
         road=tint(road,trim,((abs(dist+.25)<.046)|((abs(u%1.95-.975)+abs(dist+.42))<.155))*.8)
+    if i!=4:
+        # Keep the road mask legible where two separate paving languages meet.
+        road=tint(road,rgb('ba9f78'),(1.4-edge)*.64)
     out=tint(grass,road,(.06-dist)*8)
     for n,site in enumerate(graph.sites):
         if site['region']!=i:continue
@@ -97,10 +108,41 @@ def ground(i,graph,fn):
                 angle=np.arctan2(z-b,x-a)
                 floor=tint(floor,mortar,((abs(r-d-.49)<.13)|(abs(r-d-1.02)<.057))*.82)
                 floor=tint(floor,trim,((abs(r-d-.48)<.065)|((abs(np.sin(angle*12))<.12)&(abs(d-r+.79)<.29)))*.95)
+                # Mark the different encounters even before a creature is in sight.
+                # Greek sunbursts, blossom lobes, Andean steps and a winged solar disc.
+                if k=='Boss':
+                    p=(x-a)/r;q=(z-b)/r
+                    if i==0:
+                        motif=(d/r < .44+.16*np.cos(12*angle))&(d/r>.29)
+                    elif i==1:
+                        motif=(abs(d/r-.404-.125*np.sin(5*angle))<.072)|(d/r<.13)
+                    elif i==2:
+                        u,v=np.minimum(abs(p),abs(q)),np.maximum(abs(p),abs(q))
+                        motif=((u<.172)&(v<.541)|(u<.344)&(v<.354)) & (v>.165)
+                    else:
+                        motif=(d/r<.172)|((abs(p)>.184)&(abs(p)<.644)&(q<.126+abs(p)*.22)&(q>abs(p)*.55-.31)&(np.cos(p*51)>.05))
+                    floor=tint(floor,mortar,motif*.51)
+                    floor=tint(floor,trim,((abs(d-r*.218)<.057)|(abs(d-r*.69)<.053))*.81)
+                elif k=='Buff':
+                    floor=tint(floor,trim,(abs(d-r*.445+np.cos(6*angle)*.34)<.136)*.84)
             out=tint(out,floor,(r-.07-d)*5)
+    if i==0:
+        # A marble court around the acropolis, laid flush with the walkable hilltop.
+        court=np.maximum(abs(x+1),abs(z-71.26))
+        meander=(abs(court-6.94)<.073)|(abs(court-7.37)<.066)
+        pave=tint(road,rgb('e7dac4'),.36+.078*detail)
+        pave=tint(pave,rgb('394976'),(court>6.72)*.72)
+        pave=tint(pave,trim,meander*.94)
+        out=tint(out,pave,(7.62-court)*7)
     if i==4:
         d=np.hypot(x,z)
         k=np.sin(np.arctan2(z,x)*16)
+        # Broken brass inlays make the threshold intentional at all four gates.
+        edge=18-np.maximum(abs(x),abs(z))
+        corner=np.minimum(abs(x),abs(z))
+        out=tint(out,mortar,((edge<.83)&(corner>3.12))*.84)
+        out=tint(out,trim,(((abs(edge-.107)<.069)|(abs(edge-.81)<.053)|
+            (abs((corner%1.42)-.71)+abs(edge-.43)<.26))&(corner>3.12))*.93)
         out=tint(out,trim,((abs(d-9)<.047)|(abs(d-13.39)<.064)|((abs(k)<.073)&(abs(d-13.7)<.35)))*.93)
     out*=1+(.041*detail+.023*grit+.045*mid)[...,None]
     png(fn,np.uint8(np.clip(out,0,255)))

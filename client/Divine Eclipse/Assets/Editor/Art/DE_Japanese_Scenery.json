@@ -185,13 +185,13 @@
       "id": "DE_Japanese_KoiPondFord",
       "style": "Horizon",
       "boxes": [],
-      "triangles": 1428
+      "triangles": 344
     },
     {
       "id": "DE_Japanese_KoiPondBank",
       "style": "Grass",
       "boxes": [],
-      "triangles": 964
+      "triangles": 876
     },
     {
       "id": "DE_Japanese_KoiPond",
@@ -219,6 +219,18 @@
         }
       ],
       "triangles": 172
+    },
+    {
+      "id": "DE_Japanese_InlandSea",
+      "style": "Water",
+      "boxes": [],
+      "triangles": 216
+    },
+    {
+      "id": "DE_Japanese_PineIslands",
+      "style": "Horizon",
+      "boxes": [],
+      "triangles": 2852
     },
     {
       "id": "DE_Japanese_Sedge0",
@@ -1981,6 +1993,22 @@
       "z": -40.7,
       "yaw": 119,
       "size": 0.78
+    },
+    {
+      "id": "DE_Japanese_InlandSea",
+      "x": 80,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_PineIslands",
+      "x": 80,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
     },
     {
       "id": "DE_Japanese_Sedge0",

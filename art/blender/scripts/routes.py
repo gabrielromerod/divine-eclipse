@@ -21,9 +21,12 @@ def height(i,x,z):
     edge=sat((z-abs(x))/10)*sat((z-18)/9)*sat((79-z)/9)
     if i==2:
         # Broad risers with level landings. Continuous grades meet the paths at both ends.
-        return 1.5*sum(sat((z-start)/5) for start in (28,38,48))*sat((43-abs(x))/19)*sat((79-z)/10)
+        top=1.5*sum(sat((z-start)/5) for start in (28,38,48))
+        # The entire temple platform is level. The rear grade starts past its rim.
+        return top*sat((43-abs(x))/19)*sat((79-z)/9)*sat((z-abs(x))/10)
     if i==0:
-        return 3.54*ease(24,14,hypot(x+1,z-59))*edge
+        shelf=max(3.54*ease(24,14,hypot(x+1,z-59)),3.12*ease(16,8,hypot(x+1,z-70)))
+        return shelf*sat((79-z)/6.25)
     if i==1:
         return 1.52*ease(19,11,hypot(x-11,z-58))*edge
     # Dunes merge into the river bed. Keep the sanctuary and landmarks level.
@@ -124,6 +127,14 @@ class Map:
             for a,b in self.ids:
                 if a in seen or b in seen:seen.update([a,b])
         assert seen==set(count),(seen,set(count)-seen)
+        for n,site in enumerate(self.sites):
+            if site['kind'] not in ('Sanctuary','Altar'):continue
+            i=site['region']
+            x,z=self.xy(i,n)
+            for step in range(72):
+                t=math.pi*step/36
+                h=height(i,x+site['radius']*cos(t),z+site['radius']*sin(t))
+                assert abs(h-site['y'])<.01,(site['id'],step,h,site['y'])
     def xy(self,i,n):
         p=self.sites[n]['point']
         return local(i,p['x'],p['z'])

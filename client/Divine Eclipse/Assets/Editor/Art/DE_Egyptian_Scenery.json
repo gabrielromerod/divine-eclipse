@@ -95,7 +95,7 @@
       "id": "DE_Egyptian_DuneSea",
       "style": "Horizon",
       "boxes": [],
-      "triangles": 1620
+      "triangles": 990
     },
     {
       "id": "DE_Egyptian_RiverHouse",
@@ -155,13 +155,13 @@
       "id": "DE_Egyptian_OasisFord",
       "style": "Horizon",
       "boxes": [],
-      "triangles": 3360
+      "triangles": 560
     },
     {
       "id": "DE_Egyptian_OasisBank",
       "style": "Grass",
       "boxes": [],
-      "triangles": 2936
+      "triangles": 2972
     },
     {
       "id": "DE_Egyptian_Oasis",
@@ -221,23 +221,23 @@
     },
     {
       "id": "DE_Egyptian_HorizonPyramid",
-      "x": -103,
+      "x": -104,
       "y": 0.0,
-      "z": -9,
+      "z": -4,
       "yaw": 275,
-      "size": 1
+      "size": 0.89
     },
     {
       "id": "DE_Egyptian_HorizonPyramid",
-      "x": -99,
+      "x": -102,
       "y": 0.0,
-      "z": -32,
-      "yaw": 258,
-      "size": 0.61
+      "z": -35,
+      "yaw": 262,
+      "size": 0.53
     },
     {
       "id": "DE_Egyptian_DuneSea",
-      "x": -81,
+      "x": -80,
       "y": 0.0,
       "z": 0,
       "yaw": 270,
