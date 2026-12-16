@@ -152,6 +152,51 @@ def scope():
         visualScripts=sorted(rel(p) for p in (UA/'Scripts/Visuals').glob('*.cs')),
         blendsOutsideSource=[]))
 
+def documents():
+    """Verify repository-local links in the tracked Markdown and coverage of the art ledger."""
+    from urllib.parse import unquote,urlsplit
+    tracked=set(git('ls-files').splitlines())
+    targets={ROOT/name for name in tracked}
+    valid=targets.union(d for p in targets for d in p.parents if d==ROOT or ROOT in d.parents)
+    docs={p:p.read_text() for p in targets if p.suffix=='.md'}
+    count=anchors=0
+    for doc,source in sorted(docs.items()):
+        prose=re.sub(r'(?ms)^```.*?^```','',source)
+        for ref in re.findall(r'\]\(([^)\n]+)\)',prose):
+            url=urlsplit(ref)
+            if url.scheme or url.netloc:continue
+            dest=Path(os.path.normpath(doc.parent/unquote(url.path))) if url.path else doc
+            assert dest in valid and dest.exists(),(doc,ref)
+            count+=1
+            if url.fragment:
+                ids=[re.sub(r'[^\w\- ]','',h.lower()).replace(' ','-')
+                    for h in re.findall(r'(?m)^#{1,6} (.*)$',docs[dest])]
+                assert unquote(url.fragment) in ids,(doc,ref)
+                anchors+=1
+        if doc.parent==LOG.parent:
+            columns=0
+            for n,line in enumerate(prose.splitlines(),1):
+                if not line.startswith('|'):
+                    columns=0
+                    continue
+                width=line.count('|')-1
+                assert line.endswith('|') and (columns==0 or columns==width),(rel(doc),n)
+                columns=width
+    manifest=docs[LOG.parent/'asset-manifest.md'].replace('%20',' ')
+    inventory=[p for p in targets if (UNITY in p.parents or SRC in p.parents or UA/'Scenes/Arena_MVP' in p.parents or
+               UA/'Scripts/Visuals' in p.parents) and p.suffix!='.meta']
+    missing=[rel(p) for p in inventory if rel(p)+')' not in manifest]
+    assert not missing,missing
+    lines=[row.split(' | ') for row in docs[LOG].splitlines() if row.startswith('| ')][2:]
+    ids=Counter(row[0][2:] for row in lines)
+    assert not [k for k,v in ids.items() if v>1] and not any(row[1] in ('Queued','Pending') for row in lines)
+    for g in ROSTER:
+        for key in ('Model','Avatar','Controller','Prefab','Portrait','Atlas','Source','Turntable',*CLIPS):
+            assert ids[g+' · '+key]==1,(g,key)
+        for s in SLOTS:
+            for kind in ('VFX','Icon'):assert ids[f'{g} · {s} · {kind}']==1,(g,s,kind)
+    print(f'{len(docs)} Markdown files, {count} local links, {anchors} anchors, {len(inventory)} manifest assets, {len(ids)} ledger entries')
+
 if __name__=='__main__':
     for name in sys.argv[1:] or ['scope']:
-        {'import':clean_import,'builds':builds,'scope':scope}[name]()
+        {'import':clean_import,'builds':builds,'scope':scope,'docs':documents}[name]()
