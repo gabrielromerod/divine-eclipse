@@ -43,6 +43,17 @@ namespace Divine.Api.Http
                 entries = e.Entries.Select(x => new { x.From, x.To, x.Amount }),
             }).Where(e => e.seq > after);
 
+        /// <summary>The finished matches a wallet played, with its place and payout.</summary>
+        public static IEnumerable<object> History(MatchDirector director, string wallet) => director.Matches
+            .Where(e => e.Match.Roster.Contains(wallet) && e.Match.Result != null)
+            .Select(e => (object)new
+            {
+                id = e.Id,
+                state = e.Match.State.ToString(),
+                place = e.Match.FinalStandings.ToList().IndexOf(wallet) + 1,
+                payout = e.Match.Result!.Payouts.GetValueOrDefault(wallet),
+            });
+
         public static object Detail(MatchEntry entry) => new
         {
             match = Describe(entry),

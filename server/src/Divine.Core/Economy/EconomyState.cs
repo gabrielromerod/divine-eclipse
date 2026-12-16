@@ -17,6 +17,7 @@ namespace Divine.Core
         public Dictionary<string, long[]> Pieces { get; } = new Dictionary<string, long[]>();
         public Dictionary<string, int> Breaks { get; } = new Dictionary<string, int>();
         public HashSet<string> Abandoned { get; } = new HashSet<string>();
+        public HashSet<string> Purchases { get; } = new HashSet<string>();
 
         public EconomyState(string matchId, ILedgerPort ledger)
         {

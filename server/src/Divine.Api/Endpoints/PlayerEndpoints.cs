@@ -19,6 +19,7 @@ namespace Divine.Api.Endpoints
                     wins = profiles.Wins(wallet),
                     queued = director.IsQueued(wallet),
                     openMatchId = director.OpenMatchOf(wallet),
+                    history = MatchViews.History(director, wallet),
                 }));
             });
 

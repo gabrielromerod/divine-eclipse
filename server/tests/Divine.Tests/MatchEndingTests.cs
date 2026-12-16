@@ -50,7 +50,10 @@ namespace Divine.Tests
             var rig = new MatchRig();
             rig.JoinAll();
             rig.PayAll();
-            rig.Match.CreditContract("altar1", "inti", 300_000);
+            Contract altar = rig.Match.Objectives.Issue(ContractKind.AltarOfFaith);
+            rig.Match.Objectives.Accept(altar.Id, "inti");
+            for (int tick = 1; tick <= 6; tick++) rig.Match.Objectives.AltarTick(altar.Id, "inti", tick);
+            Assert.Equal(300_000, rig.Ledger.Balance(Accounts.Earnings("inti")));
             rig.Match.Abandon("inti");
             Assert.Equal(0, rig.Ledger.Balance(Accounts.Earnings("inti")));
 

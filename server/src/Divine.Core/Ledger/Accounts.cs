@@ -10,6 +10,8 @@ namespace Divine.Core
         public const string Ascension = "ascension";
         public const string Reserve = "reserve";
         public const string Forfeit = "forfeit";
+        public const string ContractReserve = "contract-reserve";
+        public const string Relic = "relic";
 
         public static string Earnings(string player) => "earnings:" + player;
         public static string Armor(string player) => "armor:" + player;

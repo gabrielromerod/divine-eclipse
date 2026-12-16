@@ -11,6 +11,8 @@ namespace Divine.Core
 
         public void StartMatch(long now) => _matchStart = now;
 
+        public long Elapsed(long now) => now - _matchStart;
+
         /// <summary>The state that follows <paramref name="state"/> at time <paramref name="now"/>.</summary>
         public MatchState Next(MatchState state, long now, int alive)
         {

@@ -34,12 +34,18 @@ namespace Divine.Core
 
         public long PieceValue(string player, ArmorPiece piece) => _state.Pieces[player][(int)piece];
 
+        public long Balance(string account) => _state.Ledger.Balance(account);
+
         public void Join(string player, long stake) => _entry.Join(player, stake);
 
         public void StartMatch() => _entry.StartMatch();
 
         public void CreditEarning(string sourceId, string bucket, string player, long amount) =>
             _rewards.Credit(sourceId, bucket, player, amount);
+
+        /// <summary>Posts one idempotent ledger event for the objective systems. True when newly applied.</summary>
+        public bool Record(string eventKey, string type, IReadOnlyList<LedgerEntry> entries) =>
+            _state.Post(eventKey, type, entries);
 
         public void BuyArmor(string purchaseId, string player, long amount) =>
             _armor.Buy(purchaseId, player, amount);

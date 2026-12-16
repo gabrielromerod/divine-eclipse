@@ -25,7 +25,6 @@ namespace Divine.Api.Endpoints
 
             Drive<EliminateRequest>(app, "eliminate", (e, b) => e.Match.Eliminate(b.Victim, b.Eliminator));
             Drive<WalletRequest>(app, "abandon", (e, b) => e.Match.Abandon(b.Wallet));
-            Drive<ContractRequest>(app, "contract", (e, b) => e.Match.CreditContract(b.SourceId, b.Wallet, b.Amount));
             Drive<TiebreakRequest>(app, "tiebreak", (e, b) => e.Match.SetTiebreak(b.Order));
             Drive<BreakRequest>(app, "break", (e, b) => e.Match.BreakArmor(b.Victim, Enum.Parse<ArmorPiece>(b.Piece, true),
                 b.Attackers.Select(a => new Attacker(a.Wallet, a.Damage)).ToList()));
