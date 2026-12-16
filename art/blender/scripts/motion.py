@@ -145,12 +145,25 @@ def pose(g,name,t):
                         side[3]=side[3]*.36+19
             if name=='Run':
                 lean+=5 if quick else -3 if tank else 0
-                if quick:offset.z-=.028
+                if quick:offset.z-=.031
             if name=='Idle':
                 if g=='Poseidon':
                     arm[1]=[49,4+4*bob,48,51+2*bob]
                 lean+=5 if quick else -1 if tank else 0
                 if tank:offset.z-=.015
+        if name=='Death' and g in ('Ares','Athena'):pitch+=16*death
+        if g=='Athena' and name in ('Run','Death'):
+            swing=env(t,0,.1,.3,.72) if name=='Death' else 1
+            arm[0][0]+=26*swing;arm[0][2]+=21*swing
+            if name=='Run':arm[0][1]=17+15*cos(a);arm[0][3]=51+10*sin(a)
+        if g=='Athena' and name=='HitReact':
+            brace=env(t,0,.2,.29,.95)
+            arm[0][0]+=18*brace
+            arm[0][2]+=22*brace
+        if name=='Idle' and g in ('Athena','Viracocha'):
+            arm[1]=[41,7+2*bob,38,50+3*bob]
+        if g=='Athena' and name in ('Idle','Channel'):
+            arm[0]=[42,21+2*bob,47,65+4*bob]
         if name=='BasicAttack' and (tank or quick):
             # A planted, full-body weight shift. A low windup leads into the release.
             prepare=env(t,0,.26,.29,.49);strike=env(t,.27,.5,.55,.91)
@@ -164,6 +177,18 @@ def pose(g,name,t):
             r[:]=[40+28*prepare+8*strike,-23*prepare+66*strike+6*trail,
                   32+11*prepare-87*env(t,.208,.47,.563,.968),39+10*prepare+41*strike+7*trail]
             l[:]=[31+21*prepare+18*strike,12+39*prepare-39*strike,26+11*strike,27+54*prepare-22*strike]
+        if name in ('BasicAttack','H1','H2','Ultimate') and g!='Poseidon':
+            i=list(ROSTER).index(g)
+            release=releases(g)[name]/CLIPS[name]
+            punch=env(t,release-.22,release,release+.045,.972)
+            arm[0][0]+=(6+.89*(i%6))*punch
+            arm[0][3]+=(4*(i%4)-7)*punch
+            if quick:
+                yaw+=7*punch;lean+=4*punch
+                arm[1][0]+=8*punch
+            if role=='Support':
+                arm[0][1]+=14*punch
+                arm[1][0]+=11*punch
     D={}
     D['Hips']=rot(-death*90,-tilt*.27,-yaw*.26)
     # Positive X rotation turns the torso forward (-Y).
@@ -264,6 +289,10 @@ def attribute(g,name,t,death,D):
         pitch=-4+3*sin(a);roll=-17;yaw=-32
     if name=='Run':
         pitch=24+5*sin(a);roll=-14+4*cos(a)
+    elif name=='BasicAttack' and ROSTER[g][1] in ('Mage','Support'):
+        wind=env(t,0,.21,.238,.443);strike=env(t,.234,.45,.507,.958)
+        pitch+=-18*wind-51*strike
+        roll-=23*strike+6*wind
     elif name=='BasicAttack':
         wind=env(t,0,.22,.28,.488)
         attack=env(t,.28,.5,.551,.938)

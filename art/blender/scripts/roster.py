@@ -5,6 +5,8 @@ H='Head';C='Chest';U='UpperChest';S='Sign';L='LeftHand';R='RightHand'
 def wardrobe(g):
     return {
         'Poseidon':dict(skin='CC865A',hair='1B3451',cloth='2254AA',ink='0C2448',gem='2AEAC9',shadow='487C9D',light='B7FAFF',lips='913D34'),
+        'Ares':dict(skin='B86840',hair='581C1B',shadow='B93026',ink='192344',cloth='26499E',gem='F56235',copper='C26734'),
+        'Athena':dict(skin='E89C68',hair='532A23',shadow='813923',cloth='325FD2',gem='67E8FE',light='E7FBFF',lips='AC4540'),
     }.get(g)
 def jewel(m,x,y,z,r,w,core='gem',metal='gold',sides=8):
     m.orb((x,y,z),(r,r*.48,r),metal,w,sides,4,smooth=False)
@@ -114,3 +116,130 @@ def head_extra(m,g):
                     [(.046,.022),(.034,.019),(.002,.002)],'gold',H,7,False,X)
         jewel(m,0,-.209,2.034,.038,H,'gem','edge')
     else:extra_head(m,g)
+
+def greek_helm(m,ares):
+    # A raised crest has a stronger vertical read. The open cheeks on Athena
+    # leave the face lit. Ares has a dark inset visor under a short brow guard.
+    m.stack([(1.989,.164,.178,-.003),(2.017,.183,.191,-.003),(2.046,.182,.19),
+        (2.11,.158,.166),(2.154,.11,.122),(2.176,.051,.072)],['edge','trim2','gold','gold','edge'],H,18,False)
+    for s in (-1,1):
+        m.panel([(s*.155,-.069,2.058),(s*.18,.033,2.031),(s*.159,.086,1.858),
+                 (s*.135,-.039,1.756),(s*.119,-.155,1.803),(s*.1,-.162,1.912)],'gold',H,.034)
+        m.sweep([(s*.128,-.157,1.805),(s*.122,-.173,1.915),(s*.142,-.119,2.027)],
+            [.009,.017,.011],'edge',H,6)
+        jewel(m,s*.154,-.11,1.998,.035,H,'gem')
+        if ares:
+            m.panel([(s*.009,-.183,1.959),(s*.065,-.172,1.993),(s*.149,-.105,2.001),
+                (s*.13,-.104,1.875),(s*.058,-.155,1.861),(s*.03,-.161,1.912),(s*.102,-.151,1.957),
+                (s*.068,-.182,1.966)],'ink',H,.014)
+            m.sweep([(0,-.191,1.969),(s*.072,-.187,1.99),(s*.156,-.128,2.01)],
+                [.021,.024,.031],'gold',H,6,False)
+        else:
+            for j in range(3):
+                p=(s*(.19+j*.032),.08+j*.053,2.256-j*.09)
+                m.sweep([(s*.154,-.084,1.981),(s*(.187+j*.014),.006,2.069-.034*j),p],
+                    [(.024,.013),(.052,.021),(.004,.003)],'ivory' if j%2==0 else 'gold',H,6,False,Y)
+    if ares:
+        m.panel([(0,-.225,1.846),(-.035,-.198,1.976),(0,-.191,2.051),(.035,-.198,1.976)],'gold',H,.048)
+        jewel(m,0,-.199,2.044,.03,H,'gem')
+    else:jewel(m,0,-.207,2.024,.05,H,'gem','gold')
+    start=-.81;length=3.34
+    def crest(t,r):return (0,.187*sin(t)*r,2.024+.159*cos(t)*r)
+    m.orb((0,.025,2.152),(.048,.125,.075),'gold',H,10,4,smooth=False)
+    pts=[crest(start+length*j/15,1.06) for j in range(16)]
+    m.sweep(pts,[(.046,.039)]*16,'ink' if ares else 'gold',H,8,True,X)
+    for j in range(16):
+        t=start+length*j/16
+        r=1.94-.17*sin(t) if ares else 1.354
+        m.sweep([crest(t,1.05),crest(t+.049,1.24),crest(t+.103,r)],
+            [(.029,.027),(.042,.039),(.053 if ares else .044,.042)],
+            ('shadow' if j%4 else 'hair') if ares else ('cloth' if j%2 else 'ink'),H,6,False,X)
+    for side in (-1,1):
+        m.sweep([(side*.041,y,z) for _,y,z in pts],.01,'edge',H,5)
+def sword(m,storm=False):
+    x=-1.045
+    handle(m,-.173,.228)
+    y=-.049
+    m.sweep([(x-.183,y,1.856),(x-.122,y,1.792),(x,y,1.789),(x+.09,y,1.81),(x+.168,y,1.88)],
+        [.006,.023,.034,.024,.007],'gold',S,8)
+    jewel(m,x,-.078,1.795,.046,S)
+    rows=[(1.802,.056,0),(1.982,.044,.008),(2.228,.07,.017),(2.382,.078,.019),
+        (2.544,.001,-.055)] if not storm else [(1.802,.044,.0),(2.008,.042,0),(2.27,.038,.022),
+        (2.538,.032,.069),(2.661,.001,.125)]
+    m.stack([(z,a,.021 if a>.01 else .002,y,x+e) for z,a,e in rows],'ivory',S,4,False)
+    m.sweep([(x+e,y-.019,z) for z,a,e in rows],
+        [.018,.018,.016,.014,.001],'cloth' if not storm else 'ink',S,5,False)
+    for s in (-1,1):
+        m.sweep([(x+a*s+e,y,z) for z,a,e in rows],
+            [.008,.007,.008,.008,.001],'edge' if s==1 else 'light',S,5)
+def spear(m):
+    handle(m,-.202,.858,r=.022)
+    x=-1.045
+    m.sweep([(x,-.049,2.373),(x,-.049,2.449),(x,-.049,2.482)],
+        [.025,.055,.039],'gold',S,8,False)
+    m.stack([(2.464,.031,.026,-.049,x),(2.546,.09,.048,-.049,x),(2.795,.003,.003,-.049,x)],'light',S,4,False)
+    for s in (-1,1):
+        m.sweep([(x,-.056,2.437),(x+.103*s,-.056,2.54),(x+.043*s,-.056,2.635)],
+            [.016,.014,.003],'gold',S,6)
+    jewel(m,x,-.088,2.515,.028,S,'gem')
+def extra_body(m,g):
+    if g=='Ares':
+        cuirass(m,False,'ink')
+        for s,l in SIDES:
+            arm=l+'UpperArm'
+            for j in range(3):
+                x=s*(.316+.047*j);z=1.651-.046*j
+                m.stack([(z-.096,.121,.137,.01,x),(z-.062,.128,.167,0,x),
+                  (z+.045,.144,.164,.003,x),(z+.095,.061,.119,.02,x)],
+                   ['edge','gold' if j==0 else 'cloth','copper'],arm,10,False)
+            for i in range(4):
+                b=l+'UpperLeg'
+                x=s*(.178+i*.043)
+                m.sweep([(x,-.119+.031*i,.996),(x+s*.019,-.124+.026*i,.895),
+                       (x+s*.026,-.149+.029*i,.766+.009*i)],
+                       [(.023,.016),(.024,.018),(.014,.015)],'shadow' if i%2 else 'gold',b,6,False)
+            m.sweep([(0,-.249,1.413),(s*.153,-.217,1.455),(s*.251,-.142,1.534)],
+                [.01,.027,.01],'copper',C,6)
+        stripe(m,[(-.229,-.14,1.66),(-.117,-.234,1.557),(.021,-.266,1.475),(.14,-.175,1.363),(.2,-.105,1.305)],
+            ['shadow','hair'],C,.029)
+        jewel(m,0,-.278,1.491,.061,U,'gem')
+        sword(m)
+    elif g=='Athena':
+        spear(m)
+        for s,l in SIDES:
+            a=l+'UpperArm'
+            m.stack([(1.506,.123,.138,0,.349*s,a),(1.538,.151,.166,0,.338*s,a),
+                (1.602,.168,.182,0,.331*s,a),(1.714,.129,.133,0,.294*s,duo(a,U,.665)),
+                (1.741,.071,.106,0,.26*s,U)],['gold','trim','ivory','gold'],U,11,False)
+            stripe(m,[(0,-.231,1.408),(s*.114,-.196,1.515),(s*.204,-.139,1.621),(s*.256,-.039,1.732)],
+                ['gold','cloth','ivory'],U,.034)
+            for i in range(4):
+                m.sweep([(s*.166,-.132,1.599+i*.017),(s*.294,-.167,1.614+i*.028),
+                         (s*.476,-.048,1.556+i*.071)],
+                        [(.019,.019),(.026,.021),(.006,.004)],'edge' if i==0 else 'ivory',U,6,False,Z)
+        jewel(m,0,-.249,1.421,.081,C,'ink')
+        for s in (-1,1):m.orb((s*.026,-.279,1.422),(.014,.009,.014),'light',C,6,3)
+        # A round aegis on the outside of the forward bracer.
+        center=V((.842,-.201,1.643))
+        for i in (-1,1):
+            pt=center+X*(i*.07)
+            m.bar(pt+Y*.148,pt,.037,'leather','LeftLowerArm',8,.025)
+            m.bar(pt+Y*.065,pt,.033,'gold','LeftLowerArm',7,.043)
+        m.bar(center-Y*.039,center+Y*.021,.237,'cloth','LeftLowerArm',24,smooth=False)
+        for r,k in [(.231,'edge'),(.185,'gold'),(.078,'light')]:
+            m.hoop(center-Y*.044,r,.013,k,'LeftLowerArm',20,5)
+        for j in range(8):
+            t=TAU*j/8
+            m.bar(center-Y*.047+(X*sin(t)+Z*cos(t))*.084,center-Y*.047+(X*sin(t)+Z*cos(t))*.165,
+                .017,'gold','LeftLowerArm',5,.004)
+        jewel(m,.842,-.261,1.643,.061,'LeftLowerArm','gem')
+    else:realm_body(m,g)
+def extra_head(m,g):
+    if g in ('Athena','Ares'):
+        hair_back(m,.173 if g=='Ares' else .326,.037)
+        greek_helm(m,g=='Ares')
+        if g=='Athena':
+            for s in (-1,1):
+                m.sweep([(s*.134,.043,1.9),(s*.129,-.054,1.794),(s*.137,-.119,1.715),
+                      (s*.173,-.148,1.638)],[.035,.039,.028,.006],'hair',H,8)
+    else:realm_head(m,g)
