@@ -10,6 +10,9 @@ def wardrobe(g):
         'Horus':dict(skin='9B613D',ink='0B3453',shadow='B92D2A',cloth='137F90',gem='EC6819',light='FFF5AB',copper='BE4732'),
         'Anubis':dict(skin='1B1B2A',hair='242539',ink='11182B',cloth='067879',shadow='343449',gem='2CE8BF',light='FFCD64',lips='302034'),
         'Neith':dict(skin='9D593C',hair='101327',ink='0C283C',cloth='057F88',shadow='C02B2E',gem='E87025',light='FFE899',lips='99312D'),
+        'Raijin':dict(skin='C46046',hair='FFEBCB',ink='3B1533',shadow='9C1C29',cloth='B32132',gem='39CEEB',light='C6F7FF',lips='6C231F'),
+        'Susanoo':dict(skin='DA8754',hair='182238',ink='221942',shadow='205B80',cloth='B8223E',gem='49CADD',light='EDFAFF',lips='78291F'),
+        'Tsukuyomi':dict(skin='F6C29E',hair='251733',shadow='615380',ink='361337',cloth='8E294B',gem='DDC4FE',light='FAF8FF',gold='CCD4FC',edge='FFF2CE',lips='9C4441'),
     }.get(g)
 def jewel(m,x,y,z,r,w,core='gem',metal='gold',sides=8):
     m.orb((x,y,z),(r,r*.48,r),metal,w,sides,4,smooth=False)
@@ -427,3 +430,167 @@ def expression(obj,m,rig,g):
     driver=curve.driver;driver.type='AVERAGE'
     variable=driver.variables.new();variable.name='draw';variable.type='SINGLE_PROP'
     variable.targets[0].id=rig;variable.targets[0].data_path='["draw"]'
+
+def drum(m,p,r):
+    p=V(p)
+    m.bar(p-Y*.059,p+Y*.059,r,'cloth',U,14,smooth=False)
+    for s in (-1,1):
+        a=p+Y*(s*.059)
+        m.hoop(a,r,.013,'gold',U,14,4,s*Y)
+        m.bar(a,a+Y*(s*.009),r*.843,'ivory' if s<0 else 'ink',U,14)
+        for j in range(3):
+            t=TAU*j/3
+            k='ink' if s<0 else 'gem'
+            pts=[a+Y*(s*.012)+r*b*(cos(t+v)*X+sin(t+v)*Z) for v,b in [(0,.364),(.31,.51),(.744,.586),(1.43,.493)]]
+            m.sweep(pts,[r*.216,r*.169,r*.113,r*.014],k,U,6,True,Y)
+        m.hoop(a+Y*(s*.012),r*.738,.007,'gold',U,12,4,s*Y)
+def folded(m,l,heights,colors):
+    # Flared sleeve sections in the rest orientation of the shared arms.
+    s=1 if l=='Left' else -1
+    w=l+'UpperArm'
+    m.loft([((s*t,0,1.64),Y*a,Z*s*b,w) for t,a,b in heights],colors,12,False)
+def moon(m,center,r,w,material='gold',rise=0):
+    c=V(center)
+    for s in (-1,1):
+        m.sweep([c+r*V((s*x,0,z)) for x,z in [(0,-.92),(.467,-.814),(.803,-.466),(.911,.039),(.79,.438),(.5,.805)]],
+            [(.131*r,.152*r),(.135*r,.157*r),(.102*r,.141*r),(.088*r,.121*r),(.059*r,.079*r),(.01*r,.007*r)],
+            material,w,8,True,Y)
+def ribbon(m,s,top,col,wide=.036):
+    m.sweep([(s*.074,-.205,top),(s*.134,-.182,1.36),(s*.189,-.084,1.241),(s*.214,-.04,1.125)],
+        [(wide,.019),(wide,.021),(wide,.024),(.027,.014)],col,U,7,False,X,[U,C,'Spine','Hips'])
+def pacific_body(m,g):
+    if g=='Raijin':
+        cuirass(m,True,'ink')
+        # Drum rack forms an arch high behind the head with the lower tips left free.
+        pts=[(.602*cos(i*pi/18),.121,1.76+.559*sin(i*pi/18)) for i in range(19)]
+        m.sweep(pts,.031,'gold',U,7)
+        for j in range(5):
+            t=.224+j*(pi-.448)/4
+            drum(m,(.602*cos(t),.121,1.76+.559*sin(t)),.157 if j==2 else .14)
+        for s,l in SIDES:
+            shoulders(m,s,l,1.011,'shadow')
+            for j in range(5):
+                t=j*.336
+                m.orb((s*(.048+.057*j),-.25+.155*(1-cos(t)),1.498+.149*(1-cos(t))),
+                      .049,'gem' if j%3==0 else 'edge',U,8,4)
+            for j in range(3):
+                z=1.718-j*.049
+                m.sweep([(s*.184,-.131,z+.02),(s*.333,-.199,z),(s*.532,-.081,z+.063)],
+                    [.016,.032,.009],'edge' if j==0 else 'ink',l+'UpperArm',6)
+            m.stack([(.201,.095,.09,.003,s*.142),(.239,.098,.099,0,s*.142),(.419,.105,.123,-.022,s*.142),
+                (.477,.102,.116,-.026,s*.142)],['gold','shadow','trim'],l+'LowerLeg',9,False)
+        handle(m,-.203,.435)
+        m.bar((-1.204,-.045,2.019),(-.886,-.045,2.019),.081,'cloth',S,10)
+        for j in (-1,1):
+            x=-1.045+j*.142
+            m.bar((x-j*.018,-.045,2.019),(x+j*.033,-.045,2.019),.096,'gold',S,10)
+        jewel(m,-1.045,-.131,2.019,.063,S)
+    elif g=='Susanoo':
+        sword(m,True)
+        for s,l in SIDES:
+            arm=l+'UpperArm'
+            n=5 if s==1 else 2
+            for j in range(n):
+                h=1.693-j*.048;x=s*(.288+j*.033)
+                m.stack([(h-.09,.134,.155,-.021,x),(h-.064,.147,.17,-.025,x),
+                    (h-.017,.135,.162,-.018,x),(h+.031,.093,.142,0,x)],
+                   ['light' if j==0 else 'gold','cloth' if j%2 else 'shadow','ink'],arm,11,False)
+            for j in range(3):
+                ribbon(m,s,1.49+j*.049,'ink' if j==1 else 'shadow',.041)
+            # Break the dark shoulder line with a wind-blown vermilion sash.
+            stripe(m,[(0,-.24,1.441),(s*.094,-.226,1.546),(s*.237,-.131,1.676),(s*.244,.01,1.741)],
+                ['gold','cloth','ink'],U,.029)
+            for i in range(3):
+                x=s*(.113+i*.038)
+                m.sweep([(x,.148,1.591),(x,.207,1.48),(x+s*.064,.232,1.265),
+                   (x+s*(.041+i*.015),.254,1.042+i*.047)],
+                   [.028,.039,.044,.003],'shadow' if i%2 else 'ink',C,7,False)
+        jewel(m,0,-.23,1.414,.063,C,'gem')
+        m.stack([(1.633,.145,.164),(1.666,.183,.171),(1.718,.166,.146),(1.773,.138,.123)],
+            ['ink','cloth','trim'],U,14,False)
+    elif g=='Tsukuyomi':
+        m.stack([(1.095,.223,.163),(1.111,.219,.164),(1.184,.21,.161),(1.201,.209,.163)],
+            ['edge','shadow','gold'],'Hips',16,False)
+        for s,l in SIDES:
+            folded(m,l,[(.307,.138,.146),(.414,.163,.181),(.517,.177,.204),(.552,.184,.21),
+                (.606,.195,.211),(.623,.197,.217)],['ink','shadow','ivory','trim2','gold'])
+            stripe(m,[(s*.196,-.104,1.69),(s*.111,-.192,1.598),(0,-.218,1.471),
+                   (-s*.144,-.138,1.306)],['gold','ink','cloth'],C,.024)
+            m.sweep([(s*.213,-.103,1.658),(s*.281,-.08,1.735),(s*.398,.044,1.839),
+                     (s*.482,.141,1.882)],[.031,.062,.034,.002],'gold',U,8)
+            for j in range(4):
+                z=1.573+j*.027
+                m.orb((s*(.091+j*.043),-.209+.019*j,z),.025,'edge' if j%2 else 'gem',U,7,4)
+            m.sweep([(s*.147,.146,1.663),(s*.179,.231,1.424),(s*.193,.252,1.054),
+                (s*.168,.267,.692)],[(.072,.029),(.112,.03),(.124,.036),(.059,.039)],'ink',U,8,False,X,[U,C,'Hips','Hips'])
+        jewel(m,0,-.237,1.548,.06,U,'gem','gold')
+        handle(m,-.182,.283)
+        moon(m,(-1.045,-.045,2.076),.205,S,'edge')
+        m.orb((-1.045,-.045,2.098),.091,'light',S,11,6)
+        m.hoop((-1.045,-.045,2.098),.13,.009,'gem',S,24,5)
+    else:andean_body(m,g)
+
+def pacific_head(m,g):
+    if g=='Raijin':
+        # Broad storm hair forms a pale break between the two sides of the drum rack.
+        hair_back(m,.283,.057,True)
+        for j in range(-4,5):
+            x=.04*j
+            m.sweep([(.77*x,-.122,2.021),(x,-.16+.018*abs(j),2.091),
+                  (1.17*x,-.087,2.183-.017*abs(j)),(x*1.32,.001,2.207-.011*abs(j)),
+                  (x*1.52,.059,2.17+.031*cos(j))],
+                  [.028,.045,.057,.035,.002],'hair' if j%3 else 'ivory',H,7,True,X)
+        for s in (-1,1):
+            for j in range(3):
+                m.sweep([(s*.126,-.064,2.086-j*.05),(s*.194,-.07,2.012-.043*j),
+                       (s*.243,.009,2.043-j*.046),(s*.251,.048,2.09-.042*j)],
+                       [.016,.041,.026,.003],'ivory',H,6)
+            m.sweep([(s*.017,-.164,1.917),(s*.089,-.124,1.895),(s*.131,-.083,1.925)],[.003,.012,.005],
+                 'shadow',H,6)
+        m.stack([(1.991,.155,.159,-.016),(2.013,.17,.174,-.017),(2.046,.161,.161,-.01)],
+               ['edge','shadow'],H,16,False)
+        jewel(m,0,-.202,2.021,.041,H,'gem')
+    elif g=='Susanoo':
+        hair_back(m,.25,.056,True)
+        m.orb((0,-.026,2.054),(.149,.143,.115),'hair',H,14,6)
+        for j in range(-2,3):
+            x=.045*j
+            m.sweep([(x,-.113,2.049),(x+.04,-.132,2.116),(x+.079,-.067,2.159),(x+.124,.061,2.179)],
+                     [.028,.041,.034,.003],'hair' if j%2 else 'shadow',H,7,True,X)
+        # High knot and swept loose ends. The profile remains open in front.
+        m.sweep([(0,.046,2.089),(-.012,.066,2.191),(.003,.039,2.252),(.066,.046,2.281)],
+             [.062,.069,.083,.028],['hair','cloth','hair'],H,9,True)
+        for i in range(8):
+            x=i*.024-.086
+            m.sweep([(x,.026,2.231),(x+.06,.05,2.309),(.146+x,.048,2.341),
+                 (.22+x,.09,2.311-i*.009),(.305+x,.121,2.357-i*.013+.021*cos(3*i))],
+                 [.026,.036,.041,.027,.002],'hair' if i%3 else 'shadow',H,7,True,X)
+        for s in (-1,1):
+            for j in range(3):
+                m.sweep([(s*.042,-.045,2.102+.023*j),(s*.117,-.121,2.05+.027*j),
+                    (s*(.178+.019*j),-.089,1.988+.035*j),(s*(.165+.028*j),-.04,1.884+.075*j)],
+                    [.033,.042,.029,.002],'hair' if j!=1 else 'ink',H,7,True,X)
+            m.sweep([(s*.088,-.085,1.821),(s*.047,-.144,1.804),(0,-.153,1.801),(0,-.163,1.765)],
+                     [.009,.027,.039,.005],'hair',H,7)
+        m.stack([(1.994,.157,.163,-.012),(2.021,.159,.165,-.011),(2.063,.151,.148,-.014)],
+               ['gold','cloth'],H,18,False)
+        jewel(m,0,-.18,2.019,.03,H,'gem')
+    elif g=='Tsukuyomi':
+        hair_back(m,.34,.046)
+        for s in (-1,1):
+            for j in range(4):
+                m.sweep([(s*.091,.022*j,2.113),(s*.149,-.055+.04*j,1.968),(s*.17,-.04+.051*j,1.822),
+                      (s*.193,.042+.039*j,1.707),(s*.219,.109+j*.03,1.652+.016*j)],
+                      [.032,.033,.028,.025,.004],'hair' if j!=1 else 'shadow',H,7,True,X)
+            m.sweep([(s*.001,-.008,2.139),(s*.062,-.109,2.117),(s*.121,-.132,2.021),(s*.139,-.113,1.86)],
+              [.018,.048,.028,.005],'hair',H,7)
+            m.hoop((s*.151,-.074,1.841),.036,.007,'edge',H,12,5)
+            m.orb((s*.15,-.074,1.786),(.018,.017,.043),'gem',H,7,4)
+        m.stack([(1.999,.167,.181,-.007),(2.04,.168,.179,-.006),(2.098,.146,.133)],
+                ['trim2','gold'],H,16,False)
+        # Narrow formal cap and a crescent, open to the night sky.
+        m.stack([(2.083,.135,.143),(2.175,.122,.117),(2.307,.085,.107,.038),(2.376,.063,.079,.062),
+               (2.392,.041,.059,.075)],['ink','shadow','ink','gold'],H,13,False)
+        moon(m,(0,-.162,2.212),.216,H,'gold')
+        jewel(m,0,-.206,2.084,.042,H,'gem')
+    else:andean_head(m,g)

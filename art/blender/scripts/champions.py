@@ -29,7 +29,7 @@ def body(m,g):
             (.647,.093,.096,-.035,x,a),(.782,.114,.124,-.005,x,a),(.936,.12,.136,0,x,a),
             (1.025,.104,.11,0,x,duo(h,a,.64))], 'skin' if big else 'ink',a,12)
         # A split hem is bound to each thigh so the cloth travels with the stride.
-        length=.55 if female and g!='Neith' else .706 if big else .755
+        length=.55 if (female or g=='Tsukuyomi') and g!='Neith' else .706 if big else .755
         m.stack([(length,.124 if female else .141,.173,-.024,x),(length+.018,.124 if female else .141,.175,-.023,x),
                  (length+.082,.126 if female else .14,.169,-.017,x),(.972,.133,.155,0,x),(1.033,.123,.149,0,x,duo(h,a,.6))],
                 ['gold','trim2' if female or bird else 'trim','cloth','ink'],a,12,False)

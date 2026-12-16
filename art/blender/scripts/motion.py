@@ -194,6 +194,38 @@ def pose(g,name,t):
             if role=='Support':
                 arm[0][1]+=14*punch
                 arm[1][0]+=11*punch
+        if g=='Raijin' and name in ('H1','H2','Ultimate'):
+            ring=env(t,.09,.29,.36,.74)
+            clap=env(t,.27,.51,.57,.844)
+            arm[1][0]+=(5 if name=='Ultimate' else 17)*ring
+            arm[1][1]+=(7 if name=='Ultimate' else 49)*ring-18*clap
+            arm[1][3]+=(6 if name=='Ultimate' else 31)*ring-17*clap
+            if name=='H1':
+                sweep=env(t,.29,.426,.507,.704)
+                arm[1][2]+=13*sweep
+                arm[1][1]-=14*sweep
+            if name=='Ultimate':
+                avoid=env(t,.05,.225,.461,.61)
+                arm[1][1]+=75*avoid
+                arm[1][0]-=36*avoid
+                arm[1][3]+=19*avoid
+            arm[0][0]+=16*clap
+            lean+=6*clap
+        if g=='Susanoo' and name in ('BasicAttack','H1','H2','Ultimate'):
+            turn=env(t,.046,.28,.302,.507)
+            sweep=env(t,.34,.53,.602,.938)
+            tilt-=7*turn
+            yaw+=-9*turn+9*sweep
+            arm[1][0]+=7*turn+9*sweep
+            arm[0][0]+=13*turn
+        if g=='Tsukuyomi' and name in ('BasicAttack','H1','H2','Ultimate'):
+            gather=env(t,.023,.306,.359,.682)
+            arc=env(t,.276,.61,.688,.983)
+            arm[1][2]+=16*gather
+            arm[0][0]+=11*gather+12*arc
+            arm[0][1]+=27*gather
+            arm[0][3]+=22*gather
+            look-=8*gather
         if g=='Neith':
             if name in ('BasicAttack','H2'):
                 u=releases(g)[name]/CLIPS[name]
