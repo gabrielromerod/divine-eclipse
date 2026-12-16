@@ -5,6 +5,7 @@ from motion import rot
 BASE=UNITY/'Environment/Arena'
 MANIFEST=UA/'Editor/Art/ArenaKit.json'
 ENTRIES=[]
+ONLY=set()
 TILES={
     'Eclipse':('353750','423F63','E5D6F7','8575A7','675789'),
     'Greek':('71869C','B2C1D1','F8F2DC','A7C2D0','698D82'),
@@ -72,7 +73,7 @@ class Kit(Mesh):
     def export(self,realm,kind,mats):
         name='DE_'+realm+'_'+kind
         ob=self.object(name,mats);p=BASE/'Models'/(name+'.fbx')
-        fbx([ob],p)
+        if not ONLY or name in ONLY or kind in ONLY or not p.exists():fbx([ob],p)
         mark(name+' · Model','Exported',p)
         ENTRIES.append(dict(id=name,realm=realm,kind=kind,triangles=len(ob.data.loop_triangles),
            materials=len(ob.data.materials),textureSize=1024,role=self.traversal,boxes=self.boxes))
@@ -371,8 +372,13 @@ def eclipse(mats):
     m.hoop((0,0,4.439),.78,.069,'gem',None,24,5,unit((1,-1,0)))
     m.block(0,2.1,0,2.48,4.2,2.48)
     m.export('Eclipse','Spire',mats)
-def generate():
-    init();ENTRIES.clear()
+def generate(task='kit',selected=()):
+    init();ENTRIES.clear();ONLY.clear()
+    if task=='update':
+        assert selected,'choose the modified module IDs or kinds'
+        ONLY.update(selected)
+    elif task=='objectives':ONLY.update(OBJECTIVES)
+    elif task!='kit':raise ValueError(task)
     for realm in TILES:
         lo,hi,iv,leaf,deep=TILES[realm]
         p=BASE/'Textures'/f'DE_{realm}_Atlas.png'
@@ -383,7 +389,9 @@ def generate():
         pathwork(realm,mats)
         if realm=='Eclipse':
             eclipse(mats)
+            objectives(mats)
         else:
+            explorer(realm,mats)
             for side in ('CornerR','CornerL'):tile(realm,side,mat)
             for piece in (wall,gate,altar,sanctuary,foliage,relief,zone):piece(realm,mats)
             if realm=='Inca':inca(mats)
@@ -392,3 +400,104 @@ def generate():
     mark('Arena · Source','Saved',p)
     write_json(MANIFEST,dict(parts=ENTRIES))
     print('KIT',len(ENTRIES),'modules',sum(e['triangles'] for e in ENTRIES),'unique triangles')
+
+OBJECTIVES=('Gold10G','DroppedGold','LostRelic','Guardian','StartingCache','Explorer')
+
+def plinth(m,r=.868):
+    m.traversal='Pickup'
+    m.disc(.006,r,.07,'ink',12,r*.94)
+    m.disc(.076,r*.92,.034,'gold',12,r*.86)
+    m.disc(.11,r*.84,.08,'shadow',12,r*.778)
+    m.edge(r*.705,.194,.04,'light',20)
+
+def coin(m,p,normal,r,detail=False):
+    c=V(p);d=unit(normal)
+    m.bar(c-d*r*.19,c+d*r*.19,r,'gold',None,12,r*.962,False)
+    m.bar(c+d*r*.19,c+d*r*.219,r*.761,'copper' if detail else 'edge',None,12,smooth=False)
+    if detail:
+        m.hoop(c+d*r*.219,r*.833,r*.075,'edge',None,12,4,d)
+        u,v=frame(d)
+        m.sweep([c+d*r*.223,c+d*r*.331],r*.56,'edge',None,4,False,u)
+        m.sweep([c+d*r*.331,c+d*r*.368],r*.283,'gold',None,4,False,u)
+
+def explorer(realm,mats):
+    m=Kit();m.traversal='Pickup'
+    # A raised compass needle on a low compass rose. No type or sacred figures on the floor.
+    m.edge(.899,.031,.092,'ink',24)
+    m.edge(.811,.037,.058,'gold',24)
+    radial(m,.663,.041,'edge',8,.078,.26)
+    m.disc(.021,.319,.115,'cloth',8,.218)
+    m.disc(.136,.221,.136,'gold',8,.12)
+    m.hoop((0,0,.981),.489,.049,'gold',None,16,5,unit((1,-1,0)))
+    m.stack([(.434,.009,.009),(.926,.237,.237),(.99,.231,.231),(1.664,.006,.006)],
+        ['cloth','gold','light'],None,4,False)
+    m.hoop((0,0,.966),.247,.034,'edge',None,12,4,Z)
+    m.export(realm,'Explorer',mats)
+
+def objectives(mats):
+    m=Kit();plinth(m,.836)
+    for j,(x,y,n) in enumerate([(-.328,-.134,2),(.302,-.154,3),(0,.221,5)]):
+        for i in range(n):
+            coin(m,(x+.036*sin(i*2),y+.026*cos(3*i),.249+.107*i),Z,.254)
+    coin(m,(0,0,1.211),(-1,1,.431),.467,True)
+    for i in range(10):
+        t=TAU*i/10
+        p=V((0,0,1.211))+.594*(unit((1,1,0))*cos(t)+Z*sin(t))
+        m.orb(p,(.051,.051,.097 if i%5==0 else .06),'edge',None,5,2,smooth=False)
+    m.export('Eclipse','Gold10G',mats)
+    # Spilled coins mark an unsecured drop. Keep the same diamond stamp.
+    m=Kit();m.traversal='Pickup'
+    m.stack([(.015,.22,.18),(.102,.414,.336),(.382,.476,.385),(.534,.28,.298),
+           (.625,.192,.197),(.696,.237,.222),(.799,.316,.266)],
+           ['ink','leather','leather','cloth','gold','trim'],None,10,False)
+    for i in range(7):
+        t=i*TAU/7+.24
+        coin(m,(.627*cos(t),.537*sin(t),.072),(.201*cos(t),.156*sin(t),1),.246,i%2==0)
+    coin(m,(.07,.025,.879),(-.755,.423,1),.246,True)
+    m.export('Eclipse','DroppedGold',mats)
+    m=Kit();plinth(m,.829)
+    # A broken gold frame and floating shard keep this distinct from the central orrery.
+    for j in (-1,1):
+        m.sweep([(.14*j,0,.163),(.487*j,0,.439),(.632*j,0,1.014),(.536*j,0,1.388),(.302*j,0,1.71)],
+            [.081,.116,.081,.058,.003],'gold',None,7,False)
+        m.orb((.619*j,0,1.034),.111,'light',None,6,3,smooth=False)
+    m.stack([(.451,.003,.003),(.994,.263,.196),(1.069,.246,.19),
+          (1.421,.194,.134),(1.891,.006,.006)],['cloth','gold','light','gem'],None,5,False)
+    for j in range(6):
+        t=TAU*j/6
+        m.orb((.404*cos(t),.404*sin(t),.783+.187*cos(2*t)),(.051,.051,.126),'light',None,5,2,smooth=False)
+    m.export('Eclipse','LostRelic',mats)
+    m=Kit();plinth(m,1.073)
+    # Paired wings protect the tall center stone. The objective is a fixed prop.
+    m.disc(.189,.639,.234,'cloth',8,.516)
+    m.disc(.418,.548,.084,'gold',8,.593)
+    m.stack([(.502,.471,.442),(1.396,.304,.285),(1.562,.414,.383),
+           (1.653,.392,.377),(1.791,.28,.25)],['ink','gold','light','gold'],None,6,False)
+    m.orb((0,0,1.997),.284,'light',None,8,4,smooth=False)
+    m.hoop((0,0,2.011),.449,.046,'gold',None,20,5,unit((1,-1,.17)))
+    for j in (-1,1):
+        for k in range(3):
+            a=.525+.146*k
+            m.sweep([(.266*j,0,.404),(.465*j,0,.812),(.83*j,0,1.219),
+                      (j*(.524+a*.51),0,1.421+k*.293)],
+                [(.115,.067),(.129,.082),(.097,.067),(.016,.009)],
+                'edge' if k==2 else 'cloth' if k==1 else 'gold',None,6,False,X)
+        m.sweep([(.051*j,-.492,.658),(.348*j,-.389,1.035),(.305*j,-.27,1.406)],
+                [.029,.067,.039],'edge',None,6)
+    m.orb((0,-.431,1.125),(.134,.066,.251),'light',None,6,3,smooth=False)
+    m.export('Eclipse','Guardian',mats)
+    # A neutral supply case with a closed lid. Its contents remain undefined.
+    m=Kit();m.traversal='Pickup'
+    m.slab(0,0,.013,1.529,1.07,.173,'gold',.059)
+    m.slab(0,0,.141,1.431,.976,.539,'cloth',.09)
+    m.slab(0,0,.654,1.478,1.014,.073,'ink')
+    m.slab(0,0,.724,1.498,1.026,.238,'ivory',.107)
+    for s in (-1,1):
+        m.slab(s*.494,0,.176,.126,1.054,.809,'gold')
+        m.slab(s*.494,0,.977,.051,.863,.025,'cloth')
+        m.slab(0,s*.516,.424,.292,.076,.359,'gold')
+        m.orb((0,s*.556,.593),(.097,.033,.097),'light',None,6,3,smooth=False)
+    m.disc(.963,.273,.026,'ink')
+    m.edge(.264,.993,.05,'gold')
+    m.diamond(0,0,.996,.124,.181,'light')
+    m.export('Eclipse','StartingCache',mats)

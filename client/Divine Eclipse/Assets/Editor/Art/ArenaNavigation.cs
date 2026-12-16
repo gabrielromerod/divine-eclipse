@@ -112,7 +112,10 @@ namespace DivineEclipse.Art
                 bool active=t.gameObject.activeInHierarchy;
                 bool target=active && (part.role=="Pickup" ||
                     new[]{"Altar","Sanctuary","Gate","Relic","Lightning","Fog","Sandstorm"}.Contains(k));
-                Add(part.realm,k,pos,active,target);
+                string region=part.realm;
+                if(k=="Gold10G")
+                    region=Compass.Single(name=>t.parent.parent.name.EndsWith(" · "+name,StringComparison.Ordinal));
+                Add(region,k,pos,active,target);
                 if(k=="Terrace")
                 {
                     foreach(int sign in new[]{-1,1})
@@ -149,6 +152,14 @@ namespace DivineEclipse.Art
             Require(goals.Count(p=>p.kind=="Altar")==4 && goals.Count(p=>p.kind=="Sanctuary")==5 &&
                 goals.Count(p=>p.kind=="Relic")==1 && goals.Count(p=>p.kind=="Gate")==8 &&
                 goals.Count(p=>p.kind=="Terrace end")==4 && goals.Length>=38,"incomplete objective set");
+            foreach(string realm in Compass)
+            {
+                Require(goals.Count(g=>g.realm==realm && g.kind=="Gold10G")==2,realm+" Gold spots");
+                Require(goals.Count(g=>g.realm==realm && g.kind=="Explorer")==1,realm+" discovery");
+            }
+            Require(goals.Count(g=>g.kind=="StartingCache")==4 && goals.Count(g=>g.kind=="LostRelic")==1 &&
+                goals.Count(g=>g.kind=="Guardian")==1 && points.Count(g=>g.kind=="DroppedGold" && !g.active)==1,
+                "placeholder, contracts and spare drop");
             var test=new TravelTest{agent=NavMesh.GetSettingsNameFromID(surface.agentTypeID),geometry=surface.useGeometry.ToString(),
                 radius=settings.agentRadius,height=settings.agentHeight,climb=settings.agentClimb,
                 voxel=surface.voxelSize,tileSize=surface.tileSize,obstacles=obstacles.Length,carved=closed,
@@ -185,6 +196,8 @@ namespace DivineEclipse.Art
             var state=closed?"Closed":"Open";
             var file="art/evidence/NavMesh"+state+".json";
             File.WriteAllText(Output(file),JsonUtility.ToJson(test,true)+"\n");
+            foreach(var p in points.Where(p=>p.objective || p.kind=="DroppedGold"))
+                Record("Map · "+p.key,p.active?"Placed and reachable":"Inactive variant",file);
             Record("Arena · NavMesh "+state,$"{routes.Count} paths complete",file);
             return $"{state} · {routes.Count} complete paths · {test.triangles} NavMesh triangles";
         }

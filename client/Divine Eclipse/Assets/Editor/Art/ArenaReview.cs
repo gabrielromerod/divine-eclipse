@@ -52,7 +52,8 @@ namespace DivineEclipse.Art
                        (part.role=="Low" && c is MeshCollider))floors.Add(c);
                     else solids.Add(c);
                 }
-                if(new[]{"Altar","Sanctuary","Gate","Relic","Seat","Terrace"}.Contains(part.kind))
+                if(new[]{"Altar","Sanctuary","Gate","Relic","Seat","Terrace"}.Contains(part.kind) ||
+                   part.role=="Pickup" && obj.activeInHierarchy)
                 {
                     var name=part.realm+" "+part.kind;
                     int n=1;
@@ -128,6 +129,27 @@ namespace DivineEclipse.Art
             Object.DestroyImmediate(tex);
             return new Walk{reachable=reachable,missingFloor=missing,routes=list.ToArray(),closed=closed};
         }
+        static void CaptureObjectives(Camera cam,Dictionary<GameObject,Module> layout)
+        {
+            foreach(var group in layout.Where(p=>p.Value.role=="Pickup" || p.Value.role=="Relic").GroupBy(p=>p.Value.id))
+            {
+                var root=group.First().Key;
+                bool active=root.activeSelf;
+                try
+                {
+                    root.SetActive(true);
+                    var bounds=root.GetComponentInChildren<MeshRenderer>().bounds;
+                    var rot=Iso;
+                    cam.orthographicSize=1.67f;
+                    cam.transform.SetPositionAndRotation(bounds.center-rot*Vector3.forward*10,rot);
+                    var file=$"art/renders/Arena/Objects/{group.Key}.png";
+                    Capture(cam,512,512,file);
+                    Record(group.Key+" · Camera","Captured",file);
+                }
+                finally{root.SetActive(active);}
+            }
+        }
+
         public static string TestArena()
         {
             BatchReady();
@@ -189,6 +211,8 @@ namespace DivineEclipse.Art
                     var turn=Quaternion.Euler(0,90*i,0);
                     Snap(Compass[i],1600,900,15.5f,turn*Vector3.forward*40,42,turn*Quaternion.Euler(43,-19,0));
                 }
+                CaptureObjectives(cam,layout);
+                InspectSightlines(cam,layout);
                 res.open=Survey(layout,false);res.landslides=Survey(layout,true);
                 Require(res.landslides.reachable<res.open.reachable,"landslides must change traversal");
                 var file="art/evidence/Arena.json";
