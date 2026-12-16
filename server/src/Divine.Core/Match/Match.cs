@@ -5,8 +5,9 @@ namespace Divine.Core
     /// <summary>
     /// One match from the open lobby to settlement. It owns the phase clock and decides what each
     /// phase allows. Money moves only through <see cref="MatchEconomy"/> and the custody port.
+    /// Play actions live in Match.Play.cs.
     /// </summary>
-    public sealed class Match
+    public sealed partial class Match
     {
         private readonly IClock _clock;
         private readonly MatchRoster _roster;
@@ -21,13 +22,16 @@ namespace Divine.Core
             _roster = new MatchRoster(rosterSize);
             _standings = new MatchStandings(_roster);
             Economy = new MatchEconomy(id, ledger);
-            _closer = new MatchCloser(id, custody, Economy, _standings);
+            Objectives = new Objectives(Economy, ObjectiveWiring());
+            Checkpoints = new CheckpointLog(ledger);
+            _closer = new MatchCloser(id, custody, Economy, _standings, Objectives);
             _funding = new MatchFunding(id, custody, Economy, _roster);
-            State = MatchState.Open;
         }
 
         public MatchState State { get; private set; }
         public MatchEconomy Economy { get; }
+        public Objectives Objectives { get; }
+        public CheckpointLog Checkpoints { get; }
         public Settlement? Result => _closer.Last?.Settlement;
         public IReadOnlyList<string> FinalStandings => _closer.Last?.Standings ?? new List<string>();
         public IReadOnlyList<string> Roster => _roster.Players;
@@ -35,9 +39,6 @@ namespace Divine.Core
         public IReadOnlyList<string> Alive => _standings.Alive;
         public long PhaseEndsAt => _phases.EndsAt(State);
         public long StakeOf(string player) => _roster.StakeOf(player);
-
-        private bool InCombat => State == MatchState.Combat || State == MatchState.SuddenDeath;
-        private bool IsPlaying => State == MatchState.Preparation || InCombat;
 
         public void Join(string player, long stake)
         {
@@ -67,59 +68,16 @@ namespace Divine.Core
             _phases.StartMatch(_clock.NowSeconds);
         }
 
-        /// <summary>Advance the phase from the clock. Call it often. It is safe to repeat.</summary>
+        /// <summary>Advance the phase and the objectives from the clock. Safe to repeat.</summary>
         public void Tick()
         {
             MatchState next = _phases.Next(State, _clock.NowSeconds, _standings.Alive.Count);
-            if (next == State) return;
             if (next == MatchState.Cancelled) { Cancel(); return; }
-
-            State = next;
-            if (next != MatchState.Combat) return;
-            _standings.EliminateAbandoned();
-            CheckForWinner();
+            if (next != State) EnterPhase(next);
+            if (!IsPlaying) return;
+            Objectives.Tick();
+            Checkpoints.Tick(_phases.Elapsed(_clock.NowSeconds));
         }
-
-        public void BreakArmor(string victim, ArmorPiece piece, IReadOnlyList<Attacker> attackers)
-        {
-            Guard.Require(InCombat, "NOT_COMBAT");
-            Economy.BreakPiece(victim, piece, attackers);
-        }
-
-        public void Eliminate(string victim, string eliminator)
-        {
-            Guard.Require(InCombat, "NOT_COMBAT");
-            if (_standings.IsOut(victim)) return;
-            Economy.Eliminate(victim, eliminator);
-            _standings.MarkEliminated(victim);
-            CheckForWinner();
-        }
-
-        public void BuyArmor(string purchaseId, string player, long amount)
-        {
-            Guard.Require(IsPlaying, "WRONG_STATE");
-            Economy.BuyArmor(purchaseId, player, amount);
-        }
-
-        public void CreditContract(string sourceId, string player, long amount)
-        {
-            Guard.Require(IsPlaying, "WRONG_STATE");
-            Economy.CreditEarning(sourceId, Accounts.Contracts, player, amount);
-        }
-
-        /// <summary>Voluntary exit or a missed 60-second reconnect window.</summary>
-        public void Abandon(string player)
-        {
-            Guard.Require(IsPlaying, "WRONG_STATE");
-            if (_standings.HasAbandoned(player)) return;
-            Economy.Forfeit(player);
-            _standings.MarkAbandoned(player);
-            if (!InCombat) return;
-            _standings.MarkEliminated(player);
-            CheckForWinner();
-        }
-
-        public void SetTiebreak(IReadOnlyList<string> survivorsBestFirst) => _standings.SetTiebreak(survivorsBestFirst);
 
         /// <summary>Compute standings, settle the ledger once and pay the wallets.</summary>
         public Settlement Finish()
@@ -140,11 +98,6 @@ namespace Divine.Core
             Settlement result = _closer.Cancel().Settlement;
             State = MatchState.Cancelled;
             return result;
-        }
-
-        private void CheckForWinner()
-        {
-            if (InCombat && _standings.Alive.Count <= 1) State = MatchState.Ending;
         }
     }
 }

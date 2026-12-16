@@ -213,6 +213,20 @@ Each gap has a proposed default, so work can start. Items marked **decide** need
 
 The ports in [§12](12-interface-contracts.md) cover sections 4 to 6 above. The match lifecycle is the core’s first test target, then money events, then combat. Resolve the **decide** items before writing the matching core module. Pick the server language before starting.
 
+## 10. Implementation status
+
+Built in `server/` and covered by tests. Money and the wallet are simulated in SQLite. Everything else runs for real.
+
+**HTTP (section 4).** Every endpoint is built. Extra routes: `POST /matches/{id}/armor/buy`, `GET /matches/{id}/contracts`, `POST .../contracts/{cid}/accept`, `POST .../contracts/{cid}/coop/propose` and `/coop/respond`, `GET /matches/{id}/loot`, `/relic` and `/checkpoints`. `GET /me` includes the match history. Payment uses a reference from `payment-intent` that `payment-confirm` must sign (`PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH`). Login challenges are limited to 10 per wallet per minute (`RATE_LIMITED`) and expire (`CHALLENGE_EXPIRED`).
+
+**Ledger instructions (section 6).** All are built as idempotent core rules: `join_match`, `refund_before_start`, `start_match`, `reserve_contract`, `release_reserve`, `credit_altar_tick`, `credit_contract`, `lock_coop_split`, `secure_loot`, `drop_loot`, `fund_relic`, `credit_relic`, `buy_armor`, `break_armor`, `eliminate_player`, `forfeit`, `checkpoint`, `end_match`, `settle_match` and `cancel_match`. `lock_coop_split` and `drop_loot` change state only, because they move no money. The checkpoint stores a snapshot. The MagicBlock adapter will commit it to Solana.
+
+**Operator stand-ins.** Under `/operator/matches/{id}/...` the operator issues contracts, sends altar ticks and completions, moves loot and captures the relic. They call the same rules the game server will call once it can verify positions.
+
+**Realtime (section 5).** `/ws/matches/{id}` supports `Resume`, `Ack`, `Leave`, `ForgeStart`, `ForgeCancel`, `ContractAccept`, `CoopPropose` and `CoopRespond`. The server pushes `Welcome`, `LedgerEvent`, `BalanceChanged`, `PhaseChanged`, contract, coop, loot and relic updates, and `MatchEnded`. `Input`, `Attack`, `Ability` and `Interact` answer `NOT_IMPLEMENTED`, and so does `Snapshot`, `Hit`, `ArmorBroken`, `PlayerEliminated`, zone and regional events. They need the combat simulation.
+
+**Defaults chosen where the rules were silent.** Contracts issue every 90 seconds from the match start until minute 12, cycling Altar, Lost Relic and Alliance, all public. The relic funds itself at minute 12 from the unreserved contract and loot money, and an uncaptured fund is shared equally at the end. A contract must be accepted before its reward can pay. Buying armor spreads equally across the three pieces.
+
 ---
 
 [Interface contracts](12-interface-contracts.md) · [Architecture](08-architecture.md) · [The Divine Treasury System](07-economy.md) · [Open items](11-open-items.md) · [Documentation index](README.md)

@@ -15,10 +15,14 @@ namespace Divine.Core
 
         public void Buy(string purchaseId, string player, long amount)
         {
+            if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+            if (_state.Purchases.Contains($"{player}:{purchaseId}")) return;
             if (Value(player) + amount > Usdc.MaxArmor) throw new InvalidOperationException("CAP_REACHED");
+            if (_state.Ledger.Balance(Accounts.Earnings(player)) < amount) throw new InvalidOperationException("BALANCE_SHORT");
 
             var entries = new[] { new LedgerEntry(Accounts.Earnings(player), Accounts.Armor(player), amount) };
             if (!_state.Post($"buy:{player}:{purchaseId}", "buy_armor", entries)) return;
+            _state.Purchases.Add($"{player}:{purchaseId}");
 
             long[] added = LargestRemainder.SplitEqually(amount, 3);
             for (int i = 0; i < 3; i++) _state.Pieces[player][i] += added[i];

@@ -15,16 +15,19 @@ namespace Divine.Core
         private readonly IClock _clock;
         private readonly ISessionStore _store;
         private readonly ISignatureVerifier _verifier;
+        private readonly RateLimiter _limiter;
 
         public AuthService(IClock clock, ISessionStore store, ISignatureVerifier verifier)
         {
             _clock = clock;
             _store = store;
             _verifier = verifier;
+            _limiter = new RateLimiter(clock, 10, 60);
         }
 
         public Challenge Issue(string wallet)
         {
+            _limiter.Hit(wallet);
             string text = "Sign in to Divine Eclipse: " + Guid.NewGuid().ToString("N");
             long expires = _clock.NowSeconds + ChallengeSeconds;
             _store.SaveChallenge(text, wallet, expires);
@@ -35,7 +38,8 @@ namespace Divine.Core
         public Session? Verify(string wallet, string challenge, string signature)
         {
             StoredChallenge? issued = _store.TakeChallenge(challenge);
-            if (issued == null || issued.Wallet != wallet || issued.ExpiresAt < _clock.NowSeconds) return null;
+            if (issued == null || issued.Wallet != wallet) return null;
+            if (issued.ExpiresAt < _clock.NowSeconds) throw new InvalidOperationException("CHALLENGE_EXPIRED");
             if (!_verifier.Verify(wallet, challenge, signature)) return null;
 
             string token = Guid.NewGuid().ToString("N");

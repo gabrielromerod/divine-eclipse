@@ -25,7 +25,7 @@ namespace Divine.Api.Http
         private static (int status, string code) Classify(Exception error) => error switch
         {
             ArgumentOutOfRangeException => (400, "STAKE_OUT_OF_RANGE"),
-            JsonException or BadHttpRequestException => (400, "BAD_REQUEST"),
+            ArgumentException or JsonException or BadHttpRequestException => (400, "BAD_REQUEST"),
             InvalidOperationException e => (StatusFor(e.Message), CodeOf(e.Message)),
             _ => (500, "INTERNAL_ERROR"),
         };
@@ -36,12 +36,18 @@ namespace Divine.Api.Http
             return colon < 0 ? message : message.Substring(0, colon);
         }
 
-        private static int StatusFor(string message) => CodeOf(message) switch
+        private static int StatusFor(string message)
         {
-            "UNAUTHORIZED" or "BAD_SIGNATURE" => 401,
-            "FORBIDDEN" => 403,
-            "NOT_FOUND" => 404,
-            _ => 409,
-        };
+            string code = CodeOf(message);
+            if (code.EndsWith("NOT_FOUND", StringComparison.Ordinal)) return 404;
+            return code switch
+            {
+                "UNAUTHORIZED" or "BAD_SIGNATURE" or "CHALLENGE_EXPIRED" => 401,
+                "FORBIDDEN" => 403,
+                "RATE_LIMITED" => 429,
+                "SPLIT_INVALID" or "WRONG_TICK" => 400,
+                _ => 409,
+            };
+        }
     }
 }

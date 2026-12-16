@@ -58,7 +58,11 @@ namespace Divine.Core
             return room == null ? null : Create(room);
         }
 
-        public void LeaveQueue(string wallet) => _queue.Remove(wallet);
+        public void LeaveQueue(string wallet)
+        {
+            if (!IsQueued(wallet)) throw new InvalidOperationException("NOT_QUEUED");
+            _queue.Remove(wallet);
+        }
 
         private MatchEntry Create(List<KeyValuePair<string, long>> room)
         {

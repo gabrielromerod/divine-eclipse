@@ -6,7 +6,7 @@ namespace Divine.Api.Http
 
     public sealed record QueueRequest(long Stake);
 
-    public sealed record PaymentConfirmRequest(string Signature);
+    public sealed record PaymentConfirmRequest(string? Signature);
 
     public sealed record GrantRequest(string Wallet, long Amount, string? Note);
 
@@ -20,7 +20,17 @@ namespace Divine.Api.Http
 
     public sealed record WalletRequest(string Wallet);
 
-    public sealed record ContractRequest(string SourceId, string Wallet, long Amount);
-
     public sealed record TiebreakRequest(List<string> Order);
+
+    public sealed record BuyArmorRequest(string PurchaseId, long Amount);
+
+    public sealed record ProposeSplitRequest(Dictionary<string, int> Shares);
+
+    public sealed record RespondSplitRequest(bool Agree);
+
+    public sealed record IssueContractRequest(string Kind, string? Recipient);
+
+    public sealed record AltarTickRequest(string Wallet, int Tick);
+
+    public sealed record CaptureRelicRequest(string Wallet, long Seconds);
 }

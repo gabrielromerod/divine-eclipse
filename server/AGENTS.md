@@ -12,7 +12,7 @@ C# on .NET 10, built hexagonally. Only the money and the wallet are simulated. E
 
 ## Folder layout
 
-`Divine.Core` has one folder per concern: `Money`, `Armor`, `Ledger`, `Ports`, `Economy`, `Match`, `Matchmaking`, `Auth`. `Divine.Api` has `Composition` (the only place that picks adapters), `Endpoints`, `Http` and `Infrastructure`.
+`Divine.Core` has one folder per concern: `Money`, `Armor`, `Ledger`, `Ports`, `Economy`, `Match`, `Objectives` (contracts, altar, coop splits, loot, relic), `Matchmaking`, `Auth`. `Divine.Api` has `Composition` (the only place that picks adapters), `Endpoints`, `Http`, `Realtime` (the WebSocket channel) and `Infrastructure`.
 
 ## Commands
 

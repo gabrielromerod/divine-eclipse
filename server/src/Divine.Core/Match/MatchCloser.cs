@@ -23,13 +23,15 @@ namespace Divine.Core
         private readonly ICustodyPort _custody;
         private readonly MatchEconomy _economy;
         private readonly MatchStandings _standings;
+        private readonly Objectives _objectives;
 
-        public MatchCloser(string matchId, ICustodyPort custody, MatchEconomy economy, MatchStandings standings)
+        public MatchCloser(string matchId, ICustodyPort custody, MatchEconomy economy, MatchStandings standings, Objectives objectives)
         {
             _matchId = matchId;
             _custody = custody;
             _economy = economy;
             _standings = standings;
+            _objectives = objectives;
         }
 
         /// <summary>The outcome of the last close, or null while the match is still open.</summary>
@@ -38,6 +40,7 @@ namespace Divine.Core
         public MatchOutcome Settle()
         {
             List<string> standings = _standings.Build();
+            _objectives.CloseOut();
             Settlement result = _economy.Settle(standings.GetRange(0, Math.Min(3, standings.Count)));
             PayWallets(result);
             return Last = new MatchOutcome(result, standings);

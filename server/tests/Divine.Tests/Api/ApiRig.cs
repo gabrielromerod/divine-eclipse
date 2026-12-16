@@ -3,6 +3,7 @@ using System.Net.Http.Json;
 using System.Text.Json;
 using Divine.Fakes;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 
 namespace Divine.Tests.Api
 {
@@ -28,6 +29,10 @@ namespace Divine.Tests.Api
         public HttpClient Operator { get; }
 
         public HttpClient Anonymous() => _factory.CreateClient();
+
+        public WebSocketClient Sockets() => _factory.Server.CreateWebSocketClient();
+
+        public static string TokenOf(HttpClient client) => client.DefaultRequestHeaders.Authorization!.Parameter!;
 
         /// <summary>Log a wallet in through the real challenge and signature flow.</summary>
         public async Task<HttpClient> Login(string wallet)
