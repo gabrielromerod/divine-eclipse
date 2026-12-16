@@ -4,6 +4,14 @@
   "Encounters": 139,
   "Session": 43,
   "Field": 18,
+  "tuning": {
+    "classes": 4,
+    "actions": 64,
+    "approvedMvpValues": 16,
+    "milestones": 6,
+    "settingsSHA256": "8775027dcda09b530ad350ad75981f3255bab4e1ca6844985c9f5f577e242b5d",
+    "exportSHA256": "d23d3794c74f8049b21d268bd29064bd20c77f63a277556f3fff4207420c646a"
+  },
   "CombatActions": 128,
   "PlayCastsActions": 128,
   "creatureClips": 49,
@@ -32,6 +40,12 @@
     "seams": 392,
     "crossings": 309,
     "maxHeightErrorM": 0.00121
+  },
+  "alignment": {
+    "samples": 23642,
+    "abovePlayer": 17,
+    "insideBase": 70,
+    "maxExposedM": 0.1742
   },
   "movement": {
     "sweeps": 3048,

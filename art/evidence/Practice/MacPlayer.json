@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-16",
+  "engine": "6000.7.0f1",
+  "revision": "dc39500e4145770e3aafd293d49d553ab99f9d3e",
+  "playerSHA256": "cb633722a935d20b11d42e16b5115d27c95c7f51b73fb46dfd1b6091fda1d000",
+  "logSHA256": "7bb5ef485875ed07b200860b818a09a92d02f31683b66e1feb24df07afcb3348",
+  "exitCode": 0,
+  "exceptionsOrErrors": 0,
+  "device": "Apple M5 Pro",
+  "surfaces": [
+    "1280x720",
+    "3024x1662",
+    "1280x720"
+  ],
+  "shutdownNotices": 15,
+  "existingAnonymousSignIn": true,
+  "method": "Visual observations from the windowed arm64 player, using real keyboard and pointer input. No frame timing or performance inference.",
+  "observed": [
+    "The roster displayed 16 champions with Zeus and 11 AI selected. Return started practice.",
+    "Zeus started at 950 HP and zero XP. Moving up reached Olympus. At 00:08, Q had 6.6 s left, HP was 725 and discovery gave 40 XP.",
+    "Escape paused Zeus at 00:15. Change champion returned to the roster.",
+    "Selected Pachamama and 3 AI. The panel showed 1,050 HP, 5.5 m/s and 7 m basic range. Enter arena started a fresh run.",
+    "Moving down reached the Andes with 40 XP. Moving left reached high ground. Skip to combat showed 05:00 and 113 m, and the expanded map showed camp, buff and boss locations.",
+    "The pause panel at 05:03 kept the 40 XP. Restart returned Pachamama to the sanctuary at 00:00 with 1,050 HP and zero XP.",
+    "Quit the standalone player normally."
+  ]
+}

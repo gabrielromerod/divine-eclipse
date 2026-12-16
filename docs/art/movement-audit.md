@@ -38,3 +38,11 @@ The [160 m map](../05-map-and-eclipse.md) replaces the tile network. The new wor
 The [trail graph](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Eclipse_Layout.json) contains 152 segments in one connected component. Its only single-connection vertex is the temple destination at (−1, 67). Every other trail node has at least two connections. There are zero unused ends and zero trapped platforms.
 
 [3,048 approaches](../../art/evidence/Practice/TraversalSolids.csv) stopped at 762 solid colliders. [1,067 passages](../../art/evidence/Practice/TraversalGaps.csv) passed, with 1.561 m the narrowest. [392 seam samples](../../art/evidence/Practice/Seams.csv) include 309 open crossings, 67 beside solids and 16 at the perimeter. Worst height difference was 1.21 mm. These are sampled geometric checks. [Play Mode routes and visibility](qa-report.md#navigation-and-sightlines) cover the saved map.
+
+## Visible supports
+
+The [Edit Mode probe](../../client/Divine%20Eclipse/ArenaTools/SolidAlignment.cs) found a renderer for each of the 762 solid colliders. It sampled box perimeters at six or more points per side and convex outcrops in 24 directions. At each sample, it clipped the rendered triangles to the band from 0.04 m to 2 m above the floor and measured the horizontal distance to their projection. The 0.20 m review threshold matches the initial survey. Seventeen overhead parts had at least 2.736 m clearance.
+
+The [raw comparison](../../art/evidence/Practice/SolidAlignment.csv) includes one value over the threshold. At (59.575, 1.068), the Japanese castle’s upper box was 0.2995 m from the projected shell. All 47 samples on that tier fell inside the wider solid base at waist height. None had walkable ground within the 0.46 m capsule radius. The exposed base itself measured at most 0.0130 m from the shell. No layout change was needed.
+
+Across 23,642 samples, 70 were inside other solid supports with no nearby walkable point. The largest exposed distance was 0.1742 m at the Greek outcrop near (−11.529, 75.544). This test samples how closely blocking surfaces follow visible geometry. The separate capsule sweeps and passage walks check whether movement actually stops or passes.

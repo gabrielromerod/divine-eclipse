@@ -275,6 +275,8 @@ Compare the [top-down](../../art/renders/Practice/Map/TopDownComparison.png) and
 
 The [pre-change audit](movement-audit.md) records the old faults by position. The current [motor](../../client/Divine%20Eclipse/Assets/Scripts/Arena/ArenaFooting.cs) sweeps a 0.46 m radius, 2 m tall capsule. [3048 approaches](../../art/evidence/Practice/TraversalSolids.csv) stopped at 762 solids. [1067 passages](../../art/evidence/Practice/TraversalGaps.csv) passed both ways. Narrowest gap 1.561 m against a 1.5 m minimum. South Japanese path at (49, −42) measured 4.337 m. [No narrow pairs flagged](../../art/evidence/Practice/TraversalNarrow.csv).
 
+The [mesh comparison](../../art/evidence/Practice/SolidAlignment.csv) found a renderer for each collider and checked 23,642 perimeter samples against triangles in the 2 m standing band. Seventeen overhead colliders clear the capsule. Seventy samples were inside other solid supports with no walkable point within one capsule radius. The largest exposed distance was 0.1742 m. The [castle review](movement-audit.md#visible-supports) keeps the raw outlier.
+
 The [endpoint survey](../../art/evidence/Practice/Exits.csv) and [graph audit](../../art/evidence/Practice/Gameplay.json) show 152 connected trails through 100 nodes, zero unused ends and zero exitless platforms. The temple is the only single-connection destination. All 6 stairs have two ends. All 9 decks have at least 7 exits. [Terrain seams](../../art/evidence/Practice/Seams.csv) differ by at most 1.21 mm. [Thirty corner walks](../../art/evidence/Practice/CornerWalks.csv) passed across the three class speeds.
 
 All 12 spawns reached the other 11 starts and every available site, including trail nodes, landmarks, camps and bosses. The two closed passes alone drop out while carved. All 5,016 paths also passed separate stepwise capsule traversal. Blocking the passes lengthened 50 routes by more than 0.1 m. The largest increase was 6.43 m. The restored navigation CSV matches the open one byte for byte.
@@ -586,13 +588,15 @@ The [Sun Trial Play Mode run](../../art/evidence/Practice/TrainingRegression.jso
 
 The first arena-only build identified [four missing convex bake settings](../../art/evidence/Practice/OutcropAudit.json). The final build had [107 pre-baked mesh colliders](../../art/evidence/Practice/MeshBakes.csv) and packed 132 environment, 16 champion and nine creature FBXs plus 64 icons. The collision warning cleared. Only the four collision import flags and three Editor files changed in Unity after the frame and default build tests. Sun Trial remains the sole default scene.
 
+In the [windowed Mac player](../../art/evidence/Practice/MacPlayer.json), Zeus entered Olympus, gained 40 XP and cast Chain Lightning with eleven AI. Pachamama started with three AI, reached high ground and retained 40 XP on the skip to 5:00. The map, pause and restart controls responded. Restart restored full HP and zero XP. The process exited normally with code 0 and no logged exceptions or errors. Unity printed thread-finalization notices at shutdown. The existing [project-wide sign-in](../../client/Divine%20Eclipse/Assets/PlayerAuthentication/PlayerAuthentication.cs) ran on startup. Local combat has no network dependency.
+
 The [Git and metadata audit](../../art/evidence/Practice/Scope.json) found no changes in 628 protected champion files or 714 effects, icons and portraits relative to 5dd0f6c. The check found 1,455 distinct asset GUIDs and no missing metadata. The original design, economy, training assets, default scene list, telemetry registry, server and programs are untouched.
 
 ## Open issues and limits
 
 - Device FPS, thermal behavior, memory and real touch input remain unmeasured. The PC and Mobile Editor profiles serve different checks.
 
-- The two warnings in each isolated Mac build concern a missing Services project link and missing credentials for native symbol upload. The training test covers local behavior. Cloud delivery was outside this pass. The isolated populated probe also logged a Package Manager pipe error on shutdown after the complete samples and images were written.
+- Each isolated Mac build reported two warnings about a missing Services project link and missing credentials for native symbol upload. The training test covers local behavior. Cloud delivery was outside this pass. The isolated populated probe also logged a Package Manager pipe error on shutdown after the complete samples and images were written.
 
 - Review [low preparation HP and XP pace](../11-open-items.md) with human players. Additional ability tuning and presentation shapes are provisional. The local practice clock ends at defeat or 15 minutes. No competitive acceptance test is claimed.
 

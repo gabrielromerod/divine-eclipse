@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from collections import Counter
 
-from catalog import ROOT, UA, SRC, UNITY, CHECK, OUT, TMP, ROSTER, rel, write_json
+from catalog import ROOT, UA, SRC, UNITY, CHECK, OUT, TMP, ROSTER, NAMES, SLOTS, MVP, rel, rows, write_json
 from verify import git, digest, run, documents
 
 BASE = "5dd0f6c"
@@ -41,7 +41,7 @@ def scope():
         "training": [UA / "Scenes/SunTrial.unity", UA / "Scenes/SunTrial.unity.meta",
                      UA / "Training", PROJECT / "ProjectSettings/EditorBuildSettings.asset"],
         "design": [ROOT / "docs/source", ROOT / "docs/07-economy.md", ROOT / "docs/glossary.md"],
-        "services": [ROOT / "server", ROOT / "programs", UA / "Resources/Telemetry"]
+        "services": [ROOT / "server", ROOT / "programs", UA / "Resources/Telemetry", UA / "PlayerAuthentication"]
     }
     for key, paths in groups.items():
         args = [rel(path) for path in paths]
@@ -163,6 +163,55 @@ def populated():
     print("Validated 600 populated camera samples, 10 captures",revision[:7])
 
 
+def tuning():
+    # Compare the actual serialized ScriptableObject export, not the initializer.
+    from math import isclose
+    def numeric(group, pairs):
+        for k,expected in pairs.items():
+            assert isclose(group[k],expected,abs_tol=.00001),(k,group[k],expected)
+    cfg=read(DEST/"Tuning.json")
+    c=cfg["combat"]
+    defs=list(rows("04-pantheons-and-champions.md"))
+    by_key={r[0]:r[1:] for r in defs}
+    classes=("Tank","Assassin","Mage","Support")
+    regions=("Greek","Japanese","Inca","Egyptian")
+    stats=["Maximum health (HP)","Basic damage","Attacks per second","Speed (m/s)","Basic attack range (m)"]
+    for i,s in enumerate(c["classes"]):
+        assert s["role"]==i and by_key["Attribute"][i]==classes[i]
+        numeric(s,dict(zip(("hp","damage","frequency","speed","range"),
+                           (float(by_key[key][i].replace(",","")) for key in stats))))
+    assert [int(r[1]) for r in defs if len(r)==3 and r[0].isdigit()]==cfg["progression"]["thresholds"]==[0,100,250,450,700]
+    numeric(cfg["progression"],dict(levelBonus=.1,discovery=40,elimination=100,minor=20,firstBuff=30,boss=120,
+            buffReduction=.15,buffSeconds=60,respawn=90,blessingSeconds=90,strength=.1,healing=.1,vitality=.1,resistance=.1))
+    numeric(c,dict(defaultRivals=11,castRange=12,areaRadius=3,ultimateRadius=5))
+    climate=cfg["climate"]
+    numeric(climate,dict(ticksPerSecond=30,preparation=300,duration=900,sandSpeed=.8,stormDamage=.02,
+            lightningDamage=.08,eventInterval=90,warning=5,fog=20,closure=15,sandstorm=20,coverReveal=2))
+    schedule=[(int(r[0]),float(r[1].split()[0]),float(r[2].removesuffix("%"))) for r in
+              rows("05-map-and-eclipse.md") if r[0].isdigit()]
+    assert schedule==list(zip(climate["minutes"],climate["radius"],[round(100*rate,4) for rate in climate["eclipseDamage"]]))
+    assert len(schedule)==6 and [s[1] for s in schedule]==[113,73,53,33,16,4]
+    mvp={(r[0],r[1]):r[2:] for r in defs if len(r)==4 and r[0] in MVP}
+    assert len(mvp)==16 and len(c["roster"])==16 and {k["id"] for k in c["roster"]}==set(ROSTER)
+    for kit in c["roster"]:
+        hero=kit["id"]
+        assert (regions[kit["region"]],classes[kit["role"]])==ROSTER[hero]
+        base=c["classes"][kit["role"]]
+        assert len(kit["actions"])==4
+        for slot,a in zip(SLOTS,kit["actions"]):
+            assert a["name"]==NAMES[hero,slot] and 0<a["release"]<a["cooldown"]
+            if slot=="Basic":
+                numeric(a,dict(damage=base["damage"],cooldown=1/base["frequency"]))
+            if hero in MVP:
+                rule,interval=mvp[hero,a["name"]]
+                desc=[int(n) for n in re.findall(r"[0-9]+",rule)]
+                values=[a[k] for k in ("damage","heal","shield","selfHeal") if a[k]>0]
+                assert desc==values,(hero,a["name"],desc,values)
+                numeric(a,dict(cooldown=float(interval.split()[0])))
+    return dict(classes=4,actions=64,approvedMvpValues=len(mvp),milestones=len(schedule),
+                settingsSHA256=digest(UNITY/"Environment/Arena/DE_Practice.asset"),exportSHA256=digest(DEST/"Tuning.json"))
+
+
 def gameplay():
     checks = {}
     for name in ("Rules", "Combat", "Encounters", "Session", "Field"):
@@ -170,6 +219,7 @@ def gameplay():
         assert rows and not any("FAIL" in line for line in rows),name
         checks[name] = sum(line.startswith("pass |") for line in rows)
     assert checks == dict(Rules=45,Combat=169,Encounters=139,Session=43,Field=18), checks
+    checks["tuning"]=tuning()
     for file, count in (("Combat",128), ("PlayCasts",128)):
         casts = table(file)
         assert len(casts)==count
@@ -245,6 +295,16 @@ def gameplay():
     assert not table("TraversalNarrow")
     assert all(s["result"]=="pass" and float(s["widthM"])>=1.499 for s in gaps)
     assert all(s["result"]=="pass" and int(s["blockedApproachesOf4"])==4 for s in solids)
+    alignment=table("SolidAlignment")
+    assert len(alignment)==len(solids) and all(r["renderer"] for r in alignment)
+    assert Counter(s["solid"] for s in alignment)==Counter(s["solid"] for s in solids)
+    assert all(int(s["samples"])>0 or float(s["clearanceM"])>=2 for s in alignment)
+    assert all(int(s["samples"])==int(s["insideBase"]) or s["maxExposedDistanceM"] for s in alignment)
+    furthest=max(float(s["maxExposedDistanceM"] or 0) for s in alignment)
+    assert furthest<=.2,furthest
+    checks["alignment"]=dict(samples=sum(int(r["samples"]) for r in alignment),
+                            abovePlayer=sum(not int(r["samples"]) for r in alignment),
+                            insideBase=sum(int(r["insideBase"]) for r in alignment),maxExposedM=furthest)
     checks["movement"] = dict(sweeps=len(solids)*4,gaps=len(gaps),narrow=0,
                                minWidth=min(float(s["widthM"]) for s in gaps))
     shortcut=next(s for s in gaps if s["left"]=="Southern path toward Inca")
@@ -285,6 +345,17 @@ def gameplay():
     assert training["bestUnchanged"] and len(training["readings"])==11 and training["pausedFrames"]>=18
     write_json(DEST/"Gameplay.json",checks)
     print(checks)
+
+
+def player():
+    smoke=read(DEST/"MacPlayer.json")
+    build=read(DEST/"ArenaBuild.json")
+    assert smoke["exitCode"]==smoke["exceptionsOrErrors"]==0
+    assert smoke["playerSHA256"]==build["executableSHA256"] and smoke["revision"]==build["revision"]
+    app_log=CLEAN/"App.log"
+    if app_log.exists():
+        assert digest(app_log)==smoke["logSHA256"]
+    print("Standalone observations match arena binary", smoke["revision"][:7])
 
 
 def clean_import():
@@ -361,4 +432,4 @@ def builds():
 if __name__=="__main__":
     for key in sys.argv[1:] or ["gameplay","scope","docs"]:
         {"gameplay":gameplay,"scope":scope,"import":clean_import,"builds":builds,
-         "frames":frames,"populated":populated,"docs":documents}[key]()
+         "frames":frames,"populated":populated,"player":player,"docs":documents}[key]()

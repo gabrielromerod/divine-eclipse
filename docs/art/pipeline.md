@@ -145,7 +145,7 @@ practice_probe() {
 }
 ```
 
-- **Edit Mode** — Run `practice_probe RuleChecks`, `practice_probe CombatCases`, `practice_probe EncounterRules`, `practice_probe Rivals`, `practice_probe Rivals Four`, `practice_probe Journeys` and `practice_probe AmbientReview`. These exercise the saved map, both populations, contested encounters, the clock, cover and motion.
+- **Edit Mode** — Run `practice_probe RuleChecks`, `practice_probe CombatCases`, `practice_probe EncounterRules`, `practice_probe Rivals`, `practice_probe Rivals Four`, `practice_probe Journeys`, `practice_probe SolidAlignment` and `practice_probe AmbientReview`. These exercise the saved map, both populations, contested encounters, the clock, cover and motion.
 - **Interface** — On a saved scene run `unity command test run -- --mode playmode --filter ArenaHudStates --async-tests true`. Poll `unity command test status --format json` to completion. Inspect the current twelve light and dark images in `Temp/UIStates` before keeping them and the result under [HUD](../../art/renders/Practice/HUD) and [UIStates.json](../../art/evidence/Practice/UIStates.json). Capture the actual Game view at selection, entry and during the Eclipse too.
 - **Play Mode** — Start Arena_MVP and leave the selection screen open. Run `practice_probe PracticeFlow`. It returns before its coroutine completes. Wait for the current [Session.txt](../../art/evidence/Practice/Session.txt) to end with the check count and zero failures. Run `practice_probe FieldReview` separately from selection and wait for [Field.txt](../../art/evidence/Practice/Field.txt) to report completion. Do not drive the HUD or run overlapping probes. Confirm that selection has returned before the next group.
 
@@ -213,6 +213,10 @@ practice_batch Training PracticeRegression.Training -quit
 practice_batch Arena PracticeRegression.Arena -quit
 python3 art/blender/scripts/practice_verify.py builds
 ```
+
+### Windowed player
+
+The optional standalone check uses the arena app from this build. Open it in a window and follow [the recorded steps](../../art/evidence/Practice/MacPlayer.json) with both populations. The existing project-wide anonymous sign-in can run at startup. Keep logs, player identifiers and builds outside Git. Record the tested binary digest, observations and exit status separately. `python3 art/blender/scripts/practice_verify.py player` compares that record with the build and the local log if present. Never carry a previous result to a different executable.
 
 ### Renderer comparison
 
