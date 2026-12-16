@@ -1,0 +1,325 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 518d6f093d6434173ba3a74715973be8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DivineEclipse.Arena::DivineEclipse.Arena.PracticeCatalog
+  settings: {fileID: 11400000, guid: 14419a82c40c443ca8b5096b023b5250, type: 2}
+  champions:
+  - id: Zeus
+    prefab: {fileID: 1097730562973530376, guid: aa9e52bc00ff249ffbd9f45e591d76c6, type: 3}
+    portrait: {fileID: 2800000, guid: 08a3f6f1775c54223adff7b65139a856, type: 3}
+    icons:
+    - {fileID: 2800000, guid: de8e58c8393bb4e24b079087c5f39708, type: 3}
+    - {fileID: 2800000, guid: 0ffe26dec0d9249f7be3ed098f47ee43, type: 3}
+    - {fileID: 2800000, guid: 176e199a4d33a4e26936ce9a6eb4e290, type: 3}
+    - {fileID: 2800000, guid: 886be481b252f49c7850f9d37e7a8a4f, type: 3}
+    effects:
+    - {fileID: 9054977438238563121, guid: 860098b4816c54eb0bf65d21b6ed1ae0, type: 3}
+    - {fileID: 1061833587579759501, guid: 372f8fbceb45f4f359779fff0f2e13b5, type: 3}
+    - {fileID: 4111412163028677796, guid: bb022f7d719b344c18daf36a8ae600d9, type: 3}
+    - {fileID: 6889475762897685193, guid: 045911af5b379425c8a64a7495e6db40, type: 3}
+    traceLengths:
+    - 8
+    - 12
+    - 0
+    - 0
+  - id: Poseidon
+    prefab: {fileID: 3191828902819863928, guid: 36c913b88a4b947409ee37d910913cee, type: 3}
+    portrait: {fileID: 2800000, guid: 5df5a684b825c494c9d943785283b702, type: 3}
+    icons:
+    - {fileID: 2800000, guid: f682cce55f6e3487883b2ff4a58600e3, type: 3}
+    - {fileID: 2800000, guid: c2a85b0fdceb34cb7af3ff17c0caf57f, type: 3}
+    - {fileID: 2800000, guid: b93c3476c97884bc7a5a61d8816dc6ed, type: 3}
+    - {fileID: 2800000, guid: 141c1f8079a664ac1bd77b65cb7c3156, type: 3}
+    effects:
+    - {fileID: 4386226592051414328, guid: 73dd2864a3c7c4ccf9dbd9ad6d390c9d, type: 3}
+    - {fileID: 7449819787152707639, guid: df4530a3859a14b9f8f3114f8c3e021b, type: 3}
+    - {fileID: 1830641489321450363, guid: 7cd190875924c49c2a372dffcb4319cf, type: 3}
+    - {fileID: 7438033777978453095, guid: 8f4e8ca3944a846a890f86e8b82d1877, type: 3}
+    traceLengths:
+    - 2.5
+    - 0
+    - 0
+    - 0
+  - id: Ares
+    prefab: {fileID: 322035449760048359, guid: 3d031a98c6fc5486994f4723cc8ec08c, type: 3}
+    portrait: {fileID: 2800000, guid: 61f65bd3ef8c24d599a57bd6ff1ce774, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 14c6f281011f746f4b0b1c5b681f0a1c, type: 3}
+    - {fileID: 2800000, guid: fdf7a15f3b75349a7a767b6f914050e1, type: 3}
+    - {fileID: 2800000, guid: 9524bc72d00274cbf90a450422c20b97, type: 3}
+    - {fileID: 2800000, guid: cc93322c433f94ab695d34b9f0e72152, type: 3}
+    effects:
+    - {fileID: 2102395241368298845, guid: a8c174f2fc2244ec593c50d9630e5b9a, type: 3}
+    - {fileID: 8748866041273371374, guid: 01cbd1eb074d1441f8ce5cc31eaca658, type: 3}
+    - {fileID: 5809661484256165070, guid: 661cdcfe4a2714aa5b2eda9cd89098b8, type: 3}
+    - {fileID: 7483831319048540515, guid: a78143fb5d7c0493899c7d0499c90b8c, type: 3}
+    traceLengths:
+    - 2.5
+    - 12
+    - 0
+    - 0
+  - id: Athena
+    prefab: {fileID: 1917067210231790692, guid: 278623e45060e40079c58653ceb753a9, type: 3}
+    portrait: {fileID: 2800000, guid: 5d014b716734947cfa43101f2b8af1c5, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 45a0979cbde24431eb847cd476b2effb, type: 3}
+    - {fileID: 2800000, guid: e338d7ebedb9549c8ba503914db73fc9, type: 3}
+    - {fileID: 2800000, guid: edf3f397384ae4fbf8fbd3855e56174c, type: 3}
+    - {fileID: 2800000, guid: 84df73e3e0135491692ddbc928ecfb5c, type: 3}
+    effects:
+    - {fileID: 1982705928391388814, guid: 4e1cfcafec73a46e3857a9a056f0cbee, type: 3}
+    - {fileID: 3353446657758072632, guid: 4eeb912300c1b446794b19a3b6d8f230, type: 3}
+    - {fileID: 1636997764332807873, guid: c537b98bd98804757b1a758eb0d3142a, type: 3}
+    - {fileID: 8448229673338037673, guid: 0d178b7c2862b4311ab5f577ad283be5, type: 3}
+    traceLengths:
+    - 7
+    - 0
+    - 0
+    - 0
+  - id: Ra
+    prefab: {fileID: 5943434392704368778, guid: 5bb75f14b851c4d119f4cd5644478a3d, type: 3}
+    portrait: {fileID: 2800000, guid: 54dc960f3074f43e08b96cb60e91ef07, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 1cf8ff5b4d19746eb840725bc9cd38c2, type: 3}
+    - {fileID: 2800000, guid: f768d200dee4d45958992ad74eac29de, type: 3}
+    - {fileID: 2800000, guid: f2ea15066ef354607b49582e97f67906, type: 3}
+    - {fileID: 2800000, guid: 94a1fff34805548a6b1b509dd5118f4a, type: 3}
+    effects:
+    - {fileID: 8714721616925486316, guid: 6b9f876bae3274caab9736d8ab35583f, type: 3}
+    - {fileID: 7679452357283961076, guid: 40147a1e2e40d4a72975d2d4b68c91b0, type: 3}
+    - {fileID: 8927819006089476054, guid: 72a54b02375da4ae5983fb4886807672, type: 3}
+    - {fileID: 6200307357629787766, guid: 20d3322383bbc4b4fbc3614fbd42fd04, type: 3}
+    traceLengths:
+    - 8
+    - 12
+    - 0
+    - 0
+  - id: Horus
+    prefab: {fileID: 4502837238729510288, guid: c3e92920db97741fea9817f30e358cb6, type: 3}
+    portrait: {fileID: 2800000, guid: 97fd14fc8bd134d65b54187fba931030, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 503768e2f7d984c9795a8664755aa2c8, type: 3}
+    - {fileID: 2800000, guid: 3d8bad77cc60c4a19b8d197c1a84f6c5, type: 3}
+    - {fileID: 2800000, guid: df7c7ca32163a4d5097f32ed65b96ae6, type: 3}
+    - {fileID: 2800000, guid: 474edcafd914d4f56afd681e6e927230, type: 3}
+    effects:
+    - {fileID: 7964194594045258542, guid: 90f702a608dd44636971d6fa26d47ab5, type: 3}
+    - {fileID: 303297576338863570, guid: ab2624135be6b421f82c6f54ae8febf9, type: 3}
+    - {fileID: 6327207699898700520, guid: 206fe34291fa34ef692ed699311ab7d6, type: 3}
+    - {fileID: 7297369916821740788, guid: a78e42564de82463eafd74d1c1b99f79, type: 3}
+    traceLengths:
+    - 2.5
+    - 0
+    - 0
+    - 0
+  - id: Neith
+    prefab: {fileID: 6759643437968796573, guid: 3f5a5a58125194ab6be34d61439bfb5c, type: 3}
+    portrait: {fileID: 2800000, guid: cecab7ebc4ec2418d9a4609e357f8393, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 7dd9c181a723f40a19b56979815a1a9e, type: 3}
+    - {fileID: 2800000, guid: 339e4ac6435404091ad5221e2b94f5a8, type: 3}
+    - {fileID: 2800000, guid: ad8052125544a4aedaf1bae6246d9071, type: 3}
+    - {fileID: 2800000, guid: 7b2a78d93c6b44c058f0aed3f6d09d00, type: 3}
+    effects:
+    - {fileID: 6518036021942953648, guid: 1e169f340efcb43cb886eb06177cef69, type: 3}
+    - {fileID: 7360516145955971473, guid: d106559bd1bd24be59ed9757c7911652, type: 3}
+    - {fileID: 1243895150694490262, guid: 01ef1e00c36ea4f3e9ac51ea1dc27a10, type: 3}
+    - {fileID: 1208941771143507967, guid: 46a940ba816b54b11b696115e1571dad, type: 3}
+    traceLengths:
+    - 2.5
+    - 0
+    - 12
+    - 0
+  - id: Anubis
+    prefab: {fileID: 3772735091144972711, guid: a4de15f778f55439b977cd39339e39ab, type: 3}
+    portrait: {fileID: 2800000, guid: e76e75e16f5be4300a2dd3d934051f9b, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 745ab78d6c44c487bba3d3a799d986d7, type: 3}
+    - {fileID: 2800000, guid: 9c64f8269439a46f59b0527744a843e8, type: 3}
+    - {fileID: 2800000, guid: e10d54fadb748482782b772d81b2e86e, type: 3}
+    - {fileID: 2800000, guid: c4b7748d33b72466ea28bd1589e7557a, type: 3}
+    effects:
+    - {fileID: 2769934019246839908, guid: fb7fb4d0cd1cf4e6d8b34eae4c28c59d, type: 3}
+    - {fileID: 2691201765695378526, guid: c57c85333db33419e934b5a80cf80628, type: 3}
+    - {fileID: 2393732803202254640, guid: 1e6dd9aaf2c9542ad8707af44923fee9, type: 3}
+    - {fileID: 7315552320403173819, guid: 5ef79017401394df188453154b170c15, type: 3}
+    traceLengths:
+    - 7
+    - 0
+    - 12
+    - 0
+  - id: Tsukuyomi
+    prefab: {fileID: 5614118783670965786, guid: b506461a4370d48f6ae370b18f4fee58, type: 3}
+    portrait: {fileID: 2800000, guid: 556a4e726e6374be582e2005f07cbfe0, type: 3}
+    icons:
+    - {fileID: 2800000, guid: b40b37866d3a64ea2b6b718f2c3cbe1b, type: 3}
+    - {fileID: 2800000, guid: ccacd078878144132ad14b2132e5c612, type: 3}
+    - {fileID: 2800000, guid: 0645f267e229f4d928970686ab62fe97, type: 3}
+    - {fileID: 2800000, guid: 44ef0045c3b81499ea40e93e99b32c8a, type: 3}
+    effects:
+    - {fileID: 6274602252822370335, guid: e5f83ad9727304a279084e6e36acc609, type: 3}
+    - {fileID: 8405436243369082838, guid: 2209a86fdddb64ab583774551bf92aa2, type: 3}
+    - {fileID: 5164021862131628276, guid: dde9aa570d620435d8e38929ef1a9ac9, type: 3}
+    - {fileID: 3504430115561939361, guid: 8a92b44cce9214b62b6d35fc7b40c6b9, type: 3}
+    traceLengths:
+    - 8
+    - 0
+    - 0
+    - 0
+  - id: Raijin
+    prefab: {fileID: 2561648617615291077, guid: c75ac326da3434f9da4fe5bbbf31febe, type: 3}
+    portrait: {fileID: 2800000, guid: cfc1fe75dc5814e9caadbea63ade196b, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 58258829e2ec44a55abdb00e00aba131, type: 3}
+    - {fileID: 2800000, guid: 2cb15e0ae2de84d5f82ad6bf22e410bc, type: 3}
+    - {fileID: 2800000, guid: 47bcbd2c27078403c95e62e77f5dfe51, type: 3}
+    - {fileID: 2800000, guid: cd9024798c31d4209a1fd644931c61c8, type: 3}
+    effects:
+    - {fileID: 2003529529303218509, guid: 7eab9881786e14412905a1634f3d56fa, type: 3}
+    - {fileID: 7921422351457890321, guid: 9efbe83a4c3f84b00bc5053717976b91, type: 3}
+    - {fileID: 7724793684049690050, guid: 04161c894c0c64255a8c45ec9d3590fe, type: 3}
+    - {fileID: 4220892518332461704, guid: 13e201583b17b473dbf99c61d90191de, type: 3}
+    traceLengths:
+    - 2.5
+    - 0
+    - 0
+    - 0
+  - id: Susanoo
+    prefab: {fileID: 6890036922817426026, guid: 3fd8f98bfdedc4728aae8c2d9021f411, type: 3}
+    portrait: {fileID: 2800000, guid: 84e74254717864c1ca96f15dd7ac6bd9, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 89dc694f8acb7477f8027bdb373238a8, type: 3}
+    - {fileID: 2800000, guid: c983dc840619c420885398dbe52bfc7d, type: 3}
+    - {fileID: 2800000, guid: f8bea8ba00fb14337b38316e19b1fd5e, type: 3}
+    - {fileID: 2800000, guid: f0b6c40fc5c344088932d9d32bc9ffac, type: 3}
+    effects:
+    - {fileID: 5763025081048971592, guid: 85d9ad48ad24e438b9239a72655837cd, type: 3}
+    - {fileID: 3741141381266787810, guid: 5e93b3958256d4900bcdba68214e8598, type: 3}
+    - {fileID: 8832003500515900321, guid: 9a9eb025378054fabbff8c31c8589154, type: 3}
+    - {fileID: 2530661632667925456, guid: 2468cf66a906c44748ce3712a97c8fca, type: 3}
+    traceLengths:
+    - 2.5
+    - 12
+    - 0
+    - 0
+  - id: Amaterasu
+    prefab: {fileID: 6915599778664415659, guid: 4f9e1dc77609740bcaf086df6cec2bb4, type: 3}
+    portrait: {fileID: 2800000, guid: 0a431b431ef554bb784508e90aae9946, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 97080c7ae3936464aae98ab32dd433e6, type: 3}
+    - {fileID: 2800000, guid: a20577833571d4e4fbeff0c32fb0c1f5, type: 3}
+    - {fileID: 2800000, guid: 76ac48b354da84bfba672ea206bac12c, type: 3}
+    - {fileID: 2800000, guid: 3ad7a445876c7468680de50f7689d57b, type: 3}
+    effects:
+    - {fileID: 8342277922997123622, guid: 36e8e3826be1449899642ecd6d5495d5, type: 3}
+    - {fileID: 6259835790393774623, guid: 4e5707d917bf14902a83ad198b028195, type: 3}
+    - {fileID: 4447737521426351361, guid: 976339fa6bd71495f8b56a014f1bde43, type: 3}
+    - {fileID: 5748886628836247913, guid: 13a8f6b09f9d54990a1bb46041b67b8b, type: 3}
+    traceLengths:
+    - 7
+    - 0
+    - 0
+    - 0
+  - id: Inti
+    prefab: {fileID: 601505478270226792, guid: 0ca18f682aa4e4e9f9c2f4062e222275, type: 3}
+    portrait: {fileID: 2800000, guid: 4770f892570e049e79349c11b5d65c5a, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 318ca98516b2445048516a22ee796611, type: 3}
+    - {fileID: 2800000, guid: 52a120df02963412487308ce78c217cc, type: 3}
+    - {fileID: 2800000, guid: 0a022df803f974525aed0d52031ddb79, type: 3}
+    - {fileID: 2800000, guid: 8409dba57fbbe434197329137a606393, type: 3}
+    effects:
+    - {fileID: 4703668270239933874, guid: 4a89447089c234b458fd3e281d87d379, type: 3}
+    - {fileID: 280969034538736318, guid: 215e3f84df66c4c14b8adff8a1cd3192, type: 3}
+    - {fileID: 5458893131368333468, guid: 9b3c9b757b8a74f4e9aeb132c12bec04, type: 3}
+    - {fileID: 1964198943216229242, guid: e42ab7f6aef4c4eec9f9e3506497c9d5, type: 3}
+    traceLengths:
+    - 8
+    - 0
+    - 0
+    - 0
+  - id: Viracocha
+    prefab: {fileID: 6293305483327763964, guid: 4d44994ddcd1e4ced9fc5a2fb9075432, type: 3}
+    portrait: {fileID: 2800000, guid: 19b58c9dac4344ad9bef45e99c740e30, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 24163a94276a44730aaac39c134a52b3, type: 3}
+    - {fileID: 2800000, guid: 284e10c8d0c5c431bba30412f11e2fb4, type: 3}
+    - {fileID: 2800000, guid: 46986fc52f453403cb16e59f432d5c31, type: 3}
+    - {fileID: 2800000, guid: b07669ddb8d654edf8ed0cd71d630e2b, type: 3}
+    effects:
+    - {fileID: 2816891395609063668, guid: aeff09c5b954e4373a595287d57907b3, type: 3}
+    - {fileID: 5310081416180592354, guid: 3bb6f10dc846d4b8bb51865728bbf921, type: 3}
+    - {fileID: 1313411614231892036, guid: 6bc70ce3eb6744a1497ff6f3a73b3015, type: 3}
+    - {fileID: 8530141730276136016, guid: b3a040a1afea64c0193905cee67627af, type: 3}
+    traceLengths:
+    - 2.5
+    - 0
+    - 0
+    - 0
+  - id: Supay
+    prefab: {fileID: 3839565637112410463, guid: 246d72f1d537048c9b41edc678b38cfe, type: 3}
+    portrait: {fileID: 2800000, guid: 64f7581f94ef04d80960ba9386670146, type: 3}
+    icons:
+    - {fileID: 2800000, guid: 03aca5961406644edb2fcdac94495973, type: 3}
+    - {fileID: 2800000, guid: 2a27fcfa4ab7f47609f41675de8e6d0d, type: 3}
+    - {fileID: 2800000, guid: b383fdaca7d614b54904ed1937a0ff18, type: 3}
+    - {fileID: 2800000, guid: 70b9cf83bd3b84635b8514e436061c65, type: 3}
+    effects:
+    - {fileID: 6519406166299534767, guid: ef93b177f193e4c118b745a2507cc5fa, type: 3}
+    - {fileID: 4179148329624869381, guid: 9b2bc4a5c6b5c45d4a2ab9b3e0c61aea, type: 3}
+    - {fileID: 8904817820756263694, guid: 0eab00852812f4271bd7d93664c0ff7c, type: 3}
+    - {fileID: 5718752884836142792, guid: ec4e1e6474ced4946a30f9f23bee34de, type: 3}
+    traceLengths:
+    - 2.5
+    - 12
+    - 0
+    - 0
+  - id: Pachamama
+    prefab: {fileID: 8089789209569408475, guid: eeed3e4318aae4b4aa61a2374a4d1d35, type: 3}
+    portrait: {fileID: 2800000, guid: 04ed8d591fc1e480582ea086539669c9, type: 3}
+    icons:
+    - {fileID: 2800000, guid: f2e4e961788f6421c8e60b66b5cd7edd, type: 3}
+    - {fileID: 2800000, guid: e5745e0e3977a46f69bb428eb136e1f8, type: 3}
+    - {fileID: 2800000, guid: 1631c7d60517d4c508d64f87ba24038d, type: 3}
+    - {fileID: 2800000, guid: 593a707ffe15e4446a3048b7fcb81d25, type: 3}
+    effects:
+    - {fileID: 6095808530197684363, guid: 91612aecf27eb4a9396ff68a65ee45f5, type: 3}
+    - {fileID: 4666712546353904017, guid: c265b5b6e359143ab8e06eedb888a82c, type: 3}
+    - {fileID: 909271777797146681, guid: 1dbe0f25582a84aa0ba157af9338fea5, type: 3}
+    - {fileID: 5654504927406453906, guid: 1d03697dbf9394ac99f318d4c5c61392, type: 3}
+    traceLengths:
+    - 7
+    - 0
+    - 0
+    - 0
+  creatures:
+  - id: Harpy
+    prefab: {fileID: 7733295991952403176, guid: 15ead4c1cb2c342feb21937c0466ce81, type: 3}
+  - id: Cyclops
+    prefab: {fileID: 1453392528198957690, guid: f0a3a39d0c93a46f398aadd8f6bff583, type: 3}
+  - id: Kappa
+    prefab: {fileID: 4786162923353384725, guid: 45474935a51f1470da8cd965073bf143, type: 3}
+  - id: Oni
+    prefab: {fileID: 2114968228656239948, guid: f16ac97c6fa5c4be1af6f055ff08a592, type: 3}
+  - id: Condor
+    prefab: {fileID: 1903989664645365033, guid: d2b8f9bf5c6c74366881a7babdb03220, type: 3}
+  - id: Puma
+    prefab: {fileID: 6113382355033367586, guid: f2bcd23a862b149f4b75ccd56a21c863, type: 3}
+  - id: Amaru
+    prefab: {fileID: 4489018907955711581, guid: a5e09436c10c3466198af4990e35c409, type: 3}
+  - id: Scarab
+    prefab: {fileID: 873951230078786886, guid: 3177da679b0644f49b521eecc93944d5, type: 3}
+  - id: Sphinx
+    prefab: {fileID: 6406659192280482635, guid: 432f41c01ca594522a16f4ea1e8262d8, type: 3}
+  arc: {fileID: 2100000, guid: 78f5ea97336ee42119a6e0121a946090, type: 2}
+  silhouette: {fileID: 2100000, guid: ca0c55e17671f4bec8e55d9c0efa7594, type: 2}
