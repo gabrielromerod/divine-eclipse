@@ -98,6 +98,9 @@ def main(argv):
         studio.lineup(names,g)
     elif task=='proofs':
         studio.fx_proofs()
+    elif task=='sky':
+        import sky
+        sky.generate()
     elif task=='arena':
         import arena
         arena.generate(g,options)

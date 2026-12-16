@@ -142,6 +142,7 @@ namespace DivineEclipse.Art
                     var rot=Iso;
                     cam.orthographicSize=1.67f;
                     cam.transform.SetPositionAndRotation(bounds.center-rot*Vector3.forward*10,rot);
+                    Focus(cam,bounds.center);
                     var file=$"art/renders/Arena/Objects/{group.Key}.png";
                     Capture(cam,512,512,file);
                     Record(group.Key+" · Camera","Captured",file);
@@ -201,6 +202,7 @@ namespace DivineEclipse.Art
                 {
                     cam.orthographicSize=size;
                     cam.transform.SetPositionAndRotation(focus-rotation*Vector3.forward*dist,rotation);
+                    Focus(cam,focus);
                     Capture(cam,w,h,$"art/renders/Arena/{key}.png");
                 }
                 Snap("Gameplay",1920,1080,11.2f,Vector3.zero,29.56f,Iso);

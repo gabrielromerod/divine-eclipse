@@ -1042,3 +1042,20 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Arena · Inca Sanctuary | Captured | [IncaSanctuary.png](../../art/renders/Arena/IncaSanctuary.png) |
 | Arena · Eclipse TopDown | Captured | [EclipseTopDown.png](../../art/renders/Arena/EclipseTopDown.png) |
 | Arena · Eclipse Isometric | Captured | [EclipseIsometric.png](../../art/renders/Arena/EclipseIsometric.png) |
+| Arena · Eclipse panorama | Generated | [DE_Eclipse_Corona.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Corona.png) |
+| Arena · Corona skybox | Assigned | [DE_Eclipse_Corona.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Corona.mat) |
+| Arena · Lightmap settings | Configured | [DE_Eclipse_Dawn.lighting](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Eclipse_Dawn.lighting) |
+| Arena · DE_Eclipse_Dawn volume | Assigned | [DE_Eclipse_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Eclipse_Dawn.asset) |
+| Arena · DE_Greek_Dawn volume | Assigned | [DE_Greek_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Greek_Dawn.asset) |
+| Arena · DE_Japanese_Dawn volume | Assigned | [DE_Japanese_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Japanese_Dawn.asset) |
+| Arena · DE_Inca_Dawn volume | Assigned | [DE_Inca_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Inca_Dawn.asset) |
+| Arena · DE_Egyptian_Dawn volume | Assigned | [DE_Egyptian_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Egyptian_Dawn.asset) |
+| Arena · Lighting | Baked | [LightingData.asset](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/LightingData.asset) |
+| Arena · Sky review | Rendered | [EclipseSky.png](../../art/renders/Arena/EclipseSky.png) |
+| Arena · Baked lighting and profiles | Reloaded and tested | [Lighting.json](../../art/evidence/Lighting.json) |
+| Arena · Lightmap-0_comp_light | 167 receivers | [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) |
+| Arena · Lightmap-1_comp_light | 70 receivers | [Lightmap-1_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr) |
+| Arena · Lightmap-2_comp_light | 77 receivers | [Lightmap-2_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr) |
+| Arena · Lightmap-3_comp_light | 37 receivers | [Lightmap-3_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-3_comp_light.exr) |
+| Arena · Baked reflection | Reloaded | [ReflectionProbe-0.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-0.exr) |
+| Arena · Baked environment | Saved by Unity | [ReflectionProbe-1.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-1.exr) |
