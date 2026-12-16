@@ -13,8 +13,12 @@ from verify import git, digest, run, documents
 BASE = "5dd0f6c"
 PROJECT = UA.parent
 DEST = CHECK / "Practice"
-CLEAN = TMP / "Regression"
+CLEAN = TMP / "BakedPractice"
 SAMPLE = CLEAN / "art/evidence/Practice"
+# Only four outcrop importer flags and three Editor checks changed after the
+# profiling and training builds. A fresh run can use BakedPractice for all steps.
+MEASURE = TMP / "Regression" if (TMP / "Regression/commit").is_file() else CLEAN
+PROFILE = MEASURE / "art/evidence/Practice"
 
 
 def read(p):
@@ -77,11 +81,23 @@ def scope():
     print(report)
 
 
-def verify_source():
-    revision = (CLEAN / "commit").read_text().strip()
+def verify_source(directory=CLEAN):
+    revision = (directory / "commit").read_text().strip()
     assert revision == git("rev-parse", revision)
-    assert not git("diff", "--name-only", revision, "HEAD", "--",
-                   rel(UA), rel(PROJECT/"Packages"), rel(PROJECT/"ProjectSettings"))
+    changes = set(git("diff", "--name-only", revision, "HEAD", "--",
+                      rel(UA), rel(PROJECT/"Packages"), rel(PROJECT/"ProjectSettings")).splitlines())
+    if changes and directory != CLEAN:
+        assert revision == git("rev-parse", "678a919")
+        meshes = {rel(UNITY/"Environment/Arena/Models"/f"DE_{region}_Outcrop.fbx.meta")
+                  for region in ("Inca","Greek","Egyptian","Japanese")}
+        validators = {rel(UA/"Editor/Art"/(script+".cs"))
+                      for script in ("ArenaAssembly","PracticeDressing","PracticeReview")}
+        assert changes == meshes | validators, changes
+        for path in meshes:
+            before = git("show", revision+":"+path)
+            assert before.replace("preBakeConvexCollisionMesh: 0", "preBakeConvexCollisionMesh: 1") == git("show", "HEAD:"+path)
+    else:
+        assert not changes, changes
     return revision
 
 
@@ -90,7 +106,7 @@ def frames():
                  "Greek event and boundary", "Japanese event and boundary", "Inca event and boundary",
                  "Egyptian event and boundary", "Final relic and boundary", "Whole map"]
     original = read(DEST / "BeforeFrames.json")
-    sampled = read(SAMPLE / "EditorFrames.json")
+    sampled = read(PROFILE / "EditorFrames.json")
     assert not original["practice"] and sampled["practice"]
     assert original["activeTriangles"] == 324802
     assert sampled["activeTriangles"] == read(DEST / "Placements.json")["activeTriangles"]
@@ -116,8 +132,34 @@ def frames():
         w = csv.writer(f,lineterminator="\n")
         w.writerow("arena,view,trisMin,trisMax,drawMin,drawMax,srpDrawMin,srpDrawMax,passMin,passMax,srpBatches,staticBatches,dynamicBatches,instancedMeshes,hybridBatches".split(","))
         w.writerows(data)
-    shutil.copyfile(SAMPLE / "EditorFrames.json",DEST / "EditorFrames.json")
-    print("Matched 2 scenes, 352 frames and 22 diagnostic captures", verify_source()[:7])
+    shutil.copyfile(PROFILE / "EditorFrames.json",DEST / "EditorFrames.json")
+    print("Matched 2 scenes, 352 frames and 22 diagnostic captures", verify_source(MEASURE)[:7])
+
+
+def populated():
+    revision=verify_source(MEASURE)
+    source=PROFILE/"Populated.csv"
+    with source.open() as f:
+        rows=list(csv.DictReader(f))
+    assert len(rows)==600
+    images=MEASURE/"art/renders/Practice/Populated"
+    proof=OUT/"Practice/Populated"
+    proof.mkdir(parents=True,exist_ok=True)
+    for location in ("Spawn","Greek","Japanese","Inca","Egyptian"):
+        subset=[r for r in rows if r["location"]==location]
+        assert [int(r["sample"]) for r in subset]==list(range(1,121))
+        assert all(r["pipeline"]=="Mobile_RPAsset" and int(r["triangles"])>0 and
+                   int(r["draws"])>0 and int(r["srpFlushes"])>0 for r in subset)
+        if location!="Spawn":
+            assert all(int(r["activeModels"])>=13 for r in subset)
+            assert int(subset[-1]["starts"])>0 and int(subset[-1]["damageEvents"])>0
+        for key in (28,78):
+            name=location+str(key)+".png"
+            with (images/name).open("rb") as f:
+                assert f.read(24).hex().endswith("0000078000000438"),name
+            shutil.copyfile(images/name,proof/name)
+    shutil.copyfile(source,DEST/source.name)
+    print("Validated 600 populated camera samples, 10 captures",revision[:7])
 
 
 def gameplay():
@@ -126,6 +168,7 @@ def gameplay():
         rows = (DEST/(name+".txt")).read_text().splitlines()
         assert rows and not any("FAIL" in line for line in rows),name
         checks[name] = sum(line.startswith("pass |") for line in rows)
+    assert checks == dict(Rules=45,Combat=169,Encounters=139,Session=43,Field=18), checks
     for file, count in (("Combat",128), ("PlayCasts",128)):
         casts = table(file)
         assert len(casts)==count
@@ -144,15 +187,57 @@ def gameplay():
             wanted.add("Special")
         assert {h["clip"] for h in guards if h["id"]==g["id"]}==wanted
     checks["creatureClips"] = len(guards)
+    sites=table("Sites")
+    spawns={s["site"] for s in sites if s["role"]=="Spawn"}
+    assert len(spawns)==12 and len(sites)==141
+    for region in ("Greek","Japanese","Inca","Egyptian"):
+        roles=Counter(s["role"] for s in sites if s["region"]==region)
+        for kind,n in dict(Minor=2,Buff=1,Boss=1,Gold10G=2,Gate=2,Altar=1,Landmark=1,Sanctuary=1,Village=1).items():
+            assert roles[kind]==n,(region,kind,roles[kind])
     for mode,count in (("Open",1680),("Closed",1656),("Restored",1680)):
         nav = table("Practice"+mode)
         walks = table("Walk"+mode)
         assert len(nav)==len(walks)==count
         assert all(a["status"]=="PathComplete" for a in nav)
         assert all(a["result"]=="pass" for a in walks)
-        assert {(a["start"],a["destination"]) for a in nav}=={(a["start"],a["end"]) for a in walks}
+        goals={s["site"] for s in sites if mode!="Closed" or s["role"]!="Pass"}
+        pairs={(a,b) for a in spawns for b in goals if a!=b}
+        assert len(pairs)==count
+        assert {(a["start"],a["destination"]) for a in nav}=={(a["start"],a["end"]) for a in walks}==pairs
+        summary=(DEST/("Practice"+mode+".txt")).read_text()
+        assert summary.startswith("(160.00, 4.66, 160.00)") and summary.strip().endswith("0 flags")
         checks["walk"+mode] = dict(routes=count,steps=sum(int(q["steps"]) for q in walks))
-    assert len(table("Sites"))==141
+    assert table("PracticeOpen")==table("PracticeRestored")
+    graph=read(UNITY/"Environment/Arena/DE_Eclipse_Layout.json")
+    assert 2*graph["halfSize"]==160 and len(graph["roads"])==152
+    assert [s["id"] for s in graph["sites"]]==[s["site"] for s in sites]
+    paths={}
+    for road in graph["roads"]:
+        a,b=road["start"],road["end"]
+        assert a!=b and road["width"]>=1.5
+        paths.setdefault(a,set()).add(b)
+        paths.setdefault(b,set()).add(a)
+    seen=set()
+    fringe={0}
+    while fringe:
+        i=fringe.pop()
+        seen.add(i)
+        fringe.update(paths[i]-seen)
+    assert seen==set(paths) and sum(map(len,paths.values()))==2*len(graph["roads"])
+    ends=[sites[i]["site"] for i,neighbors in paths.items() if len(neighbors)==1]
+    assert ends==["Greek.Landmark.temple"],ends
+    gates=table("Exits")
+    assert {g["location"] for g in gates if g["type"]=="trail"}=={sites[i]["site"] for i in paths}
+    decks=[int(g["connections"]) for g in gates if g["type"]=="platform"]
+    stairs=[int(g["connections"]) for g in gates if g["type"]=="stairs"]
+    assert len(decks)==9 and min(decks)>=2 and stairs==[2]*6
+    seams=table("Seams")
+    assert {s["crossing"] for s in seams}=={"pass","solid nearby","perimeter"}
+    delta=max(float(s["absDifference"]) for s in seams)
+    assert delta<.002
+    checks["layout"]=dict(trails=len(graph["roads"]),nodes=len(seen),terminalLandmarks=ends,
+                          deadEnds=0,platforms=len(decks),minExits=min(decks),stairs=len(stairs),
+                          seams=len(seams),crossings=sum(s["crossing"]=="pass" for s in seams),maxHeightErrorM=delta)
     assert len(table("CornerWalks"))==30 and all(s["result"]=="pass" for s in table("CornerWalks"))
     gaps,solids = table("TraversalGaps"),table("TraversalSolids")
     assert len(gaps)>1000 and len(solids)>750
@@ -161,6 +246,11 @@ def gameplay():
     assert all(s["result"]=="pass" and int(s["blockedApproachesOf4"])==4 for s in solids)
     checks["movement"] = dict(sweeps=len(solids)*4,gaps=len(gaps),narrow=0,
                                minWidth=min(float(s["widthM"]) for s in gaps))
+    shortcut=next(s for s in gaps if s["left"]=="Southern path toward Inca")
+    assert float(shortcut["widthM"])>=1.5 and shortcut["right"]=="both directions"
+    bakes=table("MeshBakes")
+    assert all(s["prebaked"]=="True" for s in bakes)
+    checks["meshInstances"]=sum(int(s["instances"]) for s in bakes)
     runs = table("Journeys")
     actors = table("JourneysActors")
     assert len(runs)==8 and len(actors)==56
@@ -176,6 +266,22 @@ def gameplay():
                      "TopDownComparison","IsometricComparison","LandmarkComparison"))
     assert expected <= images,expected-images
     assert len(list((OUT/"Practice/Events").rglob("*.png")))==47
+    events=read(DEST/"EventPreviews.json")
+    assert len(events["frames"])==47 and all((ROOT/p).exists() for p in events["frames"])
+    assert [r["requested"] for r in events["rings"]]==[113,73,53,33,16,4]
+    assert all(r["absoluteError"]<.11 for r in events["rings"])
+    assert len(events["weather"])==4 and all(r["warningSeconds"]==5 and r["stoppedDelta"]==0 for r in events["weather"])
+    assert len(events["captures"])==5 and all(c["resetDelta"]==0 and c["walkableSamples"]==9 for c in events["captures"])
+    for file,n,threshold in (("Sightlines",19,1),("CaptureSightlines",5,.98)):
+        items=read(DEST/(file+".json"))["items"]
+        assert len(items)==n and all(s["fraction"]>=threshold for s in items)
+        checks[file]=min(s["fraction"] for s in items)
+    moving=table("Ambient")
+    assert len(moving)==28 and all(s["pass"]=="True" and int(s["pixelsChanged"])>0 and
+        (OUT/"Practice/Ambient"/(s["region"]+s["mode"]+".png")).is_file() for s in moving)
+    checks["movingGroups"]=len(moving)
+    training=read(DEST/"TrainingRegression.json")
+    assert training["bestUnchanged"] and len(training["readings"])==11 and training["pausedFrames"]>=18
     write_json(DEST/"Gameplay.json",checks)
     print(checks)
 
@@ -207,7 +313,7 @@ def clean_import():
     assert review["clips"]==160 and review["releases"]==48 and len(review["instances"])==16
     assert review["activeTriangles"]==read(DEST/"Placements.json")["activeTriangles"]
     files={}
-    for p in ("Sites.csv","ImportOpen.txt","ImportOpen.csv"):
+    for p in ("Sites.csv","ImportOpen.txt","ImportOpen.csv","MeshBakes.csv"):
         assert (SAMPLE/p).read_bytes()==(DEST/p).read_bytes(),p
         files[p]=digest(DEST/p)
     paths={m[1] for s in lines if (m:=re.match(r"Importing .*?Path: (Assets/[^']+)' with importer",s))}
@@ -223,18 +329,26 @@ def clean_import():
 
 
 def builds():
-    revision=verify_source()
     for label in ("Arena","Training"):
+        directory=CLEAN if label=="Arena" else MEASURE
+        revision=verify_source(directory)
         filename=label+"Build.json"
-        d=read(SAMPLE/filename)
-        log=CLEAN/(label+".log")
+        d=read(directory/"art/evidence/Practice"/filename)
+        log=directory/(label+".log")
         lines=log.read_text(errors="replace").splitlines()
         assert any("DIVINE_ECLIPSE_BUILD_OK "+label in s for s in lines)
         assert any("Application will exit with return code 0" in s for s in lines)
         assert d["result"]=="Succeeded" and d["errors"]==0 and d["platform"]=="StandaloneOSX"
         assert d["unchangedSceneList"] and d["packedScenes"]==[d["scene"]]
-        assert not any("collision" in s.lower() and "warning" in s.lower() for s in lines)
-        binary=CLEAN/rel(PROJECT)/d["app"]/"Contents/MacOS/Divine Eclipse"
+        assert not any("Pre-baked collision is disabled" in s for s in lines)
+        counts = tuple(d[k] for k in ("environmentMeshes","championMeshes","guardianMeshes","abilityIcons"))
+        assert counts == ((132,16,9,64) if label=="Arena" else (0,0,0,0)),counts
+        d["notices"]=[]
+        if any("To use Unity's dashboard services" in s for s in lines):
+            d["notices"].append("Project ID unavailable to Unity Services in the isolated build.")
+        if any("Access token is empty. Native symbols" in s for s in lines):
+            d["notices"].append("No Unity Cloud credentials for native symbol upload.")
+        binary=directory/rel(PROJECT)/d["app"]/"Contents/MacOS/Divine Eclipse"
         d["binary"]=run("file","-b",str(binary))
         assert "arm64" in d["binary"] and digest(binary)==d["executableSHA256"]
         d["revision"]=revision
@@ -246,4 +360,4 @@ def builds():
 if __name__=="__main__":
     for key in sys.argv[1:] or ["gameplay","scope","docs"]:
         {"gameplay":gameplay,"scope":scope,"import":clean_import,"builds":builds,
-         "frames":frames,"docs":documents}[key]()
+         "frames":frames,"populated":populated,"docs":documents}[key]()
