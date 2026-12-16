@@ -65,6 +65,10 @@ def main(argv):
         clips={n:bpy.data.actions[f'DE_{g}_Anim_{n}'] for n in (options or CLIPS)}
         d=audit.geometry_check(bpy.context.scene,bpy.data.objects[f'DE_{g}_Regalia'],rig,clips)
         write_json(CHECK/f'{g}-inspection.json',d)
+    elif task=='details':
+        import signals,icons
+        signals.generate(g)
+        icons.generate(g)
     elif task=='signals':
         import signals
         signals.generate(g)

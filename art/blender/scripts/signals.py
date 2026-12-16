@@ -1,7 +1,10 @@
 """Create original distance-field masks for Particle System materials and an editable preview map."""
 from icons import *
 # Values here are art previews. Slot shapes and timing never become combat inputs.
-SHAPES={'Zeus':['Line','Line','Area','Ultimate']}
+SHAPES={'Zeus':['Line','Line','Area','Ultimate'],
+        'Ra':['Line','Line','Area','Ultimate'],
+        'Amaterasu':['Line','Guard','Guard','Ultimate'],
+        'Inti':['Line','Area','Area','Ultimate']}
 def mask(p,alpha):
     a=(np.clip(alpha,0,1)*255).astype('uint8')
     png(p,np.dstack((np.full((*a.shape,3),255,dtype='uint8'),a)))
