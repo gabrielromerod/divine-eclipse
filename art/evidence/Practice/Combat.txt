@@ -112,6 +112,8 @@ pass | Slow and floor during damage over time · 11
 pass | Delayed ticks use impact phase and award once · 11
 pass | Solar Blessing targets self or allied champion · 11
 pass | Sacred Mirror targets self or ally · 11
+pass | Self-target a heal beside a hurt ally
+pass | Assisted group heal stays on caster with a rival in range
 pass | Minor 0 · XP only for killer
 pass | Minor 0 · never respawns, blessing expires
 pass | Minor 1 · XP only for killer

@@ -1,0 +1,33 @@
+{
+  "Rules": 45,
+  "Combat": 169,
+  "Encounters": 139,
+  "Session": 43,
+  "Field": 18,
+  "CombatActions": 128,
+  "PlayCastsActions": 128,
+  "creatureClips": 49,
+  "walkOpen": {
+    "routes": 1680,
+    "steps": 415406
+  },
+  "walkClosed": {
+    "routes": 1656,
+    "steps": 409490
+  },
+  "walkRestored": {
+    "routes": 1680,
+    "steps": 415406
+  },
+  "movement": {
+    "sweeps": 3048,
+    "gaps": 1067,
+    "narrow": 0,
+    "minWidth": 1.561
+  },
+  "patrol": {
+    "runs": 8,
+    "agents": 56,
+    "maxIdleSeconds": 3.97
+  }
+}

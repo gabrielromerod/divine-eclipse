@@ -112,6 +112,24 @@ public static class CombatCases
             g.Cast(p,2,ally.position);Advance(g,1);
             Check(Near(ally.shield,160),"Sacred Mirror targets self or ally · "+rivals);
         }
+        {
+            var g=New("Amaterasu",11);
+            var p=g.Player;
+            var friend=g.Units[4];
+            Still(g,friend,1.1f);
+            p.hp=friend.hp=250;
+            g.Cast(p,1,p.position,true);Advance(g,1);
+            Check(Near(p.hp,390) && Near(friend.hp,250),"Self-target a heal beside a hurt ally");
+        }
+        {
+            var g=New("Athena",3);
+            var p=g.Player;var enemy=g.Units[1];
+            Still(g,enemy,6);
+            p.Xp.Grant("fixture",100);p.hp=250;
+            g.Cast(p,2,p.position,true);Advance(g,1);
+            Check(Near(p.hp,345) && Near(enemy.hp,enemy.MaxHp),
+                "Assisted group heal stays on caster with a rival in range");
+        }
         foreach(var kind in new[]{Camp.Minor,Camp.Buff,Camp.Boss})
         for(int r=0;r<4;r++)
         {

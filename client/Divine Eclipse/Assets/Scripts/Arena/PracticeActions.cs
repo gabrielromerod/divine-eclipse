@@ -35,7 +35,8 @@ namespace DivineEclipse.Arena
         }
         Fighter Friendly(Fighter u,GroundPoint cursor)
         {
-            float best=Combat.allyLock;
+            // A direct self-cast wins even with an ally standing within the assist radius.
+            float best=Math.Min(Combat.allyLock,cursor.Distance(u.position));
             Fighter result=u;
             foreach(var a in Units)
             {
@@ -68,6 +69,7 @@ namespace DivineEclipse.Arena
                 target=Friendly(u,aim);
                 aim=target.position;
             }
+            else if(spec.shape==Shape.Aid && assist)aim=u.position;
             else if(slot==0||assist)
             {
                 target=Assisted(u,range);
