@@ -12,6 +12,7 @@ External operations for this pass include consulting public sources, checking th
 
 - Verified the branch base and prior [practice evidence](qa-report.md#local-practice). User settings hashes begin `ef1b27b1` and `6e3b3ed3`.
 - Recorded the [decision](../decisions/2026-12-16-presentation-polish.md), [sources](references.md) and [style rules](style-guide.md). Saved the [prior Inca views and roster](../../art/renders/Presentation/Before/) and [Mobile baseline](../../art/evidence/Presentation/Before/Mobile.json). CLI 1.3.0, Unity 6000.7.0f1 in Edit Mode, console cursor 158, no current errors.
+- The isolated baseline completed 11 views per renderer and 600 populated frames each. [Desktop](../../art/evidence/Presentation/Before/PCCrowd.csv) reached 472 draws, [Mobile and previous Web](../../art/evidence/Presentation/Before/MobileCrowd.csv) reached 276. Updated [catalog parsing](../../art/blender/scripts/catalog.py) to tolerate non-ability glossary tables. The [road graph](../../art/blender/scripts/routes.py) passes its connectivity and level platform checks.
 
 ## Arena practice · 2026-12-16
 
