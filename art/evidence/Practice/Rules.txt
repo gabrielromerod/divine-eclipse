@@ -1,0 +1,45 @@
+pass | Off-trail sand at (−72, 54) · 0.8 ×
+pass | Road speed · 1 ×
+pass | Off-trail storm · 2% max health each second
+pass | Trail cancels continuous storm
+pass | Terrace vision · 24 vs 19 m
+pass | Japanese.Cover.131 · entry, shared cover, exit, attack reveal at 1.9999 and 2 s
+pass | Japanese.Cover.132 · entry, shared cover, exit, attack reveal at 1.9999 and 2 s
+pass | Japanese.Cover.133 · entry, shared cover, exit, attack reveal at 1.9999 and 2 s
+pass | Japanese.Cover.134 · entry, shared cover, exit, attack reveal at 1.9999 and 2 s
+pass | Japanese.Cover.135 · entry, shared cover, exit, attack reveal at 1.9999 and 2 s
+pass | Japanese.Cover.136 · entry, shared cover, exit, attack reveal at 1.9999 and 2 s
+pass | Egyptian.Cover.137 · entry, shared cover, exit, attack reveal at 1.9999 and 2 s
+pass | Egyptian.Cover.138 · entry, shared cover, exit, attack reveal at 1.9999 and 2 s
+pass | Egyptian.Cover.139 · entry, shared cover, exit, attack reveal at 1.9999 and 2 s
+pass | Egyptian.Cover.140 · entry, shared cover, exit, attack reveal at 1.9999 and 2 s
+pass | Six Japanese and four Egyptian patches
+pass | Nonlethal floor only for preparing champions
+pass | Initial actions
+pass | 99 XP · unlocks, additive stats and duplicate protection
+pass | 100 XP · unlocks, additive stats and duplicate protection
+pass | 249 XP · unlocks, additive stats and duplicate protection
+pass | 250 XP · unlocks, additive stats and duplicate protection
+pass | 449 XP · unlocks, additive stats and duplicate protection
+pass | 450 XP · unlocks, additive stats and duplicate protection
+pass | 699 XP · unlocks, additive stats and duplicate protection
+pass | 700 XP · unlocks, additive stats and duplicate protection
+pass | Warning starts at 85 s
+pass | 8% strike independent of standing damage
+pass | Weather visibility reduction
+pass | Phase jump at 97 s keeps the active collapse
+pass | Collapse ends after 15 s
+pass | Fog and sandstorm end after 20 s
+pass | No ring damage in preparation
+pass | Minute 5 · 113 m · 1% per second
+pass | Minute 6 · linear interpolation
+pass | Minute 7 · 73 m · 1.5% per second
+pass | Minute 8 · linear interpolation
+pass | Minute 9 · 53 m · 2% per second
+pass | Minute 10 · linear interpolation
+pass | Minute 11 · 33 m · 3% per second
+pass | Minute 12 · linear interpolation
+pass | Minute 13 · 16 m · 4% per second
+pass | Minute 14 · linear interpolation
+pass | Minute 15 · 4 m · 6% per second
+pass | Finish at 900 s

@@ -25,6 +25,7 @@ External operations planned for this pass include reading Unity documentation an
 - Play Mode [solid sweeps](../../art/evidence/Practice/DressingAuditSolids.csv) blocked all 762 colliders. Three [gaps](../../art/evidence/Practice/DressingAuditGaps.csv) failed and three other [narrow pairs](../../art/evidence/Practice/DressingAuditNarrow.csv) measured 1.20–1.46 m. Isolate platform floors from the roof geometry before the next bake.
 - Moved the three Inca buildings and gave the Japanese lanterns more clearance. New separate deck meshes keep ground rays off lintels and roofs. The second pass found one blocked approach between two Japanese cherry trees at (56.79, −52.27). Adjusting the pine beside the approach.
 - The [complete repeat](../../art/evidence/Practice/Traversal.txt) passed 3,048 cardinal approaches to 762 solids and 1,066 two-way passages, including the southern Japanese gap (4.337 m). [Exits](../../art/evidence/Practice/Exits.csv) confirmed all 152 trails, nine decks and six two-way stairs. [Lighting](../../art/evidence/Practice/Lighting.json) baked three lightmaps, 257 receivers and 1,298 probes. The four event visuals, five dials and Eclipse ring are connected.
+- Implemented the [plain terrain, XP and clock rules](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeRules.cs) and tuning container. [45 cases](../../art/evidence/Practice/Rules.txt) passed in Unity against the actual map. Combat integration and event rendering checks follow.
 
 ## Verification snapshot · December 16
 
@@ -1515,3 +1516,4 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Traversal | 762 solids, 1066 passages, 0 narrow pairs for inspection, 0 failures | [Traversal.txt](../../art/evidence/Practice/Traversal.txt) |
 | Practice · DressedFinal | (160.00, 4.66, 160.00) / 8475 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [DressedFinal.txt](../../art/evidence/Practice/DressedFinal.txt) |
 | Practice · Exits | 152 trails, 0 dead ends, 0 exitless platforms, 0 broken stairs | [Exits.csv](../../art/evidence/Practice/Exits.csv) |
+| Practice · Terrain and clock | 45 cases, 0 failures | [Rules.txt](../../art/evidence/Practice/Rules.txt) |

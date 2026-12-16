@@ -171,7 +171,7 @@ namespace DivineEclipse.Art
 
         public static string RouteReport(string label)
         {
-            var world=Object.FindFirstObjectByType<ArenaWorld>();
+            var world=Object.FindAnyObjectByType<ArenaWorld>();
             var data=world.Map;
             Physics.SyncTransforms();
             var surface=world.GetComponent<NavMeshSurface>();
