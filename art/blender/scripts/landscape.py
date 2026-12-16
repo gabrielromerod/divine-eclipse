@@ -1,0 +1,150 @@
+"""Five original reliefs. Draw the visible road mask from the same metric graph as play."""
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from routes import *
+from form import *
+
+COLORS=[
+    ('606f59','a3b877','c7ae8a','d8ccbb','a19687','e3c38e'),
+    ('34524c','748f56','986a59','b48b6b','685458','c1684c'),
+    ('325952','8b9e53','967053','968b76','57554f','e8ae56'),
+    ('c48450','f9d18a','ffda8e','e9b875','b57952','8d5e42'),
+    ('282844','52577e','595877','69638b','373453','dbab64')]
+def field(rng,h,w,k):
+    noise=rng.standard_normal((k,k*2),dtype=np.float32)
+    u,v=np.arange(w,dtype='f')*(k*2/w),np.arange(h,dtype='f')*(k/h)
+    ix,iy=u.astype(int),v.astype(int)
+    u=u%1;v=v%1
+    u=u*u*(3-2*u);v=v*v*(3-2*v)
+    row=noise[:,ix]*(1-u)+noise[:,(ix+1)%(2*k)]*u
+    return row[iy]*(1-v[:,None])+row[(iy+1)%k]*v[:,None]
+
+def ground(i,graph,fn):
+    rng=np.random.default_rng(7310+17*i)
+    area=18 if i==4 else 80
+    bottom=-18 if i==4 else 0
+    h,w=(1024,1024) if i==4 else (1024,2048)
+    step=area*2/w
+    x=np.arange(w,dtype='f')[None,:]*step-area+.5*step
+    z=area-(np.arange(h,dtype='f')[:,None]+.5)*step
+    lo,hi,soil,stone,mortar,trim=[rgb(k).astype('f') for k in COLORS[i]]
+    base,grain,mid,detail=[field(rng,h,w,k) for k in (5,24,82,296)]
+    grit=rng.standard_normal((h,w),dtype=np.float32)
+    brush=base*.56+grain*.26+mid*.18+detail*.10
+    def tint(a,b,t):return a+(b-a)*np.clip(t,0,1)[...,None]
+    grass=tint(lo,hi,.48+brush*.39)
+    grass=tint(grass,soil,(grain*.34+mid*.07+brush*.45-.20))
+    if i==3:
+        # Alternating narrow ridges and soft shadows follow the wind.
+        ripples=np.sin((z+grain*.4+x*.29+np.sin(x*.44)*.52)*7)
+        grass*=1.0+(.054*ripples+.057*mid)[...,None]
+    if i==1:
+        grass=tint(grass,rgb('fdbbb4'),(grit+grain*.4-2.15)*1.83)
+    if i==2:
+        courses=(z+2)%10
+        grass=tint(grass,rgb('abb654'),((abs(x)<23)&(z>28)&(z<54))*(.14+.14*np.sin(courses*2.2)))
+    # Use tight boxes to avoid visiting distant pixels for every segment.
+    distance=np.full((h,w),200,dtype='f')
+    side=np.zeros_like(distance);u=np.zeros_like(distance)
+    for (ax,az),(bx,bz),r in graph.lines(i):
+        dx=bx-ax;dz=bz-az;ll=hypot(dx,dz)
+        col=slice(max(0,int((min(ax,bx)+area-r-3)/step)),min(w,max(0,int((max(ax,bx)+area+r+3)/step))))
+        row=slice(max(0,int((area-max(az,bz)-r-3)/step)),min(h,max(0,int((area-min(az,bz)+r+3)/step))))
+        xx=x[:,col]-ax;zz=z[row,:]-az
+        along=(dx*xx+dz*zz)/ll
+        k=np.clip(along/ll,0,1)
+        d=np.hypot(xx-k*dx,zz-k*dz)
+        mi=distance[row,col]>d-r
+        distance[row,col][mi]=d[mi]-r
+        side[row,col][mi]=d[mi]
+        u[row,col][mi]=along[mi]
+    dist=distance+.053*mid+.033*detail
+    grass=tint(grass,soil,(1.13-dist)*.69)
+    if i==3:
+        road=tint(stone,mortar,.22+grain*.19+np.cos(6.2*side+mid*.42)*.09)
+        road=tint(road,trim,((abs(dist+.35)<.06)|(abs(dist+.2)<.045))*.8)
+    else:
+        # Offset joints, beveled edges and hand-cut stones. Inca roads use smaller dry masonry.
+        a=x+.033*mid+.023*detail;b=z+.025*mid-.026*detail
+        if i==1:a,b=(a+b)*.71,(b-a)*.71
+        nx=[1.89,.85,1.12,2,1.45][i];nz=[1.11,1.48,.60,2,1.45][i]
+        col=a/nx+.5*(np.floor(b/nz)%2)
+        row=b/nz
+        delta=np.minimum((.5-abs(col%1-.5))*nx,(.5-abs(row%1-.5))*nz)
+        stones=rng.uniform(-.13,.11,(512,512))[np.floor(row).astype(int)%512,np.floor(col).astype(int)%512]
+        road=stone*(.98+stones+.056*grain+.049*mid)[...,None]
+        road=tint(road,mortar,((.062-delta)*18))
+        road*=1+(.108*np.exp(-((delta-.09)/.044)**2))[...,None]
+        border=(abs(dist+.14)<.10)
+        road=tint(road,mortar,border*.95)
+        road=tint(road,trim,((abs(dist+.25)<.046)|((abs(u%1.95-.975)+abs(dist+.42))<.155))*.8)
+    out=tint(grass,road,(.06-dist)*8)
+    for n,site in enumerate(graph.sites):
+        if site['region']!=i:continue
+        a,b=graph.xy(i,n)
+        k=site['kind']
+        if k not in ('Minor','Buff','Boss','Lightning','Cover','Sanctuary','Altar','Pass'):continue
+        r=site['radius']; d=np.hypot(x-a,z-b)
+        if k=='Cover':
+            out=tint(out,rgb('337465') if i==1 else rgb('789645'),(r+.21-d+mid*.15)*1.1)
+        elif k=='Lightning':
+            out=tint(out,rgb('475569'),(r+.24-d)*.65)
+        else:
+            out=tint(out,mortar,(r+.31-d)*.62)
+            floor=tint(soil,stone,.55+brush*.39)
+            if k in ('Boss','Minor','Buff'):
+                angle=np.arctan2(z-b,x-a)
+                floor=tint(floor,mortar,((abs(r-d-.49)<.13)|(abs(r-d-1.02)<.057))*.82)
+                floor=tint(floor,trim,((abs(r-d-.48)<.065)|((abs(np.sin(angle*12))<.12)&(abs(d-r+.79)<.29)))*.95)
+            out=tint(out,floor,(r-.07-d)*5)
+    if i==4:
+        d=np.hypot(x,z)
+        k=np.sin(np.arctan2(z,x)*16)
+        out=tint(out,trim,((abs(d-9)<.047)|(abs(d-13.39)<.064)|((abs(k)<.073)&(abs(d-13.7)<.35)))*.93)
+    out*=1+(.041*detail+.023*grit+.045*mid)[...,None]
+    png(fn,np.uint8(np.clip(out,0,255)))
+    mark(fn.stem+' · Texture','Painted',fn)
+
+def surface(i,graph,update=True):
+    name='DE_'+REALMS[i]+'_Landscape'
+    path=ROOT_ASSETS/'Textures'/(name+'.png')
+    if update:ground(i,graph,path)
+    verts=[];faces=[];indices={}
+    # Quads become two triangles except along the angled joins of compass sectors.
+    left=-18 if i==4 else 18
+    upper=18 if i==4 else 80
+    for z in range(left,upper+1):
+        edge=18 if i==4 else z
+        for x in range(-edge,edge+1):
+            indices[x,z]=len(verts);verts.append((-x,-z,height(i,x,z)))
+    for z in range(left,upper):
+        edge=18 if i==4 else z+1
+        for x in range(-edge,edge):
+            pts=[(x,z),(x+1,z),(x+1,z+1),(x,z+1)]
+            faces.append(tuple(indices[v] for v in pts if v in indices))
+    mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces)
+    mesh.polygons.foreach_set('use_smooth',np.ones(len(faces),dtype=bool))
+    uv=mesh.uv_layers.new(name='Terrain')
+    coords=[(.5-verts[idx][0]/(2*upper),(-verts[idx][1]+(18 if i==4 else 0))/(36 if i==4 else 80)) for face in faces for idx in face]
+    uv.data.foreach_set('uv',np.asarray(coords,dtype='f').ravel())
+    mesh.update();assert not mesh.validate()
+    mat=bpy.data.materials.new(name);mat.use_nodes=True
+    tree=mat.node_tree;tex=tree.nodes.new('ShaderNodeTexImage');tex.image=bpy.data.images.load(str(path));tex.image.pack()
+    tree.links.new(tex.outputs['Color'],tree.nodes['Principled BSDF'].inputs['Base Color'])
+    mesh.materials.append(mat)
+    ob=bpy.data.objects.new(name,mesh);bpy.context.collection.objects.link(ob)
+    dest=ROOT_ASSETS/'Models'/(name+'.fbx')
+    if update:fbx([ob],dest);mark(name,'Exported',dest)
+    ob.rotation_euler[2]=-math.pi/2*i
+    print('SURFACE',name,len(mesh.loop_triangles),flush=True)
+
+if __name__=='__main__':
+    init()
+    g=Map()
+    selected=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+    for i in range(5):surface(i,g,not selected or REALMS[i] in selected)
+    g.save()
+    dst=SRC/'DE_Eclipse_Landscape.blend'
+    bpy.ops.wm.save_as_mainfile(filepath=str(dst),compress=True)
+    mark(dst.stem+' · Master','Generated',dst)

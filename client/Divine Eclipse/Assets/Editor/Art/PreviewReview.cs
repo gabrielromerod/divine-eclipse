@@ -42,7 +42,7 @@ namespace DivineEclipse.Art
             public List<PhaseReport> weather=new List<PhaseReport>();
             public List<CircleReport> rings=new List<CircleReport>();
             public List<ClaimReport> captures=new List<ClaimReport>();
-            public List<float> outsideMeanRGB8At25=new List<float>();
+            public List<float> outsideMeanRGB8At33=new List<float>();
             public List<string> frames=new List<string>();
         }
 
@@ -205,20 +205,20 @@ namespace DivineEclipse.Art
             const int width=512;
             for(int j=0;j<Radii.Length;j++)
             {
-                Ring(25,j);
+                Ring(33,j);
                 var image=Pixels(cam,width,width);
                 long total=0;int samples=0;
                 for(int p=0;p<image.Length;p++)
                 {
                     var point=new Vector2(p%width+.5f-width*.5f,p/width+.5f-width*.5f);
                     float radius=2*point.magnitude*cam.orthographicSize/width;
-                    if(radius<28 || radius>53)continue;
+                    if(radius<36 || radius>67)continue;
                     total+=image[p].r+image[p].g+image[p].b;
                     samples++;
                 }
                 float mean=total/(3f*samples);
-                if(j>0)Require(mean<result.outsideMeanRGB8At25.Last(),"outside darkening at tier "+j);
-                result.outsideMeanRGB8At25.Add(mean);
+                if(j>0)Require(mean<result.outsideMeanRGB8At33.Last(),"outside darkening at tier "+j);
+                result.outsideMeanRGB8At33.Add(mean);
             }
             boundary.Hide();
         }

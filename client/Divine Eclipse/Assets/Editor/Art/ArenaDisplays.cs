@@ -94,7 +94,7 @@ namespace DivineEclipse.Art
             var warning=Group("Warning",display.transform);
             var active=Group("Playing",display.transform);
             var caution=Ink(realm+"_Caution","Weather",Pattern(realm+"_Caution"));
-            var zones=InScene<Transform>(scene).Where(t=>t.name==name && PrefabUtility.IsAnyPrefabInstanceRoot(t.gameObject)).ToArray();
+            var zones=InScene<Transform>(scene).Where(t=>t.name==name).ToArray();
             Require(zones.Length==(i==2?2:4),"environmental markers for "+realm);
             var closures=new List<GameObject>();
             string[] styleNames={"Fork","Mist","Debris","Sirocco"};
@@ -106,7 +106,7 @@ namespace DivineEclipse.Art
             else
             {
                 ground=Ink("Egyptian_Drift","Drift",wind,1,new Color(1,.658f,.305f,.38f));
-                Field(active,floor,ground,new Vector3(-40,2.18f,0),new Vector3(60,1,20),270);
+                Field(active,floor,ground,new Vector3(-49,2.18f,0),new Vector3(80,1,31),270);
             }
             for(int j=0;j<zones.Length;j++)
             {
@@ -175,7 +175,7 @@ namespace DivineEclipse.Art
         {
             var ring=Group("DE_Eclipse_Ring",root).gameObject.AddComponent<EclipseRingVisual>();
             var mat=Ink("Eclipse_Boundary","Boundary");
-            var overlay=Field(ring.transform,floor,mat,Vector3.zero,new Vector3(90,1,90));
+            var overlay=Field(ring.transform,floor,mat,Vector3.zero,new Vector3(125,1,125));
             overlay.enabled=false;
             var obj=new SerializedObject(ring);
             obj.FindProperty("overlay").objectReferenceValue=overlay;

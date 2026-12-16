@@ -14,6 +14,9 @@ External operations planned for this pass include reading Unity documentation an
 - Recorded [four decisions](../README.md#decision-records). Unity 6000.7.0f1 opened the saved arena with 2,257 navigation triangles, zero saved agents and zero errors. The 16 temporary preview agents left with Play Mode. CLI console cursor 1.
 - Audited the original geometry and all road endpoints before fixes. [Findings and locations](movement-audit.md) · [solids](../../art/evidence/Practice/LegacySolids.csv) · [routes](../../art/evidence/Practice/LegacyRoutes.csv).
 - Compiled [movement](../../client/Divine%20Eclipse/Assets/Scripts/Arena/ArenaFooting.cs) and [trail queries](../../client/Divine%20Eclipse/Assets/Scripts/Arena/ArenaMap.cs) with zero errors. Unity CLI references used here include integration-advanced.md, scripts.md, runtime.md and build-and-compilation.md, plus the installed navigation package’s NavMeshSurface.md, NavMeshAgent.md, NavMeshObstacle.md, NavInnerWorkings.md and MixingComponents.md. Play Mode sweeps follow the new bake.
+- Blender initially stopped at Metal device detection in the sandbox. Confirmed no files existed, then ran with graphics access. Exported [five surfaces](../../art/blender/source/DE_Eclipse_Landscape.blend), 51,200 triangles, and a [connected graph](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Eclipse_Layout.json) with 152 segments, 141 sites and 12 start points.
+- First 160 m bake reached all 1,680 pairs. Two Greek rays struck tile corners 5.25 and 6.61 m from the nearest actual edge. The Inca approach ran against a column at (4.10, −64). [First route check](../../art/evidence/Practice/FirstBake.txt).
+- Moved the Inca approach and tightened voxel spacing to 0.095 m on 256-voxel tiles. The [second bake](../../art/evidence/Practice/Blockout.txt) measures 160 × 160 m. All [1,680 origin and destination pairs](../../art/evidence/Practice/Blockout.csv) and 152 centerlines passed with the movement capsule. Inspected overhead and close Inca views before dressing. Rebuilt Blender sources from parameters after a linked-library save conflict.
 
 ## Verification snapshot · December 16
 
@@ -1273,3 +1276,22 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Inca · Frame pairs | Release contact sheet | [IncaReleases.png](../../art/renders/Roster/IncaReleases.png) |
 | Roster · Portraits | Common framing check | [Portraits.png](../../art/renders/Roster/Portraits.png) |
 | Motion · Stored frame audit | Compared all source frames | [SequenceReview.json](../../art/evidence/SequenceReview.json) |
+| DE_Greek_Landscape | Exported | [DE_Greek_Landscape.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Landscape.fbx) |
+| DE_Japanese_Landscape | Exported | [DE_Japanese_Landscape.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Landscape.fbx) |
+| DE_Inca_Landscape | Exported | [DE_Inca_Landscape.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Landscape.fbx) |
+| DE_Egyptian_Landscape | Exported | [DE_Egyptian_Landscape.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Landscape.fbx) |
+| DE_Eclipse_Landscape | Exported | [DE_Eclipse_Landscape.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Landscape.fbx) |
+| Practice · Trail network | Exported | [DE_Eclipse_Layout.json](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Eclipse_Layout.json) |
+| DE_Eclipse_Landscape · Master | Generated | [DE_Eclipse_Landscape.blend](../../art/blender/source/DE_Eclipse_Landscape.blend) |
+| DE_Egyptian_Landscape · Texture | Painted | [DE_Egyptian_Landscape.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Landscape.png) |
+| DE_Inca_Landscape · Texture | Painted | [DE_Inca_Landscape.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Landscape.png) |
+| DE_Greek_Landscape · Texture | Painted | [DE_Greek_Landscape.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Landscape.png) |
+| DE_Japanese_Landscape · Texture | Painted | [DE_Japanese_Landscape.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Landscape.png) |
+| DE_Eclipse_Landscape · Texture | Painted | [DE_Eclipse_Landscape.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Landscape.png) |
+| DE_Greek_Landscape · Ground | 2048 px, baked collision | [DE_Greek_Landscape.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Landscape.fbx) |
+| DE_Japanese_Landscape · Ground | 2048 px, baked collision | [DE_Japanese_Landscape.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Landscape.fbx) |
+| DE_Inca_Landscape · Ground | 2048 px, baked collision | [DE_Inca_Landscape.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Landscape.fbx) |
+| DE_Egyptian_Landscape · Ground | 2048 px, baked collision | [DE_Egyptian_Landscape.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Landscape.fbx) |
+| DE_Eclipse_Landscape · Ground | 1024 px, baked collision | [DE_Eclipse_Landscape.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Landscape.fbx) |
+| Practice · Arena | Reassembled and baked | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Practice · Blockout | (160.00, 4.66, 160.00) / 711 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Blockout.txt](../../art/evidence/Practice/Blockout.txt) |

@@ -1,0 +1,4 @@
+(160.00, 4.66, 160.00) / 987 nav triangles / 141 sites / 1680 paths / 149 direct trails / 3 flags
+obstructed trail Greek.Altar.altar to Greek.Junction.hill at (0.00, 2.69, 38.40)
+obstructed trail Greek.Junction.cross to Greek.Gate.R at (12.80, 0.04, 25.60)
+obstructed trail Inca.Landmark.temple to Inca.Sanctuary.shrine at (4.10, 4.69, -64.00)

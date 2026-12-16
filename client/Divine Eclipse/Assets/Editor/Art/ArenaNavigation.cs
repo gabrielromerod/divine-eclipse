@@ -26,9 +26,9 @@ namespace DivineEclipse.Art
             surface.collectObjects=CollectObjects.Children;
             surface.useGeometry=NavMeshCollectGeometry.PhysicsColliders;
             surface.overrideVoxelSize=true;
-            surface.voxelSize=.125f;
+            surface.voxelSize=.095f;
             surface.overrideTileSize=true;
-            surface.tileSize=128;
+            surface.tileSize=256;
             var modules=Modules().ToDictionary(m=>m.id);
             foreach(var t in board.GetComponentsInChildren<Transform>(true))
             {
@@ -115,7 +115,7 @@ namespace DivineEclipse.Art
                     new[]{"Altar","Sanctuary","Gate","Relic","Lightning","Fog","Sandstorm"}.Contains(k));
                 string region=part.realm;
                 if(k=="Gold10G")
-                    region=Compass.Single(name=>t.parent.parent.name.EndsWith(" · "+name,StringComparison.Ordinal));
+                    region=Compass.Single(name=>t.parent.name.EndsWith(" · "+name,StringComparison.Ordinal));
                 Add(region,k,pos,active,target);
                 if(k=="Terrace")
                 {
