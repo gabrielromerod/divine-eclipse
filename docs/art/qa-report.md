@@ -21,10 +21,13 @@ Unity and Blender triangle counts agree. Each character has a valid Humanoid ava
 | Susanoo | [10,940](../../art/evidence/Susanoo.json) | 2 | 1024 | 2.348 | [22 bones · 10 clips](../../art/evidence/Susanoo-Unity.json) | [Four angles](../../art/renders/Susanoo/Turntable.png) | [Isometric](../../art/renders/Susanoo/Isometric.png) | [Pairs clear](../../art/evidence/Susanoo-inspection.json) |
 | Amaterasu | [11,878](../../art/evidence/Amaterasu.json) | 2 | 1024 | 2.274 | [22 bones · 10 clips](../../art/evidence/Amaterasu-Unity.json) | [Four angles](../../art/renders/Amaterasu/Turntable.png) | [Isometric](../../art/renders/Amaterasu/Isometric.png) | [Pairs clear](../../art/evidence/Amaterasu-inspection.json) |
 | Inti | [10,656](../../art/evidence/Inti.json) | 2 | 1024 | 2.315 | [22 bones · 10 clips](../../art/evidence/Inti-Unity.json) | [Four angles](../../art/renders/Inti/Turntable.png) | [Isometric](../../art/renders/Inti/Isometric.png) | [Pairs clear](../../art/evidence/Inti-inspection.json) |
+| Viracocha | [12,274](../../art/evidence/Viracocha.json) | 2 | 1024 | 2.316 | [22 bones · 10 clips](../../art/evidence/Viracocha-Unity.json) | [Four angles](../../art/renders/Viracocha/Turntable.png) | [Isometric](../../art/renders/Viracocha/Isometric.png) | [Pairs clear](../../art/evidence/Viracocha-inspection.json) |
+| Supay | [10,470](../../art/evidence/Supay.json) | 2 | 1024 | 2.237 | [22 bones · 10 clips](../../art/evidence/Supay-Unity.json) | [Four angles](../../art/renders/Supay/Turntable.png) | [Isometric](../../art/renders/Supay/Isometric.png) | [Pairs clear](../../art/evidence/Supay-inspection.json) |
+| Pachamama | [13,074](../../art/evidence/Pachamama.json) | 2 | 1024 | 2.311 | [22 bones · 10 clips](../../art/evidence/Pachamama-Unity.json) | [Four angles](../../art/renders/Pachamama/Turntable.png) | [Isometric](../../art/renders/Pachamama/Isometric.png) | [Pairs clear](../../art/evidence/Pachamama-inspection.json) |
 
 ## Motion review
 
-5,843 frames at 30 Hz, including endpoints. Reviewed consecutive contact sheets for jumps, contact shifts, collisions and loop seams. Unity played every state through its controller with root motion off. Loop gap is the maximum mapped joint displacement across the seam. Stance drift compares foot positions over the two contact intervals, with class travel added. The failure threshold is 1 mm.
+7,192 frames at 30 Hz, including endpoints. Reviewed consecutive contact sheets for jumps, contact shifts, collisions and loop seams. Unity played every state through its controller with root motion off. Loop gap is the maximum mapped joint displacement across the seam. Stance drift compares foot positions over the two contact intervals, with class travel added. The failure threshold is 1 mm.
 
 [Mesh inspection](../../art/blender/scripts/audit.py) checks selected free limb, torso, prop and cloth pairs each frame. Intentional joins and grips are excluded. Floor is the lowest sampled vertex relative to ground. Values within 0.01 mm of zero reflect numeric precision. This sampled test cannot exclude contact between frames.
 
@@ -162,6 +165,36 @@ Early checks caught sliding contacts and intersections near a forearm and lower 
 | Inti | [Death](../../art/renders/Inti/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Inti/Unity/Death.png) |
 | Inti | [Victory](../../art/renders/Inti/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Inti/Unity/Victory.png) |
 | Inti | [Channel](../../art/renders/Inti/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Inti/Unity/Channel.png) |
+| Viracocha | [Idle](../../art/renders/Viracocha/Motion/Idle.png) | 73 | 2.400 | 0.0005 | — | -0.0 | [Played](../../art/renders/Viracocha/Unity/Idle.png) |
+| Viracocha | [Run](../../art/renders/Viracocha/Motion/Run.png) | 19 | 0.600 | 0.0021 | 0.0067 | 0.0 | [Played](../../art/renders/Viracocha/Unity/Run.png) |
+| Viracocha | [BasicAttack](../../art/renders/Viracocha/Motion/BasicAttack.png) | 33 | 1.067 | — | — | -0.0 | [Played](../../art/renders/Viracocha/Unity/BasicAttack.png) |
+| Viracocha | [H1](../../art/renders/Viracocha/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Viracocha/Unity/H1.png) |
+| Viracocha | [H2](../../art/renders/Viracocha/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Viracocha/Unity/H2.png) |
+| Viracocha | [Ultimate](../../art/renders/Viracocha/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Viracocha/Unity/Ultimate.png) |
+| Viracocha | [HitReact](../../art/renders/Viracocha/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Viracocha/Unity/HitReact.png) |
+| Viracocha | [Death](../../art/renders/Viracocha/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Viracocha/Unity/Death.png) |
+| Viracocha | [Victory](../../art/renders/Viracocha/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Viracocha/Unity/Victory.png) |
+| Viracocha | [Channel](../../art/renders/Viracocha/Motion/Channel.png) | 49 | 1.600 | 0.0005 | — | -0.0 | [Played](../../art/renders/Viracocha/Unity/Channel.png) |
+| Supay | [Idle](../../art/renders/Supay/Motion/Idle.png) | 73 | 2.400 | 0.0007 | — | -0.0 | [Played](../../art/renders/Supay/Unity/Idle.png) |
+| Supay | [Run](../../art/renders/Supay/Motion/Run.png) | 19 | 0.600 | 0.0026 | 0.0090 | 0.0 | [Played](../../art/renders/Supay/Unity/Run.png) |
+| Supay | [BasicAttack](../../art/renders/Supay/Motion/BasicAttack.png) | 25 | 0.800 | — | — | -0.0 | [Played](../../art/renders/Supay/Unity/BasicAttack.png) |
+| Supay | [H1](../../art/renders/Supay/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Supay/Unity/H1.png) |
+| Supay | [H2](../../art/renders/Supay/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Supay/Unity/H2.png) |
+| Supay | [Ultimate](../../art/renders/Supay/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Supay/Unity/Ultimate.png) |
+| Supay | [HitReact](../../art/renders/Supay/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Supay/Unity/HitReact.png) |
+| Supay | [Death](../../art/renders/Supay/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Supay/Unity/Death.png) |
+| Supay | [Victory](../../art/renders/Supay/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Supay/Unity/Victory.png) |
+| Supay | [Channel](../../art/renders/Supay/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Supay/Unity/Channel.png) |
+| Pachamama | [Idle](../../art/renders/Pachamama/Motion/Idle.png) | 73 | 2.400 | 0.0008 | — | -0.0 | [Played](../../art/renders/Pachamama/Unity/Idle.png) |
+| Pachamama | [Run](../../art/renders/Pachamama/Motion/Run.png) | 19 | 0.600 | 0.0024 | 0.0067 | 0.0 | [Played](../../art/renders/Pachamama/Unity/Run.png) |
+| Pachamama | [BasicAttack](../../art/renders/Pachamama/Motion/BasicAttack.png) | 28 | 0.900 | — | — | -0.0 | [Played](../../art/renders/Pachamama/Unity/BasicAttack.png) |
+| Pachamama | [H1](../../art/renders/Pachamama/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Pachamama/Unity/H1.png) |
+| Pachamama | [H2](../../art/renders/Pachamama/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Pachamama/Unity/H2.png) |
+| Pachamama | [Ultimate](../../art/renders/Pachamama/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Pachamama/Unity/Ultimate.png) |
+| Pachamama | [HitReact](../../art/renders/Pachamama/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Pachamama/Unity/HitReact.png) |
+| Pachamama | [Death](../../art/renders/Pachamama/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Pachamama/Unity/Death.png) |
+| Pachamama | [Victory](../../art/renders/Pachamama/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Pachamama/Unity/Victory.png) |
+| Pachamama | [Channel](../../art/renders/Pachamama/Motion/Channel.png) | 49 | 1.600 | 0.0005 | — | -0.0 | [Played](../../art/renders/Pachamama/Unity/Channel.png) |
 
 ### Extended roster
 
@@ -180,6 +213,9 @@ Frames start at zero. The Editor advances each Animator controller across the ke
 | Tsukuyomi | 5.5 | 0.900 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Tsukuyomi-releases.json) | [Clear](../../art/evidence/Tsukuyomi-skin.json) | -0.219 | 16.5 |
 | Raijin | 5.0 | 1.067 | 16 | 17 | 23 | 36 | [4/4](../../art/evidence/Raijin-releases.json) | [Clear](../../art/evidence/Raijin-skin.json) | -0.220 | 23.9 |
 | Susanoo | 6.0 | 0.800 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Susanoo-releases.json) | [Clear](../../art/evidence/Susanoo-skin.json) | -0.220 | 28.7 |
+| Viracocha | 5.0 | 1.067 | 16 | 17 | 23 | 36 | [4/4](../../art/evidence/Viracocha-releases.json) | [Clear](../../art/evidence/Viracocha-skin.json) | -0.220 | 28.5 |
+| Supay | 6.0 | 0.800 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Supay-releases.json) | [Clear](../../art/evidence/Supay-skin.json) | -0.220 | 28.7 |
+| Pachamama | 5.5 | 0.900 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Pachamama-releases.json) | [Clear](../../art/evidence/Pachamama-skin.json) | -0.219 | 20.7 |
 
 ## Arena
 

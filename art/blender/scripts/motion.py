@@ -211,6 +211,49 @@ def pose(g,name,t):
                 arm[1][3]+=19*avoid
             arm[0][0]+=16*clap
             lean+=6*clap
+        if g=='Viracocha':
+            if name=='Idle':arm[0]=[44,6+3*bob,42,54-3*bob]
+            if name=='Run':arm[0]=[38,12+13*cos(a),39,38+17*cos(a)]
+            if name in ('BasicAttack','H1','H2','Ultimate'):
+                # Frame the creation gesture between the staves, with the left leading.
+                lift=env(t,.078,.304,.424,.753)
+                plant=env(t,.318,.55,.601,.967)
+                arm[0][0]+=19*lift
+                arm[0][2]+=9*lift+10*plant
+                if name=='BasicAttack':
+                    arm[1][2]+=17*plant
+                    arm[1][3]+=5*plant
+                else:arm[0][1]+=41*lift
+                if name=='H1':arm[1][0]+=8*plant
+                if name=='H2':lean+=7*plant
+        if g=='Supay':
+            if name=='Run':
+                for side in arm:
+                    side[0]+=12
+                    side[2]+=8
+            if name=='Idle':
+                lean+=3;arm[0]=[33,18+3*bob,31,64+6*bob]
+            if name in ('BasicAttack','H1','H2','Ultimate'):
+                rake=env(t,.22,.446,.527,.867)
+                arm[1][1]+=9*rake
+                arm[0][0]+=11*rake
+                lean+=5*rake
+                tilt-=6*rake
+                if name=='Ultimate':
+                    descent=env(t,.311,.623,.678,.95)
+                    offset.z-=.107*descent
+                    lean+=17*descent
+        if g=='Pachamama' and name=='Run':
+            for side in arm:
+                side[0]+=9
+                side[2]+=4
+        if g=='Pachamama' and name in ('BasicAttack','H1','H2','Ultimate'):
+            spread=env(t,.125,.447,.69,.982)
+            arm[0][0]+=13*spread
+            arm[0][1]+=23*spread
+            arm[0][3]+=26*spread
+            look-=12*spread
+            if name=='Ultimate':pitch-=8*spread
         if g=='Susanoo' and name in ('BasicAttack','H1','H2','Ultimate'):
             turn=env(t,.046,.28,.302,.507)
             sweep=env(t,.34,.53,.602,.938)

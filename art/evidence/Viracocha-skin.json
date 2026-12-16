@@ -1,0 +1,152 @@
+{
+  "Idle": {
+    "groups": {},
+    "deepest": [
+      2,
+      "RightFoot",
+      -0.108
+    ],
+    "end": [
+      73,
+      "LeftFoot",
+      -0.004
+    ],
+    "peakDisplacementMm": 8.29,
+    "peakFrame": 36
+  },
+  "Run": {
+    "groups": {},
+    "deepest": [
+      2,
+      "LeftFoot",
+      -0.011
+    ],
+    "end": [
+      19,
+      "LeftFoot",
+      -0.008
+    ],
+    "peakDisplacementMm": 171.44,
+    "peakFrame": 4
+  },
+  "BasicAttack": {
+    "groups": {},
+    "deepest": [
+      9,
+      "LeftFoot",
+      -0.029
+    ],
+    "end": [
+      33,
+      "LeftFoot",
+      -0.005
+    ],
+    "peakDisplacementMm": 561.53,
+    "peakFrame": 13
+  },
+  "H1": {
+    "groups": {},
+    "deepest": [
+      10,
+      "RightFoot",
+      -0.032
+    ],
+    "end": [
+      34,
+      "LeftFoot",
+      -0.003
+    ],
+    "peakDisplacementMm": 296.78,
+    "peakFrame": 13
+  },
+  "H2": {
+    "groups": {},
+    "deepest": [
+      24,
+      "RightFoot",
+      -0.029
+    ],
+    "end": [
+      41,
+      "LeftFoot",
+      -0.003
+    ],
+    "peakDisplacementMm": 291.27,
+    "peakFrame": 17
+  },
+  "Ultimate": {
+    "groups": {},
+    "deepest": [
+      52,
+      "LeftFoot",
+      -0.055
+    ],
+    "end": [
+      57,
+      "LeftFoot",
+      -0.003
+    ],
+    "peakDisplacementMm": 477.35,
+    "peakFrame": 33
+  },
+  "HitReact": {
+    "groups": {},
+    "deepest": [
+      15,
+      "RightFoot",
+      -0.024
+    ],
+    "end": [
+      18,
+      "LeftFoot",
+      -0.003
+    ],
+    "peakDisplacementMm": 166.17,
+    "peakFrame": 3
+  },
+  "Death": {
+    "groups": {},
+    "deepest": [
+      14,
+      "RightFoot",
+      -0.011
+    ],
+    "end": [
+      51,
+      "RightFoot",
+      -0.005
+    ],
+    "peakDisplacementMm": 138.53,
+    "peakFrame": 26
+  },
+  "Victory": {
+    "groups": {},
+    "deepest": [
+      61,
+      "RightFoot",
+      -0.22
+    ],
+    "end": [
+      79,
+      "LeftFoot",
+      -0.003
+    ],
+    "peakDisplacementMm": 175.42,
+    "peakFrame": 27
+  },
+  "Channel": {
+    "groups": {},
+    "deepest": [
+      26,
+      "RightFoot",
+      -0.082
+    ],
+    "end": [
+      49,
+      "LeftFoot",
+      -0.049
+    ],
+    "peakDisplacementMm": 15.72,
+    "peakFrame": 24
+  }
+}

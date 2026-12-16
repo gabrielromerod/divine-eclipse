@@ -74,7 +74,7 @@ def show(g,sc,rig,clips,quick=False):
     rig.animation_data.action=clips['Idle'];sc.frame_set(1)
     files=[]
     for name,yaw,up in [('Front',0,4),('ThreeQuarter',-39,7),('Side',-90,3),('Back',180,4),('Isometric',-45,40)]:
-        tall=g in ('Ra','Horus','Neith','Anubis','Raijin','Susanoo','Tsukuyomi')
+        tall=g in ('Ra','Horus','Neith','Anubis','Raijin','Susanoo','Tsukuyomi','Viracocha','Pachamama')
         aim(cam,yaw,up,2.83 if tall else 2.77,1.245 if tall else 1.13)
         p=out/(name+'.png')
         shoot(sc,p,360 if quick else 640,3 if quick else 12)
@@ -144,13 +144,14 @@ def lineup(names,slug):
     # Link the final saved rigs side by side under a single orthographic lens.
     sc=init()
     n=len(names)
-    span=2.48
+    span=2.68 if n==16 else 2.48
     for i,g in enumerate(names):
         with bpy.data.libraries.load(str(SRC/(g+'.blend')),link=False) as (source,imported):
             imported.objects=[s for s in source.objects if s in ('Armature',f'DE_{g}_Regalia')]
         rig=next(o for o in imported.objects if o.type=='ARMATURE')
         for obj in imported.objects:sc.collection.objects.link(obj)
-        rig.location.x=(i-(n-1)*.5)*span
+        shift={'Poseidon':.133,'Viracocha':-.074}.get(g,0) if n==16 else 0
+        rig.location.x=(i-(n-1)*.5)*span+shift
         rig.rotation_euler.z=.195
         assert rig.animation_data.action.name==f'DE_{g}_Anim_Idle'
     sc.frame_set(1)
@@ -162,7 +163,7 @@ def lineup(names,slug):
         ob.location=target+(ob.location-target)*factor
         ob.data.energy*=factor**2;ob.data.size*=factor
     aim(cam,0,8,n*span,1.24)
-    width=496
+    width=536 if n==16 else 496
     sc.render.resolution_x=n*width;sc.render.resolution_y=608
     sc.cycles.samples=16
     p=path(OUT/'Roster'/(slug+'.png'))
@@ -181,6 +182,7 @@ def lineup(names,slug):
         bg[599:600,42:-42]=rgb(PALS[realm][3])
         alpha=a[:,:,3:4].astype(float)/255
         a[:,:,:3]=np.clip(a[:,:,:3]*alpha+bg*(1-alpha),0,255).astype('uint8')
+        if n==16:assert max(alpha[:,:3].max(),alpha[:,-3:].max())<.01,g
         assert alpha[:4].max()<.01 and alpha[-4:].max()<.01,g
     flat=raw[:,:,:3]
     png(p,flat)

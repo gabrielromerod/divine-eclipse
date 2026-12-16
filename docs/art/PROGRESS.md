@@ -756,60 +756,60 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Susanoo · Channel | Played in Unity | [Channel.png](../../art/renders/Susanoo/Motion/Channel.png) |
 | Susanoo · Portrait | Sprite 512 px | [DE_Susanoo_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Susanoo_Portrait.png) |
 | Susanoo · Turntable | Rendered | [Turntable.png](../../art/renders/Susanoo/Turntable.png) |
-| Viracocha · Source | Queued | Pending |
-| Viracocha · Model | Queued | Pending |
-| Viracocha · Atlas | Queued | Pending |
-| Viracocha · Avatar | Queued | Pending |
-| Viracocha · Controller | Queued | Pending |
-| Viracocha · Prefab | Queued | Pending |
-| Viracocha · Idle | Queued | Pending |
-| Viracocha · Run | Queued | Pending |
-| Viracocha · BasicAttack | Queued | Pending |
-| Viracocha · H1 | Queued | Pending |
-| Viracocha · H2 | Queued | Pending |
-| Viracocha · Ultimate | Queued | Pending |
-| Viracocha · HitReact | Queued | Pending |
-| Viracocha · Death | Queued | Pending |
-| Viracocha · Victory | Queued | Pending |
-| Viracocha · Channel | Queued | Pending |
-| Viracocha · Portrait | Queued | Pending |
-| Viracocha · Turntable | Queued | Pending |
-| Supay · Source | Queued | Pending |
-| Supay · Model | Queued | Pending |
-| Supay · Atlas | Queued | Pending |
-| Supay · Avatar | Queued | Pending |
-| Supay · Controller | Queued | Pending |
-| Supay · Prefab | Queued | Pending |
-| Supay · Idle | Queued | Pending |
-| Supay · Run | Queued | Pending |
-| Supay · BasicAttack | Queued | Pending |
-| Supay · H1 | Queued | Pending |
-| Supay · H2 | Queued | Pending |
-| Supay · Ultimate | Queued | Pending |
-| Supay · HitReact | Queued | Pending |
-| Supay · Death | Queued | Pending |
-| Supay · Victory | Queued | Pending |
-| Supay · Channel | Queued | Pending |
-| Supay · Portrait | Queued | Pending |
-| Supay · Turntable | Queued | Pending |
-| Pachamama · Source | Queued | Pending |
-| Pachamama · Model | Queued | Pending |
-| Pachamama · Atlas | Queued | Pending |
-| Pachamama · Avatar | Queued | Pending |
-| Pachamama · Controller | Queued | Pending |
-| Pachamama · Prefab | Queued | Pending |
-| Pachamama · Idle | Queued | Pending |
-| Pachamama · Run | Queued | Pending |
-| Pachamama · BasicAttack | Queued | Pending |
-| Pachamama · H1 | Queued | Pending |
-| Pachamama · H2 | Queued | Pending |
-| Pachamama · Ultimate | Queued | Pending |
-| Pachamama · HitReact | Queued | Pending |
-| Pachamama · Death | Queued | Pending |
-| Pachamama · Victory | Queued | Pending |
-| Pachamama · Channel | Queued | Pending |
-| Pachamama · Portrait | Queued | Pending |
-| Pachamama · Turntable | Queued | Pending |
+| Viracocha · Source | Saved | [Viracocha.blend](../../art/blender/source/Viracocha.blend) |
+| Viracocha · Model | Exported | [DE_Viracocha_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Models/DE_Viracocha_Humanoid.fbx) |
+| Viracocha · Atlas | Generated | [DE_Viracocha_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Textures/DE_Viracocha_Atlas.png) |
+| Viracocha · Avatar | Valid Humanoid | [DE_Viracocha_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Models/DE_Viracocha_Humanoid.fbx) |
+| Viracocha · Controller | Played 10 clips | [Viracocha-Unity.json](../../art/evidence/Viracocha-Unity.json) |
+| Viracocha · Prefab | Instantiated | [Viracocha-Unity.json](../../art/evidence/Viracocha-Unity.json) |
+| Viracocha · Idle | Played in Unity | [Idle.png](../../art/renders/Viracocha/Motion/Idle.png) |
+| Viracocha · Run | Played in Unity | [Run.png](../../art/renders/Viracocha/Motion/Run.png) |
+| Viracocha · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Viracocha/Motion/BasicAttack.png) |
+| Viracocha · H1 | Played in Unity | [H1.png](../../art/renders/Viracocha/Motion/H1.png) |
+| Viracocha · H2 | Played in Unity | [H2.png](../../art/renders/Viracocha/Motion/H2.png) |
+| Viracocha · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Viracocha/Motion/Ultimate.png) |
+| Viracocha · HitReact | Played in Unity | [HitReact.png](../../art/renders/Viracocha/Motion/HitReact.png) |
+| Viracocha · Death | Played in Unity | [Death.png](../../art/renders/Viracocha/Motion/Death.png) |
+| Viracocha · Victory | Played in Unity | [Victory.png](../../art/renders/Viracocha/Motion/Victory.png) |
+| Viracocha · Channel | Played in Unity | [Channel.png](../../art/renders/Viracocha/Motion/Channel.png) |
+| Viracocha · Portrait | Sprite 512 px | [DE_Viracocha_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Viracocha_Portrait.png) |
+| Viracocha · Turntable | Rendered | [Turntable.png](../../art/renders/Viracocha/Turntable.png) |
+| Supay · Source | Saved | [Supay.blend](../../art/blender/source/Supay.blend) |
+| Supay · Model | Exported | [DE_Supay_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Models/DE_Supay_Humanoid.fbx) |
+| Supay · Atlas | Generated | [DE_Supay_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Textures/DE_Supay_Atlas.png) |
+| Supay · Avatar | Valid Humanoid | [DE_Supay_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Models/DE_Supay_Humanoid.fbx) |
+| Supay · Controller | Played 10 clips | [Supay-Unity.json](../../art/evidence/Supay-Unity.json) |
+| Supay · Prefab | Instantiated | [Supay-Unity.json](../../art/evidence/Supay-Unity.json) |
+| Supay · Idle | Played in Unity | [Idle.png](../../art/renders/Supay/Motion/Idle.png) |
+| Supay · Run | Played in Unity | [Run.png](../../art/renders/Supay/Motion/Run.png) |
+| Supay · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Supay/Motion/BasicAttack.png) |
+| Supay · H1 | Played in Unity | [H1.png](../../art/renders/Supay/Motion/H1.png) |
+| Supay · H2 | Played in Unity | [H2.png](../../art/renders/Supay/Motion/H2.png) |
+| Supay · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Supay/Motion/Ultimate.png) |
+| Supay · HitReact | Played in Unity | [HitReact.png](../../art/renders/Supay/Motion/HitReact.png) |
+| Supay · Death | Played in Unity | [Death.png](../../art/renders/Supay/Motion/Death.png) |
+| Supay · Victory | Played in Unity | [Victory.png](../../art/renders/Supay/Motion/Victory.png) |
+| Supay · Channel | Played in Unity | [Channel.png](../../art/renders/Supay/Motion/Channel.png) |
+| Supay · Portrait | Sprite 512 px | [DE_Supay_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Supay_Portrait.png) |
+| Supay · Turntable | Rendered | [Turntable.png](../../art/renders/Supay/Turntable.png) |
+| Pachamama · Source | Saved | [Pachamama.blend](../../art/blender/source/Pachamama.blend) |
+| Pachamama · Model | Exported | [DE_Pachamama_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Models/DE_Pachamama_Humanoid.fbx) |
+| Pachamama · Atlas | Generated | [DE_Pachamama_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Textures/DE_Pachamama_Atlas.png) |
+| Pachamama · Avatar | Valid Humanoid | [DE_Pachamama_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Models/DE_Pachamama_Humanoid.fbx) |
+| Pachamama · Controller | Played 10 clips | [Pachamama-Unity.json](../../art/evidence/Pachamama-Unity.json) |
+| Pachamama · Prefab | Instantiated | [Pachamama-Unity.json](../../art/evidence/Pachamama-Unity.json) |
+| Pachamama · Idle | Played in Unity | [Idle.png](../../art/renders/Pachamama/Motion/Idle.png) |
+| Pachamama · Run | Played in Unity | [Run.png](../../art/renders/Pachamama/Motion/Run.png) |
+| Pachamama · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Pachamama/Motion/BasicAttack.png) |
+| Pachamama · H1 | Played in Unity | [H1.png](../../art/renders/Pachamama/Motion/H1.png) |
+| Pachamama · H2 | Played in Unity | [H2.png](../../art/renders/Pachamama/Motion/H2.png) |
+| Pachamama · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Pachamama/Motion/Ultimate.png) |
+| Pachamama · HitReact | Played in Unity | [HitReact.png](../../art/renders/Pachamama/Motion/HitReact.png) |
+| Pachamama · Death | Played in Unity | [Death.png](../../art/renders/Pachamama/Motion/Death.png) |
+| Pachamama · Victory | Played in Unity | [Victory.png](../../art/renders/Pachamama/Motion/Victory.png) |
+| Pachamama · Channel | Played in Unity | [Channel.png](../../art/renders/Pachamama/Motion/Channel.png) |
+| Pachamama · Portrait | Sprite 512 px | [DE_Pachamama_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Pachamama_Portrait.png) |
+| Pachamama · Turntable | Rendered | [Turntable.png](../../art/renders/Pachamama/Turntable.png) |
 | Roster configuration | Art timings | [Roster.json](../../client/Divine%20Eclipse/Assets/Editor/Art/Roster.json) |
 | DE_Poseidon_Weave | Generated | [DE_Poseidon_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Materials/DE_Poseidon_Weave.mat) |
 | DE_Poseidon_Inlay | Generated | [DE_Poseidon_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Materials/DE_Poseidon_Inlay.mat) |
@@ -879,3 +879,26 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Raijin · Mesh audit | Clear at 30 Hz | [Raijin-inspection.json](../../art/evidence/Raijin-inspection.json) |
 | Raijin · Isometric | Inspected | [Isometric.png](../../art/renders/Raijin/Isometric.png) |
 | Raijin · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Raijin/Motion/BasicAttack.png) |
+| DE_Viracocha_Weave | Generated | [DE_Viracocha_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Materials/DE_Viracocha_Weave.mat) |
+| DE_Viracocha_Inlay | Generated | [DE_Viracocha_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Materials/DE_Viracocha_Inlay.mat) |
+| Viracocha · Release events | Fired all four | [Viracocha-releases.json](../../art/evidence/Viracocha-releases.json) |
+| Viracocha · Unity skin | Clear at 30 Hz | [Viracocha-skin.json](../../art/evidence/Viracocha-skin.json) |
+| DE_Supay_Weave | Generated | [DE_Supay_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Materials/DE_Supay_Weave.mat) |
+| DE_Supay_Inlay | Generated | [DE_Supay_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Materials/DE_Supay_Inlay.mat) |
+| Supay · Release events | Fired all four | [Supay-releases.json](../../art/evidence/Supay-releases.json) |
+| Supay · Unity skin | Clear at 30 Hz | [Supay-skin.json](../../art/evidence/Supay-skin.json) |
+| Viracocha · Mesh audit | Clear at 30 Hz | [Viracocha-inspection.json](../../art/evidence/Viracocha-inspection.json) |
+| Viracocha · Isometric | Inspected | [Isometric.png](../../art/renders/Viracocha/Isometric.png) |
+| Viracocha · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Viracocha/Motion/BasicAttack.png) |
+| Supay · Mesh audit | Clear at 30 Hz | [Supay-inspection.json](../../art/evidence/Supay-inspection.json) |
+| Supay · Isometric | Inspected | [Isometric.png](../../art/renders/Supay/Isometric.png) |
+| Supay · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Supay/Motion/BasicAttack.png) |
+| DE_Pachamama_Weave | Generated | [DE_Pachamama_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Materials/DE_Pachamama_Weave.mat) |
+| DE_Pachamama_Inlay | Generated | [DE_Pachamama_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Materials/DE_Pachamama_Inlay.mat) |
+| Pachamama · Release events | Fired all four | [Pachamama-releases.json](../../art/evidence/Pachamama-releases.json) |
+| Pachamama · Unity skin | Clear at 30 Hz | [Pachamama-skin.json](../../art/evidence/Pachamama-skin.json) |
+| Pachamama · Mesh audit | Clear at 30 Hz | [Pachamama-inspection.json](../../art/evidence/Pachamama-inspection.json) |
+| Pachamama · Isometric | Inspected | [Isometric.png](../../art/renders/Pachamama/Isometric.png) |
+| Pachamama · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Pachamama/Motion/BasicAttack.png) |
+| Lineup · All | Scale inspected | [All.png](../../art/renders/Roster/All.png) |
+| Lineup · By pantheon | Scale inspected | [ByPantheon.png](../../art/renders/Roster/ByPantheon.png) |
