@@ -8,7 +8,7 @@ Start with the [documentation index](docs/README.md) and [MVP checklist](docs/09
 
 | Path | Responsibility |
 | --- | --- |
-| `client/` | Planned Unity C# client, touch controls, rendering, and Solana Unity SDK |
+| `client/` | Unity C# training project in `client/Divine Eclipse/`. Solana Unity SDK integration is planned. |
 | `server/` | Planned authoritative game server, initially at 30 Hz |
 | `programs/` | Planned Rust/Anchor programs and tests for custody, delegation, and settlement |
 | `docs/` | Design, source, glossary, decisions, and event reference |
@@ -33,4 +33,4 @@ Read the relevant design section and [decision records](docs/README.md#decision-
 
 When behavior changes, update the matching English design file and the README’s [Project status](README.md#project-status) in the same change. Keep the index and links current.
 
-No setup, build, or test commands exist yet. Add verified commands as each component lands.
+Follow the [client instructions](client/AGENTS.md) for Unity commands. Add verified server and program commands when those components land.

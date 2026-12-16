@@ -27,6 +27,14 @@ The functional decisions and initial parameters from rounds 1 through 8 are inco
 - Adjust initial parameters using test evidence. Changes to core decisions require consensus.
 - Evaluate distribution and regulatory requirements before considering an economy with real monetary value. The MVP uses only test Gold on Devnet.
 
+## Training prototype
+
+**Implementation note · December 16, 2026** — [Sun Trial](../client/Divine%20Eclipse/Assets/Scenes/SunTrial.unity) is a standalone exercise in the free training mode. It uses an isometric camera, UI Toolkit, and a small practice arena. Move Inti to the golden relic, then to the turquoise sanctuary within 15 seconds. The red shadow slows movement. These exercise settings do not change competitive rules.
+
+The [Unity client](../client/Divine%20Eclipse/Assets/Training/SunTrial.cs) stores a personal best locally and syncs it through Unity Cloud Save when anonymous sign-in succeeds and Remote Config permits it. The prototype uses Engine Diagnostics and [Insights Events](../client/Divine%20Eclipse/Assets/Training/TrialTelemetry.cs) for sessions, screens, attempts, outcomes, and sound preferences. It has no competitive rewards, token transfers, or multiplayer.
+
+Editor checks covered movement, pickup, delivery, pause, timeout, restart, and Cloud Save. The standalone macOS build launched successfully. Unity verified 24 sandbox telemetry records. These checks are separate from the [MVP acceptance tests](09-mvp-scope.md#mvp-acceptance-criteria). Physical device testing remains pending.
+
 ## Questions raised during translation
 
 These notes flag ambiguities in the source. They do not change the design.

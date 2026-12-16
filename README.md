@@ -11,7 +11,7 @@
 [![Chain](https://img.shields.io/badge/Chain-Solana_Devnet-423A83?style=flat-square)](docs/08-architecture.md)
 [![MagicBlock](https://img.shields.io/badge/MagicBlock-Ephemeral_Rollups-982C46?style=flat-square)](docs/08-architecture.md)
 [![Engine](https://img.shields.io/badge/Engine-Unity-423A83?style=flat-square)](docs/08-architecture.md)
-[![Status](https://img.shields.io/badge/Status-Design_complete-916310?style=flat-square)](#project-status)
+[![Status](https://img.shields.io/badge/Status-Training_prototype-916310?style=flat-square)](#project-status)
 [![License](https://img.shields.io/badge/Code_license-MIT-982C46?style=flat-square)](LICENSE)
 
 **In this [mobile battle royale](docs/01-concept.md), entry tickets fund the rewards players can secure while the fight is still underway.**
@@ -91,12 +91,14 @@ flowchart LR
 
 ## Project status
 
-**Design complete · December 15, 2026**
+**Training prototype · December 16, 2026**
+
+The [first playable scene](docs/11-open-items.md#training-prototype) is a solo practice run. The competitive match and treasury described above are planned.
 
 | Area | Current state |
 | --- | --- |
 | [Game design](docs/README.md) | Complete and documented |
-| [Unity client](docs/08-architecture.md) | Not implemented yet |
+| [Unity client](docs/11-open-items.md#training-prototype) | Sun Trial verified in the Editor and built for macOS |
 | [Game server](docs/11-open-items.md#security-and-integration) | Not implemented yet |
 | [Anchor programs](docs/08-architecture.md) | Not implemented yet |
 | [MagicBlock integration](docs/11-open-items.md#security-and-integration) | Not implemented yet |
@@ -109,9 +111,17 @@ flowchart LR
 
 Start with the [documentation index](docs/README.md), [MVP acceptance checklist](docs/09-mvp-scope.md#mvp-acceptance-criteria), and [working instructions](AGENTS.md). Review the [open items](docs/11-open-items.md) and record a short plan before implementation.
 
-### 2. Choose a component workspace
+### 2. Play Sun Trial
 
-Follow the [component responsibilities](docs/08-architecture.md#planned-components) and the layout below. The component directories are planned. Setup commands will be added with the first implementation.
+Open [the Unity project](client/Divine%20Eclipse) in Unity 6000.7.0f1. With Unity CLI installed, run this from the repository root.
+
+```sh
+unity open "client/Divine Eclipse"
+```
+
+Open [SunTrial](client/Divine%20Eclipse/Assets/Scenes/SunTrial.unity) in the Project window and press **Play**, then **Begin trial**. Click or tap the golden relic and then the turquoise gate. You can also move with WASD or the arrow keys. Use Escape to pause or resume.
+
+Read the [training notes](docs/11-open-items.md#training-prototype) for the time limit, Cloud services, and test coverage. The [server and programs](docs/08-architecture.md) are still planned.
 
 ## Repository map
 
@@ -120,8 +130,7 @@ divine-eclipse/
 ├── README.md                      Project overview
 ├── AGENTS.md                      Working instructions
 ├── LICENSE                        MIT license for project code
-├── Divine_Eclipse.md              Original design as supplied
-├── client/                        Unity C# client · planned
+├── client/Divine Eclipse/         Unity project and training scene
 ├── server/                        Authoritative game server · planned
 ├── programs/                      Anchor programs and tests · planned
 └── docs/
@@ -161,7 +170,7 @@ Project documentation is written in English. The translations are working copies
 
 Thanks to [MagicBlock](docs/reference/blitz-v11-rules.md) for Solana Blitz v11 and to the MagicBlock and Solana teams for the [infrastructure selected for the MVP](docs/08-architecture.md).
 
-**AI assistance** — OpenAI Codex assisted with translation, repository organization, contributor guidance, and README presentation. We will update this declaration when assistance extends to implementation.
+**AI assistance** — OpenAI Codex assisted with translation, repository organization, contributor guidance, README presentation, Unity setup, training gameplay, Cloud integration, and prototype testing.
 
 The [MVP](docs/07-economy.md#competitive-fairness) uses only Solana Devnet test tokens with no real monetary value. Project code is covered by the [MIT License](LICENSE).
 

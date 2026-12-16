@@ -53731,6 +53731,7 @@ GameObject:
   - component: {fileID: 2029199268}
   - component: {fileID: 2029199267}
   - component: {fileID: 2029199269}
+  - component: {fileID: 2029199270}
   m_Layer: 0
   m_Name: Training
   m_TagString: Untagged
@@ -53796,6 +53797,18 @@ MonoBehaviour:
   style: {fileID: 7433441132597879392, guid: d08c086c0f89247618f26494513bd202, type: 3}
   hazardMaterial: {fileID: 2100000, guid: 03f3864e3a7fd49fc899ede13f93e0f6, type: 2}
   sparkleMaterial: {fileID: 2100000, guid: 3cb0c4029f50a42c7a61ce2cbaac08e1, type: 2}
+--- !u!114 &2029199270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2029199266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ae3f90c3d6954a8cbaa23624ad287d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrialTelemetry
 --- !u!1 &2031974950
 GameObject:
   m_ObjectHideFlags: 0

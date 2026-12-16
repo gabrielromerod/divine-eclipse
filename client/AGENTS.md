@@ -1,0 +1,10 @@
+# Unity client
+
+Work from `client/Divine Eclipse/` with Unity Editor 6000.7.0f1. The [training scene](Divine%20Eclipse/Assets/Scenes/SunTrial.unity) uses Universal 3D, the Input System, and UI Toolkit.
+
+- Run `unity open "$PWD"` and `unity status --until-ready --timeout 300` from the Unity project folder.
+- Check `unity command console status` before and after changes. In Play Mode verify start, movement, relic pickup, delivery, pause, timeout, and retry.
+- To build locally with the Editor open and outside Play Mode, run `unity command build run --target StandaloneOSX --output-path "Build/Divine Eclipse.app" --confirm true`. Check the returned operation with `unity command build status --id <build-id>`.
+- Commit each asset with its Unity metadata. Keep generated caches, logs, and builds out of Git.
+- Preserve the [root rules](../AGENTS.md). Training times are noncompetitive. Keep payouts and authoritative match logic outside this client.
+- The [telemetry registry](Divine%20Eclipse/Assets/Resources/Telemetry/telemetry_registry.ugtr) covers the training scene only. Revalidate changed IDs and check sandbox captures before release.

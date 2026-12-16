@@ -1,6 +1,6 @@
 # Divine Eclipse documentation
 
-The [original Spanish design](source/Divine_Eclipse.es.md) is the source of truth. Each numbered file is an English working copy of one source section. The design is complete. Implementation and playtesting are pending.
+The [original Spanish design](source/Divine_Eclipse.es.md) is the source of truth. Each numbered file is an English working copy of one source section. The design is complete. A [solo training prototype](11-open-items.md#training-prototype) is available. Competitive implementation and four-player playtesting are pending.
 
 | Read this | To understand |
 | --- | --- |
@@ -22,6 +22,8 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the source of trut
 | [Project overview](../README.md) | Match summary, team, and implementation status |
 
 ## Decision records
+
+[Unity project setup](decisions/2026-12-16-unity-training.md) records the first implementation separately from the original design.
 
 The dates record when the decisions were documented. The source incorporates rounds 1 through 8 without assigning individual decisions to dates or rounds.
 

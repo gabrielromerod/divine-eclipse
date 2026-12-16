@@ -64,9 +64,16 @@ public sealed class SunTrial : MonoBehaviour
         return item.transform;
     }
 
+    void OnApplicationFocus(bool focused)
+    {
+        if (focused && root != null) SyncRecord();
+    }
+
     void SetupUI()
     {
         root = GetComponent<UIDocument>().rootVisualElement;
+        var font = UnityEngine.TextCore.Text.FontAsset.CreateFontAsset(Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"));
+        root.style.unityFontDefinition = FontDefinition.FromSDFFont(font);
         root.styleSheets.Add(style);
         root.pickingMode = PickingMode.Ignore;
         VisualElement Box(VisualElement parent, string name)
@@ -104,6 +111,7 @@ public sealed class SunTrial : MonoBehaviour
             muted = !muted;
             PlayerPrefs.SetInt("training.muted", muted ? 1 : 0);
             SetSound();
+            Unity.Insights.Events.Events.SendSettingsChanged("sound", muted ? "off" : "on");
         });
         SetSound();
         Text(root,"help","WASD  /  ARROWS      •      TAP OR HOLD TO MOVE");
@@ -176,8 +184,8 @@ public sealed class SunTrial : MonoBehaviour
         }
         bool playing=State==Stage.Run;
         float aspect=lens.aspect;
-        float offset=playing ? 0 : Mathf.Min(7.8f,4.7f*aspect);
-        lens.orthographicSize=Mathf.Max(10.3f,13.1f/aspect);
+        float offset=playing ? 0 : Mathf.Min(6.7f,4.3f*aspect);
+        lens.orthographicSize=Mathf.Max(11.2f,13.1f/aspect);
         lens.transform.position=Vector3.Lerp(lens.transform.position,cameraHome-Across*offset,1-Mathf.Exp(-8*dt));
         if(State==Stage.Paused)return;
         float t=Time.time;
@@ -189,12 +197,18 @@ public sealed class SunTrial : MonoBehaviour
             shadow.position=new Vector3(3*Mathf.Sin(Remaining*1.8f),.25f,3.9f*Mathf.Cos(Remaining*1.35f));
             var input=movement.ReadValue<Vector2>();
             var pointer=UnityEngine.InputSystem.Pointer.current;
-            if(pointer!=null && pointer.press.isPressed) {
+            if(pointer!=null && (pointer.press.isPressed || pointer.press.wasPressedThisFrame)) {
                 Vector2 pixel=pointer.position.ReadValue();
                 var xy=RuntimePanelUtils.ScreenToPanel(root.panel,new Vector2(pixel.x,Screen.height-pixel.y));
-                if(root.panel.Pick(xy)==null || root.panel.Pick(xy)==root) {
+                var hit = root.panel.Pick(xy);
+                if(hit==null || hit==root) {
                     var ray=lens.ScreenPointToRay(pixel);
-                    if(new Plane(Vector3.up,0).Raycast(ray,out var dist))MoveTo(ray.GetPoint(dist));
+                    var target = Carrying ? gate.position : gem.position;
+                    Vector2 marker = lens.WorldToScreenPoint(target);
+                    if(Vector2.Distance(marker,pixel) < Screen.height * .075f)
+                        MoveTo(target);
+                    else if(new Plane(Vector3.up,0).Raycast(ray,out var dist))
+                        MoveTo(ray.GetPoint(dist));
                 }
             }
             if(input.sqrMagnitude>.01f) walking=false;
@@ -231,7 +245,7 @@ public sealed class SunTrial : MonoBehaviour
             float a=2*Mathf.PI*i/sparks.Length;
             p.position=burstOrigin+new Vector3(Mathf.Cos(a),Mathf.Sin(i*8)*.52f+.4f,Mathf.Sin(a))*(1-burst)*3.5f;
             p.localScale=Vector3.one*burst*.27f;
-            p.Rotate(4,3,2);
+            p.Rotate(new Vector3(240,180,120)*dt);
         }
         burst-=dt*1.4f;
     }
