@@ -28,7 +28,27 @@ namespace DivineEclipse.Arena
                 !NavMesh.CalculatePath(start.position,end.position,NavMesh.AllAreas,path) ||
                 path.status!=NavMeshPathStatus.PathComplete)return false;
             int count=path.GetCornersNonAlloc(corners);
-            for(int i=1;i<count;i++)route.Add(ArenaFooting.Flat(corners[i]));
+            for(int i=1;i<count;i++)
+            {
+                var corner=ArenaFooting.Flat(corners[i]);
+                if(i+1<count)
+                {
+                    // The shortest path grazes carved corners. Aim slightly to the
+                    // walkable side of each bend before dropping the waypoint.
+                    var incoming=(corner-ArenaFooting.Flat(corners[i-1])).Unit;
+                    var outgoing=(ArenaFooting.Flat(corners[i+1])-corner).Unit;
+                    var away=incoming-outgoing;
+                    if(away.Norm2>.001f)
+                    {
+                        var offset=away.Unit*(ArenaFooting.Radius*.5f);
+                        var aim=corners[i]+ArenaFooting.World(offset);
+                        if(NavMesh.SamplePosition(aim,out var h,.16f,NavMesh.AllAreas) &&
+                            ArenaFooting.Flat(h.position-aim).Length<.02f)
+                            corner=ArenaFooting.Flat(h.position);
+                    }
+                }
+                route.Add(corner);
+            }
             return count>0;
         }
     }

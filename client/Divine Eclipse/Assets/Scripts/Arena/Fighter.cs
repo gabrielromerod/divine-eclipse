@@ -36,6 +36,13 @@ namespace DivineEclipse.Arena
         public readonly List<GroundPoint> route=new List<GroundPoint>();
         public int corner;
         public GroundPoint routeGoal;
+        public GroundPoint Next(GroundPoint position,GroundPoint goal,float stride)
+        {
+            // A turn must be reached to within one stride. Never discard an
+            // offset corner from farther away than the move that follows.
+            while(corner<route.Count && position.Distance(route[corner])<stride)corner++;
+            return corner<route.Count?route[corner]:goal;
+        }
         public void Clear()
         {
             target=site=previous=-1;

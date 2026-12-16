@@ -47,8 +47,7 @@ namespace DivineEclipse.Arena
                 if(!Surface.Path(u.position,goal,m.route))
                 {m.intent=Intent.Idle;m.target=-1;return;}
             }
-            while(m.corner<m.route.Count && u.position.Distance(m.route[m.corner])<.27f)m.corner++;
-            var next=m.corner<m.route.Count?m.route[m.corner]:goal;
+            var next=m.Next(u.position,goal,u.Speed*Dt);
             Move(u,(next-u.position).Unit);
         }
 
@@ -137,7 +136,10 @@ namespace DivineEclipse.Arena
                 float d=u.position.Distance(v.position);
                 if(v.Hero && !Clock.Combat)
                 {
-                    if(v.hp<=1 || u.ground.region==4 || d>Combat.engageRange || Now<u.Brain.avoid)continue;
+                    // PvP cannot score an elimination yet. Disengage after forcing a rival
+                    // to retreat, even if it hasn't reached the one-health floor.
+                    if(v.hp<=v.MaxHp*Combat.retreatHealth || u.ground.region==4 ||
+                        d>Combat.engageRange || Now<u.Brain.avoid)continue;
                     if(u.hp<u.MaxHp*Combat.retreatHealth)continue;
                 }
                 if(Clock.Combat && v.position.Length>Clock.Radius && d>u.Stats.range)continue;
@@ -206,6 +208,58 @@ namespace DivineEclipse.Arena
             return false;
         }
 
+        // Look for a teammate or cover using public terrain and visible units only.
+        // No free healing. An ally must have an unlocked heal and cast it normally.
+        bool Recover(Fighter u)
+        {
+            if(Clock.Combat || u.hp>u.MaxHp*Combat.retreatHealth)return false;
+            var m=u.Brain;
+            Fighter threat=null,healer=null;
+            foreach(var t in Units)
+            {
+                if(t==u || !t.Alive || !Sees(u,t))continue;
+                if(Ally(u,t))
+                {
+                    for(int i=1;i<4;i++)
+                    {
+                        var a=t.Kit.actions[i];
+                        if(a.shape!=Shape.Aid || a.heal<=0 || a.self || !t.Xp.Unlocked(i) || t.Remaining(i)>Combat.disengage)continue;
+                        if(healer==null || u.position.Distance(t.position)<u.position.Distance(healer.position))
+                            healer=t;
+                    }
+                    continue;
+                }
+                // Withdrawal is a PvP decision. A nearby camp still offers XP and a possible blessing.
+                if(!t.Hero || !Rival(u,t) || u.position.Distance(t.position)>Combat.engageRange ||
+                    t.hp<=t.MaxHp*Combat.retreatHealth)continue;
+                if(threat==null || u.position.Distance(t.position)<u.position.Distance(threat.position))threat=t;
+            }
+            GroundPoint next=default;
+            if(m.target>=Population)return false;
+            if(healer!=null && u.position.Distance(healer.position)>Combat.exploreRadius)
+                next=healer.position;
+            else if(threat!=null && !u.Hidden)
+            {
+                float best=float.MinValue;
+                foreach(var s in Map.sites)
+                {
+                    if(s.kind!="Junction" && s.kind!="Cover" && s.kind!="Village" && s.kind!="Gate" &&
+                        s.kind!="Sanctuary" && s.kind!="Altar")continue;
+                    float distance=u.position.Distance(s.point);
+                    if(distance<Combat.exploreRadius || distance>u.ground.sight)continue;
+                    float gain=s.point.Distance(threat.position)-u.position.Distance(threat.position);
+                    if(s.kind=="Cover")gain+=Combat.engageRange;
+                    if(gain<=best)continue;
+                    best=gain;next=s.point;
+                }
+                if(best<=0)return false;
+            }
+            else return false;
+            m.intent=Intent.Retreat;m.target=-1;m.destination=next;
+            m.abandon=m.avoid=Now+Combat.disengage;m.repath=0;
+            return true;
+        }
+
         void Battle(Fighter u,Fighter enemy)
         {
             var m=u.Brain;
@@ -246,6 +300,16 @@ namespace DivineEclipse.Arena
                 GroundPoint away=u.position-v.aim;
                 Move(u,away.Norm2>.001f?away.Unit:new GroundPoint(u.direction.z,-u.direction.x));return;
             }
+            if(m.intent==Intent.Retreat && !Clock.Combat && Now<m.abandon &&
+                u.hp<=u.MaxHp*Combat.retreatHealth && u.position.Distance(m.destination)>Combat.arrival)
+            {
+                if(!u.Busy && Now>=m.think)
+                {
+                    m.think=Now+Combat.thinkSeconds;
+                    if(Support(u))return;
+                }
+                Travel(u,m.destination);return;
+            }
             var enemy=Track(u);
             if(Now>=m.think)
             {
@@ -258,10 +322,11 @@ namespace DivineEclipse.Arena
                 }
                 else if(enemy!=null && enemy.Hero && !Clock.Combat)
                 {
-                    if(enemy.hp<=1 || u.hp<u.MaxHp*Combat.retreatHealth)m.avoid=Now+Combat.disengage;
+                    if(enemy.hp<=enemy.MaxHp*Combat.retreatHealth || u.hp<u.MaxHp*Combat.retreatHealth)m.avoid=Now+Combat.disengage;
                     enemy=null;m.target=-1;m.intent=Intent.Idle;
                 }
                 if(!u.Busy && Support(u))return;
+                if(!u.Busy && Recover(u)){Travel(u,m.destination);return;}
             }
             if(enemy!=null){Battle(u,enemy);return;}
             if(m.intent==Intent.Search && Now<m.abandon && u.position.Distance(m.lastSeen)>Combat.arrival)

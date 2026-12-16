@@ -39,7 +39,13 @@ namespace DivineEclipse.Arena
                 Vector3 dir=delta.normalized;
                 float distance=delta.magnitude;
                 Vector3 normal=Vector3.zero;
-                if(NavMesh.Raycast(pos,pos+delta,out var edge,NavMesh.AllAreas))
+                // A ray through the exact intersection of four tiles can report a vertex
+                // with no normal, even on an open deck. Ignore it only if the entire
+                // step lies inside the nearest true edge. The physics sweep still runs.
+                if(NavMesh.Raycast(pos,pos+delta,out var edge,NavMesh.AllAreas) &&
+                    (edge.normal.sqrMagnitude>.0001f ||
+                     !NavMesh.FindClosestEdge(pos,out var border,NavMesh.AllAreas) ||
+                     border.distance<=distance+Skin))
                 {
                     distance=Mathf.Clamp(Vector3.Dot(edge.position-pos,dir)-Skin,0,distance);
                     normal=edge.normal;
@@ -55,7 +61,13 @@ namespace DivineEclipse.Arena
                 pos=h.position;
                 normal.y=0;
                 if(normal.sqrMagnitude<.0001f)break;
-                delta=Vector3.ProjectOnPlane(delta-dir*distance,normal.normalized);
+                normal.Normalize();
+                delta=Vector3.ProjectOnPlane(delta-dir*distance,normal);
+                // Leave a small margin on the walkable side. A precisely tangential
+                // second ray can otherwise hit the same edge at distance zero.
+                float slide=delta.magnitude;
+                if(slide>.0005f)
+                    delta=(delta+normal*Mathf.Min(Skin,slide*.12f)).normalized*slide;
             }
             return Floor(pos);
         }
