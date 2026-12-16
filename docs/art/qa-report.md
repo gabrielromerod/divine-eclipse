@@ -16,12 +16,15 @@ Unity and Blender triangle counts agree. Each character has a valid Humanoid ava
 | Horus | [11,160](../../art/evidence/Horus.json) | 2 | 1024 | 2.432 | [22 bones · 10 clips](../../art/evidence/Horus-Unity.json) | [Four angles](../../art/renders/Horus/Turntable.png) | [Isometric](../../art/renders/Horus/Isometric.png) | [Pairs clear](../../art/evidence/Horus-inspection.json) |
 | Neith | [9,208](../../art/evidence/Neith.json) | 2 | 1024 | 2.388 | [22 bones · 10 clips](../../art/evidence/Neith-Unity.json) | [Four angles](../../art/renders/Neith/Turntable.png) | [Isometric](../../art/renders/Neith/Isometric.png) | [Pairs clear](../../art/evidence/Neith-inspection.json) |
 | Anubis | [9,250](../../art/evidence/Anubis.json) | 2 | 1024 | 2.400 | [22 bones · 10 clips](../../art/evidence/Anubis-Unity.json) | [Four angles](../../art/renders/Anubis/Turntable.png) | [Isometric](../../art/renders/Anubis/Isometric.png) | [Pairs clear](../../art/evidence/Anubis-inspection.json) |
+| Tsukuyomi | [10,802](../../art/evidence/Tsukuyomi.json) | 2 | 1024 | 2.362 | [22 bones · 10 clips](../../art/evidence/Tsukuyomi-Unity.json) | [Four angles](../../art/renders/Tsukuyomi/Turntable.png) | [Isometric](../../art/renders/Tsukuyomi/Isometric.png) | [Pairs clear](../../art/evidence/Tsukuyomi-inspection.json) |
+| Raijin | [14,946](../../art/evidence/Raijin.json) | 2 | 1024 | 2.446 | [22 bones · 10 clips](../../art/evidence/Raijin-Unity.json) | [Four angles](../../art/renders/Raijin/Turntable.png) | [Isometric](../../art/renders/Raijin/Isometric.png) | [Pairs clear](../../art/evidence/Raijin-inspection.json) |
+| Susanoo | [10,940](../../art/evidence/Susanoo.json) | 2 | 1024 | 2.348 | [22 bones · 10 clips](../../art/evidence/Susanoo-Unity.json) | [Four angles](../../art/renders/Susanoo/Turntable.png) | [Isometric](../../art/renders/Susanoo/Isometric.png) | [Pairs clear](../../art/evidence/Susanoo-inspection.json) |
 | Amaterasu | [11,878](../../art/evidence/Amaterasu.json) | 2 | 1024 | 2.274 | [22 bones · 10 clips](../../art/evidence/Amaterasu-Unity.json) | [Four angles](../../art/renders/Amaterasu/Turntable.png) | [Isometric](../../art/renders/Amaterasu/Isometric.png) | [Pairs clear](../../art/evidence/Amaterasu-inspection.json) |
 | Inti | [10,656](../../art/evidence/Inti.json) | 2 | 1024 | 2.315 | [22 bones · 10 clips](../../art/evidence/Inti-Unity.json) | [Four angles](../../art/renders/Inti/Turntable.png) | [Isometric](../../art/renders/Inti/Isometric.png) | [Pairs clear](../../art/evidence/Inti-inspection.json) |
 
 ## Motion review
 
-4,494 frames at 30 Hz, including endpoints. Reviewed consecutive contact sheets for jumps, contact shifts, collisions and loop seams. Unity played every state through its controller with root motion off. Loop gap is the maximum mapped joint displacement across the seam. Stance drift compares foot positions over the two contact intervals, with class travel added. The failure threshold is 1 mm.
+5,843 frames at 30 Hz, including endpoints. Reviewed consecutive contact sheets for jumps, contact shifts, collisions and loop seams. Unity played every state through its controller with root motion off. Loop gap is the maximum mapped joint displacement across the seam. Stance drift compares foot positions over the two contact intervals, with class travel added. The failure threshold is 1 mm.
 
 [Mesh inspection](../../art/blender/scripts/audit.py) checks selected free limb, torso, prop and cloth pairs each frame. Intentional joins and grips are excluded. Floor is the lowest sampled vertex relative to ground. Values within 0.01 mm of zero reflect numeric precision. This sampled test cannot exclude contact between frames.
 
@@ -109,6 +112,36 @@ Early checks caught sliding contacts and intersections near a forearm and lower 
 | Anubis | [Death](../../art/renders/Anubis/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Anubis/Unity/Death.png) |
 | Anubis | [Victory](../../art/renders/Anubis/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Anubis/Unity/Victory.png) |
 | Anubis | [Channel](../../art/renders/Anubis/Motion/Channel.png) | 49 | 1.600 | 0.0005 | — | -0.0 | [Played](../../art/renders/Anubis/Unity/Channel.png) |
+| Tsukuyomi | [Idle](../../art/renders/Tsukuyomi/Motion/Idle.png) | 73 | 2.400 | 0.0008 | — | -0.0 | [Played](../../art/renders/Tsukuyomi/Unity/Idle.png) |
+| Tsukuyomi | [Run](../../art/renders/Tsukuyomi/Motion/Run.png) | 19 | 0.600 | 0.0025 | 0.0067 | 0.0 | [Played](../../art/renders/Tsukuyomi/Unity/Run.png) |
+| Tsukuyomi | [BasicAttack](../../art/renders/Tsukuyomi/Motion/BasicAttack.png) | 28 | 0.900 | — | — | -0.0 | [Played](../../art/renders/Tsukuyomi/Unity/BasicAttack.png) |
+| Tsukuyomi | [H1](../../art/renders/Tsukuyomi/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Tsukuyomi/Unity/H1.png) |
+| Tsukuyomi | [H2](../../art/renders/Tsukuyomi/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Tsukuyomi/Unity/H2.png) |
+| Tsukuyomi | [Ultimate](../../art/renders/Tsukuyomi/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Tsukuyomi/Unity/Ultimate.png) |
+| Tsukuyomi | [HitReact](../../art/renders/Tsukuyomi/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Tsukuyomi/Unity/HitReact.png) |
+| Tsukuyomi | [Death](../../art/renders/Tsukuyomi/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Tsukuyomi/Unity/Death.png) |
+| Tsukuyomi | [Victory](../../art/renders/Tsukuyomi/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Tsukuyomi/Unity/Victory.png) |
+| Tsukuyomi | [Channel](../../art/renders/Tsukuyomi/Motion/Channel.png) | 49 | 1.600 | 0.0005 | — | -0.0 | [Played](../../art/renders/Tsukuyomi/Unity/Channel.png) |
+| Raijin | [Idle](../../art/renders/Raijin/Motion/Idle.png) | 73 | 2.400 | 0.0009 | — | -0.0 | [Played](../../art/renders/Raijin/Unity/Idle.png) |
+| Raijin | [Run](../../art/renders/Raijin/Motion/Run.png) | 19 | 0.600 | 0.0022 | 0.0069 | 0.0 | [Played](../../art/renders/Raijin/Unity/Run.png) |
+| Raijin | [BasicAttack](../../art/renders/Raijin/Motion/BasicAttack.png) | 33 | 1.067 | — | — | -0.0 | [Played](../../art/renders/Raijin/Unity/BasicAttack.png) |
+| Raijin | [H1](../../art/renders/Raijin/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Raijin/Unity/H1.png) |
+| Raijin | [H2](../../art/renders/Raijin/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Raijin/Unity/H2.png) |
+| Raijin | [Ultimate](../../art/renders/Raijin/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Raijin/Unity/Ultimate.png) |
+| Raijin | [HitReact](../../art/renders/Raijin/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Raijin/Unity/HitReact.png) |
+| Raijin | [Death](../../art/renders/Raijin/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Raijin/Unity/Death.png) |
+| Raijin | [Victory](../../art/renders/Raijin/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Raijin/Unity/Victory.png) |
+| Raijin | [Channel](../../art/renders/Raijin/Motion/Channel.png) | 49 | 1.600 | 0.0005 | — | -0.0 | [Played](../../art/renders/Raijin/Unity/Channel.png) |
+| Susanoo | [Idle](../../art/renders/Susanoo/Motion/Idle.png) | 73 | 2.400 | 0.0006 | — | -0.0 | [Played](../../art/renders/Susanoo/Unity/Idle.png) |
+| Susanoo | [Run](../../art/renders/Susanoo/Motion/Run.png) | 19 | 0.600 | 0.0026 | 0.0091 | 0.0 | [Played](../../art/renders/Susanoo/Unity/Run.png) |
+| Susanoo | [BasicAttack](../../art/renders/Susanoo/Motion/BasicAttack.png) | 25 | 0.800 | — | — | -0.0 | [Played](../../art/renders/Susanoo/Unity/BasicAttack.png) |
+| Susanoo | [H1](../../art/renders/Susanoo/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Susanoo/Unity/H1.png) |
+| Susanoo | [H2](../../art/renders/Susanoo/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Susanoo/Unity/H2.png) |
+| Susanoo | [Ultimate](../../art/renders/Susanoo/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Susanoo/Unity/Ultimate.png) |
+| Susanoo | [HitReact](../../art/renders/Susanoo/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Susanoo/Unity/HitReact.png) |
+| Susanoo | [Death](../../art/renders/Susanoo/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Susanoo/Unity/Death.png) |
+| Susanoo | [Victory](../../art/renders/Susanoo/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Susanoo/Unity/Victory.png) |
+| Susanoo | [Channel](../../art/renders/Susanoo/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Susanoo/Unity/Channel.png) |
 | Amaterasu | [Idle](../../art/renders/Amaterasu/Motion/Idle.png) | 73 | 2.400 | 0.0007 | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/Idle.png) |
 | Amaterasu | [Run](../../art/renders/Amaterasu/Motion/Run.png) | 19 | 0.600 | 0.0024 | 0.0067 | 0.0 | [Played](../../art/renders/Amaterasu/Unity/Run.png) |
 | Amaterasu | [BasicAttack](../../art/renders/Amaterasu/Motion/BasicAttack.png) | 28 | 0.900 | — | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/BasicAttack.png) |
@@ -144,6 +177,9 @@ Frames start at zero. The Editor advances each Animator controller across the ke
 | Horus | 5.0 | 1.067 | 16 | 17 | 23 | 36 | [4/4](../../art/evidence/Horus-releases.json) | [Clear](../../art/evidence/Horus-skin.json) | -0.220 | 22.3 |
 | Neith | 6.0 | 0.800 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Neith-releases.json) | [Clear](../../art/evidence/Neith-skin.json) | -0.220 | 15.3 |
 | Anubis | 5.5 | 0.900 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Anubis-releases.json) | [Clear](../../art/evidence/Anubis-skin.json) | -0.219 | 20.7 |
+| Tsukuyomi | 5.5 | 0.900 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Tsukuyomi-releases.json) | [Clear](../../art/evidence/Tsukuyomi-skin.json) | -0.219 | 16.5 |
+| Raijin | 5.0 | 1.067 | 16 | 17 | 23 | 36 | [4/4](../../art/evidence/Raijin-releases.json) | [Clear](../../art/evidence/Raijin-skin.json) | -0.220 | 23.9 |
+| Susanoo | 6.0 | 0.800 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Susanoo-releases.json) | [Clear](../../art/evidence/Susanoo-skin.json) | -0.220 | 28.7 |
 
 ## Arena
 

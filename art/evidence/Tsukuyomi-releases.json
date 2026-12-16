@@ -1,0 +1,38 @@
+{
+    "champion": "Tsukuyomi",
+    "playMode": false,
+    "items": [
+        {
+            "move": "BasicAttack",
+            "effect": "DE_VFX_Tsukuyomi_Basic",
+            "releaseFrame": 12,
+            "fired": 1,
+            "systems": 7,
+            "time": 0.4000000059604645
+        },
+        {
+            "move": "H1",
+            "effect": "DE_VFX_Tsukuyomi_H1",
+            "releaseFrame": 17,
+            "fired": 1,
+            "systems": 6,
+            "time": 0.5666666626930237
+        },
+        {
+            "move": "H2",
+            "effect": "DE_VFX_Tsukuyomi_H2",
+            "releaseFrame": 23,
+            "fired": 1,
+            "systems": 6,
+            "time": 0.7666666507720947
+        },
+        {
+            "move": "Ultimate",
+            "effect": "DE_VFX_Tsukuyomi_Ultimate",
+            "releaseFrame": 36,
+            "fired": 1,
+            "systems": 7,
+            "time": 1.2000000476837158
+        }
+    ]
+}

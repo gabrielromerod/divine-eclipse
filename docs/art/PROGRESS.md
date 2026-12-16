@@ -702,60 +702,60 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Anubis · Channel | Played in Unity | [Channel.png](../../art/renders/Anubis/Motion/Channel.png) |
 | Anubis · Portrait | Sprite 512 px | [DE_Anubis_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Anubis_Portrait.png) |
 | Anubis · Turntable | Rendered | [Turntable.png](../../art/renders/Anubis/Turntable.png) |
-| Tsukuyomi · Source | Queued | Pending |
-| Tsukuyomi · Model | Queued | Pending |
-| Tsukuyomi · Atlas | Queued | Pending |
-| Tsukuyomi · Avatar | Queued | Pending |
-| Tsukuyomi · Controller | Queued | Pending |
-| Tsukuyomi · Prefab | Queued | Pending |
-| Tsukuyomi · Idle | Queued | Pending |
-| Tsukuyomi · Run | Queued | Pending |
-| Tsukuyomi · BasicAttack | Queued | Pending |
-| Tsukuyomi · H1 | Queued | Pending |
-| Tsukuyomi · H2 | Queued | Pending |
-| Tsukuyomi · Ultimate | Queued | Pending |
-| Tsukuyomi · HitReact | Queued | Pending |
-| Tsukuyomi · Death | Queued | Pending |
-| Tsukuyomi · Victory | Queued | Pending |
-| Tsukuyomi · Channel | Queued | Pending |
-| Tsukuyomi · Portrait | Queued | Pending |
-| Tsukuyomi · Turntable | Queued | Pending |
-| Raijin · Source | Queued | Pending |
-| Raijin · Model | Queued | Pending |
-| Raijin · Atlas | Queued | Pending |
-| Raijin · Avatar | Queued | Pending |
-| Raijin · Controller | Queued | Pending |
-| Raijin · Prefab | Queued | Pending |
-| Raijin · Idle | Queued | Pending |
-| Raijin · Run | Queued | Pending |
-| Raijin · BasicAttack | Queued | Pending |
-| Raijin · H1 | Queued | Pending |
-| Raijin · H2 | Queued | Pending |
-| Raijin · Ultimate | Queued | Pending |
-| Raijin · HitReact | Queued | Pending |
-| Raijin · Death | Queued | Pending |
-| Raijin · Victory | Queued | Pending |
-| Raijin · Channel | Queued | Pending |
-| Raijin · Portrait | Queued | Pending |
-| Raijin · Turntable | Queued | Pending |
-| Susanoo · Source | Queued | Pending |
-| Susanoo · Model | Queued | Pending |
-| Susanoo · Atlas | Queued | Pending |
-| Susanoo · Avatar | Queued | Pending |
-| Susanoo · Controller | Queued | Pending |
-| Susanoo · Prefab | Queued | Pending |
-| Susanoo · Idle | Queued | Pending |
-| Susanoo · Run | Queued | Pending |
-| Susanoo · BasicAttack | Queued | Pending |
-| Susanoo · H1 | Queued | Pending |
-| Susanoo · H2 | Queued | Pending |
-| Susanoo · Ultimate | Queued | Pending |
-| Susanoo · HitReact | Queued | Pending |
-| Susanoo · Death | Queued | Pending |
-| Susanoo · Victory | Queued | Pending |
-| Susanoo · Channel | Queued | Pending |
-| Susanoo · Portrait | Queued | Pending |
-| Susanoo · Turntable | Queued | Pending |
+| Tsukuyomi · Source | Saved | [Tsukuyomi.blend](../../art/blender/source/Tsukuyomi.blend) |
+| Tsukuyomi · Model | Exported | [DE_Tsukuyomi_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Models/DE_Tsukuyomi_Humanoid.fbx) |
+| Tsukuyomi · Atlas | Generated | [DE_Tsukuyomi_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Textures/DE_Tsukuyomi_Atlas.png) |
+| Tsukuyomi · Avatar | Valid Humanoid | [DE_Tsukuyomi_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Models/DE_Tsukuyomi_Humanoid.fbx) |
+| Tsukuyomi · Controller | Played 10 clips | [Tsukuyomi-Unity.json](../../art/evidence/Tsukuyomi-Unity.json) |
+| Tsukuyomi · Prefab | Instantiated | [Tsukuyomi-Unity.json](../../art/evidence/Tsukuyomi-Unity.json) |
+| Tsukuyomi · Idle | Played in Unity | [Idle.png](../../art/renders/Tsukuyomi/Motion/Idle.png) |
+| Tsukuyomi · Run | Played in Unity | [Run.png](../../art/renders/Tsukuyomi/Motion/Run.png) |
+| Tsukuyomi · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Tsukuyomi/Motion/BasicAttack.png) |
+| Tsukuyomi · H1 | Played in Unity | [H1.png](../../art/renders/Tsukuyomi/Motion/H1.png) |
+| Tsukuyomi · H2 | Played in Unity | [H2.png](../../art/renders/Tsukuyomi/Motion/H2.png) |
+| Tsukuyomi · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Tsukuyomi/Motion/Ultimate.png) |
+| Tsukuyomi · HitReact | Played in Unity | [HitReact.png](../../art/renders/Tsukuyomi/Motion/HitReact.png) |
+| Tsukuyomi · Death | Played in Unity | [Death.png](../../art/renders/Tsukuyomi/Motion/Death.png) |
+| Tsukuyomi · Victory | Played in Unity | [Victory.png](../../art/renders/Tsukuyomi/Motion/Victory.png) |
+| Tsukuyomi · Channel | Played in Unity | [Channel.png](../../art/renders/Tsukuyomi/Motion/Channel.png) |
+| Tsukuyomi · Portrait | Sprite 512 px | [DE_Tsukuyomi_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Tsukuyomi_Portrait.png) |
+| Tsukuyomi · Turntable | Rendered | [Turntable.png](../../art/renders/Tsukuyomi/Turntable.png) |
+| Raijin · Source | Saved | [Raijin.blend](../../art/blender/source/Raijin.blend) |
+| Raijin · Model | Exported | [DE_Raijin_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Models/DE_Raijin_Humanoid.fbx) |
+| Raijin · Atlas | Generated | [DE_Raijin_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Textures/DE_Raijin_Atlas.png) |
+| Raijin · Avatar | Valid Humanoid | [DE_Raijin_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Models/DE_Raijin_Humanoid.fbx) |
+| Raijin · Controller | Played 10 clips | [Raijin-Unity.json](../../art/evidence/Raijin-Unity.json) |
+| Raijin · Prefab | Instantiated | [Raijin-Unity.json](../../art/evidence/Raijin-Unity.json) |
+| Raijin · Idle | Played in Unity | [Idle.png](../../art/renders/Raijin/Motion/Idle.png) |
+| Raijin · Run | Played in Unity | [Run.png](../../art/renders/Raijin/Motion/Run.png) |
+| Raijin · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Raijin/Motion/BasicAttack.png) |
+| Raijin · H1 | Played in Unity | [H1.png](../../art/renders/Raijin/Motion/H1.png) |
+| Raijin · H2 | Played in Unity | [H2.png](../../art/renders/Raijin/Motion/H2.png) |
+| Raijin · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Raijin/Motion/Ultimate.png) |
+| Raijin · HitReact | Played in Unity | [HitReact.png](../../art/renders/Raijin/Motion/HitReact.png) |
+| Raijin · Death | Played in Unity | [Death.png](../../art/renders/Raijin/Motion/Death.png) |
+| Raijin · Victory | Played in Unity | [Victory.png](../../art/renders/Raijin/Motion/Victory.png) |
+| Raijin · Channel | Played in Unity | [Channel.png](../../art/renders/Raijin/Motion/Channel.png) |
+| Raijin · Portrait | Sprite 512 px | [DE_Raijin_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Raijin_Portrait.png) |
+| Raijin · Turntable | Rendered | [Turntable.png](../../art/renders/Raijin/Turntable.png) |
+| Susanoo · Source | Saved | [Susanoo.blend](../../art/blender/source/Susanoo.blend) |
+| Susanoo · Model | Exported | [DE_Susanoo_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Models/DE_Susanoo_Humanoid.fbx) |
+| Susanoo · Atlas | Generated | [DE_Susanoo_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Textures/DE_Susanoo_Atlas.png) |
+| Susanoo · Avatar | Valid Humanoid | [DE_Susanoo_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Models/DE_Susanoo_Humanoid.fbx) |
+| Susanoo · Controller | Played 10 clips | [Susanoo-Unity.json](../../art/evidence/Susanoo-Unity.json) |
+| Susanoo · Prefab | Instantiated | [Susanoo-Unity.json](../../art/evidence/Susanoo-Unity.json) |
+| Susanoo · Idle | Played in Unity | [Idle.png](../../art/renders/Susanoo/Motion/Idle.png) |
+| Susanoo · Run | Played in Unity | [Run.png](../../art/renders/Susanoo/Motion/Run.png) |
+| Susanoo · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Susanoo/Motion/BasicAttack.png) |
+| Susanoo · H1 | Played in Unity | [H1.png](../../art/renders/Susanoo/Motion/H1.png) |
+| Susanoo · H2 | Played in Unity | [H2.png](../../art/renders/Susanoo/Motion/H2.png) |
+| Susanoo · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Susanoo/Motion/Ultimate.png) |
+| Susanoo · HitReact | Played in Unity | [HitReact.png](../../art/renders/Susanoo/Motion/HitReact.png) |
+| Susanoo · Death | Played in Unity | [Death.png](../../art/renders/Susanoo/Motion/Death.png) |
+| Susanoo · Victory | Played in Unity | [Victory.png](../../art/renders/Susanoo/Motion/Victory.png) |
+| Susanoo · Channel | Played in Unity | [Channel.png](../../art/renders/Susanoo/Motion/Channel.png) |
+| Susanoo · Portrait | Sprite 512 px | [DE_Susanoo_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Susanoo_Portrait.png) |
+| Susanoo · Turntable | Rendered | [Turntable.png](../../art/renders/Susanoo/Turntable.png) |
 | Viracocha · Source | Queued | Pending |
 | Viracocha · Model | Queued | Pending |
 | Viracocha · Atlas | Queued | Pending |
@@ -858,3 +858,24 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Neith · BasicAttack · Released | Verified | [BasicAttackReleased.png](../../art/renders/Neith/Unity/BasicAttackReleased.png) |
 | Neith · H2 · Draw | Verified | [H2Draw.png](../../art/renders/Neith/Unity/H2Draw.png) |
 | Neith · H2 · Released | Verified | [H2Released.png](../../art/renders/Neith/Unity/H2Released.png) |
+| DE_Raijin_Weave | Generated | [DE_Raijin_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Materials/DE_Raijin_Weave.mat) |
+| DE_Raijin_Inlay | Generated | [DE_Raijin_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Materials/DE_Raijin_Inlay.mat) |
+| Raijin · Release events | Fired all four | [Raijin-releases.json](../../art/evidence/Raijin-releases.json) |
+| Raijin · Unity skin | Clear at 30 Hz | [Raijin-skin.json](../../art/evidence/Raijin-skin.json) |
+| DE_Susanoo_Weave | Generated | [DE_Susanoo_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Materials/DE_Susanoo_Weave.mat) |
+| DE_Susanoo_Inlay | Generated | [DE_Susanoo_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Materials/DE_Susanoo_Inlay.mat) |
+| Susanoo · Release events | Fired all four | [Susanoo-releases.json](../../art/evidence/Susanoo-releases.json) |
+| Susanoo · Unity skin | Clear at 30 Hz | [Susanoo-skin.json](../../art/evidence/Susanoo-skin.json) |
+| DE_Tsukuyomi_Weave | Generated | [DE_Tsukuyomi_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Materials/DE_Tsukuyomi_Weave.mat) |
+| DE_Tsukuyomi_Inlay | Generated | [DE_Tsukuyomi_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Materials/DE_Tsukuyomi_Inlay.mat) |
+| Tsukuyomi · Release events | Fired all four | [Tsukuyomi-releases.json](../../art/evidence/Tsukuyomi-releases.json) |
+| Tsukuyomi · Unity skin | Clear at 30 Hz | [Tsukuyomi-skin.json](../../art/evidence/Tsukuyomi-skin.json) |
+| Susanoo · Mesh audit | Clear at 30 Hz | [Susanoo-inspection.json](../../art/evidence/Susanoo-inspection.json) |
+| Susanoo · Isometric | Inspected | [Isometric.png](../../art/renders/Susanoo/Isometric.png) |
+| Susanoo · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Susanoo/Motion/BasicAttack.png) |
+| Tsukuyomi · Mesh audit | Clear at 30 Hz | [Tsukuyomi-inspection.json](../../art/evidence/Tsukuyomi-inspection.json) |
+| Tsukuyomi · Isometric | Inspected | [Isometric.png](../../art/renders/Tsukuyomi/Isometric.png) |
+| Tsukuyomi · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Tsukuyomi/Motion/BasicAttack.png) |
+| Raijin · Mesh audit | Clear at 30 Hz | [Raijin-inspection.json](../../art/evidence/Raijin-inspection.json) |
+| Raijin · Isometric | Inspected | [Isometric.png](../../art/renders/Raijin/Isometric.png) |
+| Raijin · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Raijin/Motion/BasicAttack.png) |
