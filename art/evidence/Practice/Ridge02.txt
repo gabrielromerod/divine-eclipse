@@ -1,0 +1,2 @@
+(160.00, 7.82, 160.00) / 8007 nav triangles / 143 sites / 1704 paths / 152 direct trails / 1 flags
+obstructed trail Egyptian.Junction.market to Inca.Junction.E at (-42.24, 0.14, -41.42)

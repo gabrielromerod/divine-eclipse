@@ -1,5 +1,6 @@
 """Arena kit at one meter per unit. Export each local pivot before arranging the source gallery."""
 from form import *
+import andes
 import random
 from motion import rot
 BASE=UNITY/'Environment/Arena'
@@ -48,7 +49,7 @@ TILES={
     'Greek':('687F9B','AFBDD2','F8F2DC','A0B870','496F66'),
     'Japanese':('684959','966465','FFDDD6','E74768','426659'),
     'Egyptian':('B87548','D9A066','FFE5AC','B2B75B','50856A'),
-    'Inca':('394F59','6E8B86','EED1AC','DDAB58','658956')}
+    'Inca':('AA7848','5B5549','D3C39F','9A9688','668143')}
 def noise(rng,n=1024):
     t=np.zeros((n,n),dtype='float32')
     for d,w in [(8,.44),(25,.29),(62,.185),(141,.125),(512,.079)]:
@@ -174,13 +175,16 @@ def pillar(m,realm,x,y,scale=1,h=3.1,block=True):
         m.disc(h*.686+.49,.86*r,.28,'trim',10,1.44*r,x,y)
         m.disc(h*.686+.766,1.44*r,h*.314-.749,'gold',10,None,x,y)
     else:
-        m.slab(x,y,0,2.78*r,2.78*r,.41,'ink')
-        for j in range(4):
-            s=2.39*r-j*r*.134
-            m.slab(x,y,.404+(h-.41)*j/4,s,s,(h-.41)/4,'hair' if j%2 else 'cloth',.089)
-        m.slab(x,y,h-.16,r*2.53,r*2.53,.206,'gold')
+        andes.ashlar(m,(x,y),2.32*r,2.32*r,0,h,seed=abs(int(x*117)))
+        for s in (-1,1):
+            andes.panel(m,V((x,y+s*r*1.16,0)),s*Y,1.61*r,h*.56,h*.29,'trim',.032,1)
 def wall(realm,mats):
     m=Kit()
+    if realm=='Inca':
+        andes.ashlar(m,(0,0),10,.97,-.21,1.57,ends=False)
+        m.block(0,.785,0,10,1.57,.97)
+        m.export(realm,'Wall',mats)
+        return
     m.slab(0,0,0,10,.95,.39,'leather' if realm=='Egyptian' else 'ink',.07)
     for i in range(5):
         x=i*2-4
@@ -220,21 +224,38 @@ def lintel(m,realm,y,h,half,deep):
             for j in range(3):
                 m.slab(0,y+s*deep*.525,h+.36-j*.144,w-.46-j*.91,.11,.097,'gold' if j!=1 else 'cloth')
     else:
-        for j in range(3):m.slab(0,y,h+j*.37,w+1.61-j*.888,deep-j*.153,.39,'hair' if j!=1 else 'cloth')
-        for j in range(-2,3):
-            m.slab(j*.591,y,h+1.09,.573,deep*.43,.884-.285*abs(j),'gold' if j%2==0 else 'gem')
+        # A single battered lintel between inclined shoulders.
+        for side in (-1,1):
+            a=side*(half-.5)
+            b=side*(half-1.21)
+            m.panel([(a,y-deep*.4,h-1.92),(b,y-deep*.4,h),
+                     (side*(half+.14),y-deep*.4,h)],'skin',None,deep*.8,Y)
+        andes.ashlar(m,(0,y),w+1.18,deep,h-.06,h+.69,seed=53)
+        for s in (-1,1):
+            # Recesses across the top of the portal face the approach.
+            for x in (-1.84,0,1.84):
+                andes.portal(m,(x,y+s*deep*.5),s*Y,.63,h+.091,.422)
+        m.slab(0,y,h+.666,w+1.18,deep,.117,'ivory',.016)
 def gate(realm,mats):
     m=Kit()
     for s in (-1,1):pillar(m,realm,s*2.88,0,.98,3.884)
     lintel(m,realm,0,3.94,2.88,1.08)
     m.block(0,4.25,0,7.64,1.41,1)
     m.export(realm,'Gate',mats)
+def andean_floor(m,r):
+    # A plain stone court fitting the standard traversable deck.
+    m.disc(.005,r,.154,'skin',32 if r>4 else 20,r-.11)
+    m.edge(r-.27,.16,.108,'gold')
+    m.traversal='Low'
+
 def sanctuary(realm,mats):
-    m=Kit();dais(m,5.56,'shrine')
+    m=Kit()
+    if realm=='Inca':andean_floor(m,5.56)
+    else:dais(m,5.56,'shrine')
     for s in (-1,1):
         for y in (-2.16,2.16):pillar(m,realm,s*3.16,y,1.42,4.87)
         lintel(m,realm,s*2.16,4.91,3.16,1.45)
-        m.slab(s*3.16,0,4.895,1.19,5.24,.33,'ink')
+        if realm!='Inca':m.slab(s*3.16,0,4.895,1.19,5.24,.33,'ink')
         m.block(0,5.43,s*2.16,8.52,1.98,1.56)
     if realm=='Japanese':
         # Open center, curved eaves above the paired torii.
@@ -266,19 +287,23 @@ def sanctuary(realm,mats):
                     v=V((cos(k*pi/4),sin(k*pi/4),0))
                     m.sweep([V((x,y,.862))+.541*v,V((x,y,4.134))+.448*v],[.057,.043],'ivory',None,5,False)
     elif realm=='Inca':
+        # Keep the open court visible from overhead. Cloth ties join the two portals.
         for s in (-1,1):
-            m.slab(3.16*s,0,5.221,1.174,4.544,.285,'cloth')
-            for j in range(-2,3):
-                m.slab(3.16*s,.841*j,5.483,1.147,.801,.281 if j%2 else .552,'hair')
-                m.slab(3.16*s,.841*j,5.742 if j%2 else 6.014,.97,.689,.078,'gold')
-            for j in range(4):
-                m.slab(0,2.16*s,6.201+.41*j,5.616-j*1.339,1.397,.416,
-                    'cloth' if j%2 else 'ink')
-                m.slab(0,2.16*s,6.551+.41*j,5.63-j*1.339,1.412,.075,'gold')
+            andes.ashlar(m,(s*3.16,0),1.22,3.04,4.81,5.456)
             for j in (-1,1):
-                x=3.16*j;y=2.16*s+s*.74
-                m.slab(x,y,2.832,.756,.065,1.941,'trim')
-                m.slab(x,y,2.664,.804,.08,.164,'gold')
+                x=3.16*j;y=2.16*s+s*.68
+                # Weave a broad oxide-red banner with square inlays on both approaches.
+                andes.panel(m,V((x,y,0)),s*Y,1.06,1.61,3.27,'cloth',.084,1)
+                for row in range(4):
+                    andes.panel(m,V((x,y,0)),s*Y,.966,1.78+row*.774,.331,'trim',.095,1)
+                for col in range(6):
+                    a=V((x+col*.18-.45,y+s*.081,1.65))
+                    m.bar(a,a-Z*(.27+.081*(col%2)),.046,'gold',None,4,.018,False)
+            # A sheltered, tapered opening cut along either side of the court.
+            for j in (-1,1):
+                x=s*3.16
+                m.panel([(x-.51,1.59*j,2.32),(x-.51,1.16*j,4.83),
+                         (x-.51,1.82*j,4.83)],'ivory',None,1.02,X)
     else:
         for s in (-1,1):
             y=2.16*s
@@ -291,11 +316,14 @@ def sanctuary(realm,mats):
                        'gold' if j%2 else 'cloth',None,rot(0,-a*25,0),.059)
                 for j in range(4):
                     m.disc(.668+.356*j,.595-.016*j,.152,'cloth' if j%2 else 'gold',10,None,x,y)
-    m.edge(2.1,.17,.149,'gold')
-    radial(m,1.487,.177,'light',8,.179,.425)
+    if realm!='Inca':
+        m.edge(2.1,.17,.149,'gold')
+        radial(m,1.487,.177,'light',8,.179,.425)
     m.export(realm,'Sanctuary',mats)
 def altar(realm,mats):
-    m=Kit();dais(m,3.52,'altar')
+    m=Kit()
+    if realm=='Inca':andean_floor(m,3.52)
+    else:dais(m,3.52,'altar')
     for s in (-1,1):
         pillar(m,realm,s*2.208,-1.453,.94,2.951)
         x=s*2.208;y=-1.453

@@ -1,0 +1,5 @@
+(160.00, 8.79, 160.00) / 8058 nav triangles / 143 sites / 1704 paths / 149 direct trails / 4 flags
+obstructed trail Inca.Minor.m1 to Japanese.Junction.E at (40.84, 3.80, -55.58)
+obstructed trail Inca.Gold10G.gold2 to Inca.Junction.NE at (-43.55, 3.87, -65.97)
+obstructed trail Inca.Junction.river to Inca.Gold10G.gold2 at (-38.90, 6.34, -62.40)
+obstructed trail Inca.Minor.m1 to Inca.Minor.m2 at (34.41, 7.76, -63.14)

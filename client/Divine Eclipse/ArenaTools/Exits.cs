@@ -48,7 +48,7 @@ public static class Exits
         foreach(var t in w.GetComponentsInChildren<Transform>().Where(t=>t.name=="DE_Inca_AndenesStair"))
         {
             var a=ArenaFooting.Flat(t.position-t.forward*.7f);
-            var b=ArenaFooting.Flat(t.position+t.forward*5.7f);
+            var b=ArenaFooting.Flat(t.position+t.forward*6.7f);
             int passes=(Reach(a,b)?1:0)+(Reach(b,a)?1:0);
             if(passes!=2)stairs++;
             lines.Add($"stairs,{t.name},{a.x},{a.z},{passes}");

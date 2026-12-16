@@ -36,6 +36,14 @@ def atlas(g,realm,p,extra=None):
                 line=((abs(u-.5)<.14+.17*y)&(f<.63))|(np.abs(np.hypot((u-.5)*1.5,v)-.61)<.068)
             elif realm=='Japanese':
                 line=(np.abs(np.sqrt(((u-.5)*1.45)**2+(v+.44)**2)-.66)<.104)|(np.abs(np.sqrt(((u-.5)*1.45)**2+(v+.44)**2)-.36)<.074)
+            elif realm=='Inca':
+                # Alternate cropped diamonds and divided squares as woven cells.
+                u=(x*4)%1
+                odd=np.floor(x*4)%2==1
+                horizontal=np.abs(u-.5)*2
+                line=np.where(odd,abs(horizontal+f-.61)<.12,
+                    (abs(np.maximum(horizontal,f)-.51)<.11)|((horizontal<.09)&(f<.45)))
+                line|=(horizontal>.86)|((horizontal+f)<.21)
             else:
                 d=np.floor(np.abs(u-.5)*6)
                 line=(abs(f-.19*(3-d))<.12)|(f+abs(u-.5)*1.8<.25)

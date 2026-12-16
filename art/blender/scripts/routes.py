@@ -29,13 +29,33 @@ def height(i,x,z):
             return base+(h-base)*ease(1.45,4.5,d)
     return h
 
+# Two routes and three changes of grade, in local metres.
+RUN=6
+RISE=2.4
+FLIGHTS=((-9,10,30),(-13,7,40),(-13,7,52))
+
 def grade(i,x,z):
     edge=sat((z-abs(x))/10)*sat((z-18)/9)*sat((79-z)/9)
     if i==2:
-        # Broad risers with level landings. Continuous grades meet the paths at both ends.
-        top=1.5*sum(sat((z-start)/5) for start in (28,38,48))
-        # The entire temple platform is level. The rear grade starts past its rim.
-        return top*sat((43-abs(x))/19)*sat((79-z)/9)*sat((z-abs(x))/10)
+        # The stairways bend across alternating landings. Let planting contours
+        # bulge between flights. Flatten full-width approaches and the two passes.
+        bend=0
+        for left,right,base in FLIGHTS:
+            inside=ease(2.3,6.8,min(abs(x-left),abs(x-right)))
+            bend+=inside*max(0,1-abs(z-base-3)/5)*1.35*sin(x*.25+base*.13)
+        top=RISE*sum(sat((z+bend-base)/RUN) for _,_,base in FLIGHTS)
+        # Keep plateau grades continuous all the way to the adjacent sectors.
+        top*=sat((51-abs(x))/22)*sat((z-abs(x)-3)/13)
+        ripple=.54*sin(.26*x+.07*z)+.36*cos(.37*z-.09*x)+.22*sin(.51*x-.29*z)
+        shoulder=ease(22,35,abs(x))
+        knolls=sum(h*max(0,1-((x-a)/w)**2-((z-b)/d)**2)**1.7
+                   for a,b,h,w,d in ((-40,63,2.9,10,10),(44,58,3.1,12,11),
+                                     (55,71,2.8,9,7),(-59,71,2.6,12,8)))
+        # Lower shoulder relief on the trails that cross the falling grade.
+        # The crest stays 7.2 m above the entrance. Keep the two distant
+        # summits prominent beyond the village and the east ford.
+        outer=ease(44,53,abs(x))
+        return top+edge*ease(2.5,6,z-abs(x))*(ripple*shoulder*(.25+.48*outer)+knolls*(.31+.61*outer))
     if i==0:
         shelf=max(3.54*ease(24,14,hypot(x+1,z-59)),3.12*ease(16,8,hypot(x+1,z-70)))
         return shelf*sat((79-z)/6.25)
@@ -62,13 +82,14 @@ DATA=[
       discovery=(-10,26),gold1=(22,54),gold2=(-37,65)),
  ['L discovery spine shrine boss north temple gold1 town altar R','discovery altar','town E','spine pond W','pond gold2 NW',
   'gold2 shrine','gold1 m1 buff NE','m1 E','m2 buff','north m2 gold1','spine altar','temple m2','pond shrine']),
-(dict(altar=(0,24),town=(-22,55),shrine=(0,64),boss=(17,60),temple=(-8,68),
-      m1=(-44,54),m2=(-27,68),buff=(-48,68),a=(-9,26),b=(9,26),c=(-9,35),d=(9,35),
-      e=(-9,55),f=(9,55),pass1=(-9,45),pass2=(9,45),terrace=(-22,44),river=(32,47),
-      discovery=(0,35),gold1=(0,45),gold2=(39,65)),
- ['L a altar b R','a c pass1 e shrine f pass2 d b','c discovery d','a discovery b','pass1 gold1 pass2',
-  'pass1 terrace W','terrace town m1 W','e town m2 buff NW','buff m1','town temple shrine','f boss gold2 NE',
-  'river E','river gold2','river boss','pass2 river','c terrace','d river','m1 m2']),
+(dict(altar=(-1,25),town=(-25,59),shrine=(-2,64),boss=(17,63),temple=(-10,69),
+      m1=(-41,56),m2=(-29,69),buff=(-49,70),a=(-9,29),b=(10,29),c=(-9,37),d=(10,37),
+      turnL=(-13,39),turnR=(7,39),e=(-13,59),f=(7,59),pass1=(-13,49),pass2=(7,49),
+      terrace=(-25,43),river=(31,48),discovery=(0,37),gold1=(-3,49),gold2=(41,66)),
+ ['L a altar b R','a c turnL pass1 e shrine f pass2 turnR d b','c discovery d','a discovery b',
+  'pass1 gold1 pass2','pass1 terrace W','terrace town m1 W','town m2 buff NW','buff m1',
+  'town temple shrine','f boss gold2 NE','river E','river gold2','river boss','pass2 river',
+  'c terrace','d river','m1 m2']),
 (dict(altar=(-6,32),town=(16,35),shrine=(8,57),boss=(-13,61),temple=(12,66),
       m1=(41,54),m2=(28,66),buff=(49,65),market=(-30,49),bend=(3,45),bank=(31,45),
       discovery=(4,25),gold1=(-35,63),gold2=(23,53)),
