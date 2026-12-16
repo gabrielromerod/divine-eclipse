@@ -46,7 +46,15 @@ def build(g,quick):
 def main(argv):
     task,g,*options=argv
     actor(g)
-    if task=='fit':
+    if task=='evidence':
+        for key in [g,*options]:
+            main(['audit',key])
+            main(['motion',key])
+    elif task=='stage':
+        for key in [g,*options]:main(['build',key])
+    elif task=='inspect':
+        for key in [g,*options]:main(['check',key])
+    elif task=='fit':
         for key in [g,*options]:
             main(['check',key])
             main(['preview',key])
@@ -82,7 +90,8 @@ def main(argv):
         write_json(CHECK/f'{g}-inspection.json',d)
     elif task=='skin':
         import audit
-        audit.unity_check(g)
+        for key in [g,*options]:
+            actor(key);audit.unity_check(key)
     elif task=='details':
         import signals,icons
         signals.generate(g)

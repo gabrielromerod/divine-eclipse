@@ -25,6 +25,15 @@ External operations for this pass include consulting public sources, checking th
 - [Ridge02](../../art/evidence/Practice/Ridge02.txt) cleared 152 trails. At (−42.24, −41.42) a clear 0.16 m step sampled behind the actor across the Egyptian seam. Added a shared level approach before the slope on both diagonals.
 - [Ridge03](../../art/evidence/Practice/Ridge03.txt) passed 1,704 routes and all 153 direct traversals, 160 × 160 m. Reviewed five working views. Improve the pale stair edges, rectangular road joints, dark lintels, visor-like cornice and isolated forest crowns. Preserve tested corridors.
 - Reviewed the [revised views](../../art/renders/Presentation/Ridge/) and [Amaru](../../art/renders/Practice/Guardians/Amaru_Idle.png). [Ridge04](../../art/evidence/Practice/Ridge04.txt) again passed every path and direct trail. [Terrain and encounter probes](../../art/evidence/Practice/Rules.txt) passed 45 cases. Save the final playable scene, shared materials, NavMesh and lightmaps together after the lighting and display passes.
+- Horus and Raijin calibration started. The original [faces](../../art/renders/Presentation/Before/Portraits.png) share eye and jaw shapes. Keep 22 Humanoid mappings and add helper sockets for bilateral grips and secondary motion. Original Raijin had 14,946 triangles.
+- The first calibration found bracer and pommel intersections in the run and drum contact exceeding the playing surface. Widened arm clearance, corrected the tip target and expanded the [intersection audit](../../art/blender/scripts/audit.py) to include each palm and both sockets. Retest before export.
+- Second calibration removed Horus’s bracer hits. The expanded check caught a small finger chord inside both handles and Raijin’s rear swing touched the two lowest drums. Adjusted the finger curl and swept the lower rack backward. [Fittings](../../art/blender/scripts/fittings.py).
+- Calibration three had zero flagged body or prop pairs across the Blender frame samples. Horus measured 12,332 triangles and Raijin 14,860. [Importer](../../client/Divine%20Eclipse/Assets/Editor/Art/ArtPipeline.cs) now retains helper curves and tests keyframe reduction against Humanoid contact.
+- Both playing heads met on all four programmed beats, with zero separation at release before retargeting. Smoothing the measured 93° victory wrist change and the 47° Horus transition. [Socket metrics](../../art/blender/scripts/motion.py).
+- Raijin’s victory peak fell to 10.8° per frame. Horus’s basic peak dropped to 36.97° during the strike. Both checks again cleared all sampled intersections. Export the revised calibration pair and compare the skinned Unity samples.
+- Unity validated [Horus](../../art/evidence/Horus-Unity.json) and [Raijin](../../art/evidence/Raijin-Unity.json) with 22 mappings, 10 states each and 0.01 mm measured stance drift. The skinned sample audit found zero tested intersections. Rendering the full animation sheets.
+- Inspected both runs and basic actions in sequence. The drum ring narrowed too much at the isometric strike. Adjusted Raijin’s chest to drive a short bow through both beats. Retest the four strikes and regenerate those frame sets only.
+- Both contacts now read from the three-quarter camera. Regenerated [Raijin’s basic](../../art/renders/Raijin/Motion/BasicAttack.png), H1, H2 and Ultimate and retested Unity. Both calibration sets pass the [Horus](../../art/evidence/Horus-skin.json) and [Raijin](../../art/evidence/Raijin-skin.json) skinned checks. Runtime effects and shadow evidence follow the roster.
 
 ## Arena practice · 2026-12-16
 
@@ -791,17 +800,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Horus · Avatar | Valid Humanoid | [DE_Horus_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Models/DE_Horus_Humanoid.fbx) |
 | Horus · Controller | Played 10 clips | [Horus-Unity.json](../../art/evidence/Horus-Unity.json) |
 | Horus · Prefab | Instantiated | [Horus-Unity.json](../../art/evidence/Horus-Unity.json) |
-| Horus · Idle | Played in Unity | [Idle.png](../../art/renders/Horus/Motion/Idle.png) |
-| Horus · Run | Played in Unity | [Run.png](../../art/renders/Horus/Motion/Run.png) |
-| Horus · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Horus/Motion/BasicAttack.png) |
-| Horus · H1 | Played in Unity | [H1.png](../../art/renders/Horus/Motion/H1.png) |
-| Horus · H2 | Played in Unity | [H2.png](../../art/renders/Horus/Motion/H2.png) |
-| Horus · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Horus/Motion/Ultimate.png) |
-| Horus · HitReact | Played in Unity | [HitReact.png](../../art/renders/Horus/Motion/HitReact.png) |
-| Horus · Death | Played in Unity | [Death.png](../../art/renders/Horus/Motion/Death.png) |
-| Horus · Victory | Played in Unity | [Victory.png](../../art/renders/Horus/Motion/Victory.png) |
-| Horus · Channel | Played in Unity | [Channel.png](../../art/renders/Horus/Motion/Channel.png) |
-| Horus · Portrait | Sprite 512 px | [DE_Horus_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Horus_Portrait.png) |
+| Horus · Idle | Rendered | [Idle.png](../../art/renders/Horus/Motion/Idle.png) |
+| Horus · Run | Rendered | [Run.png](../../art/renders/Horus/Motion/Run.png) |
+| Horus · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Horus/Motion/BasicAttack.png) |
+| Horus · H1 | Rendered | [H1.png](../../art/renders/Horus/Motion/H1.png) |
+| Horus · H2 | Rendered | [H2.png](../../art/renders/Horus/Motion/H2.png) |
+| Horus · Ultimate | Rendered | [Ultimate.png](../../art/renders/Horus/Motion/Ultimate.png) |
+| Horus · HitReact | Rendered | [HitReact.png](../../art/renders/Horus/Motion/HitReact.png) |
+| Horus · Death | Rendered | [Death.png](../../art/renders/Horus/Motion/Death.png) |
+| Horus · Victory | Rendered | [Victory.png](../../art/renders/Horus/Motion/Victory.png) |
+| Horus · Channel | Rendered | [Channel.png](../../art/renders/Horus/Motion/Channel.png) |
+| Horus · Portrait | Rendered | [DE_Horus_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Horus_Portrait.png) |
 | Horus · Turntable | Rendered | [Turntable.png](../../art/renders/Horus/Turntable.png) |
 | Neith · Source | Saved | [Neith.blend](../../art/blender/source/Neith.blend) |
 | Neith · Model | Exported | [DE_Neith_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Models/DE_Neith_Humanoid.fbx) |
@@ -873,7 +882,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Raijin · Death | Played in Unity | [Death.png](../../art/renders/Raijin/Motion/Death.png) |
 | Raijin · Victory | Played in Unity | [Victory.png](../../art/renders/Raijin/Motion/Victory.png) |
 | Raijin · Channel | Played in Unity | [Channel.png](../../art/renders/Raijin/Motion/Channel.png) |
-| Raijin · Portrait | Sprite 512 px | [DE_Raijin_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Raijin_Portrait.png) |
+| Raijin · Portrait | Rendered | [DE_Raijin_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Raijin_Portrait.png) |
 | Raijin · Turntable | Rendered | [Turntable.png](../../art/renders/Raijin/Turntable.png) |
 | Susanoo · Source | Saved | [Susanoo.blend](../../art/blender/source/Susanoo.blend) |
 | Susanoo · Model | Exported | [DE_Susanoo_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Models/DE_Susanoo_Humanoid.fbx) |
@@ -973,7 +982,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Horus_Weave | Generated | [DE_Horus_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Materials/DE_Horus_Weave.mat) |
 | DE_Horus_Inlay | Generated | [DE_Horus_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Materials/DE_Horus_Inlay.mat) |
 | Horus · Release events | Fired four in Play Mode | [Horus-releases.json](../../art/evidence/Horus-releases.json) |
-| Horus · Unity skin | Clear at 30 Hz | [Horus-skin.json](../../art/evidence/Horus-skin.json) |
+| Horus · Unity skin | Sampled | [Horus-skin.json](../../art/evidence/Horus-skin.json) |
 | Horus · Mesh audit | Clear at 30 Hz | [Horus-inspection.json](../../art/evidence/Horus-inspection.json) |
 | Horus · Isometric | Inspected | [Isometric.png](../../art/renders/Horus/Isometric.png) |
 | Horus · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Horus/Motion/BasicAttack.png) |
@@ -998,7 +1007,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Raijin_Weave | Generated | [DE_Raijin_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Materials/DE_Raijin_Weave.mat) |
 | DE_Raijin_Inlay | Generated | [DE_Raijin_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Materials/DE_Raijin_Inlay.mat) |
 | Raijin · Release events | Fired four in Play Mode | [Raijin-releases.json](../../art/evidence/Raijin-releases.json) |
-| Raijin · Unity skin | Clear at 30 Hz | [Raijin-skin.json](../../art/evidence/Raijin-skin.json) |
+| Raijin · Unity skin | Sampled | [Raijin-skin.json](../../art/evidence/Raijin-skin.json) |
 | DE_Susanoo_Weave | Generated | [DE_Susanoo_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Materials/DE_Susanoo_Weave.mat) |
 | DE_Susanoo_Inlay | Generated | [DE_Susanoo_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Materials/DE_Susanoo_Inlay.mat) |
 | Susanoo · Release events | Fired four in Play Mode | [Susanoo-releases.json](../../art/evidence/Susanoo-releases.json) |

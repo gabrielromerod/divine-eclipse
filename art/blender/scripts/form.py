@@ -29,6 +29,7 @@ def atlas(g,realm,p,extra=None):
         if k in ('skin','ivory','hair','lips'):lightness=.86+.16*y+.028*np.sin(8*pi*x)
         tint=lightness[:,:,None]*base
         if k in ('trim','trim2'):
+            if g=='Inti':light='FFE18E'
             u=(x*8)%1; v=(y-.5)*2; f=np.abs(v)
             if realm=='Greek':
                 line=(np.abs(v-.4*np.sign(u-.5))<.115)|((abs(u-.5)<.058)&(f<.46))|((abs(u-.5)>.444)&(f<.5))

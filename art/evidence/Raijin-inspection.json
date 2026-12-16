@@ -2,7 +2,7 @@
   "Idle": {
     "deepest": [
       1,
-      "LeftFoot",
+      "RightFoot",
       -0.0
     ],
     "groups": {}
@@ -18,7 +18,7 @@
   "BasicAttack": {
     "deepest": [
       1,
-      "RightFoot",
+      "LeftFoot",
       -0.0
     ],
     "groups": {}
@@ -26,7 +26,7 @@
   "H1": {
     "deepest": [
       1,
-      "RightFoot",
+      "LeftFoot",
       -0.0
     ],
     "groups": {}
@@ -34,7 +34,7 @@
   "H2": {
     "deepest": [
       1,
-      "RightFoot",
+      "LeftFoot",
       -0.0
     ],
     "groups": {}
@@ -42,7 +42,7 @@
   "Ultimate": {
     "deepest": [
       1,
-      "RightFoot",
+      "LeftFoot",
       -0.0
     ],
     "groups": {}
@@ -57,9 +57,9 @@
   },
   "Death": {
     "deepest": [
-      1,
+      29,
       "LeftFoot",
-      -0.0
+      -0.01
     ],
     "groups": {}
   },
