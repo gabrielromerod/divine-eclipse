@@ -84,9 +84,10 @@ namespace DivineEclipse.Arena
             u.locked=target?.Id??-1;
             u.release=Now+spec.release;
             if(u.position.Distance(aim)>.001f)u.direction=(aim-u.position).Unit;
-            if(spec.Offensive)u.revealed=Now+Climate.coverReveal;
+            // A windup exposes the attacker once. Releasing the same cast cannot renew visibility.
+            if(spec.Offensive)u.revealed=Clock.After(Climate.coverReveal);
             float cooldown=slot==0?1/u.Stats.frequency:spec.cooldown;
-            u.ready[slot]=Now+cooldown*(slot==0?1:u.CooldownScale);
+            u.ready[slot]=Clock.After(cooldown*(slot==0?1:u.CooldownScale));
             Tell(Signal.Start,u,slot,spec.release,target,aim);
             return true;
         }
@@ -106,7 +107,6 @@ namespace DivineEclipse.Arena
                     !Surface.Clear(u.position,target.position) || (slot==0?!Rival(u,target):!Ally(u,target)))return;
                 point=target.position;
             }
-            if(spec.Offensive)u.revealed=Now+Climate.coverReveal;
             if(point.Distance(u.position)>.001f)u.direction=(point-u.position).Unit;
             if(spec.shape!=Shape.Bolt&&spec.shape!=Shape.Dash && !Surface.Clear(u.position,point))return;
             Tell(Signal.Release,u,slot,other:target,point:point);

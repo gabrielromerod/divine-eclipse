@@ -215,8 +215,8 @@ namespace DivineEclipse.Arena
                 Grant(source,id,victim.Kind==Camp.Boss?Awards.boss:victim.Kind==Camp.Buff?Awards.firstBuff:Awards.minor);
             if(victim.Kind==Camp.Buff)
             {
-                victim.respawnAt=Now+Awards.respawn;
-                source.buffEnd=Now+Awards.buffSeconds;
+                victim.respawnAt=Clock.After(Awards.respawn);
+                source.buffEnd=Clock.After(Awards.buffSeconds);
                 Tell(Signal.Buff,source,amount:Awards.buffSeconds);
             }
             if(victim.Kind!=Camp.Boss)return;
@@ -224,7 +224,7 @@ namespace DivineEclipse.Arena
             {
                 if(ally!=source && (Population!=12||!Ally(source,ally)||!ally.Alive))continue;
                 float hp=ally.MaxHp;
-                ally.blessing[victim.Home.region]=Now+Awards.blessingSeconds;
+                ally.blessing[victim.Home.region]=Clock.After(Awards.blessingSeconds);
                 if(ally.Alive)ally.hp+=ally.MaxHp-hp;
                 Tell(Signal.Blessing,ally,victim.Home.region,Awards.blessingSeconds,source);
             }
