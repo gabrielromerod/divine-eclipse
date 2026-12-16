@@ -25,9 +25,9 @@ namespace DivineEclipse.Art
         static readonly string[] Places={"Spawn","Greek","Japanese","Inca","Egyptian"};
         static readonly string[] Counters={"Triangles Count","Draw Calls Count","SetPass Calls Count",
             "SRP Batcher Draw Calls Count","SRPBatcher.Flush","Static Batches Count",
-            "Dynamic Batches Count","Instanced Batches Count"};
+            "Dynamic Batches Count","Instanced Batches Count","Shadow Casters Count"};
         static readonly List<string> history=new List<string>{
-            "tier,pipeline,location,sample,seconds,activeModels,starts,damageEvents,triangles,draws,setPass,srpDraws,srpFlushes,staticBatches,dynamicBatches,instancedBatches"};
+            "tier,pipeline,location,sample,seconds,activeModels,starts,damageEvents,triangles,draws,setPass,srpDraws,srpFlushes,staticBatches,dynamicBatches,instancedBatches,shadowCasters"};
         static readonly List<ProfilerRecorder> probes=new List<ProfilerRecorder>();
         static int index=-1,frame,lastFrame=-1,casts,hits,settle;
         static PracticeView view;
@@ -38,7 +38,7 @@ namespace DivineEclipse.Art
         {
             if(!Application.isBatchMode || Application.isPlaying)throw new InvalidOperationException("Isolated batch Editor only");
             EditorSceneManager.OpenScene(ArtPipeline.ArenaPath);
-            QualitySettings.SetQualityLevel(Array.IndexOf(QualitySettings.names,"Mobile"),true);
+            FrameReview.SelectProfile();
             SessionState.SetBool(Key,true);
             Monitor();
             EditorApplication.EnterPlaymode();
@@ -55,12 +55,7 @@ namespace DivineEclipse.Art
         {
             // The Editor restores the play configuration on entry. Select the tier
             // there too and verify it again only after the first warmup renders.
-            int mobile=Array.IndexOf(QualitySettings.names,"Mobile");
-            if(mobile>=0)QualitySettings.SetQualityLevel(mobile,true);
-            // Standalone excludes the Mobile tier. Set only the pipeline for this
-            // disposable Play Mode run, keeping the actual desktop tier in the CSV.
-            if(GraphicsSettings.currentRenderPipeline.name!="Mobile_RPAsset")
-                QualitySettings.renderPipeline=AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>("Assets/Settings/Mobile_RPAsset.asset");
+            FrameReview.SelectProfile();
             Debug.Log("PRACTICE_PROFILE tier "+QualitySettings.names[QualitySettings.GetQualityLevel()]+
                 " pipeline "+GraphicsSettings.currentRenderPipeline.name);
             Time.captureDeltaTime=1f/60f;
@@ -120,7 +115,7 @@ namespace DivineEclipse.Art
                 if(!view.Running || view.Session.Finished)throw new Exception("Session ended early");
                 if(++frame<=Preroll)return;
                 int sample=frame-Preroll;
-                if(GraphicsSettings.currentRenderPipeline.name!="Mobile_RPAsset")
+                if(GraphicsSettings.currentRenderPipeline.name!=FrameReview.PipelineName)
                     throw new Exception("Incorrect profile "+GraphicsSettings.currentRenderPipeline.name);
                 long Counter(int k)=>probes[k].LastValue;
                 long Count(int k)=>probes[k].Count==0?0:probes[k].GetSample(probes[k].Count-1).Count;
@@ -128,7 +123,7 @@ namespace DivineEclipse.Art
                 int active=view.GetComponentsInChildren<Animator>().Length;
                 history.Add($"{QualitySettings.names[QualitySettings.GetQualityLevel()]},{GraphicsSettings.currentRenderPipeline.name},"+
                     $"{Places[index]},{sample},{view.Session.Clock.Now:F3},{active},{casts},{hits},"+
-                    $"{Counter(0)},{Counter(1)},{Counter(2)},{Counter(3)},{Count(4)},{Counter(5)},{Counter(6)},{Counter(7)}");
+                    $"{Counter(0)},{Counter(1)},{Counter(2)},{Counter(3)},{Count(4)},{Counter(5)},{Counter(6)},{Counter(7)},{Counter(8)}");
                 if(sample==28 || sample==78)
                 {
                     var old=RenderTexture.active;
