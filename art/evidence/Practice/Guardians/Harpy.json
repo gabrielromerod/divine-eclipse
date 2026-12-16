@@ -1,0 +1,46 @@
+{
+  "id": "Harpy",
+  "region": "Greek",
+  "boss": false,
+  "bones": 9,
+  "triangles": 1740,
+  "materials": 1,
+  "texture": 1024,
+  "clips": [
+    {
+      "clip": "Idle",
+      "frames": 61,
+      "seconds": 2.0,
+      "travel": 0.380525,
+      "endpoint": 0
+    },
+    {
+      "clip": "Run",
+      "frames": 22,
+      "seconds": 0.7,
+      "travel": 0.476733,
+      "endpoint": 0
+    },
+    {
+      "clip": "Attack",
+      "frames": 28,
+      "seconds": 0.9,
+      "travel": 0.77314,
+      "endpoint": 0
+    },
+    {
+      "clip": "HitReact",
+      "frames": 14,
+      "seconds": 0.43333,
+      "travel": 0.588667,
+      "endpoint": 0
+    },
+    {
+      "clip": "Death",
+      "frames": 39,
+      "seconds": 1.26667,
+      "travel": 1.303759,
+      "endpoint": 1.3037592
+    }
+  ]
+}

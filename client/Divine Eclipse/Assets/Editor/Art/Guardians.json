@@ -1,0 +1,446 @@
+{
+  "items": [
+    {
+      "id": "Harpy",
+      "region": "Greek",
+      "boss": false,
+      "bones": 9,
+      "triangles": 1740,
+      "materials": 1,
+      "texture": 1024,
+      "clips": [
+        {
+          "clip": "Idle",
+          "frames": 61,
+          "seconds": 2.0,
+          "travel": 0.380525,
+          "endpoint": 0
+        },
+        {
+          "clip": "Run",
+          "frames": 22,
+          "seconds": 0.7,
+          "travel": 0.476733,
+          "endpoint": 0
+        },
+        {
+          "clip": "Attack",
+          "frames": 28,
+          "seconds": 0.9,
+          "travel": 0.77314,
+          "endpoint": 0
+        },
+        {
+          "clip": "HitReact",
+          "frames": 14,
+          "seconds": 0.43333,
+          "travel": 0.588667,
+          "endpoint": 0
+        },
+        {
+          "clip": "Death",
+          "frames": 39,
+          "seconds": 1.26667,
+          "travel": 1.303759,
+          "endpoint": 1.3037592
+        }
+      ]
+    },
+    {
+      "id": "Cyclops",
+      "region": "Greek",
+      "boss": true,
+      "bones": 9,
+      "triangles": 10040,
+      "materials": 1,
+      "texture": 1024,
+      "clips": [
+        {
+          "clip": "Idle",
+          "frames": 61,
+          "seconds": 2.0,
+          "travel": 0.069716,
+          "endpoint": 0
+        },
+        {
+          "clip": "Run",
+          "frames": 22,
+          "seconds": 0.7,
+          "travel": 0.63909,
+          "endpoint": 0
+        },
+        {
+          "clip": "Attack",
+          "frames": 28,
+          "seconds": 0.9,
+          "travel": 0.9855,
+          "endpoint": 0
+        },
+        {
+          "clip": "HitReact",
+          "frames": 14,
+          "seconds": 0.43333,
+          "travel": 0.522009,
+          "endpoint": 0
+        },
+        {
+          "clip": "Death",
+          "frames": 39,
+          "seconds": 1.26667,
+          "travel": 3.655338,
+          "endpoint": 3.6553378
+        },
+        {
+          "clip": "Special",
+          "frames": 46,
+          "seconds": 1.5,
+          "travel": 1.448489,
+          "endpoint": 0
+        }
+      ]
+    },
+    {
+      "id": "Kappa",
+      "region": "Japanese",
+      "boss": false,
+      "bones": 9,
+      "triangles": 1820,
+      "materials": 1,
+      "texture": 1024,
+      "clips": [
+        {
+          "clip": "Idle",
+          "frames": 61,
+          "seconds": 2.0,
+          "travel": 0.049007,
+          "endpoint": 0
+        },
+        {
+          "clip": "Run",
+          "frames": 22,
+          "seconds": 0.7,
+          "travel": 0.267485,
+          "endpoint": 0
+        },
+        {
+          "clip": "Attack",
+          "frames": 28,
+          "seconds": 0.9,
+          "travel": 0.472054,
+          "endpoint": 0
+        },
+        {
+          "clip": "HitReact",
+          "frames": 14,
+          "seconds": 0.43333,
+          "travel": 0.292045,
+          "endpoint": 0
+        },
+        {
+          "clip": "Death",
+          "frames": 39,
+          "seconds": 1.26667,
+          "travel": 1.764388,
+          "endpoint": 1.7643883
+        }
+      ]
+    },
+    {
+      "id": "Oni",
+      "region": "Japanese",
+      "boss": true,
+      "bones": 9,
+      "triangles": 8402,
+      "materials": 1,
+      "texture": 1024,
+      "clips": [
+        {
+          "clip": "Idle",
+          "frames": 61,
+          "seconds": 2.0,
+          "travel": 0.068677,
+          "endpoint": 0
+        },
+        {
+          "clip": "Run",
+          "frames": 22,
+          "seconds": 0.7,
+          "travel": 0.573309,
+          "endpoint": 0
+        },
+        {
+          "clip": "Attack",
+          "frames": 28,
+          "seconds": 0.9,
+          "travel": 0.90321,
+          "endpoint": 0
+        },
+        {
+          "clip": "HitReact",
+          "frames": 14,
+          "seconds": 0.43333,
+          "travel": 0.483483,
+          "endpoint": 0
+        },
+        {
+          "clip": "Death",
+          "frames": 39,
+          "seconds": 1.26667,
+          "travel": 3.27414,
+          "endpoint": 3.2741395
+        },
+        {
+          "clip": "Special",
+          "frames": 46,
+          "seconds": 1.5,
+          "travel": 1.350893,
+          "endpoint": 0
+        }
+      ]
+    },
+    {
+      "id": "Condor",
+      "region": "Inca",
+      "boss": false,
+      "bones": 9,
+      "triangles": 1716,
+      "materials": 1,
+      "texture": 1024,
+      "clips": [
+        {
+          "clip": "Idle",
+          "frames": 61,
+          "seconds": 2.0,
+          "travel": 0.434888,
+          "endpoint": 0
+        },
+        {
+          "clip": "Run",
+          "frames": 22,
+          "seconds": 0.7,
+          "travel": 0.541498,
+          "endpoint": 0
+        },
+        {
+          "clip": "Attack",
+          "frames": 28,
+          "seconds": 0.9,
+          "travel": 0.888646,
+          "endpoint": 0
+        },
+        {
+          "clip": "HitReact",
+          "frames": 14,
+          "seconds": 0.43333,
+          "travel": 0.666052,
+          "endpoint": 0
+        },
+        {
+          "clip": "Death",
+          "frames": 39,
+          "seconds": 1.26667,
+          "travel": 1.392986,
+          "endpoint": 1.3929861
+        }
+      ]
+    },
+    {
+      "id": "Puma",
+      "region": "Inca",
+      "boss": false,
+      "bones": 11,
+      "triangles": 2024,
+      "materials": 1,
+      "texture": 1024,
+      "clips": [
+        {
+          "clip": "Idle",
+          "frames": 61,
+          "seconds": 2.0,
+          "travel": 0.368041,
+          "endpoint": 0
+        },
+        {
+          "clip": "Run",
+          "frames": 22,
+          "seconds": 0.7,
+          "travel": 0.439273,
+          "endpoint": 0
+        },
+        {
+          "clip": "Attack",
+          "frames": 28,
+          "seconds": 0.9,
+          "travel": 0.76786,
+          "endpoint": 0
+        },
+        {
+          "clip": "HitReact",
+          "frames": 14,
+          "seconds": 0.43333,
+          "travel": 0.395259,
+          "endpoint": 0
+        },
+        {
+          "clip": "Death",
+          "frames": 39,
+          "seconds": 1.26667,
+          "travel": 1.57227,
+          "endpoint": 1.5057082
+        }
+      ]
+    },
+    {
+      "id": "Amaru",
+      "region": "Inca",
+      "boss": true,
+      "bones": 7,
+      "triangles": 8976,
+      "materials": 1,
+      "texture": 1024,
+      "clips": [
+        {
+          "clip": "Idle",
+          "frames": 61,
+          "seconds": 2.0,
+          "travel": 0.178649,
+          "endpoint": 0
+        },
+        {
+          "clip": "Run",
+          "frames": 22,
+          "seconds": 0.7,
+          "travel": 0.290055,
+          "endpoint": 0
+        },
+        {
+          "clip": "Attack",
+          "frames": 28,
+          "seconds": 0.9,
+          "travel": 0.734769,
+          "endpoint": 0
+        },
+        {
+          "clip": "HitReact",
+          "frames": 14,
+          "seconds": 0.43333,
+          "travel": 0.507168,
+          "endpoint": 0
+        },
+        {
+          "clip": "Death",
+          "frames": 39,
+          "seconds": 1.26667,
+          "travel": 1.498475,
+          "endpoint": 1.4984747
+        },
+        {
+          "clip": "Special",
+          "frames": 46,
+          "seconds": 1.5,
+          "travel": 0.988561,
+          "endpoint": 0
+        }
+      ]
+    },
+    {
+      "id": "Scarab",
+      "region": "Egyptian",
+      "boss": false,
+      "bones": 11,
+      "triangles": 1558,
+      "materials": 1,
+      "texture": 1024,
+      "clips": [
+        {
+          "clip": "Idle",
+          "frames": 61,
+          "seconds": 2.0,
+          "travel": 0.030462,
+          "endpoint": 0
+        },
+        {
+          "clip": "Run",
+          "frames": 22,
+          "seconds": 0.7,
+          "travel": 0.176914,
+          "endpoint": 0
+        },
+        {
+          "clip": "Attack",
+          "frames": 28,
+          "seconds": 0.9,
+          "travel": 0.349528,
+          "endpoint": 0
+        },
+        {
+          "clip": "HitReact",
+          "frames": 14,
+          "seconds": 0.43333,
+          "travel": 0.192293,
+          "endpoint": 0
+        },
+        {
+          "clip": "Death",
+          "frames": 39,
+          "seconds": 1.26667,
+          "travel": 1.124963,
+          "endpoint": 1.1247818
+        }
+      ]
+    },
+    {
+      "id": "Sphinx",
+      "region": "Egyptian",
+      "boss": true,
+      "bones": 15,
+      "triangles": 8264,
+      "materials": 1,
+      "texture": 1024,
+      "clips": [
+        {
+          "clip": "Idle",
+          "frames": 61,
+          "seconds": 2.0,
+          "travel": 0.878778,
+          "endpoint": 0
+        },
+        {
+          "clip": "Run",
+          "frames": 22,
+          "seconds": 0.7,
+          "travel": 1.031197,
+          "endpoint": 0
+        },
+        {
+          "clip": "Attack",
+          "frames": 28,
+          "seconds": 0.9,
+          "travel": 1.675263,
+          "endpoint": 0
+        },
+        {
+          "clip": "HitReact",
+          "frames": 14,
+          "seconds": 0.43333,
+          "travel": 0.768906,
+          "endpoint": 0
+        },
+        {
+          "clip": "Death",
+          "frames": 39,
+          "seconds": 1.26667,
+          "travel": 4.202632,
+          "endpoint": 4.2026318
+        },
+        {
+          "clip": "Special",
+          "frames": 46,
+          "seconds": 1.5,
+          "travel": 1.423249,
+          "endpoint": 0
+        }
+      ]
+    }
+  ]
+}

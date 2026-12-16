@@ -1,0 +1,53 @@
+{
+  "id": "Amaru",
+  "region": "Inca",
+  "boss": true,
+  "bones": 7,
+  "triangles": 8976,
+  "materials": 1,
+  "texture": 1024,
+  "clips": [
+    {
+      "clip": "Idle",
+      "frames": 61,
+      "seconds": 2.0,
+      "travel": 0.178649,
+      "endpoint": 0
+    },
+    {
+      "clip": "Run",
+      "frames": 22,
+      "seconds": 0.7,
+      "travel": 0.290055,
+      "endpoint": 0
+    },
+    {
+      "clip": "Attack",
+      "frames": 28,
+      "seconds": 0.9,
+      "travel": 0.734769,
+      "endpoint": 0
+    },
+    {
+      "clip": "HitReact",
+      "frames": 14,
+      "seconds": 0.43333,
+      "travel": 0.507168,
+      "endpoint": 0
+    },
+    {
+      "clip": "Death",
+      "frames": 39,
+      "seconds": 1.26667,
+      "travel": 1.498475,
+      "endpoint": 1.4984747
+    },
+    {
+      "clip": "Special",
+      "frames": 46,
+      "seconds": 1.5,
+      "travel": 0.988561,
+      "endpoint": 0
+    }
+  ]
+}

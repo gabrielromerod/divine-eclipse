@@ -1,0 +1,53 @@
+{
+  "id": "Sphinx",
+  "region": "Egyptian",
+  "boss": true,
+  "bones": 15,
+  "triangles": 8264,
+  "materials": 1,
+  "texture": 1024,
+  "clips": [
+    {
+      "clip": "Idle",
+      "frames": 61,
+      "seconds": 2.0,
+      "travel": 0.878778,
+      "endpoint": 0
+    },
+    {
+      "clip": "Run",
+      "frames": 22,
+      "seconds": 0.7,
+      "travel": 1.031197,
+      "endpoint": 0
+    },
+    {
+      "clip": "Attack",
+      "frames": 28,
+      "seconds": 0.9,
+      "travel": 1.675263,
+      "endpoint": 0
+    },
+    {
+      "clip": "HitReact",
+      "frames": 14,
+      "seconds": 0.43333,
+      "travel": 0.768906,
+      "endpoint": 0
+    },
+    {
+      "clip": "Death",
+      "frames": 39,
+      "seconds": 1.26667,
+      "travel": 4.202632,
+      "endpoint": 4.2026318
+    },
+    {
+      "clip": "Special",
+      "frames": 46,
+      "seconds": 1.5,
+      "travel": 1.423249,
+      "endpoint": 0
+    }
+  ]
+}

@@ -26,6 +26,7 @@ External operations planned for this pass include reading Unity documentation an
 - Moved the three Inca buildings and gave the Japanese lanterns more clearance. New separate deck meshes keep ground rays off lintels and roofs. The second pass found one blocked approach between two Japanese cherry trees at (56.79, −52.27). Adjusting the pine beside the approach.
 - The [complete repeat](../../art/evidence/Practice/Traversal.txt) passed 3,048 cardinal approaches to 762 solids and 1,066 two-way passages, including the southern Japanese gap (4.337 m). [Exits](../../art/evidence/Practice/Exits.csv) confirmed all 152 trails, nine decks and six two-way stairs. [Lighting](../../art/evidence/Practice/Lighting.json) baked three lightmaps, 257 receivers and 1,298 probes. The four event visuals, five dials and Eclipse ring are connected.
 - Implemented the [plain terrain, XP and clock rules](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeRules.cs) and tuning container. [45 cases](../../art/evidence/Practice/Rules.txt) passed in Unity against the actual map. Combat integration and event rendering checks follow.
+- Nine original [creatures](../../art/blender/scripts/creatures.py) and [49 Unity playback checks](../../art/evidence/Practice/Guardians.csv) completed. Revised the cyclops after [comparison renders](../../art/renders/Practice/Guardians/) to separate its shape from the oni. Final range 1,558–2,024 triangles for minor creatures and 8,264–10,040 for bosses.
 
 ## Verification snapshot · December 16
 
@@ -1517,3 +1518,129 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · DressedFinal | (160.00, 4.66, 160.00) / 8475 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [DressedFinal.txt](../../art/evidence/Practice/DressedFinal.txt) |
 | Practice · Exits | 152 trails, 0 dead ends, 0 exitless platforms, 0 broken stairs | [Exits.csv](../../art/evidence/Practice/Exits.csv) |
 | Practice · Terrain and clock | 45 cases, 0 failures | [Rules.txt](../../art/evidence/Practice/Rules.txt) |
+| Harpy · Atlas | 1024 px | [DE_Harpy_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Textures/DE_Harpy_Atlas.png) |
+| Harpy · Model | 1740 triangles | [DE_Harpy_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Models/DE_Harpy_Guardian.fbx) |
+| Harpy · Idle | Baked | [DE_Harpy_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Models/DE_Harpy_Guardian.fbx) |
+| Harpy · Run | Baked | [DE_Harpy_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Models/DE_Harpy_Guardian.fbx) |
+| Harpy · Attack | Baked | [DE_Harpy_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Models/DE_Harpy_Guardian.fbx) |
+| Harpy · HitReact | Baked | [DE_Harpy_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Models/DE_Harpy_Guardian.fbx) |
+| Harpy · Death | Baked | [DE_Harpy_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Models/DE_Harpy_Guardian.fbx) |
+| Harpy · Source | Saved | [DE_Harpy.blend](../../art/blender/source/DE_Harpy.blend) |
+| Harpy · Movement | Verified | [Harpy.json](../../art/evidence/Practice/Guardians/Harpy.json) |
+| Cyclops · Atlas | 1024 px | [DE_Cyclops_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Textures/DE_Cyclops_Atlas.png) |
+| Cyclops · Model | 10040 triangles | [DE_Cyclops_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Models/DE_Cyclops_Guardian.fbx) |
+| Cyclops · Idle | Baked | [DE_Cyclops_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Models/DE_Cyclops_Guardian.fbx) |
+| Cyclops · Run | Baked | [DE_Cyclops_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Models/DE_Cyclops_Guardian.fbx) |
+| Cyclops · Attack | Baked | [DE_Cyclops_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Models/DE_Cyclops_Guardian.fbx) |
+| Cyclops · HitReact | Baked | [DE_Cyclops_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Models/DE_Cyclops_Guardian.fbx) |
+| Cyclops · Death | Baked | [DE_Cyclops_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Models/DE_Cyclops_Guardian.fbx) |
+| Cyclops · Special | Baked | [DE_Cyclops_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Models/DE_Cyclops_Guardian.fbx) |
+| Cyclops · Source | Saved | [DE_Cyclops.blend](../../art/blender/source/DE_Cyclops.blend) |
+| Cyclops · Movement | Verified | [Cyclops.json](../../art/evidence/Practice/Guardians/Cyclops.json) |
+| Kappa · Atlas | 1024 px | [DE_Kappa_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Textures/DE_Kappa_Atlas.png) |
+| Kappa · Model | 1820 triangles | [DE_Kappa_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Models/DE_Kappa_Guardian.fbx) |
+| Kappa · Idle | Baked | [DE_Kappa_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Models/DE_Kappa_Guardian.fbx) |
+| Kappa · Run | Baked | [DE_Kappa_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Models/DE_Kappa_Guardian.fbx) |
+| Kappa · Attack | Baked | [DE_Kappa_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Models/DE_Kappa_Guardian.fbx) |
+| Kappa · HitReact | Baked | [DE_Kappa_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Models/DE_Kappa_Guardian.fbx) |
+| Kappa · Death | Baked | [DE_Kappa_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Models/DE_Kappa_Guardian.fbx) |
+| Kappa · Source | Saved | [DE_Kappa.blend](../../art/blender/source/DE_Kappa.blend) |
+| Kappa · Movement | Verified | [Kappa.json](../../art/evidence/Practice/Guardians/Kappa.json) |
+| Oni · Atlas | 1024 px | [DE_Oni_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Textures/DE_Oni_Atlas.png) |
+| Oni · Model | 8402 triangles | [DE_Oni_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Models/DE_Oni_Guardian.fbx) |
+| Oni · Idle | Baked | [DE_Oni_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Models/DE_Oni_Guardian.fbx) |
+| Oni · Run | Baked | [DE_Oni_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Models/DE_Oni_Guardian.fbx) |
+| Oni · Attack | Baked | [DE_Oni_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Models/DE_Oni_Guardian.fbx) |
+| Oni · HitReact | Baked | [DE_Oni_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Models/DE_Oni_Guardian.fbx) |
+| Oni · Death | Baked | [DE_Oni_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Models/DE_Oni_Guardian.fbx) |
+| Oni · Special | Baked | [DE_Oni_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Models/DE_Oni_Guardian.fbx) |
+| Oni · Source | Saved | [DE_Oni.blend](../../art/blender/source/DE_Oni.blend) |
+| Oni · Movement | Verified | [Oni.json](../../art/evidence/Practice/Guardians/Oni.json) |
+| Condor · Atlas | 1024 px | [DE_Condor_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Textures/DE_Condor_Atlas.png) |
+| Condor · Model | 1716 triangles | [DE_Condor_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Models/DE_Condor_Guardian.fbx) |
+| Condor · Idle | Baked | [DE_Condor_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Models/DE_Condor_Guardian.fbx) |
+| Condor · Run | Baked | [DE_Condor_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Models/DE_Condor_Guardian.fbx) |
+| Condor · Attack | Baked | [DE_Condor_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Models/DE_Condor_Guardian.fbx) |
+| Condor · HitReact | Baked | [DE_Condor_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Models/DE_Condor_Guardian.fbx) |
+| Condor · Death | Baked | [DE_Condor_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Models/DE_Condor_Guardian.fbx) |
+| Condor · Source | Saved | [DE_Condor.blend](../../art/blender/source/DE_Condor.blend) |
+| Condor · Movement | Verified | [Condor.json](../../art/evidence/Practice/Guardians/Condor.json) |
+| Puma · Atlas | 1024 px | [DE_Puma_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Textures/DE_Puma_Atlas.png) |
+| Puma · Model | 2024 triangles | [DE_Puma_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Models/DE_Puma_Guardian.fbx) |
+| Puma · Idle | Baked | [DE_Puma_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Models/DE_Puma_Guardian.fbx) |
+| Puma · Run | Baked | [DE_Puma_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Models/DE_Puma_Guardian.fbx) |
+| Puma · Attack | Baked | [DE_Puma_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Models/DE_Puma_Guardian.fbx) |
+| Puma · HitReact | Baked | [DE_Puma_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Models/DE_Puma_Guardian.fbx) |
+| Puma · Death | Baked | [DE_Puma_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Models/DE_Puma_Guardian.fbx) |
+| Puma · Source | Saved | [DE_Puma.blend](../../art/blender/source/DE_Puma.blend) |
+| Puma · Movement | Verified | [Puma.json](../../art/evidence/Practice/Guardians/Puma.json) |
+| Amaru · Atlas | 1024 px | [DE_Amaru_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Textures/DE_Amaru_Atlas.png) |
+| Amaru · Model | 8976 triangles | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
+| Amaru · Idle | Baked | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
+| Amaru · Run | Baked | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
+| Amaru · Attack | Baked | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
+| Amaru · HitReact | Baked | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
+| Amaru · Death | Baked | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
+| Amaru · Special | Baked | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
+| Amaru · Source | Saved | [DE_Amaru.blend](../../art/blender/source/DE_Amaru.blend) |
+| Amaru · Movement | Verified | [Amaru.json](../../art/evidence/Practice/Guardians/Amaru.json) |
+| Scarab · Atlas | 1024 px | [DE_Scarab_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Textures/DE_Scarab_Atlas.png) |
+| Scarab · Model | 1558 triangles | [DE_Scarab_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Models/DE_Scarab_Guardian.fbx) |
+| Scarab · Idle | Baked | [DE_Scarab_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Models/DE_Scarab_Guardian.fbx) |
+| Scarab · Run | Baked | [DE_Scarab_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Models/DE_Scarab_Guardian.fbx) |
+| Scarab · Attack | Baked | [DE_Scarab_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Models/DE_Scarab_Guardian.fbx) |
+| Scarab · HitReact | Baked | [DE_Scarab_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Models/DE_Scarab_Guardian.fbx) |
+| Scarab · Death | Baked | [DE_Scarab_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Models/DE_Scarab_Guardian.fbx) |
+| Scarab · Source | Saved | [DE_Scarab.blend](../../art/blender/source/DE_Scarab.blend) |
+| Scarab · Movement | Verified | [Scarab.json](../../art/evidence/Practice/Guardians/Scarab.json) |
+| Sphinx · Atlas | 1024 px | [DE_Sphinx_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Textures/DE_Sphinx_Atlas.png) |
+| Sphinx · Model | 8264 triangles | [DE_Sphinx_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Models/DE_Sphinx_Guardian.fbx) |
+| Sphinx · Idle | Baked | [DE_Sphinx_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Models/DE_Sphinx_Guardian.fbx) |
+| Sphinx · Run | Baked | [DE_Sphinx_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Models/DE_Sphinx_Guardian.fbx) |
+| Sphinx · Attack | Baked | [DE_Sphinx_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Models/DE_Sphinx_Guardian.fbx) |
+| Sphinx · HitReact | Baked | [DE_Sphinx_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Models/DE_Sphinx_Guardian.fbx) |
+| Sphinx · Death | Baked | [DE_Sphinx_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Models/DE_Sphinx_Guardian.fbx) |
+| Sphinx · Special | Baked | [DE_Sphinx_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Models/DE_Sphinx_Guardian.fbx) |
+| Sphinx · Source | Saved | [DE_Sphinx.blend](../../art/blender/source/DE_Sphinx.blend) |
+| Sphinx · Movement | Verified | [Sphinx.json](../../art/evidence/Practice/Guardians/Sphinx.json) |
+| Harpy · Controller | 5 states | [DE_Harpy_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Animations/DE_Harpy_Controller.controller) |
+| Harpy · Prefab | Built | [DE_Harpy_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Prefabs/DE_Harpy_Guardian.prefab) |
+| Cyclops · Controller | 6 states | [DE_Cyclops_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Animations/DE_Cyclops_Controller.controller) |
+| Cyclops · Prefab | Built | [DE_Cyclops_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Prefabs/DE_Cyclops_Guardian.prefab) |
+| Kappa · Controller | 5 states | [DE_Kappa_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Animations/DE_Kappa_Controller.controller) |
+| Kappa · Prefab | Built | [DE_Kappa_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Prefabs/DE_Kappa_Guardian.prefab) |
+| Oni · Controller | 6 states | [DE_Oni_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Animations/DE_Oni_Controller.controller) |
+| Oni · Prefab | Built | [DE_Oni_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Prefabs/DE_Oni_Guardian.prefab) |
+| Condor · Controller | 5 states | [DE_Condor_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Animations/DE_Condor_Controller.controller) |
+| Condor · Prefab | Built | [DE_Condor_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Prefabs/DE_Condor_Guardian.prefab) |
+| Puma · Controller | 5 states | [DE_Puma_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Animations/DE_Puma_Controller.controller) |
+| Puma · Prefab | Built | [DE_Puma_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Prefabs/DE_Puma_Guardian.prefab) |
+| Amaru · Controller | 6 states | [DE_Amaru_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Animations/DE_Amaru_Controller.controller) |
+| Amaru · Prefab | Built | [DE_Amaru_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Prefabs/DE_Amaru_Guardian.prefab) |
+| Scarab · Controller | 5 states | [DE_Scarab_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Animations/DE_Scarab_Controller.controller) |
+| Scarab · Prefab | Built | [DE_Scarab_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Prefabs/DE_Scarab_Guardian.prefab) |
+| Sphinx · Controller | 6 states | [DE_Sphinx_Controller.controller](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Animations/DE_Sphinx_Controller.controller) |
+| Sphinx · Prefab | Built | [DE_Sphinx_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Prefabs/DE_Sphinx_Guardian.prefab) |
+| Harpy · Idle frame | Captured | [Harpy_Idle.png](../../art/renders/Practice/Guardians/Harpy_Idle.png) |
+| Harpy · Attack frame | Captured | [Harpy_Attack.png](../../art/renders/Practice/Guardians/Harpy_Attack.png) |
+| Cyclops · Idle frame | Captured | [Cyclops_Idle.png](../../art/renders/Practice/Guardians/Cyclops_Idle.png) |
+| Cyclops · Attack frame | Captured | [Cyclops_Attack.png](../../art/renders/Practice/Guardians/Cyclops_Attack.png) |
+| Cyclops · Special frame | Captured | [Cyclops_Special.png](../../art/renders/Practice/Guardians/Cyclops_Special.png) |
+| Kappa · Idle frame | Captured | [Kappa_Idle.png](../../art/renders/Practice/Guardians/Kappa_Idle.png) |
+| Kappa · Attack frame | Captured | [Kappa_Attack.png](../../art/renders/Practice/Guardians/Kappa_Attack.png) |
+| Oni · Idle frame | Captured | [Oni_Idle.png](../../art/renders/Practice/Guardians/Oni_Idle.png) |
+| Oni · Attack frame | Captured | [Oni_Attack.png](../../art/renders/Practice/Guardians/Oni_Attack.png) |
+| Oni · Special frame | Captured | [Oni_Special.png](../../art/renders/Practice/Guardians/Oni_Special.png) |
+| Condor · Idle frame | Captured | [Condor_Idle.png](../../art/renders/Practice/Guardians/Condor_Idle.png) |
+| Condor · Attack frame | Captured | [Condor_Attack.png](../../art/renders/Practice/Guardians/Condor_Attack.png) |
+| Puma · Idle frame | Captured | [Puma_Idle.png](../../art/renders/Practice/Guardians/Puma_Idle.png) |
+| Puma · Attack frame | Captured | [Puma_Attack.png](../../art/renders/Practice/Guardians/Puma_Attack.png) |
+| Amaru · Idle frame | Captured | [Amaru_Idle.png](../../art/renders/Practice/Guardians/Amaru_Idle.png) |
+| Amaru · Attack frame | Captured | [Amaru_Attack.png](../../art/renders/Practice/Guardians/Amaru_Attack.png) |
+| Amaru · Special frame | Captured | [Amaru_Special.png](../../art/renders/Practice/Guardians/Amaru_Special.png) |
+| Scarab · Idle frame | Captured | [Scarab_Idle.png](../../art/renders/Practice/Guardians/Scarab_Idle.png) |
+| Scarab · Attack frame | Captured | [Scarab_Attack.png](../../art/renders/Practice/Guardians/Scarab_Attack.png) |
+| Sphinx · Idle frame | Captured | [Sphinx_Idle.png](../../art/renders/Practice/Guardians/Sphinx_Idle.png) |
+| Sphinx · Attack frame | Captured | [Sphinx_Attack.png](../../art/renders/Practice/Guardians/Sphinx_Attack.png) |
+| Sphinx · Special frame | Captured | [Sphinx_Special.png](../../art/renders/Practice/Guardians/Sphinx_Special.png) |
+| Practice · Guardians | 49 clips played | [Guardians.csv](../../art/evidence/Practice/Guardians.csv) |

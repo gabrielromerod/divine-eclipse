@@ -1,0 +1,53 @@
+{
+  "id": "Cyclops",
+  "region": "Greek",
+  "boss": true,
+  "bones": 9,
+  "triangles": 10040,
+  "materials": 1,
+  "texture": 1024,
+  "clips": [
+    {
+      "clip": "Idle",
+      "frames": 61,
+      "seconds": 2.0,
+      "travel": 0.069716,
+      "endpoint": 0
+    },
+    {
+      "clip": "Run",
+      "frames": 22,
+      "seconds": 0.7,
+      "travel": 0.63909,
+      "endpoint": 0
+    },
+    {
+      "clip": "Attack",
+      "frames": 28,
+      "seconds": 0.9,
+      "travel": 0.9855,
+      "endpoint": 0
+    },
+    {
+      "clip": "HitReact",
+      "frames": 14,
+      "seconds": 0.43333,
+      "travel": 0.522009,
+      "endpoint": 0
+    },
+    {
+      "clip": "Death",
+      "frames": 39,
+      "seconds": 1.26667,
+      "travel": 3.655338,
+      "endpoint": 3.6553378
+    },
+    {
+      "clip": "Special",
+      "frames": 46,
+      "seconds": 1.5,
+      "travel": 1.448489,
+      "endpoint": 0
+    }
+  ]
+}

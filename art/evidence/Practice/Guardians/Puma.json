@@ -1,0 +1,46 @@
+{
+  "id": "Puma",
+  "region": "Inca",
+  "boss": false,
+  "bones": 11,
+  "triangles": 2024,
+  "materials": 1,
+  "texture": 1024,
+  "clips": [
+    {
+      "clip": "Idle",
+      "frames": 61,
+      "seconds": 2.0,
+      "travel": 0.368041,
+      "endpoint": 0
+    },
+    {
+      "clip": "Run",
+      "frames": 22,
+      "seconds": 0.7,
+      "travel": 0.439273,
+      "endpoint": 0
+    },
+    {
+      "clip": "Attack",
+      "frames": 28,
+      "seconds": 0.9,
+      "travel": 0.76786,
+      "endpoint": 0
+    },
+    {
+      "clip": "HitReact",
+      "frames": 14,
+      "seconds": 0.43333,
+      "travel": 0.395259,
+      "endpoint": 0
+    },
+    {
+      "clip": "Death",
+      "frames": 39,
+      "seconds": 1.26667,
+      "travel": 1.57227,
+      "endpoint": 1.5057082
+    }
+  ]
+}
