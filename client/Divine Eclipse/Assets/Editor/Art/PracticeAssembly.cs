@@ -158,7 +158,12 @@ namespace DivineEclipse.Art
                 if(i==4)continue;
                 var edge=Group("Boundary",roots[i]);
                 edge.localRotation=Quaternion.Euler(0,i*90,0);
-                for(int j=-75;j<=75;j+=10)Place(edge,Regions[i],"Wall",j,79.5f);
+                for(int j=-75;j<=75;j+=10)
+                {
+                    if(i==2 && Mathf.Abs(j)>20 && Mathf.Abs(j)<60)continue; // Incline follows the ridge
+                    var section=Place(edge,Regions[i],"Wall",j,79.5f);
+                    if(i==2 && Mathf.Abs(j)<20)section.transform.localPosition+=Vector3.up*7.2f;
+                }
             }
             foreach(var s in data.sites)PlaceSite(roots,data,s);
             Place(roots[4],"Eclipse","DroppedGold",13,-5.5f).SetActive(false);

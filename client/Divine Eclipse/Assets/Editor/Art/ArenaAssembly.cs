@@ -136,6 +136,9 @@ namespace DivineEclipse.Art
         }
         [MenuItem("Divine Eclipse/Art/Build arena modules")]
         public static void BuildKit() => ImportModules(_=>true);
+        public static void BuildIncaArchitecture() =>
+            ImportModules(m=>m.realm=="Inca" && (m.kind=="Wall" || m.kind=="Altar" ||
+                m.kind=="Sanctuary" || m.kind=="Gate"));
         public static void BuildPickups() => ImportModules(m=>m.role=="Pickup");
         public static void BuildPatina()
         {

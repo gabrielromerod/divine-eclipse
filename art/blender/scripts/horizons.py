@@ -40,17 +40,17 @@ def cordillera(reg):
         roof=max(h*(1-((abs(x-a+.42*(d-b))/w)**1.18+(abs(d-b)/18)**1.19)**.79)
                  for a,b,h,w in peaks)
         crags=sin(x*.69+d*.25)*1.83+sin(x*.24-d*.67)*1.31
-        return max(-.4,roof)+crags+rng.uniform(-1.4,1.4)+2.1
+        return max(-.4,roof*1.34)+crags*1.28+rng.uniform(-1.7,1.7)+2.1
     def color(y,j,x):
         if j==10:return 'hair'
         if y>15.7+sin(x*.75)*2.6:return 'ivory'
         if y>9+cos(x*1.27)*2.3:return 'skin'
         return 'hair' if y>4 else 'shadow'
-    apron(m,68,[0,9,12,15,18,21,24,27,31,34,34],spine,color,867)
-    reg.asset('Cordillera',m,'Horizon');reg.put('Cordillera',0,80)
+    apron(m,106,[0,9,12,15,18,21,24,27,31,34,34],spine,color,867)
+    reg.asset('Cordillera',m,'Horizon');reg.put('Cordillera',0,80,dy=-7.2)
     m=Kit()
     def ledge(x,d,j,rng):
-        if j==0:return -.52
+        if j==0:return -.52+7.2*min(1,max(0,(51-abs(x))/22))
         if j==5:return -5
         return min(1,d/9)*(4.5+sin(x*.16+d*.29)*3.6+cos(x*.36)*2.5+rng.uniform(-.8,1.8))
     def green(y,j,x):
@@ -58,7 +58,7 @@ def cordillera(reg):
         if y>6:return 'skin'
         return 'lips' if sin(x*.39+j*.36)>.047 and j in (1,3,4) else 'shadow'
     apron(m,56,[0,2.1,5.5,9.8,13.5,15],ledge,green,554)
-    reg.asset('Foothills',m,'Horizon');reg.put('Foothills',0,80)
+    reg.asset('Foothills',m,'Horizon');reg.put('Foothills',0,80,dy=-7.2)
 
 def dunes(reg):
     m=Kit()
