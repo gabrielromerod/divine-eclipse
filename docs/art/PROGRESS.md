@@ -27,6 +27,7 @@ External operations planned for this pass include reading Unity documentation an
 - The [complete repeat](../../art/evidence/Practice/Traversal.txt) passed 3,048 cardinal approaches to 762 solids and 1,066 two-way passages, including the southern Japanese gap (4.337 m). [Exits](../../art/evidence/Practice/Exits.csv) confirmed all 152 trails, nine decks and six two-way stairs. [Lighting](../../art/evidence/Practice/Lighting.json) baked three lightmaps, 257 receivers and 1,298 probes. The four event visuals, five dials and Eclipse ring are connected.
 - Implemented the [plain terrain, XP and clock rules](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeRules.cs) and tuning container. [45 cases](../../art/evidence/Practice/Rules.txt) passed in Unity against the actual map. Combat integration and event rendering checks follow.
 - Nine original [creatures](../../art/blender/scripts/creatures.py) and [49 Unity playback checks](../../art/evidence/Practice/Guardians.csv) completed. Revised the cyclops after [comparison renders](../../art/renders/Practice/Guardians/) to separate its shape from the oni. Final range 1,558–2,024 triangles for minor creatures and 8,264–10,040 for bosses.
+- Unity generated the [practice defaults](../../art/evidence/Practice/Tuning.json) with all 64 names cross-checked against the glossary. Added the [36 provisional local specials](../04-pantheons-and-champions.md#provisional-abilities-for-local-practice).
 
 ## Verification snapshot · December 16
 
@@ -1644,3 +1645,4 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Sphinx · Attack frame | Captured | [Sphinx_Attack.png](../../art/renders/Practice/Guardians/Sphinx_Attack.png) |
 | Sphinx · Special frame | Captured | [Sphinx_Special.png](../../art/renders/Practice/Guardians/Sphinx_Special.png) |
 | Practice · Guardians | 49 clips played | [Guardians.csv](../../art/evidence/Practice/Guardians.csv) |
+| Practice · Tuning | 16 kits, three camp profiles, climate and progression | [DE_Practice.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) |

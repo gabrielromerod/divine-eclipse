@@ -98,6 +98,53 @@ These initial values are approved for implementation and playtesting. Final bala
 | Inti | Circle of Light | 100 cumulative damage and a slow | 11 s |
 | Inti | Fury of the Sun | 270 damage | 42 s |
 
+## Provisional abilities for local practice
+
+These 36 specials are adjustable playtest proposals for the [local arena](decisions/2026-12-16-arena-practice.md). The competitive MVP roster stays at four. The [Inspector settings](../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) also control the durations, target shapes and creature balance. Class stats above determine each basic attack. Neith fires an arrow at the Assassin range.
+
+Ground targeting reaches 12 m. Circles use a 3 m radius, or 5 m for an Ultimate. A dash advances up to 6 m through open terrain. A trap waits up to 6 seconds. Group effects help nearby allies during preparation and always allow the caster to benefit in range. After minute 5 they can help only the caster.
+
+For the four MVP kits, try a single extra jump within 3 m on Chain Lightning, 1.5 seconds of blindness on Blinding Flash and a 5-second Sacred Mirror. Circle of Light deals four equal ticks 0.5 seconds apart and slows by 25% for 2 seconds. These delivery details are provisional. The values in the MVP table remain unchanged.
+
+| Champion | Special | Target | Effect | Cooldown |
+| --- | --- | --- | --- | ---: |
+| Poseidon | Sea Barrier | Self | 155 shield HP for 4 s | 10 s |
+| Poseidon | Impact Wave | Area | 104 damage, 28% slower movement for 2 s | 9 s |
+| Poseidon | Wrath of the Ocean | Area | 214 damage, root for 1.15 s | 39 s |
+| Ares | Martial Charge | Dash | 112 damage | 8 s |
+| Ares | Devastating Strike | Around caster | 158 damage | 11 s |
+| Ares | Spartan Fury | Around caster | 247 damage, 24% faster movement for 4 s | 39 s |
+| Athena | Aegis Shield | Ally or self | 150 shield HP for 5 s | 10 s |
+| Athena | Tactical Inspiration | Group area | 95 healing, 19% faster movement for 4 s | 12 s |
+| Athena | Protection of Olympus | Group area | 132 healing, 142 shield HP for 5 s | 43 s |
+| Horus | Protective Wings | Self | 132 shield HP for 4 s, 15% less damage taken for 4 s | 10 s |
+| Horus | Falcon’s Descent | Area | 116 damage, root for 0.68 s | 10 s |
+| Horus | Guardian of the Sky | Group area | 198 damage, 146 shield HP for 4 s | 42 s |
+| Neith | Trap of Destiny | Trap | 112 damage, root for 1.35 s | 9 s |
+| Neith | Precision Shot | Projectile | 165 damage | 10 s |
+| Neith | Threads of Fate | Area | 224 damage, root for 1.55 s | 41 s |
+| Anubis | Seal of the Underworld | Area | 95 damage, root for 0.88 s | 8 s |
+| Anubis | Spirit Drain | Projectile | 126 damage, heal for 85% of HP removed | 10 s |
+| Anubis | Judgment of Souls | Group area | 186 damage, 155 healing | 42 s |
+| Tsukuyomi | Night Mirage | Area | 111 damage, blind for 1.2 s | 7 s |
+| Tsukuyomi | Lunar Eclipse | Area | 132 damage, 24% slower movement for 2.2 s | 11 s |
+| Tsukuyomi | Eternal Night | Area | 247 damage, blind for 2 s | 44 s |
+| Raijin | Resonant Drum | Around caster | 98 damage, 27% slower movement for 2 s | 7 s |
+| Raijin | Electric Armor | Self | 177 shield HP for 5 s | 12 s |
+| Raijin | Storm of the Heavens | Area | 222 damage in 3 ticks every 0.5 s | 42 s |
+| Susanoo | Storm Step | Dash | 93 damage, 21% faster movement for 2.5 s | 7 s |
+| Susanoo | Cyclonic Slash | Around caster | 144 damage | 9 s |
+| Susanoo | Divine Tempest | Area | 251 damage, 24% slower movement for 2.7 s | 41 s |
+| Viracocha | Ancestral Wall | Self | 188 shield HP for 5 s | 12 s |
+| Viracocha | Primordial Impact | Area | 101 damage, root for 1 s | 9 s |
+| Viracocha | Genesis of the World | Area | 208 damage, 112 self-healing | 44 s |
+| Supay | Shadow Step | Dash | 104 damage | 7 s |
+| Supay | Mark of the Underworld | Area | 95 damage, 15% more damage taken for 4 s | 10 s |
+| Supay | Descent into Ukhu Pacha | Area | 257 damage, heal for 36% of HP removed | 43 s |
+| Pachamama | Ancestral Roots | Area | 83 damage, root for 1.22 s | 8 s |
+| Pachamama | Blessing of the Earth | Group area | 126 healing, 12% less damage taken for 4 s | 11 s |
+| Pachamama | Rebirth of Nature | Group area | 242 healing, 85 shield HP for 4 s | 46 s |
+
 ## Hitboxes and range
 
 | Ability type | Initial parameter |
