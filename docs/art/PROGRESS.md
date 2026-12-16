@@ -28,6 +28,7 @@ External operations planned for this pass include reading Unity documentation an
 - Implemented the [plain terrain, XP and clock rules](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeRules.cs) and tuning container. [45 cases](../../art/evidence/Practice/Rules.txt) passed in Unity against the actual map. Combat integration and event rendering checks follow.
 - Nine original [creatures](../../art/blender/scripts/creatures.py) and [49 Unity playback checks](../../art/evidence/Practice/Guardians.csv) completed. Revised the cyclops after [comparison renders](../../art/renders/Practice/Guardians/) to separate its shape from the oni. Final range 1,558–2,024 triangles for minor creatures and 8,264–10,040 for bosses.
 - Unity generated the [practice defaults](../../art/evidence/Practice/Tuning.json) with all 64 names cross-checked against the glossary. Added the [36 provisional local specials](../04-pantheons-and-champions.md#provisional-abilities-for-local-practice).
+- Ran [128 casts](../../art/evidence/Practice/Combat.csv) and [167 roster, damage and encounter checks](../../art/evidence/Practice/Combat.txt). All passed in isolated states. [11 rivals](../../art/evidence/Practice/Roam11.csv) and [three rivals](../../art/evidence/Practice/Roam3.csv) explored and contested bosses on the scene NavMesh. Several entered late preparation at 1 HP. Keep the approved floor and flag for playtesting.
 
 ## Verification snapshot · December 16
 
@@ -1646,3 +1647,6 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Sphinx · Special frame | Captured | [Sphinx_Special.png](../../art/renders/Practice/Guardians/Sphinx_Special.png) |
 | Practice · Guardians | 49 clips played | [Guardians.csv](../../art/evidence/Practice/Guardians.csv) |
 | Practice · Tuning | 16 kits, three camp profiles, climate and progression | [DE_Practice.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) |
+| Practice · Roam11 | 11 of 11 roamed, 17 clears, 84 boss hits, 4 boss kills, 3 contested, 188 PvP hits including 3 on player. 1.80 s CPU | [Roam11.csv](../../art/evidence/Practice/Roam11.csv) |
+| Practice · Roam3 | 3 of 3 roamed, 9 clears, 48 boss hits, 2 boss kills, 1 contested, 62 PvP hits including 3 on player. 0.78 s CPU | [Roam3.csv](../../art/evidence/Practice/Roam3.csv) |
+| Practice · Combat | 128 actions, 167 checks, 0 failures | [Combat.txt](../../art/evidence/Practice/Combat.txt) |

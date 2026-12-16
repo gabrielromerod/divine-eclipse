@@ -1,0 +1,167 @@
+pass | Zeus balanced roster · 3
+pass | Zeus preparation allies · 3
+pass | Zeus combat rivals · 3
+pass | Poseidon balanced roster · 3
+pass | Poseidon preparation allies · 3
+pass | Poseidon combat rivals · 3
+pass | Ares balanced roster · 3
+pass | Ares preparation allies · 3
+pass | Ares combat rivals · 3
+pass | Athena balanced roster · 3
+pass | Athena preparation allies · 3
+pass | Athena combat rivals · 3
+pass | Ra balanced roster · 3
+pass | Ra preparation allies · 3
+pass | Ra combat rivals · 3
+pass | Horus balanced roster · 3
+pass | Horus preparation allies · 3
+pass | Horus combat rivals · 3
+pass | Neith balanced roster · 3
+pass | Neith preparation allies · 3
+pass | Neith combat rivals · 3
+pass | Anubis balanced roster · 3
+pass | Anubis preparation allies · 3
+pass | Anubis combat rivals · 3
+pass | Tsukuyomi balanced roster · 3
+pass | Tsukuyomi preparation allies · 3
+pass | Tsukuyomi combat rivals · 3
+pass | Raijin balanced roster · 3
+pass | Raijin preparation allies · 3
+pass | Raijin combat rivals · 3
+pass | Susanoo balanced roster · 3
+pass | Susanoo preparation allies · 3
+pass | Susanoo combat rivals · 3
+pass | Amaterasu balanced roster · 3
+pass | Amaterasu preparation allies · 3
+pass | Amaterasu combat rivals · 3
+pass | Inti balanced roster · 3
+pass | Inti preparation allies · 3
+pass | Inti combat rivals · 3
+pass | Viracocha balanced roster · 3
+pass | Viracocha preparation allies · 3
+pass | Viracocha combat rivals · 3
+pass | Supay balanced roster · 3
+pass | Supay preparation allies · 3
+pass | Supay combat rivals · 3
+pass | Pachamama balanced roster · 3
+pass | Pachamama preparation allies · 3
+pass | Pachamama combat rivals · 3
+pass | Zeus balanced roster · 11
+pass | Zeus preparation allies · 11
+pass | Zeus combat rivals · 11
+pass | Poseidon balanced roster · 11
+pass | Poseidon preparation allies · 11
+pass | Poseidon combat rivals · 11
+pass | Ares balanced roster · 11
+pass | Ares preparation allies · 11
+pass | Ares combat rivals · 11
+pass | Athena balanced roster · 11
+pass | Athena preparation allies · 11
+pass | Athena combat rivals · 11
+pass | Ra balanced roster · 11
+pass | Ra preparation allies · 11
+pass | Ra combat rivals · 11
+pass | Horus balanced roster · 11
+pass | Horus preparation allies · 11
+pass | Horus combat rivals · 11
+pass | Neith balanced roster · 11
+pass | Neith preparation allies · 11
+pass | Neith combat rivals · 11
+pass | Anubis balanced roster · 11
+pass | Anubis preparation allies · 11
+pass | Anubis combat rivals · 11
+pass | Tsukuyomi balanced roster · 11
+pass | Tsukuyomi preparation allies · 11
+pass | Tsukuyomi combat rivals · 11
+pass | Raijin balanced roster · 11
+pass | Raijin preparation allies · 11
+pass | Raijin combat rivals · 11
+pass | Susanoo balanced roster · 11
+pass | Susanoo preparation allies · 11
+pass | Susanoo combat rivals · 11
+pass | Amaterasu balanced roster · 11
+pass | Amaterasu preparation allies · 11
+pass | Amaterasu combat rivals · 11
+pass | Inti balanced roster · 11
+pass | Inti preparation allies · 11
+pass | Inti combat rivals · 11
+pass | Viracocha balanced roster · 11
+pass | Viracocha preparation allies · 11
+pass | Viracocha combat rivals · 11
+pass | Supay balanced roster · 11
+pass | Supay preparation allies · 11
+pass | Supay combat rivals · 11
+pass | Pachamama balanced roster · 11
+pass | Pachamama preparation allies · 11
+pass | Pachamama combat rivals · 11
+pass | Nonlethal preparation PvP · 3
+pass | Projectile in flight before skip · 3
+pass | Skip preserves positions HP and cooldowns · 3
+pass | Lethal after skip · 3
+pass | No second elimination or respawn · 3
+pass | Slow and floor during damage over time · 3
+pass | Delayed ticks use impact phase and award once · 3
+pass | Solar Blessing targets self or allied champion · 3
+pass | Sacred Mirror targets self or ally · 3
+pass | Nonlethal preparation PvP · 11
+pass | Projectile in flight before skip · 11
+pass | Skip preserves positions HP and cooldowns · 11
+pass | Lethal after skip · 11
+pass | No second elimination or respawn · 11
+pass | Slow and floor during damage over time · 11
+pass | Delayed ticks use impact phase and award once · 11
+pass | Solar Blessing targets self or allied champion · 11
+pass | Sacred Mirror targets self or ally · 11
+pass | Minor 0 · XP only for killer
+pass | Minor 0 · never respawns, blessing expires
+pass | Minor 1 · XP only for killer
+pass | Minor 1 · never respawns, blessing expires
+pass | Minor 2 · XP only for killer
+pass | Minor 2 · never respawns, blessing expires
+pass | Minor 3 · XP only for killer
+pass | Minor 3 · never respawns, blessing expires
+pass | Buff 0 · XP only for killer
+pass | Buff 0 · cooldown reduction
+pass | Buff 0 · preserved across skip
+pass | Buff 0 · buff expires before camp returns
+pass | Buff 0 · still absent before 90 s
+pass | Buff 0 · respawn exactly at 90 s
+pass | Buff 0 · refresh without repeat XP
+pass | Buff 1 · XP only for killer
+pass | Buff 1 · cooldown reduction
+pass | Buff 1 · preserved across skip
+pass | Buff 1 · buff expires before camp returns
+pass | Buff 1 · still absent before 90 s
+pass | Buff 1 · respawn exactly at 90 s
+pass | Buff 1 · refresh without repeat XP
+pass | Buff 2 · XP only for killer
+pass | Buff 2 · cooldown reduction
+pass | Buff 2 · preserved across skip
+pass | Buff 2 · buff expires before camp returns
+pass | Buff 2 · still absent before 90 s
+pass | Buff 2 · respawn exactly at 90 s
+pass | Buff 2 · refresh without repeat XP
+pass | Buff 3 · XP only for killer
+pass | Buff 3 · cooldown reduction
+pass | Buff 3 · preserved across skip
+pass | Buff 3 · buff expires before camp returns
+pass | Buff 3 · still absent before 90 s
+pass | Buff 3 · respawn exactly at 90 s
+pass | Buff 3 · refresh without repeat XP
+pass | Boss 0 · XP only for killer
+pass | Boss 0 · strength, healing, vitality or resistance and sharing
+pass | Boss 0 · 90 s from impact
+pass | Boss 0 · never respawns, blessing expires
+pass | Boss 1 · XP only for killer
+pass | Boss 1 · strength, healing, vitality or resistance and sharing
+pass | Boss 1 · 90 s from impact
+pass | Boss 1 · never respawns, blessing expires
+pass | Boss 2 · XP only for killer
+pass | Boss 2 · strength, healing, vitality or resistance and sharing
+pass | Boss 2 · 90 s from impact
+pass | Boss 2 · never respawns, blessing expires
+pass | Boss 3 · XP only for killer
+pass | Boss 3 · strength, healing, vitality or resistance and sharing
+pass | Boss 3 · 90 s from impact
+pass | Boss 3 · never respawns, blessing expires
+pass | Contested Amaru · nearer late projectile arrives first

@@ -1,0 +1,129 @@
+rivals,champion,slot,action,accepted,releases,hpLost,hpGained,shield,lockedOnCooldown,result
+3,Zeus,0,Divine Spark,True,1,82.50,0.00,0.00,True,pass
+3,Zeus,1,Chain Lightning,True,1,132.00,0.00,0.00,True,pass
+3,Zeus,2,Electric Field,True,1,99.00,0.00,0.00,True,pass
+3,Zeus,3,Fury of Olympus,True,1,286.00,0.00,0.00,True,pass
+3,Poseidon,0,Trident Strike,True,1,66.00,0.00,0.00,True,pass
+3,Poseidon,1,Sea Barrier,True,1,0.00,0.00,155.00,True,pass
+3,Poseidon,2,Impact Wave,True,1,114.40,0.00,0.00,True,pass
+3,Poseidon,3,Wrath of the Ocean,True,1,235.40,0.00,0.00,True,pass
+3,Ares,0,War Slash,True,1,93.50,0.00,0.00,True,pass
+3,Ares,1,Martial Charge,True,1,123.20,0.00,0.00,True,pass
+3,Ares,2,Devastating Strike,True,1,173.80,0.00,0.00,True,pass
+3,Ares,3,Spartan Fury,True,1,271.70,0.00,0.00,True,pass
+3,Athena,0,Spear of Wisdom,True,1,60.50,0.00,0.00,True,pass
+3,Athena,1,Aegis Shield,True,1,0.00,0.00,150.00,True,pass
+3,Athena,2,Tactical Inspiration,True,1,0.00,104.50,0.00,True,pass
+3,Athena,3,Protection of Olympus,True,1,0.00,145.20,142.00,True,pass
+3,Ra,0,Solar Ray,True,1,82.50,0.00,0.00,True,pass
+3,Ra,1,Solar Sphere,True,1,165.00,0.00,0.00,True,pass
+3,Ra,2,Blinding Flash,True,1,66.00,0.00,0.00,True,pass
+3,Ra,3,Crown of the Sun,True,1,308.00,0.00,0.00,True,pass
+3,Horus,0,Celestial Strike,True,1,66.00,0.00,0.00,True,pass
+3,Horus,1,Protective Wings,True,1,0.00,0.00,132.00,True,pass
+3,Horus,2,Falcon’s Descent,True,1,127.60,0.00,0.00,True,pass
+3,Horus,3,Guardian of the Sky,True,1,217.80,0.00,146.00,True,pass
+3,Neith,0,Divine Arrow,True,1,93.50,0.00,0.00,True,pass
+3,Neith,1,Trap of Destiny,True,1,123.20,0.00,0.00,True,pass
+3,Neith,2,Precision Shot,True,1,181.50,0.00,0.00,True,pass
+3,Neith,3,Threads of Fate,True,1,246.40,0.00,0.00,True,pass
+3,Anubis,0,Funerary Projectile,True,1,60.50,0.00,0.00,True,pass
+3,Anubis,1,Seal of the Underworld,True,1,104.50,0.00,0.00,True,pass
+3,Anubis,2,Spirit Drain,True,1,138.60,129.59,0.00,True,pass
+3,Anubis,3,Judgment of Souls,True,1,204.60,170.50,0.00,True,pass
+3,Tsukuyomi,0,Lunar Fragment,True,1,82.50,0.00,0.00,True,pass
+3,Tsukuyomi,1,Night Mirage,True,1,122.10,0.00,0.00,True,pass
+3,Tsukuyomi,2,Lunar Eclipse,True,1,145.20,0.00,0.00,True,pass
+3,Tsukuyomi,3,Eternal Night,True,1,271.70,0.00,0.00,True,pass
+3,Raijin,0,Thunderous Strike,True,1,66.00,0.00,0.00,True,pass
+3,Raijin,1,Resonant Drum,True,1,107.80,0.00,0.00,True,pass
+3,Raijin,2,Electric Armor,True,1,0.00,0.00,177.00,True,pass
+3,Raijin,3,Storm of the Heavens,True,1,244.20,0.00,0.00,True,pass
+3,Susanoo,0,Wind Slash,True,1,93.50,0.00,0.00,True,pass
+3,Susanoo,1,Storm Step,True,1,102.30,0.00,0.00,True,pass
+3,Susanoo,2,Cyclonic Slash,True,1,158.40,0.00,0.00,True,pass
+3,Susanoo,3,Divine Tempest,True,1,276.10,0.00,0.00,True,pass
+3,Amaterasu,0,Radiant Light,True,1,60.50,0.00,0.00,True,pass
+3,Amaterasu,1,Solar Blessing,True,1,0.00,154.00,0.00,True,pass
+3,Amaterasu,2,Sacred Mirror,True,1,0.00,0.00,160.00,True,pass
+3,Amaterasu,3,Celestial Dawn,True,1,198.00,198.00,0.00,True,pass
+3,Inti,0,Flame of the Intihuatana,True,1,82.50,0.00,0.00,True,pass
+3,Inti,1,Solar Explosion,True,1,143.00,0.00,0.00,True,pass
+3,Inti,2,Circle of Light,True,1,110.00,0.00,0.00,True,pass
+3,Inti,3,Fury of the Sun,True,1,297.00,0.00,0.00,True,pass
+3,Viracocha,0,Scepter of Creation,True,1,66.00,0.00,0.00,True,pass
+3,Viracocha,1,Ancestral Wall,True,1,0.00,0.00,188.00,True,pass
+3,Viracocha,2,Primordial Impact,True,1,111.10,0.00,0.00,True,pass
+3,Viracocha,3,Genesis of the World,True,1,228.80,123.20,0.00,True,pass
+3,Supay,0,Claw of Ukhu Pacha,True,1,93.50,0.00,0.00,True,pass
+3,Supay,1,Shadow Step,True,1,114.40,0.00,0.00,True,pass
+3,Supay,2,Mark of the Underworld,True,1,104.50,0.00,0.00,True,pass
+3,Supay,3,Descent into Ukhu Pacha,True,1,282.70,111.95,0.00,True,pass
+3,Pachamama,0,Earth Fragment,True,1,60.50,0.00,0.00,True,pass
+3,Pachamama,1,Ancestral Roots,True,1,91.30,0.00,0.00,True,pass
+3,Pachamama,2,Blessing of the Earth,True,1,0.00,138.60,0.00,True,pass
+3,Pachamama,3,Rebirth of Nature,True,1,0.00,266.20,85.00,True,pass
+11,Zeus,0,Divine Spark,True,1,82.50,0.00,0.00,True,pass
+11,Zeus,1,Chain Lightning,True,1,132.00,0.00,0.00,True,pass
+11,Zeus,2,Electric Field,True,1,99.00,0.00,0.00,True,pass
+11,Zeus,3,Fury of Olympus,True,1,286.00,0.00,0.00,True,pass
+11,Poseidon,0,Trident Strike,True,1,66.00,0.00,0.00,True,pass
+11,Poseidon,1,Sea Barrier,True,1,0.00,0.00,155.00,True,pass
+11,Poseidon,2,Impact Wave,True,1,114.40,0.00,0.00,True,pass
+11,Poseidon,3,Wrath of the Ocean,True,1,235.40,0.00,0.00,True,pass
+11,Ares,0,War Slash,True,1,93.50,0.00,0.00,True,pass
+11,Ares,1,Martial Charge,True,1,123.20,0.00,0.00,True,pass
+11,Ares,2,Devastating Strike,True,1,173.80,0.00,0.00,True,pass
+11,Ares,3,Spartan Fury,True,1,271.70,0.00,0.00,True,pass
+11,Athena,0,Spear of Wisdom,True,1,60.50,0.00,0.00,True,pass
+11,Athena,1,Aegis Shield,True,1,0.00,0.00,150.00,True,pass
+11,Athena,2,Tactical Inspiration,True,1,0.00,104.50,0.00,True,pass
+11,Athena,3,Protection of Olympus,True,1,0.00,145.20,142.00,True,pass
+11,Ra,0,Solar Ray,True,1,82.50,0.00,0.00,True,pass
+11,Ra,1,Solar Sphere,True,1,165.00,0.00,0.00,True,pass
+11,Ra,2,Blinding Flash,True,1,66.00,0.00,0.00,True,pass
+11,Ra,3,Crown of the Sun,True,1,308.00,0.00,0.00,True,pass
+11,Horus,0,Celestial Strike,True,1,66.00,0.00,0.00,True,pass
+11,Horus,1,Protective Wings,True,1,0.00,0.00,132.00,True,pass
+11,Horus,2,Falcon’s Descent,True,1,127.60,0.00,0.00,True,pass
+11,Horus,3,Guardian of the Sky,True,1,217.80,0.00,146.00,True,pass
+11,Neith,0,Divine Arrow,True,1,93.50,0.00,0.00,True,pass
+11,Neith,1,Trap of Destiny,True,1,123.20,0.00,0.00,True,pass
+11,Neith,2,Precision Shot,True,1,181.50,0.00,0.00,True,pass
+11,Neith,3,Threads of Fate,True,1,246.40,0.00,0.00,True,pass
+11,Anubis,0,Funerary Projectile,True,1,60.50,0.00,0.00,True,pass
+11,Anubis,1,Seal of the Underworld,True,1,104.50,0.00,0.00,True,pass
+11,Anubis,2,Spirit Drain,True,1,138.60,129.59,0.00,True,pass
+11,Anubis,3,Judgment of Souls,True,1,204.60,170.50,0.00,True,pass
+11,Tsukuyomi,0,Lunar Fragment,True,1,82.50,0.00,0.00,True,pass
+11,Tsukuyomi,1,Night Mirage,True,1,122.10,0.00,0.00,True,pass
+11,Tsukuyomi,2,Lunar Eclipse,True,1,145.20,0.00,0.00,True,pass
+11,Tsukuyomi,3,Eternal Night,True,1,271.70,0.00,0.00,True,pass
+11,Raijin,0,Thunderous Strike,True,1,66.00,0.00,0.00,True,pass
+11,Raijin,1,Resonant Drum,True,1,107.80,0.00,0.00,True,pass
+11,Raijin,2,Electric Armor,True,1,0.00,0.00,177.00,True,pass
+11,Raijin,3,Storm of the Heavens,True,1,244.20,0.00,0.00,True,pass
+11,Susanoo,0,Wind Slash,True,1,93.50,0.00,0.00,True,pass
+11,Susanoo,1,Storm Step,True,1,102.30,0.00,0.00,True,pass
+11,Susanoo,2,Cyclonic Slash,True,1,158.40,0.00,0.00,True,pass
+11,Susanoo,3,Divine Tempest,True,1,276.10,0.00,0.00,True,pass
+11,Amaterasu,0,Radiant Light,True,1,60.50,0.00,0.00,True,pass
+11,Amaterasu,1,Solar Blessing,True,1,0.00,154.00,0.00,True,pass
+11,Amaterasu,2,Sacred Mirror,True,1,0.00,0.00,160.00,True,pass
+11,Amaterasu,3,Celestial Dawn,True,1,198.00,198.00,0.00,True,pass
+11,Inti,0,Flame of the Intihuatana,True,1,82.50,0.00,0.00,True,pass
+11,Inti,1,Solar Explosion,True,1,143.00,0.00,0.00,True,pass
+11,Inti,2,Circle of Light,True,1,110.00,0.00,0.00,True,pass
+11,Inti,3,Fury of the Sun,True,1,297.00,0.00,0.00,True,pass
+11,Viracocha,0,Scepter of Creation,True,1,66.00,0.00,0.00,True,pass
+11,Viracocha,1,Ancestral Wall,True,1,0.00,0.00,188.00,True,pass
+11,Viracocha,2,Primordial Impact,True,1,111.10,0.00,0.00,True,pass
+11,Viracocha,3,Genesis of the World,True,1,228.80,123.20,0.00,True,pass
+11,Supay,0,Claw of Ukhu Pacha,True,1,93.50,0.00,0.00,True,pass
+11,Supay,1,Shadow Step,True,1,114.40,0.00,0.00,True,pass
+11,Supay,2,Mark of the Underworld,True,1,104.50,0.00,0.00,True,pass
+11,Supay,3,Descent into Ukhu Pacha,True,1,282.70,111.95,0.00,True,pass
+11,Pachamama,0,Earth Fragment,True,1,60.50,0.00,0.00,True,pass
+11,Pachamama,1,Ancestral Roots,True,1,91.30,0.00,0.00,True,pass
+11,Pachamama,2,Blessing of the Earth,True,1,0.00,138.60,0.00,True,pass
+11,Pachamama,3,Rebirth of Nature,True,1,0.00,266.20,85.00,True,pass
