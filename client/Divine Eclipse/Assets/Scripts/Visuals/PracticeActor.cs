@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using DivineEclipse.Arena;
+using UnityEngine.Rendering;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Object=UnityEngine.Object;
@@ -41,9 +43,32 @@ namespace DivineEclipse.Visuals
             if(unit.Hero||unit.Kind==Camp.Boss)actions[3]=State(unit.Hero?"Ultimate":"Special");
             float top=0;
             foreach(var r in model.GetComponentsInChildren<SkinnedMeshRenderer>())
+            {
                 top=Mathf.Max(top,r.bounds.max.y-model.transform.position.y);
+                if(unit.Id==0 && catalog.silhouette)AddSilhouette(r,catalog.silhouette);
+            }
             height=unit.Hero?2.65f:Mathf.Clamp(top+.25f,1.45f,4.75f);
             model.SetActive(false);
+        }
+        // Reuse the local player's bones and mesh. No second Animator, hidden-target
+        // rendering, or changes to the original model or character materials.
+        static void AddSilhouette(SkinnedMeshRenderer source,Material material)
+        {
+            var obj=new GameObject("Local silhouette");
+            obj.transform.SetParent(source.transform,false);
+            var copy=obj.AddComponent<SkinnedMeshRenderer>();
+            copy.sharedMesh=source.sharedMesh;
+            copy.bones=source.bones;
+            copy.rootBone=source.rootBone;
+            copy.localBounds=source.localBounds;
+            copy.shadowCastingMode=ShadowCastingMode.Off;
+            copy.receiveShadows=false;
+            copy.reflectionProbeUsage=ReflectionProbeUsage.Off;
+            copy.lightProbeUsage=LightProbeUsage.Off;
+            copy.motionVectorGenerationMode=MotionVectorGenerationMode.ForceNoMotion;
+            var materials=new Material[copy.sharedMesh.subMeshCount];
+            for(int i=0;i<materials.Length;i++)materials[i]=material;
+            copy.sharedMaterials=materials;
         }
         void Animate(int state,float blend=.075f,bool again=false)
         {
@@ -104,7 +129,7 @@ namespace DivineEclipse.Visuals
             plate.Add(caption);plate.Add(bar);parent.Add(plate);
             lastSide=lastLevel=lastHp=-1;
         }
-        public void DrawTag(PracticeSession game,Camera cam,VisualElement parent)
+        public void DrawTag(PracticeSession game,Camera cam,VisualElement parent,List<Rect> placed)
         {
             if(unit==game.Player||parent?.panel==null)return;
             if(!Visible || !seen || !unit.Alive)
@@ -119,7 +144,39 @@ namespace DivineEclipse.Visuals
             bool onScreen=p.x>=42 && p.x<parent.contentRect.width-42 && p.y>24 && p.y<parent.contentRect.height-18;
             plate.style.display=onScreen?DisplayStyle.Flex:DisplayStyle.None;
             if(!onScreen)return;
-            plate.style.translate=new Translate(p.x-42,p.y-22);
+            // Try the closest free row first. Beside the HUD use the nearest side of
+            // the group. Never paint over a control, another plate or a combat warning.
+            Rect slot=default;
+            bool Available(float x,float y)
+            {
+                slot=new Rect(x-42,y-22,86,24);
+                if(slot.y<0 || slot.x<0 || slot.xMax>parent.contentRect.width ||
+                   slot.yMax>parent.contentRect.height)return false;
+                for(int j=0;j<placed.Count;j++)if(placed[j].Overlaps(slot))return false;
+                return true;
+            }
+            bool found=false;
+            for(int row=0;row<4 && !found;row++)
+            {
+                float y=p.y-row*24;
+                found=Available(p.x,y);
+                if(found)break;
+                float left=p.x,right=p.x;
+                // Slide to the nearest available edge of an occupied interval.
+                for(int k=0;k<placed.Count;k++)
+                {
+                    var area=placed[k];
+                    if(area.y>=y+2 || area.yMax<=y-22)continue;
+                    if(left>area.x-44 && left<area.xMax+42){left=area.x-45;k=-1;}
+                    if(right>area.x-44 && right<area.xMax+42){right=area.xMax+43;k=-1;}
+                }
+                bool Left()=>p.x-left<=104 && Available(left,y);
+                bool Right()=>right-p.x<=104 && Available(right,y);
+                found=p.x-left<right-p.x?Left()||Right():Right()||Left();
+            }
+            if(!found){plate.style.display=DisplayStyle.None;return;}
+            placed.Add(slot);
+            plate.style.translate=new Translate(slot.x,slot.y);
             int side=game.Ally(game.Player,unit)?1:unit.Kind==Camp.Boss?2:unit.Kind==Camp.Buff?3:0;
             if(side!=lastSide || returning!=unit.returning || lastLevel!=unit.Xp.Level)
             {

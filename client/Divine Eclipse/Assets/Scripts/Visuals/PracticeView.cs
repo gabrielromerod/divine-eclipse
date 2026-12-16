@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using DivineEclipse.Arena;
 using DivineEclipse.Arena.UI;
 using UnityEngine;
@@ -13,6 +14,7 @@ namespace DivineEclipse.Visuals
         public ArenaWorld world;
         public PracticeHud hud;
         public Camera lens;
+        public Renderer templeRoof;
         public EnvironmentalEventVisual[] weather;
         public EclipseRingVisual boundary;
         public CaptureAreaVisual[] objectives;
@@ -22,6 +24,7 @@ namespace DivineEclipse.Visuals
 
         readonly Weather[] shown=new Weather[4];
         readonly string[] blessings={"Strength","Healing","Vitality","Resistance"};
+        readonly List<Rect> tagPositions=new List<Rect>(40);
         PracticeActor[] actors;
         PracticeMarks marks;
         Transform stage,focus;
@@ -64,6 +67,7 @@ namespace DivineEclipse.Visuals
             aimKey=selectedSlot=-1;
             mouseBasic=attackTap=ended=Paused=false;
             accrued=nextHud=0;zoom=9.2f;
+            if(templeRoof)templeRoof.forceRenderingOff=false;
             boundary.Hide();
             for(int i=0;i<weather.Length;i++){weather[i].Stop();shown[i]=Weather.Quiet;}
             foreach(var v in objectives){v.SetOwner(-1);v.ResetProgress();}
@@ -257,7 +261,29 @@ namespace DivineEclipse.Visuals
             lens.orthographicSize=zoom;
             lens.transform.SetPositionAndRotation(at-View*Vector3.forward*Distance,View);
             if(focus)focus.position=at;
-            foreach(var actor in actors)actor.DrawTag(Session,lens,hud.Tags);
+            // The Greek peristyle is open. Show its interior during a walk underneath.
+            if(templeRoof)
+            {
+                var b=templeRoof.bounds;
+                var edge=templeRoof.forceRenderingOff?.42f:0f;
+                templeRoof.forceRenderingOff=Mathf.Abs(at.x-b.center.x)<b.extents.x+edge
+                    && Mathf.Abs(at.z-b.center.z)<b.extents.z+edge;
+            }
+            var tags=hud.Tags;
+            if(tags?.parent!=null)
+            {
+                tagPositions.Clear();
+                var widgets=tags.parent;
+                for(int i=0;i<widgets.childCount;i++)
+                {
+                    var panel=widgets[i];
+                    if(panel==tags || panel.resolvedStyle.display==DisplayStyle.None)continue;
+                    var area=tags.WorldToLocal(panel.worldBound);
+                    if(panel.name=="hotbar")area.yMin-=15;
+                    tagPositions.Add(area);
+                }
+                foreach(var actor in actors)actor.DrawTag(Session,lens,tags,tagPositions);
+            }
             marks.Draw(Session,selectedSlot,aim,attacking);
             nextHud-=dt;
             if(nextHud<=0){hud.Refresh();nextHud=.08f;}

@@ -29437,6 +29437,7 @@ MonoBehaviour:
   world: {fileID: 1344281069}
   hud: {fileID: 754929437}
   lens: {fileID: 397627933}
+  templeRoof: {fileID: 1728995163}
   weather:
   - {fileID: 131002042}
   - {fileID: 24591155}
@@ -66406,6 +66407,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 1744306571572580967, guid: 644d372f8acdd4999a0fe4e2d52d1106, type: 3}
   m_PrefabInstance: {fileID: 1727181940}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &1728995163 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6757328270765315154, guid: 1839213f3a3ee4fe786f12d0191d54ff, type: 3}
+  m_PrefabInstance: {fileID: 121475510}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1729425685
 PrefabInstance:

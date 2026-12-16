@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 518d6f093d6434173ba3a74715973be8, type: 3}
-  m_Name: DE_PracticeCatalog
+  m_Name: 
   m_EditorClassIdentifier: DivineEclipse.Arena::DivineEclipse.Arena.PracticeCatalog
   settings: {fileID: 11400000, guid: 14419a82c40c443ca8b5096b023b5250, type: 2}
   champions:
@@ -322,3 +322,4 @@ MonoBehaviour:
   - id: Sphinx
     prefab: {fileID: 6406659192280482635, guid: 432f41c01ca594522a16f4ea1e8262d8, type: 3}
   arc: {fileID: 2100000, guid: 78f5ea97336ee42119a6e0121a946090, type: 2}
+  silhouette: {fileID: 2100000, guid: ca0c55e17671f4bec8e55d9c0efa7594, type: 2}

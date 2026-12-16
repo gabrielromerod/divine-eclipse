@@ -24,7 +24,7 @@ namespace DivineEclipse.Arena
         public PracticeSettings settings;
         public ChampionArt[] champions;
         public GuardArt[] creatures;
-        public Material arc;
+        public Material arc,silhouette;
         public ChampionArt Champion(string id)=>Array.Find(champions,c=>c.id==id);
         public GameObject Creature(string id)=>Array.Find(creatures,c=>c.id==id).prefab;
     }

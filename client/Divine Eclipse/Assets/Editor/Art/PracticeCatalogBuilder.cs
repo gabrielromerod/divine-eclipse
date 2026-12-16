@@ -30,8 +30,11 @@ namespace DivineEclipse.Art
                 };
             }).ToArray();
             book.creatures=Wildlife().Select(g=>new GuardArt{id=g.id,prefab=Load<GameObject>(g.PrefabFile)}).ToArray();
-            book.arc=Save(new Material(Load<Shader>("Assets/Scripts/Visuals/DE_Marks.shader")),
+            book.arc=Save(new Material(Load<Shader>("Assets/Scripts/Visuals/DE_Marks.shader")){name="DE_Eclipse_Marks"},
                 EnvironmentRoot+"/Materials/DE_Eclipse_Marks.mat");
+            var echo=Load<Shader>("Assets/Scripts/Visuals/DE_Silhouette.shader");
+            Require(!ShaderUtil.ShaderHasError(echo),"player silhouette shader");
+            book.silhouette=Save(new Material(echo){name="DE_Eclipse_Silhouette"},EnvironmentRoot+"/Materials/DE_Eclipse_Silhouette.mat");
             book=Save(book,CatalogPath);
             AssetDatabase.SaveAssets();
             return book;
