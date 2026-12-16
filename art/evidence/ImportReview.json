@@ -26,6 +26,7 @@
     "clips": 160,
     "releases": 48,
     "missingScripts": 0,
+    "prebaked": 28,
     "instances": [
         {
             "god": "Zeus",

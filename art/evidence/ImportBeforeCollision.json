@@ -1,0 +1,38 @@
+{
+  "commit": "1e77c9f71f472003c5c03179abb3adfbd03eff78",
+  "unity": "6000.7.0f1",
+  "snapshot": [
+    "Assets",
+    "Packages",
+    "ProjectSettings"
+  ],
+  "options": [
+    "-batchmode",
+    "-quit",
+    "-executeMethod",
+    "DivineEclipse.Art.ArtPipeline.ValidateImport"
+  ],
+  "newLibrary": true,
+  "initialRefreshSeconds": 62.687,
+  "distinctProjectPathsInImportLog": 1023,
+  "exitCode": 0,
+  "validationLine": "DIVINE_ECLIPSE_IMPORT_OK 16 valid avatars, 160 played clips, 48 releases, 64 effects, 64 icons, 74 kit modules, Assets/Scenes/SunTrial.unity",
+  "importErrors": 0,
+  "artWarnings": 0,
+  "otherSourceWarnings": [
+    "Assets/PlayerAuthentication/PlayerAuthentication.cs(10,21): warning UAL0010",
+    "Assets/PlayerAuthentication/PlayerAuthentication.cs(12,39): warning UAL0013"
+  ],
+  "otherEditorNotices": [
+    "Shader Hidden/ChartRasterizerHardware is not supported: GPU does not support conservative rasterization",
+    "WARNING: Shader Unsupported: 'Hidden/Universal Render Pipeline/Terrain/Lit (Base Pass)'",
+    "WARNING: Shader Unsupported: 'Universal Render Pipeline/Terrain/Lit'",
+    "WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe'",
+    "Unity reported a licensing token refresh failure and successfully resolved entitlement details."
+  ],
+  "logSHA256": "456a525dba2138c24b5dfa770fde9abdca0dd1eb04e2d81d33f4e0773d439369",
+  "identicalToEditorSHA256": {
+    "ImportReview.json": "289c90b0b335aab0ee130177219b4103d57ad8182d0967c733137348f8bb613a",
+    "NavMeshOpen.json": "672d0feb3eaf5a7f3ea8a05f54afd80eda320fb3141026a7282110ee836998e5"
+  }
+}

@@ -32,10 +32,49 @@ namespace DivineEclipse.Art
         {
             var c=root.AddComponent<BoxCollider>();c.center=ctr;c.size=dims;return c;
         }
+        static bool NeedsTriangleCollision(Module part) => part.role=="Floor" || part.role=="Low";
+
+        // Unity 6000.7 exposes this importer option in the Inspector through its serialized property.
+        // Only modules used by non-convex MeshColliders should carry the baked data.
+        static bool TriangleCollision(ModelImporter importer,bool configure)
+        {
+            using var settings=new SerializedObject(importer);
+            var triangle=settings.FindProperty("m_PreBakeTriangleCollisionMesh");
+            Require(triangle!=null && triangle.propertyType==SerializedPropertyType.Boolean,
+                importer.assetPath+" triangle baking setting");
+            if(configure && !triangle.boolValue)
+            {
+                triangle.boolValue=true;
+                settings.ApplyModifiedPropertiesWithoutUndo();
+            }
+            return triangle.boolValue;
+        }
+
+        public static string PrebakeFloors()
+        {
+            Require(!Application.isPlaying,"edit the arena imports outside Play Mode");
+            int checkedCount=0, changed=0;
+            foreach(var part in Modules().Where(NeedsTriangleCollision))
+            {
+                var importer=(ModelImporter)AssetImporter.GetAtPath(part.File);
+                if(!TriangleCollision(importer,false))
+                {
+                    TriangleCollision(importer,true);
+                    importer.SaveAndReimport();
+                    changed++;
+                }
+                Require(TriangleCollision((ModelImporter)AssetImporter.GetAtPath(part.File),false),part.File);
+                Record(part.id+" · Triangle collision","Pre-baked",part.File+".meta");
+                checkedCount++;
+            }
+            return $"{checkedCount} checked, {changed} changed";
+        }
+
         static void MakeModule(Module part,Material[] mats)
         {
             var imp=(ModelImporter)AssetImporter.GetAtPath(part.File);
             Require(imp!=null,part.File);
+            if(NeedsTriangleCollision(part))TriangleCollision(imp,true);
             imp.importAnimation=false;imp.importCameras=false;imp.importLights=false;
             imp.animationType=ModelImporterAnimationType.None;
             imp.importNormals=ModelImporterNormals.Import;
@@ -59,7 +98,7 @@ namespace DivineEclipse.Art
                 ren.lightProbeUsage=LightProbeUsage.Off;
                 ren.reflectionProbeUsage=ReflectionProbeUsage.Off;
                 if(part.role=="Floor"||part.kind=="Way")ren.shadowCastingMode=ShadowCastingMode.Off;
-                if(part.role=="Floor"||part.role=="Low")
+                if(NeedsTriangleCollision(part))
                     mesh.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh.sharedMesh;
                 foreach(var b in part.boxes)Solid(obj,new Vector3(b.x,b.y,b.z),new Vector3(b.w,b.h,b.d));
                 if(part.role=="Ramp")

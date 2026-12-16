@@ -1,0 +1,181 @@
+{
+  "baseline": "1e77c9f71f472003c5c03179abb3adfbd03eff78",
+  "beforeWarning": "Pre-baked collision is disabled on 28 mesh(es) referenced by Mesh Collider components in this build. In future versions of Unity, the build process will no longer automatically pre-bake collision for these meshes; enable pre-baked collision in the Mesh import settings. Use Project Auditor (Window > Analysis > Project Auditor > Upgrade > Game Objects) to find and fix similar issues across the project. Affected meshes:",
+  "fixedImporters": [
+    "DE_Eclipse_Ground",
+    "DE_Eclipse_Sanctuary",
+    "DE_Eclipse_Seat",
+    "DE_Eclipse_Way",
+    "DE_Egyptian_Altar",
+    "DE_Egyptian_CornerL",
+    "DE_Egyptian_CornerR",
+    "DE_Egyptian_Ground",
+    "DE_Egyptian_Sanctuary",
+    "DE_Egyptian_Way",
+    "DE_Greek_Altar",
+    "DE_Greek_CornerL",
+    "DE_Greek_CornerR",
+    "DE_Greek_Ground",
+    "DE_Greek_Sanctuary",
+    "DE_Greek_Way",
+    "DE_Inca_Altar",
+    "DE_Inca_CornerL",
+    "DE_Inca_CornerR",
+    "DE_Inca_Ground",
+    "DE_Inca_Sanctuary",
+    "DE_Inca_Way",
+    "DE_Japanese_Altar",
+    "DE_Japanese_CornerL",
+    "DE_Japanese_CornerR",
+    "DE_Japanese_Ground",
+    "DE_Japanese_Sanctuary",
+    "DE_Japanese_Way"
+  ],
+  "comparison": "Same Editor cameras after collision import. Only files with changed PNG bytes are listed. Values are absolute 8-bit RGB differences. Retain the matched camera set used for the material comparison.",
+  "recaptured": [
+    {
+      "name": "art/renders/Arena/EclipseIsometric.png",
+      "mean": 0.0014652506510416667,
+      "max": 49,
+      "pixelCount": 962
+    },
+    {
+      "name": "art/renders/Arena/EclipseTopDown.png",
+      "mean": 0.027535847479423867,
+      "max": 69,
+      "pixelCount": 8800
+    },
+    {
+      "name": "art/renders/Arena/Egyptian.png",
+      "mean": 0.0001274755658436214,
+      "max": 35,
+      "pixelCount": 51
+    },
+    {
+      "name": "art/renders/Arena/EgyptianIsometric.png",
+      "mean": 0.0001545479302832244,
+      "max": 51,
+      "pixelCount": 94
+    },
+    {
+      "name": "art/renders/Arena/EgyptianTopDown.png",
+      "mean": 0.0016382005479600695,
+      "max": 60,
+      "pixelCount": 461
+    },
+    {
+      "name": "art/renders/Arena/Gameplay.png",
+      "mean": 0.001375707304526749,
+      "max": 55,
+      "pixelCount": 1074
+    },
+    {
+      "name": "art/renders/Arena/Greek.png",
+      "mean": 0.00031330375514403294,
+      "max": 19,
+      "pixelCount": 91
+    },
+    {
+      "name": "art/renders/Arena/GreekIsometric.png",
+      "mean": 6.842320261437908e-05,
+      "max": 16,
+      "pixelCount": 69
+    },
+    {
+      "name": "art/renders/Arena/GreekTopDown.png",
+      "mean": 0.0007687321415653935,
+      "max": 19,
+      "pixelCount": 507
+    },
+    {
+      "name": "art/renders/Arena/Inca.png",
+      "mean": 0.00010914994855967079,
+      "max": 35,
+      "pixelCount": 46
+    },
+    {
+      "name": "art/renders/Arena/IncaIsometric.png",
+      "mean": 0.0003351942628903413,
+      "max": 56,
+      "pixelCount": 156
+    },
+    {
+      "name": "art/renders/Arena/IncaSanctuary.png",
+      "mean": 2.3919753086419752e-05,
+      "max": 15,
+      "pixelCount": 6
+    },
+    {
+      "name": "art/renders/Arena/IncaTopDown.png",
+      "mean": 0.0036786397298177085,
+      "max": 63,
+      "pixelCount": 678
+    },
+    {
+      "name": "art/renders/Arena/Isometric.png",
+      "mean": 0.00012473958333333334,
+      "max": 34,
+      "pixelCount": 214
+    },
+    {
+      "name": "art/renders/Arena/Japanese.png",
+      "mean": 1.5592849794238683e-05,
+      "max": 15,
+      "pixelCount": 15
+    },
+    {
+      "name": "art/renders/Arena/JapaneseIsometric.png",
+      "mean": 0.00012901688453159041,
+      "max": 62,
+      "pixelCount": 130
+    },
+    {
+      "name": "art/renders/Arena/JapaneseTopDown.png",
+      "mean": 0.002964161060474537,
+      "max": 61,
+      "pixelCount": 726
+    },
+    {
+      "name": "art/renders/Arena/TopDown.png",
+      "mean": 0.003570556640625,
+      "max": 112,
+      "pixelCount": 2362
+    },
+    {
+      "name": "art/renders/Roster/InArena/Amaterasu.png",
+      "mean": 0.0026372273763020835,
+      "max": 78,
+      "pixelCount": 72
+    },
+    {
+      "name": "art/renders/Roster/InArena/Ares.png",
+      "mean": 0.001621246337890625,
+      "max": 87,
+      "pixelCount": 30
+    },
+    {
+      "name": "art/renders/Roster/InArena/Ra.png",
+      "mean": 0.0018984476725260417,
+      "max": 58,
+      "pixelCount": 146
+    },
+    {
+      "name": "art/renders/Roster/InArena/Tsukuyomi.png",
+      "mean": 0.0022875467936197915,
+      "max": 98,
+      "pixelCount": 87
+    },
+    {
+      "name": "art/renders/Roster/InArena/Viracocha.png",
+      "mean": 0.00015894571940104166,
+      "max": 13,
+      "pixelCount": 25
+    },
+    {
+      "name": "art/renders/Roster/InArena/Zeus.png",
+      "mean": 0.0026041666666666665,
+      "max": 86,
+      "pixelCount": 58
+    }
+  ]
+}

@@ -32,6 +32,8 @@ The baseline includes unrelated Unity preloaded asset changes and an untracked d
 
 - 2026-12-16 · For the final regression, use the existing training controls in Play Mode. The prototype reads its player preferences, syncs the recorded best and may emit its usual training diagnostics. Finish deliberately behind the existing best and check that the recorded time remains unchanged. Use an ignored project snapshot for the clean batch import. Unity can refresh its license and package cache. Build into a separate ignored directory to preserve the existing app.
 
+- 2026-12-16 · The default Mac build includes SunTrial only. Compile Arena_MVP once with a temporary scene override in a second ignored folder to check its shaders, baked resources and visual scripts in a player. Keep the build list unchanged. After QA, close only the clean batch Editor started for this pass.
+
 ## Checklist
 
 Each entry links to its artifact or validation evidence. Recheck existing files before retrying a failed operation.
@@ -1178,3 +1180,33 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Integration · Arena and training | Validated dependencies | [ImportReview.json](../../art/evidence/ImportReview.json) |
 | Arena · 16 champion comparison | Rendered | [UnityArena.png](../../art/renders/Roster/UnityArena.png) |
 | Integration · SunTrial | Exercised in Play Mode | [TrainingRegression.json](../../art/evidence/TrainingRegression.json) |
+| Integration · Clean batch import | Passed before collision baking | [ImportBeforeCollision.json](../../art/evidence/ImportBeforeCollision.json) |
+| DE_Eclipse_Ground · Triangle collision | Pre-baked | [DE_Eclipse_Ground.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Ground.fbx.meta) |
+| DE_Eclipse_Way · Triangle collision | Pre-baked | [DE_Eclipse_Way.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Way.fbx.meta) |
+| DE_Eclipse_Sanctuary · Triangle collision | Pre-baked | [DE_Eclipse_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Sanctuary.fbx.meta) |
+| DE_Eclipse_Seat · Triangle collision | Pre-baked | [DE_Eclipse_Seat.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Seat.fbx.meta) |
+| DE_Greek_Ground · Triangle collision | Pre-baked | [DE_Greek_Ground.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Ground.fbx.meta) |
+| DE_Greek_Way · Triangle collision | Pre-baked | [DE_Greek_Way.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Way.fbx.meta) |
+| DE_Greek_CornerR · Triangle collision | Pre-baked | [DE_Greek_CornerR.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CornerR.fbx.meta) |
+| DE_Greek_CornerL · Triangle collision | Pre-baked | [DE_Greek_CornerL.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CornerL.fbx.meta) |
+| DE_Greek_Altar · Triangle collision | Pre-baked | [DE_Greek_Altar.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Altar.fbx.meta) |
+| DE_Greek_Sanctuary · Triangle collision | Pre-baked | [DE_Greek_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Sanctuary.fbx.meta) |
+| DE_Japanese_Ground · Triangle collision | Pre-baked | [DE_Japanese_Ground.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Ground.fbx.meta) |
+| DE_Japanese_Way · Triangle collision | Pre-baked | [DE_Japanese_Way.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Way.fbx.meta) |
+| DE_Japanese_CornerR · Triangle collision | Pre-baked | [DE_Japanese_CornerR.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CornerR.fbx.meta) |
+| DE_Japanese_CornerL · Triangle collision | Pre-baked | [DE_Japanese_CornerL.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CornerL.fbx.meta) |
+| DE_Japanese_Altar · Triangle collision | Pre-baked | [DE_Japanese_Altar.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Altar.fbx.meta) |
+| DE_Japanese_Sanctuary · Triangle collision | Pre-baked | [DE_Japanese_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sanctuary.fbx.meta) |
+| DE_Egyptian_Ground · Triangle collision | Pre-baked | [DE_Egyptian_Ground.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Ground.fbx.meta) |
+| DE_Egyptian_Way · Triangle collision | Pre-baked | [DE_Egyptian_Way.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Way.fbx.meta) |
+| DE_Egyptian_CornerR · Triangle collision | Pre-baked | [DE_Egyptian_CornerR.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_CornerR.fbx.meta) |
+| DE_Egyptian_CornerL · Triangle collision | Pre-baked | [DE_Egyptian_CornerL.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_CornerL.fbx.meta) |
+| DE_Egyptian_Altar · Triangle collision | Pre-baked | [DE_Egyptian_Altar.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Altar.fbx.meta) |
+| DE_Egyptian_Sanctuary · Triangle collision | Pre-baked | [DE_Egyptian_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Sanctuary.fbx.meta) |
+| DE_Inca_Ground · Triangle collision | Pre-baked | [DE_Inca_Ground.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ground.fbx.meta) |
+| DE_Inca_Way · Triangle collision | Pre-baked | [DE_Inca_Way.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Way.fbx.meta) |
+| DE_Inca_CornerR · Triangle collision | Pre-baked | [DE_Inca_CornerR.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerR.fbx.meta) |
+| DE_Inca_CornerL · Triangle collision | Pre-baked | [DE_Inca_CornerL.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerL.fbx.meta) |
+| DE_Inca_Altar · Triangle collision | Pre-baked | [DE_Inca_Altar.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Altar.fbx.meta) |
+| DE_Inca_Sanctuary · Triangle collision | Pre-baked | [DE_Inca_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Sanctuary.fbx.meta) |
+| Arena · Player collision | 28 pre-baked floors compared | [CollisionReview.json](../../art/evidence/CollisionReview.json) |
