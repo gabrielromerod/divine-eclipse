@@ -1,0 +1,262 @@
+{
+    "profile": "Mobile",
+    "pieces": 470,
+    "triangles": 180872,
+    "altars": 4,
+    "regionalSanctuaries": 4,
+    "centralSanctuaries": 1,
+    "relics": 1,
+    "accesses": 8,
+    "width": 120.00001525878906,
+    "depth": 120.00001525878906,
+    "champions": [
+        "DE_Amaterasu_Champion",
+        "DE_Inti_Champion",
+        "DE_Ra_Champion",
+        "DE_Zeus_Champion"
+    ],
+    "events": [
+        "Fog",
+        "Fog",
+        "Fog",
+        "Fog",
+        "Landslide",
+        "Landslide",
+        "Lightning",
+        "Lightning",
+        "Lightning",
+        "Lightning",
+        "Ramp",
+        "Ramp",
+        "Ramp",
+        "Ramp",
+        "Sandstorm",
+        "Sandstorm",
+        "Sandstorm",
+        "Sandstorm",
+        "Terrace",
+        "Terrace"
+    ],
+    "open": {
+        "closed": false,
+        "reachable": 39776,
+        "missingFloor": 0,
+        "routes": [
+            {
+                "target": "Greek Gate",
+                "length": 30.0
+            },
+            {
+                "target": "Greek Gate 2",
+                "length": 30.0
+            },
+            {
+                "target": "Greek Altar",
+                "length": 42.0
+            },
+            {
+                "target": "Greek Sanctuary",
+                "length": 60.0
+            },
+            {
+                "target": "Japanese Gate",
+                "length": 30.0
+            },
+            {
+                "target": "Japanese Gate 2",
+                "length": 30.5
+            },
+            {
+                "target": "Japanese Altar",
+                "length": 42.5
+            },
+            {
+                "target": "Japanese Sanctuary",
+                "length": 60.5
+            },
+            {
+                "target": "Inca Gate",
+                "length": 30.0
+            },
+            {
+                "target": "Inca Gate 2",
+                "length": 30.0
+            },
+            {
+                "target": "Inca Altar",
+                "length": 42.5
+            },
+            {
+                "target": "Inca Sanctuary",
+                "length": 60.5
+            },
+            {
+                "target": "Inca Terrace",
+                "length": 48.5
+            },
+            {
+                "target": "Inca Terrace other end",
+                "length": 55.5
+            },
+            {
+                "target": "Inca Terrace 2",
+                "length": 49.0
+            },
+            {
+                "target": "Inca Terrace 2 other end",
+                "length": 56.0
+            },
+            {
+                "target": "Egyptian Gate",
+                "length": 30.5
+            },
+            {
+                "target": "Egyptian Gate 2",
+                "length": 30.5
+            },
+            {
+                "target": "Egyptian Altar",
+                "length": 43.0
+            },
+            {
+                "target": "Egyptian Sanctuary",
+                "length": 61.0
+            },
+            {
+                "target": "Eclipse Sanctuary",
+                "length": 0.0
+            },
+            {
+                "target": "Eclipse Relic",
+                "length": 0.0
+            },
+            {
+                "target": "Eclipse Seat",
+                "length": 5.5
+            },
+            {
+                "target": "Eclipse Seat 2",
+                "length": 5.5
+            },
+            {
+                "target": "Eclipse Seat 3",
+                "length": 6.0
+            },
+            {
+                "target": "Eclipse Seat 4",
+                "length": 6.0
+            }
+        ]
+    },
+    "landslides": {
+        "closed": true,
+        "reachable": 39608,
+        "missingFloor": 0,
+        "routes": [
+            {
+                "target": "Greek Gate",
+                "length": 30.0
+            },
+            {
+                "target": "Greek Gate 2",
+                "length": 30.0
+            },
+            {
+                "target": "Greek Altar",
+                "length": 42.0
+            },
+            {
+                "target": "Greek Sanctuary",
+                "length": 60.0
+            },
+            {
+                "target": "Japanese Gate",
+                "length": 30.0
+            },
+            {
+                "target": "Japanese Gate 2",
+                "length": 30.5
+            },
+            {
+                "target": "Japanese Altar",
+                "length": 42.5
+            },
+            {
+                "target": "Japanese Sanctuary",
+                "length": 60.5
+            },
+            {
+                "target": "Inca Gate",
+                "length": 30.0
+            },
+            {
+                "target": "Inca Gate 2",
+                "length": 30.0
+            },
+            {
+                "target": "Inca Altar",
+                "length": 42.5
+            },
+            {
+                "target": "Inca Sanctuary",
+                "length": 60.5
+            },
+            {
+                "target": "Inca Terrace",
+                "length": 48.5
+            },
+            {
+                "target": "Inca Terrace other end",
+                "length": 55.5
+            },
+            {
+                "target": "Inca Terrace 2",
+                "length": 49.0
+            },
+            {
+                "target": "Inca Terrace 2 other end",
+                "length": 56.0
+            },
+            {
+                "target": "Egyptian Gate",
+                "length": 30.5
+            },
+            {
+                "target": "Egyptian Gate 2",
+                "length": 30.5
+            },
+            {
+                "target": "Egyptian Altar",
+                "length": 43.0
+            },
+            {
+                "target": "Egyptian Sanctuary",
+                "length": 61.0
+            },
+            {
+                "target": "Eclipse Sanctuary",
+                "length": 0.0
+            },
+            {
+                "target": "Eclipse Relic",
+                "length": 0.0
+            },
+            {
+                "target": "Eclipse Seat",
+                "length": 5.5
+            },
+            {
+                "target": "Eclipse Seat 2",
+                "length": 5.5
+            },
+            {
+                "target": "Eclipse Seat 3",
+                "length": 6.0
+            },
+            {
+                "target": "Eclipse Seat 4",
+                "length": 6.0
+            }
+        ]
+    }
+}

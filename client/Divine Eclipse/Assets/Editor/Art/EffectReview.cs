@@ -156,6 +156,7 @@ namespace DivineEclipse.Art
         }
         public static string TestEffects(string only=null)
         {
+            BatchReady();
             using(var review=new Review(false))
             using(var meter=new LayerCounter())
             {

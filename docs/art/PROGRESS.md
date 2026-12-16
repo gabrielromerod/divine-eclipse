@@ -98,7 +98,7 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Inti · Channel | Played in Unity | [Channel.png](../../art/renders/Inti/Motion/Channel.png) |
 | Inti · Portrait | Rendered | [DE_Inti_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Inti_Portrait.png) |
 | Inti · Turntable | Rendered | [Turntable.png](../../art/renders/Inti/Turntable.png) |
-| Arena · Scene | Queued | Pending |
+| Arena · Scene | Measured and traversed | [Arena.json](../../art/evidence/Arena.json) |
 | Zeus · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Zeus/Basic_Warning.png) |
 | Zeus · Basic · Icon | Sprite 256 px | [DE_Icon_Zeus_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_Basic.png) |
 | Zeus · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Zeus/H1_Warning.png) |
@@ -307,3 +307,133 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | DE_Inti_Ultimate_Seal · Material | Generated | [DE_Inti_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Inca/Inti/DE_Inti_Ultimate_Seal.mat) |
 | DE_Inti_Weave | Generated | [DE_Inti_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Materials/DE_Inti_Weave.mat) |
 | DE_Inti_Inlay | Generated | [DE_Inti_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Materials/DE_Inti_Inlay.mat) |
+| DE_Eclipse_Atlas | Generated | [DE_Eclipse_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Atlas.png) |
+| DE_Eclipse_Paving | Generated | [DE_Eclipse_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Paving.png) |
+| DE_Eclipse_Ground · Model | Exported | [DE_Eclipse_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Ground.fbx) |
+| DE_Eclipse_Way · Model | Exported | [DE_Eclipse_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Way.fbx) |
+| DE_Eclipse_Sanctuary · Model | Exported | [DE_Eclipse_Sanctuary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Sanctuary.fbx) |
+| DE_Eclipse_Relic · Model | Exported | [DE_Eclipse_Relic.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Relic.fbx) |
+| DE_Eclipse_Seat · Model | Exported | [DE_Eclipse_Seat.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Seat.fbx) |
+| DE_Eclipse_Spire · Model | Exported | [DE_Eclipse_Spire.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Spire.fbx) |
+| DE_Greek_Atlas | Generated | [DE_Greek_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Atlas.png) |
+| DE_Greek_Paving | Generated | [DE_Greek_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Greek_Paving.png) |
+| DE_Greek_Ground · Model | Exported | [DE_Greek_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Ground.fbx) |
+| DE_Greek_Way · Model | Exported | [DE_Greek_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Way.fbx) |
+| DE_Greek_CornerR · Model | Exported | [DE_Greek_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CornerR.fbx) |
+| DE_Greek_CornerL · Model | Exported | [DE_Greek_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CornerL.fbx) |
+| DE_Greek_Wall · Model | Exported | [DE_Greek_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Wall.fbx) |
+| DE_Greek_Gate · Model | Exported | [DE_Greek_Gate.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Gate.fbx) |
+| DE_Greek_Altar · Model | Exported | [DE_Greek_Altar.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Altar.fbx) |
+| DE_Greek_Sanctuary · Model | Exported | [DE_Greek_Sanctuary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Sanctuary.fbx) |
+| DE_Greek_Grove · Model | Exported | [DE_Greek_Grove.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Grove.fbx) |
+| DE_Greek_Terrain · Model | Exported | [DE_Greek_Terrain.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Terrain.fbx) |
+| DE_Greek_Lightning · Model | Exported | [DE_Greek_Lightning.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Lightning.fbx) |
+| DE_Japanese_Atlas | Generated | [DE_Japanese_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Atlas.png) |
+| DE_Japanese_Paving | Generated | [DE_Japanese_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Paving.png) |
+| DE_Japanese_Ground · Model | Exported | [DE_Japanese_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Ground.fbx) |
+| DE_Japanese_Way · Model | Exported | [DE_Japanese_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Way.fbx) |
+| DE_Japanese_CornerR · Model | Exported | [DE_Japanese_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CornerR.fbx) |
+| DE_Japanese_CornerL · Model | Exported | [DE_Japanese_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CornerL.fbx) |
+| DE_Japanese_Wall · Model | Exported | [DE_Japanese_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Wall.fbx) |
+| DE_Japanese_Gate · Model | Exported | [DE_Japanese_Gate.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Gate.fbx) |
+| DE_Japanese_Altar · Model | Exported | [DE_Japanese_Altar.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Altar.fbx) |
+| DE_Japanese_Sanctuary · Model | Exported | [DE_Japanese_Sanctuary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sanctuary.fbx) |
+| DE_Japanese_Grove · Model | Exported | [DE_Japanese_Grove.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Grove.fbx) |
+| DE_Japanese_Terrain · Model | Exported | [DE_Japanese_Terrain.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Terrain.fbx) |
+| DE_Japanese_Fog · Model | Exported | [DE_Japanese_Fog.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Fog.fbx) |
+| DE_Egyptian_Atlas | Generated | [DE_Egyptian_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Atlas.png) |
+| DE_Egyptian_Paving | Generated | [DE_Egyptian_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Paving.png) |
+| DE_Egyptian_Ground · Model | Exported | [DE_Egyptian_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Ground.fbx) |
+| DE_Egyptian_Way · Model | Exported | [DE_Egyptian_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Way.fbx) |
+| DE_Egyptian_CornerR · Model | Exported | [DE_Egyptian_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_CornerR.fbx) |
+| DE_Egyptian_CornerL · Model | Exported | [DE_Egyptian_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_CornerL.fbx) |
+| DE_Egyptian_Wall · Model | Exported | [DE_Egyptian_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Wall.fbx) |
+| DE_Egyptian_Gate · Model | Exported | [DE_Egyptian_Gate.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Gate.fbx) |
+| DE_Egyptian_Altar · Model | Exported | [DE_Egyptian_Altar.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Altar.fbx) |
+| DE_Egyptian_Sanctuary · Model | Exported | [DE_Egyptian_Sanctuary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Sanctuary.fbx) |
+| DE_Egyptian_Grove · Model | Exported | [DE_Egyptian_Grove.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Grove.fbx) |
+| DE_Egyptian_Terrain · Model | Exported | [DE_Egyptian_Terrain.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Terrain.fbx) |
+| DE_Egyptian_Sandstorm · Model | Exported | [DE_Egyptian_Sandstorm.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Sandstorm.fbx) |
+| DE_Inca_Atlas | Generated | [DE_Inca_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Atlas.png) |
+| DE_Inca_Paving | Generated | [DE_Inca_Paving.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Inca_Paving.png) |
+| DE_Inca_Ground · Model | Exported | [DE_Inca_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ground.fbx) |
+| DE_Inca_Way · Model | Exported | [DE_Inca_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Way.fbx) |
+| DE_Inca_CornerR · Model | Exported | [DE_Inca_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerR.fbx) |
+| DE_Inca_CornerL · Model | Exported | [DE_Inca_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerL.fbx) |
+| DE_Inca_Wall · Model | Exported | [DE_Inca_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Wall.fbx) |
+| DE_Inca_Gate · Model | Exported | [DE_Inca_Gate.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Gate.fbx) |
+| DE_Inca_Altar · Model | Exported | [DE_Inca_Altar.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Altar.fbx) |
+| DE_Inca_Sanctuary · Model | Exported | [DE_Inca_Sanctuary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Sanctuary.fbx) |
+| DE_Inca_Grove · Model | Exported | [DE_Inca_Grove.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Grove.fbx) |
+| DE_Inca_Terrain · Model | Exported | [DE_Inca_Terrain.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Terrain.fbx) |
+| DE_Inca_Landslide · Model | Exported | [DE_Inca_Landslide.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Landslide.fbx) |
+| DE_Inca_Terrace · Model | Exported | [DE_Inca_Terrace.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Terrace.fbx) |
+| DE_Inca_Ramp · Model | Exported | [DE_Inca_Ramp.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ramp.fbx) |
+| Arena · Source | Saved | [Arena.blend](../../art/blender/source/Arena.blend) |
+| DE_Eclipse_Weave · Material | Generated | [DE_Eclipse_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Weave.mat) |
+| DE_Eclipse_Inlay · Material | Generated | [DE_Eclipse_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Inlay.mat) |
+| DE_Eclipse_Paving · Material | Generated | [DE_Eclipse_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Paving.mat) |
+| DE_Eclipse_Ground · Prefab | Built | [DE_Eclipse_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Ground.prefab) |
+| DE_Eclipse_Way · Prefab | Built | [DE_Eclipse_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Way.prefab) |
+| DE_Eclipse_Sanctuary · Prefab | Built | [DE_Eclipse_Sanctuary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Sanctuary.prefab) |
+| DE_Eclipse_Relic · Prefab | Built | [DE_Eclipse_Relic.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Relic.prefab) |
+| DE_Eclipse_Seat · Prefab | Built | [DE_Eclipse_Seat.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Seat.prefab) |
+| DE_Eclipse_Spire · Prefab | Built | [DE_Eclipse_Spire.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Spire.prefab) |
+| DE_Greek_Weave · Material | Generated | [DE_Greek_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Weave.mat) |
+| DE_Greek_Inlay · Material | Generated | [DE_Greek_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Inlay.mat) |
+| DE_Greek_Paving · Material | Generated | [DE_Greek_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_Paving.mat) |
+| DE_Greek_Ground · Prefab | Built | [DE_Greek_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Ground.prefab) |
+| DE_Greek_Way · Prefab | Built | [DE_Greek_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Way.prefab) |
+| DE_Greek_CornerR · Prefab | Built | [DE_Greek_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CornerR.prefab) |
+| DE_Greek_CornerL · Prefab | Built | [DE_Greek_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CornerL.prefab) |
+| DE_Greek_Wall · Prefab | Built | [DE_Greek_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Wall.prefab) |
+| DE_Greek_Gate · Prefab | Built | [DE_Greek_Gate.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Gate.prefab) |
+| DE_Greek_Altar · Prefab | Built | [DE_Greek_Altar.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Altar.prefab) |
+| DE_Greek_Sanctuary · Prefab | Built | [DE_Greek_Sanctuary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Sanctuary.prefab) |
+| DE_Greek_Grove · Prefab | Built | [DE_Greek_Grove.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Grove.prefab) |
+| DE_Greek_Terrain · Prefab | Built | [DE_Greek_Terrain.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Terrain.prefab) |
+| DE_Greek_Lightning · Prefab | Built | [DE_Greek_Lightning.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Lightning.prefab) |
+| DE_Japanese_Weave · Material | Generated | [DE_Japanese_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Weave.mat) |
+| DE_Japanese_Inlay · Material | Generated | [DE_Japanese_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Inlay.mat) |
+| DE_Japanese_Paving · Material | Generated | [DE_Japanese_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Japanese_Paving.mat) |
+| DE_Japanese_Ground · Prefab | Built | [DE_Japanese_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Ground.prefab) |
+| DE_Japanese_Way · Prefab | Built | [DE_Japanese_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Way.prefab) |
+| DE_Japanese_CornerR · Prefab | Built | [DE_Japanese_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_CornerR.prefab) |
+| DE_Japanese_CornerL · Prefab | Built | [DE_Japanese_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_CornerL.prefab) |
+| DE_Japanese_Wall · Prefab | Built | [DE_Japanese_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Wall.prefab) |
+| DE_Japanese_Gate · Prefab | Built | [DE_Japanese_Gate.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Gate.prefab) |
+| DE_Japanese_Altar · Prefab | Built | [DE_Japanese_Altar.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Altar.prefab) |
+| DE_Japanese_Sanctuary · Prefab | Built | [DE_Japanese_Sanctuary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sanctuary.prefab) |
+| DE_Japanese_Grove · Prefab | Built | [DE_Japanese_Grove.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Grove.prefab) |
+| DE_Japanese_Terrain · Prefab | Built | [DE_Japanese_Terrain.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Terrain.prefab) |
+| DE_Japanese_Fog · Prefab | Built | [DE_Japanese_Fog.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Fog.prefab) |
+| DE_Egyptian_Weave · Material | Generated | [DE_Egyptian_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Weave.mat) |
+| DE_Egyptian_Inlay · Material | Generated | [DE_Egyptian_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Inlay.mat) |
+| DE_Egyptian_Paving · Material | Generated | [DE_Egyptian_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Paving.mat) |
+| DE_Egyptian_Ground · Prefab | Built | [DE_Egyptian_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Ground.prefab) |
+| DE_Egyptian_Way · Prefab | Built | [DE_Egyptian_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Way.prefab) |
+| DE_Egyptian_CornerR · Prefab | Built | [DE_Egyptian_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_CornerR.prefab) |
+| DE_Egyptian_CornerL · Prefab | Built | [DE_Egyptian_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_CornerL.prefab) |
+| DE_Egyptian_Wall · Prefab | Built | [DE_Egyptian_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Wall.prefab) |
+| DE_Egyptian_Gate · Prefab | Built | [DE_Egyptian_Gate.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Gate.prefab) |
+| DE_Egyptian_Altar · Prefab | Built | [DE_Egyptian_Altar.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Altar.prefab) |
+| DE_Egyptian_Sanctuary · Prefab | Built | [DE_Egyptian_Sanctuary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Sanctuary.prefab) |
+| DE_Egyptian_Grove · Prefab | Built | [DE_Egyptian_Grove.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Grove.prefab) |
+| DE_Egyptian_Terrain · Prefab | Built | [DE_Egyptian_Terrain.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Terrain.prefab) |
+| DE_Egyptian_Sandstorm · Prefab | Built | [DE_Egyptian_Sandstorm.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Sandstorm.prefab) |
+| DE_Inca_Weave · Material | Generated | [DE_Inca_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Weave.mat) |
+| DE_Inca_Inlay · Material | Generated | [DE_Inca_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Inlay.mat) |
+| DE_Inca_Paving · Material | Generated | [DE_Inca_Paving.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Paving.mat) |
+| DE_Inca_Ground · Prefab | Built | [DE_Inca_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ground.prefab) |
+| DE_Inca_Way · Prefab | Built | [DE_Inca_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Way.prefab) |
+| DE_Inca_CornerR · Prefab | Built | [DE_Inca_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_CornerR.prefab) |
+| DE_Inca_CornerL · Prefab | Built | [DE_Inca_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_CornerL.prefab) |
+| DE_Inca_Wall · Prefab | Built | [DE_Inca_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Wall.prefab) |
+| DE_Inca_Gate · Prefab | Built | [DE_Inca_Gate.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Gate.prefab) |
+| DE_Inca_Altar · Prefab | Built | [DE_Inca_Altar.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Altar.prefab) |
+| DE_Inca_Sanctuary · Prefab | Built | [DE_Inca_Sanctuary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Sanctuary.prefab) |
+| DE_Inca_Grove · Prefab | Built | [DE_Inca_Grove.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Grove.prefab) |
+| DE_Inca_Terrain · Prefab | Built | [DE_Inca_Terrain.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Terrain.prefab) |
+| DE_Inca_Landslide · Prefab | Built | [DE_Inca_Landslide.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Landslide.prefab) |
+| DE_Inca_Terrace · Prefab | Built | [DE_Inca_Terrace.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Terrace.prefab) |
+| DE_Inca_Ramp · Prefab | Built | [DE_Inca_Ramp.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ramp.prefab) |

@@ -1,0 +1,257 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.Rendering;
+using Object=UnityEngine.Object;
+
+namespace DivineEclipse.Art
+{
+    public static partial class ArtPipeline
+    {
+        public const string EnvironmentRoot=Root+"/Environment/Arena";
+        [Serializable] public class Box
+        {
+            public float x,y,z,w,h,d;
+        }
+        [Serializable] public class Module
+        {
+            public string id,realm,kind,role;
+            public int triangles,materials,textureSize;
+            public Box[] boxes;
+            public string File => $"{EnvironmentRoot}/Models/{id}.fbx";
+            public string PrefabPath => $"{EnvironmentRoot}/Prefabs/{id}.prefab";
+        }
+        [Serializable] public class Kit {public Module[] parts;}
+        static Module[] Modules() => JsonUtility.FromJson<Kit>(File.ReadAllText("Assets/Editor/Art/ArenaKit.json")).parts;
+        static BoxCollider Solid(GameObject root,Vector3 ctr,Vector3 dims)
+        {
+            var c=root.AddComponent<BoxCollider>();c.center=ctr;c.size=dims;return c;
+        }
+        static void MakeModule(Module part,Material[] mats)
+        {
+            var imp=(ModelImporter)AssetImporter.GetAtPath(part.File);
+            Require(imp!=null,part.File);
+            imp.importAnimation=false;imp.importCameras=false;imp.importLights=false;
+            imp.animationType=ModelImporterAnimationType.None;
+            imp.importNormals=ModelImporterNormals.Import;
+            imp.isReadable=false;imp.addCollider=false;
+            BindMaterials(imp,mats);
+            if(AssetDatabase.WriteImportSettingsIfDirty(part.File))
+                AssetDatabase.ImportAsset(part.File,ImportAssetOptions.ForceSynchronousImport);
+            var obj=Object.Instantiate(Load<GameObject>(part.File));
+            try
+            {
+                obj.name=part.id;
+                var mesh=obj.GetComponentInChildren<MeshFilter>();
+                var ren=mesh.GetComponent<MeshRenderer>();
+                Require(mesh.sharedMesh!=null,part.id);
+                var sub=Enumerable.Range(0,mesh.sharedMesh.subMeshCount).ToArray();
+                Require(sub.Sum(i=>(int)mesh.sharedMesh.GetIndexCount(i)/3)==part.triangles,part.id+" geometry");
+                ren.sharedMaterials=ren.sharedMaterials.Select(m=>mats.FirstOrDefault(a=>a.name==m.name)??mats[0]).ToArray();
+                ren.lightProbeUsage=LightProbeUsage.Off;
+                ren.reflectionProbeUsage=ReflectionProbeUsage.Off;
+                if(part.role=="Floor"||part.kind=="Way")ren.shadowCastingMode=ShadowCastingMode.Off;
+                if(part.role=="Floor"||part.role=="Low")
+                    mesh.gameObject.AddComponent<MeshCollider>().sharedMesh=mesh.sharedMesh;
+                foreach(var b in part.boxes)Solid(obj,new Vector3(b.x,b.y,b.z),new Vector3(b.w,b.h,b.d));
+                if(part.role=="Ramp")
+                {
+                    var ramp=new GameObject("Continuous incline");
+                    ramp.transform.SetParent(obj.transform,false);
+                    ramp.transform.localPosition=new Vector3(0,.737f,0);
+                    ramp.transform.localRotation=Quaternion.Euler(-Mathf.Atan2(1.5f,8f)*Mathf.Rad2Deg,0,0);
+                    Solid(ramp,Vector3.zero,new Vector3(8,.168f,Mathf.Sqrt(66.25f)));
+                }
+                if(part.role=="Relic")
+                {
+                    var trigger=obj.AddComponent<SphereCollider>();
+                    trigger.center=new Vector3(0,1.44f,0);
+                    trigger.radius=.92f;trigger.isTrigger=true;
+                }
+                else if(part.kind!="Landslide")
+                    foreach(Transform node in obj.GetComponentsInChildren<Transform>())
+                        GameObjectUtility.SetStaticEditorFlags(node.gameObject,StaticEditorFlags.BatchingStatic);
+                if(part.role=="Detail" && part.boxes.Length==0) // Ground paint only.
+                    ren.shadowCastingMode=ShadowCastingMode.Off;
+                Require(PrefabUtility.SaveAsPrefabAsset(obj,part.PrefabPath)!=null,part.id);
+                Record(part.id+" · Prefab","Built",part.PrefabPath);
+            }
+            finally{Object.DestroyImmediate(obj);}
+        }
+        [MenuItem("Divine Eclipse/Art/Build arena modules")]
+        public static void BuildKit()
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            string matDir=EnvironmentRoot+"/Materials";
+            Folder(matDir);Folder(EnvironmentRoot+"/Prefabs");
+            foreach(var group in Modules().GroupBy(m=>m.realm))
+            {
+                string r=group.Key;
+                var atlas=Texture($"{EnvironmentRoot}/Textures/DE_{r}_Atlas.png");
+                var kit=Surface(matDir,r,atlas);
+                var stone=Texture($"{EnvironmentRoot}/Textures/DE_{r}_Paving.png",false,1024,true);
+                var id="DE_"+r+"_Paving";
+                var floor=new Material(Shader.Find("Universal Render Pipeline/Lit")){name=id};
+                floor.SetTexture("_BaseMap",stone);floor.SetFloat("_Smoothness",.065f);
+                floor=Save(floor,$"{matDir}/{id}.mat");
+                foreach(var mat in kit.Append(floor))
+                    Record(mat.name+" · Material","Generated",AssetDatabase.GetAssetPath(mat));
+                foreach(var part in group) MakeModule(part,part.role=="Floor"?new[]{floor}:kit);
+            }
+            AssetDatabase.SaveAssets();
+        }
+        // Parent each compass sector at the origin. Local +Z points away from the Sanctuary.
+        static GameObject Place(Transform parent,string realm,string kind,float x,float z,float yaw=0,float y=0)
+        {
+            var id=$"DE_{realm}_{kind}";
+            var go=(GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>($"{EnvironmentRoot}/Prefabs/{id}.prefab"),parent);
+            go.transform.localPosition=new Vector3(x,y,z);
+            go.transform.localRotation=Quaternion.Euler(0,yaw,0);
+            return go;
+        }
+        static Transform Group(string name,Transform parent=null)
+        {
+            var t=new GameObject(name).transform;
+            if(parent!=null)t.SetParent(parent,false);
+            return t;
+        }
+        public static readonly string[] Compass={"Greek","Japanese","Inca","Egyptian"};
+        static void Sector(int i)
+        {
+            string r=Compass[i];
+            var root=Group(new[]{"North","East","South","West"}[i]+" · "+r);
+            root.localRotation=Quaternion.Euler(0,i*90,0);
+            var ground=Group("Paving",root);
+            for(int z=25;z<=55;z+=10)
+                for(int x=-z;x<=z;x+=10)
+                    Place(ground,r,x==-z?"CornerL":x==z?"CornerR":"Ground",x,z);
+            var walls=Group("Boundary",root);
+            for(int j=-55;j<=55;j+=10)Place(walls,r,"Wall",j,59.5f);
+            foreach(float k in new[]{23.92f,35.6f,42.67f,54.3f})Place(walls,r,"Wall",k,k,-45);
+            Place(walls,r,"Wall",0,20);
+            var paths=Group("Approaches",root);
+            foreach(float z in new[]{25,35,45,55}) Place(paths,r,"Way",0,z);
+            foreach(int s in new[]{-1,1})
+            {
+                Place(walls,r,"Gate",s*10,20);
+                Place(walls,r,"Wall",s*17.95f,20);
+                Place(paths,r,"Way",s*10,25);
+                foreach(float x in new[]{10,20,30})Place(paths,r,"Way",x*s,50,90,.017f);
+                Place(paths,r,"Way",s*10,35);
+                Place(paths,r,"Way",s*10,45);
+            }
+            Place(root,r,"Altar",0,31,0,.105f);
+            Place(root,r,"Sanctuary",0,49,0,.105f);
+            var events=Group("Event landmarks",root);
+            var nature=Group("Boundary terrain",root);
+            foreach(int s in new[]{-1,1})
+            {
+                if(r=="Inca")
+                {
+                    Place(events,r,"Terrace",16*s,36);
+                    Place(events,r,"Ramp",16*s,27);
+                    Place(events,r,"Ramp",16*s,45,180);
+                    var slide=Place(events,r,"Landslide",16*s,36,0,1.52f);
+                    slide.SetActive(false);
+                }
+                else
+                {
+                    string phenomenon=r=="Greek"?"Lightning":r=="Japanese"?"Fog":"Sandstorm";
+                    Place(events,r,phenomenon,16*s,35);
+                    Place(events,r,phenomenon,32*s,43);
+                }
+                Place(nature,r,"Terrain",23*s,30,32*s);
+                Place(nature,r,"Terrain",26*s,40,-7*s);
+                Place(nature,r,"Terrain",41*s,47,38*s);
+                Place(nature,r,"Terrain",28*s,56,4*s);
+                Place(nature,r,"Terrain",50*s,56,-12*s);
+                Place(nature,r,"Terrain",4.94f*s,39,90);
+                Place(nature,r,"Grove",18.7f*s,24,33*s);
+                Place(nature,r,"Grove",6.2f*s,29.1f,134*s);
+                Place(nature,r,"Grove",23.5f*s,35.1f,87*s);
+                Place(nature,r,"Grove",23*s,45.1f,62*s);
+                Place(nature,r,"Grove",12*s,55,47*s);
+                Place(nature,r,"Grove",38.5f*s,52.4f,64*s);
+                Place(nature,r,"Grove",46*s,55.4f,17*s);
+            }
+        }
+        static void Center()
+        {
+            var root=Group("Center · Eclipse");
+            var floor=Group("Paving",root);
+            for(int x=-15;x<=15;x+=10)for(int z=-15;z<=15;z+=10)Place(floor,"Eclipse","Ground",x,z);
+            Place(root,"Eclipse","Sanctuary",0,0);
+            Place(root,"Eclipse","Relic",0,0,0,.232f);
+            for(int j=0;j<4;j++)
+            {
+                var corner=Group(Compass[j]+" approach",root);
+                corner.localRotation=Quaternion.Euler(0,j*90,0);
+                Place(corner,"Eclipse","Spire",10,10,90,.125f);
+                Place(corner,"Eclipse","Spire",16.9f,16.9f,90);
+                Place(corner,"Eclipse","Way",0,13.65f);
+                foreach(int s in new[]{-1,1})
+                {
+                    Place(corner,"Eclipse","Way",10*s,15);
+                    if(s==1)Place(corner,"Eclipse","Way",7.62f,7.62f,45,.015f);
+                }
+                Place(corner,"Eclipse","Seat",0,5.98f,0,.161f);
+                var champ=(GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>(Prefab(Gods[Array.IndexOf(Realms,Compass[j])])),corner);
+                champ.transform.localPosition=new Vector3(0,.327f,5.98f);
+                champ.transform.localRotation=Quaternion.Euler(0,180,0);
+            }
+        }
+        public static Quaternion Iso=>Quaternion.Euler(40,-45,0);
+        static Camera LightArena()
+        {
+            RenderSettings.ambientMode=AmbientMode.Flat;
+            RenderSettings.ambientLight=new Color(.651f,.695f,.81f);
+            RenderSettings.ambientSkyColor=new Color(.651f,.695f,.81f);
+            RenderSettings.ambientEquatorColor=new Color(.518f,.492f,.678f);
+            RenderSettings.ambientGroundColor=new Color(.404f,.325f,.441f);
+            RenderSettings.reflectionIntensity=.45f;RenderSettings.skybox=null;
+            var key=new GameObject("Late sun").AddComponent<Light>();
+            key.type=LightType.Directional;key.transform.rotation=Quaternion.Euler(47,12,0);
+            key.color=new Color(1,.933f,.88f);key.intensity=1.31f;
+            key.shadows=LightShadows.Soft;key.shadowStrength=.789f;
+            key.shadowBias=.04f;key.shadowNormalBias=.28f;RenderSettings.sun=key;
+            var cam=new GameObject("Isometric camera").AddComponent<Camera>();
+            cam.tag="MainCamera";cam.orthographic=true;cam.orthographicSize=11.2f;
+            cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.043f,.061f,.126f);
+            cam.transform.SetPositionAndRotation(Iso*Vector3.back*29.56f,Iso);
+            cam.nearClipPlane=.12f;cam.farClipPlane=240;cam.allowMSAA=false;
+            return cam;
+        }
+        public static void BatchReady()
+        {
+            var s=SceneManager.GetActiveScene();
+            if(Application.isBatchMode && string.IsNullOrEmpty(s.path) && !s.isDirty && s.rootCount==0)
+                EditorSceneManager.OpenScene("Assets/Scenes/SunTrial.unity");
+        }
+        [MenuItem("Divine Eclipse/Art/Assemble Arena MVP")]
+        public static void BuildArena()
+        {
+            BatchReady();
+            var original=SceneManager.GetActiveScene();
+            Require(!SceneManager.GetSceneByPath(ArenaPath).isLoaded,"Close the existing Arena_MVP scene before rebuilding it.");
+            var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Additive);
+            try
+            {
+                SceneManager.SetActiveScene(scene);
+                for(int i=0;i<4;i++)Sector(i);
+                Center();LightArena();
+                Require(EditorSceneManager.SaveScene(scene,ArenaPath),"scene save");
+                Record("Arena · Scene","Assembled",ArenaPath);
+            }
+            finally
+            {
+                SceneManager.SetActiveScene(original);
+                EditorSceneManager.CloseScene(scene,true);
+            }
+        }
+    }
+}
