@@ -12,6 +12,7 @@ External operations planned for this pass include reading Unity documentation an
 
 - Checked the previous art evidence and working tree. Restore point `5dd0f6c` matches the local `origin/main` reference. See [previous QA](qa-report.md).
 - Recorded [four decisions](../README.md#decision-records). Unity 6000.7.0f1 opened the saved arena with 2,257 navigation triangles, zero saved agents and zero errors. The 16 temporary preview agents left with Play Mode. CLI console cursor 1.
+- Audited the original geometry and all road endpoints before fixes. [Findings and locations](movement-audit.md) · [solids](../../art/evidence/Practice/LegacySolids.csv) · [routes](../../art/evidence/Practice/LegacyRoutes.csv).
 
 ## Verification snapshot · December 16
 

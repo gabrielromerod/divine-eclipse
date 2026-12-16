@@ -1,0 +1,173 @@
+module,pivotX,pivotY,pivotZ,probeX,probeY,probeZ,result
+DE_Greek_Way,0.000,0.000,25.000,0.000,0.110,20.000,blocked
+DE_Greek_Way,0.000,0.000,25.000,0.000,0.110,30.000,connected
+DE_Greek_Way,0.000,0.000,35.000,0.000,0.110,30.000,connected
+DE_Greek_Way,0.000,0.000,35.000,0.000,0.110,40.000,connected
+DE_Greek_Way,0.000,0.000,45.000,0.000,0.110,40.000,connected
+DE_Greek_Way,0.000,0.000,45.000,0.000,0.110,50.000,connected
+DE_Greek_Way,0.000,0.000,55.000,0.000,0.110,50.000,connected
+DE_Greek_Way,0.000,0.000,55.000,0.000,0.110,60.000,blocked
+DE_Greek_Way,-10.000,0.000,25.000,-10.000,0.110,20.000,connected
+DE_Greek_Way,-10.000,0.000,25.000,-10.000,0.110,30.000,connected
+DE_Greek_Way,-10.000,0.017,50.000,-15.000,0.127,50.000,connected
+DE_Greek_Way,-10.000,0.017,50.000,-5.000,0.127,50.000,structure
+DE_Greek_Way,-20.000,0.017,50.000,-25.000,0.127,50.000,connected
+DE_Greek_Way,-20.000,0.017,50.000,-15.000,0.127,50.000,connected
+DE_Greek_Way,-30.000,0.017,50.000,-35.000,0.127,50.000,unconnected centerline
+DE_Greek_Way,-30.000,0.017,50.000,-25.000,0.127,50.000,connected
+DE_Greek_Way,-10.000,0.000,35.000,-10.000,0.110,30.000,connected
+DE_Greek_Way,-10.000,0.000,35.000,-10.000,0.110,40.000,connected
+DE_Greek_Way,-10.000,0.000,45.000,-10.000,0.110,40.000,connected
+DE_Greek_Way,-10.000,0.000,45.000,-10.000,0.110,50.000,connected
+DE_Greek_Way,10.000,0.000,25.000,10.000,0.110,20.000,connected
+DE_Greek_Way,10.000,0.000,25.000,10.000,0.110,30.000,connected
+DE_Greek_Way,10.000,0.017,50.000,5.000,0.127,50.000,structure
+DE_Greek_Way,10.000,0.017,50.000,15.000,0.127,50.000,connected
+DE_Greek_Way,20.000,0.017,50.000,15.000,0.127,50.000,connected
+DE_Greek_Way,20.000,0.017,50.000,25.000,0.127,50.000,connected
+DE_Greek_Way,30.000,0.017,50.000,25.000,0.127,50.000,connected
+DE_Greek_Way,30.000,0.017,50.000,35.000,0.127,50.000,unconnected centerline
+DE_Greek_Way,10.000,0.000,35.000,10.000,0.110,30.000,connected
+DE_Greek_Way,10.000,0.000,35.000,10.000,0.110,40.000,connected
+DE_Greek_Way,10.000,0.000,45.000,10.000,0.110,40.000,connected
+DE_Greek_Way,10.000,0.000,45.000,10.000,0.110,50.000,connected
+DE_Japanese_Way,25.000,0.000,0.000,20.000,0.110,0.000,blocked
+DE_Japanese_Way,25.000,0.000,0.000,30.000,0.110,0.000,connected
+DE_Japanese_Way,35.000,0.000,0.000,30.000,0.110,0.000,connected
+DE_Japanese_Way,35.000,0.000,0.000,40.000,0.110,0.000,connected
+DE_Japanese_Way,45.000,0.000,0.000,40.000,0.110,0.000,connected
+DE_Japanese_Way,45.000,0.000,0.000,50.000,0.110,0.000,connected
+DE_Japanese_Way,55.000,0.000,0.000,50.000,0.110,0.000,connected
+DE_Japanese_Way,55.000,0.000,0.000,60.000,0.110,0.000,blocked
+DE_Japanese_Way,25.000,0.000,10.000,20.000,0.110,10.000,connected
+DE_Japanese_Way,25.000,0.000,10.000,30.000,0.110,10.000,connected
+DE_Japanese_Way,50.000,0.017,10.000,50.000,0.127,15.000,connected
+DE_Japanese_Way,50.000,0.017,10.000,50.000,0.127,5.000,structure
+DE_Japanese_Way,50.000,0.017,20.000,50.000,0.127,25.000,connected
+DE_Japanese_Way,50.000,0.017,20.000,50.000,0.127,15.000,connected
+DE_Japanese_Way,50.000,0.017,30.000,50.000,0.127,35.000,unconnected centerline
+DE_Japanese_Way,50.000,0.017,30.000,50.000,0.127,25.000,connected
+DE_Japanese_Way,35.000,0.000,10.000,30.000,0.110,10.000,connected
+DE_Japanese_Way,35.000,0.000,10.000,40.000,0.110,10.000,connected
+DE_Japanese_Way,45.000,0.000,10.000,40.000,0.110,10.000,connected
+DE_Japanese_Way,45.000,0.000,10.000,50.000,0.110,10.000,connected
+DE_Japanese_Way,25.000,0.000,-10.000,20.000,0.110,-10.000,connected
+DE_Japanese_Way,25.000,0.000,-10.000,30.000,0.110,-10.000,connected
+DE_Japanese_Way,50.000,0.017,-10.000,50.000,0.127,-5.000,structure
+DE_Japanese_Way,50.000,0.017,-10.000,50.000,0.127,-15.000,connected
+DE_Japanese_Way,50.000,0.017,-20.000,50.000,0.127,-15.000,connected
+DE_Japanese_Way,50.000,0.017,-20.000,50.000,0.127,-25.000,connected
+DE_Japanese_Way,50.000,0.017,-30.000,50.000,0.127,-25.000,connected
+DE_Japanese_Way,50.000,0.017,-30.000,50.000,0.127,-35.000,unconnected centerline
+DE_Japanese_Way,35.000,0.000,-10.000,30.000,0.110,-10.000,connected
+DE_Japanese_Way,35.000,0.000,-10.000,40.000,0.110,-10.000,connected
+DE_Japanese_Way,45.000,0.000,-10.000,40.000,0.110,-10.000,connected
+DE_Japanese_Way,45.000,0.000,-10.000,50.000,0.110,-10.000,connected
+DE_Inca_Way,0.000,0.000,-25.000,0.000,0.110,-20.000,blocked
+DE_Inca_Way,0.000,0.000,-25.000,0.000,0.110,-30.000,connected
+DE_Inca_Way,0.000,0.000,-35.000,0.000,0.110,-30.000,connected
+DE_Inca_Way,0.000,0.000,-35.000,0.000,0.110,-40.000,connected
+DE_Inca_Way,0.000,0.000,-45.000,0.000,0.110,-40.000,connected
+DE_Inca_Way,0.000,0.000,-45.000,0.000,0.110,-50.000,connected
+DE_Inca_Way,0.000,0.000,-55.000,0.000,0.110,-50.000,connected
+DE_Inca_Way,0.000,0.000,-55.000,0.000,0.110,-60.000,blocked
+DE_Inca_Way,10.000,0.000,-25.000,10.000,0.110,-20.000,connected
+DE_Inca_Way,10.000,0.000,-25.000,10.000,0.110,-30.000,connected
+DE_Inca_Way,10.000,0.017,-50.000,15.000,0.127,-50.000,connected
+DE_Inca_Way,10.000,0.017,-50.000,5.000,0.127,-50.000,structure
+DE_Inca_Way,20.000,0.017,-50.000,25.000,0.127,-50.000,connected
+DE_Inca_Way,20.000,0.017,-50.000,15.000,0.127,-50.000,connected
+DE_Inca_Way,30.000,0.017,-50.000,35.000,0.127,-50.000,unconnected centerline
+DE_Inca_Way,30.000,0.017,-50.000,25.000,0.127,-50.000,connected
+DE_Inca_Way,10.000,0.000,-35.000,10.000,0.110,-30.000,connected
+DE_Inca_Way,10.000,0.000,-35.000,10.000,0.110,-40.000,connected
+DE_Inca_Way,10.000,0.000,-45.000,10.000,0.110,-40.000,connected
+DE_Inca_Way,10.000,0.000,-45.000,10.000,0.110,-50.000,connected
+DE_Inca_Way,-10.000,0.000,-25.000,-10.000,0.110,-20.000,connected
+DE_Inca_Way,-10.000,0.000,-25.000,-10.000,0.110,-30.000,connected
+DE_Inca_Way,-10.000,0.017,-50.000,-5.000,0.127,-50.000,structure
+DE_Inca_Way,-10.000,0.017,-50.000,-15.000,0.127,-50.000,connected
+DE_Inca_Way,-20.000,0.017,-50.000,-15.000,0.127,-50.000,connected
+DE_Inca_Way,-20.000,0.017,-50.000,-25.000,0.127,-50.000,connected
+DE_Inca_Way,-30.000,0.017,-50.000,-25.000,0.127,-50.000,connected
+DE_Inca_Way,-30.000,0.017,-50.000,-35.000,0.127,-50.000,unconnected centerline
+DE_Inca_Way,-10.000,0.000,-35.000,-10.000,0.110,-30.000,connected
+DE_Inca_Way,-10.000,0.000,-35.000,-10.000,0.110,-40.000,connected
+DE_Inca_Way,-10.000,0.000,-45.000,-10.000,0.110,-40.000,connected
+DE_Inca_Way,-10.000,0.000,-45.000,-10.000,0.110,-50.000,connected
+DE_Inca_Terrace,16.000,0.000,-36.000,16.000,1.500,-30.750,through
+DE_Inca_Terrace,16.000,0.000,-36.000,16.000,1.500,-41.250,through
+DE_Inca_Ramp,16.000,0.000,-27.000,16.000,0.000,-22.550,through
+DE_Inca_Ramp,16.000,0.000,-27.000,16.000,1.500,-31.450,through
+DE_Inca_Ramp,16.000,0.000,-45.000,16.000,0.000,-49.450,through
+DE_Inca_Ramp,16.000,0.000,-45.000,16.000,1.500,-40.550,through
+DE_Inca_Terrace,-16.000,0.000,-36.000,-16.000,1.500,-30.750,through
+DE_Inca_Terrace,-16.000,0.000,-36.000,-16.000,1.500,-41.250,through
+DE_Inca_Ramp,-16.000,0.000,-27.000,-16.000,0.000,-22.550,obstructed approach
+DE_Inca_Ramp,-16.000,0.000,-27.000,-16.000,1.500,-31.450,through
+DE_Inca_Ramp,-16.000,0.000,-45.000,-16.000,0.000,-49.450,obstructed approach
+DE_Inca_Ramp,-16.000,0.000,-45.000,-16.000,1.500,-40.550,through
+DE_Egyptian_Way,-25.000,0.000,0.000,-20.000,0.110,0.000,blocked
+DE_Egyptian_Way,-25.000,0.000,0.000,-30.000,0.110,0.000,connected
+DE_Egyptian_Way,-35.000,0.000,0.000,-30.000,0.110,0.000,connected
+DE_Egyptian_Way,-35.000,0.000,0.000,-40.000,0.110,0.000,connected
+DE_Egyptian_Way,-45.000,0.000,0.000,-40.000,0.110,0.000,connected
+DE_Egyptian_Way,-45.000,0.000,0.000,-50.000,0.110,0.000,connected
+DE_Egyptian_Way,-55.000,0.000,0.000,-50.000,0.110,0.000,connected
+DE_Egyptian_Way,-55.000,0.000,0.000,-60.000,0.110,0.000,blocked
+DE_Egyptian_Way,-25.000,0.000,-10.000,-20.000,0.110,-10.000,connected
+DE_Egyptian_Way,-25.000,0.000,-10.000,-30.000,0.110,-10.000,connected
+DE_Egyptian_Way,-50.000,0.017,-10.000,-50.000,0.127,-15.000,connected
+DE_Egyptian_Way,-50.000,0.017,-10.000,-50.000,0.127,-5.000,structure
+DE_Egyptian_Way,-50.000,0.017,-20.000,-50.000,0.127,-25.000,connected
+DE_Egyptian_Way,-50.000,0.017,-20.000,-50.000,0.127,-15.000,connected
+DE_Egyptian_Way,-50.000,0.017,-30.000,-50.000,0.127,-35.000,unconnected centerline
+DE_Egyptian_Way,-50.000,0.017,-30.000,-50.000,0.127,-25.000,connected
+DE_Egyptian_Way,-35.000,0.000,-10.000,-30.000,0.110,-10.000,connected
+DE_Egyptian_Way,-35.000,0.000,-10.000,-40.000,0.110,-10.000,connected
+DE_Egyptian_Way,-45.000,0.000,-10.000,-40.000,0.110,-10.000,connected
+DE_Egyptian_Way,-45.000,0.000,-10.000,-50.000,0.110,-10.000,connected
+DE_Egyptian_Way,-25.000,0.000,10.000,-20.000,0.110,10.000,connected
+DE_Egyptian_Way,-25.000,0.000,10.000,-30.000,0.110,10.000,connected
+DE_Egyptian_Way,-50.000,0.017,10.000,-50.000,0.127,5.000,structure
+DE_Egyptian_Way,-50.000,0.017,10.000,-50.000,0.127,15.000,connected
+DE_Egyptian_Way,-50.000,0.017,20.000,-50.000,0.127,15.000,connected
+DE_Egyptian_Way,-50.000,0.017,20.000,-50.000,0.127,25.000,connected
+DE_Egyptian_Way,-50.000,0.017,30.000,-50.000,0.127,25.000,connected
+DE_Egyptian_Way,-50.000,0.017,30.000,-50.000,0.127,35.000,unconnected centerline
+DE_Egyptian_Way,-35.000,0.000,10.000,-30.000,0.110,10.000,connected
+DE_Egyptian_Way,-35.000,0.000,10.000,-40.000,0.110,10.000,connected
+DE_Egyptian_Way,-45.000,0.000,10.000,-40.000,0.110,10.000,connected
+DE_Egyptian_Way,-45.000,0.000,10.000,-50.000,0.110,10.000,connected
+DE_Eclipse_Way,0.000,0.000,13.650,0.000,0.110,8.650,structure
+DE_Eclipse_Way,0.000,0.000,13.650,0.000,0.110,18.650,unconnected centerline
+DE_Eclipse_Way,-10.000,0.000,15.000,-10.000,0.110,10.000,blocked
+DE_Eclipse_Way,-10.000,0.000,15.000,-10.000,0.110,20.000,connected
+DE_Eclipse_Way,10.000,0.000,15.000,10.000,0.110,10.000,blocked
+DE_Eclipse_Way,10.000,0.000,15.000,10.000,0.110,20.000,connected
+DE_Eclipse_Way,7.620,0.015,7.620,4.084,0.125,4.084,unconnected centerline
+DE_Eclipse_Way,7.620,0.015,7.620,11.156,0.125,11.156,blocked
+DE_Eclipse_Way,13.650,0.000,0.000,8.650,0.110,0.000,structure
+DE_Eclipse_Way,13.650,0.000,0.000,18.650,0.110,0.000,unconnected centerline
+DE_Eclipse_Way,15.000,0.000,10.000,10.000,0.110,10.000,blocked
+DE_Eclipse_Way,15.000,0.000,10.000,20.000,0.110,10.000,connected
+DE_Eclipse_Way,15.000,0.000,-10.000,10.000,0.110,-10.000,blocked
+DE_Eclipse_Way,15.000,0.000,-10.000,20.000,0.110,-10.000,connected
+DE_Eclipse_Way,7.620,0.015,-7.620,4.084,0.125,-4.084,unconnected centerline
+DE_Eclipse_Way,7.620,0.015,-7.620,11.156,0.125,-11.156,blocked
+DE_Eclipse_Way,0.000,0.000,-13.650,0.000,0.110,-8.650,structure
+DE_Eclipse_Way,0.000,0.000,-13.650,0.000,0.110,-18.650,unconnected centerline
+DE_Eclipse_Way,10.000,0.000,-15.000,10.000,0.110,-10.000,blocked
+DE_Eclipse_Way,10.000,0.000,-15.000,10.000,0.110,-20.000,connected
+DE_Eclipse_Way,-10.000,0.000,-15.000,-10.000,0.110,-10.000,blocked
+DE_Eclipse_Way,-10.000,0.000,-15.000,-10.000,0.110,-20.000,connected
+DE_Eclipse_Way,-7.620,0.015,-7.620,-4.084,0.125,-4.084,unconnected centerline
+DE_Eclipse_Way,-7.620,0.015,-7.620,-11.156,0.125,-11.156,blocked
+DE_Eclipse_Way,-13.650,0.000,0.000,-8.650,0.110,0.000,structure
+DE_Eclipse_Way,-13.650,0.000,0.000,-18.650,0.110,0.000,unconnected centerline
+DE_Eclipse_Way,-15.000,0.000,-10.000,-10.000,0.110,-10.000,blocked
+DE_Eclipse_Way,-15.000,0.000,-10.000,-20.000,0.110,-10.000,connected
+DE_Eclipse_Way,-15.000,0.000,10.000,-10.000,0.110,10.000,blocked
+DE_Eclipse_Way,-15.000,0.000,10.000,-20.000,0.110,10.000,connected
+DE_Eclipse_Way,-7.620,0.015,7.620,-4.084,0.125,4.084,unconnected centerline
+DE_Eclipse_Way,-7.620,0.015,7.620,-11.156,0.125,11.156,blocked
