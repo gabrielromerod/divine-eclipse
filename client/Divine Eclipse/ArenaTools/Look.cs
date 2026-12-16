@@ -16,7 +16,7 @@ public static class Look
             cam.farClipPlane=520;
             var q=Quaternion.Euler(pitch,yaw,0);
             ArenaFooting.At(new GroundPoint(x,z),out var point);
-            go.transform.SetPositionAndRotation(point+q*Vector3.back*196,q);
+            go.transform.SetPositionAndRotation(point+q*Vector3.back*(size<17 ? 32f:196f),q);
             var image="art/.scratch/"+name+".png";
             ArtPipeline.Capture(cam,width,height,image);
             return image;

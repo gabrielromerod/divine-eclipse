@@ -1,0 +1,123 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using DivineEclipse.Arena;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Object=UnityEngine.Object;
+
+namespace DivineEclipse.Art
+{
+    public static partial class ArtPipeline
+    {
+        [Serializable] public class SceneryPart
+        {
+            public string id,style;
+            public Box[] boxes;
+            public int triangles;
+        }
+        [Serializable] public class Spot
+        {
+            public string id;
+            public float x,y,z,yaw,size;
+        }
+        [Serializable] public class Shortcut
+        {
+            public string name;
+            public int left,right;
+            public float x1,z1,x2,z2;
+        }
+        [Serializable] public class Scenery
+        {
+            public SceneryPart[] parts;
+            public Spot[] spots;
+            public Shortcut[] gaps;
+        }
+        public static Scenery Countryside(string region)
+        {
+            string file="Assets/Editor/Art/DE_"+region+"_Scenery.json";
+            return File.Exists(file)?JsonUtility.FromJson<Scenery>(File.ReadAllText(file)):null;
+        }
+        static readonly string[] MotionModes={"Horizon","Leaves","Grass","Banner","Flight","Smoke","Water","Cloud","Koi","Pulse"};
+        static Material LandscapeSurface(string region,string style)
+        {
+            int motion=Array.IndexOf(MotionModes,style);
+            string name=$"DE_{region}_Countryside";
+            var atlas=Texture($"{EnvironmentRoot}/Textures/{name}.png");
+            var shader=Shader.Find(motion<0?"Universal Render Pipeline/Lit":"Divine Eclipse/Living landscape");
+            Require(shader && !ShaderUtil.ShaderHasError(shader),"scenery shader "+style);
+            var mat=new Material(shader){name=name+"_"+style,enableInstancing=true};
+            mat.SetTexture("_BaseMap",atlas);
+            if(motion>=0)
+            {
+                mat.SetFloat("_Flow",motion);
+                mat.SetColor("_Tint",region=="Inca"?new Color(.142f,.57f,.657f):
+                    region=="Japanese"?new Color(.12f,.48f,.48f):new Color(.08f,.59f,.71f));
+            }
+            else mat.SetFloat("_Smoothness",.105f);
+            return Save(mat,EnvironmentRoot+"/Materials/"+mat.name+".mat");
+        }
+        static GameObject MakeCountryPart(SceneryPart part,Material material)
+        {
+            string file=$"{EnvironmentRoot}/Models/{part.id}.fbx";
+            var imp=(ModelImporter)AssetImporter.GetAtPath(file);
+            Require(imp!=null,file);
+            imp.animationType=ModelImporterAnimationType.None;
+            imp.importAnimation=imp.importCameras=imp.importLights=imp.addCollider=false;
+            bool architecture=part.style=="Stone";
+            imp.generateSecondaryUV=architecture;
+            imp.importNormals=ModelImporterNormals.Import;
+            if(AssetDatabase.WriteImportSettingsIfDirty(file))
+                AssetDatabase.ImportAsset(file,ImportAssetOptions.ForceSynchronousImport);
+            var mesh=Load<GameObject>(file).GetComponentInChildren<MeshFilter>().sharedMesh;
+            Require(mesh.subMeshCount==1 && mesh.GetIndexCount(0)==part.triangles*3,part.id+" triangle count");
+            var obj=new GameObject(part.id);
+            try
+            {
+                obj.AddComponent<MeshFilter>().sharedMesh=mesh;
+                var ren=obj.AddComponent<MeshRenderer>();
+                ren.sharedMaterial=material;
+                ren.lightProbeUsage=LightProbeUsage.BlendProbes;
+                ren.reflectionProbeUsage=ReflectionProbeUsage.Off;
+                if(!architecture && part.style!="Leaves" && part.style!="Rock")
+                    ren.shadowCastingMode=ShadowCastingMode.Off;
+                if(architecture)GameObjectUtility.SetStaticEditorFlags(obj,StaticEditorFlags.ContributeGI|StaticEditorFlags.BatchingStatic);
+                if(part.style=="Rock")
+                {
+                    var stone=obj.AddComponent<MeshCollider>();
+                    stone.convex=true;
+                    stone.sharedMesh=mesh;
+                }
+                foreach(var b in part.boxes)
+                    Solid(obj,new Vector3(b.x,b.y,b.z),new Vector3(b.w,b.h,b.d));
+                if(obj.TryGetComponent<Collider>(out _))BlockWalk(obj.transform);
+                string dest=$"{EnvironmentRoot}/Prefabs/{part.id}.prefab";
+                var asset=PrefabUtility.SaveAsPrefabAsset(obj,dest);
+                Require(asset!=null,dest);
+                Record(part.id+" · Prefab",part.style+", "+part.triangles+" triangles",dest);
+                return asset;
+            }
+            finally{Object.DestroyImmediate(obj);}
+        }
+        static partial void DressPractice(ArenaWorld world,Transform[] roots)
+        {
+            for(int i=0;i<Regions.Length;i++)
+            {
+                var region=Regions[i];
+                var kit=Countryside(region);
+                if(kit==null)continue;
+                var mats=kit.parts.Select(p=>p.style).Distinct().ToDictionary(k=>k,k=>LandscapeSurface(region,k));
+                var prefabs=kit.parts.ToDictionary(p=>p.id,p=>MakeCountryPart(p,mats[p.style]));
+                var location=Group("Countryside",roots[i]);
+                foreach(var slot in kit.spots)
+                {
+                    var obj=(GameObject)PrefabUtility.InstantiatePrefab(prefabs[slot.id],location);
+                    obj.transform.SetPositionAndRotation(new Vector3(slot.x,slot.y,slot.z),Quaternion.Euler(0,slot.yaw,0));
+                    obj.transform.localScale=Vector3.one*slot.size;
+                }
+            }
+        }
+    }
+}
