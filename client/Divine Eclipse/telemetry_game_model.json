@@ -1,0 +1,95 @@
+{
+  "fingerprint": {
+    "script_count": 7,
+    "newest_script_mtime": "2026-12-16T08:37:56Z",
+    "count_rule": "All .cs under Assets"
+  },
+  "bus": {
+    "present": true,
+    "class": "SunTrial",
+    "kind": "C# event",
+    "evidence": "Assets/Training/SunTrial.cs:15",
+    "events": [
+      {
+        "name": "Changed",
+        "evidence": "Assets/Training/SunTrial.cs:141"
+      }
+    ],
+    "checked": "SunTrial declares Changed and invokes it in Show"
+  },
+  "existing_analytics": [],
+  "state_owners": [
+    {
+      "class": "SunTrial",
+      "owns": "Trial and UI state",
+      "evidence": "Assets/Training/SunTrial.cs:5",
+      "file": "Assets/Training/SunTrial.cs"
+    }
+  ],
+  "screens": [
+    {
+      "id": "scr_title",
+      "kind": "menu",
+      "evidence": "Assets/Training/SunTrial.cs:53"
+    },
+    {
+      "id": "scr_run",
+      "kind": "hud",
+      "evidence": "Assets/Training/SunTrial.cs:154"
+    },
+    {
+      "id": "scr_pause",
+      "kind": "overlay",
+      "evidence": "Assets/Training/SunTrial.cs:109"
+    },
+    {
+      "id": "scr_won",
+      "kind": "menu",
+      "evidence": "Assets/Training/SunTrial.cs:231"
+    },
+    {
+      "id": "scr_lost",
+      "kind": "menu",
+      "evidence": "Assets/Training/SunTrial.cs:223"
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode_training",
+      "evidence": "Assets/Training/SunTrial.cs:144"
+    }
+  ],
+  "progression": {
+    "topology_candidate": "run_based",
+    "checked": "One repeatable training challenge",
+    "evidence": "Assets/Training/SunTrial.cs:144",
+    "nodes": [
+      {
+        "id": "node_sun_trial",
+        "evidence": "Assets/Training/SunTrial.cs:154"
+      }
+    ]
+  },
+  "resources": [],
+  "products": [],
+  "ad_placements": [],
+  "flows": [],
+  "settings": [
+    {
+      "name": "sound",
+      "evidence": "Assets/Training/SunTrial.cs:46"
+    }
+  ],
+  "identity": {
+    "posture": "unity_auth",
+    "checked": "Automatic anonymous authentication",
+    "evidence": "Assets/PlayerAuthentication/PlayerAuthentication.cs:46"
+  },
+  "native_surfaces": [],
+  "iap": {
+    "surface": "none",
+    "unity_iap_version": "",
+    "callback_sites": []
+  },
+  "unknowns": []
+}

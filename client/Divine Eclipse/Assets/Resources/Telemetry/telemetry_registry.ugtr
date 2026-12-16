@@ -1,0 +1,122 @@
+{
+  "$schema": "https://ugs-config-schemas.unity3d.com/v1/insights/telemetry-registry.schema.json",
+  "schema_version": "1.0-draft",
+  "project": {
+    "unity_project_id": "dd10c4a0-1155-476a-9366-7490daf34731",
+    "app_version": "0.1.0",
+    "audience": "general",
+    "identity": {
+      "source": "ugs_authentication",
+      "note": "Anonymous training player."
+    }
+  },
+  "profile": {
+    "progression_topology": "run_based",
+    "session_cadence": "bite_size",
+    "appointment_pressure": false,
+    "economy_structure": [
+      "none"
+    ],
+    "monetization": [
+      "none"
+    ],
+    "social_fabric": "solo",
+    "content_model": {
+      "authorship": "authored",
+      "delivery": "static"
+    },
+    "skill_expression": "execution_twitch",
+    "player_role": "symmetric",
+    "consent_surfaces": [
+      "none"
+    ],
+    "declared_by": "agent",
+    "confidence_notes": "Single scene practice prototype. The general audience classification describes this development build only."
+  },
+  "screens": [
+    {
+      "id": "scr_title",
+      "name": "Title",
+      "kind": "menu",
+      "unity_ref": {
+        "scene": "SunTrial",
+        "class": "SunTrial",
+        "object_path": "Training"
+      },
+      "nav_edges": [
+        "scr_run"
+      ]
+    },
+    {
+      "id": "scr_run",
+      "name": "Training",
+      "kind": "hud",
+      "unity_ref": {
+        "scene": "SunTrial",
+        "class": "SunTrial",
+        "object_path": "Training"
+      },
+      "nav_edges": [
+        "scr_pause",
+        "scr_won",
+        "scr_lost"
+      ]
+    },
+    {
+      "id": "scr_pause",
+      "name": "Pause",
+      "kind": "overlay",
+      "unity_ref": {
+        "scene": "SunTrial",
+        "class": "SunTrial",
+        "object_path": "Training"
+      },
+      "nav_edges": [
+        "scr_run"
+      ]
+    },
+    {
+      "id": "scr_won",
+      "name": "Success",
+      "kind": "menu",
+      "unity_ref": {
+        "scene": "SunTrial",
+        "class": "SunTrial",
+        "object_path": "Training"
+      },
+      "nav_edges": [
+        "scr_run"
+      ]
+    },
+    {
+      "id": "scr_lost",
+      "name": "Timeout",
+      "kind": "menu",
+      "unity_ref": {
+        "scene": "SunTrial",
+        "class": "SunTrial",
+        "object_path": "Training"
+      },
+      "nav_edges": [
+        "scr_run"
+      ]
+    }
+  ],
+  "modes": [
+    {
+      "id": "mode_training",
+      "name": "Free training"
+    }
+  ],
+  "progression": {
+    "structure": "linear",
+    "nodes": [
+      {
+        "id": "node_sun_trial",
+        "name": "Sun Trial",
+        "ordinal": 1,
+        "objectives_total": 2
+      }
+    ]
+  }
+}
