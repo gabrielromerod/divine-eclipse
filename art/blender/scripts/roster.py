@@ -13,6 +13,9 @@ def wardrobe(g):
         'Raijin':dict(skin='C46046',hair='FFEBCB',ink='3B1533',shadow='9C1C29',cloth='B32132',gem='39CEEB',light='C6F7FF',lips='6C231F'),
         'Susanoo':dict(skin='DA8754',hair='182238',ink='221942',shadow='205B80',cloth='B8223E',gem='49CADD',light='EDFAFF',lips='78291F'),
         'Tsukuyomi':dict(skin='F6C29E',hair='251733',shadow='615380',ink='361337',cloth='8E294B',gem='DDC4FE',light='FAF8FF',gold='CCD4FC',edge='FFF2CE',lips='9C4441'),
+        'Viracocha':dict(skin='B4724F',hair='23223B',ink='322246',shadow='4F4863',cloth='753793',gem='33C9BD',light='ADFFF1',ivory='E4DAC9',lips='763C34'),
+        'Supay':dict(skin='83483E',hair='171326',ink='191632',cloth='623475',gem='49E7BA',light='C0FFE2',copper='A84A51',shadow='4A4B68',lips='73342A'),
+        'Pachamama':dict(skin='B86B45',hair='281B2B',ink='422242',shadow='296A6B',cloth='9E3A70',gem='2BB389',light='A4FFBF',gold='F2A738',edge='FFE18C',lips='872734'),
     }.get(g)
 def jewel(m,x,y,z,r,w,core='gem',metal='gold',sides=8):
     m.orb((x,y,z),(r,r*.48,r),metal,w,sides,4,smooth=False)
@@ -594,3 +597,211 @@ def pacific_head(m,g):
         moon(m,(0,-.162,2.212),.216,H,'gold')
         jewel(m,0,-.206,2.084,.042,H,'gem')
     else:andean_head(m,g)
+
+def terrace(m,p,w,span,step,k='gold',other='gem',fall=1):
+    # A relief with three terraces, broadest at the base. Leave both edges free.
+    x,y,z=p
+    for i in range(3):
+        width=span*(1-.297*i)
+        m.box((x,y,z+fall*i*step),(width,.055,step+.002),k,w)
+        m.box((x,y-.03,z+fall*i*step),(width*.765,.009,step*.55),other,w)
+
+def staff(m,s):
+    w=S if s<0 else L
+    x=s*1.045;y=-.049
+    h=2.248 if s<0 else 2.048
+    handle(m,-.225,h-1.64,x,y,.026,w)
+    for t in (h-.173,h-.117,h-.067):
+        m.bar((x,y,t),(x,y,t+.032),.035,'edge',w,8,smooth=False)
+    terrace(m,(x,y,h-.02),w,.292,.049,'edge','ink',-1)
+    m.box((x,y,h+.055),(.144,.117,.106),'gold',w)
+    for j in (-1,1):
+        m.bar((x+j*.108,y,h-.015),(x+j*.108,y,h+.176),.028,'gold',w,6,.042,False)
+        m.orb((x+j*.108,y,h+.191),(.047,.046,.046),'gem',w,6,3,smooth=False)
+    terrace(m,(x,y,h+.122),w,.312,.058,'gold','gem')
+    jewel(m,x,y-.058,h+.051,.069,w,'light')
+
+def andean_body(m,g):
+    if g=='Viracocha':
+        cuirass(m,True,'ivory')
+        for s,l in SIDES:
+            staff(m,s)
+            shoulders(m,s,l,1.1,'ivory')
+            a=l+'UpperArm'
+            # Pale masonry, repeated rain drops and gold-edged textile joints.
+            for i in range(3):
+                x=s*(.317+.077*i);z=1.733-i*.024
+                m.stack([(z-.132,.094,.221,-.003,x),(z-.019,.098,.202,0,x),
+                    (z,.096,.199,0,x),(z+.044,.076,.171,0,x)],['ink','gold','ivory'],a,8,False)
+                m.sweep([(x,-.212,z-.017),(x,-.231,z-.126),(x,-.228,z-.18)],
+                      [.008,.026,.005],'gem',a,6,False)
+            for i in range(3):
+                x=s*(.069+.047*i);y=-.243+.018*i;z=1.541+.025*i
+                m.sweep([(x,y,z),(x,y,z-.088),(x,y+.007,z-.153)], [.011,.024,.004],'ink',U,7,False)
+                m.sweep([(x,y-.009,z-.02),(x,y-.021,z-.091),(x,y+.006,z-.153)],[.007,.014,.003],'gem',U,6)
+            a=l+'LowerLeg'
+            m.stack([(.228,.104,.1,0,s*.142),(.249,.106,.105,-.007,s*.142),
+                    (.43,.106,.124,-.023,s*.142),(.476,.106,.122,-.025,s*.142)],
+                ['gold','ivory','trim'],a,10,False)
+        terrace(m,(0,-.227,1.403),C,.239,.045,'ink','gold',-1)
+        jewel(m,0,-.275,1.551,.091,U,'gem','gold')
+    elif g=='Supay':
+        # A narrow articulated vest. Dark stone split by luminous mineral seams.
+        for s,l in SIDES:
+            a=l+'UpperArm'
+            for j in range(3):
+                x=s*(.306+.036*j);z=1.702-.05*j
+                m.stack([(z-.081,.121,.145,0,x),(z-.071,.133,.161,-.003,x),
+                      (z-.038,.146,.163,-.005,x),(z+.053,.135,.152,0,x)],
+                    ['gem' if j==0 else 'gold','cloth','shadow'],a,9,False)
+            for j in range(4):
+                z=1.621-j*.096
+                m.sweep([(0,-.215+j*.016,z-.086),(s*.093,-.205+j*.016,z-.056),
+                            (s*(.242-j*.014),-.135+j*.014,z)],
+                     [(.053,.034),(.056,.037),(.04,.028)],'hair' if j%2 else 'ink',U,6,False,Z)
+                m.sweep([(0,-.244+j*.016,z-.115),(s*.107,-.225+j*.016,z-.08),
+                         (s*(.241-j*.018),-.158+j*.014,z-.019)],[.008,.011,.005],
+                           'gem' if j in (0,3) else 'gold',U,6,False)
+            for j in range(3):
+                x=s*(.125+.026*j)
+                m.sweep([(x,.089,1.751),(x*1.28,.147,1.611),(x*1.65,.21,1.423),
+                   (x*1.76,.219,1.287-.07*j)],[.031,.059,.047,.004],'cloth' if j==0 else 'ink',C,6,False)
+            # Paired claw-like stone shards, slightly swept and bound to a single grip.
+            w=S if s<0 else L
+            x=s*1.045
+            m.bar((x,-.049,1.536),(x,-.049,1.867),.037,'ink',w,7)
+            m.box((x,-.049,1.864),(.226,.086,.049),'gold',w)
+            for j in (-1,0,1):
+                u=x+.079*j
+                h=(2.263 if s<0 else 2.154)-.052*abs(j)
+                pts=[(u,-.049,1.869),(u+.031*j,-.069,1.941),(u+.045*j,-.146,h-.071),(u+.026*j,-.246,h)]
+                m.sweep(pts,[.044,.058,.038,.003],'ink',w,6,False,X)
+                m.sweep([(p[0],p[1]-.041,p[2]+.018) for p in pts],[.022,.026,.017,.003],'gem',w,6,False,X)
+            jewel(m,x,-.108,1.863,.052,w,'light')
+        terrace(m,(0,-.219,1.638),U,.311,.046,'gold','ink',-1)
+        jewel(m,0,-.272,1.569,.047,U)
+    else:harvest_body(m)
+
+def andean_head(m,g):
+    if g=='Viracocha':
+        hair_back(m,.255,.042)
+        beard(m,.128)
+        m.stack([(1.998,.181,.172,-.021),(2.03,.187,.179,-.021),(2.138,.206,.176,-.012),
+                 (2.166,.218,.183,-.012),(2.198,.206,.173,-.012)],
+                 ['gold','trim2','gold','ivory'],H,12,False)
+        for s in (-1,1):
+            for j in range(3):
+                x=s*(.157+.062*j);z=2.121-j*.042
+                m.box((x,-.018,z),(.061,.14,.183),'gold' if j%2 else 'ivory',H)
+                m.box((x,-.094,z),(.031,.024,.122),'ink',H)
+            m.bar((s*.169,-.008,1.966),(s*.169,-.008,1.814),.045,'gold',H,8,.063,False)
+            jewel(m,s*.169,-.059,1.831,.047,H,'light')
+            m.sweep([(s*.065,-.157,1.923),(s*.072,-.148,1.87),(s*.083,-.139,1.839)],
+                    [.009,.014,.006],'gem',H,6,False)
+        terrace(m,(0,-.046,2.214),H,.384,.058,'edge','ink')
+        terrace(m,(0,-.193,2.15),H,.304,.043,'ivory','ink')
+        jewel(m,0,-.219,2.072,.071,H,'gem','gold')
+    elif g=='Supay':
+        hair_back(m,.24,.039)
+        # Faceted dark mask. The square crown descends to the brow and the jaw.
+        m.stack([(1.773,.062,.084,-.095),(1.826,.114,.121,-.076),
+                 (1.904,.152,.162,-.052),(1.985,.162,.165,-.053),
+                 (2.055,.182,.162,-.033),(2.127,.172,.137,-.012),(2.157,.102,.116,0)],
+                ['gold','ink','shadow','ink','cloth','hair'],H,10,False)
+        for s in (-1,1):
+            # Two angular open eyes with a cut of green-gold ore.
+            pts=[(s*.016,-.231,1.937),(s*.093,-.202,1.972),(s*.14,-.145,1.977),
+                 (s*.107,-.193,1.93),(s*.052,-.222,1.92)]
+            m.panel(pts,'light',H,.014)
+            m.sweep([(s*.018,-.25,1.968),(s*.094,-.201,1.999),(s*.144,-.147,2.018)],
+                    [.013,.024,.011],'gold',H,6,False)
+            for j in range(3):
+                x=s*(.066+.03*j)
+                m.sweep([(x,-.213+.023*j,1.906),(x*.87,-.21+.02*j,1.871),
+                        (x*.63,-.195+.018*j,1.824+j*.011)],
+                        [.006,.011,.004],'gem' if j!=1 else 'gold',H,5,False)
+            for i in range(4):
+                x=s*(.136+.027*i)
+                m.sweep([(x*.88,-.02,2.116-i*.023),(x*1.16,.043,2.128-i*.043),
+                      (x*1.21,.088,1.95-i*.069),(x*1.56,.103,1.886-i*.038)],
+                      [.041,.055,.041,.002],'cloth' if i==1 else 'ink',H,6,False)
+            m.hoop((s*.168,-.05,1.861),.063,.014,'gold',H,12,5)
+        m.panel([(0,-.252,1.976),(.035,-.213,1.868),(0,-.249,1.846),(-.035,-.213,1.868)],'gold',H,.027)
+        m.stack([(2.075,.171,.163,-.012),(2.163,.181,.161,-.012),(2.204,.187,.134,-.008),
+             (2.216,.132,.111,0),(2.258,.132,.106,.01),(2.273,.088,.084,.022)],
+             ['ink','trim2','gold','ink','gem'],H,8,False)
+        terrace(m,(0,-.161,2.135),H,.398,.057,'gold','ink',-1)
+        jewel(m,0,-.218,2.129,.044,H,'gem','ink')
+        terrace(m,(0,-.207,1.842),H,.123,.021,'hair','gem',-1)
+    else:harvest_head(m)
+
+def sprout(m,base,s,r,w,k='gem'):
+    # The convex leaf wraps a lighter midrib.
+    x,y,z=base
+    pts=[(x+s*r*u,y-v*r,z+h*r) for u,v,h in [(0,0,0),(.18,.083,.356),(.603,.087,.524),(.992,0,.643)]]
+    m.sweep(pts,[r*.047,(r*.217,r*.106),(r*.192,r*.089),r*.011],k,w,7,False,X-Z)
+    m.sweep([(x,y-u*r,z) for (x,y,z),u in zip(pts,[.036,.088,.101,.01])],[r*.028,r*.033,r*.02,.002],
+        'edge' if k=='gold' else 'light',w,5)
+
+def harvest_body(m):
+    handle(m,-.194,.5,r=.032)
+    x=-1.045
+    for j in (-1,1):
+        m.sweep([(x,-.049,1.781),(x+.052*j,-.069,1.884),(x+.124*j,-.051,2.038),
+                 (x+.166*j,-.045,2.111)], [.024,.042,.029,.005],'gold',S,7)
+        sprout(m,(x+j*.008,-.08,1.932),j,.212,S)
+        sprout(m,(x+j*.011,-.087,2.027),j,.156,S)
+    m.orb((x,-.049,2.181),(.081,.069,.158),'edge',S,10,6,smooth=False)
+    for i in range(5):
+        h=2.085+i*.047
+        for j in range(6):
+            a=TAU*(j+i*.5)/6
+            r=.075-.008*abs(i-2)
+            m.orb((x+r*cos(a),-.049+r*sin(a),h),(.038,.037,.039),
+                'gold' if (i+j)%7!=0 else 'edge',S,6,3,smooth=False)
+    m.stack([(1.446,.244,.188,-.021,0,C),(1.487,.268,.204,-.019,0,C),
+        (1.585,.307,.214,-.011,0,U),(1.679,.232,.154,0,0,U),(1.72,.125,.127)],
+        ['trim','cloth','ink','gold'],U,16,False)
+    for s,l in SIDES:
+        folded(m,l,[(.207,.144,.12),(.312,.201,.161),(.383,.218,.165),
+              (.456,.213,.151),(.478,.201,.148),(.55,.185,.142),(.563,.185,.139)],
+              ['ink','cloth','cloth','gold','trim2','edge'])
+        for i in range(3):
+            x=s*(.166+i*.052)
+            m.sweep([(x,.121,1.691),(x*1.02,.174,1.592),(x*1.11,.24,1.41),
+                 (x*.963,.245,1.249+i*.052)],
+                [.035,.049,.042,.021],['cloth','ink','gold'],U,6,False)
+        stripe(m,[(s*.005,-.239,1.514),(s*.153,-.23,1.599),(s*.244,-.164,1.666),
+              (s*.299,-.069,1.753),(s*.301,.053,1.772)],['edge','gem','gold'],U,.023)
+        ribbon(m,s,1.501,'cloth',.049)
+        for i in range(4):
+            x=s*(.07+.046*i)
+            m.orb((x,-.224+.009*i*i,1.434+.022*i),(.021,.014,.032),'gold',C,7,3)
+        sprout(m,(0,-.246,1.509),s,.133,U)
+    jewel(m,0,-.271,1.486,.076,U,'light','gold')
+
+def harvest_head(m):
+    hair_back(m,.246,.036)
+    for s in (-1,1):
+        # The two braids split into three woven strands under a stepped band.
+        for j in range(3):
+            pts=[]
+            for i in range(12):
+                t=i/11
+                u=TAU*(t*2.6+j/3)
+                pts.append((s*(.143+.067*t+.018*cos(u)),-.061-.074*t+.015*sin(u),2.068-.454*t))
+            m.sweep(pts,.021,'hair' if j!=1 else 'black',H,6,True,X)
+        m.bar((s*.207,-.133,1.63),(s*.211,-.139,1.579),.041,'gold',H,8)
+        m.sweep([(s*.211,-.139,1.589),(s*.222,-.166,1.538),(s*.23,-.17,1.509)],
+            [.028,.047,.012],'hair',H,8,True)
+        m.hoop((s*.16,-.147,1.85),.041,.011,'gold',H,10,5)
+        jewel(m,s*.16,-.165,1.801,.029,H)
+    m.stack([(2.009,.174,.159,-.018),(2.043,.179,.174,-.018),
+        (2.093,.198,.172,-.016),(2.128,.212,.182,-.016),(2.152,.235,.199,-.021),
+        (2.179,.223,.206,-.01),(2.197,.165,.148,.006),(2.216,.103,.078,.014)],
+        ['gold','trim','ink','gold','cloth','trim2','gold'],H,16,False)
+    for j in (-1,1):
+        sprout(m,(0,-.18,2.125),j,.204,H)
+        sprout(m,(0,-.168,2.176),j,.135,H,'gold')
+    m.orb((0,-.161,2.239),(.047,.039,.102),'edge',H,8,4,smooth=False)
+    jewel(m,0,-.218,2.093,.068,H,'gem')
