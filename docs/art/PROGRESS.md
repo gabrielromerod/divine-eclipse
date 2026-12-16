@@ -26,24 +26,24 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 
 | Asset | Status | Evidence |
 | --- | --- | --- |
-| Zeus · Source | Queued | Pending |
-| Zeus · Model | Queued | Pending |
-| Zeus · Atlas | Queued | Pending |
-| Zeus · Avatar | Queued | Pending |
-| Zeus · Controller | Queued | Pending |
-| Zeus · Prefab | Queued | Pending |
-| Zeus · Idle | Queued | Pending |
-| Zeus · Run | Queued | Pending |
-| Zeus · BasicAttack | Queued | Pending |
-| Zeus · H1 | Queued | Pending |
-| Zeus · H2 | Queued | Pending |
-| Zeus · Ultimate | Queued | Pending |
-| Zeus · HitReact | Queued | Pending |
-| Zeus · Death | Queued | Pending |
-| Zeus · Victory | Queued | Pending |
-| Zeus · Channel | Queued | Pending |
-| Zeus · Portrait | Queued | Pending |
-| Zeus · Turntable | Queued | Pending |
+| Zeus · Source | Saved | [Zeus.blend](../../art/blender/source/Zeus.blend) |
+| Zeus · Model | Exported | [DE_Zeus_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Models/DE_Zeus_Humanoid.fbx) |
+| Zeus · Atlas | Generated | [DE_Zeus_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Textures/DE_Zeus_Atlas.png) |
+| Zeus · Avatar | Valid Humanoid | [DE_Zeus_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Models/DE_Zeus_Humanoid.fbx) |
+| Zeus · Controller | Played 10 clips | [Zeus-Unity.json](../../art/evidence/Zeus-Unity.json) |
+| Zeus · Prefab | Instantiated | [Zeus-Unity.json](../../art/evidence/Zeus-Unity.json) |
+| Zeus · Idle | Played in Unity | [Idle.png](../../art/renders/Zeus/Motion/Idle.png) |
+| Zeus · Run | Played in Unity | [Run.png](../../art/renders/Zeus/Motion/Run.png) |
+| Zeus · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Zeus/Motion/BasicAttack.png) |
+| Zeus · H1 | Played in Unity | [H1.png](../../art/renders/Zeus/Motion/H1.png) |
+| Zeus · H2 | Played in Unity | [H2.png](../../art/renders/Zeus/Motion/H2.png) |
+| Zeus · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Zeus/Motion/Ultimate.png) |
+| Zeus · HitReact | Played in Unity | [HitReact.png](../../art/renders/Zeus/Motion/HitReact.png) |
+| Zeus · Death | Played in Unity | [Death.png](../../art/renders/Zeus/Motion/Death.png) |
+| Zeus · Victory | Played in Unity | [Victory.png](../../art/renders/Zeus/Motion/Victory.png) |
+| Zeus · Channel | Played in Unity | [Channel.png](../../art/renders/Zeus/Motion/Channel.png) |
+| Zeus · Portrait | Rendered | [DE_Zeus_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Zeus_Portrait.png) |
+| Zeus · Turntable | Rendered | [Turntable.png](../../art/renders/Zeus/Turntable.png) |
 | Ra · Source | Queued | Pending |
 | Ra · Model | Queued | Pending |
 | Ra · Atlas | Queued | Pending |
@@ -99,14 +99,14 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Inti · Portrait | Queued | Pending |
 | Inti · Turntable | Queued | Pending |
 | Arena · Scene | Queued | Pending |
-| Zeus · Basic · VFX | Queued | Pending |
-| Zeus · Basic · Icon | Queued | Pending |
-| Zeus · H1 · VFX | Queued | Pending |
-| Zeus · H1 · Icon | Queued | Pending |
-| Zeus · H2 · VFX | Queued | Pending |
-| Zeus · H2 · Icon | Queued | Pending |
-| Zeus · Ultimate · VFX | Queued | Pending |
-| Zeus · Ultimate · Icon | Queued | Pending |
+| Zeus · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Zeus/Basic_Warning.png) |
+| Zeus · Basic · Icon | Sprite 256 px | [DE_Icon_Zeus_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_Basic.png) |
+| Zeus · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Zeus/H1_Warning.png) |
+| Zeus · H1 · Icon | Sprite 256 px | [DE_Icon_Zeus_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_H1.png) |
+| Zeus · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Greek/Zeus/H2_Warning.png) |
+| Zeus · H2 · Icon | Sprite 256 px | [DE_Icon_Zeus_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_H2.png) |
+| Zeus · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Greek/Zeus/Ultimate_Warning.png) |
+| Zeus · Ultimate · Icon | Sprite 256 px | [DE_Icon_Zeus_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_Ultimate.png) |
 | Poseidón · Basic · VFX | Queued | Pending |
 | Poseidón · Basic · Icon | Queued | Pending |
 | Poseidón · H1 · VFX | Queued | Pending |
@@ -227,3 +227,23 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Pachamama · H2 · Icon | Queued | Pending |
 | Pachamama · Ultimate · VFX | Queued | Pending |
 | Pachamama · Ultimate · Icon | Queued | Pending |
+| DE_Zeus_Weave | Generated | [DE_Zeus_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Materials/DE_Zeus_Weave.mat) |
+| DE_Zeus_Inlay | Generated | [DE_Zeus_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Materials/DE_Zeus_Inlay.mat) |
+| DE_Greek_Ring | Generated | [DE_Greek_Ring.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Ring.png) |
+| DE_Greek_Burst | Generated | [DE_Greek_Burst.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Burst.png) |
+| DE_Greek_Spark | Generated | [DE_Greek_Spark.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Spark.png) |
+| DE_Greek_Path | Generated | [DE_Greek_Path.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Path.png) |
+| DE_Greek_Halo | Generated | [DE_Greek_Halo.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Halo.png) |
+| DE_Zeus_Basic_Seal | Generated | [DE_Zeus_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Zeus/DE_Zeus_Basic_Seal.png) |
+| DE_Zeus_H1_Seal | Generated | [DE_Zeus_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Zeus/DE_Zeus_H1_Seal.png) |
+| DE_Zeus_H2_Seal | Generated | [DE_Zeus_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Zeus/DE_Zeus_H2_Seal.png) |
+| DE_Zeus_Ultimate_Seal | Generated | [DE_Zeus_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Zeus/DE_Zeus_Ultimate_Seal.png) |
+| DE_Zeus_Basic_Seal · Material | Generated | [DE_Zeus_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Zeus/DE_Zeus_Basic_Seal.mat) |
+| DE_Greek_Ring · Material | Generated | [DE_Greek_Ring.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Ring.mat) |
+| DE_Greek_Path · Material | Generated | [DE_Greek_Path.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Path.mat) |
+| DE_Greek_Spark · Material | Generated | [DE_Greek_Spark.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Spark.mat) |
+| DE_Greek_Burst · Material | Generated | [DE_Greek_Burst.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Burst.mat) |
+| DE_Greek_Halo · Material | Generated | [DE_Greek_Halo.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Marks/DE_Greek_Halo.mat) |
+| DE_Zeus_H1_Seal · Material | Generated | [DE_Zeus_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Zeus/DE_Zeus_H1_Seal.mat) |
+| DE_Zeus_H2_Seal · Material | Generated | [DE_Zeus_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Zeus/DE_Zeus_H2_Seal.mat) |
+| DE_Zeus_Ultimate_Seal · Material | Generated | [DE_Zeus_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Zeus/DE_Zeus_Ultimate_Seal.mat) |

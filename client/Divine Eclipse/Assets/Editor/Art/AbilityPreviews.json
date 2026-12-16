@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "god": "Zeus",
+      "realm": "Greek",
+      "role": "Mage",
+      "slot": "Basic",
+      "ability": "Divine Spark",
+      "shape": "Line",
+      "meters": 8,
+      "warning": 0.19,
+      "accent": "E9AC46",
+      "light": "AAEEFF",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Zeus",
+      "realm": "Greek",
+      "role": "Mage",
+      "slot": "H1",
+      "ability": "Chain Lightning",
+      "shape": "Line",
+      "meters": 12,
+      "warning": 0.38,
+      "accent": "E9AC46",
+      "light": "AAEEFF",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Zeus",
+      "realm": "Greek",
+      "role": "Mage",
+      "slot": "H2",
+      "ability": "Electric Field",
+      "shape": "Area",
+      "meters": 3,
+      "warning": 0.45,
+      "accent": "E9AC46",
+      "light": "AAEEFF",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Zeus",
+      "realm": "Greek",
+      "role": "Mage",
+      "slot": "Ultimate",
+      "ability": "Fury of Olympus",
+      "shape": "Ultimate",
+      "meters": 5,
+      "warning": 0.64,
+      "accent": "E9AC46",
+      "light": "AAEEFF",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
+    }
+  ]
+}

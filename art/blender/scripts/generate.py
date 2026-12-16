@@ -1,0 +1,78 @@
+"""Run with Blender --background --factory-startup --python-exit-code 1 --python ... -- <task> ..."""
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from champions import *
+import studio
+def build(g,quick):
+    sc=init()
+    root=champ(g)
+    tex=root/'Textures'/f'DE_{g}_Atlas.png'
+    mats=atlas(g,CHAMPS[g],tex)
+    mark(g+' · Atlas','Generated',tex)
+    rig=armature(g);m=Mesh();body(m,g);face(m,g)
+    obj=m.object(f'DE_{g}_Regalia',mats,rig)
+    clips,report=animate(rig,g)
+    data=dict(champion=g,triangles=len(obj.data.loop_triangles),vertices=len(obj.data.vertices),materials=len(obj.data.materials),
+        maxWeights=max(len(v.groups) for v in obj.data.vertices),texture=list(bpy.data.images.get(tex.name).size),animation=report)
+    write_json(CHECK/f'{g}.json',data)
+    if quick=='audit':
+        import audit
+        d=audit.geometry_check(sc,obj,rig,clips)
+        write_json(TMP/f'{g}-test.json',d)
+        return
+    if not quick:
+        assert 8000<=data['triangles']<=15000 and data['materials']<=2 and data['maxWeights']<=2
+        p=root/'Models'/f'DE_{g}_Humanoid.fbx'
+        for tr in rig.animation_data.nla_tracks:
+            tr.strips[0].extrapolation='NOTHING'
+            tr.mute=False
+        sc.frame_set(0)
+        for bone in rig.pose.bones:bone.matrix_basis=Matrix.Identity(4)
+        bpy.context.view_layer.update()
+        fbx([rig,obj],p,True)
+        mark(g+' · Model','Exported',p)
+        for tr in rig.animation_data.nla_tracks:tr.mute=True
+        rig.animation_data.action=clips['Idle']
+        sc.frame_set(1)
+        p=path(SRC/(g+'.blend'))
+        bpy.ops.wm.save_as_mainfile(filepath=str(p),compress=True)
+        mark(g+' · Source','Saved',p)
+    studio.show(g,sc,rig,clips,quick)
+def main(argv):
+    task,g,*options=argv
+    if task=='release':
+        for step in ('build','audit','motion'):main([step,g])
+    elif task=='check':build(g,'audit')
+    elif task in ('preview','build'):build(g,task=='preview')
+    elif task in ('motion','show'):
+        bpy.ops.wm.open_mainfile(filepath=str(SRC/(g+'.blend')))
+        rig=bpy.data.objects['Armature']
+        clips={n:bpy.data.actions[f'DE_{g}_Anim_{n}'] for n in CLIPS}
+        if task=='motion':studio.sequence(g,bpy.context.scene,rig,clips,options or CLIPS)
+        else:studio.show(g,bpy.context.scene,rig,clips)
+    elif task=='export':
+        bpy.ops.wm.open_mainfile(filepath=str(SRC/(g+'.blend')))
+        rig=bpy.data.objects['Armature']
+        rig.animation_data.action=None
+        for tr in rig.animation_data.nla_tracks:tr.mute=False
+        bpy.context.scene.frame_set(0)
+        fbx([rig,bpy.data.objects[f'DE_{g}_Regalia']],champ(g)/'Models'/f'DE_{g}_Humanoid.fbx',True)
+    elif task=='audit':
+        import audit
+        bpy.ops.wm.open_mainfile(filepath=str(SRC/(g+'.blend')))
+        rig=bpy.data.objects['Armature']
+        clips={n:bpy.data.actions[f'DE_{g}_Anim_{n}'] for n in (options or CLIPS)}
+        d=audit.geometry_check(bpy.context.scene,bpy.data.objects[f'DE_{g}_Regalia'],rig,clips)
+        write_json(CHECK/f'{g}-inspection.json',d)
+    elif task=='signals':
+        import signals
+        signals.generate(g)
+    elif task=='ui':
+        import icons
+        icons.generate(g)
+    elif task=='arena':
+        import arena
+        arena.generate()
+    else:raise ValueError(task)
+if __name__=='__main__':main(sys.argv[sys.argv.index('--')+1:])
