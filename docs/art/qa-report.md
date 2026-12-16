@@ -9,13 +9,16 @@ Unity and Blender triangle counts agree. Each character has a valid Humanoid ava
 | God | Triangles | Materials | Atlas px | Height m | Avatar and controller | Turntable | Camera | Inspection |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Zeus | [10,746](../../art/evidence/Zeus.json) | 2 | 1024 | 2.183 | [22 bones · 10 clips](../../art/evidence/Zeus-Unity.json) | [Four angles](../../art/renders/Zeus/Turntable.png) | [Isometric](../../art/renders/Zeus/Isometric.png) | [Pairs clear](../../art/evidence/Zeus-inspection.json) |
+| Poseidon | [11,748](../../art/evidence/Poseidon.json) | 2 | 1024 | 2.388 | [22 bones · 10 clips](../../art/evidence/Poseidon-Unity.json) | [Four angles](../../art/renders/Poseidon/Turntable.png) | [Isometric](../../art/renders/Poseidon/Isometric.png) | [Pairs clear](../../art/evidence/Poseidon-inspection.json) |
+| Ares | [11,200](../../art/evidence/Ares.json) | 2 | 1024 | 2.307 | [22 bones · 10 clips](../../art/evidence/Ares-Unity.json) | [Four angles](../../art/renders/Ares/Turntable.png) | [Isometric](../../art/renders/Ares/Isometric.png) | [Pairs clear](../../art/evidence/Ares-inspection.json) |
+| Athena | [11,482](../../art/evidence/Athena.json) | 2 | 1024 | 2.285 | [22 bones · 10 clips](../../art/evidence/Athena-Unity.json) | [Four angles](../../art/renders/Athena/Turntable.png) | [Isometric](../../art/renders/Athena/Isometric.png) | [Pairs clear](../../art/evidence/Athena-inspection.json) |
 | Ra | [12,908](../../art/evidence/Ra.json) | 2 | 1024 | 2.486 | [22 bones · 10 clips](../../art/evidence/Ra-Unity.json) | [Four angles](../../art/renders/Ra/Turntable.png) | [Isometric](../../art/renders/Ra/Isometric.png) | [Pairs clear](../../art/evidence/Ra-inspection.json) |
 | Amaterasu | [11,878](../../art/evidence/Amaterasu.json) | 2 | 1024 | 2.274 | [22 bones · 10 clips](../../art/evidence/Amaterasu-Unity.json) | [Four angles](../../art/renders/Amaterasu/Turntable.png) | [Isometric](../../art/renders/Amaterasu/Isometric.png) | [Pairs clear](../../art/evidence/Amaterasu-inspection.json) |
 | Inti | [10,656](../../art/evidence/Inti.json) | 2 | 1024 | 2.315 | [22 bones · 10 clips](../../art/evidence/Inti-Unity.json) | [Four angles](../../art/renders/Inti/Turntable.png) | [Isometric](../../art/renders/Inti/Isometric.png) | [Pairs clear](../../art/evidence/Inti-inspection.json) |
 
 ## Motion review
 
-1,796 frames at 30 Hz, including endpoints. Reviewed consecutive contact sheets for jumps, contact shifts, collisions and loop seams. Unity played every state through its controller with root motion off. Loop gap is the maximum mapped joint displacement across the seam. Stance drift compares foot positions over the two contact intervals, with class travel added. The failure threshold is 1 mm.
+3,145 frames at 30 Hz, including endpoints. Reviewed consecutive contact sheets for jumps, contact shifts, collisions and loop seams. Unity played every state through its controller with root motion off. Loop gap is the maximum mapped joint displacement across the seam. Stance drift compares foot positions over the two contact intervals, with class travel added. The failure threshold is 1 mm.
 
 [Mesh inspection](../../art/blender/scripts/audit.py) checks selected free limb, torso, prop and cloth pairs each frame. Intentional joins and grips are excluded. Floor is the lowest sampled vertex relative to ground. Values within 0.01 mm of zero reflect numeric precision. This sampled test cannot exclude contact between frames.
 
@@ -33,6 +36,36 @@ Early checks caught sliding contacts and intersections near a forearm and lower 
 | Zeus | [Death](../../art/renders/Zeus/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Zeus/Unity/Death.png) |
 | Zeus | [Victory](../../art/renders/Zeus/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Zeus/Unity/Victory.png) |
 | Zeus | [Channel](../../art/renders/Zeus/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Zeus/Unity/Channel.png) |
+| Poseidon | [Idle](../../art/renders/Poseidon/Motion/Idle.png) | 73 | 2.400 | 0.0006 | — | -0.0 | [Played](../../art/renders/Poseidon/Unity/Idle.png) |
+| Poseidon | [Run](../../art/renders/Poseidon/Motion/Run.png) | 19 | 0.600 | 0.0021 | 0.0067 | 0.0 | [Played](../../art/renders/Poseidon/Unity/Run.png) |
+| Poseidon | [BasicAttack](../../art/renders/Poseidon/Motion/BasicAttack.png) | 33 | 1.067 | — | — | -0.0 | [Played](../../art/renders/Poseidon/Unity/BasicAttack.png) |
+| Poseidon | [H1](../../art/renders/Poseidon/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Poseidon/Unity/H1.png) |
+| Poseidon | [H2](../../art/renders/Poseidon/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Poseidon/Unity/H2.png) |
+| Poseidon | [Ultimate](../../art/renders/Poseidon/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Poseidon/Unity/Ultimate.png) |
+| Poseidon | [HitReact](../../art/renders/Poseidon/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Poseidon/Unity/HitReact.png) |
+| Poseidon | [Death](../../art/renders/Poseidon/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Poseidon/Unity/Death.png) |
+| Poseidon | [Victory](../../art/renders/Poseidon/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Poseidon/Unity/Victory.png) |
+| Poseidon | [Channel](../../art/renders/Poseidon/Motion/Channel.png) | 49 | 1.600 | 0.0005 | — | -0.0 | [Played](../../art/renders/Poseidon/Unity/Channel.png) |
+| Ares | [Idle](../../art/renders/Ares/Motion/Idle.png) | 73 | 2.400 | 0.0006 | — | -0.0 | [Played](../../art/renders/Ares/Unity/Idle.png) |
+| Ares | [Run](../../art/renders/Ares/Motion/Run.png) | 19 | 0.600 | 0.0026 | 0.0091 | 0.0 | [Played](../../art/renders/Ares/Unity/Run.png) |
+| Ares | [BasicAttack](../../art/renders/Ares/Motion/BasicAttack.png) | 25 | 0.800 | — | — | -0.0 | [Played](../../art/renders/Ares/Unity/BasicAttack.png) |
+| Ares | [H1](../../art/renders/Ares/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Ares/Unity/H1.png) |
+| Ares | [H2](../../art/renders/Ares/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Ares/Unity/H2.png) |
+| Ares | [Ultimate](../../art/renders/Ares/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Ares/Unity/Ultimate.png) |
+| Ares | [HitReact](../../art/renders/Ares/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Ares/Unity/HitReact.png) |
+| Ares | [Death](../../art/renders/Ares/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Ares/Unity/Death.png) |
+| Ares | [Victory](../../art/renders/Ares/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Ares/Unity/Victory.png) |
+| Ares | [Channel](../../art/renders/Ares/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Ares/Unity/Channel.png) |
+| Athena | [Idle](../../art/renders/Athena/Motion/Idle.png) | 73 | 2.400 | 0.0008 | — | -0.0 | [Played](../../art/renders/Athena/Unity/Idle.png) |
+| Athena | [Run](../../art/renders/Athena/Motion/Run.png) | 19 | 0.600 | 0.0025 | 0.0070 | 0.0 | [Played](../../art/renders/Athena/Unity/Run.png) |
+| Athena | [BasicAttack](../../art/renders/Athena/Motion/BasicAttack.png) | 28 | 0.900 | — | — | -0.0 | [Played](../../art/renders/Athena/Unity/BasicAttack.png) |
+| Athena | [H1](../../art/renders/Athena/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Athena/Unity/H1.png) |
+| Athena | [H2](../../art/renders/Athena/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Athena/Unity/H2.png) |
+| Athena | [Ultimate](../../art/renders/Athena/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Athena/Unity/Ultimate.png) |
+| Athena | [HitReact](../../art/renders/Athena/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Athena/Unity/HitReact.png) |
+| Athena | [Death](../../art/renders/Athena/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Athena/Unity/Death.png) |
+| Athena | [Victory](../../art/renders/Athena/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Athena/Unity/Victory.png) |
+| Athena | [Channel](../../art/renders/Athena/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Athena/Unity/Channel.png) |
 | Ra | [Idle](../../art/renders/Ra/Motion/Idle.png) | 73 | 2.400 | 0.0007 | — | -0.0 | [Played](../../art/renders/Ra/Unity/Idle.png) |
 | Ra | [Run](../../art/renders/Ra/Motion/Run.png) | 19 | 0.600 | 0.0024 | 0.0067 | 0.0 | [Played](../../art/renders/Ra/Unity/Run.png) |
 | Ra | [BasicAttack](../../art/renders/Ra/Motion/BasicAttack.png) | 28 | 0.900 | — | — | -0.0 | [Played](../../art/renders/Ra/Unity/BasicAttack.png) |
@@ -63,6 +96,18 @@ Early checks caught sliding contacts and intersections near a forearm and lower 
 | Inti | [Death](../../art/renders/Inti/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Inti/Unity/Death.png) |
 | Inti | [Victory](../../art/renders/Inti/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Inti/Unity/Victory.png) |
 | Inti | [Channel](../../art/renders/Inti/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Inti/Unity/Channel.png) |
+
+### Extended roster
+
+Poseidon and Zeus share one camera and light rig in the [calibration render](../../art/renders/Roster/Calibration.png). The new prefabs add explicit grip curves and four AnimationEvents. The original four remain at the [MVP baseline](../decisions/2026-12-16-full-roster-art.md).
+
+Frames start at zero. The Editor advances each Animator controller across the key in half-frame bounds, checks the effect reference and verifies exactly one callback with active emitters. A second mesh audit uses actual Unity BakeMesh samples at 30 Hz. Floor is the lowest observed height and turn is the largest per-frame rotation of the held attribute. The mesh audit uses a 1 mm ground tolerance.
+
+| God | Run m/s | Basic s | Basic | H1 | H2 | Ult | Fired | Unity pairs | Floor mm | Turn ° |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Poseidon | 5.0 | 1.067 | 16 | 17 | 23 | 36 | [4/4](../../art/evidence/Poseidon-releases.json) | [Clear](../../art/evidence/Poseidon-skin.json) | -0.220 | 22.3 |
+| Ares | 6.0 | 0.800 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Ares-releases.json) | [Clear](../../art/evidence/Ares-skin.json) | -0.220 | 28.7 |
+| Athena | 5.5 | 0.900 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Athena-releases.json) | [Clear](../../art/evidence/Athena-skin.json) | -0.219 | 20.7 |
 
 ## Arena
 

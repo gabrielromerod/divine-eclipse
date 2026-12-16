@@ -12,14 +12,19 @@ generate_art() {
     "$BLENDER" --background --factory-startup --python-exit-code 1 \
         --python art/blender/scripts/generate.py -- "$@"
 }
-generate_art release Zeus
-generate_art details Zeus
+python3 art/blender/scripts/catalog.py
+generate_art fit Poseidon
+generate_art release Poseidon
 ```
 
 [generate.py](../../art/blender/scripts/generate.py) dispatches each target. The Blender installation supplies NumPy and OpenImageIO. No external art, typefaces or generator services are used. The [catalog](../../art/blender/scripts/catalog.py) reads the design tables, maps the two English asset aliases and writes PNGs without external fonts.
 
 | Target | Output |
 | --- | --- |
+| `fit God [God ...]` | Run a collision check and a low-cost camera pass for each named model |
+| `refit God Clip [Clip ...]` | Refresh FBX, source, stills and audit after a motion change. Render only the named sequences. Regenerate all sequences if geometry changed. |
+| `lineup Calibration`, `lineup All` | Side-by-side final rig renders under the same lens and lights |
+| `skin God` | Validate Unity-skinned surfaces after the Editor test |
 | `preview God` | Quick camera review, atlas, portrait and measurements |
 | `check God` | Mesh contact sampling before committing a final source |
 | `release God` | Build, save .blend, export FBX, inspect geometry and render the entire motion sequence |
@@ -39,18 +44,22 @@ Use the [Editor tools](../../client/Divine%20Eclipse/Assets/Editor/Art) on a sav
 
 ```sh
 unity command console status
-unity command script eval 'return DivineEclipse.Art.ArtPipeline.BuildChampion("Zeus");'
-unity command script eval 'return DivineEclipse.Art.ArtPipeline.TestChampion("Zeus");'
-unity command script eval 'return DivineEclipse.Art.ArtPipeline.BuildEffects("Zeus");'
-unity command script eval 'return DivineEclipse.Art.ArtPipeline.TestEffects("Zeus");'
-unity command script eval 'return DivineEclipse.Art.ArtPipeline.ImportIcons("Zeus");'
+unity command script eval 'return DivineEclipse.Art.ArtPipeline.BuildChampion("Poseidon");'
+unity command script eval 'return DivineEclipse.Art.ArtPipeline.TestChampion("Poseidon");'
+unity command script eval 'return DivineEclipse.Art.ArtPipeline.TestReleases("Poseidon");'
 unity command console status
 ```
 
-The importer reconstructs the reference T pose from the inverse bind matrices, maps 22 Humanoid bones, extracts native clips, sets three loops and disables root motion. Select animation states by their full clip names. The server retains movement authority. [Ability previews](../../client/Divine%20Eclipse/Assets/Editor/Art/AbilityPreviews.json) store per-slot presentation choices. Edit [signals.py](../../art/blender/scripts/signals.py) to persist a change through regeneration. A preview has no authority over collision or rewards.
+Run the example after the source, all frames and four effect prefabs exist. For changed effects use `BuildEffects("Poseidon")`, `TestEffects("Poseidon")` and `ImportIcons("Poseidon")` as appropriate. Recheck the 1 m grid after changing any emitter.
+
+The importer reconstructs the reference T pose from the inverse bind matrices, maps 22 Humanoid bones, extracts native clips, sets three loops and disables root motion. Select animation states by their full clip names. The server retains movement authority. For the extended roster the import mask also retains the animated Sign transform. [Roster.json](../../client/Divine%20Eclipse/Assets/Editor/Art/Roster.json) defines the release frame for each slot. The [display receiver](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/ChampionReleaseVisual.cs) reuses one instance per slot and responds only to release calls. TestReleases crosses each key in the controller graph and checks the actual Particle Systems.
+
+After TestChampion, run `generate_art skin Poseidon` from the root to check the temporary posed mesh samples in art/.scratch. Inspect rendered contact sheets before marking the character reviewed. Preserve the four original characters and use the extended roster as the regeneration target.
+
+[Ability previews](../../client/Divine%20Eclipse/Assets/Editor/Art/AbilityPreviews.json) store per-slot presentation choices. Edit [signals.py](../../art/blender/scripts/signals.py) to persist a change through regeneration. A preview has no authority over collision or rewards.
 
 For a full arena assembly, call `BuildKit()`, `BuildArena()` and `TestArena()` in order. The Editor restores the previous clean scene after assembly and review. Save metadata with assets. The [QA report](qa-report.md) describes what each measurement covers.
 
 ## Publish the evidence locally
 
-Run `python3 art/blender/scripts/report.py` from the root after validating all outputs. Review regenerated links, the video-frame contact sheets and each grid. Record the result in [PROGRESS](PROGRESS.md) before moving on. Use a clean import and macOS build for integration changes. Keep the build, logs and disposable imports out of Git. Never commit user settings or unrelated edits.
+Use `python3 art/blender/scripts/report.py --in-progress` during production. Run `python3 art/blender/scripts/report.py` from the root after validating all outputs. Review regenerated links, the video-frame contact sheets and each grid. Record the result in [PROGRESS](PROGRESS.md) before moving on. Use a clean import and macOS build for integration changes. Keep the build, logs and disposable imports out of Git. Never commit user settings or unrelated edits.

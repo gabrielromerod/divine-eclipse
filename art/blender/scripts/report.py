@@ -31,12 +31,15 @@ def fx(g,s):
 def record(p,lines):
     p.write_text('\n\n'.join(lines)+'\n')
     mark(p.stem,'Updated',p)
+def actors():
+    return [g for g in ROSTER if '--in-progress' not in sys.argv or g in MVP or
+        (evidence(g,'-skin').exists() and (g+' · Motion sheets | Inspected') in LOG.read_text())]
 def manifest():
     parts=['# Art asset manifest',
         'The [glossary](../glossary.md) supplies ability names. The asset IDs Poseidon and Athena correspond to Poseidón and Atenea. Links resolve to the exact source or Unity path. Each Unity asset travels with its .meta file. See [production log](PROGRESS.md), [pipeline](pipeline.md) and [measurements](qa-report.md).',
         '## Champions','Every row uses one shared Humanoid layout. The FBX contains the avatar and ten takes. The Animator uses in-place native clips. The triangle limit is 8,000–15,000 including attributes, with at most two materials and two 1,024 px atlases. Each portrait is a 512 px sprite.']
     heroes=[];moves=[]
-    for g,r in CHAMPS.items():
+    for g in actors():
         hero=champ(g)
         d=data(evidence(g,'-Unity'))
         assert dims(portrait(g))==(512,512) and d['humanoid'] and d['avatarValid'] and len(d['clips'])==10
@@ -67,8 +70,8 @@ def manifest():
             link(ARENA/'Models'/(p['id']+'.fbx')),link(ARENA/'Prefabs'/(p['id']+'.prefab')),'Built'] for p in KIT))]
     record(REPORT/'asset-manifest.md',parts)
 def qa():
-    proofs=[];clips=[];frames=0
-    for g in CHAMPS:
+    proofs=[];clips=[];frames=0;triggers=[]
+    for g in actors():
         b=data(evidence(g));u=data(evidence(g,'-Unity'));ins=data(evidence(g,'-inspection'))
         assert all(not v['groups'] for v in ins.values()),g
         assert b['triangles']==u['triangles'] and b['materials']==u['materialCount'] and b['texture']==[1024,1024]
@@ -77,6 +80,16 @@ def qa():
         proofs.append([g,link(evidence(g),f"{b['triangles']:,}"),u['materialCount'],u['atlasSize'],f"{u['skinnedHeight']:.3f}",
              link(evidence(g,'-Unity'),'22 bones · 10 clips'),link(out(g)/'Turntable.png','Four angles'),
              link(out(g)/'Isometric.png','Isometric'),link(evidence(g,'-inspection'),'Pairs clear')])
+        if g not in MVP:
+            import_check=data(evidence(g,'-skin'))
+            assert all(not d['groups'] and d['deepest'][2]>-1 for d in import_check.values()),g
+            events=data(evidence(g,'-releases'))['items']
+            assert len(events)==4 and all(e['fired']==1 and e['releaseFrame']==releases(g)[e['move']] for e in events)
+            assert b['speed']==speed(g)==u['velocity'] and u['clips'][2]['frames']==basic_frames(g)+1
+            triggers.append([g,speed(g),f"{u['clips'][2]['seconds']:.3f}",*(e['releaseFrame'] for e in events),
+                link(evidence(g,'-releases'),'4/4'),link(evidence(g,'-skin'),'Clear'),
+                f"{min(x['deepest'][2] for x in import_check.values()):.3f}",
+                f"{max(x['maxTurnDeg'] for x in u['clips']):.1f}"])
         for c in u['clips']:
             n=c['name'];p=out(g)/'Motion'/n
             assert c['played'] and c['frames']==len(list(p.glob('*.png')))==b['animation'][n]['frames']
@@ -93,6 +106,10 @@ def qa():
            f"{link(ART/'blender/scripts/audit.py','Mesh inspection')} checks selected free limb, torso, prop and cloth pairs each frame. Intentional joins and grips are excluded. Floor is the lowest sampled vertex relative to ground. Values within 0.01 mm of zero reflect numeric precision. This sampled test cannot exclude contact between frames.",
            'Early checks caught sliding contacts and intersections near a forearm and lower cloth. Corrected stance travel, held attributes and cloth clearances before the recorded passes. Recovered missing floor orientation on static FBX import and corrected horizontal billboard scaling against the grid.',
            table(['God','Sequence','Frames','Seconds','Loop mm','Stance mm','Floor mm','Unity'],clips)]
+    lines+=['### Extended roster',
+           f"Poseidon and Zeus share one camera and light rig in the {link(OUT/'Roster/Calibration.png','calibration render')}. The new prefabs add explicit grip curves and four AnimationEvents. The original four remain at the [MVP baseline](../decisions/2026-12-16-full-roster-art.md).",
+           'Frames start at zero. The Editor advances each Animator controller across the key in half-frame bounds, checks the effect reference and verifies exactly one callback with active emitters. A second mesh audit uses actual Unity BakeMesh samples at 30 Hz. Floor is the lowest observed height and turn is the largest per-frame rotation of the held attribute. The mesh audit uses a 1 mm ground tolerance.',
+           table(['God','Run m/s','Basic s','Basic','H1','H2','Ult','Fired','Unity pairs','Floor mm','Turn °'],triggers)]
     a=data(evidence('Arena'))
     lines+=['## Arena',
          f"{link(evidence('Arena'),'Unity measurement')} · {a['width']:.3f} × {a['depth']:.3f} m · {len(KIT)} kit parts · {a['pieces']} instances · {a['triangles']:,} environment triangles. The scene contains {a['altars']} regional altars, {a['regionalSanctuaries']} regional sanctuaries, {a['centralSanctuaries']} central sanctuary, {a['relics']} central relic and {a['accesses']} gates. Four MVP prefabs instantiated.",

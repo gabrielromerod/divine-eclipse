@@ -45,8 +45,17 @@ def build(g,quick):
 def main(argv):
     task,g,*options=argv
     actor(g)
-    if task=='release':
-        for step in ('build','audit','motion'):main([step,g])
+    if task=='fit':
+        for key in [g,*options]:
+            main(['check',key])
+            main(['preview',key])
+    elif task=='release':
+        for key in [g,*options]:
+            for step in ('build','audit','motion'):main([step,key])
+    elif task=='refit':
+        main(['build',g])
+        main(['audit',g])
+        main(['motion',g,*options])
     elif task=='check':build(g,'audit')
     elif task=='pose':build(g,options)
     elif task in ('preview','build'):build(g,task=='preview')

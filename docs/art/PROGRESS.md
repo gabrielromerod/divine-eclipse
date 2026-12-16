@@ -612,42 +612,42 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Poseidon · Channel | Played in Unity | [Channel.png](../../art/renders/Poseidon/Motion/Channel.png) |
 | Poseidon · Portrait | Sprite 512 px | [DE_Poseidon_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Poseidon_Portrait.png) |
 | Poseidon · Turntable | Rendered | [Turntable.png](../../art/renders/Poseidon/Turntable.png) |
-| Ares · Source | Queued | Pending |
-| Ares · Model | Queued | Pending |
-| Ares · Atlas | Queued | Pending |
-| Ares · Avatar | Queued | Pending |
-| Ares · Controller | Queued | Pending |
-| Ares · Prefab | Queued | Pending |
-| Ares · Idle | Queued | Pending |
-| Ares · Run | Queued | Pending |
-| Ares · BasicAttack | Queued | Pending |
-| Ares · H1 | Queued | Pending |
-| Ares · H2 | Queued | Pending |
-| Ares · Ultimate | Queued | Pending |
-| Ares · HitReact | Queued | Pending |
-| Ares · Death | Queued | Pending |
-| Ares · Victory | Queued | Pending |
-| Ares · Channel | Queued | Pending |
-| Ares · Portrait | Queued | Pending |
-| Ares · Turntable | Queued | Pending |
-| Athena · Source | Queued | Pending |
-| Athena · Model | Queued | Pending |
-| Athena · Atlas | Queued | Pending |
-| Athena · Avatar | Queued | Pending |
-| Athena · Controller | Queued | Pending |
-| Athena · Prefab | Queued | Pending |
-| Athena · Idle | Queued | Pending |
-| Athena · Run | Queued | Pending |
-| Athena · BasicAttack | Queued | Pending |
-| Athena · H1 | Queued | Pending |
-| Athena · H2 | Queued | Pending |
-| Athena · Ultimate | Queued | Pending |
-| Athena · HitReact | Queued | Pending |
-| Athena · Death | Queued | Pending |
-| Athena · Victory | Queued | Pending |
-| Athena · Channel | Queued | Pending |
-| Athena · Portrait | Queued | Pending |
-| Athena · Turntable | Queued | Pending |
+| Ares · Source | Saved | [Ares.blend](../../art/blender/source/Ares.blend) |
+| Ares · Model | Exported | [DE_Ares_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Models/DE_Ares_Humanoid.fbx) |
+| Ares · Atlas | Generated | [DE_Ares_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Textures/DE_Ares_Atlas.png) |
+| Ares · Avatar | Valid Humanoid | [DE_Ares_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Models/DE_Ares_Humanoid.fbx) |
+| Ares · Controller | Played 10 clips | [Ares-Unity.json](../../art/evidence/Ares-Unity.json) |
+| Ares · Prefab | Instantiated | [Ares-Unity.json](../../art/evidence/Ares-Unity.json) |
+| Ares · Idle | Played in Unity | [Idle.png](../../art/renders/Ares/Motion/Idle.png) |
+| Ares · Run | Played in Unity | [Run.png](../../art/renders/Ares/Motion/Run.png) |
+| Ares · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Ares/Motion/BasicAttack.png) |
+| Ares · H1 | Played in Unity | [H1.png](../../art/renders/Ares/Motion/H1.png) |
+| Ares · H2 | Played in Unity | [H2.png](../../art/renders/Ares/Motion/H2.png) |
+| Ares · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Ares/Motion/Ultimate.png) |
+| Ares · HitReact | Played in Unity | [HitReact.png](../../art/renders/Ares/Motion/HitReact.png) |
+| Ares · Death | Played in Unity | [Death.png](../../art/renders/Ares/Motion/Death.png) |
+| Ares · Victory | Played in Unity | [Victory.png](../../art/renders/Ares/Motion/Victory.png) |
+| Ares · Channel | Played in Unity | [Channel.png](../../art/renders/Ares/Motion/Channel.png) |
+| Ares · Portrait | Sprite 512 px | [DE_Ares_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Ares_Portrait.png) |
+| Ares · Turntable | Rendered | [Turntable.png](../../art/renders/Ares/Turntable.png) |
+| Athena · Source | Saved | [Athena.blend](../../art/blender/source/Athena.blend) |
+| Athena · Model | Exported | [DE_Athena_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Models/DE_Athena_Humanoid.fbx) |
+| Athena · Atlas | Generated | [DE_Athena_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Textures/DE_Athena_Atlas.png) |
+| Athena · Avatar | Valid Humanoid | [DE_Athena_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Models/DE_Athena_Humanoid.fbx) |
+| Athena · Controller | Played 10 clips | [Athena-Unity.json](../../art/evidence/Athena-Unity.json) |
+| Athena · Prefab | Instantiated | [Athena-Unity.json](../../art/evidence/Athena-Unity.json) |
+| Athena · Idle | Played in Unity | [Idle.png](../../art/renders/Athena/Motion/Idle.png) |
+| Athena · Run | Played in Unity | [Run.png](../../art/renders/Athena/Motion/Run.png) |
+| Athena · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Athena/Motion/BasicAttack.png) |
+| Athena · H1 | Played in Unity | [H1.png](../../art/renders/Athena/Motion/H1.png) |
+| Athena · H2 | Played in Unity | [H2.png](../../art/renders/Athena/Motion/H2.png) |
+| Athena · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Athena/Motion/Ultimate.png) |
+| Athena · HitReact | Played in Unity | [HitReact.png](../../art/renders/Athena/Motion/HitReact.png) |
+| Athena · Death | Played in Unity | [Death.png](../../art/renders/Athena/Motion/Death.png) |
+| Athena · Victory | Played in Unity | [Victory.png](../../art/renders/Athena/Motion/Victory.png) |
+| Athena · Channel | Played in Unity | [Channel.png](../../art/renders/Athena/Motion/Channel.png) |
+| Athena · Portrait | Sprite 512 px | [DE_Athena_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Athena_Portrait.png) |
+| Athena · Turntable | Rendered | [Turntable.png](../../art/renders/Athena/Turntable.png) |
 | Horus · Source | Queued | Pending |
 | Horus · Model | Queued | Pending |
 | Horus · Atlas | Queued | Pending |
@@ -819,3 +819,17 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Poseidon · Mesh audit | Clear at 30 Hz | [Poseidon-inspection.json](../../art/evidence/Poseidon-inspection.json) |
 | Poseidon · Isometric | Inspected | [Isometric.png](../../art/renders/Poseidon/Isometric.png) |
 | Poseidon · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Poseidon/Motion/BasicAttack.png) |
+| DE_Ares_Weave | Generated | [DE_Ares_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Materials/DE_Ares_Weave.mat) |
+| DE_Ares_Inlay | Generated | [DE_Ares_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Materials/DE_Ares_Inlay.mat) |
+| Ares · Release events | Fired all four | [Ares-releases.json](../../art/evidence/Ares-releases.json) |
+| Ares · Unity skin | Clear at 30 Hz | [Ares-skin.json](../../art/evidence/Ares-skin.json) |
+| Ares · Mesh audit | Clear at 30 Hz | [Ares-inspection.json](../../art/evidence/Ares-inspection.json) |
+| Ares · Isometric | Inspected | [Isometric.png](../../art/renders/Ares/Isometric.png) |
+| Ares · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Ares/Motion/BasicAttack.png) |
+| DE_Athena_Weave | Generated | [DE_Athena_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Materials/DE_Athena_Weave.mat) |
+| DE_Athena_Inlay | Generated | [DE_Athena_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Materials/DE_Athena_Inlay.mat) |
+| Athena · Unity skin | Clear at 30 Hz | [Athena-skin.json](../../art/evidence/Athena-skin.json) |
+| Athena · Release events | Fired all four | [Athena-releases.json](../../art/evidence/Athena-releases.json) |
+| Athena · Mesh audit | Clear at 30 Hz | [Athena-inspection.json](../../art/evidence/Athena-inspection.json) |
+| Athena · Isometric | Inspected | [Isometric.png](../../art/renders/Athena/Isometric.png) |
+| Athena · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Athena/Motion/BasicAttack.png) |
