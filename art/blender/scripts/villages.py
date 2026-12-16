@@ -291,3 +291,125 @@ def japanese(reg):
     reg.scatter(['Outcrop'],39,exclude=reserved,sc=(.52,1.03))
     reg.wildlife([(-35,51),(5,67),(39,65)])
     quilt(reg,'Sedge',lambda m,g,p:plant(m,g,p,5,g.uniform(.27,.63),.085),72)
+
+def egyptian(reg):
+    reg.common()
+    m=Kit()
+    for s in [-1,1]:
+        x=s*5.12
+        # Tall paired pylons, flared cavetto cornice and a winged disc across the aperture.
+        taper(m,x,0,-1.85,5.55,4.26,8.85,4.47,3.19,'skin')
+        m.slab(x,0,.18,5.39,3.98,.35,'hair')
+        m.slab(x,0,6.68,4.71,3.4,.51,'trim')
+        taper(m,x,0,7.18,4.73,3.43,.62,5.23,4.11,'ivory')
+        m.slab(x,0,7.8,5.34,4.23,.2,'gold')
+        for a in (-1,1):
+            m.box((x,a*1.862,3.62),(3.72,.223,4.78),'cloth',None,rot(a*3.4,0,0),.074)
+            for j in (-1,1):
+                m.box((x+j*1.65,a*1.979,3.62),(.137,.178,4.77),'gold',None,rot(a*3.4,0,0))
+            m.bar((x,a*2.03,4.48),(x,a*1.92,4.48),.846,'gold',None,20)
+            for j in range(9):
+                t=(j-4)*.283
+                m.bar((x+.84*sin(t),a*2.06,4.48-.84*cos(t)),(x+1.53*sin(t),a*2.158,4.48-1.95*cos(t)),
+                      .055,'ivory',None,6,.098)
+        m.block(-x,2.64,0,5.24,8.4,3.96)
+    m.slab(0,0,4.91,6.45,2.78,.78,'trim2')
+    m.slab(0,0,5.63,6.45,2.98,.29,'gold')
+    for a in (-1,1):
+        m.bar((0,a*1.23,5.32),(0,a*1.62,5.32),.71,'copper',None,16)
+        for j in range(7):
+            for s in (-1,1):
+                m.box((s*(j*.21+.76),a*1.44,5.26+.055*j),(.178,.19,.87-j*.088),'gold' if j%2 else 'light',None,rot(0,21*s,0))
+    reg.asset('PylonCourt',m,r=8.21)
+    reg.put('PylonCourt',12,73)
+    m=Kit()
+    m.slab(0,0,-1.4,1.93,1.93,2.18,'hair')
+    m.slab(0,0,.77,2.13,2.13,.224,'gold')
+    taper(m,0,0,1,1.45,1.45,8,.86,.86,'ivory')
+    taper(m,0,0,9,.86,.86,1.49,.028,.028,'gold')
+    for j in range(6):
+        for s in [-1,1]:
+            r=.732-j*.039
+            m.box((0,s*r,1.68+j*1.11),(.242,.099,.242),'cloth',None,rot(0,45,0))
+            m.slab(0,r*s,1.25+j*1.11,.521,.086,.119,'copper',0)
+    m.block(0,-.17,0,1.93,2.25,1.93)
+    m.block(0,4.2,0,1.28,7.31,1.28)
+    reg.asset('SolarObelisk',m,r=1.39)
+    reg.put('SolarObelisk',4,65,0,.87)
+    reg.put('SolarObelisk',18.5,60.28,0,.68)
+    m=Kit()
+    for j in range(24):
+        w=39-1.61*j
+        taper(m,0,0,j*.96,w,w,.96,w-1.41,w-1.41,'skin' if j<21 else 'gold')
+    reg.asset('HorizonPyramid',m,'Horizon')
+    reg.put('HorizonPyramid',-9,103,5)
+    reg.put('HorizonPyramid',-32,99,-12,.61)
+    m=Kit()
+    for j in range(27):
+        x=6*(j-13)
+        crown(m,(x,-10,-3),(9,9,reg.seed.uniform(6,10)),'skin',8)
+    reg.asset('DuneSea',m,'Horizon')
+    reg.put('DuneSea',0,81)
+    m=Kit()
+    m.slab(0,0,-1.32,4.23,3.71,1.55,'hair')
+    taper(m,0,0,.18,4.24,3.61,2.71,3.96,3.28,'ivory')
+    m.slab(0,0,2.8,4.41,3.72,.29,'trim')
+    m.slab(0,0,3.13,4.12,3.55,.13,'skin')
+    for a in (-1,1):
+        m.slab(0,a*1.757,0,1.08,.24,2.29,'ink')
+        m.slab(0,a*1.84,2.13,1.56,.44,.34,'cloth')
+        m.slab(a*2.04,0,1.37,.27,1.22,.73,'hair')
+        for j in range(-2,3):
+            m.bar((j*.78,a*1.32,2.64),(j*.78,a*2.13,2.64),.117,'leather',None,6)
+        m.slab(a*1.89,0,3.19,.24,3.26,.43,'ivory')
+    m.orb((0,-.24,3.23),(1.27,1.3,1.08),'cloth',None,10,4,smooth=False)
+    m.disc(4.17,.31,.45,'gold',8,.04)
+    reg.asset('RiverHouse',m,body=(4.17,2.91,3.6))
+    m=Kit()
+    m.sweep([(0,0,-.44),(0,.011,.85),(.16,.01,2.54),(.48,.1,4.15)],[.4,.31,.237,.159],'leather',None,7,False)
+    for j in range(9):
+        m.disc(.32*j,.338-.013*j,.08,'black',7,.316-.013*j,.012,.021*j)
+    for j in range(17):
+        d=V((cos(j*2.4),sin(j*2.4),0));q=V((.48,.1,4.07));u=d.cross(Z)
+        end=q+d*(2.63-j*.074)+Z*(-1.02+j*.124)
+        frond(m,q,end,.412,'lips' if j%3 else 'edge',1.04)
+        for a in (-1,1):
+            for k in range(3):
+                t=.28+k*.204
+                c=q.lerp(end,t)+Z*t*(1-t)*3.24
+                frond(m,c,c+u*a*(.43-.06*k)+d*.41-Z*.24,.136,'lips',.096)
+    for a in (-1,1):m.orb((.48+a*.31,.1,3.83),(.242,.31,.36),'black',None,6,3,smooth=False)
+    reg.asset('DatePalm',m,'Leaves',(.61,3.25,.59),.45)
+    reg.flags([(-6.8,65,10),(-19.2,65,-10)])
+    grove(reg)
+    def river(z):return 34.7+cos(z*.239)*2.37+(z-46)*.18,2.16+2.68*math.exp(-((z-61)/6)**2)
+    water(reg,'Oasis',river,36,78)
+    reg.town(['RiverHouse'],(16,35),7,14.3)
+    reg.town(['RiverHouse'],(-30,49),4,21)
+    def banks(x,z):return abs(x-river(z)[0])<river(z)[1]+.37 and z>=36
+    reg.scatter(['DatePalm'],52,(22,39,55,76),banks,(.71,1.13),1.88)
+    reg.scatter(['DatePalm'],31,exclude=banks)
+    reg.scatter(['Outcrop'],52,exclude=banks,sc=(.45,1.12))
+    reg.wildlife([(33,55),(12,63),(-27,52)])
+    quilt(reg,'OasisGrass',lambda m,g,p:plant(m,g,p,6,g.uniform(.24,.73),.141),56,
+          lambda x,z:(22<x<51 and z>36) or reg.seed.random()<.08)
+
+def eclipse(reg):
+    # An open orrery. Keep the four-meter closing circle free and all spokes connected.
+    m=Kit()
+    m.disc(-.14,.84,.43,'hair',8,.73)
+    m.disc(.28,.71,.105,'gold',8,.67)
+    m.disc(.37,.56,1.58,'ink',8,.26)
+    m.disc(1.93,.39,.19,'gold',8,.46)
+    m.hoop((0,0,2.97),.96,.071,'gold',None,24,6)
+    m.hoop((0,0,2.97),.77,.042,'light',None,24,6,normal=unit((1,1,.36)))
+    m.orb((0,0,2.97),.41,'ink',None,10,6)
+    reg.asset('Armillary',m,'Pulse',(.88,2,.88),.83)
+    for j in range(4):reg.put('Armillary',*world(j,15.89,15.89),45+90*j)
+    m=Kit()
+    for j in range(24):
+        t=TAU*j/24
+        v=V((cos(t),sin(t),0));u=v.cross(Z)
+        c=v*9.31+Z*.053
+        m.face([m.vertex(p,None) for p in (c+v*.26,c-u*.099,c-v*.26,c+u*.099)],'gold' if j%3 else 'light')
+    reg.asset('Meridian',m,'Pulse');reg.put('Meridian',0,0)
