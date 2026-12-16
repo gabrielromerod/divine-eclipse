@@ -382,7 +382,7 @@ def inca(reg):
     quilt(reg,'Ichu',ichu,114,lambda x,z:not reserved(x,z))
 
 if __name__=='__main__':
-    from villages import greek, japanese
+    from villages import greek, japanese, egyptian, eclipse
     args=sys.argv[sys.argv.index('--')+1:]
     for realm in args:
         init();reg=Region(REALMS.index(realm))

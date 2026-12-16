@@ -1,0 +1,68 @@
+{
+  "parts": [
+    {
+      "id": "DE_Eclipse_Armillary",
+      "style": "Pulse",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0.85,
+          "z": 0,
+          "w": 0.88,
+          "h": 2.3,
+          "d": 0.88
+        }
+      ],
+      "triangles": 824
+    },
+    {
+      "id": "DE_Eclipse_Meridian",
+      "style": "Pulse",
+      "boxes": [],
+      "triangles": 48
+    }
+  ],
+  "spots": [
+    {
+      "id": "DE_Eclipse_Armillary",
+      "x": 15.89,
+      "y": 0,
+      "z": 15.89,
+      "yaw": 405,
+      "size": 1
+    },
+    {
+      "id": "DE_Eclipse_Armillary",
+      "x": 15.89,
+      "y": 0,
+      "z": -15.89,
+      "yaw": 495,
+      "size": 1
+    },
+    {
+      "id": "DE_Eclipse_Armillary",
+      "x": -15.89,
+      "y": 0,
+      "z": -15.89,
+      "yaw": 585,
+      "size": 1
+    },
+    {
+      "id": "DE_Eclipse_Armillary",
+      "x": -15.89,
+      "y": 0,
+      "z": 15.89,
+      "yaw": 675,
+      "size": 1
+    },
+    {
+      "id": "DE_Eclipse_Meridian",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 360,
+      "size": 1
+    }
+  ],
+  "gaps": []
+}

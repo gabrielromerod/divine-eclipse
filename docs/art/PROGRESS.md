@@ -21,6 +21,7 @@ External operations planned for this pass include reading Unity documentation an
 - Inca calibration complete. Moved the fitted walls clear of both trails, gave the river a visible ford and checked sunlight, stairs and crossings with [three camera views](../../art/renders/Practice/Calibration/). [Open](../../art/evidence/Practice/Inca.txt) 1,680 paths, [closed](../../art/evidence/Practice/IncaDetour.txt) 1,656, [restored](../../art/evidence/Practice/IncaRestored.txt) 1,680. The latter two checks used Play Mode with both obstacles. Console had zero errors.
 - Olympus placed and checked. Widened the temple portico to clear the whole road and kept the marble roof separate for sightlines. [183 placements](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Greek_Scenery.json), [1,680 paths and 152 direct routes](../../art/evidence/Practice/Olympus.txt) passed. Inspected the whitewashed settlement and charge markings from the isometric camera.
 - Japanese region assembled with the tiered keep, two torii, pine and cherry trees, pond, villages and six cover footprints. Restored the legacy Bamboo mesh byte for byte after detecting a name collision. Generator now checks legacy IDs. [Placements and named shortcut](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Japanese_Scenery.json) · [route checks](../../art/evidence/Practice/Shrines.txt).
+- Built the western pylon court, obelisks, river, reed beds, palm settlement and central armillaries. Inspected both regions. All [1,680 paths and 152 direct trails](../../art/evidence/Practice/Dressed.txt) pass after dressing. Checking individual solid footprints and visible gaps next.
 
 ## Verification snapshot · December 16
 
@@ -1448,3 +1449,58 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Japanese_Sedge2 · Prefab | Grass, 1440 triangles | [DE_Japanese_Sedge2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sedge2.prefab) |
 | DE_Japanese_Sedge3 · Prefab | Grass, 1440 triangles | [DE_Japanese_Sedge3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sedge3.prefab) |
 | Practice · Shrines | (160.00, 4.66, 160.00) / 6864 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Shrines.txt](../../art/evidence/Practice/Shrines.txt) |
+| DE_Egyptian_Countryside · Texture | 1024 px | [DE_Egyptian_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Egyptian_Countryside.png) |
+| DE_Egyptian_Outcrop · Model | 60 triangles | [DE_Egyptian_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Outcrop.fbx) |
+| DE_Egyptian_Hearth · Model | 144 triangles | [DE_Egyptian_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Hearth.fbx) |
+| DE_Egyptian_Swallow · Model | 48 triangles | [DE_Egyptian_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Swallow.fbx) |
+| DE_Egyptian_Pennant · Model | 22 triangles | [DE_Egyptian_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Pennant.fbx) |
+| DE_Egyptian_Standard · Model | 108 triangles | [DE_Egyptian_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Standard.fbx) |
+| DE_Egyptian_PylonCourt · Model | 1960 triangles | [DE_Egyptian_PylonCourt.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_PylonCourt.fbx) |
+| DE_Egyptian_SolarObelisk · Model | 368 triangles | [DE_Egyptian_SolarObelisk.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_SolarObelisk.fbx) |
+| DE_Egyptian_HorizonPyramid · Model | 288 triangles | [DE_Egyptian_HorizonPyramid.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_HorizonPyramid.fbx) |
+| DE_Egyptian_DuneSea · Model | 1620 triangles | [DE_Egyptian_DuneSea.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_DuneSea.fbx) |
+| DE_Egyptian_RiverHouse · Model | 644 triangles | [DE_Egyptian_RiverHouse.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_RiverHouse.fbx) |
+| DE_Egyptian_DatePalm · Model | 832 triangles | [DE_Egyptian_DatePalm.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_DatePalm.fbx) |
+| DE_Egyptian_ReedBed0 · Model | 4672 triangles | [DE_Egyptian_ReedBed0.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_ReedBed0.fbx) |
+| DE_Egyptian_ReedBed1 · Model | 3184 triangles | [DE_Egyptian_ReedBed1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_ReedBed1.fbx) |
+| DE_Egyptian_ReedBed2 · Model | 2272 triangles | [DE_Egyptian_ReedBed2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_ReedBed2.fbx) |
+| DE_Egyptian_ReedBed3 · Model | 4672 triangles | [DE_Egyptian_ReedBed3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_ReedBed3.fbx) |
+| DE_Egyptian_OasisFord · Model | 3360 triangles | [DE_Egyptian_OasisFord.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisFord.fbx) |
+| DE_Egyptian_OasisBank · Model | 2936 triangles | [DE_Egyptian_OasisBank.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisBank.fbx) |
+| DE_Egyptian_Oasis · Model | 2352 triangles | [DE_Egyptian_Oasis.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Oasis.fbx) |
+| DE_Egyptian_OasisGrass0 · Model | 552 triangles | [DE_Egyptian_OasisGrass0.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass0.fbx) |
+| DE_Egyptian_OasisGrass1 · Model | 1344 triangles | [DE_Egyptian_OasisGrass1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass1.fbx) |
+| DE_Egyptian_OasisGrass2 · Model | 1344 triangles | [DE_Egyptian_OasisGrass2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass2.fbx) |
+| DE_Egyptian_OasisGrass3 · Model | 1344 triangles | [DE_Egyptian_OasisGrass3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass3.fbx) |
+| Egyptian · Scenery | 150 placements | [DE_Egyptian_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Egyptian_Scenery.json) |
+| DE_Egyptian_Countryside · Master | Generated | [DE_Egyptian_Countryside.blend](../../art/blender/source/DE_Egyptian_Countryside.blend) |
+| DE_Eclipse_Countryside · Texture | 1024 px | [DE_Eclipse_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Countryside.png) |
+| DE_Eclipse_Armillary · Model | 824 triangles | [DE_Eclipse_Armillary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Armillary.fbx) |
+| DE_Eclipse_Meridian · Model | 48 triangles | [DE_Eclipse_Meridian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Meridian.fbx) |
+| Eclipse · Scenery | 5 placements | [DE_Eclipse_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Eclipse_Scenery.json) |
+| DE_Eclipse_Countryside · Master | Generated | [DE_Eclipse_Countryside.blend](../../art/blender/source/DE_Eclipse_Countryside.blend) |
+| DE_Egyptian_Outcrop · Prefab | Rock, 60 triangles | [DE_Egyptian_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Outcrop.prefab) |
+| DE_Egyptian_Hearth · Prefab | Smoke, 144 triangles | [DE_Egyptian_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Hearth.prefab) |
+| DE_Egyptian_Swallow · Prefab | Flight, 48 triangles | [DE_Egyptian_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Swallow.prefab) |
+| DE_Egyptian_Pennant · Prefab | Banner, 22 triangles | [DE_Egyptian_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Pennant.prefab) |
+| DE_Egyptian_Standard · Prefab | Stone, 108 triangles | [DE_Egyptian_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Standard.prefab) |
+| DE_Egyptian_PylonCourt · Prefab | Stone, 1960 triangles | [DE_Egyptian_PylonCourt.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_PylonCourt.prefab) |
+| DE_Egyptian_SolarObelisk · Prefab | Stone, 368 triangles | [DE_Egyptian_SolarObelisk.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_SolarObelisk.prefab) |
+| DE_Egyptian_HorizonPyramid · Prefab | Horizon, 288 triangles | [DE_Egyptian_HorizonPyramid.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_HorizonPyramid.prefab) |
+| DE_Egyptian_DuneSea · Prefab | Horizon, 1620 triangles | [DE_Egyptian_DuneSea.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_DuneSea.prefab) |
+| DE_Egyptian_RiverHouse · Prefab | Stone, 644 triangles | [DE_Egyptian_RiverHouse.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_RiverHouse.prefab) |
+| DE_Egyptian_DatePalm · Prefab | Leaves, 832 triangles | [DE_Egyptian_DatePalm.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_DatePalm.prefab) |
+| DE_Egyptian_ReedBed0 · Prefab | Grass, 4672 triangles | [DE_Egyptian_ReedBed0.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_ReedBed0.prefab) |
+| DE_Egyptian_ReedBed1 · Prefab | Grass, 3184 triangles | [DE_Egyptian_ReedBed1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_ReedBed1.prefab) |
+| DE_Egyptian_ReedBed2 · Prefab | Grass, 2272 triangles | [DE_Egyptian_ReedBed2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_ReedBed2.prefab) |
+| DE_Egyptian_ReedBed3 · Prefab | Grass, 4672 triangles | [DE_Egyptian_ReedBed3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_ReedBed3.prefab) |
+| DE_Egyptian_OasisFord · Prefab | Horizon, 3360 triangles | [DE_Egyptian_OasisFord.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisFord.prefab) |
+| DE_Egyptian_OasisBank · Prefab | Grass, 2936 triangles | [DE_Egyptian_OasisBank.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisBank.prefab) |
+| DE_Egyptian_Oasis · Prefab | Water, 2352 triangles | [DE_Egyptian_Oasis.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Oasis.prefab) |
+| DE_Egyptian_OasisGrass0 · Prefab | Grass, 552 triangles | [DE_Egyptian_OasisGrass0.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass0.prefab) |
+| DE_Egyptian_OasisGrass1 · Prefab | Grass, 1344 triangles | [DE_Egyptian_OasisGrass1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass1.prefab) |
+| DE_Egyptian_OasisGrass2 · Prefab | Grass, 1344 triangles | [DE_Egyptian_OasisGrass2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass2.prefab) |
+| DE_Egyptian_OasisGrass3 · Prefab | Grass, 1344 triangles | [DE_Egyptian_OasisGrass3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass3.prefab) |
+| DE_Eclipse_Armillary · Prefab | Pulse, 824 triangles | [DE_Eclipse_Armillary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Armillary.prefab) |
+| DE_Eclipse_Meridian · Prefab | Pulse, 48 triangles | [DE_Eclipse_Meridian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Meridian.prefab) |
+| Practice · Dressed | (160.00, 4.66, 160.00) / 8504 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Dressed.txt](../../art/evidence/Practice/Dressed.txt) |
