@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
+using DivineEclipse.Arena;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
@@ -82,7 +83,17 @@ namespace DivineEclipse.Art
             foreach(var ren in InScene<MeshRenderer>(scene))
             {
                 var obj=PrefabUtility.GetNearestPrefabInstanceRoot(ren.gameObject);
-                if(!obj || !kit.TryGetValue(obj.name,out var part))continue;
+                if(!obj || !kit.TryGetValue(obj.name,out var part))
+                {
+                    if(GameObjectUtility.AllStaticEditorFlagsSet(ren.gameObject,StaticEditorFlags.ContributeGI))
+                    {
+                        count++;
+                        ren.receiveGI=ReceiveGI.Lightmaps;
+                        ren.lightProbeUsage=LightProbeUsage.Off;
+                        if(obj)PrefabUtility.RecordPrefabInstancePropertyModifications(ren);
+                    }
+                    continue;
+                }
                 var flags=GameObjectUtility.GetStaticEditorFlags(ren.gameObject);
                 bool mapped=StaticSurface(part);
                 if(mapped)count++;
@@ -151,9 +162,14 @@ namespace DivineEclipse.Art
             Color[] tints={new Color(.54f,.81f,1),new Color(1,.59f,.62f),new Color(.49f,1,.79f),new Color(1,.72f,.31f)};
             for(int i=0;i<4;i++)
             {
-                var rot=Quaternion.Euler(0,i*90,0);
-                Pool(Compass[i]+" altar",rot*new Vector3(-2,9,31),tints[i],48,23);
-                Pool(Compass[i]+" sanctuary",rot*new Vector3(2,10,49),tints[i],54,25);
+                var map=InScene<ArenaWorld>(root.gameObject.scene).Single().Map;
+                Vector3 Above(string kind)
+                {
+                    var place=map.sites.Single(s=>s.kind==kind && s.region==i);
+                    return ArenaFooting.World(place.point,place.y+9);
+                }
+                Pool(Compass[i]+" altar",Above("Altar"),tints[i],48,23);
+                Pool(Compass[i]+" sanctuary",Above("Sanctuary"),tints[i],54,25);
             }
             Pool("Corona",new Vector3(0,9,0),new Color(.71f,.67f,1),68,24);
         }
@@ -169,15 +185,16 @@ namespace DivineEclipse.Art
                 positions.Add(hit.position+Vector3.up*.45f);
                 positions.Add(hit.position+Vector3.up*3.15f);
             }
-            for(int z=-57;z<=57;z+=6)
-                for(int x=-57;x<=57;x+=6)
-                    Add(new Vector3(x,1,z));
-            foreach(var point in Landmarks(root.gameObject.scene).Where(p=>p.objective))Add(point.position);
+            for(int z=-77;z<=77;z+=7)
+                for(int x=-77;x<=77;x+=7)
+                    if(ArenaFooting.At(new GroundPoint(x,z),out var floor))Add(floor);
+            foreach(var site in InScene<ArenaWorld>(root.gameObject.scene).Single().Map.sites)
+                Add(ArenaFooting.World(site.point,site.y));
             group.probePositions=positions.ToArray();
             var probe=Group("Dawn reflection",root).gameObject.AddComponent<ReflectionProbe>();
             probe.mode=ReflectionProbeMode.Baked;
             probe.transform.localPosition=new Vector3(0,4,0);
-            probe.size=new Vector3(128,28,128);
+            probe.size=new Vector3(166,35,166);
             probe.resolution=128;
             probe.clearFlags=ReflectionProbeClearFlags.Skybox;
             probe.farClipPlane=125;
@@ -229,9 +246,9 @@ namespace DivineEclipse.Art
                 volume.transform.localRotation=Quaternion.Euler(0,region*90,0);
                 volume.blendDistance=4;
                 // Adjacent trigger strips approximate the widening wedge without touching NavMesh.
-                for(int j=0;j<5;j++)
+                for(int j=0;j<8;j++)
                 {
-                    float z=24+8*j;
+                    float z=22+8*j;
                     Solid(volume.gameObject,new Vector3(0,2,z),new Vector3(2*(z-3),20,8)).isTrigger=true;
                 }
                 var balance=Override<WhiteBalance>(profile);

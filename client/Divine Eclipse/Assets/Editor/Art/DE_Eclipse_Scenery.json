@@ -1,6 +1,24 @@
 {
   "parts": [
     {
+      "id": "DE_Eclipse_AltarDeck",
+      "style": "Walk",
+      "boxes": [],
+      "triangles": 76
+    },
+    {
+      "id": "DE_Eclipse_TempleDeck",
+      "style": "Walk",
+      "boxes": [],
+      "triangles": 124
+    },
+    {
+      "id": "DE_Eclipse_CentralDeck",
+      "style": "Walk",
+      "boxes": [],
+      "triangles": 124
+    },
+    {
       "id": "DE_Eclipse_Armillary",
       "style": "Pulse",
       "boxes": [

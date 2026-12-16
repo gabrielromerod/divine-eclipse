@@ -285,10 +285,15 @@ def japanese(reg):
     m.disc(3,.57,.36,'hair',6,.09)
     reg.asset('Toro',m,'Pulse',(.4,2.65,.4),.32)
     def reserved(x,z):return abs(x-pond(z)[0])<pond(z)[1]+.53 and 44<z<61
-    reg.scatter(['Toro'],13,(-43,34,14,74),reserved,(.8,1))
+    reg.scatter(['Toro'],13,(-43,34,14,74),
+                lambda x,z:reserved(x,z) or (x<-12 and z<39),( .8,1))
     reg.scatter(['RedPine','RedPine','Sakura'],48,(22,51,63,77),reserved,space=1.87)
     reg.scatter(['RedPine','Sakura'],74,exclude=reserved)
     reg.scatter(['Outcrop'],39,exclude=reserved,sc=(.52,1.03))
+    # Keep the diagonal approach between the cherry trees clear of the pine's nav margin.
+    for spot in reg.spots:
+        if spot["id"].endswith("_RedPine") and hypot(spot["x"]-57.97,spot["z"]+53.98)<.25:
+            spot.update(x=58.81,z=-54.08)
     reg.wildlife([(-35,51),(5,67),(39,65)])
     quilt(reg,'Sedge',lambda m,g,p:plant(m,g,p,5,g.uniform(.27,.63),.085),72)
 
@@ -335,7 +340,7 @@ def egyptian(reg):
     m.block(0,-.17,0,1.93,2.25,1.93)
     m.block(0,4.2,0,1.28,7.31,1.28)
     reg.asset('SolarObelisk',m,r=1.39)
-    reg.put('SolarObelisk',4,65,0,.87)
+    reg.put('SolarObelisk',-.7,64.75,0,.87)
     reg.put('SolarObelisk',18.5,60.28,0,.68)
     m=Kit()
     for j in range(24):
@@ -395,6 +400,12 @@ def egyptian(reg):
           lambda x,z:(22<x<51 and z>36) or reg.seed.random()<.08)
 
 def eclipse(reg):
+    # Physical decks contain no overhead structure, so a ground ray never hits a roof.
+    for kind,radius in [('AltarDeck',3.52),('TempleDeck',5.56),('CentralDeck',8.3)]:
+        m=Kit()
+        m.disc(.005,radius,.164,'ink',32 if radius>4 else 20,radius-.12)
+        reg.asset(kind,m,'Walk')
+        reg.active[kind]=1
     # An open orrery. Keep the four-meter closing circle free and all spokes connected.
     m=Kit()
     m.disc(-.14,.84,.43,'hair',8,.73)

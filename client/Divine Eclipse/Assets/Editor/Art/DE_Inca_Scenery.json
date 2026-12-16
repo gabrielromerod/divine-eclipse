@@ -209,7 +209,7 @@
       "id": "DE_Inca_Ichu2",
       "style": "Grass",
       "boxes": [],
-      "triangles": 2712
+      "triangles": 2552
     },
     {
       "id": "DE_Inca_Ichu3",
@@ -245,23 +245,23 @@
     },
     {
       "id": "DE_Inca_Kallanka",
-      "x": 15.5,
-      "y": 4.64,
-      "z": -70,
+      "x": 15.98,
+      "y": 4.6215,
+      "z": -70.53,
       "yaw": 222,
-      "size": 1.05
+      "size": 1.01
     },
     {
       "id": "DE_Inca_Kallanka",
-      "x": 0.7,
+      "x": 0.29,
       "y": 3.76,
       "z": -73.8,
       "yaw": 148,
-      "size": 1.1
+      "size": 1.03
     },
     {
       "id": "DE_Inca_Kallanka",
-      "x": -7.52,
+      "x": -8.68,
       "y": 4.5,
       "z": -68,
       "yaw": 122,
@@ -1562,14 +1562,6 @@
       "z": -71.3392,
       "yaw": 330.701,
       "size": 0.7259
-    },
-    {
-      "id": "DE_Inca_Outcrop",
-      "x": 19.528,
-      "y": 1.4454,
-      "z": -75.7879,
-      "yaw": 340.009,
-      "size": 0.524
     },
     {
       "id": "DE_Inca_Outcrop",

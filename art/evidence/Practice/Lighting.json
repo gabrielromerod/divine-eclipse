@@ -1,0 +1,40 @@
+{
+    "unity": "6000.7.0f1",
+    "quality": "Mobile",
+    "sky": "Assets/Art/Environment/Arena/Materials/DE_Eclipse_Corona.mat",
+    "reflection": "Assets/Scenes/Arena_MVP/ReflectionProbe-0.exr",
+    "lightingData": "Assets/Scenes/Arena_MVP/LightingData.asset",
+    "mode": "NonDirectional",
+    "lightmapper": "ProgressiveGPU",
+    "probeCount": 1298,
+    "probeReceivers": 595,
+    "realtime": 1,
+    "baked": 9,
+    "mapped": 257,
+    "probeResolution": 128,
+    "texelsPerMeter": 5.0,
+    "samples": [],
+    "maps": [
+        {
+            "asset": "Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr",
+            "format": "BC6H",
+            "receivers": 182,
+            "width": 1024,
+            "height": 1024
+        },
+        {
+            "asset": "Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr",
+            "format": "BC6H",
+            "receivers": 27,
+            "width": 512,
+            "height": 512
+        },
+        {
+            "asset": "Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr",
+            "format": "BC6H",
+            "receivers": 48,
+            "width": 512,
+            "height": 512
+        }
+    ]
+}

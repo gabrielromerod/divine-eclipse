@@ -63,11 +63,24 @@ namespace DivineEclipse.Art
         static void SplitDais(GameObject obj)
         {
             obj.layer=ArenaFooting.FloorLayer;
+            string deck=obj.name.EndsWith("_Altar")?"AltarDeck":obj.name=="DE_Eclipse_Sanctuary"?"CentralDeck":"TempleDeck";
+            string file=EnvironmentRoot+"/Models/DE_Eclipse_"+deck+".fbx";
+            var importer=(ModelImporter)AssetImporter.GetAtPath(file);
+            TriangleCollision(importer,true);
+            importer.importAnimation=false;
+            importer.animationType=ModelImporterAnimationType.None;
+            if(AssetDatabase.WriteImportSettingsIfDirty(file))
+                AssetDatabase.ImportAsset(file,ImportAssetOptions.ForceSynchronousImport);
+            var walk=obj.GetComponentInChildren<MeshCollider>();
+            walk.sharedMesh=Load<GameObject>(file).GetComponentInChildren<MeshFilter>().sharedMesh;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(walk);
             foreach(var b in obj.GetComponents<BoxCollider>())
             {
                 var post=Group("Column",obj.transform);
                 post.localPosition=b.center;
                 Solid(post.gameObject,Vector3.zero,b.size);
+                if(b.center.y-b.size.y*.5f>2)post.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild=true;
+                else BlockWalk(post);
                 b.enabled=false;
                 PrefabUtility.RecordPrefabInstancePropertyModifications(b);
             }

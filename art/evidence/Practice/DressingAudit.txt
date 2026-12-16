@@ -1,0 +1,4 @@
+762 solids, 1031 passages, 3 narrow pairs for inspection, 3 failures
+DE_Inca_Kallanka,DE_Inca_Sanctuary.Column,-3.01,-67.34,2.912 off mesh
+DE_Japanese_Madake,DE_Japanese_Toro,36.15,26.47,2.989 off mesh
+DE_Japanese_Madake,DE_Japanese_Toro,36.49,19.60,4.204 diverged at 35.36 19.17

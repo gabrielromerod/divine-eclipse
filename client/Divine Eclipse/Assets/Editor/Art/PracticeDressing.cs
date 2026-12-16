@@ -66,7 +66,7 @@ namespace DivineEclipse.Art
             Require(imp!=null,file);
             imp.animationType=ModelImporterAnimationType.None;
             imp.importAnimation=imp.importCameras=imp.importLights=imp.addCollider=false;
-            bool architecture=part.style=="Stone";
+            bool architecture=part.style=="Stone" || part.style=="Rock";
             imp.generateSecondaryUV=architecture;
             imp.importNormals=ModelImporterNormals.Import;
             if(AssetDatabase.WriteImportSettingsIfDirty(file))
@@ -108,8 +108,9 @@ namespace DivineEclipse.Art
                 var region=Regions[i];
                 var kit=Countryside(region);
                 if(kit==null)continue;
-                var mats=kit.parts.Select(p=>p.style).Distinct().ToDictionary(k=>k,k=>LandscapeSurface(region,k));
-                var prefabs=kit.parts.ToDictionary(p=>p.id,p=>MakeCountryPart(p,mats[p.style]));
+                var visible=kit.parts.Where(p=>p.style!="Walk").ToArray();
+                var mats=visible.Select(p=>p.style).Distinct().ToDictionary(k=>k,k=>LandscapeSurface(region,k));
+                var prefabs=visible.ToDictionary(p=>p.id,p=>MakeCountryPart(p,mats[p.style]));
                 var location=Group("Countryside",roots[i]);
                 foreach(var slot in kit.spots)
                 {
