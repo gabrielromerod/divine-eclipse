@@ -18,7 +18,7 @@ namespace DivineEclipse.Art
         {
             public string name;
             public int frames;
-            public float seconds, maxBoneTravel, loopGapMM, contactDriftMM;
+            public float seconds, maxBoneTravel, loopGapMM, contactDriftMM, maxStepMM, maxTurnDeg;
             public bool played, looping;
         }
         [Serializable] public class ChampionResult
@@ -26,7 +26,7 @@ namespace DivineEclipse.Art
             public string champion,quality;
             public bool avatarValid,humanoid,rootMotion;
             public int triangles,materialCount,atlasSize,mappedBones;
-            public float skinnedHeight;
+            public float skinnedHeight, velocity;
             public ClipResult[] clips;
         }
         // Use a temporary additive scene and restore the user's active scene and quality tier.
@@ -114,6 +114,18 @@ namespace DivineEclipse.Art
                 copy.transform.SetParent(skin.transform,false);
                 copy.layer=skin.gameObject.layer;
                 skin.BakeMesh(mesh);
+                // Frame the actual baked pose, including raised attributes.
+                var q=Quaternion.Inverse(camera.transform.rotation);
+                Bounds bounds=new Bounds();
+                bool first=true;
+                foreach(var v in mesh.vertices)
+                {
+                    Vector3 local=q*skin.transform.TransformPoint(v);
+                    if(first) { bounds=new Bounds(local,Vector3.zero);first=false; }
+                    else bounds.Encapsulate(local);
+                }
+                camera.orthographicSize=Mathf.Max(camera.orthographicSize,.56f*Mathf.Max(bounds.size.x,bounds.size.y));
+                camera.transform.position=camera.transform.rotation*(bounds.center-30*Vector3.forward);
                 copy.GetComponent<MeshFilter>().sharedMesh=mesh;
                 copy.GetComponent<MeshRenderer>().sharedMaterials=skin.sharedMaterials;
                 skin.forceRenderingOff=true;
@@ -126,7 +138,8 @@ namespace DivineEclipse.Art
             BatchReady();
             using(var review=new Review())
             {
-                var result=new ChampionResult{champion=god,quality=QualitySettings.names[QualitySettings.GetQualityLevel()]};
+                var entry=Entry(god);
+                var result=new ChampionResult{champion=god,velocity=entry.velocity,quality=QualitySettings.names[QualitySettings.GetQualityLevel()]};
                 var obj=(GameObject)PrefabUtility.InstantiatePrefab(Load<GameObject>(Prefab(god)));
                 Layer(obj);
                 var a=obj.GetComponent<Animator>();
@@ -149,6 +162,7 @@ namespace DivineEclipse.Art
                     var msg=imp.FindProperty(key);
                     if(msg!=null) Require(string.IsNullOrEmpty(msg.stringValue),msg.stringValue);
                 }
+                using var sampler=new SkinReview(god,skin);
                 var graph=PlayableGraph.Create("Validate "+god);
                 try
                 {
@@ -166,11 +180,18 @@ namespace DivineEclipse.Art
                     {
                         var id=$"DE_{god}_Anim_{motion}";
                         var clip=ctl.animationClips.Single(c=>c.name==id);
+                        if(entry.release.Length>0)
+                        {
+                            var curved=AnimationUtility.GetCurveBindings(clip).Count(b=>b.path.EndsWith("/Sign",StringComparison.Ordinal) && b.propertyName.StartsWith("m_LocalRotation",StringComparison.Ordinal));
+                            Require(curved==4,id+" is missing its grip rotation");
+                        }
                         var row=new ClipResult{name=motion,seconds=clip.length,frames=Mathf.RoundToInt(30*clip.length)+1,looping=clip.isLooping};
-                        Require(clip.humanMotion && clip.isLooping==Loops.Contains(motion) && (motion!="BasicAttack"||clip.length<=1),id+" settings");
+                        Require(clip.humanMotion && clip.isLooping==Loops.Contains(motion) && (motion!="BasicAttack"||clip.length<=entry.basicLimit),id+" settings");
                         var samples=new List<Vector3[]>();
                         var plants=new Vector3[2];
-                        var hash=Animator.StringToHash("Base Layer."+id);
+                        var sign=a.GetComponentsInChildren<Transform>().Single(z=>z.name=="Sign");
+                    Quaternion previous=Quaternion.identity;
+                    var hash=Animator.StringToHash("Base Layer."+id);
                         Require(player.HasState(0,hash),id+" missing state");
                         for(int i=0;i<row.frames;i++)
                         {
@@ -178,8 +199,15 @@ namespace DivineEclipse.Art
                             player.Play(hash,0,t);graph.Evaluate(0);
                             var info=player.GetCurrentAnimatorStateInfo(0);
                             Require(info.fullPathHash==hash && player.GetCurrentAnimatorClipInfo(0).Any(c=>c.clip==clip),id+" playback");
+                            sampler.WritePose();
                             var frame=bones.Select(b=>b.position).ToArray();
                             if(i>0) row.maxBoneTravel=Mathf.Max(row.maxBoneTravel,frame.Zip(samples[0],Vector3.Distance).Max());
+                            if(i>0)
+                            {
+                                row.maxStepMM=Mathf.Max(row.maxStepMM,1000*frame.Zip(samples.Last(),Vector3.Distance).Max());
+                                row.maxTurnDeg=Mathf.Max(row.maxTurnDeg,Quaternion.Angle(sign.rotation,previous));
+                            }
+                            previous=sign.rotation;
                             samples.Add(frame);
                             if(motion=="Run")
                             {
@@ -187,7 +215,7 @@ namespace DivineEclipse.Art
                                 {
                                     int step=i-9*j;
                                     if(step<0||step>4)continue;
-                                    var pos=foot[j].position+Vector3.forward*(step*5.5f/30);
+                                    var pos=foot[j].position+Vector3.forward*(step*entry.velocity/30);
                                     if(step==0)plants[j]=pos;
                                     row.contactDriftMM=Mathf.Max(row.contactDriftMM,1000*Vector3.Distance(pos,plants[j]));
                                 }

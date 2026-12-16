@@ -594,24 +594,24 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | qa-report | Updated | [qa-report.md](../../docs/art/qa-report.md) |
 | Pipeline | Documented | [pipeline.md](../../docs/art/pipeline.md) |
 | Style | Recorded | [style-guide.md](../../docs/art/style-guide.md) |
-| Poseidon · Source | Queued | Pending |
-| Poseidon · Model | Queued | Pending |
-| Poseidon · Atlas | Queued | Pending |
-| Poseidon · Avatar | Queued | Pending |
-| Poseidon · Controller | Queued | Pending |
-| Poseidon · Prefab | Queued | Pending |
-| Poseidon · Idle | Queued | Pending |
-| Poseidon · Run | Queued | Pending |
-| Poseidon · BasicAttack | Queued | Pending |
-| Poseidon · H1 | Queued | Pending |
-| Poseidon · H2 | Queued | Pending |
-| Poseidon · Ultimate | Queued | Pending |
-| Poseidon · HitReact | Queued | Pending |
-| Poseidon · Death | Queued | Pending |
-| Poseidon · Victory | Queued | Pending |
-| Poseidon · Channel | Queued | Pending |
-| Poseidon · Portrait | Queued | Pending |
-| Poseidon · Turntable | Queued | Pending |
+| Poseidon · Source | Saved | [Poseidon.blend](../../art/blender/source/Poseidon.blend) |
+| Poseidon · Model | Exported | [DE_Poseidon_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Models/DE_Poseidon_Humanoid.fbx) |
+| Poseidon · Atlas | Generated | [DE_Poseidon_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Textures/DE_Poseidon_Atlas.png) |
+| Poseidon · Avatar | Valid Humanoid | [DE_Poseidon_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Models/DE_Poseidon_Humanoid.fbx) |
+| Poseidon · Controller | Played 10 clips | [Poseidon-Unity.json](../../art/evidence/Poseidon-Unity.json) |
+| Poseidon · Prefab | Instantiated | [Poseidon-Unity.json](../../art/evidence/Poseidon-Unity.json) |
+| Poseidon · Idle | Played in Unity | [Idle.png](../../art/renders/Poseidon/Motion/Idle.png) |
+| Poseidon · Run | Played in Unity | [Run.png](../../art/renders/Poseidon/Motion/Run.png) |
+| Poseidon · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Poseidon/Motion/BasicAttack.png) |
+| Poseidon · H1 | Played in Unity | [H1.png](../../art/renders/Poseidon/Motion/H1.png) |
+| Poseidon · H2 | Played in Unity | [H2.png](../../art/renders/Poseidon/Motion/H2.png) |
+| Poseidon · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Poseidon/Motion/Ultimate.png) |
+| Poseidon · HitReact | Played in Unity | [HitReact.png](../../art/renders/Poseidon/Motion/HitReact.png) |
+| Poseidon · Death | Played in Unity | [Death.png](../../art/renders/Poseidon/Motion/Death.png) |
+| Poseidon · Victory | Played in Unity | [Victory.png](../../art/renders/Poseidon/Motion/Victory.png) |
+| Poseidon · Channel | Played in Unity | [Channel.png](../../art/renders/Poseidon/Motion/Channel.png) |
+| Poseidon · Portrait | Sprite 512 px | [DE_Poseidon_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Poseidon_Portrait.png) |
+| Poseidon · Turntable | Rendered | [Turntable.png](../../art/renders/Poseidon/Turntable.png) |
 | Ares · Source | Queued | Pending |
 | Ares · Model | Queued | Pending |
 | Ares · Atlas | Queued | Pending |
@@ -810,3 +810,12 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Pachamama · Channel | Queued | Pending |
 | Pachamama · Portrait | Queued | Pending |
 | Pachamama · Turntable | Queued | Pending |
+| Roster configuration | Art timings | [Roster.json](../../client/Divine%20Eclipse/Assets/Editor/Art/Roster.json) |
+| DE_Poseidon_Weave | Generated | [DE_Poseidon_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Materials/DE_Poseidon_Weave.mat) |
+| DE_Poseidon_Inlay | Generated | [DE_Poseidon_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Materials/DE_Poseidon_Inlay.mat) |
+| Poseidon · Release events | Fired all four | [Poseidon-releases.json](../../art/evidence/Poseidon-releases.json) |
+| Poseidon · Unity skin | Clear at 30 Hz | [Poseidon-skin.json](../../art/evidence/Poseidon-skin.json) |
+| Lineup · Calibration | Rendered | [Calibration.png](../../art/renders/Roster/Calibration.png) |
+| Poseidon · Mesh audit | Clear at 30 Hz | [Poseidon-inspection.json](../../art/evidence/Poseidon-inspection.json) |
+| Poseidon · Isometric | Inspected | [Isometric.png](../../art/renders/Poseidon/Isometric.png) |
+| Poseidon · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Poseidon/Motion/BasicAttack.png) |

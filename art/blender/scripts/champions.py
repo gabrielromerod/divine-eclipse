@@ -1,9 +1,14 @@
 """Original character geometry. All dimensions in meters, facing -Y in Blender."""
 from motion import *
+from roster import regalia_extra,head_extra,wardrobe
+WOMEN={'Amaterasu','Athena','Neith','Pachamama'}
 def body(m,g):
-    female=g=='Amaterasu'; big=g=='Zeus';bird=g=='Ra'
+    female=g in WOMEN; big=g=='Zeus';bird=g=='Ra'
     waist=.178 if female else .205
     chest=.282 if female else .319 if big else .292
+    if g not in MVP:
+        if ROSTER[g][1]=='Tank':chest=.337;waist=.218
+        if ROSTER[g][1]=='Assassin':chest=.27;waist=.174
     chest_color='ivory' if female else 'cloth' if big or g=='Inti' else 'ink'
     h='Hips';u='UpperChest';c='Chest';sp='Spine'
     m.stack([(1.00,.218,.137,0,0,h),(1.09,.223,.151,0,0,h),(1.17,waist,.135,0,0,duo(h,sp,.53)),
@@ -24,7 +29,7 @@ def body(m,g):
             (.647,.093,.096,-.035,x,a),(.782,.114,.124,-.005,x,a),(.936,.12,.136,0,x,a),
             (1.025,.104,.11,0,x,duo(h,a,.64))], 'skin' if big else 'ink',a,12)
         # A split hem is bound to each thigh so the cloth travels with the stride.
-        length=.55 if female else .706 if big else .755
+        length=.55 if female and g!='Neith' else .706 if big else .755
         m.stack([(length,.124 if female else .141,.173,-.024,x),(length+.018,.124 if female else .141,.175,-.023,x),
                  (length+.082,.126 if female else .14,.169,-.017,x),(.972,.133,.155,0,x),(1.033,.123,.149,0,x,duo(h,a,.6))],
                 ['gold','trim2' if female or bird else 'trim','cloth','ink'],a,12,False)
@@ -118,7 +123,8 @@ def zeus_body(m):
     for z in (1.536,1.744):m.hoop((-1.045,-.049,z),.042,.013,'edge','Sign',12,5,Z)
 def face(m,g):
     if g=='Ra':return falcon(m)
-    w='Head';female=g=='Amaterasu';mask=g=='Inti';skin='gold' if mask else 'skin'
+    if g in ('Horus','Anubis'):return head_extra(m,g)
+    w='Head';female=g in WOMEN;mask=g=='Inti';skin='gold' if mask else 'skin'
     m.stack([(1.781,.049,.05,-.084),(1.812,.088,.092,-.048),(1.873,.124,.12,-.029),
              (1.935,.139,.143,-.017),(1.987,.135,.139,-.014),(2.051,.12,.13,-.006),
              (2.099,.097,.106,-.007),(2.127,.044,.053,-.016)],skin,w,16,not mask)
@@ -142,7 +148,8 @@ def face(m,g):
     m.orb((0,-.148,1.84),(.034,.009,.006),'copper' if mask else 'lips',w,8,3)
     m.orb((0,.026,2.001),(.154,.161,.154),'hair',w,14,8)
     if g=='Zeus':zeus_head(m)
-    else:headdress(m,g)
+    elif g in MVP:headdress(m,g)
+    else:head_extra(m,g)
 def zeus_head(m):
     w='Head'
     # Wind-swept clumps. Vary radius and hue so they read as curls in profile.
@@ -183,6 +190,7 @@ def regalia(m,g):
     if g=='Ra':ra_body(m)
     elif g=='Amaterasu':dawn_body(m)
     elif g=='Inti':inti_body(m)
+    else:regalia_extra(m,g)
 
 def ra_body(m):
     u='UpperChest'

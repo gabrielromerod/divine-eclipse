@@ -85,4 +85,12 @@ def png(p,a):
     data=b''.join(b'\0'+r.tobytes() for r in a)
     blob=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2 if c==3 else 6,0,0,0))+chunk(b'IDAT',zlib.compress(data,7))+chunk(b'IEND',b'')
     path(p).write_bytes(blob)
-if __name__=='__main__': initialize()
+def publish_roster():
+    config=UA/'Editor/Art/Roster.json'
+    write_json(config,{'items':[dict(god=g,realm=realm,role=role,velocity=speed(g),
+        basicLimit={'Tank':1.11,'Assassin':.83}.get(role,1),release=list(releases(g).values()) if g not in MVP else [])
+        for g,(realm,role) in ROSTER.items()]})
+    mark('Roster configuration','Art timings',config)
+if __name__=='__main__':
+    initialize()
+    publish_roster()

@@ -1,0 +1,192 @@
+{
+  "items": [
+    {
+      "god": "Zeus",
+      "realm": "Greek",
+      "role": "Mage",
+      "velocity": 5.5,
+      "basicLimit": 1,
+      "release": []
+    },
+    {
+      "god": "Poseidon",
+      "realm": "Greek",
+      "role": "Tank",
+      "velocity": 5.0,
+      "basicLimit": 1.11,
+      "release": [
+        16,
+        17,
+        23,
+        36
+      ]
+    },
+    {
+      "god": "Ares",
+      "realm": "Greek",
+      "role": "Assassin",
+      "velocity": 6.0,
+      "basicLimit": 0.83,
+      "release": [
+        12,
+        17,
+        23,
+        36
+      ]
+    },
+    {
+      "god": "Athena",
+      "realm": "Greek",
+      "role": "Support",
+      "velocity": 5.5,
+      "basicLimit": 1,
+      "release": [
+        12,
+        17,
+        23,
+        36
+      ]
+    },
+    {
+      "god": "Ra",
+      "realm": "Egyptian",
+      "role": "Mage",
+      "velocity": 5.5,
+      "basicLimit": 1,
+      "release": []
+    },
+    {
+      "god": "Horus",
+      "realm": "Egyptian",
+      "role": "Tank",
+      "velocity": 5.0,
+      "basicLimit": 1.11,
+      "release": [
+        16,
+        17,
+        23,
+        36
+      ]
+    },
+    {
+      "god": "Neith",
+      "realm": "Egyptian",
+      "role": "Assassin",
+      "velocity": 6.0,
+      "basicLimit": 0.83,
+      "release": [
+        12,
+        17,
+        23,
+        36
+      ]
+    },
+    {
+      "god": "Anubis",
+      "realm": "Egyptian",
+      "role": "Support",
+      "velocity": 5.5,
+      "basicLimit": 1,
+      "release": [
+        12,
+        17,
+        23,
+        36
+      ]
+    },
+    {
+      "god": "Tsukuyomi",
+      "realm": "Japanese",
+      "role": "Mage",
+      "velocity": 5.5,
+      "basicLimit": 1,
+      "release": [
+        12,
+        17,
+        23,
+        36
+      ]
+    },
+    {
+      "god": "Raijin",
+      "realm": "Japanese",
+      "role": "Tank",
+      "velocity": 5.0,
+      "basicLimit": 1.11,
+      "release": [
+        16,
+        17,
+        23,
+        36
+      ]
+    },
+    {
+      "god": "Susanoo",
+      "realm": "Japanese",
+      "role": "Assassin",
+      "velocity": 6.0,
+      "basicLimit": 0.83,
+      "release": [
+        12,
+        17,
+        23,
+        36
+      ]
+    },
+    {
+      "god": "Amaterasu",
+      "realm": "Japanese",
+      "role": "Support",
+      "velocity": 5.5,
+      "basicLimit": 1,
+      "release": []
+    },
+    {
+      "god": "Inti",
+      "realm": "Inca",
+      "role": "Mage",
+      "velocity": 5.5,
+      "basicLimit": 1,
+      "release": []
+    },
+    {
+      "god": "Viracocha",
+      "realm": "Inca",
+      "role": "Tank",
+      "velocity": 5.0,
+      "basicLimit": 1.11,
+      "release": [
+        16,
+        17,
+        23,
+        36
+      ]
+    },
+    {
+      "god": "Supay",
+      "realm": "Inca",
+      "role": "Assassin",
+      "velocity": 6.0,
+      "basicLimit": 0.83,
+      "release": [
+        12,
+        17,
+        23,
+        36
+      ]
+    },
+    {
+      "god": "Pachamama",
+      "realm": "Inca",
+      "role": "Support",
+      "velocity": 5.5,
+      "basicLimit": 1,
+      "release": [
+        12,
+        17,
+        23,
+        36
+      ]
+    }
+  ]
+}

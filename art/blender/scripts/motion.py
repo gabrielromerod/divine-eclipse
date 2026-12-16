@@ -42,9 +42,9 @@ def soft(v):
     t=max(0,min(1,v))
     return t*t*(3-2*t)
 def env(t,a,b,c,d):return soft((t-a)/(b-a))*(1-soft((t-c)/(d-c)))
-def step_motion(phase):
+def step_motion(phase,velocity):
     # 4 frame plant over a 0.60 s stride. Hermite takeoff and landing maintain speed.
-    c=4/18; distance=5.5*.6
+    c=4/18; distance=velocity*.6
     if phase<=c:return distance*(phase-c*.5),0.,0.
     u=(phase-c)/(1-c)
     h=soft(u)
@@ -60,7 +60,8 @@ def pose(g,name,t):
     tilt=1.5*cos(a); yaw=-6+4*bob; lean=1.3+1.5*cos(a)
     pitch=0;look=-.5*yaw
     arm=[[25,8+4*bob,22,25],[32,1-4*bob,36,39]]
-    cast={'Zeus':0,'Ra':1,'Amaterasu':2,'Inti':3}[g]
+    cast={'Zeus':0,'Ra':1,'Amaterasu':2,'Inti':3}.get(g,list(ROSTER).index(g)%4)
+    role=ROSTER[g][1]; add=g not in MVP
     feet=[(0,0,0)]*2
     death=0.
     if name=='Run':
@@ -69,7 +70,7 @@ def pose(g,name,t):
         look=0;pitch=3
         for i in range(2):
             p=(t+.5*i)%1
-            feet[i]=step_motion(p)
+            feet[i]=step_motion(p,speed(g))
             # Arms oppose the forward knee. The wrist follows one beat behind the elbow.
             swing=-47*cos(TAU*p+.25)
             arm[i]=[18,swing-5,24,swing+61-8*sin(TAU*p)]
@@ -129,6 +130,40 @@ def pose(g,name,t):
         for j,b in enumerate((l,r)):
             b[1]-=cast*2*(1-snap)
             b[3]+=cast*4*wind
+    if add:
+        tank=role=='Tank'
+        quick=role=='Assassin'
+        if name in ('Run','Idle','Channel','HitReact','Victory'):
+            for j,side in enumerate(arm):
+                side[0]+=8 if tank else (-2 if quick else 3)
+                side[2]+=4 if tank else 0
+                if name=='Run':
+                    side[1]*=.84 if tank else 1.05 if quick else 1
+                    side[3]*=.9 if tank else 1.04 if quick else 1
+                    if j==1 and g in ('Poseidon','Athena','Viracocha'):
+                        side[1]=side[1]*.41+7
+                        side[3]=side[3]*.36+19
+            if name=='Run':
+                lean+=5 if quick else -3 if tank else 0
+                if quick:offset.z-=.028
+            if name=='Idle':
+                if g=='Poseidon':
+                    arm[1]=[49,4+4*bob,48,51+2*bob]
+                lean+=5 if quick else -1 if tank else 0
+                if tank:offset.z-=.015
+        if name=='BasicAttack' and (tank or quick):
+            # A planted, full-body weight shift. A low windup leads into the release.
+            prepare=env(t,0,.26,.29,.49);strike=env(t,.27,.5,.55,.91)
+            trail=env(t,.49,.61,.64,.96)
+            yaw=-8-(31 if tank else 44)*prepare+(29 if tank else 46)*strike+9*trail
+            lean=3-6*prepare+(17 if tank else 23)*strike+7*trail
+            tilt=-4*prepare+8*trail
+            offset=V((-.045*prepare+.036*strike,.042*prepare-.091*strike,-.06-.087*prepare-.054*strike-.02*trail))
+            pitch=9*prepare-5*strike+6*trail
+            r=arm[1];l=arm[0]
+            r[:]=[40+28*prepare+8*strike,-23*prepare+66*strike+6*trail,
+                  32+11*prepare-87*env(t,.208,.47,.563,.968),39+10*prepare+41*strike+7*trail]
+            l[:]=[31+21*prepare+18*strike,12+39*prepare-39*strike,26+11*strike,27+54*prepare-22*strike]
     D={}
     D['Hips']=rot(-death*90,-tilt*.27,-yaw*.26)
     # Positive X rotation turns the torso forward (-Y).
@@ -165,6 +200,8 @@ def pose(g,name,t):
         D[l+'Hand']=swing(spread2,angle2-6)
     grip=57 if name in ('Run','Death','Victory','HitReact') else 21
     D['Sign']=D['RightHand']@rot(grip+5*sin(a)-(grip+1)*death,0,0)
+    if add:
+        D['Sign']=attribute(g,name,t,death,D)
     return offset,D,errors
 def animate(rig,g):
     sc=bpy.context.scene
@@ -175,11 +212,14 @@ def animate(rig,g):
         label=f'DE_{g}_Anim_{name}'
         act=bpy.data.actions.new(label);act.use_fake_user=True
         ad.action=act
-        prior={};metrics=[];keypoints=[]
+        prior={};metrics=[];keypoints=[];turns=[];last=None
         for i in range(count+1):
             t=i/count
             offset,D,err=pose(g,name,t)
             metrics.append(err)
+            now=D['Sign']
+            if last is not None:turns.append(min((now.rotation_difference(last)).angle*180/pi,360-(now.rotation_difference(last)).angle*180/pi))
+            last=now
             for key,(head,tail,parent) in BONES.items():
                 bone=rig.pose.bones[key]
                 q=rest[key].inverted()@((D[parent].inverted()@D[key]) if parent else D[key])@rest[key]
@@ -203,12 +243,55 @@ def animate(rig,g):
         if name=='Run':
             for foot,first in [('LeftFoot',0),('RightFoot',9)]:
                 for j in range(5):
-                    slide=max(slide,delta(V(keypoints[first+j][foot])-Y*(5.5*j/30),keypoints[first][foot]))
+                    slide=max(slide,delta(V(keypoints[first+j][foot])-Y*(speed(g)*j/30),keypoints[first][foot]))
         report[name]=dict(frames=count+1,seconds=round(count/30,5),
              loopJointGapMm=round(loop*1000,4) if name in LOOPS else None,
              stanceSlideMm=round(slide*1000,4) if name=='Run' else None,
              reachOverflowMm=round(max(max(e) for e in metrics)*1000,3))
+        if g not in MVP:
+            report[name]['maxSignRotationDeg']=round(max(turns),3)
+            report[name]['peakTurnFrame']=turns.index(max(turns))+2
         print(label,report[name],flush=True)
     for p in rig.pose.bones:p.matrix_basis=Matrix.Identity(4)
     sc.frame_start=1;sc.frame_end=79;sc.frame_set(1)
     return clips,report
+
+def attribute(g,name,t,death,D):
+    # The non-Humanoid grip bone orients the attribute while staying attached to the hand.
+    a=TAU*t
+    pitch=14+3*sin(a);roll=-7;yaw=6
+    if name=='Idle':
+        pitch=-4+3*sin(a);roll=-17;yaw=-32
+    if name=='Run':
+        pitch=24+5*sin(a);roll=-14+4*cos(a)
+    elif name=='BasicAttack':
+        wind=env(t,0,.22,.28,.488)
+        attack=env(t,.28,.5,.551,.938)
+        follow=env(t,.457,.593,.649,.99)
+        pitch+=-32*wind+61*attack+6*follow
+        roll-=20*wind+6*attack
+        yaw-=27*wind-8*attack
+    elif name in ('H1','H2','Ultimate'):
+        u=releases(g)[name]/CLIPS[name]
+        wind=env(t,0,u-.22,u-.19,u)
+        burst=env(t,u-.23,u,u+.03,.976)
+        pitch+=(-12*wind+{'H1':24,'H2':-84,'Ultimate':-8}[name]*burst)
+        roll-=11*wind+{'H1':46,'H2':13,'Ultimate':16}[name]*burst
+    elif name=='Channel':pitch+=40;roll-=14
+    elif name=='Victory':pitch-=24*env(t,.15,.43,.72,1)
+    elif name=='Death':pitch=14*(1-death)-90*death;roll=-7*(1-death);yaw=6+18*death
+    elif name=='HitReact':roll-=14*env(t,0,.17,.29,.91)
+    desired=rot(pitch,roll,yaw)
+    # Keep the staff within a transverse grip envelope. Blend into the limit to
+    # leave room for the forearm even while the hand is following through.
+    fore=unit(D['RightHand']@V((-.089,-.045,0)))
+    axis=desired@Z
+    d=axis.dot(fore)
+    lateral=axis-d*fore
+    if abs(d)>.24:
+        lateral+=V((.22,0,.24))*soft((abs(d)-.53)/.44)
+        lateral=unit(lateral-fore.dot(lateral)*fore)
+        t=.24+.14*(1-math.exp(-((abs(d)-.24)/.14)))
+        target=lateral*sqrt(1-t*t)+fore*math.copysign(t,d)
+        return axis.rotation_difference(target)@desired
+    return desired

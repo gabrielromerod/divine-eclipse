@@ -85,6 +85,23 @@ def show(g,sc,rig,clips,quick=False):
     shoot(sc,p,512,8 if quick else 28)
     background(p,realm,True)
     mark(g+' · Portrait','Rendered',p)
+def frame_motion(cam,g,sc,n):
+    # Fit a single fixed camera to every posed vertex so a long attribute cannot
+    # disappear above the contact sheet on a raised-arm or victory pose.
+    obj=bpy.data.objects[f'DE_{g}_Regalia']
+    lo=np.array([100.,100.]);hi=-lo
+    axes=np.asarray(cam.rotation_euler.to_matrix())[:,:2]
+    for i in range(1,CLIPS[n]+2):
+        sc.frame_set(i)
+        data=obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+        co=np.empty(len(data.vertices)*3,dtype='float32')
+        data.vertices.foreach_get('co',co)
+        v=co.reshape((-1,3))@axes
+        lo=np.minimum(lo,v.min(0));hi=np.maximum(hi,v.max(0))
+    mid=.5*(lo+hi)
+    forward=cam.rotation_euler.to_matrix()@Z
+    cam.location=V(axes@mid)+6*forward
+    cam.data.ortho_scale=max(2.78,max(hi-lo)*1.116)
 def sequence(g,sc,rig,clips,names):
     cam=studio(sc);out=OUT/g/'Motion'
     # The studio captures every animation sample. Rows form lossless contact sheets.
@@ -95,6 +112,7 @@ def sequence(g,sc,rig,clips,names):
         rig.animation_data.action=clips[name]
         files=[]
         aim(cam,-36,33,3.04 if name not in ('Ultimate','Victory','Death') else 3.7,1.18 if name!='Death' else .90)
+        if g not in MVP:frame_motion(cam,g,sc,name)
         for i in range(1,CLIPS[name]+2):
             sc.frame_set(i)
             p=out/name/f'{i:03}.png'
@@ -120,3 +138,53 @@ def fx_proofs():
         target=OUT/'VFX'/f'{realm}.png'
         proof_grid(files,8,target)
         mark(f'{realm} · FX review','Captured',target)
+
+def lineup(names,slug):
+    # Link the final saved rigs side by side under a single orthographic lens.
+    sc=init()
+    n=len(names)
+    span=2.48
+    for i,g in enumerate(names):
+        with bpy.data.libraries.load(str(SRC/(g+'.blend')),link=False) as (source,imported):
+            imported.objects=[s for s in source.objects if s in ('Armature',f'DE_{g}_Regalia')]
+        rig=next(o for o in imported.objects if o.type=='ARMATURE')
+        for obj in imported.objects:sc.collection.objects.link(obj)
+        rig.location.x=(i-(n-1)*.5)*span
+        rig.rotation_euler.z=.195
+        assert rig.animation_data.action.name==f'DE_{g}_Anim_Idle'
+    sc.frame_set(1)
+    cam=studio(sc)
+    factor=max(1.5,n*1.3)
+    for ob in sc.objects:
+        if ob.type!='LIGHT':continue
+        target=V((0,0,1.32))
+        ob.location=target+(ob.location-target)*factor
+        ob.data.energy*=factor**2;ob.data.size*=factor
+    aim(cam,0,8,n*span,1.24)
+    width=496
+    sc.render.resolution_x=n*width;sc.render.resolution_y=608
+    sc.cycles.samples=16
+    p=path(OUT/'Roster'/(slug+'.png'))
+    sc.render.filepath=str(p)
+    bpy.ops.render.render(write_still=True)
+    raw=read(p)
+    for i,g in enumerate(names):
+        a=raw[:,width*i:width*(i+1)]
+        realm=CHAMPS[g];base=rgb(PALS[realm][0]);accent=rgb(PALS[realm][2])
+        y,x=np.mgrid[0:608,0:width].astype('float32')
+        x=x/width-.5;y=y/608
+        radius=x*x+(y-.428)**2
+        bg=base*.57+np.array([11,13,28])+np.exp(-4.9*radius[...,None])*np.array([38,51,71])
+        bg-=np.exp(-22*x[...,None]**2-937*(y[...,None]-.894)**2)*24
+        bg[595:599,34:-34]=accent
+        bg[599:600,42:-42]=rgb(PALS[realm][3])
+        alpha=a[:,:,3:4].astype(float)/255
+        a[:,:,:3]=np.clip(a[:,:,:3]*alpha+bg*(1-alpha),0,255).astype('uint8')
+        assert alpha[:4].max()<.01 and alpha[-4:].max()<.01,g
+    flat=raw[:,:,:3]
+    png(p,flat)
+    mark('Lineup · '+slug,'Rendered',p)
+    if len(names)==16:
+        page=OUT/'Roster/ByPantheon.png'
+        png(page,np.vstack(np.hsplit(flat,4)))
+        mark('Lineup · By pantheon','Rendered',page)
