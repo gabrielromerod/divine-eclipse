@@ -144,7 +144,12 @@ namespace DivineEclipse.Art
             imp.avatarSetup=ModelImporterAvatarSetup.CreateFromThisModel;
             imp.humanDescription=description;
             imp.importAnimation=true;imp.importCameras=false;imp.importLights=false;
-            imp.animationCompression=ModelImporterAnimationCompression.Off;
+            imp.animationCompression=ModelImporterAnimationCompression.KeyframeReduction;
+            // Contact, accessory curves and loop seams are measured again on
+            // the imported Humanoid. Keep the reduction tolerance below 1 mm.
+            imp.animationRotationError=.025f;
+            imp.animationPositionError=.01f;
+            imp.animationScaleError=.01f;
             imp.importNormals=ModelImporterNormals.Import;
             imp.isReadable=false;imp.optimizeGameObjects=false;
             BindMaterials(imp,mats);
@@ -153,16 +158,16 @@ namespace DivineEclipse.Art
             var jointMask=new AvatarMask();
             var model=Load<GameObject>(file);
             jointMask.AddTransformPath(model.transform,true);
-            // Humanoid imports discard curves on the extra grip unless that path is in the clip mask.
+            // Humanoid retargeting should not drop the two grip sockets, the
+            // finger orientations or the folding cloth on a falling character.
+            var accessories=new HashSet<string>{"Sign","LeftSign","GripR","GripL","CapeR","CapeL",
+                "CordR","CordL","LockR","LockL","StripR","StripL","Thread"};
             for(int i=0;i<jointMask.transformCount;i++)
-                jointMask.SetTransformActive(i,jointMask.GetTransformPath(i).EndsWith("/Sign",StringComparison.Ordinal));
+                jointMask.SetTransformActive(i,accessories.Contains(jointMask.GetTransformPath(i).Split('/').Last()));
             foreach(var clip in takes)
             {
-                if(!Gods.Contains(god))
-                {
-                    clip.maskType=ClipAnimationMaskType.CreateFromThisModel;
-                    clip.ConfigureClipFromMask(jointMask);
-                }
+                clip.maskType=ClipAnimationMaskType.CreateFromThisModel;
+                clip.ConfigureClipFromMask(jointMask);
                 clip.loopTime=Loops.Any(m=>clip.name.EndsWith("_"+m,StringComparison.Ordinal));
                 clip.loopPose=false;
                 clip.lockRootRotation=true;clip.keepOriginalOrientation=true;
@@ -229,6 +234,8 @@ namespace DivineEclipse.Art
                 a.cullingMode=AnimatorCullingMode.CullUpdateTransforms;
                 var skin=instance.GetComponentInChildren<SkinnedMeshRenderer>();
                 skin.sharedMaterials=mats;skin.quality=SkinQuality.Bone2;
+                skin.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.On;
+                skin.receiveShadows=true;
                 BindReleases(instance, Entry(god));
                 Folder(d+"/Prefabs");
                 Require(PrefabUtility.SaveAsPrefabAsset(instance,Prefab(god))!=null,Prefab(god));

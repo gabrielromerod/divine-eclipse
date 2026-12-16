@@ -113,7 +113,7 @@ def sequence(g,sc,rig,clips,names):
         rig.animation_data.action=clips[name]
         files=[]
         aim(cam,-36,33,3.04 if name not in ('Ultimate','Victory','Death') else 3.7,1.18 if name!='Death' else .90)
-        if g not in MVP:frame_motion(cam,g,sc,name)
+        frame_motion(cam,g,sc,name)
         for i in range(1,CLIPS[name]+2):
             sc.frame_set(i)
             p=out/name/f'{i:03}.png'
