@@ -110,10 +110,23 @@ Apply the largest-remainder method to cooperative splits, tied prizes, forfeits,
 
 The allocations must sum exactly to the original amount.
 
+## Paid armor
+
+The [paid armor decision](decisions/2026-12-16-paid-armor.md) is approved. It does not change the 2.00 USDC ticket or the pot split above.
+
+- A player may stake 0.00 to 15.00 USDC as armor before the match. The cap on paid armor is 20.00 USDC. The stake sits in a separate armor account.
+- Durability is `100 + floor(200 × s ÷ (s + 6,000,000))`, with `s` in base units. Returns shrink as the stake grows. 3.00 USDC gives 166 and 15.00 gives 242.
+- Armor has three pieces. When a paid piece breaks, 70% of its value goes to the attackers in proportion to damage, 20% to the Divine Ascension fund and 10% to the operating reserve. No limit applies to how much one attacker can collect from the same victim.
+- Attackers can spend credited balance on armor at a sanctuary. The 4-second purchase is interrupted by damage.
+- Before minute 5 hits wear only free crafted plating, so no USDC moves between players.
+- Unbroken armor returns to its owner at settlement. A player who abandons also takes back the intact armor, capped at the original stake. Armor already broken is gone, and armor value above the stake joins the forfeit. Each armor account closes at exactly zero.
+
+For example, a 5.00 USDC piece splits into 3,500,000 / 1,000,000 / 500,000 base units.
+
 ## Competitive fairness
 
-- Everyone pays the same competitive ticket and has equal opportunities to gain power.
-- USDC cannot buy health, damage, speed, respawns, or any other competitive benefit.
+- Everyone pays the same competitive ticket.
+- An optional [armor stake](decisions/2026-12-16-paid-armor.md) is the only way USDC buys power. It gives a capped advantage with diminishing returns. USDC cannot buy damage, speed, respawns, or any other benefit.
 - Power earned in one match does not carry into the next.
 - Contracts and prizes have limited budgets and verifiable rules.
 - Training is free.

@@ -36,7 +36,7 @@ In the [planned four-player MVP](docs/09-mvp-scope.md), Zeus, Ra, Amaterasu, and
 | **Game mechanics** | Players can [negotiate a cooperative split](docs/07-economy.md#divine-contracts) before taking an objective. Everyone must agree before the contract starts. |
 | **MagicBlock stack** | The planned [delegated ledger](docs/08-architecture.md) records contract progress and rewards for verifiable settlement on Solana Devnet. |
 
-**[Devnet test USDC in the hackathon build](docs/07-economy.md#competitive-fairness) has no monetary value and cannot buy a competitive advantage.**
+**[Devnet test USDC in the hackathon build](docs/07-economy.md#competitive-fairness) has no monetary value. Players can stake it as [armor](docs/07-economy.md#paid-armor), with diminishing returns.**
 
 ## How a match plays
 
@@ -44,7 +44,7 @@ The [match rules](docs/06-match-flow.md) cover five stages. The Final Eclipse ta
 
 1. **Entry and assignment.** Four competitive tickets form the [MVP pot](docs/07-economy.md#ticket-and-shared-pot). Each player draws a champion at random.
 2. **Preparation, minutes 0–5.** Explore, equip items, and take contracts without eliminations. With [one champion per pantheon](docs/09-mvp-scope.md#full-game-and-mvp-preparation), players may take voluntary contracts across pantheons.
-3. **Combat, minutes 5–15.** Mandatory alliances end. The [safe zone shrinks](docs/05-map-and-eclipse.md#safe-zone) as the free-for-all begins.
+3. **Combat, minutes 5–15.** Mandatory alliances end. The [safe zone shrinks](docs/05-map-and-eclipse.md#safe-zone) as the free-for-all begins. Under the [paid armor decision](docs/decisions/2026-12-16-paid-armor.md), breaking an enemy’s armor pays you live.
 4. **The Final Eclipse, minute 12.** A [relic](docs/07-economy.md#the-final-eclipse-and-pot-closure) appears inside the safe zone. Capture it for 20 consecutive seconds. Enemy damage resets progress.
 5. **Result.** The last survivor wins. If several survive to minute 15, they face up to 60 seconds of sudden death. [Tiebreakers](docs/06-match-flow.md#5-result) determine remaining places, with exact ties sharing prizes.
 
@@ -110,6 +110,8 @@ flowchart LR
 | [Local arena practice](docs/06-match-flow.md#local-arena-practice) | Play any champion with 11 or 3 AI. [All 64 actions](docs/art/qa-report.md#local-practice) tested with both groups. [36 special abilities](docs/04-pantheons-and-champions.md#provisional-abilities-for-local-practice) have provisional tuning. |
 | [Arena_MVP](docs/art/qa-report.md#arena) | 160 × 160 m with [regional terrain](docs/05-map-and-eclipse.md#terrain-and-trails), [12 camps and four bosses](docs/art/asset-manifest.md#jungle-encounters), [baked routes](docs/art/qa-report.md#navigation-and-sightlines) and a [shrinking eclipse](docs/05-map-and-eclipse.md#safe-zone) |
 | [Wallet and USDC economy](docs/decisions/2026-12-16-wallet-usdc.md) | Design approved. Payments, live balances, forfeits and settlement are not implemented yet. |
+| [Paid armor](docs/decisions/2026-12-16-paid-armor.md) | Design approved. Stake armor, break it for live USDC transfers, with diminishing returns. Not implemented yet. |
+| [Interface contracts](docs/12-interface-contracts.md) | Proposed hexagonal design with client, server, ledger and program messages. For team review. |
 | [Game server](docs/11-open-items.md#security-and-integration) | Not implemented yet |
 | [Anchor programs](docs/08-architecture.md) | Not implemented yet |
 | [MagicBlock integration](docs/11-open-items.md#security-and-integration) | Not implemented yet |

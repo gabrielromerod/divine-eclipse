@@ -15,6 +15,7 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 | [§8 · Architecture](08-architecture.md) | Server authority, live rollup credits and single wallet settlement |
 | [§9 · MVP scope](09-mvp-scope.md) | The four-player build and its acceptance checklist |
 | [§10 · Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) | Abandonment, cancellation, and refund calculations |
+| [§12 · Interface contracts](12-interface-contracts.md) | Proposed hexagonal design, services, messages and program instructions |
 | [§11 · Open items](11-open-items.md) | Pending implementation, playtesting, and unresolved questions |
 | [Ability and economy glossary](glossary.md) | USDC terms and original Spanish ability names |
 | [Arena controls](06-match-flow.md#playing-in-unity) · [Movement audit](art/movement-audit.md) · [Practice tests](art/qa-report.md#local-practice) | How to explore the 160 m arena, fight camps and rivals, and reproduce traversal checks |
@@ -31,6 +32,8 @@ December 16, 2026 · [Wallet USDC and settlement](decisions/2026-12-16-wallet-us
 December 16, 2026 · [Arena expansion](decisions/2026-12-16-arena-expansion.md) · [Terrain and visibility](decisions/2026-12-16-regional-terrain.md) · [Jungle encounters](decisions/2026-12-16-jungle-encounters.md) · [Local practice](decisions/2026-12-16-arena-practice.md). These decisions update the English rules. The source preserves the original design.
 
 [Full roster art and detailed arena](decisions/2026-12-16-full-roster-art.md) extends visual production to the remaining 12 champions.
+
+[Paid armor and live transfers](decisions/2026-12-16-paid-armor.md) lets players stake armor and win USDC by breaking rivals’ armor. It supersedes the earlier fairness rule on buying power.
 
 [MVP art and validation](decisions/2026-12-16-mvp-art.md) describes the asset pipeline and Mac test scope.
 

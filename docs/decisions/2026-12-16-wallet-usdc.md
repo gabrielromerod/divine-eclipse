@@ -17,7 +17,7 @@ The separate Divine Gold currency is retired. Each former 1 G corresponds to 0.0
 
 ## Consequences
 
-Monitor coordinated abandonment. Keep competitive fairness, the ban on USDC from mobs and pre-release regulatory evaluation. Cosmetic skins and armor purchased with earnings are future work only. [Open questions](../11-open-items.md) include forfeits without eligible recipients.
+The [paid armor decision](2026-12-16-paid-armor.md) supersedes the fairness rule and the armor deferral below. Monitor coordinated abandonment. Keep the ban on USDC from mobs and pre-release regulatory evaluation. Cosmetic skins and armor purchased with earnings are future work only. [Open questions](../11-open-items.md) include forfeits without eligible recipients.
 
 ## Source section
 

@@ -36,13 +36,22 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 - Measure performance on supported devices against the 60 FPS target and in 30 FPS mode. Measure network stability and assess combat balance, XP, objectives, and the economy.
 - Adjust initial parameters using test evidence. Changes to core decisions require consensus.
 - Evaluate distribution and regulatory requirements before considering an economy with real monetary value. The hackathon build will use only test USDC on Devnet. Real-money mainnet play is a future target.
-- Future work outside the MVP includes buying cosmetic skins and armor with match earnings. Purchases must never grant [competitive advantages](07-economy.md#competitive-fairness).
+- Future work outside the MVP includes buying cosmetic skins with match earnings. Armor bought with earnings is [part of the MVP](decisions/2026-12-16-paid-armor.md).
 
 ## Wallet economy questions
 
 - If everyone abandons, who receives forfeited USDC? No recipient or fallback has been approved.
 - If control breaks partway through a 15-second altar interval, does the unfinished interval pause or restart? Paid ticks always stand.
 - If a participant later abandons after another player forfeits, when should the ledger finalize the eligible recipient list? The final split must exclude all who abandoned.
+
+## Paid armor questions
+
+The [paid armor decision](decisions/2026-12-16-paid-armor.md) is approved. These details remain to settle during implementation.
+
+- Which hit zone maps to the head, torso and legs pieces?
+- Are the constants right: 20.00 USDC cap, 100 base durability, 200 maximum gain, 6.00 USDC curve midpoint, and 70/20/10 split? Tune them in playtests.
+- Does a fixed 2.00 USDC ticket plus an optional stake still fit the 8.00 USDC MVP budget tables?
+- How should the server detect two accounts that feed each other through armor breaks?
 
 ## Training prototype
 

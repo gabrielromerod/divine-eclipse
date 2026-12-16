@@ -31,6 +31,8 @@ Source: design doc §8 · [Spanish original](source/Divine_Eclipse.es.md)
 5. Checkpoint the ledger every 30 seconds for persistence and recovery. Use commits following a workflow still to be validated with MagicBlock. At match end, confirm the final state and return control to Solana through undelegation.
 6. After undelegation, settle once per match on Solana. Pay each player’s net amount once into their linked wallet’s USDC token account. Give each economic event and each settlement a unique identity to prevent duplicates during retries and recovery.
 
+The [paid armor decision](decisions/2026-12-16-paid-armor.md) adds four ledger events: stake, purchase, break and return. Each carries a unique ID, is idempotent, and closes its armor account at zero. The server computes durability and assigns every hit. The client never decides a break or a payment.
+
 On [abandonment](10-reconnection-and-failures.md), move all match earnings from the player’s balance to a forfeit entry with its own unique event ID. Retry without duplicating the debit or distribution. Include [equal shares for non-abandoning participants](07-economy.md#abandonment-and-redistribution) in the same settlement.
 
 The planned MVP uses a delegated ledger with the pot held on Solana. It does not make a separate SPL transfer for each combat action. The in-match balance display must distinguish credited rewards from final settlement. The Ephemeral SPL Token variant is outside the approved scope.

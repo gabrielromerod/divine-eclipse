@@ -11,7 +11,7 @@ Source: design doc §10 · [Spanish original](source/Divine_Eclipse.es.md)
 - On reconnection, restore the authoritative match state.
 - A temporary disconnect grants no automatic refund. Preserve credits during the reconnect window.
 - Leaving voluntarily or failing to reconnect within 60 seconds constitutes abandonment. Eliminate the player immediately in combat or at combat start if abandonment occurs during preparation.
-- Abandonment forfeits every credited match reward, including altar ticks, contracts and secured loot. The ticket is not refunded. Unsecured loot drops on the map. Combat elimination alone preserves earnings.
+- Abandonment forfeits every credited match reward, including altar ticks, contracts and secured loot. The ticket is not refunded. Under the [paid armor decision](decisions/2026-12-16-paid-armor.md), the player keeps their intact paid armor, capped at the original stake. Unsecured loot drops on the map. Combat elimination alone preserves earnings.
 - Immediately move the balance to a unique, idempotent rollup forfeit entry. Divide it equally among all other participants who did not abandon using [largest remainders](07-economy.md#usdc-precision-and-rounding). Pay these shares once in the same end-of-match settlement after undelegation. The [no-recipient case](11-open-items.md) remains open.
 - Recover from authoritative state and available checkpoints without duplicating rewards.
 
@@ -21,7 +21,7 @@ A verified cancellation follows these rules instead of abandonment. Live rollup 
 
 | Settlement state | Treatment |
 | --- | --- |
-| No rewards settled | Refund tickets in full and invalidate the canceled match’s provisional credits. |
+| No rewards settled | Refund tickets in full and invalidate the canceled match’s provisional credits. Under the [paid armor decision](decisions/2026-12-16-paid-armor.md), also return every armor stake in full. |
 | Some rewards settled | Preserve settled rewards. Return the entire remaining balance in proportion to participants’ original entries. Invalidate all unsettled provisional credits from the canceled match. |
 
 Do not charge the operating reserve on a verifiable server failure. Include any reserve still in custody in the balance to return.
