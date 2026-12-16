@@ -11,8 +11,8 @@ DE_Eclipse_Sanctuary.Column,2.837,1.069,-5.230,BoxCollider,4,pass
 DE_Eclipse_Sanctuary.Column,2.837,1.069,5.230,BoxCollider,4,pass
 DE_Eclipse_Sanctuary.Column,5.230,1.069,-2.837,BoxCollider,4,pass
 DE_Eclipse_Sanctuary.Column,5.230,1.069,2.837,BoxCollider,4,pass
-DE_Egyptian_Altar.Column,-34.615,1.069,-6.384,BoxCollider,4,pass
-DE_Egyptian_Altar.Column,-30.613,1.069,-8.250,BoxCollider,4,pass
+DE_Egyptian_Altar.Column,-34.457,1.069,-6.975,BoxCollider,4,pass
+DE_Egyptian_Altar.Column,-31.924,1.069,-3.358,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-76.882,1.142,-47.366,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-76.337,0.903,72.848,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-76.253,1.095,-44.233,BoxCollider,4,pass
@@ -59,7 +59,7 @@ DE_Egyptian_DatePalm,-62.399,0.922,14.960,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-62.297,0.900,22.018,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-61.958,2.019,54.743,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-60.036,1.875,50.945,BoxCollider,4,pass
-DE_Egyptian_DatePalm,-59.643,1.518,-38.477,BoxCollider,4,pass
+DE_Egyptian_DatePalm,-59.640,2.241,-43.880,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-57.188,1.167,54.364,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-56.596,0.979,48.781,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-54.956,0.817,46.557,BoxCollider,4,pass
@@ -67,7 +67,7 @@ DE_Egyptian_DatePalm,-54.084,0.982,51.483,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-51.261,0.927,47.684,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-50.931,1.249,44.393,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-50.349,1.602,-12.208,BoxCollider,4,pass
-DE_Egyptian_DatePalm,-49.577,1.414,26.753,BoxCollider,4,pass
+DE_Egyptian_DatePalm,-49.577,1.415,26.753,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-49.349,0.905,30.136,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-48.825,1.930,40.555,BoxCollider,4,pass
 DE_Egyptian_DatePalm,-47.378,1.881,25.027,BoxCollider,4,pass
@@ -107,7 +107,7 @@ DE_Egyptian_Outcrop,-69.859,1.178,59.189,MeshCollider,4,pass
 DE_Egyptian_Outcrop,-69.443,1.081,-44.938,MeshCollider,4,pass
 DE_Egyptian_Outcrop,-68.858,1.872,-50.968,MeshCollider,4,pass
 DE_Egyptian_Outcrop,-68.617,0.477,-40.597,MeshCollider,4,pass
-DE_Egyptian_Outcrop,-67.344,1.599,-36.560,MeshCollider,4,pass
+DE_Egyptian_Outcrop,-67.344,1.601,-36.560,MeshCollider,4,pass
 DE_Egyptian_Outcrop,-67.039,1.050,-21.617,MeshCollider,4,pass
 DE_Egyptian_Outcrop,-59.204,1.113,-55.666,MeshCollider,4,pass
 DE_Egyptian_Outcrop,-56.511,1.595,-26.887,MeshCollider,4,pass
@@ -243,7 +243,7 @@ DE_Greek_OliveTree,-25.847,0.900,69.698,BoxCollider,4,pass
 DE_Greek_OliveTree,-25.070,0.900,72.993,BoxCollider,4,pass
 DE_Greek_OliveTree,-23.148,0.900,69.956,BoxCollider,4,pass
 DE_Greek_OliveTree,-21.514,0.900,28.983,BoxCollider,4,pass
-DE_Greek_OliveTree,-19.686,1.830,50.217,BoxCollider,4,pass
+DE_Greek_OliveTree,-19.686,1.627,50.217,BoxCollider,4,pass
 DE_Greek_OliveTree,-17.535,3.575,54.273,BoxCollider,4,pass
 DE_Greek_OliveTree,-17.466,3.843,57.098,BoxCollider,4,pass
 DE_Greek_OliveTree,-17.444,2.260,48.002,BoxCollider,4,pass
@@ -356,8 +356,8 @@ DE_Greek_WhiteHouse,-12.652,4.128,48.335,BoxCollider,4,pass
 DE_Greek_WhiteHouse,-12.649,4.440,55.552,BoxCollider,4,pass
 DE_Greek_WhiteHouse,-6.855,0.900,32.294,BoxCollider,4,pass
 DE_Greek_WhiteHouse,-5.871,4.440,49.160,BoxCollider,4,pass
-DE_Inca_Altar.Column,0.832,1.069,-26.509,BoxCollider,4,pass
-DE_Inca_Altar.Column,1.975,1.069,-22.243,BoxCollider,4,pass
+DE_Inca_Altar.Column,-1.640,1.069,-21.927,BoxCollider,4,pass
+DE_Inca_Altar.Column,-1.255,1.069,-26.326,BoxCollider,4,pass
 DE_Inca_AylluHouse,14.205,4.323,-49.410,BoxCollider,4,pass
 DE_Inca_AylluHouse,22.530,2.400,-37.056,BoxCollider,4,pass
 DE_Inca_AylluHouse,30.506,3.859,-59.199,BoxCollider,4,pass
@@ -382,7 +382,7 @@ DE_Inca_Outcrop,-51.066,0.775,-70.922,MeshCollider,4,pass
 DE_Inca_Outcrop,-49.012,0.900,-58.170,MeshCollider,4,pass
 DE_Inca_Outcrop,-45.194,0.643,-75.840,MeshCollider,4,pass
 DE_Inca_Outcrop,-42.202,0.886,-46.065,MeshCollider,4,pass
-DE_Inca_Outcrop,-41.232,1.169,-61.378,MeshCollider,4,pass
+DE_Inca_Outcrop,-41.232,1.176,-61.378,MeshCollider,4,pass
 DE_Inca_Outcrop,-37.389,1.564,-72.027,MeshCollider,4,pass
 DE_Inca_Outcrop,-35.522,1.107,-41.212,MeshCollider,4,pass
 DE_Inca_Outcrop,-30.116,2.133,-74.960,MeshCollider,4,pass
@@ -534,8 +534,8 @@ DE_Inca_Wall,45.000,0.900,-79.500,BoxCollider,4,pass
 DE_Inca_Wall,55.000,0.900,-79.500,BoxCollider,4,pass
 DE_Inca_Wall,65.000,0.900,-79.500,BoxCollider,4,pass
 DE_Inca_Wall,75.000,0.900,-79.500,BoxCollider,4,pass
-DE_Japanese_Altar.Column,29.243,1.069,-8.532,BoxCollider,4,pass
-DE_Japanese_Altar.Column,32.625,1.069,-5.694,BoxCollider,4,pass
+DE_Japanese_Altar.Column,27.879,1.069,-4.422,BoxCollider,4,pass
+DE_Japanese_Altar.Column,29.390,1.069,-8.572,BoxCollider,4,pass
 DE_Japanese_Gate,18.000,0.900,-11.880,BoxCollider,4,pass
 DE_Japanese_Gate,18.000,3.555,-9.000,BoxCollider,4,pass
 DE_Japanese_Gate,18.000,0.900,-6.120,BoxCollider,4,pass
@@ -666,14 +666,14 @@ DE_Japanese_Sakura,24.711,0.900,-16.278,BoxCollider,4,pass
 DE_Japanese_Sakura,24.875,0.900,-22.190,BoxCollider,4,pass
 DE_Japanese_Sakura,28.632,0.900,14.299,BoxCollider,4,pass
 DE_Japanese_Sakura,31.092,0.900,-27.018,BoxCollider,4,pass
-DE_Japanese_Sakura,31.423,0.900,5.633,BoxCollider,4,pass
+DE_Japanese_Sakura,33.000,0.900,8.360,BoxCollider,4,pass
 DE_Japanese_Sakura,38.826,0.900,21.659,BoxCollider,4,pass
 DE_Japanese_Sakura,41.075,0.900,4.556,BoxCollider,4,pass
 DE_Japanese_Sakura,47.035,0.900,44.961,BoxCollider,4,pass
 DE_Japanese_Sakura,47.236,0.900,-35.416,BoxCollider,4,pass
 DE_Japanese_Sakura,48.854,0.925,4.982,BoxCollider,4,pass
 DE_Japanese_Sakura,49.000,0.900,-44.470,BoxCollider,4,pass
-DE_Japanese_Sakura,51.663,1.557,-24.988,BoxCollider,4,pass
+DE_Japanese_Sakura,51.663,1.674,-24.988,BoxCollider,4,pass
 DE_Japanese_Sakura,52.558,0.900,38.381,BoxCollider,4,pass
 DE_Japanese_Sakura,52.705,0.928,6.660,BoxCollider,4,pass
 DE_Japanese_Sakura,52.885,2.420,-16.395,BoxCollider,4,pass

@@ -1,1 +1,1 @@
-(160.00, 4.66, 160.00) / 8451 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags
+(160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags

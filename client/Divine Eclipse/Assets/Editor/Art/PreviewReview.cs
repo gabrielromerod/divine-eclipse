@@ -91,7 +91,7 @@ namespace DivineEclipse.Art
         Color32[] Frame(string name,int width=1280,int height=800)
         {
             Color32[] pixels;
-            var file="art/renders/Arena/Events/"+name+".png";
+            var file="art/renders/Practice/Events/"+name+".png";
             var tex=Read(cam,width,height);
             try
             {
@@ -142,7 +142,7 @@ namespace DivineEclipse.Art
             phase.activeDelta=ImageDelta(reference,effect);
             SampleWeather(.89f);
             phase.animationDelta=ImageDelta(effect,Frame(region+"_Motion"));
-            Look(Quaternion.Euler(0,index*90,0)*Vector3.forward*39,29,80,true);
+            Look(Quaternion.Euler(0,index*90,0)*Vector3.forward*49,39,104,true);
             cam.transform.rotation=Quaternion.Euler(90,index*90,0);
             Frame(region+"_Coverage",1920,864);
             Event(index,0);
@@ -260,9 +260,11 @@ namespace DivineEclipse.Art
             Require(Ready,"capture only in Arena_MVP Play Mode");
             result=new PreviewReport{unity=Application.unityVersion,playMode=Application.isPlaying,
                 pipeline=GraphicsSettings.currentRenderPipeline.name,quality=QualitySettings.names[QualitySettings.GetQualityLevel()]};
-            const string file="art/evidence/EventPreviews.json";
+            const string file=ProofFolder+"EventPreviews.json";
+            float ambient=Shader.GetGlobalFloat("_DE_ReferenceTime");
             try
             {
+                Shader.SetGlobalFloat("_DE_ReferenceTime",1.75f);
                 ResetView();
                 Pixels(cam);
                 for(int i=0;i<4;i++)RegionStates(i);
@@ -277,6 +279,7 @@ namespace DivineEclipse.Art
             }
             finally
             {
+                Shader.SetGlobalFloat("_DE_ReferenceTime",ambient);
                 SampleWeather(-1);
                 ResetView();
                 File.WriteAllText(Output("art/.scratch/PreviewLast.json"),JsonUtility.ToJson(result,true)+"\n");

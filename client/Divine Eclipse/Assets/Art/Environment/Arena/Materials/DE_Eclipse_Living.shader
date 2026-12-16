@@ -13,6 +13,9 @@ Shader "Divine Eclipse/Living landscape"
         HLSLINCLUDE
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+        // Editor comparisons hold scenery motion while sampling a weather phase.
+        float _DE_ReferenceTime;
+        float SceneryTime() { return _DE_ReferenceTime>0 ? _DE_ReferenceTime : _Time.y; }
         TEXTURE2D(_BaseMap);
         SAMPLER(sampler_BaseMap);
         CBUFFER_START(UnityPerMaterial)
@@ -38,7 +41,7 @@ Shader "Divine Eclipse/Living landscape"
             UNITY_SETUP_INSTANCE_ID(v);
             Varyings o;
             float3 p = TransformObjectToWorld(v.pos);
-            float t = _Time.y;
+            float t = SceneryTime();
             float breeze = sin(p.x*.87 + p.z*.96 + 2*t) + .48*sin(3.4*t + p.z*2.01);
             if (_Flow == 1) p.xz += float2(.063,.028)*breeze*saturate((v.pos.y-1.1)*.6);
             if (_Flow == 2) p.xz += float2(.048,.031)*breeze;
@@ -74,7 +77,7 @@ Shader "Divine Eclipse/Living landscape"
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             half4 frag(Varyings i) : SV_Target
             {
-                float t = _Time.y;
+                float t = SceneryTime();
                 half3 c = SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb;
                 if (_Flow == 6)
                 {

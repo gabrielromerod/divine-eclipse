@@ -294,6 +294,9 @@ def japanese(reg):
     for spot in reg.spots:
         if spot["id"].endswith("_RedPine") and hypot(spot["x"]-57.97,spot["z"]+53.98)<.25:
             spot.update(x=58.81,z=-54.08)
+        # The southeast-facing crown previously overlapped the Explorer marker.
+        if spot['id'].endswith('_Sakura') and hypot(spot['x']-31.4227,spot['z']-5.6331)<.1:
+            spot.update(x=33,z=8.36,y=round(height(1,-8.36,33),4))
     reg.wildlife([(-35,51),(5,67),(39,65)])
     from horizons import islands
     islands(reg)
@@ -394,6 +397,9 @@ def egyptian(reg):
     reg.scatter(['DatePalm'],52,(22,39,55,76),banks,(.71,1.13),1.88)
     reg.scatter(['DatePalm'],31,exclude=banks)
     reg.scatter(['Outcrop'],52,exclude=banks,sc=(.45,1.12))
+    for spot in reg.spots:
+        if spot['id'].endswith('_DatePalm') and hypot(spot['x']+59.6432,spot['z']+38.4768)<.1:
+            spot.update(x=-59.64,z=-43.88,y=round(height(3,-43.88,59.64),4))
     reg.wildlife([(33,55),(12,63),(-27,52)])
     quilt(reg,'OasisGrass',lambda m,g,p:plant(m,g,p,6,g.uniform(.24,.73),.141),56,
           lambda x,z:(22<x<51 and z>36) or reg.seed.random()<.08)

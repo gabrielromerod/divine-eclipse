@@ -59,6 +59,15 @@ External operations planned for this pass include reading Unity documentation an
 - Fresh Play Mode passed [43 session checks](../../art/evidence/Practice/Session.txt), [128 casts](../../art/evidence/Practice/PlayCasts.csv) and all four [boss warnings](../../art/evidence/Practice/Field.txt). The silhouette changed 1,718 covered pixels and zero in the open. The first [cluster view](../../art/renders/Practice/Field/Cluster.png) showed an XP notification overlapping a name even though the five nameplates did not overlap each other.
 - The peristyle now opens when the player walks beneath its roof. No HUD collisions remained, but [the cluster check](../../client/Divine%20Eclipse/ArenaTools/FieldReview.cs) counted two distant champions while a nearby name was hidden. Require all three nearby names and use the nearest available edge of a label.
 - Confirmed all three crowded labels, zero overlaps with other labels or the HUD, the [roof cutaway](../../art/renders/Practice/Field/Acropolis.png), [four telegraphs and four single impacts](../../art/evidence/Practice/Field.txt). Repeated the rules and rival tests against the final terrain. The [11-rival run](../../art/evidence/Practice/Roam11.csv) contested four bosses with 224 PvP hits, and the [three-rival run](../../art/evidence/Practice/Roam3.csv) contested one with 65 hits.
+- The previous Editor report has draw calls, SRP flushes and batch categories but omits total batches. Run its saved scene from `5dd0f6c` in the ignored Before folder with the same [sampler](../../client/Divine%20Eclipse/Assets/Editor/Art/FrameReview.cs) and total batch counter as this pass. Both graphics-enabled batch Editors may use Unity licensing, package caches and logs. Keep builds isolated from project settings.
+- ProfilerRecorder returned zero for a generic Batches Count while the archived center reproduced 191 draw calls, 187 SRP draws and six flushes. The Editor lists counters for static, dynamic and instanced batches separately. Capture SRPBatch event counts from the Unity Frame Debugger in the isolated Editor after each timing sample. Preserve the named profiler counters separately.
+- Reloaded the [three saved lightmaps](../../art/evidence/Practice/Lighting.json) and measured distinct profile contributions. The old mesh inventory also encountered a screen-space PanelRenderer. Count FBX geometry separately from panel draws. Frame Debugger target 0 had no events, so use the local Profiler connection and trigger a diagnostic render.
+- The first [pixel test](../../art/evidence/Practice/VisibilityAudit.json) found two heavily obstructed silhouettes at (−63, −35) and (26, 10) and three clipped by slopes at (−39, −65), (−25, 4), (−53, 23). Move the foreground palm at (−59.64, −38.48) and cherry tree at (31.42, 5.63) and level the pickup bases. [Weather reset](../../art/evidence/Practice/AmbientAudit.json) also differed by 0.48 RGB units because wind and flight continued. Hold scenery time fixed during comparisons.
+- All 19 pickups and relics passed. [Japanese, Inca and Egyptian dials](../../art/evidence/Practice/ColumnAudit.json) at (30, −6), (0, −24) and (−32, −6) lost 9–28% behind their own columns. [Inca warning contrast](../../art/evidence/Practice/WarningAudit.json) measured 0.77 RGB units at the first pass. Test new column angles, increase warning contrast and retain the original acceptance thresholds.
+- Measured the [candidate rotations](../../art/evidence/Practice/AltarAngles.csv) with temporary display meshes. The selected orientations leave at least 1.44 m from the road center to each post center. Increased the visible warning fill before rebaking. All gameplay footprints and timings remain unchanged.
+- Final altar rotations and warning contrast passed [AltarPass.txt](../../art/evidence/Practice/AltarPass.txt), [capture visibility](../../art/evidence/Practice/CaptureSightlines.json) ≥98.06%, [19 silhouettes](../../art/evidence/Practice/Sightlines.json) fully visible, [47 preview states](../../art/evidence/Practice/EventPreviews.json) and [1,067 gap checks](../../art/evidence/Practice/LandingProbe.txt). Frame Debugger reported locallySupported=false in the isolated batch Editor. Checking the normal Editor before choosing batch counters.
+- Final layout Play Mode rerun passed [43 session checks](../../art/evidence/Practice/Session.txt), [128 live casts](../../art/evidence/Practice/PlayCasts.csv), [18 field checks](../../art/evidence/Practice/Field.txt), [762 solids and 1,067 gaps](../../art/evidence/Practice/Traversal.txt), [exits](../../art/evidence/Practice/Exits.csv) and 1,680/1,656/1,680 routes. Verified a threaded graphics Editor exposes real SRPBatch events. Rechecking the baseline with the warmed pipeline flag and scene inventory.
+- The [archived scene](../../art/evidence/Practice/BeforeFrames.json) loaded in a separate Editor with the same camera sampler and Metal multithreading. All 11 Frame Debugger SRP counts matched all 176 Profiler frames. Reproduced 324,802 active triangles, 143–192 game-camera draws and 590 for the whole board. The 3-rival replay visited bosses without defeating one in three minutes. Check both populations through combat.
 
 ## Verification snapshot · December 16
 
@@ -1061,7 +1070,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Map · Eclipse Spawn Inca | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
 | Map · Eclipse StartingCache 4 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
 | Map · Eclipse Spawn Egyptian | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
-| Arena · Pickup visibility | Compared 19 silhouettes | [Sightlines.json](../../art/evidence/Sightlines.json) |
+| Arena · Pickup visibility | Compared 19 silhouettes | [Sightlines.json](../../art/evidence/Practice/Sightlines.json) |
 | DE_Greek_Laurel · Model | Exported | [DE_Greek_Laurel.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Laurel.fbx) |
 | DE_Greek_Ruin · Model | Exported | [DE_Greek_Ruin.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Ruin.fbx) |
 | DE_Greek_Verge · Model | Exported | [DE_Greek_Verge.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Verge.fbx) |
@@ -1119,11 +1128,11 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Arena · DE_Inca_Dawn volume | Assigned | [DE_Inca_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Inca_Dawn.asset) |
 | Arena · DE_Egyptian_Dawn volume | Assigned | [DE_Egyptian_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Egyptian_Dawn.asset) |
 | Arena · Lighting | Baked | [LightingData.asset](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/LightingData.asset) |
-| Arena · Sky review | Rendered | [EclipseSky.png](../../art/renders/Arena/EclipseSky.png) |
-| Arena · Baked lighting and profiles | Reloaded and tested | [Lighting.json](../../art/evidence/Lighting.json) |
-| Arena · Lightmap-0_comp_light | 167 receivers | [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) |
-| Arena · Lightmap-1_comp_light | 70 receivers | [Lightmap-1_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr) |
-| Arena · Lightmap-2_comp_light | 77 receivers | [Lightmap-2_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr) |
+| Arena · Sky review | Rendered | [EclipseSky.png](../../art/renders/Practice/Map/EclipseSky.png) |
+| Arena · Baked lighting and profiles | Reloaded and tested | [Lighting.json](../../art/evidence/Practice/Lighting.json) |
+| Arena · Lightmap-0_comp_light | 180 receivers | [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) |
+| Arena · Lightmap-1_comp_light | 26 receivers | [Lightmap-1_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr) |
+| Arena · Lightmap-2_comp_light | 51 receivers | [Lightmap-2_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr) |
 | Arena · Lightmap-3_comp_light | 37 receivers | [Lightmap-3_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-3_comp_light.exr) |
 | Arena · Baked reflection | Reloaded | [ReflectionProbe-0.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-0.exr) |
 | Arena · Baked environment | Saved by Unity | [ReflectionProbe-1.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-1.exr) |
@@ -1150,36 +1159,36 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Arena · DE_Egyptian_Drift | Created | [DE_Egyptian_Drift.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Drift.mat) |
 | Arena · DE_Eclipse_Claim | Created | [DE_Eclipse_Claim.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Claim.mat) |
 | Arena · DE_Eclipse_Boundary | Created | [DE_Eclipse_Boundary.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Boundary.mat) |
-| Arena · DE_Greek_LightningVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Japanese_FogVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Inca_LandslideVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Egyptian_SandstormVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Greek_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Japanese_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Inca_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Egyptian_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Eclipse_RelicCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Eclipse_Ring | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Preview · Greek_Warning | Captured on Mobile | [Greek_Warning.png](../../art/renders/Arena/Events/Greek_Warning.png) |
-| Preview · Greek_Play | Captured on Mobile | [Greek_Play.png](../../art/renders/Arena/Events/Greek_Play.png) |
-| Preview · Greek_Motion | Captured on Mobile | [Greek_Motion.png](../../art/renders/Arena/Events/Greek_Motion.png) |
-| Preview · Greek_Coverage | Captured on Mobile | [Greek_Coverage.png](../../art/renders/Arena/Events/Greek_Coverage.png) |
-| Preview · Greek_Stop | Captured on Mobile | [Greek_Stop.png](../../art/renders/Arena/Events/Greek_Stop.png) |
-| Preview · Japanese_Warning | Captured on Mobile | [Japanese_Warning.png](../../art/renders/Arena/Events/Japanese_Warning.png) |
-| Preview · Japanese_Play | Captured on Mobile | [Japanese_Play.png](../../art/renders/Arena/Events/Japanese_Play.png) |
-| Preview · Japanese_Motion | Captured on Mobile | [Japanese_Motion.png](../../art/renders/Arena/Events/Japanese_Motion.png) |
-| Preview · Japanese_Coverage | Captured on Mobile | [Japanese_Coverage.png](../../art/renders/Arena/Events/Japanese_Coverage.png) |
-| Preview · Japanese_Stop | Captured on Mobile | [Japanese_Stop.png](../../art/renders/Arena/Events/Japanese_Stop.png) |
-| Preview · Inca_Warning | Captured on Mobile | [Inca_Warning.png](../../art/renders/Arena/Events/Inca_Warning.png) |
-| Preview · Inca_Play | Captured on Mobile | [Inca_Play.png](../../art/renders/Arena/Events/Inca_Play.png) |
-| Preview · Inca_Motion | Captured on Mobile | [Inca_Motion.png](../../art/renders/Arena/Events/Inca_Motion.png) |
-| Preview · Inca_Coverage | Captured on Mobile | [Inca_Coverage.png](../../art/renders/Arena/Events/Inca_Coverage.png) |
-| Preview · Inca_Stop | Captured on Mobile | [Inca_Stop.png](../../art/renders/Arena/Events/Inca_Stop.png) |
-| Preview · Egyptian_Warning | Captured on Mobile | [Egyptian_Warning.png](../../art/renders/Arena/Events/Egyptian_Warning.png) |
-| Preview · Egyptian_Play | Captured on Mobile | [Egyptian_Play.png](../../art/renders/Arena/Events/Egyptian_Play.png) |
-| Preview · Egyptian_Motion | Captured on Mobile | [Egyptian_Motion.png](../../art/renders/Arena/Events/Egyptian_Motion.png) |
-| Preview · Egyptian_Coverage | Captured on Mobile | [Egyptian_Coverage.png](../../art/renders/Arena/Events/Egyptian_Coverage.png) |
-| Preview · Egyptian_Stop | Captured on Mobile | [Egyptian_Stop.png](../../art/renders/Arena/Events/Egyptian_Stop.png) |
+| Arena · DE_Greek_LightningVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Japanese_FogVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Inca_LandslideVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Egyptian_SandstormVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Greek_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Japanese_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Inca_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Egyptian_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Eclipse_RelicCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Eclipse_Ring | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Preview · Greek_Warning | Captured on Mobile | [Greek_Warning.png](../../art/renders/Practice/Events/Greek_Warning.png) |
+| Preview · Greek_Play | Captured on Mobile | [Greek_Play.png](../../art/renders/Practice/Events/Greek_Play.png) |
+| Preview · Greek_Motion | Captured on Mobile | [Greek_Motion.png](../../art/renders/Practice/Events/Greek_Motion.png) |
+| Preview · Greek_Coverage | Captured on Mobile | [Greek_Coverage.png](../../art/renders/Practice/Events/Greek_Coverage.png) |
+| Preview · Greek_Stop | Captured on Mobile | [Greek_Stop.png](../../art/renders/Practice/Events/Greek_Stop.png) |
+| Preview · Japanese_Warning | Captured on Mobile | [Japanese_Warning.png](../../art/renders/Practice/Events/Japanese_Warning.png) |
+| Preview · Japanese_Play | Captured on Mobile | [Japanese_Play.png](../../art/renders/Practice/Events/Japanese_Play.png) |
+| Preview · Japanese_Motion | Captured on Mobile | [Japanese_Motion.png](../../art/renders/Practice/Events/Japanese_Motion.png) |
+| Preview · Japanese_Coverage | Captured on Mobile | [Japanese_Coverage.png](../../art/renders/Practice/Events/Japanese_Coverage.png) |
+| Preview · Japanese_Stop | Captured on Mobile | [Japanese_Stop.png](../../art/renders/Practice/Events/Japanese_Stop.png) |
+| Preview · Inca_Warning | Captured on Mobile | [Inca_Warning.png](../../art/renders/Practice/Events/Inca_Warning.png) |
+| Preview · Inca_Play | Captured on Mobile | [Inca_Play.png](../../art/renders/Practice/Events/Inca_Play.png) |
+| Preview · Inca_Motion | Captured on Mobile | [Inca_Motion.png](../../art/renders/Practice/Events/Inca_Motion.png) |
+| Preview · Inca_Coverage | Captured on Mobile | [Inca_Coverage.png](../../art/renders/Practice/Events/Inca_Coverage.png) |
+| Preview · Inca_Stop | Captured on Mobile | [Inca_Stop.png](../../art/renders/Practice/Events/Inca_Stop.png) |
+| Preview · Egyptian_Warning | Captured on Mobile | [Egyptian_Warning.png](../../art/renders/Practice/Events/Egyptian_Warning.png) |
+| Preview · Egyptian_Play | Captured on Mobile | [Egyptian_Play.png](../../art/renders/Practice/Events/Egyptian_Play.png) |
+| Preview · Egyptian_Motion | Captured on Mobile | [Egyptian_Motion.png](../../art/renders/Practice/Events/Egyptian_Motion.png) |
+| Preview · Egyptian_Coverage | Captured on Mobile | [Egyptian_Coverage.png](../../art/renders/Practice/Events/Egyptian_Coverage.png) |
+| Preview · Egyptian_Stop | Captured on Mobile | [Egyptian_Stop.png](../../art/renders/Practice/Events/Egyptian_Stop.png) |
 | Preview · Radius_85m | Captured on Mobile | [Radius_85m.png](../../art/renders/Arena/Events/Radius_85m.png) |
 | Preview · Edge_85m | Captured on Mobile | [Edge_85m.png](../../art/renders/Arena/Events/Edge_85m.png) |
 | Preview · Radius_55m | Captured on Mobile | [Radius_55m.png](../../art/renders/Arena/Events/Radius_55m.png) |
@@ -1192,29 +1201,29 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Preview · Edge_12m | Captured on Mobile | [Edge_12m.png](../../art/renders/Arena/Events/Edge_12m.png) |
 | Preview · Radius_3m | Captured on Mobile | [Radius_3m.png](../../art/renders/Arena/Events/Radius_3m.png) |
 | Preview · Edge_3m | Captured on Mobile | [Edge_3m.png](../../art/renders/Arena/Events/Edge_3m.png) |
-| Preview · Greek_Claim_000 | Captured on Mobile | [Greek_Claim_000.png](../../art/renders/Arena/Events/Greek_Claim_000.png) |
-| Preview · Greek_Claim_050 | Captured on Mobile | [Greek_Claim_050.png](../../art/renders/Arena/Events/Greek_Claim_050.png) |
-| Preview · Greek_Claim_100 | Captured on Mobile | [Greek_Claim_100.png](../../art/renders/Arena/Events/Greek_Claim_100.png) |
-| Preview · Japanese_Claim_000 | Captured on Mobile | [Japanese_Claim_000.png](../../art/renders/Arena/Events/Japanese_Claim_000.png) |
-| Preview · Japanese_Claim_050 | Captured on Mobile | [Japanese_Claim_050.png](../../art/renders/Arena/Events/Japanese_Claim_050.png) |
-| Preview · Japanese_Claim_100 | Captured on Mobile | [Japanese_Claim_100.png](../../art/renders/Arena/Events/Japanese_Claim_100.png) |
-| Preview · Inca_Claim_000 | Captured on Mobile | [Inca_Claim_000.png](../../art/renders/Arena/Events/Inca_Claim_000.png) |
-| Preview · Inca_Claim_050 | Captured on Mobile | [Inca_Claim_050.png](../../art/renders/Arena/Events/Inca_Claim_050.png) |
-| Preview · Inca_Claim_100 | Captured on Mobile | [Inca_Claim_100.png](../../art/renders/Arena/Events/Inca_Claim_100.png) |
-| Preview · Egyptian_Claim_000 | Captured on Mobile | [Egyptian_Claim_000.png](../../art/renders/Arena/Events/Egyptian_Claim_000.png) |
-| Preview · Egyptian_Claim_050 | Captured on Mobile | [Egyptian_Claim_050.png](../../art/renders/Arena/Events/Egyptian_Claim_050.png) |
-| Preview · Egyptian_Claim_100 | Captured on Mobile | [Egyptian_Claim_100.png](../../art/renders/Arena/Events/Egyptian_Claim_100.png) |
-| Preview · Eclipse_Claim_000 | Captured on Mobile | [Eclipse_Claim_000.png](../../art/renders/Arena/Events/Eclipse_Claim_000.png) |
-| Preview · Eclipse_Claim_050 | Captured on Mobile | [Eclipse_Claim_050.png](../../art/renders/Arena/Events/Eclipse_Claim_050.png) |
-| Preview · Eclipse_Claim_100 | Captured on Mobile | [Eclipse_Claim_100.png](../../art/renders/Arena/Events/Eclipse_Claim_100.png) |
-| Arena · Editor preview | Tested all states | [EventPreviews.json](../../art/evidence/EventPreviews.json) |
+| Preview · Greek_Claim_000 | Captured on Mobile | [Greek_Claim_000.png](../../art/renders/Practice/Events/Greek_Claim_000.png) |
+| Preview · Greek_Claim_050 | Captured on Mobile | [Greek_Claim_050.png](../../art/renders/Practice/Events/Greek_Claim_050.png) |
+| Preview · Greek_Claim_100 | Captured on Mobile | [Greek_Claim_100.png](../../art/renders/Practice/Events/Greek_Claim_100.png) |
+| Preview · Japanese_Claim_000 | Captured on Mobile | [Japanese_Claim_000.png](../../art/renders/Practice/Events/Japanese_Claim_000.png) |
+| Preview · Japanese_Claim_050 | Captured on Mobile | [Japanese_Claim_050.png](../../art/renders/Practice/Events/Japanese_Claim_050.png) |
+| Preview · Japanese_Claim_100 | Captured on Mobile | [Japanese_Claim_100.png](../../art/renders/Practice/Events/Japanese_Claim_100.png) |
+| Preview · Inca_Claim_000 | Captured on Mobile | [Inca_Claim_000.png](../../art/renders/Practice/Events/Inca_Claim_000.png) |
+| Preview · Inca_Claim_050 | Captured on Mobile | [Inca_Claim_050.png](../../art/renders/Practice/Events/Inca_Claim_050.png) |
+| Preview · Inca_Claim_100 | Captured on Mobile | [Inca_Claim_100.png](../../art/renders/Practice/Events/Inca_Claim_100.png) |
+| Preview · Egyptian_Claim_000 | Captured on Mobile | [Egyptian_Claim_000.png](../../art/renders/Practice/Events/Egyptian_Claim_000.png) |
+| Preview · Egyptian_Claim_050 | Captured on Mobile | [Egyptian_Claim_050.png](../../art/renders/Practice/Events/Egyptian_Claim_050.png) |
+| Preview · Egyptian_Claim_100 | Captured on Mobile | [Egyptian_Claim_100.png](../../art/renders/Practice/Events/Egyptian_Claim_100.png) |
+| Preview · Eclipse_Claim_000 | Captured on Mobile | [Eclipse_Claim_000.png](../../art/renders/Practice/Events/Eclipse_Claim_000.png) |
+| Preview · Eclipse_Claim_050 | Captured on Mobile | [Eclipse_Claim_050.png](../../art/renders/Practice/Events/Eclipse_Claim_050.png) |
+| Preview · Eclipse_Claim_100 | Captured on Mobile | [Eclipse_Claim_100.png](../../art/renders/Practice/Events/Eclipse_Claim_100.png) |
+| Arena · Editor preview | Tested all states | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
 | Preview sheet · Weather | Generated | [Weather.png](../../art/renders/Arena/Events/Weather.png) |
 | Preview sheet · Dials | Generated | [Dials.png](../../art/renders/Arena/Events/Dials.png) |
 | Preview sheet · Radii | Generated | [Radii.png](../../art/renders/Arena/Events/Radii.png) |
 | Preview sheet · Edge | Generated | [Edge.png](../../art/renders/Arena/Events/Edge.png) |
 | Preview sheet · Landmarks | Generated | [Landmarks.png](../../art/renders/Arena/Events/Landmarks.png) |
-| Arena · Capture visibility | Compared five capture indicators | [CaptureSightlines.json](../../art/evidence/CaptureSightlines.json) |
-| Arena · Placement inventory | Measured | [Placements.json](../../art/evidence/Placements.json) |
+| Arena · Capture visibility | Compared five capture indicators | [CaptureSightlines.json](../../art/evidence/Practice/CaptureSightlines.json) |
+| Arena · Placement inventory | Measured | [Placements.json](../../art/evidence/Practice/Placements.json) |
 | Arena · Editor rendering | 11 views and 176 frames | [EditorFrames.json](../../art/evidence/EditorFrames.json) |
 | Arena · Material baseline | 11 views and 176 frames | [BeforeAtlas.json](../../art/evidence/BeforeAtlas.json) |
 | DE_Eclipse_Surface | Generated | [DE_Eclipse_Surface.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Surface.png) |
@@ -1546,7 +1555,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Eclipse_TempleDeck · Model | 124 triangles | [DE_Eclipse_TempleDeck.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_TempleDeck.fbx) |
 | DE_Eclipse_CentralDeck · Model | 124 triangles | [DE_Eclipse_CentralDeck.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_CentralDeck.fbx) |
 | Practice · Passages | (160.00, 4.66, 160.00) / 8473 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Passages.txt](../../art/evidence/Practice/Passages.txt) |
-| Practice · Traversal | 762 solids, 1068 passages, 0 narrow pairs for inspection, 0 failures | [Traversal.txt](../../art/evidence/Practice/Traversal.txt) |
+| Practice · Traversal | 762 solids, 1067 passages, 0 narrow pairs for inspection, 0 failures | [Traversal.txt](../../art/evidence/Practice/Traversal.txt) |
 | Practice · DressedFinal | (160.00, 4.66, 160.00) / 8475 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [DressedFinal.txt](../../art/evidence/Practice/DressedFinal.txt) |
 | Practice · Exits | 152 trails, 0 dead ends, 0 exitless platforms, 0 broken stairs | [Exits.csv](../../art/evidence/Practice/Exits.csv) |
 | Practice · Terrain and clock | 45 cases, 0 failures | [Rules.txt](../../art/evidence/Practice/Rules.txt) |
@@ -1677,14 +1686,14 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Sphinx · Special frame | Captured | [Sphinx_Special.png](../../art/renders/Practice/Guardians/Sphinx_Special.png) |
 | Practice · Guardians | 49 clips played | [Guardians.csv](../../art/evidence/Practice/Guardians.csv) |
 | Practice · Tuning | 16 kits, three camp profiles, climate and progression | [DE_Practice.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) |
-| Practice · Roam11 | 11 of 11 roamed, 17 clears, 93 boss hits, 4 boss kills, 4 contested, 224 PvP hits including 2 on player. 1.76 s CPU | [Roam11.csv](../../art/evidence/Practice/Roam11.csv) |
-| Practice · Roam3 | 3 of 3 roamed, 9 clears, 48 boss hits, 2 boss kills, 1 contested, 65 PvP hits including 3 on player. 0.83 s CPU | [Roam3.csv](../../art/evidence/Practice/Roam3.csv) |
+| Practice · Roam11 | 11 of 11 roamed, 16 clears, 84 boss hits, 4 boss kills, 4 contested, 227 PvP hits including 3 on player. 1.71 s CPU | [Roam11.csv](../../art/evidence/Practice/Roam11.csv) |
+| Practice · Roam3 | 3 of 3 roamed, 10 clears, 19 boss hits, 0 boss kills, 0 contested, 32 PvP hits including 3 on player. 0.84 s CPU | [Roam3.csv](../../art/evidence/Practice/Roam3.csv) |
 | Practice · Combat | 128 actions, 167 checks, 0 failures | [Combat.txt](../../art/evidence/Practice/Combat.txt) |
 | Practice · Star chart | Original 2,048 × 1,024 sky | [DE_Eclipse_Chart.png](../../client/Divine%20Eclipse/Assets/Art/UI/DE_Eclipse_Chart.png) |
 | Practice · Scene | Bound camera, controls, world, weather and roster | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Practice · PracticeOpen | (160.00, 4.66, 160.00) / 8451 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [PracticeOpen.txt](../../art/evidence/Practice/PracticeOpen.txt) |
-| Practice · PracticeClosed | (160.00, 4.66, 160.00) / 8463 nav triangles / 139 sites / 1656 paths / 144 direct trails / 0 flags | [PracticeClosed.txt](../../art/evidence/Practice/PracticeClosed.txt) |
-| Practice · PracticeRestored | (160.00, 4.66, 160.00) / 8451 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [PracticeRestored.txt](../../art/evidence/Practice/PracticeRestored.txt) |
+| Practice · PracticeOpen | (160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [PracticeOpen.txt](../../art/evidence/Practice/PracticeOpen.txt) |
+| Practice · PracticeClosed | (160.00, 4.66, 160.00) / 8453 nav triangles / 139 sites / 1656 paths / 144 direct trails / 0 flags | [PracticeClosed.txt](../../art/evidence/Practice/PracticeClosed.txt) |
+| Practice · PracticeRestored | (160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [PracticeRestored.txt](../../art/evidence/Practice/PracticeRestored.txt) |
 | DE_Japanese_InlandSea · Model | 216 triangles | [DE_Japanese_InlandSea.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_InlandSea.fbx) |
 | DE_Japanese_PineIslands · Model | 2852 triangles | [DE_Japanese_PineIslands.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_PineIslands.fbx) |
 | DE_Japanese_InlandSea · Prefab | Water, 216 triangles | [DE_Japanese_InlandSea.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_InlandSea.prefab) |
@@ -1694,4 +1703,52 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Floor joins | 392 joins, max 0.00121 m separation 10 mm apart, 309 two-way crossings, 0 failures | [Seams.csv](../../art/evidence/Practice/Seams.csv) |
 | Practice · Frontiers | (160.00, 4.66, 160.00) / 8459 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Frontiers.txt](../../art/evidence/Practice/Frontiers.txt) |
 | Practice · Citadel | (160.00, 4.66, 160.00) / 8451 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Citadel.txt](../../art/evidence/Practice/Citadel.txt) |
-| Practice · LandingProbe | 762 solids, 1068 passages, 0 narrow pairs for inspection, 0 failures | [LandingProbe.txt](../../art/evidence/Practice/LandingProbe.txt) |
+| Practice · LandingProbe | 762 solids, 1067 passages, 0 narrow pairs for inspection, 0 failures | [LandingProbe.txt](../../art/evidence/Practice/LandingProbe.txt) |
+| Practice · Sites | 141 measured positions | [Sites.csv](../../art/evidence/Practice/Sites.csv) |
+| Practice · ImportOpen | (160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [ImportOpen.txt](../../art/evidence/Practice/ImportOpen.txt) |
+| Practice · Geometry | Measured by region | [RegionGeometry.csv](../../art/evidence/Practice/RegionGeometry.csv) |
+| Practice · TopDown | Mobile profile | [TopDown.png](../../art/renders/Practice/Map/TopDown.png) |
+| Practice · Isometric | Mobile profile | [Isometric.png](../../art/renders/Practice/Map/Isometric.png) |
+| Practice · EclipseTopDown | Mobile profile | [EclipseTopDown.png](../../art/renders/Practice/Map/EclipseTopDown.png) |
+| Practice · EclipseIsometric | Mobile profile | [EclipseIsometric.png](../../art/renders/Practice/Map/EclipseIsometric.png) |
+| Practice · GreekTopDown | Mobile profile | [GreekTopDown.png](../../art/renders/Practice/Map/GreekTopDown.png) |
+| Practice · JapaneseTopDown | Mobile profile | [JapaneseTopDown.png](../../art/renders/Practice/Map/JapaneseTopDown.png) |
+| Practice · IncaTopDown | Mobile profile | [IncaTopDown.png](../../art/renders/Practice/Map/IncaTopDown.png) |
+| Practice · EgyptianTopDown | Mobile profile | [EgyptianTopDown.png](../../art/renders/Practice/Map/EgyptianTopDown.png) |
+| Practice · TopDown comparison | Greek, Japanese, Inca and Egyptian | [TopDownComparison.png](../../art/renders/Practice/Map/TopDownComparison.png) |
+| Practice · GreekIsometric | Mobile profile | [GreekIsometric.png](../../art/renders/Practice/Map/GreekIsometric.png) |
+| Practice · JapaneseIsometric | Mobile profile | [JapaneseIsometric.png](../../art/renders/Practice/Map/JapaneseIsometric.png) |
+| Practice · IncaIsometric | Mobile profile | [IncaIsometric.png](../../art/renders/Practice/Map/IncaIsometric.png) |
+| Practice · EgyptianIsometric | Mobile profile | [EgyptianIsometric.png](../../art/renders/Practice/Map/EgyptianIsometric.png) |
+| Practice · Isometric comparison | Greek, Japanese, Inca and Egyptian | [IsometricComparison.png](../../art/renders/Practice/Map/IsometricComparison.png) |
+| Practice · GreekAltar | Mobile profile | [GreekAltar.png](../../art/renders/Practice/Map/GreekAltar.png) |
+| Practice · GreekSanctuary | Mobile profile | [GreekSanctuary.png](../../art/renders/Practice/Map/GreekSanctuary.png) |
+| Practice · GreekVillage | Mobile profile | [GreekVillage.png](../../art/renders/Practice/Map/GreekVillage.png) |
+| Practice · GreekLandmark | Mobile profile | [GreekLandmark.png](../../art/renders/Practice/Map/GreekLandmark.png) |
+| Practice · JapaneseAltar | Mobile profile | [JapaneseAltar.png](../../art/renders/Practice/Map/JapaneseAltar.png) |
+| Practice · JapaneseSanctuary | Mobile profile | [JapaneseSanctuary.png](../../art/renders/Practice/Map/JapaneseSanctuary.png) |
+| Practice · JapaneseVillage | Mobile profile | [JapaneseVillage.png](../../art/renders/Practice/Map/JapaneseVillage.png) |
+| Practice · JapaneseLandmark | Mobile profile | [JapaneseLandmark.png](../../art/renders/Practice/Map/JapaneseLandmark.png) |
+| Practice · IncaAltar | Mobile profile | [IncaAltar.png](../../art/renders/Practice/Map/IncaAltar.png) |
+| Practice · IncaSanctuary | Mobile profile | [IncaSanctuary.png](../../art/renders/Practice/Map/IncaSanctuary.png) |
+| Practice · IncaVillage | Mobile profile | [IncaVillage.png](../../art/renders/Practice/Map/IncaVillage.png) |
+| Practice · IncaLandmark | Mobile profile | [IncaLandmark.png](../../art/renders/Practice/Map/IncaLandmark.png) |
+| Practice · EgyptianAltar | Mobile profile | [EgyptianAltar.png](../../art/renders/Practice/Map/EgyptianAltar.png) |
+| Practice · EgyptianSanctuary | Mobile profile | [EgyptianSanctuary.png](../../art/renders/Practice/Map/EgyptianSanctuary.png) |
+| Practice · EgyptianVillage | Mobile profile | [EgyptianVillage.png](../../art/renders/Practice/Map/EgyptianVillage.png) |
+| Practice · EgyptianLandmark | Mobile profile | [EgyptianLandmark.png](../../art/renders/Practice/Map/EgyptianLandmark.png) |
+| Practice · Landmark comparison | Greek, Japanese, Inca and Egyptian | [LandmarkComparison.png](../../art/renders/Practice/Map/LandmarkComparison.png) |
+| Practice · Clearance | (160.00, 4.66, 160.00) / 8449 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Clearance.txt](../../art/evidence/Practice/Clearance.txt) |
+| Practice · AltarPass | (160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [AltarPass.txt](../../art/evidence/Practice/AltarPass.txt) |
+| Preview · Radius_113m | Captured on Mobile | [Radius_113m.png](../../art/renders/Practice/Events/Radius_113m.png) |
+| Preview · Edge_113m | Captured on Mobile | [Edge_113m.png](../../art/renders/Practice/Events/Edge_113m.png) |
+| Preview · Radius_73m | Captured on Mobile | [Radius_73m.png](../../art/renders/Practice/Events/Radius_73m.png) |
+| Preview · Edge_73m | Captured on Mobile | [Edge_73m.png](../../art/renders/Practice/Events/Edge_73m.png) |
+| Preview · Radius_53m | Captured on Mobile | [Radius_53m.png](../../art/renders/Practice/Events/Radius_53m.png) |
+| Preview · Edge_53m | Captured on Mobile | [Edge_53m.png](../../art/renders/Practice/Events/Edge_53m.png) |
+| Preview · Radius_33m | Captured on Mobile | [Radius_33m.png](../../art/renders/Practice/Events/Radius_33m.png) |
+| Preview · Edge_33m | Captured on Mobile | [Edge_33m.png](../../art/renders/Practice/Events/Edge_33m.png) |
+| Preview · Radius_16m | Captured on Mobile | [Radius_16m.png](../../art/renders/Practice/Events/Radius_16m.png) |
+| Preview · Edge_16m | Captured on Mobile | [Edge_16m.png](../../art/renders/Practice/Events/Edge_16m.png) |
+| Preview · Radius_4m | Captured on Mobile | [Radius_4m.png](../../art/renders/Practice/Events/Radius_4m.png) |
+| Preview · Edge_4m | Captured on Mobile | [Edge_4m.png](../../art/renders/Practice/Events/Edge_4m.png) |

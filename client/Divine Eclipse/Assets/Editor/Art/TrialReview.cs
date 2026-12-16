@@ -29,7 +29,7 @@ namespace DivineEclipse.Art
         }
 
         const string Key="training.sun.bestSeconds";
-        const string FileName="art/evidence/TrainingRegression.json";
+        const string FileName=ArtPipeline.ProofFolder+"TrainingRegression.json";
         const string StatusKey="DivineEclipse.Art.TrialReview";
         readonly TrialResult result=new TrialResult();
         SunTrial trial;

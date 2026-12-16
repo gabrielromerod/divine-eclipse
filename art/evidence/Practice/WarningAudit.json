@@ -1,0 +1,129 @@
+{
+    "unity": "6000.7.0f1",
+    "quality": "Mobile",
+    "pipeline": "Mobile_RPAsset",
+    "playMode": false,
+    "weather": [
+        {
+            "region": "Greek",
+            "effect": "Lightning",
+            "warnings": 4,
+            "activeMeshes": 8,
+            "carvedDuringWarning": 0,
+            "carvedDuringEffect": 0,
+            "carvedAfterStop": 0,
+            "warningSeconds": 5.0,
+            "playSeconds": 1.0,
+            "warningDelta": 3.637467384338379,
+            "activeDelta": 5.8444719314575195,
+            "animationDelta": 0.7601670026779175,
+            "stoppedDelta": 0.0,
+            "centers": [
+                {
+                    "x": -23.0,
+                    "y": 0.11400000005960464,
+                    "z": 34.0
+                },
+                {
+                    "x": 12.0,
+                    "y": 0.11400000005960464,
+                    "z": 34.0
+                },
+                {
+                    "x": -32.0,
+                    "y": 0.11400000005960464,
+                    "z": 61.0
+                },
+                {
+                    "x": 35.0,
+                    "y": 0.11400000005960464,
+                    "z": 60.0
+                }
+            ]
+        },
+        {
+            "region": "Japanese",
+            "effect": "Fog",
+            "warnings": 4,
+            "activeMeshes": 8,
+            "carvedDuringWarning": 0,
+            "carvedDuringEffect": 0,
+            "carvedAfterStop": 0,
+            "warningSeconds": 5.0,
+            "playSeconds": 20.0,
+            "warningDelta": 2.2423622608184814,
+            "activeDelta": 9.348649978637695,
+            "animationDelta": 1.470543622970581,
+            "stoppedDelta": 0.0,
+            "centers": [
+                {
+                    "x": 31.0,
+                    "y": 0.11400000005960464,
+                    "z": 23.0
+                },
+                {
+                    "x": 42.0,
+                    "y": 0.5866000056266785,
+                    "z": -12.0
+                },
+                {
+                    "x": 57.0,
+                    "y": 0.11400000005960464,
+                    "z": -34.0
+                },
+                {
+                    "x": 63.0,
+                    "y": 0.11400000005960464,
+                    "z": 44.0
+                }
+            ]
+        },
+        {
+            "region": "Inca",
+            "effect": "Landslide",
+            "warnings": 2,
+            "activeMeshes": 4,
+            "carvedDuringWarning": 0,
+            "carvedDuringEffect": 2,
+            "carvedAfterStop": 0,
+            "warningSeconds": 5.0,
+            "playSeconds": 15.0,
+            "warningDelta": 0.7681120038032532,
+            "activeDelta": 2.314635753631592,
+            "animationDelta": 1.1507272720336914,
+            "stoppedDelta": 0.0,
+            "centers": [
+                {
+                    "x": 9.0,
+                    "y": 3.0920000076293945,
+                    "z": -45.0
+                },
+                {
+                    "x": -9.0,
+                    "y": 3.0920000076293945,
+                    "z": -45.0
+                }
+            ]
+        }
+    ],
+    "rings": [],
+    "captures": [],
+    "outsideMeanRGB8At33": [],
+    "frames": [
+        "art/renders/Practice/Events/Greek_Warning.png",
+        "art/renders/Practice/Events/Greek_Play.png",
+        "art/renders/Practice/Events/Greek_Motion.png",
+        "art/renders/Practice/Events/Greek_Coverage.png",
+        "art/renders/Practice/Events/Greek_Stop.png",
+        "art/renders/Practice/Events/Japanese_Warning.png",
+        "art/renders/Practice/Events/Japanese_Play.png",
+        "art/renders/Practice/Events/Japanese_Motion.png",
+        "art/renders/Practice/Events/Japanese_Coverage.png",
+        "art/renders/Practice/Events/Japanese_Stop.png",
+        "art/renders/Practice/Events/Inca_Warning.png",
+        "art/renders/Practice/Events/Inca_Play.png",
+        "art/renders/Practice/Events/Inca_Motion.png",
+        "art/renders/Practice/Events/Inca_Coverage.png",
+        "art/renders/Practice/Events/Inca_Stop.png"
+    ]
+}

@@ -146,6 +146,19 @@ namespace DivineEclipse.Art
             Require(settings.agentTypeID==surface.agentTypeID && settings.agentRadius>0,"profile mismatch");
             var obstacles=InScene<NavMeshObstacle>(scene);
             var filter=new NavMeshQueryFilter{agentTypeID=surface.agentTypeID,areaMask=NavMesh.AllAreas};
+            var practice=InScene<DivineEclipse.Arena.ArenaWorld>(scene).SingleOrDefault();
+            if(practice)
+            {
+                var starts=practice.Map.sites.Where(site=>site.kind=="Spawn").Select(site=>site.point).ToArray();
+                Require(starts.Length==12 && starts.All(p=>Mathf.Abs(p.Length-12.4f)<.002f)
+                    && starts.All(a=>starts.Count(b=>a.Distance(b)<1.5f)==1),"twelve distinct starts");
+                Require(obstacles.Length==2 && obstacles.All(o=>o.carving && o.isActiveAndEnabled==closed),"two passes");
+                foreach(var o in obstacles)
+                    Require(NavMesh.SamplePosition(o.transform.position,out _,.37f,filter)!=closed,"carved lane "+o.name);
+                var result=RouteReport(closed?"ImportClosed":"ImportOpen");
+                Require(result.Contains(" / 0 flags"),result);
+                return result;
+            }
             var points=Landmarks(scene);
             var spawns=points.Where(p=>p.kind.StartsWith("Spawn ",StringComparison.Ordinal)).ToArray();
             CheckSpawnCircle(spawns);

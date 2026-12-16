@@ -1,0 +1,59 @@
+{
+    "items": [
+        {
+            "id": "DE_Greek_AltarCapture",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 31.0
+            },
+            "reference": 7866,
+            "visible": 7861,
+            "fraction": 0.9993643760681152
+        },
+        {
+            "id": "DE_Japanese_AltarCapture",
+            "position": {
+                "x": 30.0,
+                "y": 0.0,
+                "z": -6.0
+            },
+            "reference": 7866,
+            "visible": 7714,
+            "fraction": 0.9806763529777527
+        },
+        {
+            "id": "DE_Inca_AltarCapture",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": -24.0
+            },
+            "reference": 7866,
+            "visible": 7759,
+            "fraction": 0.9863971471786499
+        },
+        {
+            "id": "DE_Egyptian_AltarCapture",
+            "position": {
+                "x": -32.0,
+                "y": 0.0,
+                "z": -6.0
+            },
+            "reference": 7866,
+            "visible": 7866,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_RelicCapture",
+            "position": {
+                "x": 0.0,
+                "y": 0.23199999332427979,
+                "z": 0.0
+            },
+            "reference": 7866,
+            "visible": 7787,
+            "fraction": 0.989956796169281
+        }
+    ]
+}

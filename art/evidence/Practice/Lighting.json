@@ -7,32 +7,123 @@
     "mode": "NonDirectional",
     "lightmapper": "ProgressiveGPU",
     "probeCount": 1298,
-    "probeReceivers": 595,
+    "probeReceivers": 597,
     "realtime": 1,
     "baked": 9,
     "mapped": 257,
     "probeResolution": 128,
     "texelsPerMeter": 5.0,
-    "samples": [],
+    "samples": [
+        {
+            "region": "Eclipse",
+            "profile": "Assets/Art/Environment/Arena/Lighting/DE_Eclipse_Dawn.asset",
+            "point": {
+                "x": 0.0,
+                "y": 1.600000023841858,
+                "z": 0.0
+            },
+            "incident": {
+                "r": 0.42419031262397766,
+                "g": 0.36098647117614746,
+                "b": 0.9069535732269287,
+                "a": 1.0
+            },
+            "temperature": 0.0,
+            "tint": 0.0,
+            "mean8BitDelta": 4.389725208282471
+        },
+        {
+            "region": "Greek",
+            "profile": "Assets/Art/Environment/Arena/Lighting/DE_Greek_Dawn.asset",
+            "point": {
+                "x": 0.0,
+                "y": 1.600000023841858,
+                "z": 31.0
+            },
+            "incident": {
+                "r": 0.21214623749256134,
+                "g": 0.3949121832847595,
+                "b": 0.6978569030761719,
+                "a": 1.0
+            },
+            "temperature": -12.0,
+            "tint": -3.0,
+            "mean8BitDelta": 6.4683451652526855
+        },
+        {
+            "region": "Japanese",
+            "profile": "Assets/Art/Environment/Arena/Lighting/DE_Japanese_Dawn.asset",
+            "point": {
+                "x": 30.0,
+                "y": 1.600000023841858,
+                "z": -6.0
+            },
+            "incident": {
+                "r": 0.6098242998123169,
+                "g": 0.21506692469120026,
+                "b": 0.3222266137599945,
+                "a": 1.0
+            },
+            "temperature": 5.0,
+            "tint": 10.0,
+            "mean8BitDelta": 1.7611265182495117
+        },
+        {
+            "region": "Inca",
+            "profile": "Assets/Art/Environment/Arena/Lighting/DE_Inca_Dawn.asset",
+            "point": {
+                "x": 0.0,
+                "y": 1.600000023841858,
+                "z": -24.0
+            },
+            "incident": {
+                "r": 0.1856740564107895,
+                "g": 0.5858660936355591,
+                "b": 0.4682674705982208,
+                "a": 1.0
+            },
+            "temperature": -6.0,
+            "tint": -10.0,
+            "mean8BitDelta": 2.8248744010925293
+        },
+        {
+            "region": "Egyptian",
+            "profile": "Assets/Art/Environment/Arena/Lighting/DE_Egyptian_Dawn.asset",
+            "point": {
+                "x": -32.0,
+                "y": 1.600000023841858,
+                "z": -6.0
+            },
+            "incident": {
+                "r": 0.6349154114723206,
+                "g": 0.31858256459236145,
+                "b": 0.1960599273443222,
+                "a": 1.0
+            },
+            "temperature": 15.0,
+            "tint": 1.0,
+            "mean8BitDelta": 3.687201499938965
+        }
+    ],
     "maps": [
         {
             "asset": "Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr",
             "format": "BC6H",
-            "receivers": 182,
+            "receivers": 180,
             "width": 1024,
             "height": 1024
         },
         {
             "asset": "Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr",
             "format": "BC6H",
-            "receivers": 27,
+            "receivers": 26,
             "width": 512,
             "height": 512
         },
         {
             "asset": "Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr",
             "format": "BC6H",
-            "receivers": 48,
+            "receivers": 51,
             "width": 512,
             "height": 512
         }

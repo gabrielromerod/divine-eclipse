@@ -100,15 +100,17 @@ namespace DivineEclipse.Art
             var stack=manager.CreateStack();
             try
             {
-                cam.transform.SetPositionAndRotation(Iso*Vector3.back*126,Iso);
-                cam.orthographicSize=61;
+                cam.farClipPlane=440;
+                cam.transform.SetPositionAndRotation(Iso*Vector3.back*169,Iso);
+                cam.orthographicSize=84;
                 Focus(cam,Vector3.zero);
                 Capture(cam,1200,800,"art/.scratch/Framing.png");
                 cam.orthographicSize=11.2f;
                 for(int i=-1;i<4;i++)
                 {
-                    var at=i<0?Vector3.zero:Quaternion.Euler(0,i*90,0)*Vector3.forward*31;
                     var region=i<0?"Eclipse":Compass[i];
+                    var at=i<0?Vector3.zero:InScene<DivineEclipse.Visuals.CaptureAreaVisual>(s)
+                        .Single(d=>d.name.StartsWith("DE_"+region+"_")).transform.position;
                     var volume=InScene<Volume>(s).Single(v=>v.name=="DE_"+region+"_Dawn");
                     cam.transform.position=at-Iso*Vector3.forward*29.56f;
                     Focus(cam,at);
@@ -133,10 +135,10 @@ namespace DivineEclipse.Art
                 cam.transform.SetPositionAndRotation(new Vector3(0,100,0),Quaternion.Euler(-24,206,0));
                 cam.cullingMask=0;
                 Focus(cam,Vector3.zero);
-                const string sky="art/renders/Arena/EclipseSky.png";
+                const string sky="art/renders/Practice/Map/EclipseSky.png";
                 Capture(cam,1920,1080,sky);
                 Record("Arena · Sky review","Rendered",sky);
-                const string proof="art/evidence/Lighting.json";
+                const string proof=ProofFolder+"Lighting.json";
                 File.WriteAllText(Output(proof),JsonUtility.ToJson(report,true)+"\n");
                 Record("Arena · Baked lighting and profiles","Reloaded and tested",proof);
                 foreach(var atlas in report.maps)
