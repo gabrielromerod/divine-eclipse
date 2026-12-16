@@ -32,7 +32,7 @@ namespace DivineEclipse.Art
             public string[] buildScenes;
             public bool batch,trainingEnabled;
             public int maps,probes,environmentalDisplays,claimDisplays,boundaries,modules,materials,shaders,
-                activeTriangles,portraits,icons,effects,emitters,clips,releases,missingScripts;
+                activeTriangles,portraits,icons,effects,emitters,clips,releases,missingScripts,prebaked;
             public List<ActorLoad> instances=new List<ActorLoad>();
         }
 
@@ -68,6 +68,14 @@ namespace DivineEclipse.Art
                 int count=Enumerable.Range(0,mesh.subMeshCount).Sum(j=>(int)mesh.GetIndexCount(j)/3);
                 Require(mesh.subMeshCount==m.materials && surface.sharedMaterials.Length==m.materials &&
                     count==m.triangles && surface.sharedMaterials.All(v=>v && v.GetTexture("_BaseMap")),m.id+" imported");
+                var collision=instance.GetComponentInChildren<MeshCollider>();
+                Require((collision!=null)==NeedsTriangleCollision(m),m.id+" collision type");
+                if(collision)
+                {
+                    Require(!collision.convex && collision.sharedMesh==mesh &&
+                        TriangleCollision((ModelImporter)AssetImporter.GetAtPath(m.File),false),m.id+" baked collision");
+                    proof.prebaked++;
+                }
                 if(Patina(m))Require(surface.sharedMaterial.IsKeywordEnabled("_METALLICSPECGLOSSMAP") &&
                     surface.sharedMaterial.GetTexture("_MetallicGlossMap").width==128,"finish mask "+m.id);
                 proof.modules++;
