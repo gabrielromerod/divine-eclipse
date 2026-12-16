@@ -34,6 +34,18 @@ External operations for this pass include consulting public sources, checking th
 - Unity validated [Horus](../../art/evidence/Horus-Unity.json) and [Raijin](../../art/evidence/Raijin-Unity.json) with 22 mappings, 10 states each and 0.01 mm measured stance drift. The skinned sample audit found zero tested intersections. Rendering the full animation sheets.
 - Inspected both runs and basic actions in sequence. The drum ring narrowed too much at the isometric strike. Adjusted Raijin’s chest to drive a short bow through both beats. Retest the four strikes and regenerate those frame sets only.
 - Both contacts now read from the three-quarter camera. Regenerated [Raijin’s basic](../../art/renders/Raijin/Motion/BasicAttack.png), H1, H2 and Ultimate and retested Unity. Both calibration sets pass the [Horus](../../art/evidence/Horus-skin.json) and [Raijin](../../art/evidence/Raijin-skin.json) skinned checks. Runtime effects and shadow evidence follow the roster.
+- First roster inspection measured 9,386–14,926 triangles on 13 additional models. Correcting shoulder and bracer contacts during windup and falls, the left bracer orientation on the shield bash and staff clearance in the raised poses. [Gestures](../../art/blender/scripts/gestures.py).
+- Second inspection cleared Athena, Poseidon, Anubis, Ra, Amaterasu, Inti, Viracocha, Pachamama and Tsukuyomi in Blender. Neith’s first always-visible string crossed her bracer. Reoriented the bow at rest, separated nocking from the draw and added checks for each contact. [Bow](../../art/blender/scripts/roster.py).
+- Corrected the nock key to start from the neutral mesh so the held arrow and draw do not double the string displacement. Adjusted the carrying angle, draw-side elbow and two remaining wrist clearances. [Calibration source](../../art/blender/scripts/gestures.py).
+- Zeus and Ares now clear the skin checks. Neith’s string stays present and no longer crosses her head. Switched the draw and recovery to continuous two-arm targets outside the torso. [IK and timing](../../art/blender/scripts/gestures.py).
+- A frame sweep of Neith’s carrying pose found a continuous clear wrist path from the resting bow to the draw on the opposite side of the bracer. Retest the full mesh against these angles. [Bow motion](../../art/blender/scripts/gestures.py).
+- Neith’s revised bow clears all ten Blender checks. Exported the other 13 champions for the [portrait comparison](../../art/renders/Roster/Portraits.png) and Unity skin checks.
+- Unity imported 16 valid Humanoids and sampled 160 states, with 0.01–0.06 mm of stance drift. [Monochrome portraits](../../art/renders/Presentation/Profiles.png) show separate profiles. A [retargeted bash](../../art/evidence/Athena-skin.json) clipped Athena’s helm. Refit that guard, smooth two fast wrist turns and ease the Assassin’s late stride.
+- Retargeted [Athena](../../art/evidence/Athena-skin.json) now clears her shield through the bash. The revised Assassin stride has zero solver overflow. Supay, Ares and Neith finished importing after their first samples, so only those three need the skin check repeated alongside the six portrait refinements.
+- All 16 imported skins cleared the monitored contact pairs across all ten states. Inspected [Susanoo’s cut](../../art/renders/Susanoo/Motion/BasicAttack.png) through the fastest part of the arc. Rendering each authored frame from the final source rigs while measuring creature contact.
+- Measured the prior [nine idle meshes](../../art/evidence/Presentation/Before/Rest.csv) at alternate 30 Hz frames. Both birds hovered 246–440 mm at rest and Amaru sank 15.98 mm. Correct bind positions and lock idle supports in the source before testing the terrain.
+- Regenerated nine grounded creature rigs. All 49 clips now stay within 0.001 mm of the authored support height in Blender, including the deliberate lift on boss specials. [Per-creature reports](../../art/evidence/Practice/Guardians). Checking imported motion against the visible surfaces.
+- Unity played [all 49 imported creature states](../../art/evidence/Practice/Guardians.csv) including four specials. Editor captures are in [Guardians](../../art/renders/Practice/Guardians). The next check measures actual skinned vertices against the arena.
 
 ## Arena practice · 2026-12-16
 
@@ -188,16 +200,16 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Zeus · Avatar | Valid Humanoid | [DE_Zeus_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Models/DE_Zeus_Humanoid.fbx) |
 | Zeus · Controller | Played 10 clips | [Zeus-Unity.json](../../art/evidence/Zeus-Unity.json) |
 | Zeus · Prefab | Instantiated | [Zeus-Unity.json](../../art/evidence/Zeus-Unity.json) |
-| Zeus · Idle | Played in Unity | [Idle.png](../../art/renders/Zeus/Motion/Idle.png) |
-| Zeus · Run | Played in Unity | [Run.png](../../art/renders/Zeus/Motion/Run.png) |
-| Zeus · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Zeus/Motion/BasicAttack.png) |
-| Zeus · H1 | Played in Unity | [H1.png](../../art/renders/Zeus/Motion/H1.png) |
-| Zeus · H2 | Played in Unity | [H2.png](../../art/renders/Zeus/Motion/H2.png) |
-| Zeus · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Zeus/Motion/Ultimate.png) |
-| Zeus · HitReact | Played in Unity | [HitReact.png](../../art/renders/Zeus/Motion/HitReact.png) |
-| Zeus · Death | Played in Unity | [Death.png](../../art/renders/Zeus/Motion/Death.png) |
-| Zeus · Victory | Played in Unity | [Victory.png](../../art/renders/Zeus/Motion/Victory.png) |
-| Zeus · Channel | Played in Unity | [Channel.png](../../art/renders/Zeus/Motion/Channel.png) |
+| Zeus · Idle | Rendered | [Idle.png](../../art/renders/Zeus/Motion/Idle.png) |
+| Zeus · Run | Rendered | [Run.png](../../art/renders/Zeus/Motion/Run.png) |
+| Zeus · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Zeus/Motion/BasicAttack.png) |
+| Zeus · H1 | Rendered | [H1.png](../../art/renders/Zeus/Motion/H1.png) |
+| Zeus · H2 | Rendered | [H2.png](../../art/renders/Zeus/Motion/H2.png) |
+| Zeus · Ultimate | Rendered | [Ultimate.png](../../art/renders/Zeus/Motion/Ultimate.png) |
+| Zeus · HitReact | Rendered | [HitReact.png](../../art/renders/Zeus/Motion/HitReact.png) |
+| Zeus · Death | Rendered | [Death.png](../../art/renders/Zeus/Motion/Death.png) |
+| Zeus · Victory | Rendered | [Victory.png](../../art/renders/Zeus/Motion/Victory.png) |
+| Zeus · Channel | Rendered | [Channel.png](../../art/renders/Zeus/Motion/Channel.png) |
 | Zeus · Portrait | Rendered | [DE_Zeus_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Zeus_Portrait.png) |
 | Zeus · Turntable | Rendered | [Turntable.png](../../art/renders/Zeus/Turntable.png) |
 | Ra · Source | Saved | [Ra.blend](../../art/blender/source/Ra.blend) |
@@ -756,7 +768,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Poseidon · Death | Played in Unity | [Death.png](../../art/renders/Poseidon/Motion/Death.png) |
 | Poseidon · Victory | Played in Unity | [Victory.png](../../art/renders/Poseidon/Motion/Victory.png) |
 | Poseidon · Channel | Played in Unity | [Channel.png](../../art/renders/Poseidon/Motion/Channel.png) |
-| Poseidon · Portrait | Sprite 512 px | [DE_Poseidon_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Poseidon_Portrait.png) |
+| Poseidon · Portrait | Rendered | [DE_Poseidon_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Poseidon_Portrait.png) |
 | Poseidon · Turntable | Rendered | [Turntable.png](../../art/renders/Poseidon/Turntable.png) |
 | Ares · Source | Saved | [Ares.blend](../../art/blender/source/Ares.blend) |
 | Ares · Model | Exported | [DE_Ares_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Models/DE_Ares_Humanoid.fbx) |
@@ -764,17 +776,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Ares · Avatar | Valid Humanoid | [DE_Ares_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Models/DE_Ares_Humanoid.fbx) |
 | Ares · Controller | Played 10 clips | [Ares-Unity.json](../../art/evidence/Ares-Unity.json) |
 | Ares · Prefab | Instantiated | [Ares-Unity.json](../../art/evidence/Ares-Unity.json) |
-| Ares · Idle | Played in Unity | [Idle.png](../../art/renders/Ares/Motion/Idle.png) |
-| Ares · Run | Played in Unity | [Run.png](../../art/renders/Ares/Motion/Run.png) |
-| Ares · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Ares/Motion/BasicAttack.png) |
-| Ares · H1 | Played in Unity | [H1.png](../../art/renders/Ares/Motion/H1.png) |
-| Ares · H2 | Played in Unity | [H2.png](../../art/renders/Ares/Motion/H2.png) |
-| Ares · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Ares/Motion/Ultimate.png) |
-| Ares · HitReact | Played in Unity | [HitReact.png](../../art/renders/Ares/Motion/HitReact.png) |
-| Ares · Death | Played in Unity | [Death.png](../../art/renders/Ares/Motion/Death.png) |
-| Ares · Victory | Played in Unity | [Victory.png](../../art/renders/Ares/Motion/Victory.png) |
-| Ares · Channel | Played in Unity | [Channel.png](../../art/renders/Ares/Motion/Channel.png) |
-| Ares · Portrait | Sprite 512 px | [DE_Ares_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Ares_Portrait.png) |
+| Ares · Idle | Rendered | [Idle.png](../../art/renders/Ares/Motion/Idle.png) |
+| Ares · Run | Rendered | [Run.png](../../art/renders/Ares/Motion/Run.png) |
+| Ares · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Ares/Motion/BasicAttack.png) |
+| Ares · H1 | Rendered | [H1.png](../../art/renders/Ares/Motion/H1.png) |
+| Ares · H2 | Rendered | [H2.png](../../art/renders/Ares/Motion/H2.png) |
+| Ares · Ultimate | Rendered | [Ultimate.png](../../art/renders/Ares/Motion/Ultimate.png) |
+| Ares · HitReact | Rendered | [HitReact.png](../../art/renders/Ares/Motion/HitReact.png) |
+| Ares · Death | Rendered | [Death.png](../../art/renders/Ares/Motion/Death.png) |
+| Ares · Victory | Rendered | [Victory.png](../../art/renders/Ares/Motion/Victory.png) |
+| Ares · Channel | Rendered | [Channel.png](../../art/renders/Ares/Motion/Channel.png) |
+| Ares · Portrait | Rendered | [DE_Ares_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Ares_Portrait.png) |
 | Ares · Turntable | Rendered | [Turntable.png](../../art/renders/Ares/Turntable.png) |
 | Athena · Source | Saved | [Athena.blend](../../art/blender/source/Athena.blend) |
 | Athena · Model | Exported | [DE_Athena_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Models/DE_Athena_Humanoid.fbx) |
@@ -782,17 +794,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Athena · Avatar | Valid Humanoid | [DE_Athena_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Models/DE_Athena_Humanoid.fbx) |
 | Athena · Controller | Played 10 clips | [Athena-Unity.json](../../art/evidence/Athena-Unity.json) |
 | Athena · Prefab | Instantiated | [Athena-Unity.json](../../art/evidence/Athena-Unity.json) |
-| Athena · Idle | Played in Unity | [Idle.png](../../art/renders/Athena/Motion/Idle.png) |
-| Athena · Run | Played in Unity | [Run.png](../../art/renders/Athena/Motion/Run.png) |
-| Athena · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Athena/Motion/BasicAttack.png) |
-| Athena · H1 | Played in Unity | [H1.png](../../art/renders/Athena/Motion/H1.png) |
-| Athena · H2 | Played in Unity | [H2.png](../../art/renders/Athena/Motion/H2.png) |
-| Athena · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Athena/Motion/Ultimate.png) |
-| Athena · HitReact | Played in Unity | [HitReact.png](../../art/renders/Athena/Motion/HitReact.png) |
-| Athena · Death | Played in Unity | [Death.png](../../art/renders/Athena/Motion/Death.png) |
-| Athena · Victory | Played in Unity | [Victory.png](../../art/renders/Athena/Motion/Victory.png) |
-| Athena · Channel | Played in Unity | [Channel.png](../../art/renders/Athena/Motion/Channel.png) |
-| Athena · Portrait | Sprite 512 px | [DE_Athena_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Athena_Portrait.png) |
+| Athena · Idle | Rendered | [Idle.png](../../art/renders/Athena/Motion/Idle.png) |
+| Athena · Run | Rendered | [Run.png](../../art/renders/Athena/Motion/Run.png) |
+| Athena · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Athena/Motion/BasicAttack.png) |
+| Athena · H1 | Rendered | [H1.png](../../art/renders/Athena/Motion/H1.png) |
+| Athena · H2 | Rendered | [H2.png](../../art/renders/Athena/Motion/H2.png) |
+| Athena · Ultimate | Rendered | [Ultimate.png](../../art/renders/Athena/Motion/Ultimate.png) |
+| Athena · HitReact | Rendered | [HitReact.png](../../art/renders/Athena/Motion/HitReact.png) |
+| Athena · Death | Rendered | [Death.png](../../art/renders/Athena/Motion/Death.png) |
+| Athena · Victory | Rendered | [Victory.png](../../art/renders/Athena/Motion/Victory.png) |
+| Athena · Channel | Rendered | [Channel.png](../../art/renders/Athena/Motion/Channel.png) |
+| Athena · Portrait | Rendered | [DE_Athena_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Athena_Portrait.png) |
 | Athena · Turntable | Rendered | [Turntable.png](../../art/renders/Athena/Turntable.png) |
 | Horus · Source | Saved | [Horus.blend](../../art/blender/source/Horus.blend) |
 | Horus · Model | Exported | [DE_Horus_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Models/DE_Horus_Humanoid.fbx) |
@@ -818,17 +830,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Neith · Avatar | Valid Humanoid | [DE_Neith_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Models/DE_Neith_Humanoid.fbx) |
 | Neith · Controller | Played 10 clips | [Neith-Unity.json](../../art/evidence/Neith-Unity.json) |
 | Neith · Prefab | Instantiated | [Neith-Unity.json](../../art/evidence/Neith-Unity.json) |
-| Neith · Idle | Played in Unity | [Idle.png](../../art/renders/Neith/Motion/Idle.png) |
-| Neith · Run | Played in Unity | [Run.png](../../art/renders/Neith/Motion/Run.png) |
-| Neith · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Neith/Motion/BasicAttack.png) |
-| Neith · H1 | Played in Unity | [H1.png](../../art/renders/Neith/Motion/H1.png) |
-| Neith · H2 | Played in Unity | [H2.png](../../art/renders/Neith/Motion/H2.png) |
-| Neith · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Neith/Motion/Ultimate.png) |
-| Neith · HitReact | Played in Unity | [HitReact.png](../../art/renders/Neith/Motion/HitReact.png) |
-| Neith · Death | Played in Unity | [Death.png](../../art/renders/Neith/Motion/Death.png) |
-| Neith · Victory | Played in Unity | [Victory.png](../../art/renders/Neith/Motion/Victory.png) |
-| Neith · Channel | Played in Unity | [Channel.png](../../art/renders/Neith/Motion/Channel.png) |
-| Neith · Portrait | Sprite 512 px | [DE_Neith_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Neith_Portrait.png) |
+| Neith · Idle | Rendered | [Idle.png](../../art/renders/Neith/Motion/Idle.png) |
+| Neith · Run | Rendered | [Run.png](../../art/renders/Neith/Motion/Run.png) |
+| Neith · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Neith/Motion/BasicAttack.png) |
+| Neith · H1 | Rendered | [H1.png](../../art/renders/Neith/Motion/H1.png) |
+| Neith · H2 | Rendered | [H2.png](../../art/renders/Neith/Motion/H2.png) |
+| Neith · Ultimate | Rendered | [Ultimate.png](../../art/renders/Neith/Motion/Ultimate.png) |
+| Neith · HitReact | Rendered | [HitReact.png](../../art/renders/Neith/Motion/HitReact.png) |
+| Neith · Death | Rendered | [Death.png](../../art/renders/Neith/Motion/Death.png) |
+| Neith · Victory | Rendered | [Victory.png](../../art/renders/Neith/Motion/Victory.png) |
+| Neith · Channel | Rendered | [Channel.png](../../art/renders/Neith/Motion/Channel.png) |
+| Neith · Portrait | Rendered | [DE_Neith_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Neith_Portrait.png) |
 | Neith · Turntable | Rendered | [Turntable.png](../../art/renders/Neith/Turntable.png) |
 | Anubis · Source | Saved | [Anubis.blend](../../art/blender/source/Anubis.blend) |
 | Anubis · Model | Exported | [DE_Anubis_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Models/DE_Anubis_Humanoid.fbx) |
@@ -836,17 +848,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Anubis · Avatar | Valid Humanoid | [DE_Anubis_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Models/DE_Anubis_Humanoid.fbx) |
 | Anubis · Controller | Played 10 clips | [Anubis-Unity.json](../../art/evidence/Anubis-Unity.json) |
 | Anubis · Prefab | Instantiated | [Anubis-Unity.json](../../art/evidence/Anubis-Unity.json) |
-| Anubis · Idle | Played in Unity | [Idle.png](../../art/renders/Anubis/Motion/Idle.png) |
-| Anubis · Run | Played in Unity | [Run.png](../../art/renders/Anubis/Motion/Run.png) |
-| Anubis · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Anubis/Motion/BasicAttack.png) |
-| Anubis · H1 | Played in Unity | [H1.png](../../art/renders/Anubis/Motion/H1.png) |
-| Anubis · H2 | Played in Unity | [H2.png](../../art/renders/Anubis/Motion/H2.png) |
-| Anubis · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Anubis/Motion/Ultimate.png) |
-| Anubis · HitReact | Played in Unity | [HitReact.png](../../art/renders/Anubis/Motion/HitReact.png) |
+| Anubis · Idle | Rendered | [Idle.png](../../art/renders/Anubis/Motion/Idle.png) |
+| Anubis · Run | Rendered | [Run.png](../../art/renders/Anubis/Motion/Run.png) |
+| Anubis · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Anubis/Motion/BasicAttack.png) |
+| Anubis · H1 | Rendered | [H1.png](../../art/renders/Anubis/Motion/H1.png) |
+| Anubis · H2 | Rendered | [H2.png](../../art/renders/Anubis/Motion/H2.png) |
+| Anubis · Ultimate | Rendered | [Ultimate.png](../../art/renders/Anubis/Motion/Ultimate.png) |
+| Anubis · HitReact | Rendered | [HitReact.png](../../art/renders/Anubis/Motion/HitReact.png) |
 | Anubis · Death | Played in Unity | [Death.png](../../art/renders/Anubis/Motion/Death.png) |
 | Anubis · Victory | Played in Unity | [Victory.png](../../art/renders/Anubis/Motion/Victory.png) |
 | Anubis · Channel | Played in Unity | [Channel.png](../../art/renders/Anubis/Motion/Channel.png) |
-| Anubis · Portrait | Sprite 512 px | [DE_Anubis_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Anubis_Portrait.png) |
+| Anubis · Portrait | Rendered | [DE_Anubis_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Anubis_Portrait.png) |
 | Anubis · Turntable | Rendered | [Turntable.png](../../art/renders/Anubis/Turntable.png) |
 | Tsukuyomi · Source | Saved | [Tsukuyomi.blend](../../art/blender/source/Tsukuyomi.blend) |
 | Tsukuyomi · Model | Exported | [DE_Tsukuyomi_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Models/DE_Tsukuyomi_Humanoid.fbx) |
@@ -864,7 +876,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Tsukuyomi · Death | Played in Unity | [Death.png](../../art/renders/Tsukuyomi/Motion/Death.png) |
 | Tsukuyomi · Victory | Played in Unity | [Victory.png](../../art/renders/Tsukuyomi/Motion/Victory.png) |
 | Tsukuyomi · Channel | Played in Unity | [Channel.png](../../art/renders/Tsukuyomi/Motion/Channel.png) |
-| Tsukuyomi · Portrait | Sprite 512 px | [DE_Tsukuyomi_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Tsukuyomi_Portrait.png) |
+| Tsukuyomi · Portrait | Rendered | [DE_Tsukuyomi_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Tsukuyomi_Portrait.png) |
 | Tsukuyomi · Turntable | Rendered | [Turntable.png](../../art/renders/Tsukuyomi/Turntable.png) |
 | Raijin · Source | Saved | [Raijin.blend](../../art/blender/source/Raijin.blend) |
 | Raijin · Model | Exported | [DE_Raijin_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Models/DE_Raijin_Humanoid.fbx) |
@@ -890,17 +902,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Susanoo · Avatar | Valid Humanoid | [DE_Susanoo_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Models/DE_Susanoo_Humanoid.fbx) |
 | Susanoo · Controller | Played 10 clips | [Susanoo-Unity.json](../../art/evidence/Susanoo-Unity.json) |
 | Susanoo · Prefab | Instantiated | [Susanoo-Unity.json](../../art/evidence/Susanoo-Unity.json) |
-| Susanoo · Idle | Played in Unity | [Idle.png](../../art/renders/Susanoo/Motion/Idle.png) |
-| Susanoo · Run | Played in Unity | [Run.png](../../art/renders/Susanoo/Motion/Run.png) |
-| Susanoo · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Susanoo/Motion/BasicAttack.png) |
-| Susanoo · H1 | Played in Unity | [H1.png](../../art/renders/Susanoo/Motion/H1.png) |
-| Susanoo · H2 | Played in Unity | [H2.png](../../art/renders/Susanoo/Motion/H2.png) |
-| Susanoo · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Susanoo/Motion/Ultimate.png) |
-| Susanoo · HitReact | Played in Unity | [HitReact.png](../../art/renders/Susanoo/Motion/HitReact.png) |
-| Susanoo · Death | Played in Unity | [Death.png](../../art/renders/Susanoo/Motion/Death.png) |
-| Susanoo · Victory | Played in Unity | [Victory.png](../../art/renders/Susanoo/Motion/Victory.png) |
-| Susanoo · Channel | Played in Unity | [Channel.png](../../art/renders/Susanoo/Motion/Channel.png) |
-| Susanoo · Portrait | Sprite 512 px | [DE_Susanoo_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Susanoo_Portrait.png) |
+| Susanoo · Idle | Rendered | [Idle.png](../../art/renders/Susanoo/Motion/Idle.png) |
+| Susanoo · Run | Rendered | [Run.png](../../art/renders/Susanoo/Motion/Run.png) |
+| Susanoo · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Susanoo/Motion/BasicAttack.png) |
+| Susanoo · H1 | Rendered | [H1.png](../../art/renders/Susanoo/Motion/H1.png) |
+| Susanoo · H2 | Rendered | [H2.png](../../art/renders/Susanoo/Motion/H2.png) |
+| Susanoo · Ultimate | Rendered | [Ultimate.png](../../art/renders/Susanoo/Motion/Ultimate.png) |
+| Susanoo · HitReact | Rendered | [HitReact.png](../../art/renders/Susanoo/Motion/HitReact.png) |
+| Susanoo · Death | Rendered | [Death.png](../../art/renders/Susanoo/Motion/Death.png) |
+| Susanoo · Victory | Rendered | [Victory.png](../../art/renders/Susanoo/Motion/Victory.png) |
+| Susanoo · Channel | Rendered | [Channel.png](../../art/renders/Susanoo/Motion/Channel.png) |
+| Susanoo · Portrait | Rendered | [DE_Susanoo_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Susanoo_Portrait.png) |
 | Susanoo · Turntable | Rendered | [Turntable.png](../../art/renders/Susanoo/Turntable.png) |
 | Viracocha · Source | Saved | [Viracocha.blend](../../art/blender/source/Viracocha.blend) |
 | Viracocha · Model | Exported | [DE_Viracocha_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Models/DE_Viracocha_Humanoid.fbx) |
@@ -918,7 +930,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Viracocha · Death | Played in Unity | [Death.png](../../art/renders/Viracocha/Motion/Death.png) |
 | Viracocha · Victory | Played in Unity | [Victory.png](../../art/renders/Viracocha/Motion/Victory.png) |
 | Viracocha · Channel | Played in Unity | [Channel.png](../../art/renders/Viracocha/Motion/Channel.png) |
-| Viracocha · Portrait | Sprite 512 px | [DE_Viracocha_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Viracocha_Portrait.png) |
+| Viracocha · Portrait | Rendered | [DE_Viracocha_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Viracocha_Portrait.png) |
 | Viracocha · Turntable | Rendered | [Turntable.png](../../art/renders/Viracocha/Turntable.png) |
 | Supay · Source | Saved | [Supay.blend](../../art/blender/source/Supay.blend) |
 | Supay · Model | Exported | [DE_Supay_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Models/DE_Supay_Humanoid.fbx) |
@@ -926,17 +938,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Supay · Avatar | Valid Humanoid | [DE_Supay_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Models/DE_Supay_Humanoid.fbx) |
 | Supay · Controller | Played 10 clips | [Supay-Unity.json](../../art/evidence/Supay-Unity.json) |
 | Supay · Prefab | Instantiated | [Supay-Unity.json](../../art/evidence/Supay-Unity.json) |
-| Supay · Idle | Played in Unity | [Idle.png](../../art/renders/Supay/Motion/Idle.png) |
-| Supay · Run | Played in Unity | [Run.png](../../art/renders/Supay/Motion/Run.png) |
-| Supay · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Supay/Motion/BasicAttack.png) |
-| Supay · H1 | Played in Unity | [H1.png](../../art/renders/Supay/Motion/H1.png) |
-| Supay · H2 | Played in Unity | [H2.png](../../art/renders/Supay/Motion/H2.png) |
-| Supay · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Supay/Motion/Ultimate.png) |
-| Supay · HitReact | Played in Unity | [HitReact.png](../../art/renders/Supay/Motion/HitReact.png) |
-| Supay · Death | Played in Unity | [Death.png](../../art/renders/Supay/Motion/Death.png) |
-| Supay · Victory | Played in Unity | [Victory.png](../../art/renders/Supay/Motion/Victory.png) |
-| Supay · Channel | Played in Unity | [Channel.png](../../art/renders/Supay/Motion/Channel.png) |
-| Supay · Portrait | Sprite 512 px | [DE_Supay_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Supay_Portrait.png) |
+| Supay · Idle | Rendered | [Idle.png](../../art/renders/Supay/Motion/Idle.png) |
+| Supay · Run | Rendered | [Run.png](../../art/renders/Supay/Motion/Run.png) |
+| Supay · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Supay/Motion/BasicAttack.png) |
+| Supay · H1 | Rendered | [H1.png](../../art/renders/Supay/Motion/H1.png) |
+| Supay · H2 | Rendered | [H2.png](../../art/renders/Supay/Motion/H2.png) |
+| Supay · Ultimate | Rendered | [Ultimate.png](../../art/renders/Supay/Motion/Ultimate.png) |
+| Supay · HitReact | Rendered | [HitReact.png](../../art/renders/Supay/Motion/HitReact.png) |
+| Supay · Death | Rendered | [Death.png](../../art/renders/Supay/Motion/Death.png) |
+| Supay · Victory | Rendered | [Victory.png](../../art/renders/Supay/Motion/Victory.png) |
+| Supay · Channel | Rendered | [Channel.png](../../art/renders/Supay/Motion/Channel.png) |
+| Supay · Portrait | Rendered | [DE_Supay_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Supay_Portrait.png) |
 | Supay · Turntable | Rendered | [Turntable.png](../../art/renders/Supay/Turntable.png) |
 | Pachamama · Source | Saved | [Pachamama.blend](../../art/blender/source/Pachamama.blend) |
 | Pachamama · Model | Exported | [DE_Pachamama_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Models/DE_Pachamama_Humanoid.fbx) |
@@ -954,13 +966,13 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Pachamama · Death | Played in Unity | [Death.png](../../art/renders/Pachamama/Motion/Death.png) |
 | Pachamama · Victory | Played in Unity | [Victory.png](../../art/renders/Pachamama/Motion/Victory.png) |
 | Pachamama · Channel | Played in Unity | [Channel.png](../../art/renders/Pachamama/Motion/Channel.png) |
-| Pachamama · Portrait | Sprite 512 px | [DE_Pachamama_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Pachamama_Portrait.png) |
+| Pachamama · Portrait | Rendered | [DE_Pachamama_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Pachamama_Portrait.png) |
 | Pachamama · Turntable | Rendered | [Turntable.png](../../art/renders/Pachamama/Turntable.png) |
 | Roster configuration | Art timings | [Roster.json](../../client/Divine%20Eclipse/Assets/Editor/Art/Roster.json) |
 | DE_Poseidon_Weave | Generated | [DE_Poseidon_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Materials/DE_Poseidon_Weave.mat) |
 | DE_Poseidon_Inlay | Generated | [DE_Poseidon_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Materials/DE_Poseidon_Inlay.mat) |
 | Poseidon · Release events | Fired four in Play Mode | [Poseidon-releases.json](../../art/evidence/Poseidon-releases.json) |
-| Poseidon · Unity skin | Clear at 30 Hz | [Poseidon-skin.json](../../art/evidence/Poseidon-skin.json) |
+| Poseidon · Unity skin | Sampled | [Poseidon-skin.json](../../art/evidence/Poseidon-skin.json) |
 | Lineup · Calibration | Rendered | [Calibration.png](../../art/renders/Roster/Calibration.png) |
 | Poseidon · Mesh audit | Clear at 30 Hz | [Poseidon-inspection.json](../../art/evidence/Poseidon-inspection.json) |
 | Poseidon · Isometric | Inspected | [Isometric.png](../../art/renders/Poseidon/Isometric.png) |
@@ -968,13 +980,13 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Ares_Weave | Generated | [DE_Ares_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Materials/DE_Ares_Weave.mat) |
 | DE_Ares_Inlay | Generated | [DE_Ares_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Materials/DE_Ares_Inlay.mat) |
 | Ares · Release events | Fired four in Play Mode | [Ares-releases.json](../../art/evidence/Ares-releases.json) |
-| Ares · Unity skin | Clear at 30 Hz | [Ares-skin.json](../../art/evidence/Ares-skin.json) |
+| Ares · Unity skin | Sampled | [Ares-skin.json](../../art/evidence/Ares-skin.json) |
 | Ares · Mesh audit | Clear at 30 Hz | [Ares-inspection.json](../../art/evidence/Ares-inspection.json) |
 | Ares · Isometric | Inspected | [Isometric.png](../../art/renders/Ares/Isometric.png) |
 | Ares · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Ares/Motion/BasicAttack.png) |
 | DE_Athena_Weave | Generated | [DE_Athena_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Materials/DE_Athena_Weave.mat) |
 | DE_Athena_Inlay | Generated | [DE_Athena_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Materials/DE_Athena_Inlay.mat) |
-| Athena · Unity skin | Clear at 30 Hz | [Athena-skin.json](../../art/evidence/Athena-skin.json) |
+| Athena · Unity skin | Sampled | [Athena-skin.json](../../art/evidence/Athena-skin.json) |
 | Athena · Release events | Fired four in Play Mode | [Athena-releases.json](../../art/evidence/Athena-releases.json) |
 | Athena · Mesh audit | Clear at 30 Hz | [Athena-inspection.json](../../art/evidence/Athena-inspection.json) |
 | Athena · Isometric | Inspected | [Isometric.png](../../art/renders/Athena/Isometric.png) |
@@ -989,14 +1001,14 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Anubis_Weave | Generated | [DE_Anubis_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Materials/DE_Anubis_Weave.mat) |
 | DE_Anubis_Inlay | Generated | [DE_Anubis_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Materials/DE_Anubis_Inlay.mat) |
 | Anubis · Release events | Fired four in Play Mode | [Anubis-releases.json](../../art/evidence/Anubis-releases.json) |
-| Anubis · Unity skin | Clear at 30 Hz | [Anubis-skin.json](../../art/evidence/Anubis-skin.json) |
+| Anubis · Unity skin | Sampled | [Anubis-skin.json](../../art/evidence/Anubis-skin.json) |
 | Anubis · Mesh audit | Clear at 30 Hz | [Anubis-inspection.json](../../art/evidence/Anubis-inspection.json) |
 | Anubis · Isometric | Inspected | [Isometric.png](../../art/renders/Anubis/Isometric.png) |
 | Anubis · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Anubis/Motion/BasicAttack.png) |
 | DE_Neith_Weave | Generated | [DE_Neith_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Materials/DE_Neith_Weave.mat) |
 | DE_Neith_Inlay | Generated | [DE_Neith_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Materials/DE_Neith_Inlay.mat) |
 | Neith · Release events | Fired four in Play Mode | [Neith-releases.json](../../art/evidence/Neith-releases.json) |
-| Neith · Unity skin | Clear at 30 Hz | [Neith-skin.json](../../art/evidence/Neith-skin.json) |
+| Neith · Unity skin | Sampled | [Neith-skin.json](../../art/evidence/Neith-skin.json) |
 | Neith · Mesh audit | Clear at 30 Hz | [Neith-inspection.json](../../art/evidence/Neith-inspection.json) |
 | Neith · Isometric | Inspected | [Isometric.png](../../art/renders/Neith/Isometric.png) |
 | Neith · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Neith/Motion/BasicAttack.png) |
@@ -1011,11 +1023,11 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Susanoo_Weave | Generated | [DE_Susanoo_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Materials/DE_Susanoo_Weave.mat) |
 | DE_Susanoo_Inlay | Generated | [DE_Susanoo_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Materials/DE_Susanoo_Inlay.mat) |
 | Susanoo · Release events | Fired four in Play Mode | [Susanoo-releases.json](../../art/evidence/Susanoo-releases.json) |
-| Susanoo · Unity skin | Clear at 30 Hz | [Susanoo-skin.json](../../art/evidence/Susanoo-skin.json) |
+| Susanoo · Unity skin | Sampled | [Susanoo-skin.json](../../art/evidence/Susanoo-skin.json) |
 | DE_Tsukuyomi_Weave | Generated | [DE_Tsukuyomi_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Materials/DE_Tsukuyomi_Weave.mat) |
 | DE_Tsukuyomi_Inlay | Generated | [DE_Tsukuyomi_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Materials/DE_Tsukuyomi_Inlay.mat) |
 | Tsukuyomi · Release events | Fired four in Play Mode | [Tsukuyomi-releases.json](../../art/evidence/Tsukuyomi-releases.json) |
-| Tsukuyomi · Unity skin | Clear at 30 Hz | [Tsukuyomi-skin.json](../../art/evidence/Tsukuyomi-skin.json) |
+| Tsukuyomi · Unity skin | Sampled | [Tsukuyomi-skin.json](../../art/evidence/Tsukuyomi-skin.json) |
 | Susanoo · Mesh audit | Clear at 30 Hz | [Susanoo-inspection.json](../../art/evidence/Susanoo-inspection.json) |
 | Susanoo · Isometric | Inspected | [Isometric.png](../../art/renders/Susanoo/Isometric.png) |
 | Susanoo · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Susanoo/Motion/BasicAttack.png) |
@@ -1028,11 +1040,11 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Viracocha_Weave | Generated | [DE_Viracocha_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Materials/DE_Viracocha_Weave.mat) |
 | DE_Viracocha_Inlay | Generated | [DE_Viracocha_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Materials/DE_Viracocha_Inlay.mat) |
 | Viracocha · Release events | Fired four in Play Mode | [Viracocha-releases.json](../../art/evidence/Viracocha-releases.json) |
-| Viracocha · Unity skin | Clear at 30 Hz | [Viracocha-skin.json](../../art/evidence/Viracocha-skin.json) |
+| Viracocha · Unity skin | Sampled | [Viracocha-skin.json](../../art/evidence/Viracocha-skin.json) |
 | DE_Supay_Weave | Generated | [DE_Supay_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Materials/DE_Supay_Weave.mat) |
 | DE_Supay_Inlay | Generated | [DE_Supay_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Materials/DE_Supay_Inlay.mat) |
 | Supay · Release events | Fired four in Play Mode | [Supay-releases.json](../../art/evidence/Supay-releases.json) |
-| Supay · Unity skin | Clear at 30 Hz | [Supay-skin.json](../../art/evidence/Supay-skin.json) |
+| Supay · Unity skin | Sampled | [Supay-skin.json](../../art/evidence/Supay-skin.json) |
 | Viracocha · Mesh audit | Clear at 30 Hz | [Viracocha-inspection.json](../../art/evidence/Viracocha-inspection.json) |
 | Viracocha · Isometric | Inspected | [Isometric.png](../../art/renders/Viracocha/Isometric.png) |
 | Viracocha · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Viracocha/Motion/BasicAttack.png) |
@@ -1042,12 +1054,12 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Pachamama_Weave | Generated | [DE_Pachamama_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Materials/DE_Pachamama_Weave.mat) |
 | DE_Pachamama_Inlay | Generated | [DE_Pachamama_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Materials/DE_Pachamama_Inlay.mat) |
 | Pachamama · Release events | Fired four in Play Mode | [Pachamama-releases.json](../../art/evidence/Pachamama-releases.json) |
-| Pachamama · Unity skin | Clear at 30 Hz | [Pachamama-skin.json](../../art/evidence/Pachamama-skin.json) |
+| Pachamama · Unity skin | Sampled | [Pachamama-skin.json](../../art/evidence/Pachamama-skin.json) |
 | Pachamama · Mesh audit | Clear at 30 Hz | [Pachamama-inspection.json](../../art/evidence/Pachamama-inspection.json) |
 | Pachamama · Isometric | Inspected | [Isometric.png](../../art/renders/Pachamama/Isometric.png) |
 | Pachamama · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Pachamama/Motion/BasicAttack.png) |
-| Lineup · All | Scale inspected | [All.png](../../art/renders/Roster/All.png) |
-| Lineup · By pantheon | Scale inspected | [ByPantheon.png](../../art/renders/Roster/ByPantheon.png) |
+| Lineup · All | Rendered | [All.png](../../art/renders/Roster/All.png) |
+| Lineup · By pantheon | Rendered | [ByPantheon.png](../../art/renders/Roster/ByPantheon.png) |
 | Arena · Humanoid NavMesh | Baked | [DE_Eclipse_Walkable.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Navigation/DE_Eclipse_Walkable.asset) |
 | Arena · NavMesh Open | 220 paths complete | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
 | Arena · NavMesh Closed | 220 paths complete | [NavMeshClosed.json](../../art/evidence/NavMeshClosed.json) |
@@ -1893,3 +1905,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Ridge02 | (160.00, 7.82, 160.00) / 8007 nav triangles / 143 sites / 1704 paths / 152 direct trails / 1 flags | [Ridge02.txt](../../art/evidence/Practice/Ridge02.txt) |
 | Practice · Ridge03 | (160.00, 7.82, 160.00) / 8008 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Ridge03.txt](../../art/evidence/Practice/Ridge03.txt) |
 | Practice · Ridge04 | (160.00, 7.82, 160.00) / 8005 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Ridge04.txt](../../art/evidence/Practice/Ridge04.txt) |
+| Zeus · Unity skin | Sampled | [Zeus-skin.json](../../art/evidence/Zeus-skin.json) |
+| Ra · Unity skin | Sampled | [Ra-skin.json](../../art/evidence/Ra-skin.json) |
+| Amaterasu · Unity skin | Sampled | [Amaterasu-skin.json](../../art/evidence/Amaterasu-skin.json) |
+| Inti · Unity skin | Sampled | [Inti-skin.json](../../art/evidence/Inti-skin.json) |

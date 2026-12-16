@@ -12,42 +12,48 @@
       "frames": 61,
       "seconds": 2.0,
       "travel": 0.066286,
-      "endpoint": 0
+      "endpoint": 0,
+      "supportErrorMm": 0.0
     },
     {
       "clip": "Run",
       "frames": 22,
       "seconds": 0.7,
       "travel": 0.178236,
-      "endpoint": 0
+      "endpoint": 0,
+      "supportErrorMm": 0.0
     },
     {
       "clip": "Attack",
       "frames": 28,
       "seconds": 0.9,
       "travel": 0.309452,
-      "endpoint": 0
+      "endpoint": 0,
+      "supportErrorMm": 0.0
     },
     {
       "clip": "HitReact",
       "frames": 14,
       "seconds": 0.43333,
       "travel": 0.337355,
-      "endpoint": 0
+      "endpoint": 0,
+      "supportErrorMm": 0.0
     },
     {
       "clip": "Death",
       "frames": 39,
       "seconds": 1.26667,
       "travel": 1.154869,
-      "endpoint": 1.1430483
+      "endpoint": 1.1430483,
+      "supportErrorMm": 0.0
     },
     {
       "clip": "Special",
       "frames": 46,
       "seconds": 1.5,
-      "travel": 0.551717,
-      "endpoint": 0
+      "travel": 0.538708,
+      "endpoint": 0,
+      "supportErrorMm": 0.0
     }
   ]
 }

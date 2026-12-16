@@ -192,8 +192,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 8323112074288631960}
   m_AABB:
-    m_Center: {x: 0.00000011920929, y: 1.2526793, z: 0.30786848}
-    m_Extent: {x: 1.9547683, y: 0.90989274, z: 0.98213124}
+    m_Center: {x: 0.00000011920929, y: 0.9098927, z: 0.30786848}
+    m_Extent: {x: 1.9547683, y: 0.9098927, z: 0.98213124}
   m_DirtyAABB: 0
 --- !u!1 &3027623459347010723
 GameObject:
@@ -465,7 +465,7 @@ Transform:
   m_GameObject: {fileID: 9046208718559491192}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.000000031786513, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 1.16, z: 0}
+  m_LocalPosition: {x: -0, y: 0.81721306, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
