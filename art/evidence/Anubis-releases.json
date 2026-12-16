@@ -1,6 +1,6 @@
 {
     "champion": "Anubis",
-    "playMode": false,
+    "playMode": true,
     "items": [
         {
             "move": "BasicAttack",

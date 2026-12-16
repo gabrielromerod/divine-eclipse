@@ -1,6 +1,6 @@
 {
     "champion": "Supay",
-    "playMode": false,
+    "playMode": true,
     "items": [
         {
             "move": "BasicAttack",

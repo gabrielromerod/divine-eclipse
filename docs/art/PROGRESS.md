@@ -30,6 +30,8 @@ The baseline includes unrelated Unity preloaded asset changes and an untracked d
 
 - 2026-12-16 · Install the Unity AI Navigation code package in this project through Unity Package Manager. It may update the local package cache. Do not install samples or assets. Lighting and NavMesh bakes may update Unity’s local GI cache. Keep scene outputs in the project.
 
+- 2026-12-16 · For the final regression, use the existing training controls in Play Mode. The prototype reads its player preferences, syncs the recorded best and may emit its usual training diagnostics. Finish deliberately behind the existing best and check that the recorded time remains unchanged. Use an ignored project snapshot for the clean batch import. Unity can refresh its license and package cache. Build into a separate ignored directory to preserve the existing app.
+
 ## Checklist
 
 Each entry links to its artifact or validation evidence. Recheck existing files before retrying a failed operation.
@@ -813,7 +815,7 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Roster configuration | Art timings | [Roster.json](../../client/Divine%20Eclipse/Assets/Editor/Art/Roster.json) |
 | DE_Poseidon_Weave | Generated | [DE_Poseidon_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Materials/DE_Poseidon_Weave.mat) |
 | DE_Poseidon_Inlay | Generated | [DE_Poseidon_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Materials/DE_Poseidon_Inlay.mat) |
-| Poseidon · Release events | Fired all four | [Poseidon-releases.json](../../art/evidence/Poseidon-releases.json) |
+| Poseidon · Release events | Fired four in Play Mode | [Poseidon-releases.json](../../art/evidence/Poseidon-releases.json) |
 | Poseidon · Unity skin | Clear at 30 Hz | [Poseidon-skin.json](../../art/evidence/Poseidon-skin.json) |
 | Lineup · Calibration | Rendered | [Calibration.png](../../art/renders/Roster/Calibration.png) |
 | Poseidon · Mesh audit | Clear at 30 Hz | [Poseidon-inspection.json](../../art/evidence/Poseidon-inspection.json) |
@@ -821,7 +823,7 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Poseidon · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Poseidon/Motion/BasicAttack.png) |
 | DE_Ares_Weave | Generated | [DE_Ares_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Materials/DE_Ares_Weave.mat) |
 | DE_Ares_Inlay | Generated | [DE_Ares_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Materials/DE_Ares_Inlay.mat) |
-| Ares · Release events | Fired all four | [Ares-releases.json](../../art/evidence/Ares-releases.json) |
+| Ares · Release events | Fired four in Play Mode | [Ares-releases.json](../../art/evidence/Ares-releases.json) |
 | Ares · Unity skin | Clear at 30 Hz | [Ares-skin.json](../../art/evidence/Ares-skin.json) |
 | Ares · Mesh audit | Clear at 30 Hz | [Ares-inspection.json](../../art/evidence/Ares-inspection.json) |
 | Ares · Isometric | Inspected | [Isometric.png](../../art/renders/Ares/Isometric.png) |
@@ -829,27 +831,27 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | DE_Athena_Weave | Generated | [DE_Athena_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Materials/DE_Athena_Weave.mat) |
 | DE_Athena_Inlay | Generated | [DE_Athena_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Materials/DE_Athena_Inlay.mat) |
 | Athena · Unity skin | Clear at 30 Hz | [Athena-skin.json](../../art/evidence/Athena-skin.json) |
-| Athena · Release events | Fired all four | [Athena-releases.json](../../art/evidence/Athena-releases.json) |
+| Athena · Release events | Fired four in Play Mode | [Athena-releases.json](../../art/evidence/Athena-releases.json) |
 | Athena · Mesh audit | Clear at 30 Hz | [Athena-inspection.json](../../art/evidence/Athena-inspection.json) |
 | Athena · Isometric | Inspected | [Isometric.png](../../art/renders/Athena/Isometric.png) |
 | Athena · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Athena/Motion/BasicAttack.png) |
 | DE_Horus_Weave | Generated | [DE_Horus_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Materials/DE_Horus_Weave.mat) |
 | DE_Horus_Inlay | Generated | [DE_Horus_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Materials/DE_Horus_Inlay.mat) |
-| Horus · Release events | Fired all four | [Horus-releases.json](../../art/evidence/Horus-releases.json) |
+| Horus · Release events | Fired four in Play Mode | [Horus-releases.json](../../art/evidence/Horus-releases.json) |
 | Horus · Unity skin | Clear at 30 Hz | [Horus-skin.json](../../art/evidence/Horus-skin.json) |
 | Horus · Mesh audit | Clear at 30 Hz | [Horus-inspection.json](../../art/evidence/Horus-inspection.json) |
 | Horus · Isometric | Inspected | [Isometric.png](../../art/renders/Horus/Isometric.png) |
 | Horus · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Horus/Motion/BasicAttack.png) |
 | DE_Anubis_Weave | Generated | [DE_Anubis_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Materials/DE_Anubis_Weave.mat) |
 | DE_Anubis_Inlay | Generated | [DE_Anubis_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Materials/DE_Anubis_Inlay.mat) |
-| Anubis · Release events | Fired all four | [Anubis-releases.json](../../art/evidence/Anubis-releases.json) |
+| Anubis · Release events | Fired four in Play Mode | [Anubis-releases.json](../../art/evidence/Anubis-releases.json) |
 | Anubis · Unity skin | Clear at 30 Hz | [Anubis-skin.json](../../art/evidence/Anubis-skin.json) |
 | Anubis · Mesh audit | Clear at 30 Hz | [Anubis-inspection.json](../../art/evidence/Anubis-inspection.json) |
 | Anubis · Isometric | Inspected | [Isometric.png](../../art/renders/Anubis/Isometric.png) |
 | Anubis · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Anubis/Motion/BasicAttack.png) |
 | DE_Neith_Weave | Generated | [DE_Neith_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Materials/DE_Neith_Weave.mat) |
 | DE_Neith_Inlay | Generated | [DE_Neith_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Materials/DE_Neith_Inlay.mat) |
-| Neith · Release events | Fired all four | [Neith-releases.json](../../art/evidence/Neith-releases.json) |
+| Neith · Release events | Fired four in Play Mode | [Neith-releases.json](../../art/evidence/Neith-releases.json) |
 | Neith · Unity skin | Clear at 30 Hz | [Neith-skin.json](../../art/evidence/Neith-skin.json) |
 | Neith · Mesh audit | Clear at 30 Hz | [Neith-inspection.json](../../art/evidence/Neith-inspection.json) |
 | Neith · Isometric | Inspected | [Isometric.png](../../art/renders/Neith/Isometric.png) |
@@ -860,15 +862,15 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Neith · H2 · Released | Verified | [H2Released.png](../../art/renders/Neith/Unity/H2Released.png) |
 | DE_Raijin_Weave | Generated | [DE_Raijin_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Materials/DE_Raijin_Weave.mat) |
 | DE_Raijin_Inlay | Generated | [DE_Raijin_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Materials/DE_Raijin_Inlay.mat) |
-| Raijin · Release events | Fired all four | [Raijin-releases.json](../../art/evidence/Raijin-releases.json) |
+| Raijin · Release events | Fired four in Play Mode | [Raijin-releases.json](../../art/evidence/Raijin-releases.json) |
 | Raijin · Unity skin | Clear at 30 Hz | [Raijin-skin.json](../../art/evidence/Raijin-skin.json) |
 | DE_Susanoo_Weave | Generated | [DE_Susanoo_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Materials/DE_Susanoo_Weave.mat) |
 | DE_Susanoo_Inlay | Generated | [DE_Susanoo_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Materials/DE_Susanoo_Inlay.mat) |
-| Susanoo · Release events | Fired all four | [Susanoo-releases.json](../../art/evidence/Susanoo-releases.json) |
+| Susanoo · Release events | Fired four in Play Mode | [Susanoo-releases.json](../../art/evidence/Susanoo-releases.json) |
 | Susanoo · Unity skin | Clear at 30 Hz | [Susanoo-skin.json](../../art/evidence/Susanoo-skin.json) |
 | DE_Tsukuyomi_Weave | Generated | [DE_Tsukuyomi_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Materials/DE_Tsukuyomi_Weave.mat) |
 | DE_Tsukuyomi_Inlay | Generated | [DE_Tsukuyomi_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Materials/DE_Tsukuyomi_Inlay.mat) |
-| Tsukuyomi · Release events | Fired all four | [Tsukuyomi-releases.json](../../art/evidence/Tsukuyomi-releases.json) |
+| Tsukuyomi · Release events | Fired four in Play Mode | [Tsukuyomi-releases.json](../../art/evidence/Tsukuyomi-releases.json) |
 | Tsukuyomi · Unity skin | Clear at 30 Hz | [Tsukuyomi-skin.json](../../art/evidence/Tsukuyomi-skin.json) |
 | Susanoo · Mesh audit | Clear at 30 Hz | [Susanoo-inspection.json](../../art/evidence/Susanoo-inspection.json) |
 | Susanoo · Isometric | Inspected | [Isometric.png](../../art/renders/Susanoo/Isometric.png) |
@@ -881,11 +883,11 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Raijin · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Raijin/Motion/BasicAttack.png) |
 | DE_Viracocha_Weave | Generated | [DE_Viracocha_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Materials/DE_Viracocha_Weave.mat) |
 | DE_Viracocha_Inlay | Generated | [DE_Viracocha_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Materials/DE_Viracocha_Inlay.mat) |
-| Viracocha · Release events | Fired all four | [Viracocha-releases.json](../../art/evidence/Viracocha-releases.json) |
+| Viracocha · Release events | Fired four in Play Mode | [Viracocha-releases.json](../../art/evidence/Viracocha-releases.json) |
 | Viracocha · Unity skin | Clear at 30 Hz | [Viracocha-skin.json](../../art/evidence/Viracocha-skin.json) |
 | DE_Supay_Weave | Generated | [DE_Supay_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Materials/DE_Supay_Weave.mat) |
 | DE_Supay_Inlay | Generated | [DE_Supay_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Materials/DE_Supay_Inlay.mat) |
-| Supay · Release events | Fired all four | [Supay-releases.json](../../art/evidence/Supay-releases.json) |
+| Supay · Release events | Fired four in Play Mode | [Supay-releases.json](../../art/evidence/Supay-releases.json) |
 | Supay · Unity skin | Clear at 30 Hz | [Supay-skin.json](../../art/evidence/Supay-skin.json) |
 | Viracocha · Mesh audit | Clear at 30 Hz | [Viracocha-inspection.json](../../art/evidence/Viracocha-inspection.json) |
 | Viracocha · Isometric | Inspected | [Isometric.png](../../art/renders/Viracocha/Isometric.png) |
@@ -895,7 +897,7 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Supay · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Supay/Motion/BasicAttack.png) |
 | DE_Pachamama_Weave | Generated | [DE_Pachamama_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Materials/DE_Pachamama_Weave.mat) |
 | DE_Pachamama_Inlay | Generated | [DE_Pachamama_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Materials/DE_Pachamama_Inlay.mat) |
-| Pachamama · Release events | Fired all four | [Pachamama-releases.json](../../art/evidence/Pachamama-releases.json) |
+| Pachamama · Release events | Fired four in Play Mode | [Pachamama-releases.json](../../art/evidence/Pachamama-releases.json) |
 | Pachamama · Unity skin | Clear at 30 Hz | [Pachamama-skin.json](../../art/evidence/Pachamama-skin.json) |
 | Pachamama · Mesh audit | Clear at 30 Hz | [Pachamama-inspection.json](../../art/evidence/Pachamama-inspection.json) |
 | Pachamama · Isometric | Inspected | [Isometric.png](../../art/renders/Pachamama/Isometric.png) |
@@ -1156,3 +1158,23 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | DE_Egyptian_Patina · Material | Generated | [DE_Egyptian_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Patina.mat) |
 | DE_Inca_Patina · Material | Generated | [DE_Inca_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Patina.mat) |
 | Arena · Material comparison | Measured | [MaterialComparison.json](../../art/evidence/MaterialComparison.json) |
+| Arena · NavMesh reopened | 220 paths after visual Stop | [NavMeshReopened.json](../../art/evidence/NavMeshReopened.json) |
+| Zeus · In arena | Instantiated | [Zeus.png](../../art/renders/Roster/InArena/Zeus.png) |
+| Poseidon · In arena | Instantiated | [Poseidon.png](../../art/renders/Roster/InArena/Poseidon.png) |
+| Ares · In arena | Instantiated | [Ares.png](../../art/renders/Roster/InArena/Ares.png) |
+| Athena · In arena | Instantiated | [Athena.png](../../art/renders/Roster/InArena/Athena.png) |
+| Ra · In arena | Instantiated | [Ra.png](../../art/renders/Roster/InArena/Ra.png) |
+| Horus · In arena | Instantiated | [Horus.png](../../art/renders/Roster/InArena/Horus.png) |
+| Neith · In arena | Instantiated | [Neith.png](../../art/renders/Roster/InArena/Neith.png) |
+| Anubis · In arena | Instantiated | [Anubis.png](../../art/renders/Roster/InArena/Anubis.png) |
+| Tsukuyomi · In arena | Instantiated | [Tsukuyomi.png](../../art/renders/Roster/InArena/Tsukuyomi.png) |
+| Raijin · In arena | Instantiated | [Raijin.png](../../art/renders/Roster/InArena/Raijin.png) |
+| Susanoo · In arena | Instantiated | [Susanoo.png](../../art/renders/Roster/InArena/Susanoo.png) |
+| Amaterasu · In arena | Instantiated | [Amaterasu.png](../../art/renders/Roster/InArena/Amaterasu.png) |
+| Inti · In arena | Instantiated | [Inti.png](../../art/renders/Roster/InArena/Inti.png) |
+| Viracocha · In arena | Instantiated | [Viracocha.png](../../art/renders/Roster/InArena/Viracocha.png) |
+| Supay · In arena | Instantiated | [Supay.png](../../art/renders/Roster/InArena/Supay.png) |
+| Pachamama · In arena | Instantiated | [Pachamama.png](../../art/renders/Roster/InArena/Pachamama.png) |
+| Integration · Arena and training | Validated dependencies | [ImportReview.json](../../art/evidence/ImportReview.json) |
+| Arena · 16 champion comparison | Rendered | [UnityArena.png](../../art/renders/Roster/UnityArena.png) |
+| Integration · SunTrial | Exercised in Play Mode | [TrainingRegression.json](../../art/evidence/TrainingRegression.json) |

@@ -1,0 +1,5792 @@
+{
+    "geometry": "PhysicsColliders",
+    "agent": "Humanoid",
+    "unity": "6000.7.0f1",
+    "radius": 0.5,
+    "height": 2.0,
+    "climb": 0.75,
+    "voxel": 0.125,
+    "tileSize": 128,
+    "triangles": 2257,
+    "obstacles": 2,
+    "spawnCount": 4,
+    "targets": 56,
+    "carved": false,
+    "points": [
+        {
+            "key": "Greek Gate",
+            "realm": "Greek",
+            "kind": "Gate",
+            "position": {
+                "x": -10.0,
+                "y": 0.0,
+                "z": 20.0
+            },
+            "walkable": {
+                "x": -10.0,
+                "y": 0.1544387936592102,
+                "z": 20.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Greek Gate 2",
+            "realm": "Greek",
+            "kind": "Gate",
+            "position": {
+                "x": 10.0,
+                "y": 0.0,
+                "z": 20.0
+            },
+            "walkable": {
+                "x": 10.0,
+                "y": 0.1544387936592102,
+                "z": 20.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Greek Altar",
+            "realm": "Greek",
+            "kind": "Altar",
+            "position": {
+                "x": 0.0,
+                "y": 0.10499999672174454,
+                "z": 31.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.3419387936592102,
+                "z": 31.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Greek Sanctuary",
+            "realm": "Greek",
+            "kind": "Sanctuary",
+            "position": {
+                "x": 0.0,
+                "y": 0.10499999672174454,
+                "z": 49.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.3252721130847931,
+                "z": 49.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Greek Explorer",
+            "realm": "Greek",
+            "kind": "Explorer",
+            "position": {
+                "x": 0.0,
+                "y": 0.1080000028014183,
+                "z": 24.299999237060547
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.1886521279811859,
+                "z": 24.299999237060547
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Greek Gold10G",
+            "realm": "Greek",
+            "kind": "Gold10G",
+            "position": {
+                "x": -10.0,
+                "y": 0.1080000028014183,
+                "z": 32.79999923706055
+            },
+            "walkable": {
+                "x": -10.0,
+                "y": 0.2169387936592102,
+                "z": 32.79999923706055
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Greek Gold10G 2",
+            "realm": "Greek",
+            "kind": "Gold10G",
+            "position": {
+                "x": 10.850000381469727,
+                "y": 0.1080000028014183,
+                "z": 41.0
+            },
+            "walkable": {
+                "x": 10.850000381469727,
+                "y": 0.19433045387268066,
+                "z": 41.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Greek Lightning",
+            "realm": "Greek",
+            "kind": "Lightning",
+            "position": {
+                "x": -16.0,
+                "y": 0.0,
+                "z": 35.0
+            },
+            "walkable": {
+                "x": -16.0,
+                "y": 0.04232940077781677,
+                "z": 35.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Greek Lightning 2",
+            "realm": "Greek",
+            "kind": "Lightning",
+            "position": {
+                "x": -32.0,
+                "y": 0.0,
+                "z": 43.0
+            },
+            "walkable": {
+                "x": -32.0,
+                "y": 0.0749368816614151,
+                "z": 43.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Greek Lightning 3",
+            "realm": "Greek",
+            "kind": "Lightning",
+            "position": {
+                "x": 16.0,
+                "y": 0.0,
+                "z": 35.0
+            },
+            "walkable": {
+                "x": 16.0,
+                "y": 0.042329370975494385,
+                "z": 35.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Greek Lightning 4",
+            "realm": "Greek",
+            "kind": "Lightning",
+            "position": {
+                "x": 32.0,
+                "y": 0.0,
+                "z": 43.0
+            },
+            "walkable": {
+                "x": 32.0,
+                "y": 0.0749368816614151,
+                "z": 43.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Greek Terrain",
+            "realm": "Greek",
+            "kind": "Terrain",
+            "position": {
+                "x": -23.0,
+                "y": 0.0,
+                "z": 30.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Terrain 2",
+            "realm": "Greek",
+            "kind": "Terrain",
+            "position": {
+                "x": -25.0,
+                "y": 0.0,
+                "z": 39.400001525878906
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Terrain 3",
+            "realm": "Greek",
+            "kind": "Terrain",
+            "position": {
+                "x": -41.0,
+                "y": 0.0,
+                "z": 47.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Ruin",
+            "realm": "Greek",
+            "kind": "Ruin",
+            "position": {
+                "x": -28.0,
+                "y": 0.0,
+                "z": 56.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Ruin 2",
+            "realm": "Greek",
+            "kind": "Ruin",
+            "position": {
+                "x": -50.0,
+                "y": 0.0,
+                "z": 56.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Terrain 4",
+            "realm": "Greek",
+            "kind": "Terrain",
+            "position": {
+                "x": -5.130000114440918,
+                "y": 0.0,
+                "z": 39.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Laurel",
+            "realm": "Greek",
+            "kind": "Laurel",
+            "position": {
+                "x": -18.700000762939453,
+                "y": 0.0,
+                "z": 24.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Laurel 2",
+            "realm": "Greek",
+            "kind": "Laurel",
+            "position": {
+                "x": -6.199999809265137,
+                "y": 0.0,
+                "z": 30.5
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Grove",
+            "realm": "Greek",
+            "kind": "Grove",
+            "position": {
+                "x": -23.5,
+                "y": 0.0,
+                "z": 35.099998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Laurel 3",
+            "realm": "Greek",
+            "kind": "Laurel",
+            "position": {
+                "x": -23.0,
+                "y": 0.0,
+                "z": 45.099998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Grove 2",
+            "realm": "Greek",
+            "kind": "Grove",
+            "position": {
+                "x": -12.0,
+                "y": 0.0,
+                "z": 55.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Grove 3",
+            "realm": "Greek",
+            "kind": "Grove",
+            "position": {
+                "x": -38.5,
+                "y": 0.0,
+                "z": 53.599998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Grove 4",
+            "realm": "Greek",
+            "kind": "Grove",
+            "position": {
+                "x": -46.0,
+                "y": 0.0,
+                "z": 55.400001525878906
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": -3.869999885559082,
+                "y": 0.0,
+                "z": 25.100000381469727
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 2",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": -6.159999847412109,
+                "y": 0.0,
+                "z": 34.88999938964844
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 3",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": -6.130000114440918,
+                "y": 0.0,
+                "z": 43.099998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 4",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": -3.9600000381469727,
+                "y": 0.0,
+                "z": 39.047000885009766
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 5",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": -9.800000190734863,
+                "y": 0.0,
+                "z": 54.36000061035156
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 6",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": -17.299999237060547,
+                "y": 0.0,
+                "z": 54.52000045776367
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 7",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": -31.200000762939453,
+                "y": 0.0,
+                "z": 54.06999969482422
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 8",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": -17.899999618530273,
+                "y": 0.0,
+                "z": 27.06999969482422
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 9",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": -17.100000381469727,
+                "y": 0.0,
+                "z": 44.08000183105469
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Terrain 5",
+            "realm": "Greek",
+            "kind": "Terrain",
+            "position": {
+                "x": 23.0,
+                "y": 0.0,
+                "z": 30.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Terrain 6",
+            "realm": "Greek",
+            "kind": "Terrain",
+            "position": {
+                "x": 25.0,
+                "y": 0.0,
+                "z": 39.400001525878906
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Ruin 3",
+            "realm": "Greek",
+            "kind": "Ruin",
+            "position": {
+                "x": 41.0,
+                "y": 0.0,
+                "z": 47.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Ruin 4",
+            "realm": "Greek",
+            "kind": "Ruin",
+            "position": {
+                "x": 28.0,
+                "y": 0.0,
+                "z": 56.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Terrain 7",
+            "realm": "Greek",
+            "kind": "Terrain",
+            "position": {
+                "x": 50.0,
+                "y": 0.0,
+                "z": 56.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Terrain 8",
+            "realm": "Greek",
+            "kind": "Terrain",
+            "position": {
+                "x": 5.130000114440918,
+                "y": 0.0,
+                "z": 39.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Laurel 4",
+            "realm": "Greek",
+            "kind": "Laurel",
+            "position": {
+                "x": 18.700000762939453,
+                "y": 0.0,
+                "z": 24.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Laurel 5",
+            "realm": "Greek",
+            "kind": "Laurel",
+            "position": {
+                "x": 6.199999809265137,
+                "y": 0.0,
+                "z": 30.5
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Grove 5",
+            "realm": "Greek",
+            "kind": "Grove",
+            "position": {
+                "x": 23.5,
+                "y": 0.0,
+                "z": 35.099998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Grove 6",
+            "realm": "Greek",
+            "kind": "Grove",
+            "position": {
+                "x": 23.0,
+                "y": 0.0,
+                "z": 45.099998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Grove 7",
+            "realm": "Greek",
+            "kind": "Grove",
+            "position": {
+                "x": 12.0,
+                "y": 0.0,
+                "z": 55.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Laurel 6",
+            "realm": "Greek",
+            "kind": "Laurel",
+            "position": {
+                "x": 38.5,
+                "y": 0.0,
+                "z": 53.599998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Grove 8",
+            "realm": "Greek",
+            "kind": "Grove",
+            "position": {
+                "x": 46.0,
+                "y": 0.0,
+                "z": 55.400001525878906
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 10",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": 3.869999885559082,
+                "y": 0.0,
+                "z": 25.100000381469727
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 11",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": 6.159999847412109,
+                "y": 0.0,
+                "z": 34.88999938964844
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 12",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": 6.130000114440918,
+                "y": 0.0,
+                "z": 43.099998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 13",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": 3.9600000381469727,
+                "y": 0.0,
+                "z": 39.047000885009766
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 14",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": 9.800000190734863,
+                "y": 0.0,
+                "z": 54.36000061035156
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 15",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": 17.299999237060547,
+                "y": 0.0,
+                "z": 54.52000045776367
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 16",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": 31.200000762939453,
+                "y": 0.0,
+                "z": 54.06999969482422
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 17",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": 17.899999618530273,
+                "y": 0.0,
+                "z": 27.06999969482422
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Greek Verge 18",
+            "realm": "Greek",
+            "kind": "Verge",
+            "position": {
+                "x": 17.100000381469727,
+                "y": 0.0,
+                "z": 44.08000183105469
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Gate",
+            "realm": "Japanese",
+            "kind": "Gate",
+            "position": {
+                "x": 20.000003814697266,
+                "y": 0.0,
+                "z": 9.999998092651367
+            },
+            "walkable": {
+                "x": 20.000003814697266,
+                "y": 0.1544387936592102,
+                "z": 9.999998092651367
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Japanese Gate 2",
+            "realm": "Japanese",
+            "kind": "Gate",
+            "position": {
+                "x": 20.0,
+                "y": 0.0,
+                "z": -10.00000286102295
+            },
+            "walkable": {
+                "x": 20.0,
+                "y": 0.1544387936592102,
+                "z": -10.00000286102295
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Japanese Altar",
+            "realm": "Japanese",
+            "kind": "Altar",
+            "position": {
+                "x": 31.000003814697266,
+                "y": 0.10499999672174454,
+                "z": -0.000003814697265625
+            },
+            "walkable": {
+                "x": 31.000003814697266,
+                "y": 0.3419381082057953,
+                "z": -0.000003814697265625
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Japanese Sanctuary",
+            "realm": "Japanese",
+            "kind": "Sanctuary",
+            "position": {
+                "x": 49.00000762939453,
+                "y": 0.10499999672174454,
+                "z": -0.00000762939453125
+            },
+            "walkable": {
+                "x": 49.00000762939453,
+                "y": 0.3252717852592468,
+                "z": -0.00000762939453125
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Japanese Explorer",
+            "realm": "Japanese",
+            "kind": "Explorer",
+            "position": {
+                "x": 24.300003051757813,
+                "y": 0.1080000028014183,
+                "z": -0.000003814697265625
+            },
+            "walkable": {
+                "x": 24.300003051757813,
+                "y": 0.1855659782886505,
+                "z": -0.000003814697265625
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Japanese Gold10G",
+            "realm": "Japanese",
+            "kind": "Gold10G",
+            "position": {
+                "x": 32.80000305175781,
+                "y": 0.1080000028014183,
+                "z": 9.999996185302734
+            },
+            "walkable": {
+                "x": 32.80000305175781,
+                "y": 0.16729581356048584,
+                "z": 9.999996185302734
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Japanese Gold10G 2",
+            "realm": "Japanese",
+            "kind": "Gold10G",
+            "position": {
+                "x": 41.000003814697266,
+                "y": 0.1080000028014183,
+                "z": -10.850006103515625
+            },
+            "walkable": {
+                "x": 41.000003814697266,
+                "y": 0.19240185618400574,
+                "z": -10.850006103515625
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Japanese Fog",
+            "realm": "Japanese",
+            "kind": "Fog",
+            "position": {
+                "x": 35.00000762939453,
+                "y": 0.0,
+                "z": 15.999996185302734
+            },
+            "walkable": {
+                "x": 35.00000762939453,
+                "y": 0.04232945293188095,
+                "z": 16.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Japanese Fog 2",
+            "realm": "Japanese",
+            "kind": "Fog",
+            "position": {
+                "x": 43.00000762939453,
+                "y": 0.0,
+                "z": 31.999996185302734
+            },
+            "walkable": {
+                "x": 43.00000762939453,
+                "y": 0.07493692636489868,
+                "z": 32.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Japanese Fog 3",
+            "realm": "Japanese",
+            "kind": "Fog",
+            "position": {
+                "x": 35.0,
+                "y": 0.0,
+                "z": -16.0000057220459
+            },
+            "walkable": {
+                "x": 35.0,
+                "y": 0.04232938960194588,
+                "z": -16.0000057220459
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Japanese Fog 4",
+            "realm": "Japanese",
+            "kind": "Fog",
+            "position": {
+                "x": 43.0,
+                "y": 0.0,
+                "z": -32.00000762939453
+            },
+            "walkable": {
+                "x": 43.0,
+                "y": 0.07493673264980316,
+                "z": -32.00000762939453
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Japanese Terrain",
+            "realm": "Japanese",
+            "kind": "Terrain",
+            "position": {
+                "x": 30.0000057220459,
+                "y": 0.0,
+                "z": 22.999996185302734
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Terrain 2",
+            "realm": "Japanese",
+            "kind": "Terrain",
+            "position": {
+                "x": 39.40000915527344,
+                "y": 0.0,
+                "z": 25.000003814697266
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Terrain 3",
+            "realm": "Japanese",
+            "kind": "Terrain",
+            "position": {
+                "x": 47.00000762939453,
+                "y": 0.0,
+                "z": 40.999996185302734
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Ruin",
+            "realm": "Japanese",
+            "kind": "Ruin",
+            "position": {
+                "x": 56.0000114440918,
+                "y": 0.0,
+                "z": 27.99999237060547
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Ruin 2",
+            "realm": "Japanese",
+            "kind": "Ruin",
+            "position": {
+                "x": 56.00001525878906,
+                "y": 0.0,
+                "z": 50.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Terrain 4",
+            "realm": "Japanese",
+            "kind": "Terrain",
+            "position": {
+                "x": 39.000003814697266,
+                "y": 0.0,
+                "z": 5.129997253417969
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Bamboo",
+            "realm": "Japanese",
+            "kind": "Bamboo",
+            "position": {
+                "x": 24.0000057220459,
+                "y": 0.0,
+                "z": 18.700000762939453
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Bamboo 2",
+            "realm": "Japanese",
+            "kind": "Bamboo",
+            "position": {
+                "x": 30.500003814697266,
+                "y": 0.0,
+                "z": 6.1999969482421875
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Pine",
+            "realm": "Japanese",
+            "kind": "Pine",
+            "position": {
+                "x": 35.100006103515625,
+                "y": 0.0,
+                "z": 23.499996185302734
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Bamboo 3",
+            "realm": "Japanese",
+            "kind": "Bamboo",
+            "position": {
+                "x": 45.100006103515625,
+                "y": 0.0,
+                "z": 22.999996185302734
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Grove",
+            "realm": "Japanese",
+            "kind": "Grove",
+            "position": {
+                "x": 55.00000762939453,
+                "y": 0.0,
+                "z": 11.999992370605469
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Pine 2",
+            "realm": "Japanese",
+            "kind": "Pine",
+            "position": {
+                "x": 53.60000991821289,
+                "y": 0.0,
+                "z": 38.5
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Grove 2",
+            "realm": "Japanese",
+            "kind": "Grove",
+            "position": {
+                "x": 55.4000129699707,
+                "y": 0.0,
+                "z": 46.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 25.100004196166992,
+                "y": 0.0,
+                "z": 3.869997024536133
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 2",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 34.8900032043457,
+                "y": 0.0,
+                "z": 6.159996032714844
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 3",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 43.10000228881836,
+                "y": 0.0,
+                "z": 6.129997253417969
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 4",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 39.04700469970703,
+                "y": 0.0,
+                "z": 3.9599952697753906
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 5",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 54.360008239746094,
+                "y": 0.0,
+                "z": 9.799995422363281
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 6",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 54.52001190185547,
+                "y": 0.0,
+                "z": 17.299991607666016
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 7",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 54.070011138916016,
+                "y": 0.0,
+                "z": 31.199996948242188
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 8",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 27.070005416870117,
+                "y": 0.0,
+                "z": 17.89999771118164
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 9",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 44.08000946044922,
+                "y": 0.0,
+                "z": 17.099998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Terrain 5",
+            "realm": "Japanese",
+            "kind": "Terrain",
+            "position": {
+                "x": 30.000001907348633,
+                "y": 0.0,
+                "z": -23.0000057220459
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Terrain 6",
+            "realm": "Japanese",
+            "kind": "Terrain",
+            "position": {
+                "x": 39.400001525878906,
+                "y": 0.0,
+                "z": -25.00000762939453
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Ruin 3",
+            "realm": "Japanese",
+            "kind": "Ruin",
+            "position": {
+                "x": 47.0,
+                "y": 0.0,
+                "z": -41.00000762939453
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Ruin 4",
+            "realm": "Japanese",
+            "kind": "Ruin",
+            "position": {
+                "x": 56.000003814697266,
+                "y": 0.0,
+                "z": -28.000011444091797
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Terrain 7",
+            "realm": "Japanese",
+            "kind": "Terrain",
+            "position": {
+                "x": 56.0,
+                "y": 0.0,
+                "z": -50.00001525878906
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Terrain 8",
+            "realm": "Japanese",
+            "kind": "Terrain",
+            "position": {
+                "x": 39.000003814697266,
+                "y": 0.0,
+                "z": -5.1300048828125
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Bamboo 4",
+            "realm": "Japanese",
+            "kind": "Bamboo",
+            "position": {
+                "x": 24.000001907348633,
+                "y": 0.0,
+                "z": -18.70000648498535
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Bamboo 5",
+            "realm": "Japanese",
+            "kind": "Bamboo",
+            "position": {
+                "x": 30.500003814697266,
+                "y": 0.0,
+                "z": -6.200004577636719
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Pine 3",
+            "realm": "Japanese",
+            "kind": "Pine",
+            "position": {
+                "x": 35.099998474121094,
+                "y": 0.0,
+                "z": -23.5000057220459
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Grove 3",
+            "realm": "Japanese",
+            "kind": "Grove",
+            "position": {
+                "x": 45.099998474121094,
+                "y": 0.0,
+                "z": -23.0000057220459
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Grove 4",
+            "realm": "Japanese",
+            "kind": "Grove",
+            "position": {
+                "x": 55.00000762939453,
+                "y": 0.0,
+                "z": -12.000007629394531
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Bamboo 6",
+            "realm": "Japanese",
+            "kind": "Bamboo",
+            "position": {
+                "x": 53.60000228881836,
+                "y": 0.0,
+                "z": -38.5000114440918
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Grove 5",
+            "realm": "Japanese",
+            "kind": "Grove",
+            "position": {
+                "x": 55.40000534057617,
+                "y": 0.0,
+                "z": -46.0000114440918
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 10",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 25.100004196166992,
+                "y": 0.0,
+                "z": -3.870004653930664
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 11",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 34.8900032043457,
+                "y": 0.0,
+                "z": -6.160003662109375
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 12",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 43.10000228881836,
+                "y": 0.0,
+                "z": -6.1300048828125
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 13",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 39.04700469970703,
+                "y": 0.0,
+                "z": -3.960002899169922
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 14",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 54.360008239746094,
+                "y": 0.0,
+                "z": -9.800010681152344
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 15",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 54.52000427246094,
+                "y": 0.0,
+                "z": -17.300006866455078
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 16",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 54.070003509521484,
+                "y": 0.0,
+                "z": -31.20001220703125
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 17",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 27.07000160217285,
+                "y": 0.0,
+                "z": -17.900005340576172
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Japanese Verge 18",
+            "realm": "Japanese",
+            "kind": "Verge",
+            "position": {
+                "x": 44.08000183105469,
+                "y": 0.0,
+                "z": -17.100006103515625
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Gate",
+            "realm": "Inca",
+            "kind": "Gate",
+            "position": {
+                "x": 9.999998092651367,
+                "y": 0.0,
+                "z": -20.0
+            },
+            "walkable": {
+                "x": 9.999998092651367,
+                "y": 0.1544387936592102,
+                "z": -20.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Inca Gate 2",
+            "realm": "Inca",
+            "kind": "Gate",
+            "position": {
+                "x": -10.000001907348633,
+                "y": 0.0,
+                "z": -20.0
+            },
+            "walkable": {
+                "x": -10.000001907348633,
+                "y": 0.1544387936592102,
+                "z": -20.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Inca Altar",
+            "realm": "Inca",
+            "kind": "Altar",
+            "position": {
+                "x": -0.0000027101061732537346,
+                "y": 0.10499999672174454,
+                "z": -31.0
+            },
+            "walkable": {
+                "x": -0.0000027101061732537346,
+                "y": 0.3419387936592102,
+                "z": -31.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Inca Sanctuary",
+            "realm": "Inca",
+            "kind": "Sanctuary",
+            "position": {
+                "x": -0.000004283715952624334,
+                "y": 0.10499999672174454,
+                "z": -49.0
+            },
+            "walkable": {
+                "x": -0.000004283715952624334,
+                "y": 0.3252720534801483,
+                "z": -49.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Inca Explorer",
+            "realm": "Inca",
+            "kind": "Explorer",
+            "position": {
+                "x": -0.0000021243733954179334,
+                "y": 0.1080000028014183,
+                "z": -24.299999237060547
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.1544387936592102,
+                "z": -24.299999237060547
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Inca Gold10G",
+            "realm": "Inca",
+            "kind": "Gold10G",
+            "position": {
+                "x": 9.99999713897705,
+                "y": 0.1080000028014183,
+                "z": -32.79999923706055
+            },
+            "walkable": {
+                "x": 9.99999713897705,
+                "y": 0.1739456206560135,
+                "z": -32.79999923706055
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Inca Gold10G 2",
+            "realm": "Inca",
+            "kind": "Gold10G",
+            "position": {
+                "x": -10.850004196166992,
+                "y": 0.1080000028014183,
+                "z": -41.0
+            },
+            "walkable": {
+                "x": -10.850004196166992,
+                "y": 0.1544387936592102,
+                "z": -41.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Inca Terrace",
+            "realm": "Inca",
+            "kind": "Terrace",
+            "position": {
+                "x": 15.99999713897705,
+                "y": 0.0,
+                "z": -36.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Terrace end",
+            "realm": "Inca",
+            "kind": "Terrace end",
+            "position": {
+                "x": 15.99999713897705,
+                "y": 1.5,
+                "z": -32.5
+            },
+            "walkable": {
+                "x": 15.99999713897705,
+                "y": 1.53274405002594,
+                "z": -32.5
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Inca Terrace end 2",
+            "realm": "Inca",
+            "kind": "Terrace end",
+            "position": {
+                "x": 15.99999713897705,
+                "y": 1.5,
+                "z": -39.5
+            },
+            "walkable": {
+                "x": 15.99999713897705,
+                "y": 1.5790181159973145,
+                "z": -39.5
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Inca Ramp",
+            "realm": "Inca",
+            "kind": "Ramp",
+            "position": {
+                "x": 15.999998092651367,
+                "y": 0.0,
+                "z": -27.000001907348633
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Ramp 2",
+            "realm": "Inca",
+            "kind": "Ramp",
+            "position": {
+                "x": 15.999996185302734,
+                "y": 0.0,
+                "z": -45.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Landslide",
+            "realm": "Inca",
+            "kind": "Landslide",
+            "position": {
+                "x": 15.99999713897705,
+                "y": 1.5199999809265137,
+                "z": -36.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": false,
+            "objective": false
+        },
+        {
+            "key": "Inca Terrace 2",
+            "realm": "Inca",
+            "kind": "Terrace",
+            "position": {
+                "x": -16.000003814697266,
+                "y": 0.0,
+                "z": -36.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Terrace end 3",
+            "realm": "Inca",
+            "kind": "Terrace end",
+            "position": {
+                "x": -16.000003814697266,
+                "y": 1.5,
+                "z": -32.5
+            },
+            "walkable": {
+                "x": -16.0,
+                "y": 1.53274405002594,
+                "z": -32.5
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Inca Terrace end 4",
+            "realm": "Inca",
+            "kind": "Terrace end",
+            "position": {
+                "x": -16.000003814697266,
+                "y": 1.5,
+                "z": -39.5
+            },
+            "walkable": {
+                "x": -16.0,
+                "y": 1.5790181159973145,
+                "z": -39.5
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Inca Ramp 3",
+            "realm": "Inca",
+            "kind": "Ramp",
+            "position": {
+                "x": -16.000001907348633,
+                "y": 0.0,
+                "z": -26.999998092651367
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Ramp 4",
+            "realm": "Inca",
+            "kind": "Ramp",
+            "position": {
+                "x": -16.000003814697266,
+                "y": 0.0,
+                "z": -45.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Landslide 2",
+            "realm": "Inca",
+            "kind": "Landslide",
+            "position": {
+                "x": -16.000003814697266,
+                "y": 1.5199999809265137,
+                "z": -36.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": false,
+            "objective": false
+        },
+        {
+            "key": "Inca Terrain",
+            "realm": "Inca",
+            "kind": "Terrain",
+            "position": {
+                "x": 22.999998092651367,
+                "y": 0.0,
+                "z": -30.000001907348633
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Terrain 2",
+            "realm": "Inca",
+            "kind": "Terrain",
+            "position": {
+                "x": 24.999996185302734,
+                "y": 0.0,
+                "z": -39.40000534057617
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Terrain 3",
+            "realm": "Inca",
+            "kind": "Terrain",
+            "position": {
+                "x": 40.999996185302734,
+                "y": 0.0,
+                "z": -47.000003814697266
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Ruin",
+            "realm": "Inca",
+            "kind": "Ruin",
+            "position": {
+                "x": 27.9999942779541,
+                "y": 0.0,
+                "z": -56.000003814697266
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Ruin 2",
+            "realm": "Inca",
+            "kind": "Ruin",
+            "position": {
+                "x": 49.999996185302734,
+                "y": 0.0,
+                "z": -56.000003814697266
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Terrain 4",
+            "realm": "Inca",
+            "kind": "Terrain",
+            "position": {
+                "x": 5.1299967765808105,
+                "y": 0.0,
+                "z": -39.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca StoneWall",
+            "realm": "Inca",
+            "kind": "StoneWall",
+            "position": {
+                "x": 18.69999885559082,
+                "y": 0.0,
+                "z": -24.000001907348633
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca StoneWall 2",
+            "realm": "Inca",
+            "kind": "StoneWall",
+            "position": {
+                "x": 6.1999969482421875,
+                "y": 0.0,
+                "z": -30.5
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Grove",
+            "realm": "Inca",
+            "kind": "Grove",
+            "position": {
+                "x": 23.499996185302734,
+                "y": 0.0,
+                "z": -35.10000228881836
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca StoneWall 3",
+            "realm": "Inca",
+            "kind": "StoneWall",
+            "position": {
+                "x": 22.999996185302734,
+                "y": 0.0,
+                "z": -45.10000228881836
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Grove 2",
+            "realm": "Inca",
+            "kind": "Grove",
+            "position": {
+                "x": 11.999995231628418,
+                "y": 0.0,
+                "z": -55.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Grove 3",
+            "realm": "Inca",
+            "kind": "Grove",
+            "position": {
+                "x": 38.499996185302734,
+                "y": 0.0,
+                "z": -53.60000228881836
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Grove 4",
+            "realm": "Inca",
+            "kind": "Grove",
+            "position": {
+                "x": 45.999996185302734,
+                "y": 0.0,
+                "z": -55.40000534057617
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": 3.86999773979187,
+                "y": 0.0,
+                "z": -25.100000381469727
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 2",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": 6.15999698638916,
+                "y": 0.0,
+                "z": -34.88999938964844
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 3",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": 6.129996299743652,
+                "y": 0.0,
+                "z": -43.099998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 4",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": 3.9599967002868652,
+                "y": 0.0,
+                "z": -39.047000885009766
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 5",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": 9.799995422363281,
+                "y": 0.0,
+                "z": -54.36000061035156
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 6",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": 17.29999542236328,
+                "y": 0.0,
+                "z": -54.52000045776367
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 7",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": 31.199996948242188,
+                "y": 0.0,
+                "z": -54.070003509521484
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Terrain 5",
+            "realm": "Inca",
+            "kind": "Terrain",
+            "position": {
+                "x": -23.000001907348633,
+                "y": 0.0,
+                "z": -29.999998092651367
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Terrain 6",
+            "realm": "Inca",
+            "kind": "Terrain",
+            "position": {
+                "x": -25.000003814697266,
+                "y": 0.0,
+                "z": -39.39999771118164
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Ruin 3",
+            "realm": "Inca",
+            "kind": "Ruin",
+            "position": {
+                "x": -41.000003814697266,
+                "y": 0.0,
+                "z": -46.999996185302734
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Ruin 4",
+            "realm": "Inca",
+            "kind": "Ruin",
+            "position": {
+                "x": -28.0000057220459,
+                "y": 0.0,
+                "z": -55.999996185302734
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Terrain 7",
+            "realm": "Inca",
+            "kind": "Terrain",
+            "position": {
+                "x": -50.000003814697266,
+                "y": 0.0,
+                "z": -55.999996185302734
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Terrain 8",
+            "realm": "Inca",
+            "kind": "Terrain",
+            "position": {
+                "x": -5.130003452301025,
+                "y": 0.0,
+                "z": -39.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca StoneWall 4",
+            "realm": "Inca",
+            "kind": "StoneWall",
+            "position": {
+                "x": -18.700002670288086,
+                "y": 0.0,
+                "z": -23.999998092651367
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca StoneWall 5",
+            "realm": "Inca",
+            "kind": "StoneWall",
+            "position": {
+                "x": -6.200002670288086,
+                "y": 0.0,
+                "z": -30.5
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Grove 5",
+            "realm": "Inca",
+            "kind": "Grove",
+            "position": {
+                "x": -23.500003814697266,
+                "y": 0.0,
+                "z": -35.09999465942383
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Grove 6",
+            "realm": "Inca",
+            "kind": "Grove",
+            "position": {
+                "x": -23.000003814697266,
+                "y": 0.0,
+                "z": -45.09999465942383
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Grove 7",
+            "realm": "Inca",
+            "kind": "Grove",
+            "position": {
+                "x": -12.000004768371582,
+                "y": 0.0,
+                "z": -55.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca StoneWall 6",
+            "realm": "Inca",
+            "kind": "StoneWall",
+            "position": {
+                "x": -38.500003814697266,
+                "y": 0.0,
+                "z": -53.59999465942383
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Grove 8",
+            "realm": "Inca",
+            "kind": "Grove",
+            "position": {
+                "x": -46.000003814697266,
+                "y": 0.0,
+                "z": -55.39999771118164
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 8",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": -3.870002031326294,
+                "y": 0.0,
+                "z": -25.100000381469727
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 9",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": -6.160002708435059,
+                "y": 0.0,
+                "z": -34.88999938964844
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 10",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": -6.130003929138184,
+                "y": 0.0,
+                "z": -43.099998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 11",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": -3.96000337600708,
+                "y": 0.0,
+                "z": -39.047000885009766
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 12",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": -9.800004959106445,
+                "y": 0.0,
+                "z": -54.36000061035156
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 13",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": -17.300003051757813,
+                "y": 0.0,
+                "z": -54.52000045776367
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Inca Verge 14",
+            "realm": "Inca",
+            "kind": "Verge",
+            "position": {
+                "x": -31.20000457763672,
+                "y": 0.0,
+                "z": -54.06999588012695
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Gate",
+            "realm": "Egyptian",
+            "kind": "Gate",
+            "position": {
+                "x": -20.0,
+                "y": 0.0,
+                "z": -10.00000286102295
+            },
+            "walkable": {
+                "x": -20.0,
+                "y": 0.1544387936592102,
+                "z": -10.00000286102295
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Egyptian Gate 2",
+            "realm": "Egyptian",
+            "kind": "Gate",
+            "position": {
+                "x": -20.000003814697266,
+                "y": 0.0,
+                "z": 9.999998092651367
+            },
+            "walkable": {
+                "x": -20.000003814697266,
+                "y": 0.1544387936592102,
+                "z": 9.999998092651367
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Egyptian Altar",
+            "realm": "Egyptian",
+            "kind": "Altar",
+            "position": {
+                "x": -31.000003814697266,
+                "y": 0.10499999672174454,
+                "z": -0.000003814697265625
+            },
+            "walkable": {
+                "x": -31.000003814697266,
+                "y": 0.3419387936592102,
+                "z": -0.000003814697265625
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Egyptian Sanctuary",
+            "realm": "Egyptian",
+            "kind": "Sanctuary",
+            "position": {
+                "x": -49.00000762939453,
+                "y": 0.10499999672174454,
+                "z": -0.00000762939453125
+            },
+            "walkable": {
+                "x": -49.00000762939453,
+                "y": 0.3252718448638916,
+                "z": -0.00000762939453125
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Egyptian Explorer",
+            "realm": "Egyptian",
+            "kind": "Explorer",
+            "position": {
+                "x": -24.300003051757813,
+                "y": 0.1080000028014183,
+                "z": -0.000003814697265625
+            },
+            "walkable": {
+                "x": -24.300003051757813,
+                "y": 0.1886521875858307,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Egyptian Gold10G",
+            "realm": "Egyptian",
+            "kind": "Gold10G",
+            "position": {
+                "x": -32.80000305175781,
+                "y": 0.1080000028014183,
+                "z": -10.000003814697266
+            },
+            "walkable": {
+                "x": -32.80000305175781,
+                "y": 0.16572155058383942,
+                "z": -10.000003814697266
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Egyptian Gold10G 2",
+            "realm": "Egyptian",
+            "kind": "Gold10G",
+            "position": {
+                "x": -41.000003814697266,
+                "y": 0.1080000028014183,
+                "z": 10.849998474121094
+            },
+            "walkable": {
+                "x": -41.000003814697266,
+                "y": 0.19421982765197754,
+                "z": 10.849998474121094
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Egyptian Sandstorm",
+            "realm": "Egyptian",
+            "kind": "Sandstorm",
+            "position": {
+                "x": -35.0,
+                "y": 0.0,
+                "z": -16.0000057220459
+            },
+            "walkable": {
+                "x": -35.0,
+                "y": 0.042329415678977966,
+                "z": -16.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Egyptian Sandstorm 2",
+            "realm": "Egyptian",
+            "kind": "Sandstorm",
+            "position": {
+                "x": -43.0,
+                "y": 0.0,
+                "z": -32.00000762939453
+            },
+            "walkable": {
+                "x": -43.0,
+                "y": 0.07493685930967331,
+                "z": -32.00000762939453
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Egyptian Sandstorm 3",
+            "realm": "Egyptian",
+            "kind": "Sandstorm",
+            "position": {
+                "x": -35.00000762939453,
+                "y": 0.0,
+                "z": 15.999996185302734
+            },
+            "walkable": {
+                "x": -35.00000762939453,
+                "y": 0.04232944920659065,
+                "z": 15.999996185302734
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Egyptian Sandstorm 4",
+            "realm": "Egyptian",
+            "kind": "Sandstorm",
+            "position": {
+                "x": -43.00000762939453,
+                "y": 0.0,
+                "z": 31.999996185302734
+            },
+            "walkable": {
+                "x": -43.00000762939453,
+                "y": 0.07493691146373749,
+                "z": 32.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Egyptian Terrain",
+            "realm": "Egyptian",
+            "kind": "Terrain",
+            "position": {
+                "x": -30.000001907348633,
+                "y": 0.0,
+                "z": -23.0000057220459
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Terrain 2",
+            "realm": "Egyptian",
+            "kind": "Terrain",
+            "position": {
+                "x": -39.400001525878906,
+                "y": 0.0,
+                "z": -25.00000762939453
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Terrain 3",
+            "realm": "Egyptian",
+            "kind": "Terrain",
+            "position": {
+                "x": -47.0,
+                "y": 0.0,
+                "z": -41.00000762939453
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Ruin",
+            "realm": "Egyptian",
+            "kind": "Ruin",
+            "position": {
+                "x": -56.000003814697266,
+                "y": 0.0,
+                "z": -28.000011444091797
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Ruin 2",
+            "realm": "Egyptian",
+            "kind": "Ruin",
+            "position": {
+                "x": -56.0,
+                "y": 0.0,
+                "z": -50.00001525878906
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Terrain 4",
+            "realm": "Egyptian",
+            "kind": "Terrain",
+            "position": {
+                "x": -39.000003814697266,
+                "y": 0.0,
+                "z": -5.1300048828125
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Obelisk",
+            "realm": "Egyptian",
+            "kind": "Obelisk",
+            "position": {
+                "x": -24.000001907348633,
+                "y": 0.0,
+                "z": -18.70000648498535
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Grove",
+            "realm": "Egyptian",
+            "kind": "Grove",
+            "position": {
+                "x": -30.500003814697266,
+                "y": 0.0,
+                "z": -6.200004577636719
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Grove 2",
+            "realm": "Egyptian",
+            "kind": "Grove",
+            "position": {
+                "x": -35.099998474121094,
+                "y": 0.0,
+                "z": -23.5000057220459
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Obelisk 2",
+            "realm": "Egyptian",
+            "kind": "Obelisk",
+            "position": {
+                "x": -45.099998474121094,
+                "y": 0.0,
+                "z": -23.0000057220459
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Grove 3",
+            "realm": "Egyptian",
+            "kind": "Grove",
+            "position": {
+                "x": -55.00000762939453,
+                "y": 0.0,
+                "z": -12.000007629394531
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Grove 4",
+            "realm": "Egyptian",
+            "kind": "Grove",
+            "position": {
+                "x": -53.60000228881836,
+                "y": 0.0,
+                "z": -38.5000114440918
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Grove 5",
+            "realm": "Egyptian",
+            "kind": "Grove",
+            "position": {
+                "x": -55.40000534057617,
+                "y": 0.0,
+                "z": -46.0000114440918
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -25.100004196166992,
+                "y": 0.0,
+                "z": -3.870004653930664
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 2",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -34.8900032043457,
+                "y": 0.0,
+                "z": -6.160003662109375
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 3",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -43.10000228881836,
+                "y": 0.0,
+                "z": -6.1300048828125
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 4",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -39.04700469970703,
+                "y": 0.0,
+                "z": -3.960002899169922
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 5",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -54.360008239746094,
+                "y": 0.0,
+                "z": -9.800010681152344
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 6",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -54.52000427246094,
+                "y": 0.0,
+                "z": -17.300006866455078
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 7",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -54.070003509521484,
+                "y": 0.0,
+                "z": -31.20001220703125
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 8",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -27.07000160217285,
+                "y": 0.0,
+                "z": -17.900005340576172
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 9",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -44.08000183105469,
+                "y": 0.0,
+                "z": -17.100006103515625
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Terrain 5",
+            "realm": "Egyptian",
+            "kind": "Terrain",
+            "position": {
+                "x": -30.0000057220459,
+                "y": 0.0,
+                "z": 22.999996185302734
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Terrain 6",
+            "realm": "Egyptian",
+            "kind": "Terrain",
+            "position": {
+                "x": -39.40000915527344,
+                "y": 0.0,
+                "z": 25.000003814697266
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Ruin 3",
+            "realm": "Egyptian",
+            "kind": "Ruin",
+            "position": {
+                "x": -47.00000762939453,
+                "y": 0.0,
+                "z": 40.999996185302734
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Ruin 4",
+            "realm": "Egyptian",
+            "kind": "Ruin",
+            "position": {
+                "x": -56.0000114440918,
+                "y": 0.0,
+                "z": 27.99999237060547
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Terrain 7",
+            "realm": "Egyptian",
+            "kind": "Terrain",
+            "position": {
+                "x": -56.00001525878906,
+                "y": 0.0,
+                "z": 50.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Terrain 8",
+            "realm": "Egyptian",
+            "kind": "Terrain",
+            "position": {
+                "x": -39.000003814697266,
+                "y": 0.0,
+                "z": 5.129997253417969
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Obelisk 3",
+            "realm": "Egyptian",
+            "kind": "Obelisk",
+            "position": {
+                "x": -24.0000057220459,
+                "y": 0.0,
+                "z": 18.700000762939453
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Grove 6",
+            "realm": "Egyptian",
+            "kind": "Grove",
+            "position": {
+                "x": -30.500003814697266,
+                "y": 0.0,
+                "z": 6.1999969482421875
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Grove 7",
+            "realm": "Egyptian",
+            "kind": "Grove",
+            "position": {
+                "x": -35.100006103515625,
+                "y": 0.0,
+                "z": 23.499996185302734
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Grove 8",
+            "realm": "Egyptian",
+            "kind": "Grove",
+            "position": {
+                "x": -45.100006103515625,
+                "y": 0.0,
+                "z": 22.999996185302734
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Grove 9",
+            "realm": "Egyptian",
+            "kind": "Grove",
+            "position": {
+                "x": -55.00000762939453,
+                "y": 0.0,
+                "z": 11.999992370605469
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Obelisk 4",
+            "realm": "Egyptian",
+            "kind": "Obelisk",
+            "position": {
+                "x": -53.60000991821289,
+                "y": 0.0,
+                "z": 38.5
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Grove 10",
+            "realm": "Egyptian",
+            "kind": "Grove",
+            "position": {
+                "x": -55.4000129699707,
+                "y": 0.0,
+                "z": 46.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 10",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -25.100004196166992,
+                "y": 0.0,
+                "z": 3.869997024536133
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 11",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -34.8900032043457,
+                "y": 0.0,
+                "z": 6.159996032714844
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 12",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -43.10000228881836,
+                "y": 0.0,
+                "z": 6.129997253417969
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 13",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -39.04700469970703,
+                "y": 0.0,
+                "z": 3.9599952697753906
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 14",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -54.360008239746094,
+                "y": 0.0,
+                "z": 9.799995422363281
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 15",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -54.52001190185547,
+                "y": 0.0,
+                "z": 17.299991607666016
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 16",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -54.070011138916016,
+                "y": 0.0,
+                "z": 31.199996948242188
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 17",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -27.070005416870117,
+                "y": 0.0,
+                "z": 17.89999771118164
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Egyptian Verge 18",
+            "realm": "Egyptian",
+            "kind": "Verge",
+            "position": {
+                "x": -44.08000946044922,
+                "y": 0.0,
+                "z": 17.099998474121094
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse Sanctuary",
+            "realm": "Eclipse",
+            "kind": "Sanctuary",
+            "position": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.2794387936592102,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Eclipse Relic",
+            "realm": "Eclipse",
+            "kind": "Relic",
+            "position": {
+                "x": 0.0,
+                "y": 0.23199999332427979,
+                "z": 0.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.2794387936592102,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Eclipse Guardian",
+            "realm": "Eclipse",
+            "kind": "Guardian",
+            "position": {
+                "x": -12.300000190734863,
+                "y": 0.0,
+                "z": -4.099999904632568
+            },
+            "walkable": {
+                "x": -12.300000190734863,
+                "y": 0.0919387936592102,
+                "z": -4.099999904632568
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Eclipse LostRelic",
+            "realm": "Eclipse",
+            "kind": "LostRelic",
+            "position": {
+                "x": 12.300000190734863,
+                "y": 0.0,
+                "z": 4.099999904632568
+            },
+            "walkable": {
+                "x": 12.300000190734863,
+                "y": 0.0919387936592102,
+                "z": 4.099999904632568
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Eclipse DroppedGold",
+            "realm": "Eclipse",
+            "kind": "DroppedGold",
+            "position": {
+                "x": 13.0,
+                "y": 0.0,
+                "z": -5.5
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": false,
+            "objective": false
+        },
+        {
+            "key": "Eclipse Spire",
+            "realm": "Eclipse",
+            "kind": "Spire",
+            "position": {
+                "x": 10.0,
+                "y": 0.125,
+                "z": 10.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse Spire 2",
+            "realm": "Eclipse",
+            "kind": "Spire",
+            "position": {
+                "x": 16.899999618530273,
+                "y": 0.0,
+                "z": 16.899999618530273
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse StartingCache",
+            "realm": "Eclipse",
+            "kind": "StartingCache",
+            "position": {
+                "x": 0.0,
+                "y": 0.1080000028014183,
+                "z": 12.0
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.18881376087665558,
+                "z": 12.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Eclipse Seat",
+            "realm": "Eclipse",
+            "kind": "Seat",
+            "position": {
+                "x": 0.0,
+                "y": 0.16099999845027924,
+                "z": 5.980000019073486
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse Spawn Greek",
+            "realm": "Eclipse",
+            "kind": "Spawn Greek",
+            "position": {
+                "x": 0.0,
+                "y": 0.3269999921321869,
+                "z": 5.980000019073486
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.3936401605606079,
+                "z": 5.979999542236328
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Eclipse Spire 3",
+            "realm": "Eclipse",
+            "kind": "Spire",
+            "position": {
+                "x": 10.0,
+                "y": 0.125,
+                "z": -10.000001907348633
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse Spire 4",
+            "realm": "Eclipse",
+            "kind": "Spire",
+            "position": {
+                "x": 16.899999618530273,
+                "y": 0.0,
+                "z": -16.90000343322754
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse StartingCache 2",
+            "realm": "Eclipse",
+            "kind": "StartingCache",
+            "position": {
+                "x": 12.000001907348633,
+                "y": 0.1080000028014183,
+                "z": -0.0000019073486328125
+            },
+            "walkable": {
+                "x": 12.000001907348633,
+                "y": 0.18881332874298096,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Eclipse Seat 2",
+            "realm": "Eclipse",
+            "kind": "Seat",
+            "position": {
+                "x": 5.9800004959106445,
+                "y": 0.16099999845027924,
+                "z": -4.76837158203125e-7
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse Spawn Japanese",
+            "realm": "Eclipse",
+            "kind": "Spawn Japanese",
+            "position": {
+                "x": 5.9800004959106445,
+                "y": 0.3269999921321869,
+                "z": -4.76837158203125e-7
+            },
+            "walkable": {
+                "x": 5.9800004959106445,
+                "y": 0.39364007115364075,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Eclipse Spire 5",
+            "realm": "Eclipse",
+            "kind": "Spire",
+            "position": {
+                "x": -10.000000953674316,
+                "y": 0.125,
+                "z": -9.999999046325684
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse Spire 6",
+            "realm": "Eclipse",
+            "kind": "Spire",
+            "position": {
+                "x": -16.900001525878906,
+                "y": 0.0,
+                "z": -16.89999771118164
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse StartingCache 3",
+            "realm": "Eclipse",
+            "kind": "StartingCache",
+            "position": {
+                "x": -0.0000010490732620382914,
+                "y": 0.1080000028014183,
+                "z": -12.0
+            },
+            "walkable": {
+                "x": -0.0000010490732620382914,
+                "y": 0.18881377577781677,
+                "z": -12.0
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Eclipse Seat 3",
+            "realm": "Eclipse",
+            "kind": "Seat",
+            "position": {
+                "x": -5.227881842984061e-7,
+                "y": 0.16099999845027924,
+                "z": -5.980000019073486
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse Spawn Inca",
+            "realm": "Eclipse",
+            "kind": "Spawn Inca",
+            "position": {
+                "x": -5.227881842984061e-7,
+                "y": 0.3269999921321869,
+                "z": -5.980000019073486
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.3936401605606079,
+                "z": -5.979999542236328
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Eclipse Spire 7",
+            "realm": "Eclipse",
+            "kind": "Spire",
+            "position": {
+                "x": -10.000001907348633,
+                "y": 0.125,
+                "z": 9.999999046325684
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse Spire 8",
+            "realm": "Eclipse",
+            "kind": "Spire",
+            "position": {
+                "x": -16.90000343322754,
+                "y": 0.0,
+                "z": 16.900001525878906
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse StartingCache 4",
+            "realm": "Eclipse",
+            "kind": "StartingCache",
+            "position": {
+                "x": -12.000001907348633,
+                "y": 0.1080000028014183,
+                "z": -0.0000019073486328125
+            },
+            "walkable": {
+                "x": -12.000001907348633,
+                "y": 0.18881376087665558,
+                "z": -0.0000019073486328125
+            },
+            "active": true,
+            "objective": true
+        },
+        {
+            "key": "Eclipse Seat 4",
+            "realm": "Eclipse",
+            "kind": "Seat",
+            "position": {
+                "x": -5.9800004959106445,
+                "y": 0.16099999845027924,
+                "z": -4.76837158203125e-7
+            },
+            "walkable": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "active": true,
+            "objective": false
+        },
+        {
+            "key": "Eclipse Spawn Egyptian",
+            "realm": "Eclipse",
+            "kind": "Spawn Egyptian",
+            "position": {
+                "x": -5.9800004959106445,
+                "y": 0.3269999921321869,
+                "z": -4.76837158203125e-7
+            },
+            "walkable": {
+                "x": -5.9800004959106445,
+                "y": 0.3936401903629303,
+                "z": -4.76837158203125e-7
+            },
+            "active": true,
+            "objective": true
+        }
+    ],
+    "paths": [
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Greek Gate",
+            "length": 17.222591400146484,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Greek Gate 2",
+            "length": 17.222591400146484,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Greek Altar",
+            "length": 27.496360778808594,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Greek Sanctuary",
+            "length": 44.971885681152344,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Greek Explorer",
+            "length": 22.416378021240234,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Greek Gold10G",
+            "length": 29.22385025024414,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Greek Gold10G 2",
+            "length": 37.464454650878906,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Greek Lightning",
+            "length": 33.16608428955078,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Greek Lightning 2",
+            "length": 52.118404388427734,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Greek Lightning 3",
+            "length": 33.16608428955078,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Greek Lightning 4",
+            "length": 52.118404388427734,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Japanese Gate",
+            "length": 20.402503967285156,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Japanese Gate 2",
+            "length": 25.613555908203125,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Japanese Altar",
+            "length": 32.42692947387695,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Japanese Sanctuary",
+            "length": 51.08589553833008,
+            "corners": 8,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Japanese Explorer",
+            "length": 27.351478576660156,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Japanese Gold10G",
+            "length": 33.046207427978516,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Japanese Gold10G 2",
+            "length": 45.802955627441406,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Japanese Fog",
+            "length": 36.46570587158203,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Japanese Fog 2",
+            "length": 57.25140380859375,
+            "corners": 11,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Japanese Fog 3",
+            "length": 41.88718032836914,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Japanese Fog 4",
+            "length": 61.99431610107422,
+            "corners": 10,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Inca Gate",
+            "length": 28.298908233642578,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Inca Gate 2",
+            "length": 28.29891014099121,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Inca Altar",
+            "length": 39.076568603515625,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Inca Sanctuary",
+            "length": 56.2041130065918,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Inca Explorer",
+            "length": 34.00328063964844,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Inca Gold10G",
+            "length": 40.13248825073242,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Inca Gold10G 2",
+            "length": 48.26567077636719,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Inca Terrace end",
+            "length": 42.17214584350586,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Inca Terrace end 2",
+            "length": 48.64168930053711,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Inca Terrace end 3",
+            "length": 42.172149658203125,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Inca Terrace end 4",
+            "length": 48.66384506225586,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Egyptian Gate",
+            "length": 25.613555908203125,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Egyptian Gate 2",
+            "length": 20.402503967285156,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Egyptian Altar",
+            "length": 32.42692947387695,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Egyptian Sanctuary",
+            "length": 49.902462005615234,
+            "corners": 8,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Egyptian Explorer",
+            "length": 27.35155487060547,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Egyptian Gold10G",
+            "length": 37.56221008300781,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Egyptian Gold10G 2",
+            "length": 41.295108795166016,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Egyptian Sandstorm",
+            "length": 41.504581451416016,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Egyptian Sandstorm 2",
+            "length": 61.201114654541016,
+            "corners": 9,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Egyptian Sandstorm 3",
+            "length": 36.46570587158203,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Egyptian Sandstorm 4",
+            "length": 56.7064208984375,
+            "corners": 9,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Eclipse Sanctuary",
+            "length": 5.981090068817139,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Eclipse Relic",
+            "length": 5.981090068817139,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Eclipse Guardian",
+            "length": 15.913885116577148,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Eclipse LostRelic",
+            "length": 12.582718849182129,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Eclipse StartingCache",
+            "length": 6.023483753204346,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Eclipse StartingCache 2",
+            "length": 13.79617691040039,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Eclipse Spawn Japanese",
+            "length": 8.45699691772461,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Eclipse StartingCache 3",
+            "length": 17.98116683959961,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Eclipse Spawn Inca",
+            "length": 11.959999084472656,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Eclipse StartingCache 4",
+            "length": 13.79617691040039,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Greek",
+            "target": "Eclipse Spawn Egyptian",
+            "length": 8.456997871398926,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Greek Gate",
+            "length": 25.613555908203125,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Greek Gate 2",
+            "length": 20.402502059936523,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Greek Altar",
+            "length": 32.481544494628906,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Greek Sanctuary",
+            "length": 49.623104095458984,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Greek Explorer",
+            "length": 27.448108673095703,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Greek Gold10G",
+            "length": 37.562347412109375,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Greek Gold10G 2",
+            "length": 41.29510498046875,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Greek Lightning",
+            "length": 41.504581451416016,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Greek Lightning 2",
+            "length": 60.45767593383789,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Greek Lightning 3",
+            "length": 36.4656982421875,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Greek Lightning 4",
+            "length": 55.11701202392578,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Japanese Gate",
+            "length": 17.222591400146484,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Japanese Gate 2",
+            "length": 17.222591400146484,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Japanese Altar",
+            "length": 27.49636459350586,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Japanese Sanctuary",
+            "length": 45.04117202758789,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Japanese Explorer",
+            "length": 22.420915603637695,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Japanese Gold10G",
+            "length": 29.22371482849121,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Japanese Gold10G 2",
+            "length": 37.464454650878906,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Japanese Fog",
+            "length": 33.16608810424805,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Japanese Fog 2",
+            "length": 53.61492919921875,
+            "corners": 9,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Japanese Fog 3",
+            "length": 33.547908782958984,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Japanese Fog 4",
+            "length": 53.61493682861328,
+            "corners": 9,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Inca Gate",
+            "length": 20.40250015258789,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Inca Gate 2",
+            "length": 25.613555908203125,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Inca Altar",
+            "length": 32.4550666809082,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Inca Sanctuary",
+            "length": 49.95825958251953,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Inca Explorer",
+            "length": 27.29261589050293,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Inca Gold10G",
+            "length": 33.427223205566406,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Inca Gold10G 2",
+            "length": 44.99352264404297,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Inca Terrace end",
+            "length": 34.14566421508789,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Inca Terrace end 2",
+            "length": 40.80976104736328,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Inca Terrace end 3",
+            "length": 39.37508010864258,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Inca Terrace end 4",
+            "length": 45.832210540771484,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Egyptian Gate",
+            "length": 27.839139938354492,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Egyptian Gate 2",
+            "length": 27.839141845703125,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Egyptian Altar",
+            "length": 38.99473190307617,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Egyptian Sanctuary",
+            "length": 56.47026443481445,
+            "corners": 8,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Egyptian Explorer",
+            "length": 33.91935729980469,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Egyptian Gold10G",
+            "length": 40.43567657470703,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Egyptian Gold10G 2",
+            "length": 48.676422119140625,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Egyptian Sandstorm",
+            "length": 43.99413299560547,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Egyptian Sandstorm 2",
+            "length": 65.07295989990234,
+            "corners": 9,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Egyptian Sandstorm 3",
+            "length": 43.994140625,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Egyptian Sandstorm 4",
+            "length": 65.07295227050781,
+            "corners": 9,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Eclipse Sanctuary",
+            "length": 5.981091022491455,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Eclipse Relic",
+            "length": 5.981091022491455,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Eclipse Guardian",
+            "length": 18.804166793823242,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Eclipse LostRelic",
+            "length": 7.539457321166992,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Eclipse StartingCache",
+            "length": 13.796175003051758,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Eclipse Spawn Greek",
+            "length": 8.45699691772461,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Eclipse StartingCache 2",
+            "length": 6.02348518371582,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Eclipse StartingCache 3",
+            "length": 13.796175003051758,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Eclipse Spawn Inca",
+            "length": 8.45699691772461,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Eclipse StartingCache 4",
+            "length": 17.981168746948242,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Japanese",
+            "target": "Eclipse Spawn Egyptian",
+            "length": 11.960000991821289,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Greek Gate",
+            "length": 28.29891014099121,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Greek Gate 2",
+            "length": 28.29891014099121,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Greek Altar",
+            "length": 39.087257385253906,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Greek Sanctuary",
+            "length": 56.228816986083984,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Greek Explorer",
+            "length": 34.0538215637207,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Greek Gold10G",
+            "length": 40.435813903808594,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Greek Gold10G 2",
+            "length": 48.67641830444336,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Greek Lightning",
+            "length": 44.37358093261719,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Greek Lightning 2",
+            "length": 63.19276809692383,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Greek Lightning 3",
+            "length": 44.37358093261719,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Greek Lightning 4",
+            "length": 63.19276809692383,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Japanese Gate",
+            "length": 25.613555908203125,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Japanese Gate 2",
+            "length": 20.402502059936523,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Japanese Altar",
+            "length": 32.51642990112305,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Japanese Sanctuary",
+            "length": 49.9188346862793,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Japanese Explorer",
+            "length": 27.453073501586914,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Japanese Gold10G",
+            "length": 37.56221389770508,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Japanese Gold10G 2",
+            "length": 41.29511260986328,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Japanese Fog",
+            "length": 41.50458526611328,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Japanese Fog 2",
+            "length": 61.99430847167969,
+            "corners": 10,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Japanese Fog 3",
+            "length": 36.63513946533203,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Japanese Fog 4",
+            "length": 57.25141143798828,
+            "corners": 11,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Inca Gate",
+            "length": 17.22258949279785,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Inca Gate 2",
+            "length": 17.222591400146484,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Inca Altar",
+            "length": 27.53386116027832,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Inca Sanctuary",
+            "length": 45.037052154541016,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Inca Explorer",
+            "length": 22.371410369873047,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Inca Gold10G",
+            "length": 28.64767837524414,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Inca Gold10G 2",
+            "length": 36.78755187988281,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Inca Terrace end",
+            "length": 31.036582946777344,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Inca Terrace end 2",
+            "length": 37.466285705566406,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Inca Terrace end 3",
+            "length": 31.036582946777344,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Inca Terrace end 4",
+            "length": 37.49371337890625,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Egyptian Gate",
+            "length": 20.402502059936523,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Egyptian Gate 2",
+            "length": 25.613555908203125,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Egyptian Altar",
+            "length": 32.481544494628906,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Egyptian Sanctuary",
+            "length": 50.853294372558594,
+            "corners": 8,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Egyptian Explorer",
+            "length": 27.453155517578125,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Egyptian Gold10G",
+            "length": 33.04621887207031,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Egyptian Gold10G 2",
+            "length": 45.802955627441406,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Egyptian Sandstorm",
+            "length": 36.4656982421875,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Egyptian Sandstorm 2",
+            "length": 56.7064323425293,
+            "corners": 9,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Egyptian Sandstorm 3",
+            "length": 41.50458526611328,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Egyptian Sandstorm 4",
+            "length": 61.20110321044922,
+            "corners": 9,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Eclipse Sanctuary",
+            "length": 5.981090068817139,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Eclipse Relic",
+            "length": 5.981090068817139,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Eclipse Guardian",
+            "length": 12.582718849182129,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Eclipse LostRelic",
+            "length": 15.913885116577148,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Eclipse StartingCache",
+            "length": 17.98116683959961,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Eclipse Spawn Greek",
+            "length": 11.959999084472656,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Eclipse StartingCache 2",
+            "length": 13.79617691040039,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Eclipse Spawn Japanese",
+            "length": 8.45699691772461,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Eclipse StartingCache 3",
+            "length": 6.023483753204346,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Eclipse StartingCache 4",
+            "length": 13.79617691040039,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Inca",
+            "target": "Eclipse Spawn Egyptian",
+            "length": 8.45699691772461,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Greek Gate",
+            "length": 20.402502059936523,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Greek Gate 2",
+            "length": 25.613555908203125,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Greek Altar",
+            "length": 32.42692565917969,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Greek Sanctuary",
+            "length": 49.90245056152344,
+            "corners": 8,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Greek Explorer",
+            "length": 27.346940994262695,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Greek Gold10G",
+            "length": 33.045902252197266,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Greek Gold10G 2",
+            "length": 45.80295181274414,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Greek Lightning",
+            "length": 36.4656982421875,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Greek Lightning 2",
+            "length": 55.11701202392578,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Greek Lightning 3",
+            "length": 41.504581451416016,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Greek Lightning 4",
+            "length": 60.45767593383789,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Japanese Gate",
+            "length": 27.839141845703125,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Japanese Gate 2",
+            "length": 27.839139938354492,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Japanese Altar",
+            "length": 39.12214279174805,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Japanese Sanctuary",
+            "length": 56.5245475769043,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Japanese Explorer",
+            "length": 34.05878448486328,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Japanese Gold10G",
+            "length": 40.19768142700195,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Japanese Gold10G 2",
+            "length": 48.676422119140625,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Japanese Fog",
+            "length": 43.994140625,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Japanese Fog 2",
+            "length": 65.61793518066406,
+            "corners": 11,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Japanese Fog 3",
+            "length": 44.21426010131836,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Japanese Fog 4",
+            "length": 65.6179428100586,
+            "corners": 11,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Inca Gate",
+            "length": 25.61355209350586,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Inca Gate 2",
+            "length": 20.402502059936523,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Inca Altar",
+            "length": 32.466331481933594,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Inca Sanctuary",
+            "length": 49.593875885009766,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Inca Explorer",
+            "length": 27.393043518066406,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Inca Gold10G",
+            "length": 36.845298767089844,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Inca Gold10G 2",
+            "length": 41.56568908691406,
+            "corners": 6,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Inca Terrace end",
+            "length": 39.37508010864258,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Inca Terrace end 2",
+            "length": 45.80478286743164,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Inca Terrace end 3",
+            "length": 34.14566421508789,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Inca Terrace end 4",
+            "length": 40.809967041015625,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Egyptian Gate",
+            "length": 17.222591400146484,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Egyptian Gate 2",
+            "length": 17.222591400146484,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Egyptian Altar",
+            "length": 27.603885650634766,
+            "corners": 4,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Egyptian Sanctuary",
+            "length": 44.97189712524414,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Egyptian Explorer",
+            "length": 22.57549285888672,
+            "corners": 5,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Egyptian Gold10G",
+            "length": 29.223712921142578,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Egyptian Gold10G 2",
+            "length": 37.46445846557617,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Egyptian Sandstorm",
+            "length": 33.16608428955078,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Egyptian Sandstorm 2",
+            "length": 52.861839294433594,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Egyptian Sandstorm 3",
+            "length": 33.16608810424805,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Egyptian Sandstorm 4",
+            "length": 52.8618278503418,
+            "corners": 7,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Eclipse Sanctuary",
+            "length": 5.981091022491455,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Eclipse Relic",
+            "length": 5.981091022491455,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Eclipse Guardian",
+            "length": 7.539457321166992,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Eclipse LostRelic",
+            "length": 18.804166793823242,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Eclipse StartingCache",
+            "length": 13.796175956726074,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Eclipse Spawn Greek",
+            "length": 8.456997871398926,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Eclipse StartingCache 2",
+            "length": 17.981168746948242,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Eclipse Spawn Japanese",
+            "length": 11.960000991821289,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Eclipse StartingCache 3",
+            "length": 13.796175003051758,
+            "corners": 3,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Eclipse Spawn Inca",
+            "length": 8.45699691772461,
+            "corners": 2,
+            "status": "PathComplete"
+        },
+        {
+            "spawn": "Eclipse Spawn Egyptian",
+            "target": "Eclipse StartingCache 4",
+            "length": 6.023484706878662,
+            "corners": 2,
+            "status": "PathComplete"
+        }
+    ]
+}

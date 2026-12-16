@@ -1,6 +1,6 @@
 {
     "champion": "Raijin",
-    "playMode": false,
+    "playMode": true,
     "items": [
         {
             "move": "BasicAttack",

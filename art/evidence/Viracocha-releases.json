@@ -1,6 +1,6 @@
 {
     "champion": "Viracocha",
-    "playMode": false,
+    "playMode": true,
     "items": [
         {
             "move": "BasicAttack",

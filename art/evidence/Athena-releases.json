@@ -1,6 +1,6 @@
 {
     "champion": "Athena",
-    "playMode": false,
+    "playMode": true,
     "items": [
         {
             "move": "BasicAttack",

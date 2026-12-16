@@ -99,6 +99,10 @@ def main(argv):
     elif task=='proofs':
         if g=='arena':studio.arena_proofs()
         elif g=='materials':studio.compare_atlas()
+        elif g=='seats':
+            dest=OUT/'Roster'/'UnityArena.png'
+            studio.proof_grid([OUT/'Roster/InArena'/(god+'.png') for god in ROSTER],4,dest,2)
+            mark('Arena · 16 champion comparison','Rendered',dest)
         else:studio.fx_proofs()
     elif task=='weather':
         import weather
