@@ -98,12 +98,14 @@ The [first playable scene](docs/11-open-items.md#training-prototype) is a solo p
 | Area | Current state |
 | --- | --- |
 | [Game design](docs/README.md) | Complete and documented |
-| [Unity client](docs/11-open-items.md#training-prototype) | Sun Trial verified in the Editor and built for macOS |
-| [Arena and character art](docs/art/asset-manifest.md) | Four rigged champions, a separate arena and 64 ability previews and icons [checked in Unity](docs/art/qa-report.md) |
+| [Unity client](docs/11-open-items.md#training-prototype) | Sun Trial passed [Play Mode and macOS build checks](docs/art/qa-report.md#import-and-regression) |
+| [Champion art](docs/art/asset-manifest.md#champions) | [16 Humanoid prefabs, 16 portraits and 160 clips](docs/art/qa-report.md#character-budgets). The 12 additions have [48 verified effect releases](docs/art/qa-report.md#extended-roster). The [competitive MVP](docs/09-mvp-scope.md) keeps its four champions. |
+| [Abilities](docs/art/asset-manifest.md#ability-previews-and-icons) | 64 standalone [effect previews](docs/art/qa-report.md#effect-budgets) and 64 icons |
+| [Arena_MVP](docs/art/qa-report.md#arena) | Separate 120 × 120 m scene with [baked lighting](docs/art/qa-report.md#lighting) and [navigation](docs/art/qa-report.md#navigation-and-sightlines), placed [objectives](docs/art/asset-manifest.md#map-checklist) and [visual previews](docs/art/qa-report.md#event-previews) |
 | [Game server](docs/11-open-items.md#security-and-integration) | Not implemented yet |
 | [Anchor programs](docs/08-architecture.md) | Not implemented yet |
 | [MagicBlock integration](docs/11-open-items.md#security-and-integration) | Not implemented yet |
-| [Android/iOS builds](docs/09-mvp-scope.md) | Not implemented yet |
+| [Android/iOS builds](docs/09-mvp-scope.md) | Not implemented yet. [Mobile quality checks](docs/art/qa-report.md#editor-rendering) ran in the Mac Editor. Device FPS is unmeasured. |
 | [Playtesting](docs/11-open-items.md#playtesting-and-release) | Pending |
 
 ## Get started
@@ -123,6 +125,10 @@ unity open "client/Divine Eclipse"
 Open [SunTrial](client/Divine%20Eclipse/Assets/Scenes/SunTrial.unity) in the Project window and press **Play**, then **Begin trial**. Click or tap the golden relic and then the turquoise gate. You can also move with WASD or the arrow keys. Use Escape to pause or resume.
 
 Read the [training notes](docs/11-open-items.md#training-prototype) for the time limit, Cloud services, and test coverage. The [server and programs](docs/08-architecture.md) are still planned.
+
+### 3. Preview the arena
+
+Open [Arena_MVP](client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity), enter Play Mode and choose **Divine Eclipse → Art → Arena preview**. The [preview controls](docs/art/pipeline.md#preview-the-arena) show regional warnings, events, the eclipse boundary and capture progress. Sun Trial remains the [default build scene](docs/art/qa-report.md#import-and-regression).
 
 ## Repository map
 
@@ -166,6 +172,7 @@ divine-eclipse/
 | [Economy](docs/07-economy.md) and [failure handling](docs/10-reconnection-and-failures.md) | Pot distribution, precision, recovery, and refunds |
 | [Architecture](docs/08-architecture.md) and [decisions](docs/README.md#decision-records) | System responsibilities and approved design choices |
 | [MVP scope](docs/09-mvp-scope.md) and [open items](docs/11-open-items.md) | Acceptance criteria and pending verification |
+| [Art manifest](docs/art/asset-manifest.md), [pipeline](docs/art/pipeline.md) and [QA](docs/art/qa-report.md) | Asset paths, original Blender sources, scene previews and measured budgets |
 
 Project documentation is written in English. The translations are working copies of the [Spanish original](docs/source/Divine_Eclipse.es.md), which remains the source of truth.
 

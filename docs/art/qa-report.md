@@ -1,8 +1,14 @@
 # Art QA report
 
-Recorded on Apple Silicon with Blender 5.2.2 LTS, Unity 6000.7.0f1 and URP 17.7.0. The Editor used the Mobile quality tier. [Pipeline](pipeline.md) · [asset paths](asset-manifest.md) · [production log](PROGRESS.md).
+[Champions](#character-budgets) · [Motion](#motion-review) · [Releases](#extended-roster) · [Arena](#arena) · [Lighting](#lighting) · [Event previews](#event-previews) · [Rendering](#editor-rendering) · [Particles](#effect-budgets) · [Regression](#import-and-regression) · [Limits](#open-issues-and-limits)
+
+Recorded December 16, 2026 on Apple Silicon with Blender 5.2.2 LTS, Unity 6000.7.0f1 and URP 17.7.0. Arena captures and frame measurements used the Mobile quality tier. [Pipeline](pipeline.md) · [asset paths](asset-manifest.md) · [production log](PROGRESS.md).
+
+All 16 Humanoid prefabs loaded in Arena_MVP. The [batch review](../../art/evidence/ImportReview.json) played 160 states and verified 48 releases on the twelve additions. [Unity lineup](../../art/renders/Roster/UnityArena.png) · [Arena overview](../../art/renders/Arena/Isometric.png) · [Four events](../../art/renders/Arena/Events/Weather.png). Device frame rates remain unmeasured.
 
 ## Character budgets
+
+![The sixteen champions at their spawn points in Arena_MVP](../../art/renders/Roster/UnityArena.png)
 
 Unity and Blender triangle counts agree. Each character has a valid Humanoid avatar and two URP Lit materials sharing one square atlas. Vertex influence count is at most two. Height includes regalia in the imported idle pose.
 
@@ -27,11 +33,16 @@ Unity and Blender triangle counts agree. Each character has a valid Humanoid ava
 
 ## Motion review
 
-7,192 frames at 30 Hz, including endpoints. Reviewed consecutive contact sheets for jumps, contact shifts, collisions and loop seams. Unity played every state through its controller with root motion off. Loop gap is the maximum mapped joint displacement across the seam. Stance drift compares foot positions over the two contact intervals, with class travel added. The failure threshold is 1 mm.
+7,192 frames at 30 Hz, including endpoints. Reviewed consecutive contact sheets for jumps, contact shifts, collisions and loop seams. Unity played every state through its controller with root motion off. Loop gap is the maximum mapped joint displacement across the seam. Stance drift compares foot positions over the two contact intervals, with class travel added. The failure threshold is 1 mm. The largest loop gap was 0.00289 mm. The largest contact drift was 0.00914 mm.
 
 [Mesh inspection](../../art/blender/scripts/audit.py) checks selected free limb, torso, prop and cloth pairs each frame. Intentional joins and grips are excluded. Floor is the lowest sampled vertex relative to ground. Values within 0.01 mm of zero reflect numeric precision. This sampled test cannot exclude contact between frames.
 
+The [frame audit](../../art/evidence/SequenceReview.json) decoded each 208 px PNG and compared it pixel for pixel with the corresponding contact sheet cell. All cells matched. Foreground pixels differing from the empty studio by over 8 levels on any RGB channel stayed at least 10 px from the image edge. The 48 rendered loops had identical endpoint pixels. The largest adjacent-frame mean RGB change was 11.81/255 during [Tsukuyomi’s basic attack](../../art/renders/Tsukuyomi/Motion/BasicAttack.png).
+
 Early checks caught sliding contacts and intersections near a forearm and lower cloth. Corrected stance travel, held attributes and cloth clearances before the recorded passes. Recovered missing floor orientation on static FBX import and corrected horizontal billboard scaling against the grid.
+
+<details>
+<summary>All 160 motion sequences and individual playback checks</summary>
 
 | God | Sequence | Frames | Seconds | Loop mm | Stance mm | Floor mm | Unity |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -196,11 +207,13 @@ Early checks caught sliding contacts and intersections near a forearm and lower 
 | Pachamama | [Victory](../../art/renders/Pachamama/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Pachamama/Unity/Victory.png) |
 | Pachamama | [Channel](../../art/renders/Pachamama/Motion/Channel.png) | 49 | 1.600 | 0.0005 | — | -0.0 | [Played](../../art/renders/Pachamama/Unity/Channel.png) |
 
+</details>
+
 ### Extended roster
 
 Poseidon and Zeus share one camera and light rig in the [calibration render](../../art/renders/Roster/Calibration.png). The new prefabs add explicit grip curves and four AnimationEvents. The original four remain at the [MVP baseline](../decisions/2026-12-16-full-roster-art.md).
 
-Frames start at zero. The Editor advances each Animator controller across the key in half-frame bounds, checks the effect reference and verifies exactly one callback with active emitters. A second mesh audit uses actual Unity BakeMesh samples at 30 Hz. Floor is the lowest observed height and turn is the largest per-frame rotation of the held attribute. The mesh audit uses a 1 mm ground tolerance.
+Frames start at zero. In Play Mode the Editor advances each Animator controller across the key in half-frame bounds, checks the effect reference and verifies exactly one callback with active emitters. A second mesh audit uses actual Unity BakeMesh samples at 30 Hz. Floor is the lowest observed height and turn is the largest per-frame rotation of the held attribute. The mesh audit uses a 1 mm ground tolerance.
 
 | God | Run m/s | Basic s | Basic | H1 | H2 | Ult | Fired | Unity pairs | Floor mm | Turn ° |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -217,9 +230,22 @@ Frames start at zero. The Editor advances each Animator controller across the ke
 | Supay | 6.0 | 0.800 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Supay-releases.json) | [Clear](../../art/evidence/Supay-skin.json) | -0.220 | 28.7 |
 | Pachamama | 5.5 | 0.900 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Pachamama-releases.json) | [Clear](../../art/evidence/Pachamama-skin.json) | -0.219 | 20.7 |
 
-Common-scale [lineup of sixteen](../../art/renders/Roster/All.png) and [four rows](../../art/renders/Roster/ByPantheon.png) use one Blender camera and light rig. The rows show Mage, Tank, Assassin and Support from left to right. Wider staves have space at the edges. Expanding the roster did not change the four original prefabs.
+The following sheets group three consecutive Blender frames for Basic, H1, H2 and Ultimate in that order. The rule under the middle pose indicates the Unity release frame. Each sheet uses the timing report for the three champions listed from top to bottom.
+
+| Review | Champion order |
+| --- | --- |
+| [Greek](../../art/renders/Roster/GreekReleases.png) | Poseidon, Ares, Athena |
+| [Egyptian](../../art/renders/Roster/EgyptianReleases.png) | Horus, Neith, Anubis |
+| [Japanese](../../art/renders/Roster/JapaneseReleases.png) | Tsukuyomi, Raijin, Susanoo |
+| [Inca](../../art/renders/Roster/IncaReleases.png) | Viracocha, Supay, Pachamama |
+
+Common-scale [lineup of sixteen](../../art/renders/Roster/All.png) and [four rows](../../art/renders/Roster/ByPantheon.png) use one Blender camera and light rig. The rows show Mage, Tank, Assassin and Support from left to right. The [portrait sheet](../../art/renders/Roster/Portraits.png) compares the 512 px portraits at half size. Expanding the roster did not change the four original prefabs.
+
+Neith’s [draw](../../art/renders/Neith/Unity/BasicAttackDraw.png) and [release](../../art/renders/Neith/Unity/BasicAttackReleased.png) use an animated bowstring. The [Poseidon thrust](../../art/renders/Poseidon/Motion/BasicAttack.png) and [Susanoo sweep](../../art/renders/Susanoo/Motion/BasicAttack.png) are contact attacks. The [protected file check](../../art/evidence/Scope.json) covers original model sources, Unity assets, effects, icon sets and review images.
 
 ## Arena
+
+![Four regional approaches and the central sanctuary beneath the eclipse](../../art/renders/Arena/Isometric.png)
 
 [Unity measurement](../../art/evidence/Arena.json) · 120.000 × 120.000 m · 74 kit parts · 557 instances · 278,604 environment triangles. The scene contains 4 regional altars, 4 regional sanctuaries, 1 central sanctuary, 1 central relic and 8 gates. Four MVP prefabs instantiated.
 
@@ -231,8 +257,8 @@ A 0.5 m flood fill uses floor raycasts and a capsule to test structure approache
 
 | Configuration | Reachable cells | Missing floor cells | Routes |
 | --- | --- | --- | --- |
-| [open](../../art/renders/Arena/PathsOpen.png) | 41744 | 0 | 44 |
-| [landslides](../../art/renders/Arena/PathsBlocked.png) | 41576 | 0 | 44 |
+| [open](../../art/renders/Arena/PathsOpen.png) | 41,744 | 0 | 44 |
+| [landslides](../../art/renders/Arena/PathsBlocked.png) | 41,576 | 0 | 44 |
 
 ### Navigation and sightlines
 
@@ -241,6 +267,90 @@ Unity AI Navigation 2.0.17. DE_Eclipse_Arena uses the Humanoid profile with 0.5 
 Each of four spawns reached the other three and every designated objective and route sample. Tested 220 paths per state in Play Mode. The nearest walkable point must be within 0.24 m horizontally. [Open](../../art/evidence/NavMeshOpen.json) had 2,257 navigation triangles. [Blocked](../../art/evidence/NavMeshClosed.json) had 2,265. 8 routes lengthened by more than 0.1 m. The longest detour added 12.72 m. Reopening restored both terrace centers.
 
 [Visibility](../../art/evidence/Sightlines.json) compares 256 px white silhouettes before and after restoring surrounding geometry as black occluders. View angle matches gameplay. Lowest retained area across 19 active pickups, markers and relics was 99.99%. Moving a Gold pickup along its lane and reducing a tree restored the Japanese sightlines. This measures static geometry at rest.
+
+The four spawns sit 5.98 m from center at 90° intervals. Each state contains exactly 55 complete paths from each spawn, including both Gold positions per region. The [restored path report](../../art/evidence/NavMeshReopened.json) matches the original open report, including lengths and corner counts.
+
+The least visible of the five [capture indicators](../../art/evidence/CaptureSightlines.json) retained 99.00% of its projected area after reducing and lowering the floating part of the relic. The relic pivot stayed fixed.
+
+### Lighting
+
+The [reloaded bake](../../art/evidence/Lighting.json) uses one real-time directional light, 9 baked point lights, 902 light probes and a 128 px reflection probe. 351 static surfaces map to 4 non-directional lightmaps. 206 mesh renderers and the four champion skins use blended probes. See [lighting paths](asset-manifest.md#baked-lighting) and the [eclipse sky](../../art/renders/Arena/EclipseSky.png).
+
+Each reading samples upward incident RGB at 1.6 m above the center or regional altar. The last column measures mean absolute 8-bit RGB change with that volume toggled. The camera samples each grade at its ground focus.
+
+| Profile | Temperature | Tint | Probe RGB | Mean change / 255 |
+| --- | --- | --- | --- | --- |
+| [Eclipse](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Eclipse_Dawn.asset) | 0 | 0 | 0.414, 0.353, 0.886 | 3.02 |
+| [Greek](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Greek_Dawn.asset) | -12 | -3 | 0.212, 0.390, 0.702 | 6.20 |
+| [Japanese](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Japanese_Dawn.asset) | 5 | 10 | 0.568, 0.203, 0.319 | 1.28 |
+| [Inca](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Inca_Dawn.asset) | -6 | -10 | 0.180, 0.542, 0.450 | 2.68 |
+| [Egyptian](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Egyptian_Dawn.asset) | 15 | 1 | 0.593, 0.298, 0.197 | 3.08 |
+
+## Event previews
+
+The [preview window](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaPreview.cs) drove [47 captures](../../art/evidence/EventPreviews.json) in the Mobile profile of the Mac Editor. CaptureMobile exercised the same controls on a temporary scene load outside Play Mode. The NavMesh closure tests ran in Play Mode. The visuals have no event schedule, damage, chance or scoring logic.
+
+### Regional events
+
+All four received a five-second warning. Lightning uses a one-second sample for art review. The other durations match [the event table](../05-map-and-eclipse.md#advanced-environmental-mechanics). The caller controls each transition. Only the two Inca obstacles were active during a collapse. [Four-state comparison](../../art/renders/Arena/Events/Weather.png) · [Regional coverage](../../art/renders/Arena/Events/Landmarks.png).
+
+Motion change compares two samples while the effect plays. Stop change compares the final frame with the clear region. Both are mean absolute differences per RGB channel on a 0–255 scale.
+
+| Region | Effect | Zones | Play input (s) | Telegraph | Active | Next | Coverage | Clear | Motion change | Stop change |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Greek | Lightning | 4 | 1 | [Warning](../../art/renders/Arena/Events/Greek_Warning.png) | [Play](../../art/renders/Arena/Events/Greek_Play.png) | [Motion](../../art/renders/Arena/Events/Greek_Motion.png) | [Coverage](../../art/renders/Arena/Events/Greek_Coverage.png) | [Stop](../../art/renders/Arena/Events/Greek_Stop.png) | 0.81 | 0.00 |
+| Japanese | Fog | 4 | 20 | [Warning](../../art/renders/Arena/Events/Japanese_Warning.png) | [Play](../../art/renders/Arena/Events/Japanese_Play.png) | [Motion](../../art/renders/Arena/Events/Japanese_Motion.png) | [Coverage](../../art/renders/Arena/Events/Japanese_Coverage.png) | [Stop](../../art/renders/Arena/Events/Japanese_Stop.png) | 1.65 | 0.00 |
+| Inca | Landslide | 2 | 15 | [Warning](../../art/renders/Arena/Events/Inca_Warning.png) | [Play](../../art/renders/Arena/Events/Inca_Play.png) | [Motion](../../art/renders/Arena/Events/Inca_Motion.png) | [Coverage](../../art/renders/Arena/Events/Inca_Coverage.png) | [Stop](../../art/renders/Arena/Events/Inca_Stop.png) | 1.23 | 0.00 |
+| Egyptian | Sandstorm | 4 | 20 | [Warning](../../art/renders/Arena/Events/Egyptian_Warning.png) | [Play](../../art/renders/Arena/Events/Egyptian_Play.png) | [Motion](../../art/renders/Arena/Events/Egyptian_Motion.png) | [Coverage](../../art/renders/Arena/Events/Egyptian_Coverage.png) | [Stop](../../art/renders/Arena/Events/Egyptian_Stop.png) | 5.42 | 0.00 |
+
+### Eclipse boundary
+
+Each 1,536 px overhead image measures the brightest added radial band against the same view without the boundary. Interior change excludes the 0.85 m nearest the band. To isolate tint strength, a separate test held the radius at 25 m and measured mean RGB from 28 to 53 m for each tier. The exterior darkens at every step. [Six radii](../../art/renders/Arena/Events/Radii.png) · [Edge views](../../art/renders/Arena/Events/Edge.png).
+
+| Requested m | Tier | Peak m | Error m | m/px | Interior change | Exterior at 25 m | Overhead | Isometric |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 85 | 0 | 85.076 | 0.076 | 0.1212 | 0.002 | 103.93 | [Top](../../art/renders/Arena/Events/Radius_85m.png) | [Edge](../../art/renders/Arena/Events/Edge_85m.png) |
+| 55 | 1 | 55.049 | 0.049 | 0.0784 | 0.004 | 99.06 | [Top](../../art/renders/Arena/Events/Radius_55m.png) | [Edge](../../art/renders/Arena/Events/Edge_55m.png) |
+| 40 | 2 | 39.979 | 0.021 | 0.0570 | 0.006 | 93.69 | [Top](../../art/renders/Arena/Events/Radius_40m.png) | [Edge](../../art/renders/Arena/Events/Edge_40m.png) |
+| 25 | 3 | 25.022 | 0.022 | 0.0356 | 0.009 | 87.69 | [Top](../../art/renders/Arena/Events/Radius_25m.png) | [Edge](../../art/renders/Arena/Events/Edge_25m.png) |
+| 12 | 4 | 11.959 | 0.041 | 0.0171 | 0.003 | 80.80 | [Top](../../art/renders/Arena/Events/Radius_12m.png) | [Edge](../../art/renders/Arena/Events/Edge_12m.png) |
+| 3 | 5 | 2.960 | 0.040 | 0.0076 | 0.032 | 72.73 | [Top](../../art/renders/Arena/Events/Radius_3m.png) | [Edge](../../art/renders/Arena/Events/Edge_3m.png) |
+
+### Capture areas
+
+Each [dial](../../art/renders/Arena/Events/Dials.png) has nine walkable samples, one at its center and eight at 76% of its displayed radius. The visual radius follows the dais. The [relic](../07-economy.md#the-final-eclipse-and-pot-closure) represents a 20-second capture. The four [Altar of Faith](../07-economy.md#divine-contracts) displays accept the same normalized fill input. Only the caller determines eligibility, elapsed time and ownership. Resetting fill preserved the given owner. Restoring the neutral color then reproduced the initial frame.
+
+| Region | Visual m | Walkable | Swatch | Empty | Half | Full | Reset change |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Greek | 1.93 | 9 | 1 | [0%](../../art/renders/Arena/Events/Greek_Claim_000.png) | [50%](../../art/renders/Arena/Events/Greek_Claim_050.png) | [100%](../../art/renders/Arena/Events/Greek_Claim_100.png) | 0.00 |
+| Japanese | 1.93 | 9 | 2 | [0%](../../art/renders/Arena/Events/Japanese_Claim_000.png) | [50%](../../art/renders/Arena/Events/Japanese_Claim_050.png) | [100%](../../art/renders/Arena/Events/Japanese_Claim_100.png) | 0.00 |
+| Inca | 1.93 | 9 | 3 | [0%](../../art/renders/Arena/Events/Inca_Claim_000.png) | [50%](../../art/renders/Arena/Events/Inca_Claim_050.png) | [100%](../../art/renders/Arena/Events/Inca_Claim_100.png) | 0.00 |
+| Egyptian | 1.93 | 9 | 0 | [0%](../../art/renders/Arena/Events/Egyptian_Claim_000.png) | [50%](../../art/renders/Arena/Events/Egyptian_Claim_050.png) | [100%](../../art/renders/Arena/Events/Egyptian_Claim_100.png) | 0.00 |
+| Eclipse | 2.68 | 9 | 2 | [0%](../../art/renders/Arena/Events/Eclipse_Claim_000.png) | [50%](../../art/renders/Arena/Events/Eclipse_Claim_050.png) | [100%](../../art/renders/Arena/Events/Eclipse_Claim_100.png) | 0.00 |
+
+## Editor rendering
+
+At gameplay zoom, the ten sampled views took **143–192 draw calls**. The whole-map review took 590. The [scene inventory](../../art/evidence/Placements.json) has 324,802 active mesh triangles at rest. That includes 278,604 triangles for the environment, 46,188 for four champions and 10 for five capture indicators. All enabled and disabled geometry totals 337,466 triangles. Submitted triangles below vary with culling and render passes.
+
+Unity 6000.7.0f1 on Apple M5 Pro with Metal, Mobile_RPAsset, render scale 0.8, one 1920 × 1080 camera target and SRP Batcher enabled. The [Editor sampler](../../client/Divine%20Eclipse/Assets/Editor/Art/FrameReview.cs) skipped 8 warm-up frames and recorded 16 frames per view. Each cell gives the peak for that counter. Event views include a boundary at 40 m. The final view at play scale includes a half-filled relic and the 3 m boundary.
+
+Batch columns use the Render profiler category. SRP draws count calls handled by the SRP Batcher. Flushes count occurrences of the SRPBatcher.Flush marker. S / D / I gives static, dynamic and instanced batches separately. The editor reported zeros for those three counters. 535 renderers carry the static batching flag. The Batches Count counter in this Editor belongs to UI Toolkit. It cannot measure scene batches.
+
+| View | Draws before | Draws now | Triangles | SRP draws | Flushes | S / D / I | SetPass before | SetPass now |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Center | 291 | 191 | 172,541 | 187 | 6 | 0 / 0 / 0 | 8 | 10 |
+| Greek altar | 264 | 161 | 129,085 | 157 | 8 | 0 / 0 / 0 | 8 | 12 |
+| Japanese altar | 280 | 172 | 137,951 | 168 | 8 | 0 / 0 / 0 | 8 | 12 |
+| Inca altar | 254 | 153 | 104,231 | 149 | 8 | 0 / 0 / 0 | 8 | 12 |
+| Egyptian altar | 256 | 156 | 109,613 | 152 | 8 | 0 / 0 / 0 | 8 | 12 |
+| Greek event and boundary | 244 | 146 | 90,075 | 135 | 8 | 0 / 0 / 0 | 15 | 19 |
+| Japanese event and boundary | 264 | 163 | 126,295 | 152 | 8 | 0 / 0 / 0 | 11 | 15 |
+| Inca event and boundary | 241 | 146 | 81,853 | 138 | 8 | 0 / 0 / 0 | 11 | 15 |
+| Egyptian event and boundary | 242 | 143 | 81,911 | 134 | 8 | 0 / 0 / 0 | 11 | 15 |
+| Final relic and boundary | 292 | 192 | 172,543 | 186 | 5 | 0 / 0 / 0 | 9 | 11 |
+| Whole map | 965 | 590 | 326,485 | 585 | 11 | 0 / 0 / 0 | 12 | 16 |
+
+Combining the stone and inlay finish on 50 modules brought the [original](../../art/evidence/BeforeAtlas.json) 241–292 gameplay draws down to the [current counts](../../art/evidence/EditorFrames.json). SetPass calls increased. Across [87 camera pairs](../../art/evidence/MaterialComparison.json) the mean absolute RGB difference averaged 0.94/255 per view and reached 1.59/255 in the most changed view. These samples do not establish mobile FPS.
 
 ## Effect budgets
 
@@ -319,8 +429,27 @@ The Editor draws baked Particle System quads into a 256 × 256 floating-point co
 
 ## Import and regression
 
-The incremental batch Editor checks above cover the generated assets. The clean import and macOS build are scheduled after the roster and arena extensions.
+A [fresh batch import](../../art/evidence/CleanImport.json) of 65998f7 started without a Library folder. Unity rebuilt the asset database in 48.642 s, returned code 0 and reported zero asset import errors and zero art warnings. Its [integration report](../../art/evidence/ImportReview.json) and open path report matched the working Editor byte for byte. The clean copy emitted two existing compiler warnings in PlayerAuthentication. The import record lists the licensing refresh and unsupported built-in shader notices.
+
+The test opened both scenes with no missing scripts. It checked 74 modules, 167 materials, 7 custom shaders, 16 portraits, 64 icons and 64 effects with 423 Particle Systems. It loaded and exercised each prefab in a temporary copy of the arena. The saved scene retains the four original models.
+
+The [SunTrial Play Mode run](../../art/evidence/TrainingRegression.json) covered 11 observations. The UI pause held movement and the clock for 18 frames. Start, movement, pickup, delivery, restart, timeout and retry passed. The existing best time was unchanged.
+
+| Mac arm64 player | Scene list | Result | Seconds | Bytes | Errors | Warnings |
+| --- | --- | --- | --- | --- | --- | --- |
+| [SunTrial](../../art/evidence/MacBuild.json) | Default | Succeeded | 26.99 | 86,613,676 | 0 | 2 |
+| [Arena_MVP](../../art/evidence/ArenaBuild.json) | Override | Succeeded | 21.15 | 125,782,180 | 0 | 2 |
+
+The first arena-only build flagged [28 missing collision bake settings](../../art/evidence/CollisionReview.json). The importer now pre-bakes those triangle meshes. The repeat build packed all 77 environment FBXs, five arena shaders, baked maps, navigation and display scripts with no collision warning. The default build still ships only SunTrial. Neither player was distributed.
+
+The [Git and metadata audit](../../art/evidence/Scope.json) compared 2,104 protected champion files and 879 effect and icon files with the MVP art baseline. No protected files changed. The audit found 1,053 unique Unity asset IDs and no missing metadata. The training scene, build list, gameplay, services code, server, programs and design tables remain unchanged. The sole dependency addition was AI Navigation 2.0.17.
 
 ## Open issues and limits
 
-No unresolved baseline art defects were identified in the sampled tests. Physical Android and iOS performance testing at 60 and 30 FPS is deferred by agreement. Individual targeting shapes and visual durations remain configurable pending gameplay decisions.
+- Physical Android and iOS testing at 60 and 30 FPS is deferred by agreement. Profile concurrent casts, thermal behavior and memory on hardware before claiming those targets.
+
+- Both Mac builds reported a Unity Services project-link warning and a native symbol upload warning. Training Play Mode also reported inactive Engine Diagnostics in the batch process. The regression covers local behavior. It does not verify Cloud or telemetry delivery.
+
+- [Starting resources, Guardian selection and Neith’s class range](../11-open-items.md#art-integration-questions) retain their documented status. Presentation radii, inferred ability shapes and visual timing are configurable previews. Game code must supply transitions and progress.
+
+- Motion checks sampled rendered frames and selected surface pairs. They cannot guarantee every possible transition or camera angle. No unresolved art defect was observed in the tested states.
