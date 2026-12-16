@@ -99,6 +99,7 @@ The [first playable scene](docs/11-open-items.md#training-prototype) is a solo p
 | --- | --- |
 | [Game design](docs/README.md) | Complete and documented |
 | [Unity client](docs/11-open-items.md#training-prototype) | Sun Trial verified in the Editor and built for macOS |
+| [Arena and character art](docs/art/asset-manifest.md) | Four rigged champions, a separate arena and 64 ability previews and icons [checked in Unity](docs/art/qa-report.md) |
 | [Game server](docs/11-open-items.md#security-and-integration) | Not implemented yet |
 | [Anchor programs](docs/08-architecture.md) | Not implemented yet |
 | [MagicBlock integration](docs/11-open-items.md#security-and-integration) | Not implemented yet |
@@ -130,13 +131,15 @@ divine-eclipse/
 ├── README.md                      Project overview
 ├── AGENTS.md                      Working instructions
 ├── LICENSE                        MIT license for project code
-├── client/Divine Eclipse/         Unity project and training scene
+├── client/Divine Eclipse/         Unity training project and isolated arena scene
+├── art/                          Blender scripts, editable sources, renders and measurements
 ├── server/                        Authoritative game server · planned
 ├── programs/                      Anchor programs and tests · planned
 └── docs/
     ├── README.md                  Documentation index
     ├── 01-… through 11-…          Numbered design sections in English
     ├── glossary.md                English and Spanish ability names
+    ├── art/                      Asset inventory, art direction, production log and QA
     ├── decisions/                 Dated design decisions
     ├── reference/                 Solana Blitz v11 rules
     └── source/                    Untouched Spanish design
@@ -170,7 +173,7 @@ Project documentation is written in English. The translations are working copies
 
 Thanks to [MagicBlock](docs/reference/blitz-v11-rules.md) for Solana Blitz v11 and to the MagicBlock and Solana teams for the [infrastructure selected for the MVP](docs/08-architecture.md).
 
-**AI assistance** — OpenAI Codex assisted with translation, repository organization, contributor guidance, README presentation, Unity setup, training gameplay, Cloud integration, and prototype testing.
+**AI assistance** — OpenAI Codex assisted with translation, repository organization, contributor guidance, README presentation, Unity setup, training gameplay, Cloud integration, prototype testing, procedural art, Editor tools and [art validation](docs/art/qa-report.md).
 
 The [MVP](docs/07-economy.md#competitive-fairness) uses only Solana Devnet test tokens with no real monetary value. Project code is covered by the [MIT License](LICENSE).
 

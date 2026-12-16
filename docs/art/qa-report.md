@@ -1,0 +1,161 @@
+# Art QA report
+
+Recorded on Apple Silicon with Blender 5.2.2 LTS, Unity 6000.7.0f1 and URP 17.7.0. The Editor used the Mobile quality tier. [Pipeline](pipeline.md) · [asset paths](asset-manifest.md) · [production log](PROGRESS.md).
+
+## Character budgets
+
+Unity and Blender triangle counts agree. Each character has a valid Humanoid avatar and two URP Lit materials sharing one square atlas. Vertex influence count is at most two. Height includes regalia in the imported idle pose.
+
+| God | Triangles | Materials | Atlas px | Height m | Avatar and controller | Turntable | Camera | Inspection |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Zeus | [10,746](../../art/evidence/Zeus.json) | 2 | 1024 | 2.183 | [22 bones · 10 clips](../../art/evidence/Zeus-Unity.json) | [Four angles](../../art/renders/Zeus/Turntable.png) | [Isometric](../../art/renders/Zeus/Isometric.png) | [Pairs clear](../../art/evidence/Zeus-inspection.json) |
+| Ra | [12,908](../../art/evidence/Ra.json) | 2 | 1024 | 2.486 | [22 bones · 10 clips](../../art/evidence/Ra-Unity.json) | [Four angles](../../art/renders/Ra/Turntable.png) | [Isometric](../../art/renders/Ra/Isometric.png) | [Pairs clear](../../art/evidence/Ra-inspection.json) |
+| Amaterasu | [11,878](../../art/evidence/Amaterasu.json) | 2 | 1024 | 2.274 | [22 bones · 10 clips](../../art/evidence/Amaterasu-Unity.json) | [Four angles](../../art/renders/Amaterasu/Turntable.png) | [Isometric](../../art/renders/Amaterasu/Isometric.png) | [Pairs clear](../../art/evidence/Amaterasu-inspection.json) |
+| Inti | [10,656](../../art/evidence/Inti.json) | 2 | 1024 | 2.315 | [22 bones · 10 clips](../../art/evidence/Inti-Unity.json) | [Four angles](../../art/renders/Inti/Turntable.png) | [Isometric](../../art/renders/Inti/Isometric.png) | [Pairs clear](../../art/evidence/Inti-inspection.json) |
+
+## Motion review
+
+1,796 frames at 30 Hz, including endpoints. Reviewed consecutive contact sheets for jumps, contact shifts, collisions and loop seams. Unity played every state through its controller with root motion off. Loop gap is the maximum mapped joint displacement across the seam. Stance drift compares foot positions over the two contact intervals, with class travel added. The failure threshold is 1 mm.
+
+[Mesh inspection](../../art/blender/scripts/audit.py) checks selected free limb, torso, prop and cloth pairs each frame. Intentional joins and grips are excluded. Floor is the lowest sampled vertex relative to ground. Values within 0.01 mm of zero reflect numeric precision. This sampled test cannot exclude contact between frames.
+
+Early checks caught sliding contacts and intersections near a forearm and lower cloth. Corrected stance travel, held attributes and cloth clearances before the recorded passes. Recovered missing floor orientation on static FBX import and corrected horizontal billboard scaling against the grid.
+
+| God | Sequence | Frames | Seconds | Loop mm | Stance mm | Floor mm | Unity |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Zeus | [Idle](../../art/renders/Zeus/Motion/Idle.png) | 73 | 2.400 | 0.0007 | — | -0.0 | [Played](../../art/renders/Zeus/Unity/Idle.png) |
+| Zeus | [Run](../../art/renders/Zeus/Motion/Run.png) | 19 | 0.600 | 0.0024 | 0.0067 | 0.0 | [Played](../../art/renders/Zeus/Unity/Run.png) |
+| Zeus | [BasicAttack](../../art/renders/Zeus/Motion/BasicAttack.png) | 28 | 0.900 | — | — | -0.0 | [Played](../../art/renders/Zeus/Unity/BasicAttack.png) |
+| Zeus | [H1](../../art/renders/Zeus/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Zeus/Unity/H1.png) |
+| Zeus | [H2](../../art/renders/Zeus/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Zeus/Unity/H2.png) |
+| Zeus | [Ultimate](../../art/renders/Zeus/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Zeus/Unity/Ultimate.png) |
+| Zeus | [HitReact](../../art/renders/Zeus/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Zeus/Unity/HitReact.png) |
+| Zeus | [Death](../../art/renders/Zeus/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Zeus/Unity/Death.png) |
+| Zeus | [Victory](../../art/renders/Zeus/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Zeus/Unity/Victory.png) |
+| Zeus | [Channel](../../art/renders/Zeus/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Zeus/Unity/Channel.png) |
+| Ra | [Idle](../../art/renders/Ra/Motion/Idle.png) | 73 | 2.400 | 0.0007 | — | -0.0 | [Played](../../art/renders/Ra/Unity/Idle.png) |
+| Ra | [Run](../../art/renders/Ra/Motion/Run.png) | 19 | 0.600 | 0.0024 | 0.0067 | 0.0 | [Played](../../art/renders/Ra/Unity/Run.png) |
+| Ra | [BasicAttack](../../art/renders/Ra/Motion/BasicAttack.png) | 28 | 0.900 | — | — | -0.0 | [Played](../../art/renders/Ra/Unity/BasicAttack.png) |
+| Ra | [H1](../../art/renders/Ra/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Ra/Unity/H1.png) |
+| Ra | [H2](../../art/renders/Ra/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Ra/Unity/H2.png) |
+| Ra | [Ultimate](../../art/renders/Ra/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Ra/Unity/Ultimate.png) |
+| Ra | [HitReact](../../art/renders/Ra/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Ra/Unity/HitReact.png) |
+| Ra | [Death](../../art/renders/Ra/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Ra/Unity/Death.png) |
+| Ra | [Victory](../../art/renders/Ra/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Ra/Unity/Victory.png) |
+| Ra | [Channel](../../art/renders/Ra/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Ra/Unity/Channel.png) |
+| Amaterasu | [Idle](../../art/renders/Amaterasu/Motion/Idle.png) | 73 | 2.400 | 0.0007 | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/Idle.png) |
+| Amaterasu | [Run](../../art/renders/Amaterasu/Motion/Run.png) | 19 | 0.600 | 0.0024 | 0.0067 | 0.0 | [Played](../../art/renders/Amaterasu/Unity/Run.png) |
+| Amaterasu | [BasicAttack](../../art/renders/Amaterasu/Motion/BasicAttack.png) | 28 | 0.900 | — | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/BasicAttack.png) |
+| Amaterasu | [H1](../../art/renders/Amaterasu/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/H1.png) |
+| Amaterasu | [H2](../../art/renders/Amaterasu/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/H2.png) |
+| Amaterasu | [Ultimate](../../art/renders/Amaterasu/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/Ultimate.png) |
+| Amaterasu | [HitReact](../../art/renders/Amaterasu/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/HitReact.png) |
+| Amaterasu | [Death](../../art/renders/Amaterasu/Motion/Death.png) | 51 | 1.667 | — | — | -0.01 | [Played](../../art/renders/Amaterasu/Unity/Death.png) |
+| Amaterasu | [Victory](../../art/renders/Amaterasu/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/Victory.png) |
+| Amaterasu | [Channel](../../art/renders/Amaterasu/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/Channel.png) |
+| Inti | [Idle](../../art/renders/Inti/Motion/Idle.png) | 73 | 2.400 | 0.0007 | — | -0.0 | [Played](../../art/renders/Inti/Unity/Idle.png) |
+| Inti | [Run](../../art/renders/Inti/Motion/Run.png) | 19 | 0.600 | 0.0024 | 0.0067 | 0.0 | [Played](../../art/renders/Inti/Unity/Run.png) |
+| Inti | [BasicAttack](../../art/renders/Inti/Motion/BasicAttack.png) | 28 | 0.900 | — | — | -0.0 | [Played](../../art/renders/Inti/Unity/BasicAttack.png) |
+| Inti | [H1](../../art/renders/Inti/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Inti/Unity/H1.png) |
+| Inti | [H2](../../art/renders/Inti/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Inti/Unity/H2.png) |
+| Inti | [Ultimate](../../art/renders/Inti/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Inti/Unity/Ultimate.png) |
+| Inti | [HitReact](../../art/renders/Inti/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Inti/Unity/HitReact.png) |
+| Inti | [Death](../../art/renders/Inti/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Inti/Unity/Death.png) |
+| Inti | [Victory](../../art/renders/Inti/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Inti/Unity/Victory.png) |
+| Inti | [Channel](../../art/renders/Inti/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Inti/Unity/Channel.png) |
+
+## Arena
+
+[Unity measurement](../../art/evidence/Arena.json) · 120.000 × 120.000 m · 52 kit parts · 470 instances · 180,872 environment triangles. The scene contains 4 regional altars, 4 regional sanctuaries, 1 central sanctuary, 1 central relic and 8 gates. Four MVP prefabs instantiated.
+
+[TopDown](../../art/renders/Arena/TopDown.png) · [Isometric](../../art/renders/Arena/Isometric.png) · [Gameplay](../../art/renders/Arena/Gameplay.png) · [Greek](../../art/renders/Arena/Greek.png) · [Japanese](../../art/renders/Arena/Japanese.png) · [Inca](../../art/renders/Arena/Inca.png) · [Egyptian](../../art/renders/Arena/Egyptian.png)
+
+A 0.5 m flood fill uses floor raycasts and a capsule to test structure approaches, access points and spawns from the center. This physics test is independent of pathfinding.
+
+| Configuration | Reachable cells | Missing floor cells | Routes |
+| --- | --- | --- | --- |
+| [open](../../art/renders/Arena/PathsOpen.png) | 39776 | 0 | 26 |
+| [landslides](../../art/renders/Arena/PathsBlocked.png) | 39608 | 0 | 26 |
+
+## Effect budgets
+
+One prefab at a time. Each 512 px pair covers 16 m on a 1 m grid. Measured mesh edges give range for traces and radius for circles. Guard values are preview-only. The 30 Hz sampler adds warning and impact samples. Live/cap gives the largest observed live population and the sum of emitter caps.
+
+The Editor draws baked Particle System quads into a 256 × 256 floating-point counting target without depth rejection. Peak counts fragments per pixel. Masked counts fragments above the 4% alpha threshold. Covered and screen are peak mean layers over covered pixels and the full target. These are separate maxima. Viewing angle, concurrent effects and hardware change the result.
+
+[Greek](../../art/renders/VFX/Greek.png) · [Egyptian](../../art/renders/VFX/Egyptian.png) · [Japanese](../../art/renders/VFX/Japanese.png) · [Inca](../../art/renders/VFX/Inca.png)
+
+| God | Slot | Meters | Samples | Live/cap | Peak | Masked | Covered | Screen | Grid | Burst |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Zeus | [Basic](../../art/evidence/VFX/DE_VFX_Zeus_Basic.json) | 8.000 | 24 | 11/12 | 7 | 6 | 2.813 | 0.070 | [Warning](../../art/renders/VFX/Greek/Zeus/Basic_Warning.png) | [Impact](../../art/renders/VFX/Greek/Zeus/Basic_Impact.png) |
+| Zeus | [H1](../../art/evidence/VFX/DE_VFX_Zeus_H1.json) | 12.000 | 30 | 14/15 | 8 | 7 | 2.686 | 0.156 | [Warning](../../art/renders/VFX/Greek/Zeus/H1_Warning.png) | [Impact](../../art/renders/VFX/Greek/Zeus/H1_Impact.png) |
+| Zeus | [H2](../../art/evidence/VFX/DE_VFX_Zeus_H2.json) | 3.000 | 32 | 16/17 | 7 | 6 | 2.449 | 0.258 | [Warning](../../art/renders/VFX/Greek/Zeus/H2_Warning.png) | [Impact](../../art/renders/VFX/Greek/Zeus/H2_Impact.png) |
+| Zeus | [Ultimate](../../art/evidence/VFX/DE_VFX_Zeus_Ultimate.json) | 5.000 | 38 | 20/21 | 8 | 6 | 2.555 | 0.752 | [Warning](../../art/renders/VFX/Greek/Zeus/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Greek/Zeus/Ultimate_Impact.png) |
+| Poseidon | [Basic](../../art/evidence/VFX/DE_VFX_Poseidon_Basic.json) | 2.500 | 24 | 11/11 | 8 | 7 | 2.712 | 0.042 | [Warning](../../art/renders/VFX/Greek/Poseidon/Basic_Warning.png) | [Impact](../../art/renders/VFX/Greek/Poseidon/Basic_Impact.png) |
+| Poseidon | [H1](../../art/evidence/VFX/DE_VFX_Poseidon_H1.json) | 1.050 | 30 | 14/15 | 9 | 7 | 2.805 | 0.036 | [Warning](../../art/renders/VFX/Greek/Poseidon/H1_Warning.png) | [Impact](../../art/renders/VFX/Greek/Poseidon/H1_Impact.png) |
+| Poseidon | [H2](../../art/evidence/VFX/DE_VFX_Poseidon_H2.json) | 3.000 | 32 | 16/17 | 7 | 6 | 2.449 | 0.258 | [Warning](../../art/renders/VFX/Greek/Poseidon/H2_Warning.png) | [Impact](../../art/renders/VFX/Greek/Poseidon/H2_Impact.png) |
+| Poseidon | [Ultimate](../../art/evidence/VFX/DE_VFX_Poseidon_Ultimate.json) | 5.000 | 38 | 20/21 | 8 | 6 | 2.567 | 0.752 | [Warning](../../art/renders/VFX/Greek/Poseidon/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Greek/Poseidon/Ultimate_Impact.png) |
+| Ares | [Basic](../../art/evidence/VFX/DE_VFX_Ares_Basic.json) | 2.500 | 24 | 11/11 | 8 | 7 | 2.736 | 0.042 | [Warning](../../art/renders/VFX/Greek/Ares/Basic_Warning.png) | [Impact](../../art/renders/VFX/Greek/Ares/Basic_Impact.png) |
+| Ares | [H1](../../art/evidence/VFX/DE_VFX_Ares_H1.json) | 12.000 | 30 | 14/15 | 8 | 6 | 2.686 | 0.156 | [Warning](../../art/renders/VFX/Greek/Ares/H1_Warning.png) | [Impact](../../art/renders/VFX/Greek/Ares/H1_Impact.png) |
+| Ares | [H2](../../art/evidence/VFX/DE_VFX_Ares_H2.json) | 3.000 | 32 | 16/17 | 7 | 6 | 2.449 | 0.258 | [Warning](../../art/renders/VFX/Greek/Ares/H2_Warning.png) | [Impact](../../art/renders/VFX/Greek/Ares/H2_Impact.png) |
+| Ares | [Ultimate](../../art/evidence/VFX/DE_VFX_Ares_Ultimate.json) | 5.000 | 38 | 20/21 | 8 | 6 | 2.555 | 0.752 | [Warning](../../art/renders/VFX/Greek/Ares/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Greek/Ares/Ultimate_Impact.png) |
+| Athena | [Basic](../../art/evidence/VFX/DE_VFX_Athena_Basic.json) | 7.000 | 24 | 10/11 | 7 | 6 | 2.924 | 0.064 | [Warning](../../art/renders/VFX/Greek/Athena/Basic_Warning.png) | [Impact](../../art/renders/VFX/Greek/Athena/Basic_Impact.png) |
+| Athena | [H1](../../art/evidence/VFX/DE_VFX_Athena_H1.json) | 1.050 | 30 | 13/14 | 8 | 6 | 2.790 | 0.036 | [Warning](../../art/renders/VFX/Greek/Athena/H1_Warning.png) | [Impact](../../art/renders/VFX/Greek/Athena/H1_Impact.png) |
+| Athena | [H2](../../art/evidence/VFX/DE_VFX_Athena_H2.json) | 3.000 | 32 | 15/16 | 6 | 5 | 2.448 | 0.258 | [Warning](../../art/renders/VFX/Greek/Athena/H2_Warning.png) | [Impact](../../art/renders/VFX/Greek/Athena/H2_Impact.png) |
+| Athena | [Ultimate](../../art/evidence/VFX/DE_VFX_Athena_Ultimate.json) | 5.000 | 38 | 19/20 | 8 | 5 | 2.564 | 0.751 | [Warning](../../art/renders/VFX/Greek/Athena/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Greek/Athena/Ultimate_Impact.png) |
+| Ra | [Basic](../../art/evidence/VFX/DE_VFX_Ra_Basic.json) | 8.000 | 24 | 12/13 | 7 | 6 | 2.961 | 0.070 | [Warning](../../art/renders/VFX/Egyptian/Ra/Basic_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Ra/Basic_Impact.png) |
+| Ra | [H1](../../art/evidence/VFX/DE_VFX_Ra_H1.json) | 12.000 | 30 | 15/16 | 8 | 7 | 2.719 | 0.156 | [Warning](../../art/renders/VFX/Egyptian/Ra/H1_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Ra/H1_Impact.png) |
+| Ra | [H2](../../art/evidence/VFX/DE_VFX_Ra_H2.json) | 3.000 | 32 | 17/18 | 7 | 6 | 2.453 | 0.259 | [Warning](../../art/renders/VFX/Egyptian/Ra/H2_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Ra/H2_Impact.png) |
+| Ra | [Ultimate](../../art/evidence/VFX/DE_VFX_Ra_Ultimate.json) | 5.000 | 38 | 21/22 | 8 | 6 | 2.568 | 0.752 | [Warning](../../art/renders/VFX/Egyptian/Ra/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Ra/Ultimate_Impact.png) |
+| Horus | [Basic](../../art/evidence/VFX/DE_VFX_Horus_Basic.json) | 2.500 | 24 | 12/12 | 8 | 7 | 2.901 | 0.042 | [Warning](../../art/renders/VFX/Egyptian/Horus/Basic_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Horus/Basic_Impact.png) |
+| Horus | [H1](../../art/evidence/VFX/DE_VFX_Horus_H1.json) | 1.050 | 30 | 15/16 | 9 | 7 | 2.811 | 0.036 | [Warning](../../art/renders/VFX/Egyptian/Horus/H1_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Horus/H1_Impact.png) |
+| Horus | [H2](../../art/evidence/VFX/DE_VFX_Horus_H2.json) | 3.000 | 32 | 17/18 | 7 | 6 | 2.453 | 0.259 | [Warning](../../art/renders/VFX/Egyptian/Horus/H2_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Horus/H2_Impact.png) |
+| Horus | [Ultimate](../../art/evidence/VFX/DE_VFX_Horus_Ultimate.json) | 5.000 | 38 | 21/22 | 8 | 6 | 2.568 | 0.752 | [Warning](../../art/renders/VFX/Egyptian/Horus/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Horus/Ultimate_Impact.png) |
+| Neith | [Basic](../../art/evidence/VFX/DE_VFX_Neith_Basic.json) | 2.500 | 24 | 11/12 | 7 | 6 | 2.744 | 0.035 | [Warning](../../art/renders/VFX/Egyptian/Neith/Basic_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Neith/Basic_Impact.png) |
+| Neith | [H1](../../art/evidence/VFX/DE_VFX_Neith_H1.json) | 3.000 | 30 | 13/14 | 6 | 5 | 2.429 | 0.256 | [Warning](../../art/renders/VFX/Egyptian/Neith/H1_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Neith/H1_Impact.png) |
+| Neith | [H2](../../art/evidence/VFX/DE_VFX_Neith_H2.json) | 12.000 | 32 | 17/18 | 12 | 10 | 2.817 | 0.206 | [Warning](../../art/renders/VFX/Egyptian/Neith/H2_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Neith/H2_Impact.png) |
+| Neith | [Ultimate](../../art/evidence/VFX/DE_VFX_Neith_Ultimate.json) | 5.000 | 38 | 20/21 | 8 | 6 | 2.567 | 0.752 | [Warning](../../art/renders/VFX/Egyptian/Neith/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Neith/Ultimate_Impact.png) |
+| Anubis | [Basic](../../art/evidence/VFX/DE_VFX_Anubis_Basic.json) | 7.000 | 24 | 12/13 | 7 | 6 | 2.734 | 0.064 | [Warning](../../art/renders/VFX/Egyptian/Anubis/Basic_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Anubis/Basic_Impact.png) |
+| Anubis | [H1](../../art/evidence/VFX/DE_VFX_Anubis_H1.json) | 3.000 | 30 | 14/15 | 6 | 5 | 2.432 | 0.256 | [Warning](../../art/renders/VFX/Egyptian/Anubis/H1_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Anubis/H1_Impact.png) |
+| Anubis | [H2](../../art/evidence/VFX/DE_VFX_Anubis_H2.json) | 12.000 | 32 | 18/19 | 12 | 10 | 2.822 | 0.206 | [Warning](../../art/renders/VFX/Egyptian/Anubis/H2_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Anubis/H2_Impact.png) |
+| Anubis | [Ultimate](../../art/evidence/VFX/DE_VFX_Anubis_Ultimate.json) | 5.000 | 38 | 21/22 | 8 | 6 | 2.561 | 0.752 | [Warning](../../art/renders/VFX/Egyptian/Anubis/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Egyptian/Anubis/Ultimate_Impact.png) |
+| Tsukuyomi | [Basic](../../art/evidence/VFX/DE_VFX_Tsukuyomi_Basic.json) | 8.000 | 24 | 11/12 | 7 | 6 | 2.767 | 0.070 | [Warning](../../art/renders/VFX/Japanese/Tsukuyomi/Basic_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Tsukuyomi/Basic_Impact.png) |
+| Tsukuyomi | [H1](../../art/evidence/VFX/DE_VFX_Tsukuyomi_H1.json) | 3.000 | 30 | 13/14 | 6 | 5 | 2.430 | 0.256 | [Warning](../../art/renders/VFX/Japanese/Tsukuyomi/H1_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Tsukuyomi/H1_Impact.png) |
+| Tsukuyomi | [H2](../../art/evidence/VFX/DE_VFX_Tsukuyomi_H2.json) | 3.000 | 32 | 16/17 | 7 | 6 | 2.449 | 0.258 | [Warning](../../art/renders/VFX/Japanese/Tsukuyomi/H2_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Tsukuyomi/H2_Impact.png) |
+| Tsukuyomi | [Ultimate](../../art/evidence/VFX/DE_VFX_Tsukuyomi_Ultimate.json) | 5.000 | 38 | 20/21 | 8 | 6 | 2.567 | 0.752 | [Warning](../../art/renders/VFX/Japanese/Tsukuyomi/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Tsukuyomi/Ultimate_Impact.png) |
+| Raijin | [Basic](../../art/evidence/VFX/DE_VFX_Raijin_Basic.json) | 2.500 | 24 | 11/11 | 8 | 7 | 2.736 | 0.042 | [Warning](../../art/renders/VFX/Japanese/Raijin/Basic_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Raijin/Basic_Impact.png) |
+| Raijin | [H1](../../art/evidence/VFX/DE_VFX_Raijin_H1.json) | 3.000 | 30 | 13/14 | 6 | 5 | 2.422 | 0.256 | [Warning](../../art/renders/VFX/Japanese/Raijin/H1_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Raijin/H1_Impact.png) |
+| Raijin | [H2](../../art/evidence/VFX/DE_VFX_Raijin_H2.json) | 1.050 | 32 | 17/18 | 12 | 10 | 2.962 | 0.038 | [Warning](../../art/renders/VFX/Japanese/Raijin/H2_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Raijin/H2_Impact.png) |
+| Raijin | [Ultimate](../../art/evidence/VFX/DE_VFX_Raijin_Ultimate.json) | 5.000 | 38 | 20/21 | 8 | 6 | 2.555 | 0.752 | [Warning](../../art/renders/VFX/Japanese/Raijin/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Raijin/Ultimate_Impact.png) |
+| Susanoo | [Basic](../../art/evidence/VFX/DE_VFX_Susanoo_Basic.json) | 2.500 | 24 | 10/10 | 7 | 6 | 2.642 | 0.042 | [Warning](../../art/renders/VFX/Japanese/Susanoo/Basic_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Susanoo/Basic_Impact.png) |
+| Susanoo | [H1](../../art/evidence/VFX/DE_VFX_Susanoo_H1.json) | 12.000 | 30 | 13/14 | 7 | 6 | 2.692 | 0.156 | [Warning](../../art/renders/VFX/Japanese/Susanoo/H1_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Susanoo/H1_Impact.png) |
+| Susanoo | [H2](../../art/evidence/VFX/DE_VFX_Susanoo_H2.json) | 3.000 | 32 | 15/16 | 6 | 5 | 2.441 | 0.258 | [Warning](../../art/renders/VFX/Japanese/Susanoo/H2_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Susanoo/H2_Impact.png) |
+| Susanoo | [Ultimate](../../art/evidence/VFX/DE_VFX_Susanoo_Ultimate.json) | 5.000 | 38 | 19/20 | 8 | 5 | 2.545 | 0.751 | [Warning](../../art/renders/VFX/Japanese/Susanoo/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Susanoo/Ultimate_Impact.png) |
+| Amaterasu | [Basic](../../art/evidence/VFX/DE_VFX_Amaterasu_Basic.json) | 7.000 | 24 | 11/12 | 7 | 6 | 2.744 | 0.064 | [Warning](../../art/renders/VFX/Japanese/Amaterasu/Basic_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Amaterasu/Basic_Impact.png) |
+| Amaterasu | [H1](../../art/evidence/VFX/DE_VFX_Amaterasu_H1.json) | 1.050 | 30 | 14/15 | 9 | 8 | 2.805 | 0.036 | [Warning](../../art/renders/VFX/Japanese/Amaterasu/H1_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Amaterasu/H1_Impact.png) |
+| Amaterasu | [H2](../../art/evidence/VFX/DE_VFX_Amaterasu_H2.json) | 1.050 | 32 | 17/18 | 12 | 10 | 2.967 | 0.038 | [Warning](../../art/renders/VFX/Japanese/Amaterasu/H2_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Amaterasu/H2_Impact.png) |
+| Amaterasu | [Ultimate](../../art/evidence/VFX/DE_VFX_Amaterasu_Ultimate.json) | 5.000 | 38 | 20/21 | 8 | 6 | 2.567 | 0.752 | [Warning](../../art/renders/VFX/Japanese/Amaterasu/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Japanese/Amaterasu/Ultimate_Impact.png) |
+| Inti | [Basic](../../art/evidence/VFX/DE_VFX_Inti_Basic.json) | 8.000 | 24 | 10/11 | 7 | 6 | 2.924 | 0.070 | [Warning](../../art/renders/VFX/Inca/Inti/Basic_Warning.png) | [Impact](../../art/renders/VFX/Inca/Inti/Basic_Impact.png) |
+| Inti | [H1](../../art/evidence/VFX/DE_VFX_Inti_H1.json) | 3.000 | 30 | 12/13 | 6 | 5 | 2.428 | 0.256 | [Warning](../../art/renders/VFX/Inca/Inti/H1_Warning.png) | [Impact](../../art/renders/VFX/Inca/Inti/H1_Impact.png) |
+| Inti | [H2](../../art/evidence/VFX/DE_VFX_Inti_H2.json) | 3.000 | 32 | 15/16 | 6 | 5 | 2.448 | 0.258 | [Warning](../../art/renders/VFX/Inca/Inti/H2_Warning.png) | [Impact](../../art/renders/VFX/Inca/Inti/H2_Impact.png) |
+| Inti | [Ultimate](../../art/evidence/VFX/DE_VFX_Inti_Ultimate.json) | 5.000 | 38 | 19/20 | 8 | 6 | 2.564 | 0.751 | [Warning](../../art/renders/VFX/Inca/Inti/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Inca/Inti/Ultimate_Impact.png) |
+| Viracocha | [Basic](../../art/evidence/VFX/DE_VFX_Viracocha_Basic.json) | 2.500 | 24 | 10/10 | 7 | 6 | 2.642 | 0.042 | [Warning](../../art/renders/VFX/Inca/Viracocha/Basic_Warning.png) | [Impact](../../art/renders/VFX/Inca/Viracocha/Basic_Impact.png) |
+| Viracocha | [H1](../../art/evidence/VFX/DE_VFX_Viracocha_H1.json) | 1.050 | 30 | 13/14 | 8 | 7 | 2.786 | 0.036 | [Warning](../../art/renders/VFX/Inca/Viracocha/H1_Warning.png) | [Impact](../../art/renders/VFX/Inca/Viracocha/H1_Impact.png) |
+| Viracocha | [H2](../../art/evidence/VFX/DE_VFX_Viracocha_H2.json) | 3.000 | 32 | 15/16 | 6 | 5 | 2.441 | 0.258 | [Warning](../../art/renders/VFX/Inca/Viracocha/H2_Warning.png) | [Impact](../../art/renders/VFX/Inca/Viracocha/H2_Impact.png) |
+| Viracocha | [Ultimate](../../art/evidence/VFX/DE_VFX_Viracocha_Ultimate.json) | 5.000 | 38 | 19/20 | 8 | 6 | 2.545 | 0.751 | [Warning](../../art/renders/VFX/Inca/Viracocha/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Inca/Viracocha/Ultimate_Impact.png) |
+| Supay | [Basic](../../art/evidence/VFX/DE_VFX_Supay_Basic.json) | 2.500 | 24 | 10/10 | 7 | 6 | 2.804 | 0.042 | [Warning](../../art/renders/VFX/Inca/Supay/Basic_Warning.png) | [Impact](../../art/renders/VFX/Inca/Supay/Basic_Impact.png) |
+| Supay | [H1](../../art/evidence/VFX/DE_VFX_Supay_H1.json) | 12.000 | 30 | 13/14 | 7 | 6 | 2.719 | 0.156 | [Warning](../../art/renders/VFX/Inca/Supay/H1_Warning.png) | [Impact](../../art/renders/VFX/Inca/Supay/H1_Impact.png) |
+| Supay | [H2](../../art/evidence/VFX/DE_VFX_Supay_H2.json) | 3.000 | 32 | 15/16 | 6 | 5 | 2.448 | 0.258 | [Warning](../../art/renders/VFX/Inca/Supay/H2_Warning.png) | [Impact](../../art/renders/VFX/Inca/Supay/H2_Impact.png) |
+| Supay | [Ultimate](../../art/evidence/VFX/DE_VFX_Supay_Ultimate.json) | 5.000 | 38 | 19/20 | 8 | 6 | 2.564 | 0.751 | [Warning](../../art/renders/VFX/Inca/Supay/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Inca/Supay/Ultimate_Impact.png) |
+| Pachamama | [Basic](../../art/evidence/VFX/DE_VFX_Pachamama_Basic.json) | 7.000 | 24 | 11/12 | 7 | 6 | 2.744 | 0.064 | [Warning](../../art/renders/VFX/Inca/Pachamama/Basic_Warning.png) | [Impact](../../art/renders/VFX/Inca/Pachamama/Basic_Impact.png) |
+| Pachamama | [H1](../../art/evidence/VFX/DE_VFX_Pachamama_H1.json) | 3.000 | 30 | 13/14 | 6 | 5 | 2.429 | 0.256 | [Warning](../../art/renders/VFX/Inca/Pachamama/H1_Warning.png) | [Impact](../../art/renders/VFX/Inca/Pachamama/H1_Impact.png) |
+| Pachamama | [H2](../../art/evidence/VFX/DE_VFX_Pachamama_H2.json) | 3.000 | 32 | 16/17 | 7 | 6 | 2.449 | 0.258 | [Warning](../../art/renders/VFX/Inca/Pachamama/H2_Warning.png) | [Impact](../../art/renders/VFX/Inca/Pachamama/H2_Impact.png) |
+| Pachamama | [Ultimate](../../art/evidence/VFX/DE_VFX_Pachamama_Ultimate.json) | 5.000 | 38 | 20/21 | 8 | 6 | 2.567 | 0.752 | [Warning](../../art/renders/VFX/Inca/Pachamama/Ultimate_Warning.png) | [Impact](../../art/renders/VFX/Inca/Pachamama/Ultimate_Impact.png) |
+
+## Import and regression
+
+The incremental batch Editor checks above cover the generated assets. The clean import and macOS build are scheduled after the roster and arena extensions.
+
+## Open issues and limits
+
+No unresolved baseline art defects were identified in the sampled tests. Physical Android and iOS performance testing at 60 and 30 FPS is deferred by agreement. Individual targeting shapes and visual durations remain configurable pending gameplay decisions.

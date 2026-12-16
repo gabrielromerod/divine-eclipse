@@ -580,3 +580,7 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | DE_Inti_Weave · Material | Verified in Unity | [DE_Inti_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Materials/DE_Inti_Weave.mat) |
 | DE_Additive · Shader | Rendered | [DE_Additive.shader](../../client/Divine%20Eclipse/Assets/Art/VFX/DE_Additive.shader) |
 | Ability previews | 64 glossary slots | [AbilityPreviews.json](../../client/Divine%20Eclipse/Assets/Editor/Art/AbilityPreviews.json) |
+| asset-manifest | Updated | [asset-manifest.md](../../docs/art/asset-manifest.md) |
+| qa-report | Updated | [qa-report.md](../../docs/art/qa-report.md) |
+| Pipeline | Documented | [pipeline.md](../../docs/art/pipeline.md) |
+| Style | Recorded | [style-guide.md](../../docs/art/style-guide.md) |

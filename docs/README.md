@@ -17,11 +17,15 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the source of trut
 | [§10 · Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) | Abandonment, cancellation, and refund calculations |
 | [§11 · Open items](11-open-items.md) | Pending implementation, playtesting, and unresolved questions |
 | [Ability glossary](glossary.md) | How English names correspond to the Spanish originals |
+| [Art direction](art/style-guide.md) · [Manifest](art/asset-manifest.md) | Pantheon palettes, original sources, Unity paths and per-asset budgets |
+| [Art pipeline](art/pipeline.md) · [QA](art/qa-report.md) · [Progress](art/PROGRESS.md) | How to generate and verify models, animation, arena, particles and sprites |
 | [Decision records](#decision-records) | Which rules are settled and which parameters still need testing |
 | [Working instructions](../AGENTS.md) | Planned workspaces, contribution rules, and documentation updates |
 | [Project overview](../README.md) | Match summary, team, and implementation status |
 
 ## Decision records
+
+[MVP art and validation](decisions/2026-12-16-mvp-art.md) describes the asset pipeline and Mac test scope.
 
 [Unity project setup](decisions/2026-12-16-unity-training.md) records the first implementation separately from the original design.
 
