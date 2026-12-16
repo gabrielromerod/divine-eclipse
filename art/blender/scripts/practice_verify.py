@@ -1,6 +1,7 @@
 """Check the local arena evidence. No Unity settings or author assets are modified."""
 import csv
 import json
+import os
 import re
 import shutil
 import sys
@@ -13,11 +14,11 @@ from verify import git, digest, run, documents
 BASE = "5dd0f6c"
 PROJECT = UA.parent
 DEST = CHECK / "Practice"
-CLEAN = TMP / "BakedPractice"
+CLEAN = Path(os.environ.get("DE_SNAPSHOT", TMP / "BakedPractice"))
 SAMPLE = CLEAN / "art/evidence/Practice"
 # Only four outcrop importer flags and three Editor checks changed after the
 # profiling and training builds. A fresh run can use BakedPractice for all steps.
-MEASURE = TMP / "Regression" if (TMP / "Regression/commit").is_file() else CLEAN
+MEASURE = TMP / "Regression" if "DE_SNAPSHOT" not in os.environ and (TMP / "Regression/commit").is_file() else CLEAN
 PROFILE = MEASURE / "art/evidence/Practice"
 
 

@@ -1,9 +1,22 @@
 """Refresh both English tables from the actual Blender and Editor observations."""
 from catalog import *
 from collections import Counter
-from statistics import mean
+from statistics import median
+import csv
 VIS=UA/'Scripts/Visuals'
-EVENTS=OUT/'Arena/Events'
+PRACTICE=CHECK/'Practice'
+SCREEN=OUT/'Practice'
+EVENTS=SCREEN/'Events'
+GAME=UA/'Scripts/Arena'
+TOOLS=UA.parent/'ArenaTools'
+ROUTES=UNITY/'Environment/Arena/DE_Eclipse_Layout.json'
+AREAS=['Greek','Japanese','Inca','Egyptian','Eclipse']
+def measurements(name):
+    with (PRACTICE/(name+'.csv')).open() as f:
+        return list(csv.DictReader(f))
+def proof(name,label=None):return link(PRACTICE/name,label)
+def picture(name,label=None):return link(SCREEN/(name+'.png'),label)
+
 LIGHT=UA/'Scenes/Arena_MVP'
 REPORT=ROOT/'docs/art'
 ARENA=UNITY/'Environment/Arena'
@@ -40,13 +53,10 @@ def actors():
     return [g for g in ROSTER if '--in-progress' not in sys.argv or g in MVP or
         (evidence(g,'-skin').exists() and (g+' · Motion sheets | Inspected') in LOG.read_text())]
 def manifest():
-    placed=data(evidence('Placements'))['placement']
-    used=Counter(Path(row['asset']).stem for row in placed)
-    assert len(used)==len(KIT)+7 and all(used[part['id']]>0 for part in KIT)
     parts=['# Art asset manifest',
-        '[Champions](#champions) · [Clips](#animation-inventory) · [Ability previews](#ability-previews-and-icons) · [Arena](#arena) · [Objectives and spawns](#map-checklist) · [Lighting](#baked-lighting) · [Displays](#scene-displays) · [All positions](#all-scene-placements)',
+        '[Champions](#champions) · [Clips](#animation-inventory) · [Ability previews](#ability-previews-and-icons) · [Arena](#arena) · [Creatures](#jungle-encounters) · [Objectives and spawns](#map-checklist) · [Lighting](#baked-lighting) · [Displays](#scene-displays) · [All positions](#all-scene-placements)',
         'The [glossary](../glossary.md) supplies ability names. The asset IDs Poseidon and Athena correspond to Poseidón and Atenea. Links resolve to the exact source or Unity path. Each Unity asset travels with its .meta file. See [production log](PROGRESS.md), [pipeline](pipeline.md) and [measurements](qa-report.md).',
-        '## Champions',f"The [MVP](../09-mvp-scope.md) still has four champions. The [art extension](../decisions/2026-12-16-full-roster-art.md) adds twelve sets with {link(EDITOR/'Roster.json','release frames')} and a {link(VIS/'ChampionReleaseVisual.cs','receiver')} for the four existing effects per god. {link(OUT/'Roster/All.png','Lineup')} · {link(OUT/'Roster/UnityArena.png','Arena comparison')} · {link(OUT/'Roster/Portraits.png','Portraits')}.",
+        '## Champions',f"The competitive [MVP](../09-mvp-scope.md) has four champions. All 16 are selectable in [local practice](../06-match-flow.md#playing-in-unity). The [art extension](../decisions/2026-12-16-full-roster-art.md) adds twelve sets with {link(EDITOR/'Roster.json','release frames')} and a {link(VIS/'ChampionReleaseVisual.cs','receiver')} for the four existing effects per god. {link(OUT/'Roster/All.png','Lineup')} · {link(OUT/'Roster/UnityArena.png','Earlier 120 m comparison')} · {link(OUT/'Roster/Portraits.png','Portraits')}.",
         'Every row uses one shared Humanoid layout. The FBX contains the avatar and ten takes. The Animator uses in-place native clips. The triangle limit is 8,000–15,000 including attributes, with at most two materials and two 1,024 px atlases. Each portrait is a 512 px sprite.']
     heroes=[];moves=[]
     for g in actors():
@@ -72,45 +82,16 @@ def manifest():
             for (g,s),n in NAMES.items() for d in [fx(g,s)])),
         '### Shared and signature marks',f"One 256 px texture per material. All use {link(UNITY/'VFX/DE_Additive.shader')}.",
         table(['Mask','Material','Status'],([link(p),link(p.with_suffix('.mat')),'Rendered'] for p in sorted((UNITY/'VFX').rglob('*.png')) if not p.stem.endswith('_Seal')))]
-    parts+=['## Arena',
-        f"Editable {link(SRC/'Arena.blend')} · {link(UA/'Scenes/Arena_MVP.unity')} · {link(EDITOR/'ArenaKit.json','Import map')} · {link(evidence('Arena'),'Scene measurements')}. Triangles describe one module. Repeat placements share the same source. Paving and color atlases are 1,024 px. The linear finish mask is 128 px. Its red and alpha channels set metallic response and smoothness. Wind and warning masks are 512 px. The sky is 2,048 × 1,024 px.",
-        table(['Realm','Texture','Material','Status'],([r,links(sorted((ARENA/'Textures').glob(f'DE_{r}_*.png'))),
-               links(sorted((ARENA/'Materials').glob(f'DE_{r}_*.mat'))),'Imported'] for r in PALS)),
-        table(['Kit part','Role','Count','Triangles','Materials','Model','Prefab','Status'],([p['id'],p['role'],used[p['id']],p['triangles'],p['materials'],
-            link(ARENA/'Models'/(p['id']+'.fbx')),link(ARENA/'Prefabs'/(p['id']+'.prefab')),'Built'] for p in KIT))]
-    parts+=['### Regional dressing',
-         'Grove is an olive in Olympus, a cherry tree in the east, a palm in the west and ichu on a rock bank in the south. Greek laurel, Japanese pines, bamboo and torii, Inca terraces and stone walls, Egyptian obelisks and dunes flank open approaches. Terrain, ruins, rocks and low edging use the regional palettes.',
-         table(['Region','Overhead','Isometric','Altar','Sanctuary','Dressing'],([r]+[link(OUT/'Arena'/(r+shot+'.png'),shot) for shot in ['TopDown','Isometric','Altar','Sanctuary','Garden']] for r in list(PALS)[:4])),
-         f"Central sanctuary · {link(OUT/'Arena/EclipseTopDown.png','Overhead')} · {link(OUT/'Arena/EclipseIsometric.png','Isometric')}"]
-    nav=data(evidence('NavMeshOpen'))
-    checklist=[]
-    for p in nav['points']:
-        if p['kind'] in ('Grove','Terrain','Spire','Seat','Verge','Bamboo','StoneWall','Pine','Laurel','Ruin','Obelisk'):continue
-        purpose={'Gold10G':'Unsecured 10 G','DroppedGold':'Unsecured replacement, inactive','Explorer':'Discovery and Explorer',
-          'Guardian':'Custodian objective','StartingCache':'One neutral design, contents undefined','LostRelic':'Carry to a sanctuary',
-          'Altar':'Altar of Faith · 120 s','Relic':'The Final Eclipse · 20 s',
-          'Sanctuary':'Eclipse Sanctuary' if p['realm']=='Eclipse' else 'Secure loot and Lost Relic',
-          'Gate':'Access','Landslide':'Inactive, carving box','Terrace':'Elevated path','Ramp':'Walkable incline',
-          'Terrace end':'Navigation sample'}.get(p['kind'],'Spawn' if p['kind'].startswith('Spawn') else 'Event landmark')
-        x,y,z=(p['position'][i] for i in 'xyz')
-        fmt=lambda f:f'{f:.3f}' if abs(f)>=.0005 else '0'
-        checklist.append([p['key'],fmt(x),fmt(y),fmt(z),purpose,'Path complete' if p['objective'] else 'Placed'])
-    parts+=['### Map checklist',
-       f"Unity world coordinates in meters, with +Z north and +X east. {link(evidence('NavMeshOpen'),'Measured pivots and routes')} · {link(evidence('NavMeshClosed'),'Both landslides active')}. The [contract and loot amounts](../07-economy.md) identify the art. No component applies a reward or times a capture. Four placements share one neutral [starting cache](../11-open-items.md#art-integration-questions). Each of the eight Gold pickups represents 10 G. The inactive dropped variant is outside that count. The Guardian marks the Custodian objective.",
-       table(['Element','X','Y','Z','Use','Check'],checklist),
-       '### Contract, discovery and loot views',
-       ' · '.join(link(p,p.stem) for p in sorted((OUT/'Arena/Objects').glob('*.png'))),
-       f"Humanoid {link(ARENA/'Navigation/DE_Eclipse_Walkable.asset','baked navigation data')} · {link(EDITOR/'ArenaNavigation.cs','bake and path checks')}"]
-    parts+=installation(placed)
+    parts+=practice_manifest()
     text='\n'.join(parts).replace('%20',' ')
-    for directory in (UNITY,LIGHT,VIS,SRC):
+    for directory in (UNITY,LIGHT,VIS,SRC,GAME):
         for p in directory.rglob('*'):
             if p.is_file() and p.suffix!='.meta':
                 assert rel(p)+')' in text,'Missing from manifest: '+rel(p)
     record(REPORT/'asset-manifest.md',parts)
 def qa():
     proofs=[];clips=[];frames=0;triggers=[];gaps=[];drift=[]
-    imported=data(evidence('ImportReview'))
+    imported=data(PRACTICE/'ImportReview.json')
     for g in actors():
         b=data(evidence(g));u=data(evidence(g,'-Unity'));ins=data(evidence(g,'-inspection'))
         assert all(not v['groups'] for v in ins.values()),g
@@ -148,11 +129,11 @@ def qa():
     assert sum(s['frames'] for s in sampled)==7192 and len(loops)==48 and all(s['loopChange']==0 for s in loops)
     peak=max(sampled,key=lambda m:m['peakChange'])
     lines=['# Art QA report',
-           '[Champions](#character-budgets) · [Motion](#motion-review) · [Releases](#extended-roster) · [Arena](#arena) · [Lighting](#lighting) · [Event previews](#event-previews) · [Rendering](#editor-rendering) · [Particles](#effect-budgets) · [Regression](#import-and-regression) · [Limits](#open-issues-and-limits)',
-           'Recorded December 16, 2026 on Apple Silicon with Blender 5.2.2 LTS, Unity 6000.7.0f1 and URP 17.7.0. Arena captures and frame measurements used the Mobile quality tier. [Pipeline](pipeline.md) · [asset paths](asset-manifest.md) · [production log](PROGRESS.md).',
-           f"All {len(imported['instances'])} Humanoid prefabs loaded in Arena_MVP. The {link(evidence('ImportReview'),'batch review')} played {imported['clips']} states and verified {imported['releases']} releases on the twelve additions. {link(OUT/'Roster/UnityArena.png','Unity lineup')} · {link(OUT/'Arena/Isometric.png','Arena overview')} · {link(EVENTS/'Weather.png','Four events')}. Device frame rates remain unmeasured.",
+           '[Champions](#character-budgets) · [Motion](#motion-review) · [Releases](#extended-roster) · [Arena](#arena) · [Practice](#local-practice) · [Lighting](#lighting) · [Event previews](#event-previews) · [Rendering](#editor-rendering) · [Particles](#effect-budgets) · [Regression](#import-and-regression) · [Limits](#open-issues-and-limits)',
+           'Recorded December 16, 2026 on Apple Silicon with Blender 5.2.2 LTS, Unity 6000.7.0f1 and URP 17.7.0. The paired map profiles used the Mobile quality tier. The populated Play Mode profile used the same render pipeline on the Standalone PC tier. [Pipeline](pipeline.md) · [asset paths](asset-manifest.md) · [production log](PROGRESS.md).',
+           f"All {len(imported['instances'])} Humanoid prefabs loaded in Arena_MVP. The {link(PRACTICE/'ImportReview.json','batch review')} played {imported['clips']} states and verified {imported['releases']} releases on the twelve additions. {link(OUT/'Roster/UnityArena.png','Earlier Unity lineup')} · {picture('Map/Isometric','Arena overview')} · {picture('HUD/local','In play')}. Device frame rates remain unmeasured.",
            '## Character budgets',
-           '![The sixteen champions at their spawn points in Arena_MVP](../../art/renders/Roster/UnityArena.png)',
+           '![Earlier art comparison of all sixteen champions on the 120 m map](../../art/renders/Roster/UnityArena.png)',
            'Unity and Blender triangle counts agree. Each character has a valid Humanoid avatar and two URP Lit materials sharing one square atlas. Vertex influence count is at most two. Height includes regalia in the imported idle pose.',
            table(['God','Triangles','Materials','Atlas px','Height m','Avatar and controller','Turntable','Camera','Inspection'],proofs),
            '## Motion review',
@@ -170,29 +151,8 @@ def qa():
             table(['Review','Champion order'],([link(OUT/'Roster'/(realm+'Releases.png'),realm),
                 ', '.join(g for g in ROSTER if g not in MVP and CHAMPS[g]==realm)] for realm in list(PALS)[:4]))]
     lines+=[f"Common-scale {link(OUT/'Roster/All.png','lineup of sixteen')} and {link(OUT/'Roster/ByPantheon.png','four rows')} use one Blender camera and light rig. The rows show Mage, Tank, Assassin and Support from left to right. The {link(OUT/'Roster/Portraits.png','portrait sheet')} compares the 512 px portraits at half size. Expanding the roster did not change the four original prefabs."]
-    lines+=[f"Neith’s {link(out('Neith')/'Unity/BasicAttackDraw.png','draw')} and {link(out('Neith')/'Unity/BasicAttackReleased.png','release')} use an animated bowstring. The {link(out('Poseidon')/'Motion/BasicAttack.png','Poseidon thrust')} and {link(out('Susanoo')/'Motion/BasicAttack.png','Susanoo sweep')} are contact attacks. The {link(evidence('Scope'),'protected file check')} covers original model sources, Unity assets, effects, icon sets and review images."]
-    a=data(evidence('Arena'))
-    lines+=['## Arena',
-         '![Four regional approaches and the central sanctuary beneath the eclipse](../../art/renders/Arena/Isometric.png)',
-         f"{link(evidence('Arena'),'Unity measurement')} · {a['width']:.3f} × {a['depth']:.3f} m · {len(KIT)} kit parts · {a['pieces']} instances · {a['triangles']:,} environment triangles. The scene contains {a['altars']} regional altars, {a['regionalSanctuaries']} regional sanctuaries, {a['centralSanctuaries']} central sanctuary, {a['relics']} central relic and {a['accesses']} gates. Four MVP prefabs instantiated.",
-         ' · '.join(link(OUT/'Arena'/(k+'.png'),k) for k in ('TopDown','Isometric','Gameplay','Greek','Japanese','Inca','Egyptian')),
-         'See [all overhead, oblique and close views](asset-manifest.md#regional-dressing) and the [map checklist and positions](asset-manifest.md#map-checklist).',
-         'A 0.5 m flood fill uses floor raycasts and a capsule to test structure approaches, access points and spawns from the center. This physics test is independent of pathfinding.',
-         table(['Configuration','Reachable cells','Missing floor cells','Routes'],([link(OUT/'Arena'/img,k),f"{a[k]['reachable']:,}",a[k]['missingFloor'],len(a[k]['routes'])] for k,img in [('open','PathsOpen.png'),('landslides','PathsBlocked.png')]))]
-    op,blocked=[data(evidence('NavMesh'+v)) for v in ('Open','Closed')]
-    sightings=data(evidence('Sightlines'))['items']
-    assert op['targets']==blocked['targets'] and not op['carved'] and blocked['carved']
-    assert all(p['status']=='PathComplete' for t in (op,blocked) for p in t['paths'])
-    assert len(op['paths'])==len(blocked['paths'])==4*(op['targets']-1)
-    by_key=lambda t:{(r['spawn'],r['target']):r['length'] for r in t['paths']}
-    lengths=by_key(op)
-    detours=[l-lengths[k] for k,l in by_key(blocked).items() if l>lengths[k]+.1]
-    assert len(detours)>=8 and len(sightings)==19
-    lines+=['### Navigation and sightlines',
-        f"Unity AI Navigation 2.0.17. DE_Eclipse_Arena uses the Humanoid profile with {op['radius']} m radius, {op['height']:g} m height and {op['climb']} m climb. Its NavMeshSurface collects child colliders at {op['voxel']} m per voxel in tiles of {op['tileSize']} voxels. Two stationary box obstacles carve the terraces. No movement agents or links are needed for the art pass.",
-        f"Each of four spawns reached the other three and every designated objective and route sample. Tested {len(op['paths'])} paths per state in Play Mode. The nearest walkable point must be within 0.24 m horizontally. {link(evidence('NavMeshOpen'),'Open')} had {op['triangles']:,} navigation triangles. {link(evidence('NavMeshClosed'),'Blocked')} had {blocked['triangles']:,}. {len(detours)} routes lengthened by more than 0.1 m. The longest detour added {max(detours):.2f} m. Reopening restored both terrace centers.",
-        f"{link(evidence('Sightlines'),'Visibility')} compares 256 px white silhouettes before and after restoring surrounding geometry as black occluders. View angle matches gameplay. Lowest retained area across {len(sightings)} active pickups, markers and relics was {min(p['fraction'] for p in sightings):.2%}. Moving a Gold pickup along its lane and reducing a tree restored the Japanese sightlines. This measures static geometry at rest."]
-    lines+=arena_checks(op)
+    lines+=[f"Neith’s {link(out('Neith')/'Unity/BasicAttackDraw.png','draw')} and {link(out('Neith')/'Unity/BasicAttackReleased.png','release')} use an animated bowstring. The {link(out('Poseidon')/'Motion/BasicAttack.png','Poseidon thrust')} and {link(out('Susanoo')/'Motion/BasicAttack.png','Susanoo sweep')} are contact attacks. The {proof('Scope.json','protected file check')} covers original model sources, Unity assets, effects and icon sets."]
+    lines+=practice_qa()
     fxrows=[]
     for g,s in NAMES:
         d=fx(g,s);w,i=fx_imgs(g,s)
@@ -207,75 +167,8 @@ def qa():
     lines+=integration(imported)
     record(REPORT/'qa-report.md',lines)
 
-def installation(placed):
-    lighting=ARENA/'Lighting'
-    lights=data(evidence('Lighting'))
-    rows=[[link(lighting/'DE_Eclipse_Dawn.lighting'),'Bake settings',f"{lights['texelsPerMeter']:g} texels/m"],
-          [link(LIGHT/'LightingData.asset'),'Baked scene data',f"{lights['probeCount']} probes"]]
-    for record in lights['samples']:
-        rows.append([link(UA.parent/record['profile']),record['region']+' volume',
-                     'Global' if record['region']=='Eclipse' else '4 m blend'])
-    for m in lights['maps']:
-        rows.append([link(UA.parent/m['asset']),m['format']+' lightmap',f"{m['width']} × {m['height']} px · {m['receivers']} receivers"])
-    for p in sorted(LIGHT.glob('Reflection*.exr')):
-        rows.append([link(p),'Baked reflection','128 px per face'])
-    visuals=[p for p in placed if p['kind']=='Visual']
-    parts=['### Baked lighting',
-        f"One real-time directional light, nine baked points and one sky. {link(evidence('Lighting'),'Light samples')} · {link(OUT/'Arena/EclipseSky.png','Sky view')}.",
-        table(['Asset','Use','Setting'],rows),'### Scene displays',
-        f"Three meshes from {link(SRC/'Weather.blend')} are bound directly in Arena_MVP. {link(EDITOR/'ArenaDisplays.cs','Assembly')} · {link(EDITOR/'ArenaPreview.cs','Preview controls')} · {link(EDITOR/'PreviewReview.cs','Verification')} · {link(evidence('EventPreviews'),'Measurements')}.",
-        table(['Mesh','Purpose','Triangles','Instances'],(
-            [link(UA.parent/f),{'Footprint':'Ground marks, capture and boundary','Veil':'Moving atmospheric layers','Fork':'Lightning'}[Path(f).stem.split('_')[-1]],
-             next(x['triangles'] for x in visuals if x['asset']==f),sum(x['asset']==f for x in visuals)] for f in sorted(set(v['asset'] for v in visuals)))),
-        'URP shaders · '+links(sorted((ARENA/'Materials').glob('*.shader'))),
-        table(['Component','Count','Role'],[
-            [link(VIS/'EnvironmentalEventVisual.cs'),4,'Warn, show and clear a regional event. The Inca assembly toggles two carving obstacles.'],
-            [link(VIS/'EclipseRingVisual.cs'),1,'Depth-aware safe boundary and exterior shade'],
-            [link(VIS/'CaptureAreaVisual.cs'),5,'Four regional altars and the central relic. Fill and owner come from the caller.']]),
-        '### All scene placements',
-        f"{link(evidence('Placements'),'Full renderer inventory')} includes FBX, transform, active state, colliders, lightmap, material count, static batching flag and triangle count. The tables below give every renderer pivot in meters. Indices distinguish repeated names. The [map checklist](#map-checklist) also includes empty spawn transforms and route samples. The four original champions occupy the seats for scale. The scene contains no mobs."]
-    groups={}
-    for p in placed:
-        root,sub,tail=p['hierarchy'].split('/',2)
-        key=root if p['kind']=='Visual' else root+'/'+sub
-        name=sub+'/'+tail if p['kind']=='Visual' else tail
-        coords=['0' if abs(x)<.0005 else f'{x:.3f}' for x in (p['pivot'][axis] for axis in 'xyz')]
-        groups.setdefault(key,[]).append(['`'+name+'`',*coords,'Shown' if p['active'] else 'Off'])
-    assert len(groups)==6 and len(placed)==sum(map(len,groups.values()))
-    for key,items in groups.items():
-        parts+=['<details>\n<summary>'+key+' · '+str(len(items))+' renderers</summary>',
-                table(['Path','X','Y','Z','At rest'],items),'</details>']
-    return parts
-
-def arena_checks(op):
-    assert op==data(evidence('NavMeshReopened'))
-    goals=[p for p in op['points'] if p['objective']]
-    spawns=[p for p in goals if p['kind'].startswith('Spawn ')]
-    for route in ('Open','Closed','Reopened'):
-        report=data(evidence('NavMesh'+route))
-        assert {(x['spawn'],x['target']) for x in report['paths'] if x['status']=='PathComplete'}=={
-            (s['key'],d['key']) for s in spawns for d in goals if s!=d}
-    distance=lambda v:(v['x']**2+v['z']**2)**.5
-    radii=[distance(s['position']) for s in spawns]
-    assert len(spawns)==4 and max(radii)-min(radii)<.001
-    assert all(sum(p['kind']=='Gold10G' and p['realm']==region for p in goals)==2 for region in PALS if region!='Eclipse')
-    visible=data(evidence('CaptureSightlines'))['items']
-    assert len(visible)==5 and min(c['fraction'] for c in visible)>.98
-    lights=data(evidence('Lighting'))
-    assert len(lights['samples'])==5 and all(d['mean8BitDelta']>.15 for d in lights['samples'])
-    assert lights['mapped']==sum(d['receivers'] for d in lights['maps'])
-    parts=[f"The four spawns sit {radii[0]:.2f} m from center at 90° intervals. Each state contains exactly {len(goals)-1} complete paths from each spawn, including both Gold positions per region. The {link(evidence('NavMeshReopened'),'restored path report')} matches the original open report, including lengths and corner counts.",
-        f"The least visible of the five {link(evidence('CaptureSightlines'),'capture indicators')} retained {min(x['fraction'] for x in visible):.2%} of its projected area after reducing and lowering the floating part of the relic. The relic pivot stayed fixed.",
-        '### Lighting',
-        f"The {link(evidence('Lighting'),'reloaded bake')} uses one real-time directional light, {lights['baked']} baked point lights, {lights['probeCount']} light probes and a {lights['probeResolution']} px reflection probe. {lights['mapped']} static surfaces map to {len(lights['maps'])} non-directional lightmaps. {lights['probeReceivers']} mesh renderers and the four champion skins use blended probes. See [lighting paths](asset-manifest.md#baked-lighting) and the {link(OUT/'Arena/EclipseSky.png','eclipse sky')}.",
-        'Each reading samples upward incident RGB at 1.6 m above the center or regional altar. The last column measures mean absolute 8-bit RGB change with that volume toggled. The camera samples each grade at its ground focus.',
-        table(['Profile','Temperature','Tint','Probe RGB','Mean change / 255'],(
-            [link(UA.parent/s['profile'],s['region']),f"{s['temperature']:g}",f"{s['tint']:g}",
-             ', '.join(f"{s['incident'][x]:.3f}" for x in 'rgb'),f"{s['mean8BitDelta']:.2f}"] for s in lights['samples']))]
-    return parts+visual_tests()+rendering()
-
 def visual_tests():
-    evidence_file=evidence('EventPreviews')
+    evidence_file=PRACTICE/'EventPreviews.json'
     preview=data(evidence_file)
     assert len(set(preview['frames']))==47 and preview['quality']=='Mobile'
     linked=set()
@@ -293,9 +186,9 @@ def visual_tests():
         weather.append([region,item['effect'],item['warnings'],f"{item['playSeconds']:g}",
             *(frame(region+'_'+step,step) for step in ('Warning','Play','Motion','Coverage','Stop')),
             f"{item['animationDelta']:.2f}",f"{item['stoppedDelta']:.2f}"])
-    dim=preview['outsideMeanRGB8At25']
+    dim=preview['outsideMeanRGB8At33']
     assert all(a>b for a,b in zip(dim,dim[1:]))
-    requested=[85,55,40,25,12,3]
+    requested=[113,73,53,33,16,4]
     assert [p['requested'] for p in preview['rings']]==requested
     circles=[]
     for p in preview['rings']:
@@ -313,78 +206,297 @@ def visual_tests():
     return ['## Event previews',
         f"The {link(EDITOR/'ArenaPreview.cs','preview window')} drove {link(evidence_file,'47 captures')} in the Mobile profile of the Mac Editor. CaptureMobile exercised the same controls on a temporary scene load outside Play Mode. The NavMesh closure tests ran in Play Mode. The visuals have no event schedule, damage, chance or scoring logic.",
         '### Regional events',
-        f"All four received a five-second warning. Lightning uses a one-second sample for art review. The other durations match [the event table](../05-map-and-eclipse.md#advanced-environmental-mechanics). The caller controls each transition. Only the two Inca obstacles were active during a collapse. {link(EVENTS/'Weather.png','Four-state comparison')} · {link(EVENTS/'Landmarks.png','Regional coverage')}.",
+        f"All four received a five-second warning. Lightning uses a one-second sample for art review. The other durations match [the event table](../05-map-and-eclipse.md#advanced-environmental-mechanics). The caller controls each transition. Only the two Inca obstacles were active during a collapse.",
         'Motion change compares two samples while the effect plays. Stop change compares the final frame with the clear region. Both are mean absolute differences per RGB channel on a 0–255 scale.',
         table(['Region','Effect','Zones','Play input (s)','Telegraph','Active','Next','Coverage','Clear','Motion change','Stop change'],weather),
         '### Eclipse boundary',
-        f"Each 1,536 px overhead image measures the brightest added radial band against the same view without the boundary. Interior change excludes the 0.85 m nearest the band. To isolate tint strength, a separate test held the radius at 25 m and measured mean RGB from 28 to 53 m for each tier. The exterior darkens at every step. {link(EVENTS/'Radii.png','Six radii')} · {link(EVENTS/'Edge.png','Edge views')}.",
-        table(['Requested m','Tier','Peak m','Error m','m/px','Interior change','Exterior at 25 m','Overhead','Isometric'],circles),
+        f"Each 1,536 px overhead image measures the brightest added radial band against the same view without the boundary. Interior change excludes the 0.85 m nearest the band. To isolate tint strength, a separate test held the radius at 33 m and measured mean RGB from 36 to 67 m for each tier. The exterior darkens at every step.",
+        table(['Requested m','Tier','Peak m','Error m','m/px','Interior change','Exterior at 33 m','Overhead','Isometric'],circles),
         '### Capture areas',
-        f"Each {link(EVENTS/'Dials.png','dial')} has nine walkable samples, one at its center and eight at 76% of its displayed radius. The visual radius follows the dais. The [relic](../07-economy.md#the-final-eclipse-and-pot-closure) represents a 20-second capture. The four [Altar of Faith](../07-economy.md#divine-contracts) displays accept the same normalized fill input. Only the caller determines eligibility, elapsed time and ownership. Resetting fill preserved the given owner. Restoring the neutral color then reproduced the initial frame.",
+        f"Each dial has nine walkable samples, one at its center and eight at 76% of its displayed radius. The visual radius follows the dais. The [relic](../07-economy.md#the-final-eclipse-and-pot-closure) represents a 20-second capture. The four [Altar of Faith](../07-economy.md#divine-contracts) displays accept the same normalized fill input. Only the caller determines eligibility, elapsed time and ownership. Resetting fill preserved the given owner. Restoring the neutral color then reproduced the initial frame.",
         table(['Region','Visual m','Walkable','Swatch','Empty','Half','Full','Reset change'],dials)]
 
-def rendering():
-    placements=data(evidence('Placements'))
-    pre=data(evidence('BeforeAtlas'))
-    cur=data(evidence('EditorFrames'))
-    comp=data(evidence('MaterialComparison'))
-    assert {k:v for k,v in pre.items() if k!='views'}=={k:v for k,v in cur.items() if k!='views'}
-    assert len(pre['views'])==len(cur['views'])==11 and cur['samples']==16
-    assert placements['activeTriangles']==sum(p['triangles'] for p in placements['placement'] if p['active'])
-    assert placements['allTriangles']==sum(p['triangles'] for p in placements['placement'])
-    rows=[];before=[];after=[]
-    for a,b in zip(pre['views'],cur['views']):
-        for key in ('name','orthoSize','focus'):assert a[key]==b[key]
-        for view in (a,b):
-            assert len(view['frames'])==cur['samples']
-            assert all(sample['drawCalls'] and sample['srpFlushes'] and sample['triangles'] for sample in view['frames'])
-        def peak(view,name):return max(frame[name] for frame in view['frames'])
-        batches=' / '.join(str(peak(b,s+'Batches')) for s in ('static','dynamic','instanced'))
-        rows.append([b['name'],peak(a,'drawCalls'),peak(b,'drawCalls'),f"{peak(b,'triangles'):,}",
-            peak(b,'srpDraws'),peak(b,'srpFlushes'),batches,peak(a,'passes'),peak(b,'passes')])
-        if b['name']!='Whole map':
-            before.append(peak(a,'drawCalls'));after.append(peak(b,'drawCalls'))
-    delta=[m['mean'] for m in comp['views']]
-    parts=['## Editor rendering',
-        f"At gameplay zoom, the ten sampled views took **{min(after)}–{max(after)} draw calls**. The whole-map review took {rows[-1][2]}. The {link(evidence('Placements'),'scene inventory')} has {placements['activeTriangles']:,} active mesh triangles at rest. That includes {placements['environment']:,} triangles for the environment, {placements['characters']:,} for four champions and {placements['indicators']} for five capture indicators. All enabled and disabled geometry totals {placements['allTriangles']:,} triangles. Submitted triangles below vary with culling and render passes.",
-        f"Unity {cur['engine']} on {cur['gpu']} with {cur['api']}, {cur['pipeline']}, render scale {cur['configuredRenderScale']:.1f}, one {cur['width']} × {cur['height']} camera target and SRP Batcher enabled. The {link(EDITOR/'FrameReview.cs','Editor sampler')} skipped {cur['warmups']} warm-up frames and recorded {cur['samples']} frames per view. Each cell gives the peak for that counter. Event views include a boundary at 40 m. The final view at play scale includes a half-filled relic and the 3 m boundary.",
-        f"Batch columns use the Render profiler category. SRP draws count calls handled by the SRP Batcher. Flushes count occurrences of the SRPBatcher.Flush marker. S / D / I gives static, dynamic and instanced batches separately. The editor reported zeros for those three counters. {placements['batchableInstances']} renderers carry the static batching flag. The Batches Count counter in this Editor belongs to UI Toolkit. It cannot measure scene batches.",
-        table(['View','Draws before','Draws now','Triangles','SRP draws','Flushes','S / D / I','SetPass before','SetPass now'],rows),
-        f"Combining the stone and inlay finish on 50 modules brought the {link(evidence('BeforeAtlas'),'original')} {min(before)}–{max(before)} gameplay draws down to the {link(evidence('EditorFrames'),'current counts')}. SetPass calls increased. Across {link(evidence('MaterialComparison'),str(len(delta))+' camera pairs')} the mean absolute RGB difference averaged {mean(delta):.2f}/255 per view and reached {max(delta):.2f}/255 in the most changed view. These samples do not establish mobile FPS."]
+def creatures():
+    rows=[]
+    for meta in data(EDITOR/'Guardians.json')['items']:
+        name=meta['id']
+        motions=[r for r in measurements('Guardians') if r['id']==name]
+        assert len(motions)==len(meta['clips']) and len(motions)==(6 if meta['boss'] else 5)
+        for row in motions:
+            assert int(row['triangles'])==meta['triangles'] and int(row['materials'])==meta['materials']==1
+            assert int(row['atlas'])==meta['texture']==1024 and float(row['travelM'])>0
+            assert row['loop']=='False' or float(row['endpointMM'])<1
+        rows.append((name,meta,motions))
+    return rows
+
+
+def creature_manifest():
+    active=Counter(r['occupant'] for r in measurements('Sites') if r['occupant'])
+    entries=[]
+    clips=[]
+    for name,d,motions in creatures():
+        folder=UNITY/'Environment/Guardians'/d['region']/name
+        model='DE_'+name+'_Guardian'
+        atlas=folder/'Textures'/('DE_'+name+'_Atlas.png')
+        assert dims(atlas)==(1024,1024)
+        assets=[folder/'Models'/(model+'.fbx'),folder/'Animations'/('DE_'+name+'_Controller.controller'),
+                folder/'Prefabs'/(model+'.prefab'),folder/'Materials'/('DE_'+name+'_Coat.mat'),atlas]
+        entries.append([name,d['region'],'Boss' if d['boss'] else 'Camp',active[name],f"{d['triangles']:,}",
+                        link(SRC/('DE_'+name+'.blend')),*(link(p) for p in assets),
+                        proof('Guardians/'+name+'.json','Measured')])
+        clips.append([name,d['bones'],*(next((f"{float(r['seconds']):.3f}" for r in motions if r['clip']==clip),'—')
+            for clip in ('Idle','Run','Attack','HitReact','Death','Special'))])
+    assert sum(row[3] for row in entries)==16
+    return ['## Jungle encounters',
+        f"Eight minor camps, four buff camps and four bosses use nine original rigs. Each uses one material and one 1,024 px atlas. Minor and buff creatures share a 1,500–4,000 triangle budget. Bosses use 8,000–15,000. {link(EDITOR/'Guardians.json','Import catalog')} · {link(ART/'blender/scripts/creatures.py','Blender source')} · [rewards](../04-pantheons-and-champions.md#jungle-encounters).",
+        table(['Creature','Region','Use','Sites','Triangles','Source','FBX','Animator','Prefab','Material','Atlas','Status'],entries),
+        f"The FBX contains the clips. Idle and Run loop. Durations below come from {proof('Guardians.csv','49 imported clips')} in seconds.",
+        table(['Creature','Bones','Idle','Run','Attack','Hit react','Death','Special'],clips)]
+
+
+def regional_views():
+    shots=('TopDown','Isometric','Landmark','Village','Altar','Sanctuary')
+    return table(['Region','Overhead','Isometric','Landmark','Village','Altar','Sanctuary'],
+        ([r or 'Whole map']+[picture('Map/'+r+v,v) if i<2 or r not in ('Eclipse','') else '—'
+               for i,v in enumerate(shots)] for r in AREAS+['']))
+
+
+def practice_manifest():
+    measured=data(PRACTICE/'Placements.json')
+    placements=measured['placement']
+    render=Counter(Path(p['asset']).stem for p in placements)
+    visible=Counter(Path(p['asset']).stem for p in placements if p['active'])
+    shapes={Path(p['asset']).stem:p for p in placements}
+    scenery={r:EDITOR/('DE_'+r+'_Scenery.json') for r in AREAS}
+    catalog={part['id']:(part['role'],part['triangles'],part['materials']) for part in KIT}
+    for path in scenery.values():
+        for part in data(path)['parts']:
+            catalog[part['id']]=(part['style'],part['triangles'],1)
+    meshes={Path(row['asset']).stem:int(row['instances']) for row in measurements('MeshBakes')}
+    models=sorted((ARENA/'Models').glob('*.fbx'))
+    modules=[]
+    for model in models:
+        name=model.stem
+        if name in shapes:
+            shape=shapes[name]
+            role,tri,mats=shape['kind'],shape['triangles'],shape['slots']
+            if name in catalog:
+                assert tri==catalog[name][1],(name,tri,catalog[name][1])
+        else:
+            role,tri,mats=catalog[name]
+        prefab=ARENA/'Prefabs'/(name+'.prefab')
+        binding=link(prefab,'Prefab') if prefab.exists() else 'Direct'
+        status='Placed' if visible[name] else ('Inactive' if render[name] else 'Library')
+        if name in meshes and name.endswith('Deck'):
+            status='Collider × '+str(meshes[name])
+        modules.append([name,role,visible[name],render[name],f'{tri:,}',mats,link(model,'FBX'),binding,status])
+    assert len(set(shapes))==129 and len(modules)==178
+    sites=measurements('Sites')
+    spawns=[r for r in sites if r['role']=='Spawn']
+    assert len(spawns)==12 and all(abs((float(r['x'])**2+float(r['z'])**2)**.5-12.4)<.001 for r in spawns)
+    parts=['## Arena',
+        f"The {link(UA/'Scenes/Arena_MVP.unity','160 × 160 m practice scene')} uses {link(ROUTES,'one trail graph')}, {link(SRC/'DE_Eclipse_Landscape.blend','five terrain meshes')} and a {link(ARENA/'Navigation/DE_Eclipse_Walkable.asset','baked Humanoid surface')}. The {link(ARENA/'DE_PracticeCatalog.asset','runtime catalog')} binds prefabs, icons and display assets. {link(ARENA/'DE_Practice.asset','Practice settings')} supply the numerical rules.",
+        f"Original {link(SRC/'Arena.blend','kit')} · {link(EDITOR/'ArenaKit.json','shared module catalog')} · {link(SRC/'Weather.blend','event meshes')} · {proof('MeshBakes.csv','collision settings')}. The scene instantiates champions and creatures at runtime. The saved map has {measured['activeTriangles']:,} active triangles at rest. [Editor budgets](qa-report.md#editor-rendering) cover individual views.",
+        '### Regional dressing',
+        'Olympus has a colonnade, white houses, olives, laurel and a cloud edge. In the east, tiered eaves, torii and wooden homes overlook bamboo, meadow and koi. Stone steps and fields connect the Inca settlement to the sun stone above the stream. In the west, pylons and an obelisk overlook reeds, palms, dunes and a riverside village. The neutral sanctuary has a concentric floor and armillary frames.',
+        regional_views(),
+        table(['Region','Blender collection','Placement list','Authored spots','Runtime materials'],
+            ([r,link(SRC/('DE_'+r+'_Countryside.blend')),link(path),len(data(path)['spots']),
+              links(sorted((ARENA/'Materials').glob('DE_'+r+'_*.mat')))] for r,path in scenery.items())),
+        table(['Texture','Width px','Height px'],([link(p),*dims(p)] for p in sorted((ARENA/'Textures').glob('*.png')))),
+        '### Map checklist',
+        f"{proof('Sites.csv','141 site coordinates')} in Unity world meters. North is +Z and east is +X. Twelve starts lie 12.4 m from center, in four groups of three. The radius column is a layout parameter. The dials, abilities and navigation capsule have their own dimensions. Direct trail degree can be zero for a site accessed from nearby terrain. All starts reached every open destination in the [walk tests](qa-report.md#navigation-and-sightlines).",
+        table(['Site','X','Y','Z','Radius m','Trails','Occupant'],([r[k] or '—' for k in ('site','x','y','z','radiusM','trailConnections','occupant')] for r in sites)),
+        '### Contract, discovery and loot views',
+        f"The eight 10 G markers, Lost Relic, Custodian objective, four Explorer markers, four [starting caches](../11-open-items.md#art-integration-questions) and central relic are visible in the {proof('Sightlines.json','sightline inventory')}. The [dropped variant](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_DroppedGold.prefab) starts inactive. Practice grants [exploration XP](../04-pantheons-and-champions.md) on region entry. The props are visual references for the [planned economy](../07-economy.md).",
+        'Earlier isolated prop views · '+' · '.join(link(p,p.stem) for p in sorted((OUT/'Arena/Objects').glob('*.png'))),
+        '### Baked lighting',
+        f"{proof('Lighting.json','Bake results')} · {picture('Map/EclipseSky','Eclipse sky')} · [per-region response](qa-report.md#lighting).",
+        table(['Lighting resource','Use'],([link(p), 'Baked data' if LIGHT in p.parents else 'Settings']
+              for root in (ARENA/'Lighting',LIGHT) for p in sorted(root.glob('*')) if p.is_file() and p.suffix!='.meta')),
+        '### Scene displays',
+        f"One lightning, fog, sandstorm and landslide display, four altar dials, one central dial and one ring. {proof('EventPreviews.json','47 verified states')} · [images](qa-report.md#event-previews) · {proof('Ambient.csv','animated scenery')} · {link(UNITY/'UI/DE_Eclipse_Chart.png','selection backdrop')}.",
+        links(sorted(ARENA.rglob('*.shader'))),
+        '### All scene placements',
+        f"{proof('Placements.json','All 899 renderers')} records hierarchy, FBX path, kind, pivot, rotation, scale, triangle count, materials, colliders, lightmap, active state and static batching. {proof('RegionGeometry.csv','Regional totals')} · {proof('TraversalSolids.csv','solid positions')} · {proof('Exits.csv','trail ends, stairs and exits')}.",
+        'Active and total counts are renderer instances. The geometry and material columns are per model. Direct mesh bindings have no separate prefab. Library parts are available for authoring. Collider-only decks have no visible renderer.',
+        table(['Model','Role','Active','Total','Triangles','Slots','Source','Binding','Use'],modules)]
+    parts+=creature_manifest()
+    parts+=['## Practice scripts and interface',
+        f"The {link(EDITOR/'PracticeBindings.cs','scene binding')} connects the map and catalog to the practice interface. [Controls](../06-match-flow.md#playing-in-unity) · [UI checks](qa-report.md#unity-ui-review).",
+        table(['Folder','Files'],([rel(d).split('Assets/')[-1],links(sorted(p for p in d.iterdir() if p.is_file() and p.suffix!='.meta'))]
+              for d in (GAME,GAME/'UI',GAME/'Tests',VIS,TOOLS)))]
     return parts
 
+def practice_qa():
+    scene=data(PRACTICE/'Placements.json')
+    checks=data(PRACTICE/'Gameplay.json')
+    move=checks['movement']
+    graph=checks['layout']
+    geo=measurements('RegionGeometry')
+    assert sum(int(v['activeTriangles']) for v in geo)==scene['environment']
+    assert scene['environment']+scene['indicators']==scene['activeTriangles'] and scene['indicators']==10
+    displays=[v for v in scene['placement'] if v['kind']=='Visual']
+    assert sum(int(v['totalTriangles']) for v in geo)+sum(v['triangles'] for v in displays)==scene['allTriangles']
+    geo.append(dict(region='Display layer',activeRenderers=sum(v['active'] for v in displays),
+        activeTriangles=scene['indicators'],totalTriangles=sum(v['triangles'] for v in displays),
+        colliders=sum(v['colliders'] for v in displays)))
+    routes=[]
+    for state in ('Open','Closed','Restored'):
+        line=(PRACTICE/f'Practice{state}.txt').read_text().strip()
+        shape,nav,goals,n,trails,flags=line.split(' / ')
+        assert shape=='(160.00, 4.66, 160.00)' and flags=='0 flags'
+        walked=checks['walk'+state]
+        assert walked['routes']==int(n.split()[0])
+        routes.append([state,nav.split()[0],goals.split()[0],trails.split()[0],
+            proof('Practice'+state+'.csv',n),proof('Walk'+state+'.csv',f"{walked['steps']:,}"),flags])
+    opened={(r['start'],r['destination']):float(r['lengthM']) for r in measurements('PracticeOpen')}
+    detours=[float(r['lengthM'])-opened[r['start'],r['destination']] for r in measurements('PracticeClosed')]
+    bake=data(PRACTICE/'Lighting.json')
+    assert bake['realtime']==1 and bake['baked']==9 and len(bake['samples'])==5 and len(bake['maps'])==3
+    assert sum(m['receivers'] for m in bake['maps'])==bake['mapped']
+    ambience=measurements('Ambient')
+    assert all(r['pass']=='True' for r in ambience)
+    lines=['## Arena',
+        f"The {proof('PracticeOpen.txt','walkable surface bounds')} measure **160 × 160 m** across X and Z. The height span is 4.66 m. Horizons extend beyond that footprint. The {proof('Placements.json','saved scene')} has {scene['placedModules']} placed modules, {scene['activeRenderers']} active renderers and {scene['activeTriangles']:,} active triangles. Including inactive objects gives {scene['allTriangles']:,} triangles. Actors spawn after selection.",
+        '![Four landmark views from the game camera](../../art/renders/Practice/Map/LandmarkComparison.png)',
+        f"Compare the {picture('Map/TopDownComparison','top-down')} and {picture('Map/IsometricComparison','isometric')} sets in compass order. Marble columns, layered eaves, planted Andean terraces and the pylon entrance are the main orientation cues. [Site list](asset-manifest.md#map-checklist) · [style references](style-guide.md#reading-the-landscape).",
+        regional_views(),
+        f"{proof('RegionGeometry.csv','Scene inventory')} counts the saved geometry by root. The separate display layer adds five active two-triangle dials plus inactive weather and ring geometry. Camera-dependent costs appear in [Editor rendering](#editor-rendering).",
+        table(['Group','Active renderers','Active triangles','All triangles','Colliders'],([r['region']]+[f'{int(r[k]):,}' for k in
+            ('activeRenderers','activeTriangles','totalTriangles','colliders')] for r in geo)),
+        '### Navigation and sightlines',
+        f"The [pre-change audit](movement-audit.md) records the old faults by position. The current {link(GAME/'ArenaFooting.cs','motor')} sweeps a 0.46 m radius, 2 m tall capsule. {proof('TraversalSolids.csv',str(move['sweeps'])+' approaches')} stopped at {move['sweeps']//4} solids. {proof('TraversalGaps.csv',str(move['gaps'])+' passages')} passed both ways. Narrowest gap {move['minWidth']:.3f} m against a 1.5 m minimum. South Japanese path at (49, −42) measured 4.337 m. {proof('TraversalNarrow.csv','No narrow pairs flagged')}.",
+        f"The {proof('Exits.csv','endpoint survey')} and {proof('Gameplay.json','graph audit')} show {graph['trails']} connected trails through {graph['nodes']} nodes, zero unused ends and zero exitless platforms. The temple is the only single-connection destination. All {graph['stairs']} stairs have two ends. All {graph['platforms']} decks have at least {graph['minExits']} exits. {proof('Seams.csv','Terrain seams')} differ by at most {1000*graph['maxHeightErrorM']:.2f} mm. {proof('CornerWalks.csv','Thirty corner walks')} passed across the three class speeds.",
+        f"All 12 spawns reached the other 11 starts and every available site, including trail nodes, landmarks, camps and bosses. The two closed passes alone drop out while carved. All 5,016 paths also passed separate stepwise capsule traversal. Blocking the passes lengthened {sum(d>.1 for d in detours)} routes by more than 0.1 m. The largest increase was {max(detours):.2f} m. The restored navigation CSV matches the open one byte for byte.",
+        table(['State','Nav triangles','Sites','Direct trails','NavMesh','Capsule steps','Issues'],routes),
+        f"Static sightline checks compare a white target in isolation and with its surroundings as occluders. The {proof('Sightlines.json','19 pickups, markers and relics')} retained {checks['Sightlines']:.0%} at rest. The least visible of {proof('CaptureSightlines.json','five dials')} retained {checks['CaptureSightlines']:.2%}. The {proof('Field.txt','Play Mode check')} exposed {picture('Field/Acropolis','the player below the roof')} and found no overlap among {picture('Field/Cluster','clustered labels')} or with controls in the test view.",
+        '### Lighting',
+        f"The {proof('Lighting.json','Progressive GPU bake')} covers {bake['mapped']} renderers with three non-directional BC6H lightmaps at {bake['texelsPerMeter']:g} texels/m. The scene has {bake['probeCount']:,} probes, {bake['probeReceivers']} probe receivers, {bake['baked']} baked lights, one real-time directional light and a {bake['probeResolution']} px reflection probe. {picture('Map/EclipseSky','Eclipse sky')} · [baked files](asset-manifest.md#baked-lighting).",
+        'The last column measures the mean RGB difference on a 0–255 scale when toggling the local volume at the sample position.',
+        table(['Region','Profile','Temperature','Tint','Mean change'],([s['region'],link(UA.parent/s['profile']),
+               f"{s['temperature']:g}",f"{s['tint']:g}",f"{s['mean8BitDelta']:.3f}"] for s in bake['samples'])),
+        '### Ambient motion',
+        f"All {proof('Ambient.csv',str(len(ambience))+' regional material groups')} changed between paired captures. Each 384 × 240 comparison counts pixels whose summed RGB difference exceeded 12 between 0.23 s and 1.27 s. The {link(TOOLS/'AmbientReview.cs','probe')} isolates a representative mesh from each group.",
+        table(['Region','Motion','Instances','Example','Changed pixels'],([r['region'],r['mode'],r['instances'],
+            picture('Ambient/'+r['region']+r['mode'],r['sample']),r['pixelsChanged']] for r in ambience))]
+    return lines+visual_tests()+practice_tests(checks)+rendering()
+
+def practice_tests(checks):
+    guardians=[]
+    for name,d,motions in creatures():
+        loop=max(float(r['endpointMM']) for r in motions if r['loop']=='True')
+        preview=lambda v:picture('Guardians/'+name+'_'+v,v)
+        guardians.append([proof('Guardians/'+name+'.json',name),'8–15k' if d['boss'] else '1.5–4k',
+            f"{d['triangles']:,}",d['materials'],d['texture'],len(motions),f'{loop:.3f}',preview('Idle'),preview('Attack'),
+            preview('Special') if d['boss'] else '—',picture('Field/'+name,'Warning') if d['boss'] else '—'])
+    assert len(guardians)==9
+    patrols=measurements('Journeys')
+    ui=data(PRACTICE/'UIStates.json')
+    assert ui['status']=='completed' and ui['summary']['passed']==1 and not ui['summary']['failed']
+    return ['## Local practice',
+        f"[Play the scene](../06-match-flow.md#playing-in-unity) · {proof('Gameplay.json','check totals')} · {proof('Tuning.json','serialized parameters')} · {link(GAME/'PracticeSession.cs','simulation')} · {link(VIS/'PracticeView.cs','scene and input')}. The tests use local 30 Hz rules. This pass has no networked match, wallet, Gold, settlement or standings.",
+        table(['Report','Passed','Coverage'],(
+            (proof('Rules.txt','Terrain and progression'),checks['Rules'],'0.8× sand, 1× road, 2% storm per second, 8% lightning, 19/24 m vision, XP boundaries, warning, skip, six radii and interpolation'),
+            (proof('Combat.txt','Combat and rewards'),checks['Combat'],'Both roster sizes, ally protection, lethal hits, 20/30/120 XP, buff refresh and respawn, 90 s blessings, contested last hit'),
+            (proof('Encounters.txt','Encounter and visibility cases'),checks['Encounters'],'Approach, retaliation, reset, telegraphed specials, loss of targeting, in-flight shots, 1 HP floor, simultaneous impacts, 48 dashes at obstacles'),
+            (proof('Session.txt','Play Mode input'),checks['Session'],'Selection, movement, basic and aimed special, terrace aim, cover, escape from closure, pause, skip, automatic phase, defeat, minute 15, restart and reset'),
+            (proof('Field.txt','In-scene visual checks'),checks['Field'],'Roof cutaway, clustered labels and all four boss attacks'),
+            (proof('Combat.csv','All actions in simulation'),checks['CombatActions'],'16 champions × four slots × two roster sizes, cooldown and single-release checks'),
+            (proof('PlayCasts.csv','All actions in Play Mode'),checks['PlayCastsActions'],'Actual controllers and emitters, release count, target HP, healing, shields and cooldown locks'))),
+        'The action matrix grants 450 XP to each champion through progression in a disposable test. Normal runs start at zero. Separate checks cover 99/100, 249/250, 449/450 and 699/700 XP. Time-boundary cases advance the test clock directly. [36 provisional specials](../04-pantheons-and-champions.md#provisional-abilities-for-local-practice) and the four original kits use the same rules for player and AI.',
+        f"All ten concealment patches broke targeting from outside. Pursuers in the same patch could see the target. Attacks revealed champions through tick 59 and cover resumed at tick 60. AI retained the last sighting. In-flight projectiles kept their original direction. The player could target the 4.5 m terrace with zero measured aim error. {picture('Session/Bamboo','Bamboo')} · {picture('Session/Terrace','Terrace')} · {picture('Session/LandslideWarning','Warning')} · {picture('Session/Landslide','Blocked passes')}.",
+        '### Creatures and encounters',
+        f"Blender and the {proof('Guardians.csv','Unity Animator measurements')} agree on triangles, the single material and one 1,024 px atlas per creature. Idle and Run loop. Endpoint is the greater of the two measured loop displacements. Boss warnings locked the target 1.167 s before impact in the dodge tests. Standing in each marked area in the separate field test produced one 128 HP hit.",
+        table(['Rig','Tri budget','Triangles','Materials','Atlas px','Clips','Endpoint mm','Idle','Attack','Special','In play'],guardians),
+        'Minor camps stayed cleared. Buff camps reduced cooldowns by 15% for 60 s, reappeared at 90 s and refreshed without more XP. Each boss stayed down. The killer received XP. The four 10% effects changed damage, resistance, healing or maximum HP for 90 s. Eligible allies shared the blessing during preparation. A nearer late projectile won the contested Amaru hit.',
+        '### Rival exploration',
+        f"{proof('Journeys.csv','Eight accelerated sessions')} used normal progression, a stationary human slot and either three or eleven AI. Each ran until defeat or the time limit. All {checks['patrol']['agents']} {proof('JourneysActors.csv','AI participants')} visited all four regions and cast abilities. Longest observed idle interval was {checks['patrol']['maxIdleSeconds']:.2f} s. Multiple attackers on the same boss count as a contest. Camp counts include returning buff camps.",
+        table(['Player','AI','End s','Min prep HP','At 1 HP before combat','Clears','Boss kills','Contested','PvP hits','Hits on player','Top XP'],
+            ([r[k] for k in ('player','rivals','endSeconds','minimumPrepHP','atFloorBeforeCombat','creatureClears','bossKills','contestedBosses','championHits','hitsOnPlayer','topXP')] for r in patrols)),
+        f"Earlier five-second position traces cover {proof('Roam3.csv','three')} and {proof('Roam11.csv','eleven')} rivals. The initial {proof('PatrolAudit.csv','patrol audit')} found six to nine champions at the floor in the larger group. After withdrawal and healing changes, three to six still entered combat at 1 HP. [Human playtesting](../11-open-items.md) should address this before balance changes.",
+        '### Unity UI review',
+        f"The interface follows the project’s existing UI Toolkit setup. {link(GAME/'UI/Practice.uxml','Layout')} · {link(GAME/'UI/Practice.uss','styles')} · {link(GAME/'UI/PracticeHud.cs','controller')} · {link(GAME/'UI/Compass.cs','map and indicators')} · {link(GAME/'Tests/ArenaHudStates.cs','test fixture')}. The only package addition was the bundled UI Test Framework 6.7.0 for the fixture.",
+        f"The {proof('UIStates.json','Play Mode UI test')} passed selection, both group sizes, interaction and layout checks, drag aiming, attack hold, map expansion, skip, pause, defeat and restart. The initial attempt exposed an incorrectly sized root. After fixing the hit bounds, the first visual pass introduced the star chart, larger type and pantheon selection cues. New images showed weak cooldown contrast and an unclear map. A second pass strengthened the controls and corrected the inverted map axis. Final captures aligned the map with camera-relative movement.",
+        table(['Mock state','Dark','Light'],([state,picture('HUD/'+state+'-dark','Dark'),picture('HUD/'+state+'-light','Light')]
+              for state in ('initial','choose','prepare','navigation','combat','defeat'))),
+        f"Actual Game views show {picture('HUD/roster','all 16 choices')}, {picture('HUD/local','movement and XP controls')} and {picture('HUD/eclipse','the boundary')}. The final checks placed labels outside the controls and verified the cutaway above the player. Pointer tests cover touch-style input. A phone has yet to be tested.",
+        'Unity 6000.7 references consulted for the interface',
+        '[Panel Renderer component](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-support-for-runtime-ui/uie-render-runtime-ui/panel-renderer-component.md) · [Panel Settings](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-support-for-runtime-ui/uie-render-runtime-ui/uie-runtime-panel-settings.md) · [Theme Style Sheet](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/uie-tss.md) · [USS properties reference](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/properties/reference.md) · [USS custom properties](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/variables/custom-properties.md) · [Transitions](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/properties/uie-transitions.md)',
+        '[Set background images](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/properties/uib-styling-ui-backgrounds.md) · [Visual elements](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-element-ref.md) · [Work with text](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-work-with-text.md) · [Events](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-events.md) · [Manipulators](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-events/uie-manipulators.md)',
+        '[Generate 2D visual content](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-ui-renderer/uie-generate-2d-visual-content.md) · [Radial progress](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-ui-renderer/uie-radial-progress-use-vector-api.md) · [USS selectors](https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-uss/selectors.md) · [Painter2D](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/uielements/painter2d.md) · [FillGradient](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/uielements/fillgradient.md)']
+
+def rendering():
+    old=data(PRACTICE/'BeforeFrames.json')
+    current=data(PRACTICE/'EditorFrames.json')
+    samples=measurements('Comparison')
+    def paired(r,kind):
+        low,high=int(r[kind+'Min']),int(r[kind+'Max'])
+        return f'{low:,}' if low==high else f'{low:,}–{high:,}'
+    comparisons=[]
+    for before,after in zip(samples[:11],samples[11:]):
+        assert before['view']==after['view']
+        comparisons.append([before['view'],*(paired(row,k) for k in ['tris','draw'] for row in (before,after)),
+                            before['srpBatches'],after['srpBatches'],paired(after,'pass')])
+    assert len(comparisons)==11
+    live=measurements('Populated')
+    assert len(live)==600
+    def interval(rows,k):
+        a=[int(row[k]) for row in rows]
+        return f'{min(a):,}' if min(a)==max(a) else f'{min(a):,}–{max(a):,}'
+    loads=[]
+    for key in ('Spawn',*AREAS[:4]):
+        rows=[row for row in live if row['location']==key]
+        assert len(rows)==120
+        loads.append([picture('Populated/'+key+'28',key),picture('Populated/'+key+'78','Later'),
+            interval(rows,'activeModels'),interval(rows,'triangles'),interval(rows,'draws'),
+            f"{median(int(r['draws']) for r in rows):g}",interval(rows,'srpFlushes'),interval(rows,'dynamicBatches'),
+            rows[-1]['starts'],rows[-1]['damageEvents']])
+    return ['## Editor rendering',
+        f"{proof('BeforeFrames.json','120 m baseline')} and {proof('EditorFrames.json','160 m map')} used {current['gpu']} and {current['api']} in the multithreaded Editor. Each used the Mobile profile at {current['width']} × {current['height']} and {current['configuredRenderScale']:.1f} render scale. One isometric camera, eight warmups and sixteen sampled frames per view. A separate [Frame Debugger capture](https://docs.unity.com/en-us/engine/6000.6/manual/analysis/graphics-performance-profiling/in-urp/reduce-draw-calls-urp/srpbatcher/srpbatcher-profile) per view confirmed that the count of SRP batches agreed with the SRPBatcher.Flush counter in all 352 frames.",
+        f"{proof('Comparison.csv','Paired measurements')} report triangles and draw calls from the render counters. SRP columns count batches. The debugger reported zero static, dynamic, instanced and hybrid batches in these views. SetPass is a separate counter. Both scenes use the same gameplay framing at corresponding locations. Whole-map framing and ring radii scale with the arena. The old scene had four static champion previews and {old['activeTriangles']:,} active triangles. The new scene starts with no actors and {current['activeTriangles']:,} active triangles.",
+        table(['Camera','120 m tris','160 m tris','120 m draws','160 m draws','120 m SRP','160 m SRP','160 m SetPass'],comparisons),
+        'Gameplay views ranged from 143–192 draws before and 119–172 afterward. The Inca event view rose from 146 to 167. Framing the entire scene increased the draw count from 590 to 879. The camera, region and visible actors all affect cost.',
+        '### Populated camera views',
+        f"The {link(TOOLS/'PopulationReview.cs','Play Mode probe')} recorded {proof('Populated.csv','600 additional samples')} in an isolated Standalone Editor. The PC quality tier used Mobile_RPAsset, a 1,920 × 1,080 offscreen camera and ten warmups before each 120-frame run. A fixed 1/60 s capture step advances the 30 Hz simulation. The capture step is synthetic. These counters measure rendering work. The offscreen camera excludes the overlay interface.",
+        'The first run began at the normal spawn. In each stress run, a fresh Zeus and 11 AI started at level one, 4.35 m from one boss, then used normal AI and combat. The Actors column counts active Animators. Starts and damage count simulation events since entering the scene. SRP flushes and dynamic batches come from the Profiler Recorder. No device FPS was measured.',
+        table(['Start','Frame 78','Actors','Triangles','Draws','Median draws','SRP flushes','Dynamic batches','Starts','Damage events'],loads),
+        'The highest draw count was 276 near Amaru. The largest triangle count was 444,513 near the Oni. These are separate peaks in controlled encounters. Measure device performance with concurrent effects, health labels and the map before approving 30 or 60 FPS.']
+
+
 def integration(review):
-    clean=data(evidence('CleanImport'))
-    scope=data(evidence('Scope'))
-    trial=data(evidence('TrainingRegression'))
-    classes=scope['protectedChampions']
+    clean=data(PRACTICE/'CleanImport.json')
+    scope=data(PRACTICE/'Scope.json')
+    trial=data(PRACTICE/'TrainingRegression.json')
     checks=[s['check'] for s in trial['readings']]
     assert checks==['Title','Start','Movement','Pause','Held','Resume','Pickup','Delivery','Restart','Timeout','Retry']
     assert trial['bestUnchanged'] and trial['pausedFrames']>=18
-    assert clean['commit']==scope['importedRevision'] and clean['exitCode']==clean['importErrors']==clean['artWarnings']==0
-    assert all(hashlib.sha256((CHECK/f).read_bytes()).hexdigest()==h for f,h in clean['identicalToEditorSHA256'].items())
+    assert clean['exitCode']==clean['importErrors']==clean['artWarnings']==0
+    assert all(hashlib.sha256((PRACTICE/f).read_bytes()).hexdigest()==h for f,h in clean['matchesWorkingEditor'].items())
     assert review['missingScripts']==0 and review['trainingEnabled'] and len(review['instances'])==16
-    assert len(data(evidence('CollisionReview'))['fixedImporters'])==review['prebaked']==28
     assert all(i['human'] and i['valid'] and len(i['played'])==10 and not i['rootMotion'] and
                i['releaseEvents']==(0 if i['god'] in MVP else 4) for i in review['instances'])
     builds=[]
-    for stem in ('MacBuild','ArenaBuild'):
-        d=data(evidence(stem))
-        assert d['totalErrors']==0 and d['result']=='Succeeded' and 'arm64' in d['binary']
-        builds.append([link(evidence(stem),Path(d['packedScenes'][0]).stem),'Override' if d['sceneListOverride'] else 'Default',
-            d['result'],f"{d['buildTimeMs']/1000:.2f}",f"{d['totalSizeBytes']:,}",d['totalErrors'],d['totalWarnings']])
+    for stem in ('TrainingBuild','ArenaBuild'):
+        d=data(PRACTICE/(stem+'.json'))
+        assert d['errors']==0 and d['result']=='Succeeded' and 'arm64' in d['binary'] and d['unchangedSceneList']
+        builds.append([proof(stem+'.json',Path(d['packedScenes'][0]).stem),d['revision'][:7],
+            'Override' if stem=='ArenaBuild' else 'Default',d['result'],f"{d['seconds']:.2f}",
+            f"{d['bytes']:,}",d['errors'],d['warnings']])
     return ['## Import and regression',
-        f"A {link(evidence('CleanImport'),'fresh batch import')} of {clean['commit'][:7]} started without a Library folder. Unity rebuilt the asset database in {clean['initialRefreshSeconds']:.3f} s, returned code 0 and reported zero asset import errors and zero art warnings. Its {link(evidence('ImportReview'),'integration report')} and open path report matched the working Editor byte for byte. The clean copy emitted two existing compiler warnings in PlayerAuthentication. The import record lists the licensing refresh and unsupported built-in shader notices.",
-        f"The test opened both scenes with no missing scripts. It checked {review['modules']} modules, {review['materials']} materials, {review['shaders']} custom shaders, {review['portraits']} portraits, {review['icons']} icons and {review['effects']} effects with {review['emitters']} Particle Systems. It loaded and exercised each prefab in a temporary copy of the arena. The saved scene retains the four original models.",
-        f"The {link(evidence('TrainingRegression'),'SunTrial Play Mode run')} covered {len(checks)} observations. The UI pause held movement and the clock for {trial['pausedFrames']} frames. Start, movement, pickup, delivery, restart, timeout and retry passed. The existing best time was unchanged.",
-        table(['Mac arm64 player','Scene list','Result','Seconds','Bytes','Errors','Warnings'],builds),
-        f"The first arena-only build flagged {link(evidence('CollisionReview'),'28 missing collision bake settings')}. The importer now pre-bakes those triangle meshes. The repeat build packed all 77 environment FBXs, five arena shaders, baked maps, navigation and display scripts with no collision warning. The default build still ships only SunTrial. Neither player was distributed.",
-        f"The {link(evidence('Scope'),'Git and metadata audit')} compared {sum(c['files'] for c in classes.values()):,} protected champion files and {scope['preservedEffectsAndIcons']['files']} effect and icon files with the MVP art baseline. No protected files changed. The audit found {scope['uniqueAssetGuids']:,} unique Unity asset IDs and no missing metadata. The training scene, build list, gameplay, services code, server, programs and design tables remain unchanged. The sole dependency addition was AI Navigation 2.0.17.",
+        f"A {proof('CleanImport.json','fresh batch import')} of {clean['revision'][:7]} started without a Library folder. Unity refreshed {clean['distinctAssetPaths']:,} asset paths in {clean['initialRefreshSeconds']:.3f} s, returned code 0 and reported zero import errors and zero art warnings. Sites, collision settings and open path measurements match the working Editor. The report preserves two existing PlayerAuthentication warnings, built-in shader notices and a licensing refresh notice. Local entitlements resolved.",
+        f"The {proof('ImportReview.json','batch check')} opened both scenes with no missing scripts. It verified {review['modules']} shared kit modules, {review['materials']} materials, {review['shaders']} custom shaders, {review['portraits']} portraits, {review['icons']} icons and {review['effects']} effects with {review['emitters']} Particle Systems. Each prefab loaded at a spawn in a temporary scene, with a valid Humanoid avatar, root motion disabled and ten played clips.",
+        ' · '.join(link(ROOT/i['render'],i['god']) for i in review['instances']),
+        f"The {proof('TrainingRegression.json','Sun Trial Play Mode run')} covered {len(checks)} observations with a {trial['pausedFrames']}-frame pause. Start, movement, pickup, delivery, restart, timeout and retry passed. The existing best time was unchanged.",
+        table(['Mac arm64 player','Revision','Scene list','Result','Seconds','Bytes','Errors','Warnings'],builds),
+        f"The first arena-only build identified {proof('OutcropAudit.json','four missing convex bake settings')}. The final build had {proof('MeshBakes.csv','107 pre-baked mesh colliders')} and packed 132 environment, 16 champion and nine creature FBXs plus 64 icons. The collision warning cleared. Only the four collision import flags and three Editor files changed in Unity after the frame and default build tests. Sun Trial remains the sole default scene.",
+        f"The {proof('Scope.json','Git and metadata audit')} found no changes in {scope['protected']['champions']} protected champion files or {scope['protected']['abilities']} effects, icons and portraits relative to {scope['base'][:7]}. The check found {scope['uniqueGUIDs']:,} distinct asset GUIDs and no missing metadata. The original design, economy, training assets, default scene list, telemetry registry, server and programs are untouched.",
         '## Open issues and limits',
-        '- Physical Android and iOS testing at 60 and 30 FPS is deferred by agreement. Profile concurrent casts, thermal behavior and memory on hardware before claiming those targets.',
-        '- Both Mac builds reported a Unity Services project-link warning and a native symbol upload warning. Training Play Mode also reported inactive Engine Diagnostics in the batch process. The regression covers local behavior. It does not verify Cloud or telemetry delivery.',
-        '- [Starting resources, Guardian selection and Neith’s class range](../11-open-items.md#art-integration-questions) retain their documented status. Presentation radii, inferred ability shapes and visual timing are configurable previews. Game code must supply transitions and progress.',
-        '- Motion checks sampled rendered frames and selected surface pairs. They cannot guarantee every possible transition or camera angle. No unresolved art defect was observed in the tested states.']
+        '- Device FPS, thermal behavior, memory and real touch input remain unmeasured. The PC and Mobile Editor profiles serve different checks.',
+        '- The two warnings in each isolated Mac build concern a missing Services project link and missing credentials for native symbol upload. The training test covers local behavior. Cloud delivery was outside this pass. The isolated populated probe also logged a Package Manager pipe error on shutdown after the complete samples and images were written.',
+        '- Review [low preparation HP and XP pace](../11-open-items.md) with human players. Additional ability tuning and presentation shapes are provisional. The local practice clock ends at defeat or 15 minutes. No competitive acceptance test is claimed.',
+        '- [Starting resources, Custodian selection and Neith’s class range](../11-open-items.md#art-integration-questions) retain their recorded status. Weapon length, hand grip and wrist motion remain for an art pass. Motion, collision and visibility checks cover sampled states.']
+
 
 if __name__=='__main__':
     manifest()

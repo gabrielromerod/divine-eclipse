@@ -184,7 +184,7 @@ def documents():
                 columns=width
     manifest=docs[LOG.parent/'asset-manifest.md'].replace('%20',' ')
     inventory=[p for p in targets if (UNITY in p.parents or SRC in p.parents or UA/'Scenes/Arena_MVP' in p.parents or
-               UA/'Scripts/Visuals' in p.parents) and p.suffix!='.meta']
+               UA/'Scripts/Visuals' in p.parents or UA/'Scripts/Arena' in p.parents or PROJECT/'ArenaTools' in p.parents) and p.suffix!='.meta']
     missing=[rel(p) for p in inventory if rel(p)+')' not in manifest]
     assert not missing,missing
     lines=[row.split(' | ') for row in docs[LOG].splitlines() if row.startswith('| ')][2:]
