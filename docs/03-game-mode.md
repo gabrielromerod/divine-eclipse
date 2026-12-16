@@ -1,0 +1,26 @@
+# Game mode
+
+This section defines the full game’s format, controls, modes, and victory condition.
+
+Source: design doc §3 · [Spanish original](source/Divine_Eclipse.es.md)
+
+| Feature | Decision |
+| --- | --- |
+| Genre | Battle royale with RPG and MOBA elements |
+| Visual style | Stylized 3D |
+| Camera | Isometric |
+| Platforms | Android and iOS |
+| Players (full game) | 12 players, 3 per pantheon |
+| Characters (full game) | 16 characters, 4 per pantheon |
+| Assignment | Random, balanced across pantheons, with a mix of classes and no duplicate characters |
+| Duration | 15 minutes, with up to 60 additional seconds for a tiebreaker |
+| Preparation | 5 minutes in temporary pantheon alliances |
+| Combat | 10 minutes of free-for-all combat |
+| Controls | Touch movement, assisted basic attacks, and manually aimed abilities |
+| Respawning | None during combat |
+| Modes | Free training and competitive play with a fixed ticket of 200 test G |
+| Victory | Last survivor |
+
+---
+
+[Pantheons and champions](04-pantheons-and-champions.md) · [Match flow](06-match-flow.md) · [MVP scope](09-mvp-scope.md) · [Documentation index](README.md)

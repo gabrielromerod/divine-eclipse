@@ -1,0 +1,37 @@
+# Divine Eclipse documentation
+
+The [original Spanish design](source/Divine_Eclipse.es.md) is the source of truth. Each numbered file is an English working copy of one source section. The design is complete. Implementation and playtesting are pending.
+
+| Read this | To understand |
+| --- | --- |
+| [Solana Blitz v11 rules](reference/blitz-v11-rules.md) | The event, theme, stack requirement, prizes, and submission link |
+| [§1 · Concept](01-concept.md) | How survival and entry tickets shape the game |
+| [§2 · Story](02-story.md) | Why the four realms meet and how wins count |
+| [§3 · Game mode](03-game-mode.md) | Full-game format, assignment, controls, and timing |
+| [§4 · Pantheons and champions](04-pantheons-and-champions.md) | The roster, class stats, progression, XP, abilities, and hitboxes |
+| [§5 · Map and eclipse](05-map-and-eclipse.md) | Regions, hazards, and the safe-zone schedule |
+| [§6 · Match flow](06-match-flow.md) | Preparation, combat, The Final Eclipse, and ties |
+| [§7 · The Divine Treasury System](07-economy.md) | Contract budgets, loot, prizes, rounding, and fairness |
+| [§8 · Architecture](08-architecture.md) | Server authority, the delegated ledger, and settlement |
+| [§9 · MVP scope](09-mvp-scope.md) | The four-player build and its acceptance checklist |
+| [§10 · Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) | Abandonment, cancellation, and refund calculations |
+| [§11 · Open items](11-open-items.md) | Pending implementation, playtesting, and unresolved questions |
+| [Ability glossary](glossary.md) | How English names correspond to the Spanish originals |
+| [Decision records](#decision-records) | Which rules are settled and which parameters still need testing |
+| [Working instructions](../AGENTS.md) | Planned workspaces, contribution rules, and documentation updates |
+| [Project overview](../README.md) | Match summary, team, and implementation status |
+
+## Decision records
+
+The dates record when the decisions were documented. The source incorporates rounds 1 through 8 without assigning individual decisions to dates or rounds.
+
+| Source | Recorded December 16, 2026 |
+| --- | --- |
+| [§3 · Game mode](03-game-mode.md) | [Match format and controls](decisions/2026-12-16-game-mode.md) |
+| [§4 · Pantheons and champions](04-pantheons-and-champions.md) | [Champion roles and abilities](decisions/2026-12-16-champion-roster.md) · [Base stats by class](decisions/2026-12-16-class-stats.md) · [Progression and XP](decisions/2026-12-16-progression.md) · [Initial MVP ability parameters](decisions/2026-12-16-mvp-abilities.md) · [Initial hitboxes and range](decisions/2026-12-16-hitboxes.md) |
+| [§5 · Map and eclipse](05-map-and-eclipse.md) | [Arena layout](decisions/2026-12-16-arena-layout.md) · [Regional events](decisions/2026-12-16-regional-events.md) · [Initial safe-zone schedule](decisions/2026-12-16-safe-zone.md) |
+| [§6 · Match flow](06-match-flow.md) | [Match phases](decisions/2026-12-16-match-phases.md) · [Sudden death and standings](decisions/2026-12-16-tiebreakers.md) |
+| [§7 · The Divine Treasury System](07-economy.md) | [Tickets and pot distribution](decisions/2026-12-16-pot-distribution.md) · [Divine Contracts](decisions/2026-12-16-divine-contracts.md) · [Contract visibility and cooperative splits](decisions/2026-12-16-cooperative-splits.md) · [Divine Loot](decisions/2026-12-16-divine-loot.md) · [Divine Ascension](decisions/2026-12-16-divine-ascension.md) · [The Final Eclipse and pot closure](decisions/2026-12-16-final-eclipse.md) · [Gold precision and rounding](decisions/2026-12-16-gold-precision.md) · [Competitive fairness](decisions/2026-12-16-competitive-fairness.md) |
+| [§8 · Architecture](08-architecture.md) | [Component responsibilities](decisions/2026-12-16-architecture.md) · [Multiplayer synchronization](decisions/2026-12-16-multiplayer-sync.md) · [Delegated match ledger](decisions/2026-12-16-delegated-ledger.md) · [Manipulation and collusion](decisions/2026-12-16-integrity.md) |
+| [§9 · MVP scope](09-mvp-scope.md) | [Hackathon MVP](decisions/2026-12-16-mvp-scope.md) · [MVP acceptance criteria](decisions/2026-12-16-acceptance.md) |
+| [§10 · Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) | [Reconnection and abandonment](decisions/2026-12-16-reconnection.md) · [Server failure and refunds](decisions/2026-12-16-cancellation-refunds.md) |

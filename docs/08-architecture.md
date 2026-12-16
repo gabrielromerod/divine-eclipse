@@ -1,0 +1,45 @@
+# Architecture
+
+This section defines which components validate play, record rewards, and settle the pot.
+
+Source: design doc §8 · [Spanish original](source/Divine_Eclipse.es.md)
+
+## Planned components
+
+| Component | Responsibility |
+| --- | --- |
+| Unity (C#) | 3D client, camera, animation, touch interface, and rendering |
+| Authoritative game server | Validate movement, combat, objectives, and positions. Never trust rewards reported by the client. |
+| Solana Devnet + Rust/Anchor | Test SPL token, wallets, pot custody, rules, and final settlement |
+| MagicBlock Ephemeral Rollups | Delegated state, contract progress, balances, and rewards during the match |
+| Solana Unity SDK | Connect the game to Solana infrastructure |
+
+## Multiplayer synchronization
+
+- The initial authoritative server simulation rate is 30 Hz.
+- The Unity client targets 60 FPS on supported devices and offers a 30 FPS mode.
+- Predict local movement and interpolate remote states.
+- The server validates positions, damage, combat, and objectives. The client cannot award rewards.
+- MagicBlock records verifiable economic events independently of rendering and simulation rates.
+
+## Approved integration · delegated ledger
+
+1. Collect tickets and hold the test Gold in custody on Solana Devnet.
+2. Delegate match state and the reward ledger to MagicBlock.
+3. Record each verifiable economic event on the rollup during play, including captures, contracts, reservations, secured loot, and balance changes.
+4. Credit a reward when the program validates the objective. Crediting the reward and reducing the available budget must form a single consistent operation that cannot take effect twice.
+5. Checkpoint the ledger every 30 seconds for persistence and recovery. Use commits following a workflow still to be validated with MagicBlock. At match end, confirm the final state and return control to Solana through undelegation.
+6. Settle the pot into players’ balances or token accounts at match end. Give each economic event and each settlement a unique identity to prevent duplicates during retries and recovery.
+
+The MVP uses a delegated ledger with the pot held on Solana. It does not make a separate SPL transfer for each combat action. The in-match balance display must distinguish credited rewards from final settlement. The Ephemeral SPL Token variant is outside the approved scope.
+
+## Protection against manipulation and collusion
+
+- Validate positions, damage, and objectives authoritatively.
+- Give every economic event a unique ID. Make processing idempotent to prevent duplicate payments from retries or replays.
+- Detect abusive coordination while distinguishing it from cooperation permitted by the game rules.
+- Test detection and response rules before enabling automatic sanctions.
+
+---
+
+[The Divine Treasury System](07-economy.md) · [MVP scope](09-mvp-scope.md) · [Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) · [Open items](11-open-items.md) · [Documentation index](README.md)

@@ -1,0 +1,41 @@
+# Open items
+
+This section tracks implementation, balance, integration, and validation work that remains after design.
+
+Source: design doc §11 · [Spanish original](source/Divine_Eclipse.es.md)
+
+The functional decisions and initial parameters from rounds 1 through 8 are incorporated. The MVP design is defined. Implementation and verification remain pending.
+
+## Implementation and balance
+
+- Implement the approved XP and level values, stats, controls, animations, hitboxes, and abilities. Define specific effect durations and per-ability exceptions. Balance the other 12 characters when expanding the roster.
+- Implement the arena, altars, sanctuaries, obstacles, regional events, and shrinking safe zone. Validate their interactions and patterns.
+- Implement the six contract types, finalize outstanding conditions, and verify issuance, expiry, reservations, cooperative splits, loot, and capture of The Final Eclipse.
+- Implement Gold in minimum units, the largest-remainder method, and a stable, verifiable rule for equal remainders.
+
+## Security and integration
+
+- Implement the 30 Hz authoritative server, prediction, interpolation, disconnection handling, abandonment, and failure recovery.
+- Implement and verify the delegated ledger, checkpoints every 30 seconds, and settlement on Solana Devnet.
+- Test cancellations, retries, idempotency, and Gold conservation. Validate protections against objective manipulation, duplicate payments, and collusion.
+- Build and test on Android and iOS.
+
+## Playtesting and release
+
+- Run at least 20 complete test matches with four simultaneous players. Acceptance requires zero critical settlement errors, zero duplicate payments, and correct pot closure.
+- Measure performance on supported devices against the 60 FPS target and in 30 FPS mode. Measure network stability and assess combat balance, XP, objectives, and the economy.
+- Adjust initial parameters using test evidence. Changes to core decisions require consensus.
+- Evaluate distribution and regulatory requirements before considering an economy with real monetary value. The MVP uses only test Gold on Devnet.
+
+## Questions raised during translation
+
+These notes flag ambiguities in the source. They do not change the design.
+
+- **Standings.** [§6](06-match-flow.md) orders survivors after sudden death. How should simultaneous eliminations be ranked, including a final elimination that leaves no survivor?
+- **Relic funding.** [§6](06-match-flow.md) and [§7](07-economy.md#the-final-eclipse-and-pot-closure) protect active contract reserves at minute 12. Does carried but unsecured loot count as available, and can later expirations increase the relic reward?
+- **Reserved Gold.** [§7](07-economy.md#divine-contracts) reserves the full reward at issue. [§8](08-architecture.md) couples credit with a budget reduction. How should the ledger represent both steps so the same amount is deducted only once?
+- **Settlement boundary.** [§8](08-architecture.md) schedules settlement at match end. [§10](10-reconnection-and-failures.md) preserves amounts already settled on cancellation. At what exact point does a credit become final if settlement is interrupted?
+
+---
+
+[Pantheons and champions](04-pantheons-and-champions.md) · [The Divine Treasury System](07-economy.md) · [Architecture](08-architecture.md) · [MVP scope](09-mvp-scope.md) · [Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) · [Documentation index](README.md)
