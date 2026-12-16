@@ -4,7 +4,19 @@ from icons import *
 SHAPES={'Zeus':['Line','Line','Area','Ultimate'],
         'Ra':['Line','Line','Area','Ultimate'],
         'Amaterasu':['Line','Guard','Guard','Ultimate'],
-        'Inti':['Line','Area','Area','Ultimate']}
+        'Inti':['Line','Area','Area','Ultimate'],
+        'Poseidon':['Sweep','Guard','Area','Ultimate'],
+        'Ares':['Sweep','Line','Area','Ultimate'],
+        'Athena':['Line','Guard','Area','Ultimate'],
+        'Horus':['Sweep','Guard','Area','Ultimate'],
+        'Neith':['Line','Area','Line','Ultimate'],
+        'Anubis':['Line','Area','Line','Ultimate'],
+        'Tsukuyomi':['Line','Area','Area','Ultimate'],
+        'Raijin':['Sweep','Area','Guard','Ultimate'],
+        'Susanoo':['Sweep','Line','Area','Ultimate'],
+        'Viracocha':['Sweep','Guard','Area','Ultimate'],
+        'Supay':['Sweep','Line','Area','Ultimate'],
+        'Pachamama':['Line','Area','Area','Ultimate']}
 def mask(p,alpha):
     a=(np.clip(alpha,0,1)*255).astype('uint8')
     png(p,np.dstack((np.full((*a.shape,3),255,dtype='uint8'),a)))
@@ -74,6 +86,16 @@ def generate(g):
     for key in ([g] if g!='All' else [k for k in ROSTER if k not in CHAMPS]):
         realm,role=ROSTER[key]
         if key in CHAMPS:extras(realm)
+        else:field_mark(key)
+        if 'Sweep' in SHAPES[key]:
+            # A close-range fan cut into the floor. The near and far tips match the range.
+            x,y=field(256)
+            r=np.hypot(.66*x,(y+1)*.5)
+            edge=np.maximum(abs(r-.94)-.032,abs(x)-.87)
+            tip=np.maximum(abs(x)-.028,np.maximum(.32-y,y-1))
+            inner=np.maximum(abs(r-.76)-.013,abs(x)-.73)
+            fan=np.maximum(np.minimum(np.minimum(edge,inner),tip),abs(x)-.96*(y+1))
+            mask(UNITY/'VFX'/realm/'Marks'/f'DE_{realm}_Sweep.png',narrow(fan,.08))
         for i,slot in enumerate(SLOTS):
             shape=SHAPES[key][i]
             distance={'Support':7,'Mage':8,'Tank':2.5,'Assassin':2.5}[role] if i==0 else {'Line':12,'Area':3,'Ultimate':5,'Guard':1.05}[shape]
@@ -84,3 +106,68 @@ def generate(g):
             mask(UNITY/'VFX'/realm/key/f'DE_{key}_{slot}_Seal.png',np.maximum(narrow(d,.055),narrow(e,.046)*.75))
     write_json(config,{'items':[spec[k] for k in NAMES if k in spec]})
     print('CONFIG',len(spec),flush=True)
+
+# A rotating field leaves the middle open for the cast symbol. It replaces the generic
+# inner burst on the extended roster without requiring an additional particle.
+def field_mark(g):
+    pen=Pen(field(256))
+    x,y=pen.x,pen.y
+    r=np.hypot(x,y);a=np.arctan2(y,x)
+    if g=='Poseidon':
+        for i in range(4):
+            t=i*pi/2
+            pen.arc(*polar(t,.475),.384,t-.476,2.022,.087)
+            pen.disc(*polar(t+.71,.68),.084)
+        pen.add(abs(r-.474-.083*np.sin(4*a))-.017)
+    elif g=='Ares':
+        for i in range(8):
+            t=i*pi/4
+            pen.poly([polar(t,.31),polar(t+.39,.71),polar(t+.49,.93),polar(t+.43,.472)])
+    elif g=='Athena':
+        for i in range(8):
+            t=i*pi/4
+            pen.star(*polar(t,.673),.262,4,.387,t)
+        pen.ring(0,0,.567,.029)
+    elif g=='Horus':
+        wings(pen,0,.19,1.157);wings(pen,0,-.246,.753)
+        for i in [-1,1]:pen.arc(0,0,.822,pi*(.33+i*.5),1.06,.039)
+    elif g=='Neith':
+        for i in range(12):
+            t=i*pi/6
+            pen.line([polar(t,.308),polar(t+.623,.932)],[.061,.013])
+            pen.line([polar(t,.308),polar(t-.623,.932)],[.061,.013])
+    elif g=='Anubis':
+        for i in range(4):
+            t=i*pi/2
+            pen.ring(*polar(t,.625),.237,.068)
+            pen.line([polar(t,.17),polar(t,.389)],.064)
+            pen.line([polar(t-.445,.389),polar(t+.445,.389)],.065)
+    elif g=='Tsukuyomi':
+        for i in range(3):
+            t=i*TAU/3
+            pen.disc(*polar(t,.563),.364).disc(*polar(t+.148,.43),.341,True)
+            pen.star(*polar(t+1.13,.677),.18)
+    elif g=='Raijin':
+        for i in range(7):
+            t=i*TAU/7
+            pen.bolt(*polar(t,.61),.37,t-pi*.5)
+        pen.ring(0,0,.368,.034)
+    elif g=='Susanoo':
+        pen.add(np.maximum(abs(np.sin(a*2+r*5))-.22,.395-r))
+        pen.add(np.maximum(abs(np.sin(a*2+r*5-.382))-.066,.289-r))
+    elif g=='Viracocha':
+        for i in range(4):
+            t=i*pi/2
+            pen.line([polar(t,.919),polar(t+.313,.631),polar(t+.495,.738),
+                      polar(t+.74,.53),polar(t+1.083,.658),polar(t+pi/2,.919)],.077)
+    elif g=='Supay':
+        for i in range(4):
+            t=i*pi/2
+            for v in (.595,.808):pen.line([polar(t-.62,v),polar(t,v*.53),polar(t+.62,v)],[.011,.126,.011])
+    elif g=='Pachamama':
+        for i in range(9):
+            t=i*TAU/9
+            leaf(pen,*polar(t,.27),t-pi/2+.54,.912)
+    else:raise ValueError(g)
+    realm=ROSTER[g][0]
+    mask(UNITY/'VFX'/realm/g/f'DE_{g}_Field.png',narrow(pen.s,.067)*clamp(16*(.983-r)))

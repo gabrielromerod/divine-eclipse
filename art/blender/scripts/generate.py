@@ -75,6 +75,8 @@ def main(argv):
     elif task=='ui':
         import icons
         icons.generate(g)
+    elif task=='proofs':
+        studio.fx_proofs()
     elif task=='arena':
         import arena
         arena.generate()
