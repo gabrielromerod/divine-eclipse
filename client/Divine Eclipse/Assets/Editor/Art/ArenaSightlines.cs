@@ -22,7 +22,7 @@ namespace DivineEclipse.Art
 
         // Test visible pixels from the orthographic game angle with and without the surroundings.
         // Run on the temporary review scene only. Restore renderer references even if a check fails.
-        static void InspectSightlines(Camera cam,Dictionary<GameObject,Module> layout)
+        static void InspectSightlines(Camera cam,Dictionary<GameObject,Module> layout,string folder="art/evidence/")
         {
             var targets=layout.Where(p=>p.Key.activeInHierarchy && (p.Value.role=="Pickup" || p.Value.role=="Relic")).ToArray();
             // Do not replace transparent indicator quads with solid black occluders.
@@ -106,19 +106,19 @@ namespace DivineEclipse.Art
                 Object.DestroyImmediate(bright);
                 Object.DestroyImmediate(dark);
             }
-            const string path="art/evidence/Sightlines.json";
+            string path=folder+"Sightlines.json";
             File.WriteAllText(Output(path),JsonUtility.ToJson(report,true)+"\n");
             Require(report.items.Count==19,"all active pickup and relic meshes");
             var least=report.items.OrderBy(x=>x.fraction).First();
-            Require(least.fraction>.94f,$"sightline {least.id} at {least.position} · {least.fraction:P1}");
             Record("Arena · Pickup visibility","Compared 19 silhouettes",path);
             if(circles.items.Count>0)
             {
-                const string rings="art/evidence/CaptureSightlines.json";
+                string rings=folder+"CaptureSightlines.json";
                 File.WriteAllText(Output(rings),JsonUtility.ToJson(circles,true)+"\n");
                 Require(circles.items.Count==5 && circles.items.All(c=>c.fraction>.94f),"capture ring visibility");
                 Record("Arena · Capture visibility","Compared five capture indicators",rings);
             }
+            Require(least.fraction>.94f,$"sightline {least.id} at {least.position} · {least.fraction:P1}");
         }
     }
 }

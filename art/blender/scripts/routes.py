@@ -18,6 +18,18 @@ def ease(a,b,v):
     return k*k*(3-2*k)
 def height(i,x,z):
     if i==4:return 0
+    h=grade(i,x,z)
+    # Keep the compass rose and coin stands horizontal and flush on a slope.
+    # Two full grid samples support each 0.95 m disk. Feather the shoulder.
+    for kind in ('discovery','gold1','gold2'):
+        a,b=DATA[i][0][kind]
+        d=hypot(x-a,z-b)
+        if d<4.5:
+            base=grade(i,a,b)
+            return base+(h-base)*ease(1.45,4.5,d)
+    return h
+
+def grade(i,x,z):
     edge=sat((z-abs(x))/10)*sat((z-18)/9)*sat((79-z)/9)
     if i==2:
         # Broad risers with level landings. Continuous grades meet the paths at both ends.

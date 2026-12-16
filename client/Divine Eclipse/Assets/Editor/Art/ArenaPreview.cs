@@ -98,7 +98,7 @@ namespace DivineEclipse.Art
             tier=step;
             boundary.SetDamageTier(step);
             boundary.SetRadius(meters);
-            if(top)Look(Vector3.zero,Mathf.Max(meters*1.08f,64f),143,true);
+            if(top)Look(Vector3.zero,Mathf.Max(meters*1.08f,84f),143,true);
             else
             {
                 Vector3 dir=Quaternion.Euler(0,meters>60?-45:-23,0)*Vector3.forward;

@@ -89,6 +89,9 @@ namespace DivineEclipse.Art
 
         static float Orientation(ArenaMap data,Site s,GameObject prefab)
         {
+            // Candidate poses were rendered with ArenaTools/AltarProbe. Keep a
+            // clear lane for a capsule and the dial behind both columns in view.
+            if(s.kind=="Altar")return s.region switch {0=>0f,1=>250f,2=>265f,_=>305f};
             var supports=prefab.GetComponents<BoxCollider>().Where(b=>b.center.y-b.size.y/2<2).ToArray();
             float best=-1,angle=0;
             for(int yaw=0;yaw<360;yaw+=5)

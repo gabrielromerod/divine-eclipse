@@ -44,7 +44,7 @@ namespace DivineEclipse.Art
         }
         static void ValidateParts(ImportReport proof)
         {
-            foreach(var asset in AssetDatabase.FindAssets("t:Shader",new[]{Root,"Assets/Editor/Art"}))
+            foreach(var asset in AssetDatabase.FindAssets("t:Shader",new[]{Root,"Assets/Editor/Art","Assets/Scripts/Visuals"}))
             {
                 var shader=Load<Shader>(AssetDatabase.GUIDToAssetPath(asset));
                 Require(shader.isSupported && !ShaderUtil.ShaderHasError(shader),"shader "+shader.name);
@@ -175,7 +175,7 @@ namespace DivineEclipse.Art
                         camera.transform.SetPositionAndRotation(target-Iso*Vector3.forward*18,Iso);
                         camera.orthographicSize=1.65f;
                         Focus(camera,target);
-                        data.render="art/renders/Roster/InArena/"+god+".png";
+                        data.render="art/renders/Practice/InArena/"+god+".png";
                         Capture(camera,512,512,data.render);
                         Record(god+" · In arena","Instantiated",data.render);
                     }
@@ -216,6 +216,7 @@ namespace DivineEclipse.Art
                 RequireScripts(scene,report);
                 var lighting=CheckBake(scene);
                 report.maps=lighting.maps.Count;report.probes=lighting.probeCount;
+                CheckPractice(scene);
                 report.activeTriangles=Inventory(scene).activeTriangles;
                 report.routes=MeasureRoutes();
                 var events=InScene<EnvironmentalEventVisual>(scene);
@@ -227,15 +228,16 @@ namespace DivineEclipse.Art
                 Require(events.Length==4 && !events.Any(v=>v.WarningVisible || v.EffectVisible) &&
                     areas.Length==5 && areas.All(v=>v.Owner<0 && v.Progress==0) &&
                     ring.Length==1 && !ring[0].Visible,"quiet display defaults");
-                // Clear only the four visual seats in this temporary load. Exercise all 16 prefabs.
+                // Exercise each prefab at the middle start of its pantheon in a temporary load.
                 foreach(var initial in InScene<Animator>(scene))initial.gameObject.SetActive(false);
                 var seats=InScene<Transform>(scene).Where(v=>v.name.StartsWith("DE_Eclipse_Spawn_")).ToArray();
-                Require(seats.Length==4,"spawn points");
+                Require(seats.Length==12,"spawn points");
                 foreach(var hero in Roster())
                 {
                     CheckSprite($"{Root}/UI/Portraits/DE_{hero.god}_Portrait.png",512);
                     report.portraits++;
-                    var instance=ReviewInScene(hero,scene,seats.Single(v=>v.name=="DE_Eclipse_Spawn_"+hero.realm));
+                    int region=Array.IndexOf(Compass,hero.realm);
+                    var instance=ReviewInScene(hero,scene,seats.Single(v=>v.name=="DE_Eclipse_Spawn_"+region+"_0"));
                     report.instances.Add(instance);
                     report.clips+=instance.played.Count;
                     report.releases+=instance.releaseEvents;
@@ -247,7 +249,7 @@ namespace DivineEclipse.Art
                 RequireScripts(trial,report);
                 Require(report.trainingEnabled && InScene<MonoBehaviour>(trial).Any(b=>b.GetType().Name=="SunTrial") &&
                     Camera.main,"SunTrial regression");
-                const string file="art/evidence/ImportReview.json";
+                const string file=ProofFolder+"ImportReview.json";
                 File.WriteAllText(Output(file),JsonUtility.ToJson(report,true)+"\n");
                 Record("Integration · Arena and training","Validated dependencies",file);
                 return $"{report.instances.Count} valid avatars, {report.clips} played clips, {report.releases} releases, "+

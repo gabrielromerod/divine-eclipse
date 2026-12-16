@@ -163,6 +163,7 @@ namespace DivineEclipse.Art
             {
                 QualitySettings.SetQualityLevel(Array.IndexOf(QualitySettings.names,"Mobile"),true);
                 var scene=EditorSceneManager.OpenScene(ArenaPath);
+                if(InScene<DivineEclipse.Arena.ArenaWorld>(scene).Length==1)return ReviewPractice(scene);
                 var all=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).Select(t=>t.gameObject).ToArray();
                 var kit=Modules().ToDictionary(x=>x.id);
                 var layout=all.Where(g=>kit.ContainsKey(g.name) && PrefabUtility.IsAnyPrefabInstanceRoot(g)).ToDictionary(g=>g,g=>kit[g.name]);

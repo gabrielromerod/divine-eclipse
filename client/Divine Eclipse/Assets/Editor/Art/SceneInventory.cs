@@ -37,8 +37,12 @@ namespace DivineEclipse.Art
         {
             var result=new BoardInventory{unity=Application.unityVersion,scene=scene.path};
             var modules=Modules().ToDictionary(part=>part.id);
+            bool practice=InScene<DivineEclipse.Arena.ArenaWorld>(scene).Length==1;
+            var countryside=Regions.Select(Countryside).Where(k=>k!=null).SelectMany(k=>k.parts).ToDictionary(p=>p.id);
             foreach(var r in InScene<Renderer>(scene))
             {
+                // The screen-space practice panel draws UI, not an imported scene mesh.
+                if(r is UnityEngine.UIElements.PanelRenderer)continue;
                 var skin=r as SkinnedMeshRenderer;
                 var mesh=skin?skin.sharedMesh:r.GetComponent<MeshFilter>().sharedMesh;
                 var ob=PrefabUtility.GetNearestPrefabInstanceRoot(r.gameObject);
@@ -47,6 +51,16 @@ namespace DivineEclipse.Art
                 else if(ob && modules.TryGetValue(ob.name,out var part))
                 {
                     category=part.kind;
+                    result.placedModules++;
+                }
+                else if(practice && r.name.EndsWith("_Landscape"))
+                {
+                    category="Terrain";
+                    result.placedModules++;
+                }
+                else if(practice && ob && countryside.TryGetValue(ob.name,out var set))
+                {
+                    category=set.style;
                     result.placedModules++;
                 }
                 else
@@ -81,15 +95,27 @@ namespace DivineEclipse.Art
                 result.placement.Add(at);
             }
             Require(result.placement.Select(p=>p.hierarchy).Distinct().Count()==result.allRenderers,"unique renderer paths");
-            Require(result.placement.Select(p=>p.asset).Distinct().Count()>=modules.Count+7,"kit, champions and event meshes");
-            Require(result.indicators==10 && result.placement.Count(p=>p.kind=="Champion")==4,"five two-triangle dials and four champions");
+            if(practice)
+            {
+                Require(result.indicators==10 && result.placement.Count(p=>p.kind=="Terrain")==5 &&
+                    result.characters==0,"five dials, five surfaces and no unbound characters");
+                var counts=result.placement.GroupBy(p=>Path.GetFileNameWithoutExtension(p.asset)).ToDictionary(g=>g.Key,g=>g.Count());
+                foreach(string region in Regions)
+                    foreach(var group in Countryside(region).spots.GroupBy(p=>p.id))
+                        Require(counts.TryGetValue(group.Key,out int n) && n==group.Count(),group.Key+" placements");
+            }
+            else
+            {
+                Require(result.placement.Select(p=>p.asset).Distinct().Count()>=modules.Count+7,"kit, champions and event meshes");
+                Require(result.indicators==10 && result.placement.Count(p=>p.kind=="Champion")==4,"five two-triangle dials and four champions");
+            }
             return result;
         }
         public static string MeasureScene()
         {
             var scene=EditableArena();
             var inventory=Inventory(scene);
-            const string file="art/evidence/Placements.json";
+            const string file=ProofFolder+"Placements.json";
             File.WriteAllText(Output(file),JsonUtility.ToJson(inventory,true)+"\n");
             Record("Arena · Placement inventory","Measured",file);
             return $"{inventory.placedModules} modules, {inventory.activeRenderers}/{inventory.allRenderers} renderers, "+

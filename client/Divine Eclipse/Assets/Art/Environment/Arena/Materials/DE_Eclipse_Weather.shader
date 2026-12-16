@@ -56,10 +56,10 @@ Shader "Divine Eclipse/Weather"
                     half3 emblem = SAMPLE_TEXTURE2D(_Pattern,sampler_Pattern,p*.5+.5).rgb;
                     half pulse = .5+.5*cos(t*25.13274);
                     half burn = saturate(emblem.g*(.65+.55*pulse)+emblem.r);
-                    half3 lacquer = half3(.28,.016,.022);
+                    half3 lacquer = half3(.53,.009,.024);
                     half3 stroke = lerp(half3(1,.155,.02),half3(1.68,.96,.28),burn);
                     half3 core = lerp(stroke,half3(2,1.67,.83),emblem.r);
-                    return half4(lerp(lacquer,core,burn),saturate(emblem.b*(.35+.17*pulse)+burn));
+                    return half4(lerp(lacquer,core,burn),saturate(emblem.b*(.74+.21*pulse)+burn));
                 }
                 if (_Style<1.5)
                 {
