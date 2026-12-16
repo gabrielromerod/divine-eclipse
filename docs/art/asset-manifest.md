@@ -324,8 +324,14 @@ Editable [Arena.blend](../../art/blender/source/Arena.blend) · [Arena_MVP.unity
 | DE_Eclipse_Relic | Relic | 2228 | 2 | [DE_Eclipse_Relic.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Relic.fbx) | [DE_Eclipse_Relic.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Relic.prefab) | Built |
 | DE_Eclipse_Seat | Low | 420 | 2 | [DE_Eclipse_Seat.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Seat.fbx) | [DE_Eclipse_Seat.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Seat.prefab) | Built |
 | DE_Eclipse_Spire | Detail | 360 | 2 | [DE_Eclipse_Spire.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Spire.fbx) | [DE_Eclipse_Spire.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Spire.prefab) | Built |
+| DE_Eclipse_Gold10G | Pickup | 1520 | 2 | [DE_Eclipse_Gold10G.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Gold10G.fbx) | [DE_Eclipse_Gold10G.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Gold10G.prefab) | Built |
+| DE_Eclipse_DroppedGold | Pickup | 1440 | 2 | [DE_Eclipse_DroppedGold.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_DroppedGold.fbx) | [DE_Eclipse_DroppedGold.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_DroppedGold.prefab) | Built |
+| DE_Eclipse_LostRelic | Pickup | 594 | 2 | [DE_Eclipse_LostRelic.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_LostRelic.fbx) | [DE_Eclipse_LostRelic.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_LostRelic.prefab) | Built |
+| DE_Eclipse_Guardian | Pickup | 932 | 2 | [DE_Eclipse_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Guardian.fbx) | [DE_Eclipse_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Guardian.prefab) | Built |
+| DE_Eclipse_StartingCache | Pickup | 494 | 2 | [DE_Eclipse_StartingCache.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_StartingCache.fbx) | [DE_Eclipse_StartingCache.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_StartingCache.prefab) | Built |
 | DE_Greek_Ground | Floor | 2 | 1 | [DE_Greek_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Ground.fbx) | [DE_Greek_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Ground.prefab) | Built |
 | DE_Greek_Way | Low | 384 | 2 | [DE_Greek_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Way.fbx) | [DE_Greek_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Way.prefab) | Built |
+| DE_Greek_Explorer | Pickup | 452 | 2 | [DE_Greek_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Explorer.fbx) | [DE_Greek_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Explorer.prefab) | Built |
 | DE_Greek_CornerR | Floor | 1 | 1 | [DE_Greek_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CornerR.fbx) | [DE_Greek_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CornerR.prefab) | Built |
 | DE_Greek_CornerL | Floor | 1 | 1 | [DE_Greek_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CornerL.fbx) | [DE_Greek_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CornerL.prefab) | Built |
 | DE_Greek_Wall | Detail | 336 | 2 | [DE_Greek_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Wall.fbx) | [DE_Greek_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Wall.prefab) | Built |
@@ -337,6 +343,7 @@ Editable [Arena.blend](../../art/blender/source/Arena.blend) · [Arena_MVP.unity
 | DE_Greek_Lightning | Detail | 212 | 2 | [DE_Greek_Lightning.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Lightning.fbx) | [DE_Greek_Lightning.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Lightning.prefab) | Built |
 | DE_Japanese_Ground | Floor | 2 | 1 | [DE_Japanese_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Ground.fbx) | [DE_Japanese_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Ground.prefab) | Built |
 | DE_Japanese_Way | Low | 384 | 2 | [DE_Japanese_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Way.fbx) | [DE_Japanese_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Way.prefab) | Built |
+| DE_Japanese_Explorer | Pickup | 452 | 2 | [DE_Japanese_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Explorer.fbx) | [DE_Japanese_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Explorer.prefab) | Built |
 | DE_Japanese_CornerR | Floor | 1 | 1 | [DE_Japanese_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CornerR.fbx) | [DE_Japanese_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_CornerR.prefab) | Built |
 | DE_Japanese_CornerL | Floor | 1 | 1 | [DE_Japanese_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CornerL.fbx) | [DE_Japanese_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_CornerL.prefab) | Built |
 | DE_Japanese_Wall | Detail | 336 | 2 | [DE_Japanese_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Wall.fbx) | [DE_Japanese_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Wall.prefab) | Built |
@@ -348,6 +355,7 @@ Editable [Arena.blend](../../art/blender/source/Arena.blend) · [Arena_MVP.unity
 | DE_Japanese_Fog | Detail | 560 | 2 | [DE_Japanese_Fog.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Fog.fbx) | [DE_Japanese_Fog.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Fog.prefab) | Built |
 | DE_Egyptian_Ground | Floor | 2 | 1 | [DE_Egyptian_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Ground.fbx) | [DE_Egyptian_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Ground.prefab) | Built |
 | DE_Egyptian_Way | Low | 384 | 2 | [DE_Egyptian_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Way.fbx) | [DE_Egyptian_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Way.prefab) | Built |
+| DE_Egyptian_Explorer | Pickup | 452 | 2 | [DE_Egyptian_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Explorer.fbx) | [DE_Egyptian_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Explorer.prefab) | Built |
 | DE_Egyptian_CornerR | Floor | 1 | 1 | [DE_Egyptian_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_CornerR.fbx) | [DE_Egyptian_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_CornerR.prefab) | Built |
 | DE_Egyptian_CornerL | Floor | 1 | 1 | [DE_Egyptian_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_CornerL.fbx) | [DE_Egyptian_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_CornerL.prefab) | Built |
 | DE_Egyptian_Wall | Detail | 336 | 2 | [DE_Egyptian_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Wall.fbx) | [DE_Egyptian_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Wall.prefab) | Built |
@@ -359,6 +367,7 @@ Editable [Arena.blend](../../art/blender/source/Arena.blend) · [Arena_MVP.unity
 | DE_Egyptian_Sandstorm | Detail | 756 | 2 | [DE_Egyptian_Sandstorm.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Sandstorm.fbx) | [DE_Egyptian_Sandstorm.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Sandstorm.prefab) | Built |
 | DE_Inca_Ground | Floor | 2 | 1 | [DE_Inca_Ground.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ground.fbx) | [DE_Inca_Ground.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ground.prefab) | Built |
 | DE_Inca_Way | Low | 384 | 2 | [DE_Inca_Way.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Way.fbx) | [DE_Inca_Way.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Way.prefab) | Built |
+| DE_Inca_Explorer | Pickup | 452 | 2 | [DE_Inca_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Explorer.fbx) | [DE_Inca_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Explorer.prefab) | Built |
 | DE_Inca_CornerR | Floor | 1 | 1 | [DE_Inca_CornerR.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerR.fbx) | [DE_Inca_CornerR.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_CornerR.prefab) | Built |
 | DE_Inca_CornerL | Floor | 1 | 1 | [DE_Inca_CornerL.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerL.fbx) | [DE_Inca_CornerL.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_CornerL.prefab) | Built |
 | DE_Inca_Wall | Detail | 336 | 2 | [DE_Inca_Wall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Wall.fbx) | [DE_Inca_Wall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Wall.prefab) | Built |
@@ -370,3 +379,81 @@ Editable [Arena.blend](../../art/blender/source/Arena.blend) · [Arena_MVP.unity
 | DE_Inca_Landslide | Detail | 330 | 2 | [DE_Inca_Landslide.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Landslide.fbx) | [DE_Inca_Landslide.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Landslide.prefab) | Built |
 | DE_Inca_Terrace | Terrace | 168 | 2 | [DE_Inca_Terrace.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Terrace.fbx) | [DE_Inca_Terrace.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Terrace.prefab) | Built |
 | DE_Inca_Ramp | Ramp | 840 | 2 | [DE_Inca_Ramp.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ramp.fbx) | [DE_Inca_Ramp.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ramp.prefab) | Built |
+
+### Map checklist
+
+Unity world coordinates in meters, with +Z north and +X east. [Measured pivots and routes](../../art/evidence/NavMeshOpen.json) · [Both landslides active](../../art/evidence/NavMeshClosed.json). The [contract and loot amounts](../07-economy.md) identify the art. No component applies a reward or times a capture. Four placements share one [placeholder](../11-open-items.md).
+
+| Element | X | Y | Z | Use | Check |
+| --- | --- | --- | --- | --- | --- |
+| Greek Gate | -10.000 | 0 | 20.000 | Access | Path complete |
+| Greek Gate 2 | 10.000 | 0 | 20.000 | Access | Path complete |
+| Greek Altar | 0 | 0.105 | 31.000 | Altar of Faith · 120 s | Path complete |
+| Greek Sanctuary | 0 | 0.105 | 49.000 | Secure loot and Lost Relic | Path complete |
+| Greek Explorer | 0 | 0.108 | 24.300 | Discovery and Explorer | Path complete |
+| Greek Gold10G | -10.000 | 0.108 | 32.800 | Unsecured 10 G | Path complete |
+| Greek Gold10G 2 | 10.000 | 0.108 | 43.000 | Unsecured 10 G | Path complete |
+| Greek Lightning | -16.000 | 0 | 35.000 | Event landmark | Path complete |
+| Greek Lightning 2 | -32.000 | 0 | 43.000 | Event landmark | Path complete |
+| Greek Lightning 3 | 16.000 | 0 | 35.000 | Event landmark | Path complete |
+| Greek Lightning 4 | 32.000 | 0 | 43.000 | Event landmark | Path complete |
+| Japanese Gate | 20.000 | 0 | 10.000 | Access | Path complete |
+| Japanese Gate 2 | 20.000 | 0 | -10.000 | Access | Path complete |
+| Japanese Altar | 31.000 | 0.105 | 0 | Altar of Faith · 120 s | Path complete |
+| Japanese Sanctuary | 49.000 | 0.105 | 0 | Secure loot and Lost Relic | Path complete |
+| Japanese Explorer | 24.300 | 0.108 | 0 | Discovery and Explorer | Path complete |
+| Japanese Gold10G | 32.800 | 0.108 | 10.000 | Unsecured 10 G | Path complete |
+| Japanese Gold10G 2 | 43.000 | 0.108 | -10.000 | Unsecured 10 G | Path complete |
+| Japanese Fog | 35.000 | 0 | 16.000 | Event landmark | Path complete |
+| Japanese Fog 2 | 43.000 | 0 | 32.000 | Event landmark | Path complete |
+| Japanese Fog 3 | 35.000 | 0 | -16.000 | Event landmark | Path complete |
+| Japanese Fog 4 | 43.000 | 0 | -32.000 | Event landmark | Path complete |
+| Inca Gate | 10.000 | 0 | -20.000 | Access | Path complete |
+| Inca Gate 2 | -10.000 | 0 | -20.000 | Access | Path complete |
+| Inca Altar | 0 | 0.105 | -31.000 | Altar of Faith · 120 s | Path complete |
+| Inca Sanctuary | 0 | 0.105 | -49.000 | Secure loot and Lost Relic | Path complete |
+| Inca Explorer | 0 | 0.108 | -24.300 | Discovery and Explorer | Path complete |
+| Inca Gold10G | 10.000 | 0.108 | -32.800 | Unsecured 10 G | Path complete |
+| Inca Gold10G 2 | -10.000 | 0.108 | -43.000 | Unsecured 10 G | Path complete |
+| Inca Terrace | 16.000 | 0 | -36.000 | Elevated path | Placed |
+| Inca Terrace end | 16.000 | 1.500 | -32.500 | Navigation sample | Path complete |
+| Inca Terrace end 2 | 16.000 | 1.500 | -39.500 | Navigation sample | Path complete |
+| Inca Ramp | 16.000 | 0 | -27.000 | Walkable incline | Placed |
+| Inca Ramp 2 | 16.000 | 0 | -45.000 | Walkable incline | Placed |
+| Inca Landslide | 16.000 | 1.520 | -36.000 | Inactive, carving box | Placed |
+| Inca Terrace 2 | -16.000 | 0 | -36.000 | Elevated path | Placed |
+| Inca Terrace end 3 | -16.000 | 1.500 | -32.500 | Navigation sample | Path complete |
+| Inca Terrace end 4 | -16.000 | 1.500 | -39.500 | Navigation sample | Path complete |
+| Inca Ramp 3 | -16.000 | 0 | -27.000 | Walkable incline | Placed |
+| Inca Ramp 4 | -16.000 | 0 | -45.000 | Walkable incline | Placed |
+| Inca Landslide 2 | -16.000 | 1.520 | -36.000 | Inactive, carving box | Placed |
+| Egyptian Gate | -20.000 | 0 | -10.000 | Access | Path complete |
+| Egyptian Gate 2 | -20.000 | 0 | 10.000 | Access | Path complete |
+| Egyptian Altar | -31.000 | 0.105 | 0 | Altar of Faith · 120 s | Path complete |
+| Egyptian Sanctuary | -49.000 | 0.105 | 0 | Secure loot and Lost Relic | Path complete |
+| Egyptian Explorer | -24.300 | 0.108 | 0 | Discovery and Explorer | Path complete |
+| Egyptian Gold10G | -32.800 | 0.108 | -10.000 | Unsecured 10 G | Path complete |
+| Egyptian Gold10G 2 | -43.000 | 0.108 | 10.000 | Unsecured 10 G | Path complete |
+| Egyptian Sandstorm | -35.000 | 0 | -16.000 | Event landmark | Path complete |
+| Egyptian Sandstorm 2 | -43.000 | 0 | -32.000 | Event landmark | Path complete |
+| Egyptian Sandstorm 3 | -35.000 | 0 | 16.000 | Event landmark | Path complete |
+| Egyptian Sandstorm 4 | -43.000 | 0 | 32.000 | Event landmark | Path complete |
+| Eclipse Sanctuary | 0 | 0 | 0 | Eclipse Sanctuary | Path complete |
+| Eclipse Relic | 0 | 0.232 | 0 | The Final Eclipse · 20 s | Path complete |
+| Eclipse Guardian | -12.300 | 0 | -4.100 | Custodian objective | Path complete |
+| Eclipse LostRelic | 12.300 | 0 | 4.100 | Carry to a sanctuary | Path complete |
+| Eclipse DroppedGold | 13.000 | 0 | -5.500 | Unsecured replacement, inactive | Placed |
+| Eclipse StartingCache | 0 | 0.108 | 12.000 | One neutral design, contents undefined | Path complete |
+| Eclipse Spawn Greek | 0 | 0.327 | 5.980 | Spawn | Path complete |
+| Eclipse StartingCache 2 | 12.000 | 0.108 | 0 | One neutral design, contents undefined | Path complete |
+| Eclipse Spawn Japanese | 5.980 | 0.327 | 0 | Spawn | Path complete |
+| Eclipse StartingCache 3 | 0 | 0.108 | -12.000 | One neutral design, contents undefined | Path complete |
+| Eclipse Spawn Inca | 0 | 0.327 | -5.980 | Spawn | Path complete |
+| Eclipse StartingCache 4 | -12.000 | 0.108 | 0 | One neutral design, contents undefined | Path complete |
+| Eclipse Spawn Egyptian | -5.980 | 0.327 | 0 | Spawn | Path complete |
+
+### Contract, discovery and loot views
+
+[DE_Eclipse_DroppedGold](../../art/renders/Arena/Objects/DE_Eclipse_DroppedGold.png) · [DE_Eclipse_Gold10G](../../art/renders/Arena/Objects/DE_Eclipse_Gold10G.png) · [DE_Eclipse_Guardian](../../art/renders/Arena/Objects/DE_Eclipse_Guardian.png) · [DE_Eclipse_LostRelic](../../art/renders/Arena/Objects/DE_Eclipse_LostRelic.png) · [DE_Eclipse_Relic](../../art/renders/Arena/Objects/DE_Eclipse_Relic.png) · [DE_Eclipse_StartingCache](../../art/renders/Arena/Objects/DE_Eclipse_StartingCache.png) · [DE_Egyptian_Explorer](../../art/renders/Arena/Objects/DE_Egyptian_Explorer.png) · [DE_Greek_Explorer](../../art/renders/Arena/Objects/DE_Greek_Explorer.png) · [DE_Inca_Explorer](../../art/renders/Arena/Objects/DE_Inca_Explorer.png) · [DE_Japanese_Explorer](../../art/renders/Arena/Objects/DE_Japanese_Explorer.png)
+
+Humanoid [baked navigation data](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Navigation/DE_Eclipse_Walkable.asset) · [bake and path checks](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaNavigation.cs)

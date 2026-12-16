@@ -100,6 +100,6 @@ def main(argv):
         studio.fx_proofs()
     elif task=='arena':
         import arena
-        arena.generate()
+        arena.generate(g,options)
     else:raise ValueError(task)
 if __name__=='__main__':main(sys.argv[sys.argv.index('--')+1:])

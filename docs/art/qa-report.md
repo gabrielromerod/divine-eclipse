@@ -217,9 +217,11 @@ Frames start at zero. The Editor advances each Animator controller across the ke
 | Supay | 6.0 | 0.800 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Supay-releases.json) | [Clear](../../art/evidence/Supay-skin.json) | -0.220 | 28.7 |
 | Pachamama | 5.5 | 0.900 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Pachamama-releases.json) | [Clear](../../art/evidence/Pachamama-skin.json) | -0.219 | 20.7 |
 
+Common-scale [lineup of sixteen](../../art/renders/Roster/All.png) and [four rows](../../art/renders/Roster/ByPantheon.png) use one Blender camera and light rig. The rows show Mage, Tank, Assassin and Support from left to right. Wider staves have space at the edges. Expanding the roster did not change the four original prefabs.
+
 ## Arena
 
-[Unity measurement](../../art/evidence/Arena.json) · 120.000 × 120.000 m · 52 kit parts · 470 instances · 180,872 environment triangles. The scene contains 4 regional altars, 4 regional sanctuaries, 1 central sanctuary, 1 central relic and 8 gates. Four MVP prefabs instantiated.
+[Unity measurement](../../art/evidence/Arena.json) · 120.000 × 120.000 m · 61 kit parts · 489 instances · 198,342 environment triangles. The scene contains 4 regional altars, 4 regional sanctuaries, 1 central sanctuary, 1 central relic and 8 gates. Four MVP prefabs instantiated.
 
 [TopDown](../../art/renders/Arena/TopDown.png) · [Isometric](../../art/renders/Arena/Isometric.png) · [Gameplay](../../art/renders/Arena/Gameplay.png) · [Greek](../../art/renders/Arena/Greek.png) · [Japanese](../../art/renders/Arena/Japanese.png) · [Inca](../../art/renders/Arena/Inca.png) · [Egyptian](../../art/renders/Arena/Egyptian.png)
 
@@ -227,8 +229,16 @@ A 0.5 m flood fill uses floor raycasts and a capsule to test structure approache
 
 | Configuration | Reachable cells | Missing floor cells | Routes |
 | --- | --- | --- | --- |
-| [open](../../art/renders/Arena/PathsOpen.png) | 39776 | 0 | 26 |
-| [landslides](../../art/renders/Arena/PathsBlocked.png) | 39608 | 0 | 26 |
+| [open](../../art/renders/Arena/PathsOpen.png) | 40016 | 0 | 44 |
+| [landslides](../../art/renders/Arena/PathsBlocked.png) | 39848 | 0 | 44 |
+
+### Navigation and sightlines
+
+Unity AI Navigation 2.0.17. DE_Eclipse_Arena uses the Humanoid profile with 0.5 m radius, 2 m height and 0.75 m climb. Its NavMeshSurface collects child colliders at 0.125 m per voxel in tiles of 128 voxels. Two stationary box obstacles carve the terraces. No movement agents or links are needed for the art pass.
+
+Each of four spawns reached the other three and every designated objective and route sample. Tested 220 paths per state in Play Mode. The nearest walkable point must be within 0.24 m horizontally. [Open](../../art/evidence/NavMeshOpen.json) had 2,120 navigation triangles. [Blocked](../../art/evidence/NavMeshClosed.json) had 2,128. 8 routes lengthened by more than 0.1 m. The longest detour added 12.72 m. Reopening restored both terrace centers.
+
+[Visibility](../../art/evidence/Sightlines.json) compares 256 px white silhouettes before and after restoring surrounding geometry as black occluders. View angle matches gameplay. Lowest retained area across 19 active pickups, markers and relics was 100.00%. Moving a Gold pickup along its lane and reducing a tree restored the Japanese sightlines. This measures static geometry at rest.
 
 ## Effect budgets
 

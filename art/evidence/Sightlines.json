@@ -1,0 +1,213 @@
+{
+    "items": [
+        {
+            "id": "DE_Greek_Explorer",
+            "position": {
+                "x": 0.0,
+                "y": 0.1080000028014183,
+                "z": 24.299999237060547
+            },
+            "reference": 6507,
+            "visible": 6507,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_Gold10G",
+            "position": {
+                "x": -10.0,
+                "y": 0.1080000028014183,
+                "z": 32.79999923706055
+            },
+            "reference": 10472,
+            "visible": 10472,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_Gold10G",
+            "position": {
+                "x": 10.0,
+                "y": 0.1080000028014183,
+                "z": 43.0
+            },
+            "reference": 10472,
+            "visible": 10472,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Japanese_Explorer",
+            "position": {
+                "x": 24.300003051757813,
+                "y": 0.1080000028014183,
+                "z": -0.000003814697265625
+            },
+            "reference": 6507,
+            "visible": 6507,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_Gold10G",
+            "position": {
+                "x": 32.80000305175781,
+                "y": 0.1080000028014183,
+                "z": 9.999996185302734
+            },
+            "reference": 10472,
+            "visible": 10472,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_Gold10G",
+            "position": {
+                "x": 43.000003814697266,
+                "y": 0.1080000028014183,
+                "z": -10.000003814697266
+            },
+            "reference": 10472,
+            "visible": 10472,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Inca_Explorer",
+            "position": {
+                "x": -0.0000021243733954179334,
+                "y": 0.1080000028014183,
+                "z": -24.299999237060547
+            },
+            "reference": 6507,
+            "visible": 6507,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_Gold10G",
+            "position": {
+                "x": 9.99999713897705,
+                "y": 0.1080000028014183,
+                "z": -32.79999923706055
+            },
+            "reference": 10472,
+            "visible": 10472,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_Gold10G",
+            "position": {
+                "x": -10.000003814697266,
+                "y": 0.1080000028014183,
+                "z": -43.0
+            },
+            "reference": 10472,
+            "visible": 10472,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Egyptian_Explorer",
+            "position": {
+                "x": -24.300003051757813,
+                "y": 0.1080000028014183,
+                "z": -0.000003814697265625
+            },
+            "reference": 6507,
+            "visible": 6507,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_Gold10G",
+            "position": {
+                "x": -32.80000305175781,
+                "y": 0.1080000028014183,
+                "z": -10.000003814697266
+            },
+            "reference": 10472,
+            "visible": 10472,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_Gold10G",
+            "position": {
+                "x": -43.000003814697266,
+                "y": 0.1080000028014183,
+                "z": 9.999996185302734
+            },
+            "reference": 10472,
+            "visible": 10472,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_Relic",
+            "position": {
+                "x": 0.0,
+                "y": 0.23199999332427979,
+                "z": 0.0
+            },
+            "reference": 13131,
+            "visible": 13131,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_Guardian",
+            "position": {
+                "x": -12.300000190734863,
+                "y": 0.0,
+                "z": -4.099999904632568
+            },
+            "reference": 16889,
+            "visible": 16889,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_LostRelic",
+            "position": {
+                "x": 12.300000190734863,
+                "y": 0.0,
+                "z": 4.099999904632568
+            },
+            "reference": 9702,
+            "visible": 9702,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_StartingCache",
+            "position": {
+                "x": 0.0,
+                "y": 0.1080000028014183,
+                "z": 12.0
+            },
+            "reference": 8898,
+            "visible": 8898,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_StartingCache",
+            "position": {
+                "x": 12.000001907348633,
+                "y": 0.1080000028014183,
+                "z": -0.0000019073486328125
+            },
+            "reference": 10152,
+            "visible": 10152,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_StartingCache",
+            "position": {
+                "x": -0.0000010490732620382914,
+                "y": 0.1080000028014183,
+                "z": -12.0
+            },
+            "reference": 8898,
+            "visible": 8898,
+            "fraction": 1.0
+        },
+        {
+            "id": "DE_Eclipse_StartingCache",
+            "position": {
+                "x": -12.000001907348633,
+                "y": 0.1080000028014183,
+                "z": -0.0000019073486328125
+            },
+            "reference": 10152,
+            "visible": 10152,
+            "fraction": 1.0
+        }
+    ]
+}

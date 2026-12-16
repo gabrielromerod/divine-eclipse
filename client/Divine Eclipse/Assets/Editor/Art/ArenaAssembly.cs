@@ -73,6 +73,14 @@ namespace DivineEclipse.Art
                     trigger.center=new Vector3(0,1.44f,0);
                     trigger.radius=.92f;trigger.isTrigger=true;
                 }
+                else if(part.role=="Pickup")
+                {
+                    var trigger=obj.AddComponent<SphereCollider>();
+                    trigger.center=Vector3.up*Mathf.Min(.75f,ren.bounds.extents.y);
+                    trigger.radius=Mathf.Max(.55f,Mathf.Min(.9f,ren.bounds.extents.x));
+                    trigger.isTrigger=true;
+                    ren.lightProbeUsage=LightProbeUsage.BlendProbes;
+                }
                 else if(part.kind!="Landslide")
                     foreach(Transform node in obj.GetComponentsInChildren<Transform>())
                         GameObjectUtility.SetStaticEditorFlags(node.gameObject,StaticEditorFlags.BatchingStatic);
@@ -84,12 +92,14 @@ namespace DivineEclipse.Art
             finally{Object.DestroyImmediate(obj);}
         }
         [MenuItem("Divine Eclipse/Art/Build arena modules")]
-        public static void BuildKit()
+        public static void BuildKit() => ImportModules(_=>true);
+        public static void BuildPickups() => ImportModules(m=>m.role=="Pickup");
+        static void ImportModules(Func<Module,bool> keep)
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             string matDir=EnvironmentRoot+"/Materials";
             Folder(matDir);Folder(EnvironmentRoot+"/Prefabs");
-            foreach(var group in Modules().GroupBy(m=>m.realm))
+            foreach(var group in Modules().Where(keep).GroupBy(m=>m.realm))
             {
                 string r=group.Key;
                 var atlas=Texture($"{EnvironmentRoot}/Textures/DE_{r}_Atlas.png");
@@ -147,6 +157,12 @@ namespace DivineEclipse.Art
             }
             Place(root,r,"Altar",0,31,0,.105f);
             Place(root,r,"Sanctuary",0,49,0,.105f);
+            var markers=Group("Contracts and Divine Loot",root);
+            // Preserve the front of the floating compass and the embossed Gold face.
+            float facing=-90*i;
+            Place(markers,r,"Explorer",0,24.3f,facing,.108f);
+            Place(markers,"Eclipse","Gold10G",-10,32.8f,facing,.108f);
+            Place(markers,"Eclipse","Gold10G",10,43,facing,.108f);
             var events=Group("Event landmarks",root);
             var nature=Group("Boundary terrain",root);
             foreach(int s in new[]{-1,1})
@@ -172,7 +188,8 @@ namespace DivineEclipse.Art
                 Place(nature,r,"Terrain",50*s,56,-12*s);
                 Place(nature,r,"Terrain",4.94f*s,39,90);
                 Place(nature,r,"Grove",18.7f*s,24,33*s);
-                Place(nature,r,"Grove",6.2f*s,29.1f,134*s);
+                var inner=Place(nature,r,"Grove",6.2f*s,30.5f,134*s);
+                inner.transform.localScale=Vector3.one*.67f;
                 Place(nature,r,"Grove",23.5f*s,35.1f,87*s);
                 Place(nature,r,"Grove",23*s,45.1f,62*s);
                 Place(nature,r,"Grove",12*s,55,47*s);
@@ -187,6 +204,11 @@ namespace DivineEclipse.Art
             for(int x=-15;x<=15;x+=10)for(int z=-15;z<=15;z+=10)Place(floor,"Eclipse","Ground",x,z);
             Place(root,"Eclipse","Sanctuary",0,0);
             Place(root,"Eclipse","Relic",0,0,0,.232f);
+            var contract=Group("Contract objects",root);
+            Place(contract,"Eclipse","Guardian",-12.3f,-4.1f,135);
+            Place(contract,"Eclipse","LostRelic",12.3f,4.1f,-45);
+            var drop=Place(Group("Dropped loot example",root),"Eclipse","DroppedGold",13,-5.5f);
+            drop.SetActive(false);
             for(int j=0;j<4;j++)
             {
                 var corner=Group(Compass[j]+" approach",root);
@@ -194,6 +216,7 @@ namespace DivineEclipse.Art
                 Place(corner,"Eclipse","Spire",10,10,90,.125f);
                 Place(corner,"Eclipse","Spire",16.9f,16.9f,90);
                 Place(corner,"Eclipse","Way",0,13.65f);
+                Place(corner,"Eclipse","StartingCache",0,12,45,.108f);
                 foreach(int s in new[]{-1,1})
                 {
                     Place(corner,"Eclipse","Way",10*s,15);

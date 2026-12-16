@@ -108,7 +108,7 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Inti · Channel | Played in Unity | [Channel.png](../../art/renders/Inti/Motion/Channel.png) |
 | Inti · Portrait | Rendered | [DE_Inti_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Inti_Portrait.png) |
 | Inti · Turntable | Rendered | [Turntable.png](../../art/renders/Inti/Turntable.png) |
-| Arena · Scene | Assembled | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · Scene | Measured and traversed | [Arena.json](../../art/evidence/Arena.json) |
 | Zeus · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Zeus/Basic_Warning.png) |
 | Zeus · Basic · Icon | Sprite 256 px | [DE_Icon_Zeus_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_Basic.png) |
 | Zeus · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Zeus/H1_Warning.png) |
@@ -903,8 +903,94 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Lineup · All | Scale inspected | [All.png](../../art/renders/Roster/All.png) |
 | Lineup · By pantheon | Scale inspected | [ByPantheon.png](../../art/renders/Roster/ByPantheon.png) |
 | Arena · Humanoid NavMesh | Baked | [DE_Eclipse_Walkable.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Navigation/DE_Eclipse_Walkable.asset) |
-| Arena · NavMesh Open | 148 paths complete | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
-| Arena · NavMesh Closed | 148 paths complete | [NavMeshClosed.json](../../art/evidence/NavMeshClosed.json) |
+| Arena · NavMesh Open | 220 paths complete | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Arena · NavMesh Closed | 220 paths complete | [NavMeshClosed.json](../../art/evidence/NavMeshClosed.json) |
 | Arena · Four spawn points | Checked at 90° intervals | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
 | Arena · Collapse obstacles | Two box carvers tested in Play Mode | [NavMeshClosed.json](../../art/evidence/NavMeshClosed.json) |
 | Arena · AI Navigation 2.0.17 | Installed | [manifest.json](../../client/Divine%20Eclipse/Packages/manifest.json) |
+| DE_Eclipse_Gold10G · Model | Exported | [DE_Eclipse_Gold10G.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Gold10G.fbx) |
+| DE_Eclipse_DroppedGold · Model | Exported | [DE_Eclipse_DroppedGold.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_DroppedGold.fbx) |
+| DE_Eclipse_LostRelic · Model | Exported | [DE_Eclipse_LostRelic.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_LostRelic.fbx) |
+| DE_Eclipse_Guardian · Model | Exported | [DE_Eclipse_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Guardian.fbx) |
+| DE_Eclipse_StartingCache · Model | Exported | [DE_Eclipse_StartingCache.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_StartingCache.fbx) |
+| DE_Greek_Explorer · Model | Exported | [DE_Greek_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Explorer.fbx) |
+| DE_Japanese_Explorer · Model | Exported | [DE_Japanese_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Explorer.fbx) |
+| DE_Egyptian_Explorer · Model | Exported | [DE_Egyptian_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Explorer.fbx) |
+| DE_Inca_Explorer · Model | Exported | [DE_Inca_Explorer.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Explorer.fbx) |
+| DE_Eclipse_Gold10G · Prefab | Built | [DE_Eclipse_Gold10G.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Gold10G.prefab) |
+| DE_Eclipse_DroppedGold · Prefab | Built | [DE_Eclipse_DroppedGold.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_DroppedGold.prefab) |
+| DE_Eclipse_LostRelic · Prefab | Built | [DE_Eclipse_LostRelic.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_LostRelic.prefab) |
+| DE_Eclipse_Guardian · Prefab | Built | [DE_Eclipse_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Guardian.prefab) |
+| DE_Eclipse_StartingCache · Prefab | Built | [DE_Eclipse_StartingCache.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_StartingCache.prefab) |
+| DE_Greek_Explorer · Prefab | Built | [DE_Greek_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Explorer.prefab) |
+| DE_Japanese_Explorer · Prefab | Built | [DE_Japanese_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Explorer.prefab) |
+| DE_Egyptian_Explorer · Prefab | Built | [DE_Egyptian_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Explorer.prefab) |
+| DE_Inca_Explorer · Prefab | Built | [DE_Inca_Explorer.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Explorer.prefab) |
+| DE_Greek_Explorer · Camera | Captured | [DE_Greek_Explorer.png](../../art/renders/Arena/Objects/DE_Greek_Explorer.png) |
+| DE_Eclipse_Gold10G · Camera | Captured | [DE_Eclipse_Gold10G.png](../../art/renders/Arena/Objects/DE_Eclipse_Gold10G.png) |
+| DE_Japanese_Explorer · Camera | Captured | [DE_Japanese_Explorer.png](../../art/renders/Arena/Objects/DE_Japanese_Explorer.png) |
+| DE_Inca_Explorer · Camera | Captured | [DE_Inca_Explorer.png](../../art/renders/Arena/Objects/DE_Inca_Explorer.png) |
+| DE_Egyptian_Explorer · Camera | Captured | [DE_Egyptian_Explorer.png](../../art/renders/Arena/Objects/DE_Egyptian_Explorer.png) |
+| DE_Eclipse_Relic · Camera | Captured | [DE_Eclipse_Relic.png](../../art/renders/Arena/Objects/DE_Eclipse_Relic.png) |
+| DE_Eclipse_Guardian · Camera | Captured | [DE_Eclipse_Guardian.png](../../art/renders/Arena/Objects/DE_Eclipse_Guardian.png) |
+| DE_Eclipse_LostRelic · Camera | Captured | [DE_Eclipse_LostRelic.png](../../art/renders/Arena/Objects/DE_Eclipse_LostRelic.png) |
+| DE_Eclipse_DroppedGold · Camera | Captured | [DE_Eclipse_DroppedGold.png](../../art/renders/Arena/Objects/DE_Eclipse_DroppedGold.png) |
+| DE_Eclipse_StartingCache · Camera | Captured | [DE_Eclipse_StartingCache.png](../../art/renders/Arena/Objects/DE_Eclipse_StartingCache.png) |
+| Map · Greek Gate | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Greek Gate 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Greek Altar | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Greek Sanctuary | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Greek Explorer | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Greek Gold10G | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Greek Gold10G 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Greek Lightning | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Greek Lightning 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Greek Lightning 3 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Greek Lightning 4 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Japanese Gate | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Japanese Gate 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Japanese Altar | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Japanese Sanctuary | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Japanese Explorer | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Japanese Gold10G | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Japanese Gold10G 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Japanese Fog | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Japanese Fog 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Japanese Fog 3 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Japanese Fog 4 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Inca Gate | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Inca Gate 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Inca Altar | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Inca Sanctuary | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Inca Explorer | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Inca Gold10G | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Inca Gold10G 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Inca Terrace end | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Inca Terrace end 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Inca Terrace end 3 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Inca Terrace end 4 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Egyptian Gate | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Egyptian Gate 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Egyptian Altar | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Egyptian Sanctuary | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Egyptian Explorer | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Egyptian Gold10G | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Egyptian Gold10G 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Egyptian Sandstorm | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Egyptian Sandstorm 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Egyptian Sandstorm 3 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Egyptian Sandstorm 4 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse Sanctuary | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse Relic | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse Guardian | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse LostRelic | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse DroppedGold | Inactive variant | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse StartingCache | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse Spawn Greek | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse StartingCache 2 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse Spawn Japanese | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse StartingCache 3 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse Spawn Inca | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse StartingCache 4 | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Map · Eclipse Spawn Egyptian | Placed and reachable | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Arena · Pickup visibility | Compared 19 silhouettes | [Sightlines.json](../../art/evidence/Sightlines.json) |

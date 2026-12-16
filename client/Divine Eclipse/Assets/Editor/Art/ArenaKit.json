@@ -135,6 +135,56 @@
       ]
     },
     {
+      "id": "DE_Eclipse_Gold10G",
+      "realm": "Eclipse",
+      "kind": "Gold10G",
+      "triangles": 1520,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_DroppedGold",
+      "realm": "Eclipse",
+      "kind": "DroppedGold",
+      "triangles": 1440,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_LostRelic",
+      "realm": "Eclipse",
+      "kind": "LostRelic",
+      "triangles": 594,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_Guardian",
+      "realm": "Eclipse",
+      "kind": "Guardian",
+      "triangles": 932,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_StartingCache",
+      "realm": "Eclipse",
+      "kind": "StartingCache",
+      "triangles": 494,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
       "id": "DE_Greek_Ground",
       "realm": "Greek",
       "kind": "Ground",
@@ -152,6 +202,16 @@
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
+      "boxes": []
+    },
+    {
+      "id": "DE_Greek_Explorer",
+      "realm": "Greek",
+      "kind": "Explorer",
+      "triangles": 452,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
       "boxes": []
     },
     {
@@ -380,6 +440,16 @@
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
+      "boxes": []
+    },
+    {
+      "id": "DE_Japanese_Explorer",
+      "realm": "Japanese",
+      "kind": "Explorer",
+      "triangles": 452,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
       "boxes": []
     },
     {
@@ -628,6 +698,16 @@
       "boxes": []
     },
     {
+      "id": "DE_Egyptian_Explorer",
+      "realm": "Egyptian",
+      "kind": "Explorer",
+      "triangles": 452,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
       "id": "DE_Egyptian_CornerR",
       "realm": "Egyptian",
       "kind": "CornerR",
@@ -870,6 +950,16 @@
       "materials": 2,
       "textureSize": 1024,
       "role": "Low",
+      "boxes": []
+    },
+    {
+      "id": "DE_Inca_Explorer",
+      "realm": "Inca",
+      "kind": "Explorer",
+      "triangles": 452,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
       "boxes": []
     },
     {

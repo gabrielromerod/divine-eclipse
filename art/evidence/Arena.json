@@ -1,7 +1,7 @@
 {
     "profile": "Mobile",
-    "pieces": 470,
-    "triangles": 180872,
+    "pieces": 489,
+    "triangles": 198342,
     "altars": 4,
     "regionalSanctuaries": 4,
     "centralSanctuaries": 1,
@@ -39,7 +39,7 @@
     ],
     "open": {
         "closed": false,
-        "reachable": 39776,
+        "reachable": 40016,
         "missingFloor": 0,
         "routes": [
             {
@@ -59,6 +59,18 @@
                 "length": 60.0
             },
             {
+                "target": "Greek Explorer",
+                "length": 35.0
+            },
+            {
+                "target": "Eclipse Gold10G",
+                "length": 42.5
+            },
+            {
+                "target": "Eclipse Gold10G 2",
+                "length": 53.0
+            },
+            {
                 "target": "Japanese Gate",
                 "length": 30.0
             },
@@ -75,6 +87,18 @@
                 "length": 60.5
             },
             {
+                "target": "Japanese Explorer",
+                "length": 35.5
+            },
+            {
+                "target": "Eclipse Gold10G 3",
+                "length": 42.5
+            },
+            {
+                "target": "Eclipse Gold10G 4",
+                "length": 53.5
+            },
+            {
                 "target": "Inca Gate",
                 "length": 30.0
             },
@@ -89,6 +113,18 @@
             {
                 "target": "Inca Sanctuary",
                 "length": 60.5
+            },
+            {
+                "target": "Inca Explorer",
+                "length": 36.0
+            },
+            {
+                "target": "Eclipse Gold10G 5",
+                "length": 43.0
+            },
+            {
+                "target": "Eclipse Gold10G 6",
+                "length": 53.5
             },
             {
                 "target": "Inca Terrace",
@@ -123,6 +159,18 @@
                 "length": 61.0
             },
             {
+                "target": "Egyptian Explorer",
+                "length": 36.0
+            },
+            {
+                "target": "Eclipse Gold10G 7",
+                "length": 43.5
+            },
+            {
+                "target": "Eclipse Gold10G 8",
+                "length": 53.5
+            },
+            {
                 "target": "Eclipse Sanctuary",
                 "length": 0.0
             },
@@ -131,16 +179,40 @@
                 "length": 0.0
             },
             {
+                "target": "Eclipse Guardian",
+                "length": 17.0
+            },
+            {
+                "target": "Eclipse LostRelic",
+                "length": 16.0
+            },
+            {
+                "target": "Eclipse StartingCache",
+                "length": 12.0
+            },
+            {
                 "target": "Eclipse Seat",
                 "length": 5.5
+            },
+            {
+                "target": "Eclipse StartingCache 2",
+                "length": 12.0
             },
             {
                 "target": "Eclipse Seat 2",
                 "length": 5.5
             },
             {
+                "target": "Eclipse StartingCache 3",
+                "length": 12.0
+            },
+            {
                 "target": "Eclipse Seat 3",
                 "length": 6.0
+            },
+            {
+                "target": "Eclipse StartingCache 4",
+                "length": 12.0
             },
             {
                 "target": "Eclipse Seat 4",
@@ -150,7 +222,7 @@
     },
     "landslides": {
         "closed": true,
-        "reachable": 39608,
+        "reachable": 39848,
         "missingFloor": 0,
         "routes": [
             {
@@ -170,6 +242,18 @@
                 "length": 60.0
             },
             {
+                "target": "Greek Explorer",
+                "length": 35.0
+            },
+            {
+                "target": "Eclipse Gold10G",
+                "length": 42.5
+            },
+            {
+                "target": "Eclipse Gold10G 2",
+                "length": 53.0
+            },
+            {
                 "target": "Japanese Gate",
                 "length": 30.0
             },
@@ -186,6 +270,18 @@
                 "length": 60.5
             },
             {
+                "target": "Japanese Explorer",
+                "length": 35.5
+            },
+            {
+                "target": "Eclipse Gold10G 3",
+                "length": 42.5
+            },
+            {
+                "target": "Eclipse Gold10G 4",
+                "length": 53.5
+            },
+            {
                 "target": "Inca Gate",
                 "length": 30.0
             },
@@ -200,6 +296,18 @@
             {
                 "target": "Inca Sanctuary",
                 "length": 60.5
+            },
+            {
+                "target": "Inca Explorer",
+                "length": 36.0
+            },
+            {
+                "target": "Eclipse Gold10G 5",
+                "length": 43.0
+            },
+            {
+                "target": "Eclipse Gold10G 6",
+                "length": 53.5
             },
             {
                 "target": "Inca Terrace",
@@ -234,6 +342,18 @@
                 "length": 61.0
             },
             {
+                "target": "Egyptian Explorer",
+                "length": 36.0
+            },
+            {
+                "target": "Eclipse Gold10G 7",
+                "length": 43.5
+            },
+            {
+                "target": "Eclipse Gold10G 8",
+                "length": 53.5
+            },
+            {
                 "target": "Eclipse Sanctuary",
                 "length": 0.0
             },
@@ -242,16 +362,40 @@
                 "length": 0.0
             },
             {
+                "target": "Eclipse Guardian",
+                "length": 17.0
+            },
+            {
+                "target": "Eclipse LostRelic",
+                "length": 16.0
+            },
+            {
+                "target": "Eclipse StartingCache",
+                "length": 12.0
+            },
+            {
                 "target": "Eclipse Seat",
                 "length": 5.5
+            },
+            {
+                "target": "Eclipse StartingCache 2",
+                "length": 12.0
             },
             {
                 "target": "Eclipse Seat 2",
                 "length": 5.5
             },
             {
+                "target": "Eclipse StartingCache 3",
+                "length": 12.0
+            },
+            {
                 "target": "Eclipse Seat 3",
                 "length": 6.0
+            },
+            {
+                "target": "Eclipse StartingCache 4",
+                "length": 12.0
             },
             {
                 "target": "Eclipse Seat 4",

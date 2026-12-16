@@ -1,0 +1,92 @@
+using System;
+using System.Linq;
+using System.IO;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using Object=UnityEngine.Object;
+
+namespace DivineEclipse.Art
+{
+    public static partial class ArtPipeline
+    {
+        [Serializable] public class Silhouette
+        {
+            public string id;
+            public Vector3 position;
+            public int reference,visible;
+            public float fraction;
+        }
+        [Serializable] public class SightReport { public List<Silhouette> items=new List<Silhouette>(); }
+
+        // Test visible pixels from the orthographic game angle with and without the surroundings.
+        // Run on the temporary review scene only. Restore renderer references even if a check fails.
+        static void InspectSightlines(Camera cam,Dictionary<GameObject,Module> layout)
+        {
+            var targets=layout.Where(p=>p.Key.activeInHierarchy && (p.Value.role=="Pickup" || p.Value.role=="Relic")).ToArray();
+            var renderers=InScene<Renderer>(cam.gameObject.scene).Where(r=>r is MeshRenderer || r is SkinnedMeshRenderer)
+                .ToDictionary(r=>r,r=>(original:r.sharedMaterials,layer:r.gameObject.layer));
+            var report=new SightReport();
+            var unlit=Shader.Find("Universal Render Pipeline/Unlit");
+            var bright=new Material(unlit){color=Color.white};
+            var dark=new Material(unlit){color=Color.black};
+            var mask=cam.cullingMask;
+            var clear=cam.clearFlags;
+            var bg=cam.backgroundColor;
+            var additional=cam.GetComponent<UniversalAdditionalCameraData>();
+            bool post=additional && additional.renderPostProcessing;
+            int Count(int layerMask)
+            {
+                cam.cullingMask=layerMask;
+                var tex=Read(cam,256,256);
+                int pixels=tex.GetPixels32().Count(c=>c.r>189 && c.g>189 && c.b>189);
+                Object.DestroyImmediate(tex);
+                return pixels;
+            }
+            try
+            {
+                if(additional)additional.renderPostProcessing=false;
+                foreach(var pair in renderers)
+                {
+                    var r=pair.Key;
+                    r.sharedMaterials=Enumerable.Repeat(dark,pair.Value.original.Length).ToArray();
+                    r.gameObject.layer=0;
+                }
+                cam.orthographicSize=1.8f;
+                cam.clearFlags=CameraClearFlags.SolidColor;
+                cam.backgroundColor=Color.black;
+                foreach(var entry in targets)
+                {
+                    var r=entry.Key.GetComponentInChildren<MeshRenderer>();
+                    cam.transform.SetPositionAndRotation(r.bounds.center-Iso*Vector3.forward*29.56f,Iso);
+                    var old=r.sharedMaterials;
+                    r.sharedMaterials=Enumerable.Repeat(bright,old.Length).ToArray();
+                    r.gameObject.layer=Review.Layer;
+                    int baseline=Count(1<<Review.Layer),actual=Count(~0);
+                    Require(baseline>1000,"empty sight test "+entry.Key.name);
+                    report.items.Add(new Silhouette{id=entry.Key.name,position=entry.Key.transform.position,
+                        reference=baseline,visible=actual,fraction=actual/(float)baseline});
+                    r.gameObject.layer=0;r.sharedMaterials=old;
+                }
+            }
+            finally
+            {
+                if(additional)additional.renderPostProcessing=post;
+                cam.clearFlags=clear;cam.backgroundColor=bg;cam.cullingMask=mask;
+                foreach(var item in renderers)
+                {
+                    item.Key.sharedMaterials=item.Value.original;
+                    item.Key.gameObject.layer=item.Value.layer;
+                }
+                Object.DestroyImmediate(bright);
+                Object.DestroyImmediate(dark);
+            }
+            const string path="art/evidence/Sightlines.json";
+            File.WriteAllText(Output(path),JsonUtility.ToJson(report,true)+"\n");
+            Require(report.items.Count==19,"all active pickup and relic meshes");
+            var least=report.items.OrderBy(x=>x.fraction).First();
+            Require(least.fraction>.94f,$"sightline {least.id} at {least.position} · {least.fraction:P1}");
+            Record("Arena · Pickup visibility","Compared 19 silhouettes",path);
+        }
+    }
+}

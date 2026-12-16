@@ -68,6 +68,25 @@ def manifest():
                links(sorted((ARENA/'Materials').glob(f'DE_{r}_*.mat'))),'Imported'] for r in PALS)),
         table(['Kit part','Role','Triangles','Materials','Model','Prefab','Status'],([p['id'],p['role'],p['triangles'],p['materials'],
             link(ARENA/'Models'/(p['id']+'.fbx')),link(ARENA/'Prefabs'/(p['id']+'.prefab')),'Built'] for p in KIT))]
+    nav=data(evidence('NavMeshOpen'))
+    checklist=[]
+    for p in nav['points']:
+        if p['kind'] in ('Grove','Terrain','Spire','Seat'):continue
+        purpose={'Gold10G':'Unsecured 10 G','DroppedGold':'Unsecured replacement, inactive','Explorer':'Discovery and Explorer',
+          'Guardian':'Custodian objective','StartingCache':'One neutral design, contents undefined','LostRelic':'Carry to a sanctuary',
+          'Altar':'Altar of Faith · 120 s','Relic':'The Final Eclipse · 20 s',
+          'Sanctuary':'Eclipse Sanctuary' if p['realm']=='Eclipse' else 'Secure loot and Lost Relic',
+          'Gate':'Access','Landslide':'Inactive, carving box','Terrace':'Elevated path','Ramp':'Walkable incline',
+          'Terrace end':'Navigation sample'}.get(p['kind'],'Spawn' if p['kind'].startswith('Spawn') else 'Event landmark')
+        x,y,z=(p['position'][i] for i in 'xyz')
+        fmt=lambda f:f'{f:.3f}' if abs(f)>=.0005 else '0'
+        checklist.append([p['key'],fmt(x),fmt(y),fmt(z),purpose,'Path complete' if p['objective'] else 'Placed'])
+    parts+=['### Map checklist',
+       f"Unity world coordinates in meters, with +Z north and +X east. {link(evidence('NavMeshOpen'),'Measured pivots and routes')} · {link(evidence('NavMeshClosed'),'Both landslides active')}. The [contract and loot amounts](../07-economy.md) identify the art. No component applies a reward or times a capture. Four placements share one [placeholder](../11-open-items.md).",
+       table(['Element','X','Y','Z','Use','Check'],checklist),
+       '### Contract, discovery and loot views',
+       ' · '.join(link(p,p.stem) for p in sorted((OUT/'Arena/Objects').glob('*.png'))),
+       f"Humanoid {link(ARENA/'Navigation/DE_Eclipse_Walkable.asset','baked navigation data')} · {link(EDITOR/'ArenaNavigation.cs','bake and path checks')}"]
     record(REPORT/'asset-manifest.md',parts)
 def qa():
     proofs=[];clips=[];frames=0;triggers=[]
@@ -110,12 +129,26 @@ def qa():
            f"Poseidon and Zeus share one camera and light rig in the {link(OUT/'Roster/Calibration.png','calibration render')}. The new prefabs add explicit grip curves and four AnimationEvents. The original four remain at the [MVP baseline](../decisions/2026-12-16-full-roster-art.md).",
            'Frames start at zero. The Editor advances each Animator controller across the key in half-frame bounds, checks the effect reference and verifies exactly one callback with active emitters. A second mesh audit uses actual Unity BakeMesh samples at 30 Hz. Floor is the lowest observed height and turn is the largest per-frame rotation of the held attribute. The mesh audit uses a 1 mm ground tolerance.',
            table(['God','Run m/s','Basic s','Basic','H1','H2','Ult','Fired','Unity pairs','Floor mm','Turn °'],triggers)]
+    lines+=[f"Common-scale {link(OUT/'Roster/All.png','lineup of sixteen')} and {link(OUT/'Roster/ByPantheon.png','four rows')} use one Blender camera and light rig. The rows show Mage, Tank, Assassin and Support from left to right. Wider staves have space at the edges. Expanding the roster did not change the four original prefabs."]
     a=data(evidence('Arena'))
     lines+=['## Arena',
          f"{link(evidence('Arena'),'Unity measurement')} · {a['width']:.3f} × {a['depth']:.3f} m · {len(KIT)} kit parts · {a['pieces']} instances · {a['triangles']:,} environment triangles. The scene contains {a['altars']} regional altars, {a['regionalSanctuaries']} regional sanctuaries, {a['centralSanctuaries']} central sanctuary, {a['relics']} central relic and {a['accesses']} gates. Four MVP prefabs instantiated.",
          ' · '.join(link(OUT/'Arena'/(k+'.png'),k) for k in ('TopDown','Isometric','Gameplay','Greek','Japanese','Inca','Egyptian')),
          'A 0.5 m flood fill uses floor raycasts and a capsule to test structure approaches, access points and spawns from the center. This physics test is independent of pathfinding.',
          table(['Configuration','Reachable cells','Missing floor cells','Routes'],([link(OUT/'Arena'/img,k),a[k]['reachable'],a[k]['missingFloor'],len(a[k]['routes'])] for k,img in [('open','PathsOpen.png'),('landslides','PathsBlocked.png')]))]
+    op,blocked=[data(evidence('NavMesh'+v)) for v in ('Open','Closed')]
+    sightings=data(evidence('Sightlines'))['items']
+    assert op['targets']==blocked['targets'] and not op['carved'] and blocked['carved']
+    assert all(p['status']=='PathComplete' for t in (op,blocked) for p in t['paths'])
+    assert len(op['paths'])==len(blocked['paths'])==4*(op['targets']-1)
+    by_key=lambda t:{(r['spawn'],r['target']):r['length'] for r in t['paths']}
+    lengths=by_key(op)
+    detours=[l-lengths[k] for k,l in by_key(blocked).items() if l>lengths[k]+.1]
+    assert len(detours)>=8 and len(sightings)==19
+    lines+=['### Navigation and sightlines',
+        f"Unity AI Navigation 2.0.17. DE_Eclipse_Arena uses the Humanoid profile with {op['radius']} m radius, {op['height']:g} m height and {op['climb']} m climb. Its NavMeshSurface collects child colliders at {op['voxel']} m per voxel in tiles of {op['tileSize']} voxels. Two stationary box obstacles carve the terraces. No movement agents or links are needed for the art pass.",
+        f"Each of four spawns reached the other three and every designated objective and route sample. Tested {len(op['paths'])} paths per state in Play Mode. The nearest walkable point must be within 0.24 m horizontally. {link(evidence('NavMeshOpen'),'Open')} had {op['triangles']:,} navigation triangles. {link(evidence('NavMeshClosed'),'Blocked')} had {blocked['triangles']:,}. {len(detours)} routes lengthened by more than 0.1 m. The longest detour added {max(detours):.2f} m. Reopening restored both terrace centers.",
+        f"{link(evidence('Sightlines'),'Visibility')} compares 256 px white silhouettes before and after restoring surrounding geometry as black occluders. View angle matches gameplay. Lowest retained area across {len(sightings)} active pickups, markers and relics was {min(p['fraction'] for p in sightings):.2%}. Moving a Gold pickup along its lane and reducing a tree restored the Japanese sightlines. This measures static geometry at rest."]
     fxrows=[]
     for g,s in NAMES:
         d=fx(g,s);w,i=fx_imgs(g,s)
