@@ -89,6 +89,8 @@ class Region:
         assert not m.boxes or r>0,k
         self.footprint[k]=r
         name=self.prefix+k
+        old=json.loads((UA/'Editor/Art/ArenaKit.json').read_text())
+        assert name not in {item['id'] for item in old['parts']},name
         m.mi=[0]*len(m.f)
         ob=m.object(name,[self.mat])
         file=ROOT_ASSETS/'Models'/(name+'.fbx')
@@ -380,7 +382,7 @@ def inca(reg):
     quilt(reg,'Ichu',ichu,114,lambda x,z:not reserved(x,z))
 
 if __name__=='__main__':
-    from villages import greek
+    from villages import greek, japanese
     args=sys.argv[sys.argv.index('--')+1:]
     for realm in args:
         init();reg=Region(REALMS.index(realm))

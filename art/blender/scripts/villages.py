@@ -114,3 +114,180 @@ def greek(reg):
     reg.asset('StormMark',m,'Pulse');reg.put('StormMark',0,0)
     reg.wildlife([(-34,55),(7,64),(41,61)])
     quilt(reg,'Thyme',lambda m,g,p:plant(m,g,p,5,g.uniform(.31,.82),.12),73)
+
+def eaves(m,z,w,d,h,k='hair'):
+    # Hipped roof panels sweep upwards at every corner. Raised ridges continue to the cap.
+    for axis in [0,1]:
+        for sign in (-1,1):
+            def pt(t,r):
+                a=(w/2 if not axis else d/2)*sign
+                b=d/2 if not axis else w/2
+                x=a*(1-.79*r)
+                y=t*b*(1-(.76 if axis else .79)*r)
+                return V((x if not axis else y,y if not axis else x,
+                          z+h*(r*r*.78+.22*r+.27*t**6*(1-r))))
+            for i in range(8):
+                t=i*.25-1
+                for j in range(3):
+                    r=j/3
+                    pts=[pt(t,r),pt(t+.25,r),pt(t+.25,r+1/3),pt(t,r+1/3)]
+                    if (pts[1]-pts[0]).cross(pts[-1]-pts[0]).z<0:pts.reverse()
+                    m.face([m.vertex(p,None) for p in pts],k)
+                m.bar(pt(t,0),pt(t+.25,0),.072,'skin',None,5)
+                m.bar(pt(t,0)-Z*.14,pt(t+.25,0)-Z*.14,.073,'cloth',None,5)
+                if i%2==0:
+                    for j in range(3):
+                        m.bar(pt(t,j/3),pt(t,(j+1)/3),.048,'gold' if i==0 else 'skin',None,5)
+    m.slab(0,0,z-.22,w*.95,d*.95,.133,'leather',0)
+    m.slab(0,0,z+h-.13,w*.25,d*.25,.21,k)
+def lantern(m,p,s):
+    x,y,z=p
+    for a,r,l,k in [(0,.31,.1,'ink'),(.1,.28,.53,'copper'),(.63,.31,.095,'ink')]:
+        m.disc(z+a*s,r*s,l*s,k,9,None,x,y)
+    m.disc(z+.27*s,.291*s,.114*s,'ivory',9,None,x,y)
+def keep(m,tower=True):
+    if tower:
+        taper(m,0,0,-1.53,8.35,7.11,3.51,7.41,6.41,'skin')
+        for i in range(4):
+            w=7.99-i*.18;d=6.89-i*.147
+            for a in (-1,1):
+                for j in range(6):
+                    m.slab((j-2.5)*w/6,a*d/2,.5*i,w/6-.026,.28,.484,'skin' if (i+j)%3 else 'hair')
+                    m.slab(a*w/2,(j-2.5)*d/6,.5*i,.28,d/6-.026,.484,'hair' if (i+j)%4==0 else 'skin')
+    else:m.slab(0,0,-1.17,4.52,3.76,1.44,'skin')
+    for j in range(3 if tower else 1):
+        z=2.03+j*2.5 if tower else .23
+        w=6.65-1.32*j if tower else 4.07
+        d=w*.81
+        m.slab(0,0,z,w,d,2.18,'ivory' if tower else 'leather')
+        for s in (-1,1):
+            for k in range(-2,3):
+                x=w*k/5
+                m.slab(x,s*d*.505,z+.72,w*.145,.13,1.04,'hair' if tower else 'light',0)
+                m.slab(s*w*.505,x*.81,z+.72,.13,d*.145,1.04,'hair' if tower else 'ivory',0)
+                m.slab(x,s*d*.528,z+.65,.077,.098,1.22,'leather',0)
+                if not tower:m.slab(x+w*.09,s*d*.525,z,.143,.15,2.24,'leather')
+            for a in (-1,1):
+                m.slab(a*w/2,s*d/2,z,.22,.22,2.26,'cloth')
+                if tower:lantern(m,(a*w*.46,s*(d*.5+.44),z+1.4),.91)
+            m.slab(0,s*d*.533,z+.64,w+.37,.25,.128,'cloth')
+        m.slab(0,0,z+2.03,w+.96,d+.89,.29,'trim2')
+        eaves(m,z+2.37,w+2,d+2,1.34)
+    if tower:
+        m.disc(10.78,.33,1.14,'gold',7,.04)
+        m.orb((0,0,11.19),.278,'gold',None,7,4)
+        m.block(0,.34,0,8.02,3.55,6.94)
+        m.block(0,3.25,0,6.77,2.69,5.57)
+def grove(reg):
+    # Flexible leaves are traversable. Stout bamboo stems occupy distinct spots at the perimeter.
+    g=reg.seed
+    japan=reg.i==1
+    if japan:
+        m=Kit()
+        for j in range(5):
+            m.disc(j*.78-.21,.138,.803,'lips',6,.11)
+            m.disc(j*.78+.51,.15,.07,'edge',6,.143)
+        for j in range(12):
+            t=j*2.4;v=V((cos(t),sin(t),0))
+            frond(m,(0,0,1.9+j*.138),v*g.uniform(.61,.96)+Z*(2.15+j*.17),.18,'lips' if j%2 else 'edge',.33)
+        reg.asset('Madake',m,'Leaves',(.22,3.6,.22),.14)
+    idx=0
+    for x,z,r,k in reg.key:
+        if k!='Cover':continue
+        # The adjacent wedge may list a site. Use only the region that owns it.
+        if z<18 or abs(x)>z:continue
+        bamboo=japan and idx%2==0
+        m=Kit()
+        for j in range(96):
+            t=2.4*j;d=math.sqrt((j+.15)/96)*r
+            a,b=x+cos(t)*d,z+sin(t)*d
+            h=height(reg.i,a,b)
+            p=V((-a,-b,h-.08))
+            if reg.road(a,b)<-.63:continue
+            if bamboo and j>59:
+                u=x+cos(t)*(r+1);v=z+sin(t)*(r+1)
+                if reg.clear(u,v,.14,1.88,.32):
+                    reg.put('Madake',u,v,t*90,g.uniform(.62,1.05))
+            for v in range(5 if japan else 4):
+                w=V((cos(2.39*v),sin(2.39*v),0))
+                l=g.uniform(.87,1.58)
+                frond(m,p,p+w*.44+Z*l,.132,'edge' if v%3==0 else 'lips',.21)
+            if not japan:
+                m.bar(p,p+Z*1.74,.046,'lips',None,4)
+                for v in range(5):
+                    w=V((cos(2.4*v),sin(2.4*v),0))
+                    frond(m,p+Z*1.68,p+w*.45+Z*1.78,.14,'edge',.18)
+        # Small arcs identify the edge of cover even across a path.
+        for j in range(32):
+            angle=TAU*j/32
+            ids=[]
+            for length,dt in [(r-.095,0),(r,0),(r,.144),(r-.095,.144)]:
+                a=x+length*cos(angle+dt);b=z+length*sin(angle+dt)
+                ids.append(m.vertex((-a,-b,height(reg.i,a,b)+.10),None))
+            m.face(ids,'light')
+        name=('BambooBrush' if bamboo else 'SilverGrass' if japan else 'ReedBed')+str(idx)
+        reg.asset(name,m,'Grass');reg.put(name,0,0);idx+=1
+    assert idx==(6 if japan else 4),idx
+def japanese(reg):
+    reg.common()
+    m=Kit();keep(m)
+    reg.asset('Tenshu',m,r=5.36)
+    reg.put('Tenshu',1.72,56.79,0)
+    m=Kit();keep(m,False)
+    reg.asset('Machiya',m,body=(4.41,2.37,3.65))
+    m=Kit()
+    for s in (-1,1):
+        x=s*2.65
+        m.disc(-.4,.38,.93,'hair',9,.37,x)
+        m.disc(.45,.24,3.74,'cloth',10,.205,x)
+        m.disc(3.93,.29,.3,'ink',9,.29,x)
+        m.block(-x,1.83,0,.486,4.61,.49)
+        m.box((s*3.39,0,4.48),(1.94,.62,.25),'hair',None,rot(0,-s*11,0),.045)
+        lantern(m,(s*2,0,2.52),.72)
+    m.slab(0,0,3.06,6.72,.38,.33,'cloth')
+    m.slab(0,0,4.04,7.62,.5,.31,'cloth')
+    m.slab(0,0,4.26,5.16,.62,.28,'hair')
+    m.slab(0,0,3.23,.61,.44,.86,'gold')
+    reg.asset('VermilionTorii',m,r=3.13)
+    reg.put('VermilionTorii',-16,45,-26.565)
+    reg.put('VermilionTorii',-17.55,48.1,-26.565)
+    m=Kit();canopy(m,6,'copper','ivory',True)
+    reg.asset('Sakura',m,'Leaves',(.63,2.3,.66),.39)
+    m=Kit()
+    m.sweep([(0,0,-.31),(0,0,1.4),(.08,.32,2.51),(.24,.34,4.11)],[.364,.29,.205,.12],'leather',None,7,False)
+    for j in range(7):
+        t=j*2.4
+        top=V((cos(t)*(1.27-j*.17),sin(t)*(1.26-j*.15),2.4+.38*j))
+        m.bar((0,0,1.71+j*.29),top,.11,'leather',None,6,.079,False)
+        crown(m,top,(1.46-.115*j,1.24-.084*j,.62),'lips' if j%3==0 else 'shadow',7)
+    reg.asset('RedPine',m,'Leaves',(.59,2.8,.59),.393)
+    a=reg.put('RedPine',39.53,49)
+    b=reg.put('Sakura',44.47,49)
+    reg.gaps.append(dict(name='Southern path toward Inca',left=a,right=b,x1=45,z1=-42,x2=53,z2=-42))
+    reg.flags([(-18,69,-16),(-5,61,-42)])
+    grove(reg)
+    reg.town(['Machiya'],(23,44),7,16)
+    def pond(z):
+        return -31+cos(.47*z)*1.24,1.68+2.66*sin((z-44)*.223)**2
+    water(reg,'KoiPond',pond,44,61)
+    m=Kit()
+    for j in range(14):
+        z=reg.seed.uniform(45,60)
+        x=pond(z)[0]+reg.seed.uniform(-.75,.75)
+        if reg.road(x,z)<.7:continue
+        m.orb((-x,-z,.146),(.173,.46,.063),'copper' if j%2 else 'ivory',None,7,3)
+        m.orb((-x,-z-.14,.187),(.119,.118,.041),'cloth',None,6,3)
+        m.relief([(-x,-z+.28),(-x+.173,-z+.65),(-x-.173,-z+.65)],.16,'ivory')
+    reg.asset('Koi',m,'Koi');reg.put('Koi',0,0)
+    m=Kit()
+    m.disc(-.2,.32,2.31,'hair',7,.12)
+    lantern(m,(0,0,2.1),1.4)
+    m.disc(3,.57,.36,'hair',6,.09)
+    reg.asset('Toro',m,'Pulse',(.4,2.65,.4),.32)
+    def reserved(x,z):return abs(x-pond(z)[0])<pond(z)[1]+.53 and 44<z<61
+    reg.scatter(['Toro'],13,(-43,34,14,74),reserved,(.8,1))
+    reg.scatter(['RedPine','RedPine','Sakura'],48,(22,51,63,77),reserved,space=1.87)
+    reg.scatter(['RedPine','Sakura'],74,exclude=reserved)
+    reg.scatter(['Outcrop'],39,exclude=reserved,sc=(.52,1.03))
+    reg.wildlife([(-35,51),(5,67),(39,65)])
+    quilt(reg,'Sedge',lambda m,g,p:plant(m,g,p,5,g.uniform(.27,.63),.085),72)

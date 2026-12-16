@@ -20,6 +20,7 @@ External operations planned for this pass include reading Unity documentation an
 - The [first Inca pass](../../art/evidence/Practice/IncaCalibration.txt) reached every site but the town trail struck a wall at (13.01, −63.34). The first settlement sampler had only two homes, so the search now varies building size and extends to 18.8 m. Reviewed the stairs, village and river at player scale.
 - Inca calibration complete. Moved the fitted walls clear of both trails, gave the river a visible ford and checked sunlight, stairs and crossings with [three camera views](../../art/renders/Practice/Calibration/). [Open](../../art/evidence/Practice/Inca.txt) 1,680 paths, [closed](../../art/evidence/Practice/IncaDetour.txt) 1,656, [restored](../../art/evidence/Practice/IncaRestored.txt) 1,680. The latter two checks used Play Mode with both obstacles. Console had zero errors.
 - Olympus placed and checked. Widened the temple portico to clear the whole road and kept the marble roof separate for sightlines. [183 placements](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Greek_Scenery.json), [1,680 paths and 152 direct routes](../../art/evidence/Practice/Olympus.txt) passed. Inspected the whitewashed settlement and charge markings from the isometric camera.
+- Japanese region assembled with the tiered keep, two torii, pine and cherry trees, pond, villages and six cover footprints. Restored the legacy Bamboo mesh byte for byte after detecting a name collision. Generator now checks legacy IDs. [Placements and named shortcut](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Japanese_Scenery.json) · [route checks](../../art/evidence/Practice/Shrines.txt).
 
 ## Verification snapshot · December 16
 
@@ -1391,3 +1392,59 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Greek_Thyme2 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme2.prefab) |
 | DE_Greek_Thyme3 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme3.prefab) |
 | Practice · Olympus | (160.00, 4.66, 160.00) / 4485 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Olympus.txt](../../art/evidence/Practice/Olympus.txt) |
+| DE_Japanese_Countryside · Texture | 1024 px | [DE_Japanese_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Japanese_Countryside.png) |
+| DE_Japanese_Outcrop · Model | 60 triangles | [DE_Japanese_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Outcrop.fbx) |
+| DE_Japanese_Hearth · Model | 144 triangles | [DE_Japanese_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Hearth.fbx) |
+| DE_Japanese_Swallow · Model | 48 triangles | [DE_Japanese_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Swallow.fbx) |
+| DE_Japanese_Pennant · Model | 22 triangles | [DE_Japanese_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Pennant.fbx) |
+| DE_Japanese_Standard · Model | 108 triangles | [DE_Japanese_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Standard.fbx) |
+| DE_Japanese_Tenshu · Model | 12150 triangles | [DE_Japanese_Tenshu.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Tenshu.fbx) |
+| DE_Japanese_Machiya · Model | 2916 triangles | [DE_Japanese_Machiya.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Machiya.fbx) |
+| DE_Japanese_VermilionTorii · Model | 624 triangles | [DE_Japanese_VermilionTorii.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_VermilionTorii.fbx) |
+| DE_Japanese_Sakura · Model | 628 triangles | [DE_Japanese_Sakura.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sakura.fbx) |
+| DE_Japanese_RedPine · Model | 556 triangles | [DE_Japanese_RedPine.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_RedPine.fbx) |
+| DE_Japanese_BambooBrush0 · Model | 1984 triangles | [DE_Japanese_BambooBrush0.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_BambooBrush0.fbx) |
+| DE_Japanese_SilverGrass1 · Model | 1984 triangles | [DE_Japanese_SilverGrass1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_SilverGrass1.fbx) |
+| DE_Japanese_BambooBrush2 · Model | 1304 triangles | [DE_Japanese_BambooBrush2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_BambooBrush2.fbx) |
+| DE_Japanese_SilverGrass3 · Model | 1384 triangles | [DE_Japanese_SilverGrass3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_SilverGrass3.fbx) |
+| DE_Japanese_BambooBrush4 · Model | 1984 triangles | [DE_Japanese_BambooBrush4.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_BambooBrush4.fbx) |
+| DE_Japanese_SilverGrass5 · Model | 1984 triangles | [DE_Japanese_SilverGrass5.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_SilverGrass5.fbx) |
+| DE_Japanese_KoiPondFord · Model | 1428 triangles | [DE_Japanese_KoiPondFord.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_KoiPondFord.fbx) |
+| DE_Japanese_KoiPondBank · Model | 964 triangles | [DE_Japanese_KoiPondBank.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_KoiPondBank.fbx) |
+| DE_Japanese_KoiPond · Model | 952 triangles | [DE_Japanese_KoiPond.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_KoiPond.fbx) |
+| DE_Japanese_Koi · Model | 776 triangles | [DE_Japanese_Koi.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Koi.fbx) |
+| DE_Japanese_Toro · Model | 172 triangles | [DE_Japanese_Toro.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Toro.fbx) |
+| DE_Japanese_Sedge0 · Model | 1440 triangles | [DE_Japanese_Sedge0.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge0.fbx) |
+| DE_Japanese_Sedge1 · Model | 1440 triangles | [DE_Japanese_Sedge1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge1.fbx) |
+| DE_Japanese_Sedge2 · Model | 1440 triangles | [DE_Japanese_Sedge2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge2.fbx) |
+| DE_Japanese_Sedge3 · Model | 1440 triangles | [DE_Japanese_Sedge3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge3.fbx) |
+| Japanese · Scenery | 219 placements | [DE_Japanese_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Japanese_Scenery.json) |
+| DE_Japanese_Countryside · Master | Generated | [DE_Japanese_Countryside.blend](../../art/blender/source/DE_Japanese_Countryside.blend) |
+| DE_Japanese_Madake · Model | 248 triangles | [DE_Japanese_Madake.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Madake.fbx) |
+| DE_Japanese_Outcrop · Prefab | Rock, 60 triangles | [DE_Japanese_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Outcrop.prefab) |
+| DE_Japanese_Hearth · Prefab | Smoke, 144 triangles | [DE_Japanese_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Hearth.prefab) |
+| DE_Japanese_Swallow · Prefab | Flight, 48 triangles | [DE_Japanese_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Swallow.prefab) |
+| DE_Japanese_Pennant · Prefab | Banner, 22 triangles | [DE_Japanese_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Pennant.prefab) |
+| DE_Japanese_Standard · Prefab | Stone, 108 triangles | [DE_Japanese_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Standard.prefab) |
+| DE_Japanese_Tenshu · Prefab | Stone, 12150 triangles | [DE_Japanese_Tenshu.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Tenshu.prefab) |
+| DE_Japanese_Machiya · Prefab | Stone, 2916 triangles | [DE_Japanese_Machiya.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Machiya.prefab) |
+| DE_Japanese_VermilionTorii · Prefab | Stone, 624 triangles | [DE_Japanese_VermilionTorii.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_VermilionTorii.prefab) |
+| DE_Japanese_Sakura · Prefab | Leaves, 628 triangles | [DE_Japanese_Sakura.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sakura.prefab) |
+| DE_Japanese_RedPine · Prefab | Leaves, 556 triangles | [DE_Japanese_RedPine.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_RedPine.prefab) |
+| DE_Japanese_Madake · Prefab | Leaves, 248 triangles | [DE_Japanese_Madake.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Madake.prefab) |
+| DE_Japanese_BambooBrush0 · Prefab | Grass, 1984 triangles | [DE_Japanese_BambooBrush0.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_BambooBrush0.prefab) |
+| DE_Japanese_SilverGrass1 · Prefab | Grass, 1984 triangles | [DE_Japanese_SilverGrass1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_SilverGrass1.prefab) |
+| DE_Japanese_BambooBrush2 · Prefab | Grass, 1304 triangles | [DE_Japanese_BambooBrush2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_BambooBrush2.prefab) |
+| DE_Japanese_SilverGrass3 · Prefab | Grass, 1384 triangles | [DE_Japanese_SilverGrass3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_SilverGrass3.prefab) |
+| DE_Japanese_BambooBrush4 · Prefab | Grass, 1984 triangles | [DE_Japanese_BambooBrush4.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_BambooBrush4.prefab) |
+| DE_Japanese_SilverGrass5 · Prefab | Grass, 1984 triangles | [DE_Japanese_SilverGrass5.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_SilverGrass5.prefab) |
+| DE_Japanese_KoiPondFord · Prefab | Horizon, 1428 triangles | [DE_Japanese_KoiPondFord.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_KoiPondFord.prefab) |
+| DE_Japanese_KoiPondBank · Prefab | Grass, 964 triangles | [DE_Japanese_KoiPondBank.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_KoiPondBank.prefab) |
+| DE_Japanese_KoiPond · Prefab | Water, 952 triangles | [DE_Japanese_KoiPond.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_KoiPond.prefab) |
+| DE_Japanese_Koi · Prefab | Koi, 776 triangles | [DE_Japanese_Koi.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Koi.prefab) |
+| DE_Japanese_Toro · Prefab | Pulse, 172 triangles | [DE_Japanese_Toro.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Toro.prefab) |
+| DE_Japanese_Sedge0 · Prefab | Grass, 1440 triangles | [DE_Japanese_Sedge0.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sedge0.prefab) |
+| DE_Japanese_Sedge1 · Prefab | Grass, 1440 triangles | [DE_Japanese_Sedge1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sedge1.prefab) |
+| DE_Japanese_Sedge2 · Prefab | Grass, 1440 triangles | [DE_Japanese_Sedge2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sedge2.prefab) |
+| DE_Japanese_Sedge3 · Prefab | Grass, 1440 triangles | [DE_Japanese_Sedge3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Sedge3.prefab) |
+| Practice · Shrines | (160.00, 4.66, 160.00) / 6864 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Shrines.txt](../../art/evidence/Practice/Shrines.txt) |
