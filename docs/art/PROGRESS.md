@@ -36,6 +36,12 @@ External operations planned for this pass include reading Unity documentation an
 - First design review passed. Added [original sky and engraved sun](../../art/blender/scripts/chart.py), warmer selection states, pantheon accents and clearer key labels. No new USS warnings. Improve low-contrast cooldowns, movement direction and expanded map readability on the next pass.
 - Second review passed pointer drag, attack hold and both map sizes. The expanded map exposed an inverted background color axis. Aligned north with decreasing screen Y and replaced the unsupported last-child selector with a class.
 - Verified [pointer and selection tests](../../art/evidence/Practice/UIStates.json) and [12 mock captures](../../art/renders/Practice/HUD/). The expanded map now matches the isometric projection. Final UI compilation, Editor errors and warnings are clear. In-scene controls are next.
+- Added [actor playback](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeActor.cs), targeting contours and the scene driver. Unity reported a Color32-to-StyleColor conversion on nameplates before the scene was bound. Fixed the conversion.
+- HUD fixture passed again with actor labels. The first Editor bind left an empty practice root and no saved scene change. Verified its only component was Transform. Replaced null coalescing on Unity components with TryGetComponent before binding again.
+- Saved and re-read the practice panel and UXML GUIDs, catalog, camera, dials, ring and all four weather bindings in [Arena_MVP](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity). The Game view is 870 × 414. Capture selection, preparation and combat and restore run-in-background to its original true value.
+- In-scene CLI captures showed distorted text although the same [mock screens](../../art/renders/Practice/HUD/) passed. Isolate the renderer and capture path in a temporary Play Mode session before accepting the screens.
+- Both ScreenCapture and the Editor target showed the error with scene draws and post-processing disabled. Switching just this panel’s text generator from Advanced to Standard fixed the text in place. No font or shared theme changes. Verified 28 participants and a switch to 300 s in Play Mode.
+- Verified a fresh [selection](../../art/renders/Practice/HUD/roster.png), [preparation](../../art/renders/Practice/HUD/local.png) and [combat](../../art/renders/Practice/HUD/eclipse.png) Game view. Player health changed on a rival hit, the map stayed aligned, and Unity reported zero current errors and warnings. Status effects and a full roster cast audit follow.
 
 ## Verification snapshot · December 16
 
@@ -1658,3 +1664,4 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Roam3 | 3 of 3 roamed, 9 clears, 48 boss hits, 2 boss kills, 1 contested, 62 PvP hits including 3 on player. 0.78 s CPU | [Roam3.csv](../../art/evidence/Practice/Roam3.csv) |
 | Practice · Combat | 128 actions, 167 checks, 0 failures | [Combat.txt](../../art/evidence/Practice/Combat.txt) |
 | Practice · Star chart | Original 2,048 × 1,024 sky | [DE_Eclipse_Chart.png](../../client/Divine%20Eclipse/Assets/Art/UI/DE_Eclipse_Chart.png) |
+| Practice · Scene | Bound camera, controls, world, weather and roster | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |

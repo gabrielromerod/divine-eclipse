@@ -198,6 +198,8 @@ namespace DivineEclipse.Art
             for(int i=0;i<4;i++)AtmosphereEvent(s,root,i,floor,bell,fork,wind);
             Dials(s,root,floor);
             Boundary(root,floor);
+            var world=InScene<DivineEclipse.Arena.ArenaWorld>(s).SingleOrDefault();
+            if(world)BindPractice(world);
             AssetDatabase.SaveAssets();
             EditorSceneManager.MarkSceneDirty(s);
             Require(EditorSceneManager.SaveScene(s),"save visual components");

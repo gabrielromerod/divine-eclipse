@@ -72,6 +72,9 @@ namespace DivineEclipse.Arena.UI
             if(lastVersion==version)return;
             lastVersion=version;
             Root=root.Q("practice");
+            // On Metal in this Editor the advanced renderer stretched the glyphs in the scene.
+            // Scope the standard generator to practice. The shared theme stays untouched.
+            Root.style.unityTextGenerator=TextGeneratorType.Standard;
             labels.Clear();
             Root.Query<Label>().ForEach(l=>{if(!string.IsNullOrEmpty(l.name))labels[l.name]=l;});
             safe=Root.Q("safe");menu=Root.Q("selection");game=Root.Q("game");

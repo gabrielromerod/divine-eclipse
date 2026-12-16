@@ -169,3 +169,10 @@
 #practice .heading .title { letter-spacing: 0; }
 #practice .help Label { font-size: 17px; }
 #practice .help .touch { color: var(--active); }
+
+#practice .tag {
+    position: absolute; left: 0; top: 0; width: 84px; align-items: flex-start;
+    background-color: rgba(7, 13, 30, 0.90); border-radius: 4px; overflow: hidden;
+}
+#practice .tag Label { align-self: center; font-size: 13px; height: 17px; -unity-font-style: bold; }
+#practice .tag VisualElement { height: 4px; }
