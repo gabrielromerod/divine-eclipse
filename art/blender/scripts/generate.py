@@ -97,7 +97,8 @@ def main(argv):
         names=['Zeus','Poseidon'] if g=='Calibration' else list(ROSTER)
         studio.lineup(names,g)
     elif task=='proofs':
-        if g=='arena':studio.arena_proofs()
+        if g=='motion':studio.motion_review()
+        elif g=='arena':studio.arena_proofs()
         elif g=='materials':studio.compare_atlas()
         elif g=='seats':
             dest=OUT/'Roster'/'UnityArena.png'
