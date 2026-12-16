@@ -123,8 +123,7 @@ namespace DivineEclipse.Art
         }
         public static string TestChampion(string god)
         {
-            if(Application.isBatchMode && string.IsNullOrEmpty(SceneManager.GetActiveScene().path) && !SceneManager.GetActiveScene().isDirty)
-                EditorSceneManager.OpenScene("Assets/Scenes/SunTrial.unity");
+            BatchReady();
             using(var review=new Review())
             {
                 var result=new ChampionResult{champion=god,quality=QualitySettings.names[QualitySettings.GetQualityLevel()]};
