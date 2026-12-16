@@ -16,6 +16,8 @@ namespace DivineEclipse.Arena
         public readonly TerrainRules Terrain;
         public readonly Fighter[] Units;
         public readonly int Population;
+        readonly ClosingPass[] passes;
+        bool closed;
         public Fighter Player=>Units[0];
         public bool Finished=>!Player.Alive||Clock.Finished;
         public event Action<Notice> OnNotice;
@@ -25,9 +27,10 @@ namespace DivineEclipse.Arena
         float Dt=>Clock.Step;
 
         public PracticeSession(ArenaMap map,IArenaSurface surface,Climate climate,ProgressionRules xp,
-            CombatTuning tuning,string selection,int rivals)
+            CombatTuning tuning,string selection,int rivals,ClosingPass[] closures=null)
         {
             if(rivals!=3 && rivals!=11)throw new ArgumentOutOfRangeException(nameof(rivals));
+            passes=closures??Array.Empty<ClosingPass>();
             Map=map;Surface=surface;Climate=climate;Awards=xp;Combat=tuning;
             Clock=new PracticeClock(climate);Terrain=new TerrainRules(map,climate);
             Population=rivals+1;
@@ -122,6 +125,11 @@ namespace DivineEclipse.Arena
                 }
             }
             AdvanceImpacts();
+            // Resolve occupancy against the open surface, before the scene enables the rocks.
+            bool closing=Clock.Event(2)==Weather.Active;
+            if(closing && !closed)
+                foreach(var pass in passes)pass.ClearOccupants(this);
+            closed=closing;
         }
         void Move(Fighter u,GroundPoint d)
         {
