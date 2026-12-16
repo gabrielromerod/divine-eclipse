@@ -1,0 +1,36 @@
+using System;
+using System.Collections.Generic;
+
+namespace Divine.Core
+{
+    /// <summary>Who is in the match, what each player staked and who has paid.</summary>
+    internal sealed class MatchRoster
+    {
+        private readonly int _size;
+        private readonly List<string> _players = new List<string>();
+        private readonly Dictionary<string, long> _stakes = new Dictionary<string, long>();
+        private readonly HashSet<string> _paid = new HashSet<string>();
+
+        public MatchRoster(int size) { _size = size; }
+
+        public IReadOnlyList<string> Players => _players;
+        public IReadOnlyCollection<string> Paid => _paid;
+        public bool IsFull => _players.Count == _size;
+        public bool AllPaid => _paid.Count == _size;
+
+        public bool Contains(string player) => _players.Contains(player);
+
+        public bool HasPaid(string player) => _paid.Contains(player);
+
+        public long StakeOf(string player) => _stakes[player];
+
+        public void Add(string player, long stake)
+        {
+            if (stake < 0 || stake > Usdc.MaxEntryStake) throw new ArgumentOutOfRangeException(nameof(stake));
+            _players.Add(player);
+            _stakes[player] = stake;
+        }
+
+        public void MarkPaid(string player) => _paid.Add(player);
+    }
+}

@@ -1,0 +1,60 @@
+using System.Collections.Generic;
+
+namespace Divine.Core
+{
+    /// <summary>
+    /// The money rules of one match. It speaks only to the ledger port, so the same rules run on the
+    /// SQLite simulation now and on the MagicBlock ledger later. Every operation has a deterministic
+    /// event ID and is safe to retry.
+    /// </summary>
+    public sealed class MatchEconomy
+    {
+        private readonly EconomyState _state;
+        private readonly EntryService _entry;
+        private readonly RewardService _rewards;
+        private readonly ArmorService _armor;
+        private readonly ForfeitService _forfeit;
+        private readonly SettlementService _settlement;
+        private readonly CancellationService _cancellation;
+
+        public MatchEconomy(string matchId, ILedgerPort ledger)
+        {
+            _state = new EconomyState(matchId, ledger);
+            _entry = new EntryService(_state);
+            _rewards = new RewardService(_state);
+            _armor = new ArmorService(_state);
+            _forfeit = new ForfeitService(_state);
+            _settlement = new SettlementService(_state);
+            _cancellation = new CancellationService(_state);
+        }
+
+        public IReadOnlyList<string> Players => _state.Players;
+
+        public long ArmorValue(string player) => _armor.Value(player);
+
+        public long PieceValue(string player, ArmorPiece piece) => _state.Pieces[player][(int)piece];
+
+        public void Join(string player, long stake) => _entry.Join(player, stake);
+
+        public void StartMatch() => _entry.StartMatch();
+
+        public void CreditEarning(string sourceId, string bucket, string player, long amount) =>
+            _rewards.Credit(sourceId, bucket, player, amount);
+
+        public void BuyArmor(string purchaseId, string player, long amount) =>
+            _armor.Buy(purchaseId, player, amount);
+
+        public void BreakPiece(string victim, ArmorPiece piece, IReadOnlyList<Attacker> attackers) =>
+            _armor.Break(victim, piece, attackers);
+
+        public void Eliminate(string victim, string eliminator) => _armor.Eliminate(victim, eliminator);
+
+        public void Forfeit(string player) => _forfeit.Forfeit(player);
+
+        public Settlement Settle(IReadOnlyList<string> placements) => _settlement.Settle(placements);
+
+        public Settlement Cancel() => _cancellation.Cancel();
+
+        public void AssertClosed() => _state.AssertClosed();
+    }
+}
