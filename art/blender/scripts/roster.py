@@ -7,6 +7,9 @@ def wardrobe(g):
         'Poseidon':dict(skin='CC865A',hair='1B3451',cloth='2254AA',ink='0C2448',gem='2AEAC9',shadow='487C9D',light='B7FAFF',lips='913D34'),
         'Ares':dict(skin='B86840',hair='581C1B',shadow='B93026',ink='192344',cloth='26499E',gem='F56235',copper='C26734'),
         'Athena':dict(skin='E89C68',hair='532A23',shadow='813923',cloth='325FD2',gem='67E8FE',light='E7FBFF',lips='AC4540'),
+        'Horus':dict(skin='9B613D',ink='0B3453',shadow='B92D2A',cloth='137F90',gem='EC6819',light='FFF5AB',copper='BE4732'),
+        'Anubis':dict(skin='1B1B2A',hair='242539',ink='11182B',cloth='067879',shadow='343449',gem='2CE8BF',light='FFCD64',lips='302034'),
+        'Neith':dict(skin='9D593C',hair='101327',ink='0C283C',cloth='057F88',shadow='C02B2E',gem='E87025',light='FFE899',lips='99312D'),
     }.get(g)
 def jewel(m,x,y,z,r,w,core='gem',metal='gold',sides=8):
     m.orb((x,y,z),(r,r*.48,r),metal,w,sides,4,smooth=False)
@@ -243,3 +246,184 @@ def extra_head(m,g):
                 m.sweep([(s*.134,.043,1.9),(s*.129,-.054,1.794),(s*.137,-.119,1.715),
                       (s*.173,-.148,1.638)],[.035,.039,.028,.006],'hair',H,8)
     else:realm_head(m,g)
+
+def broad_collar(m,anubis=False):
+    # Concentric faience bars descend around the throat. Follow the cuirass in profile.
+    for i,k in enumerate(['gold','cloth','light','gold','ink','edge']):
+        a=.162+.0235*i;h=1.655-.043*i
+        rows=[(a*sin(j*.245),-(.172+.012*i)*cos(j*.245)-.029+.009*abs(j),h+(.002+.00117*i)*j*j) for j in range(-6,7)]
+        m.sweep(rows,[(.026,.016)]*len(rows),k,U,6,True,Z)
+    for j in range(-4,5):
+        z=1.413+.009*j*j
+        m.sweep([(.067*j,-.262+.008*j*j,z+.047),(.067*j,-.25+.008*j*j,z-.01),
+                (.056*j,-.183+.006*j*j,z-.106)],
+                [.012,.031,.003],'gem' if j%2 else 'gold',C,6,False)
+    jewel(m,0,-.275,1.468,.064,C,'gem')
+def balance(m):
+    x=-1.045;y=-.049
+    handle(m,-.176,.548)
+    m.hoop((x,y,2.259),.089,.021,'gold',S,18,6)
+    m.orb((x,y,2.258),.054,'gem',S,8,4,smooth=False)
+    m.bar((x-.245,y,2.148),(x+.245,y,2.148),.022,'gold',S,8)
+    for s in [-1,1]:
+        u=x+s*.196
+        for j in (-1,1):
+            m.bar((u,y,2.141),(u+.069*j,y,1.962),.007,'edge',S,5)
+        m.stack([(1.908,.019,.019,y,u),(1.94,.071,.071,y,u),(1.97,.087,.087,y,u)],['gold','edge'],S,10,False)
+        m.orb((u,y,1.975),.027,'gem',S,7,4)
+def realm_body(m,g):
+    if g=='Horus':
+        cuirass(m,True,'ink')
+        for s,l in SIDES:
+            shoulders(m,s,l,1.03)
+            # Lifted winglets extend the pauldron. A darker second rank separates each tip.
+            w=U
+            for j in range(5):
+                x0=.239+j*.033
+                m.sweep([(s*x0,.082,1.706-j*.013),(s*(.334+.023*j),.139,1.793-j*.018),
+                    (s*(.501+.029*j),.185,1.903-j*.04),(s*(.595+.024*j),.233,2.11-j*.067)],
+                    [(.032,.021),(.059,.035),(.049,.028),(.002,.002)],
+                    ['ivory','edge','cloth','gold','ivory'][j],w,7,False,Z)
+            for j in range(3):
+                m.orb((s*(.266+j*.064),-.208,1.673-j*.043),(.039,.024,.069-.009*j),
+                    'edge' if j!=1 else 'gem',duo(l+'UpperArm',U,.48),7,4,rot(0,s*-19,0),False)
+        broad_collar(m)
+        # Curved solar edge and layered enamel spine.
+        handle(m,-.17,.244)
+        m.sweep([(-1.045,-.05,1.794),(-1.104,-.05,1.964),(-1.164,-.05,2.097),(-1.111,-.05,2.218),
+                (-.963,-.05,2.306),(-.86,-.05,2.47)],[.027,.051,.091,.105,.086,.003],'gold',S,7,False,X)
+        m.sweep([(-1.045,-.077,1.837),(-1.16,-.111,2.089),(-1.119,-.137,2.219),
+                (-.96,-.114,2.306),(-.856,-.053,2.469)],[.016,.042,.053,.037,.004],'light',S,6)
+        jewel(m,-1.062,-.106,1.936,.067,S)
+    elif g=='Anubis':
+        # Votive apron and striped stole, set against ink-black sleeves.
+        for s,l in SIDES:
+            arm=l+'UpperArm'
+            for j in range(3):
+                m.stack([(1.525+j*.055,.141,.164,.001,s*(.384-j*.034)),
+                         (1.548+j*.055,.15,.17,.005,s*(.387-j*.034)),
+                         (1.624+j*.059,.101,.147,.008,s*(.358-j*.029))],
+                    ['edge','ink' if j%2 else 'cloth'],duo(arm,U,.36),12,False)
+            pts=[(s*.211,-.126,1.539),(s*.136,-.163,1.281),(s*.081,-.168,1.146)]
+            m.sweep(pts,[(.068,.019),(.049,.027),(.034,.021)],'trim',U,8,False,X,[U,'Spine','Hips'])
+            m.sweep([(s*.266,-.09,1.64),(s*.291,.046,1.812),(s*.443,.155,1.97)],
+                     [.042,.063,.003],'edge',U,7,False,X)
+            for j in range(3):
+                m.sweep([(s*(.078+.066*j),.106,1.6),(s*(.113+.055*j),.153,1.49),
+                      (s*(.131+.052*j),.203,1.142+.072*j)],
+                      [.048,.073,.004],'gold' if j==1 else 'cloth',C,7,False)
+        broad_collar(m,True);balance(m)
+    elif g=='Neith':
+        for s,l in SIDES:
+            a=l+'UpperArm'
+            m.stack([(1.523,.105,.153,0,s*.347,a),(1.557,.135,.163,0,s*.336,a),
+                     (1.677,.14,.139,0,s*.303,duo(a,U,.64)),(1.727,.087,.123,.013,s*.303,U)],
+                    ['gold','trim','ink'],a,12,False)
+            stripe(m,[(s*.238,-.101,1.681),(s*.119,-.21,1.573),(0,-.239,1.481),
+                       (-s*.078,-.192,1.393),(-s*.172,-.119,1.254)],
+                   ['gold','shadow','cloth'],C,.017)
+            for j in range(3):
+                m.sweep([(s*.201,-.106,1.01),(s*.24,-.089,.943),(s*(.269+.024*j),-.062+j*.054,.71-.033*j)],
+                     [(.023,.027),(.031,.046),(.013,.003)],'gold' if j==1 else 'cloth',l+'UpperLeg',6,False)
+        jewel(m,0,-.244,1.469,.065,C,'gem')
+        bow(m)
+    else:pacific_body(m,g)
+def realm_head(m,g):
+    if g=='Horus':
+        # Two crowns rise above the bright falcon. No solar disc on this version.
+        m.stack([(2.069,.135,.13),(2.166,.158,.157,.009),(2.202,.16,.168,.015)],
+            ['shadow','gold'],H,14,False)
+        m.stack([(2.178,.116,.114),(2.285,.114,.112),(2.372,.077,.084,-.022),
+            (2.406,.05,.056,-.038),(2.438,.032,.038,-.044)],'ivory',H,14)
+        m.orb((0,-.043,2.431),.046,'edge',H,10,4)
+        m.panel([(-.111,.099,2.104),(-.098,.112,2.397),(0,.104,2.427),
+              (.098,.112,2.397),(.111,.099,2.104)],'shadow',H,.048)
+        m.sweep([(0,-.163,2.049),(0,-.147,2.163),(0,-.166,2.232),(0,-.203,2.22)],
+                [.012,.043,.033,.011],'gold',H,7)
+        jewel(m,0,-.193,2.146,.026,H)
+    elif g=='Anubis':
+        m.stack([(1.754,.069,.079,-.04),(1.801,.124,.131,-.026),
+            (1.921,.154,.166,-.032),(2.024,.143,.147,-.004),(2.105,.08,.081,0)],'skin',H,14)
+        # Long, gently tapered muzzle. Eyes set on the side planes.
+        m.sweep([(0,-.095,1.906),(0,-.206,1.906),(0,-.297,1.89),(0,-.357,1.893)],
+               [(.117,.086),(.083,.059),(.056,.047),(.043,.038)],'ink',H,9,False,X)
+        m.sweep([(0,-.069,1.812),(0,-.236,1.819),(0,-.325,1.845)],[.072,.039,.021],'hair',H,8,False,X)
+        m.orb((0,-.356,1.903),(.047,.027,.033),'black',H,9,4,smooth=False)
+        for s in (-1,1):
+            m.sweep([(s*.081,.032,2.002),(s*.102,.042,2.124),(s*.129,.058,2.29),(s*.147,.064,2.428)],
+                [(.062,.063),(.069,.055),(.049,.031),(.008,.007)],'ink',H,9,False,X)
+            m.panel([(s*.065,-.016,2.105),(s*.14,-.011,2.149),(s*.145,.044,2.383),(s*.101,.002,2.258)],'gold',H,.015)
+            m.sweep([(s*.065,-.041,2.025),(s*.109,.008,2.134),(s*.141,.049,2.391)],
+                [.014,.021,.003],'copper',H,6)
+            q=rot(0,s*-19,s*31)
+            m.orb((s*.086,-.172,1.96),(.06,.019,.028),'gold',H,10,5,q)
+            m.orb((s*.081,-.187,1.96),(.042,.019,.018),'light',H,9,4,q)
+            m.orb((s*.078,-.209,1.96),(.009,.009,.018),'black',H,6,4,q)
+            m.sweep([(s*.027,-.196,1.978),(s*.089,-.174,1.988),(s*.171,-.088,2.033)],
+                [.009,.019,.003],'edge',H,7)
+            m.sweep([(s*.132,-.074,1.959),(s*.081,-.167,1.916),(s*.118,-.118,1.835)],
+                [.014,.013,.005],'gold',H,6)
+            m.hoop((s*.157,-.022,1.842),.057,.012,'gold',H,18,5)
+            for j in range(5):
+                m.sweep([(s*.131,.045*j,2.014-j*.018),(s*.161,.047*j,1.843),(s*.211,.03+j*.039,1.683)],
+                       [(.042,.026),(.049,.041),(.047,.035)],'cloth' if j%2 else 'gold',H,6,False,Y)
+        m.stack([(2.012,.142,.143,-.006),(2.041,.144,.143,-.007),(2.071,.111,.109)],
+            ['gold','trim'],H,14,False)
+        jewel(m,0,-.158,2.037,.034,H,'gem')
+    elif g=='Neith':
+        for s in (-1,1):
+            for j in range(7):
+                x=s*(.131+.009*cos(j))
+                m.sweep([(s*.082,-.046+j*.019,2.078),(x,-.084+.036*j,1.976),(x*1.19,-.079+.036*j,1.827),
+                    (x*1.29,-.062+.033*j,1.686+.014*j),(x*1.27,-.059+.034*j,1.657+.014*j)],
+                    [.029,.033,.032,.029,.026],['hair','hair','hair','gold'],H,7,False)
+            m.hoop((s*.166,-.079,1.82),.044,.01,'gold',H,14,5)
+            m.orb((s*.169,-.098,1.772),(.022,.019,.035),'gem',H,7,4,smooth=False)
+        m.stack([(1.991,.159,.162,-.005),(2.017,.17,.183,-.004),(2.056,.182,.18),
+                (2.118,.153,.155),(2.194,.158,.146),(2.213,.16,.148)],['edge','trim2','shadow','shadow','gold'],H,14,False)
+        m.panel([(-.118,.058,2.156),(-.098,.091,2.421),(.098,.091,2.421),(.118,.058,2.156)],'shadow',H,.065)
+        m.sweep([(0,-.174,2.034),(0,-.156,2.139),(0,-.201,2.265),(0,-.269,2.306),
+           (0,-.288,2.25),(0,-.255,2.244)],[.019,.015,.013,.018,.015,.006],'gold',H,7)
+        jewel(m,0,-.185,2.032,.043,H,'gem')
+    else:pacific_head(m,g)
+
+def bow(m):
+    x=-1.045;y=-.045;z=1.64
+    handle(m,-.155,.155)
+    for s in (-1,1):
+        m.sweep([(x,y,z+s*.091),(x,y-.061,z+s*.205),(x,y-.071,z+s*.302),
+            (x,y-.012,z+s*.455),(x,y+.131,z+s*.59),(x,y+.153,z+s*.655)],
+            [(.024,.027),(.034,.047),(.026,.064),(.021,.051),(.016,.028),(.011,.009)],
+            ['gold','shadow','ink','trim','edge'],S,9,False,X)
+        for j in (-1,1):
+            m.sweep([(x+j*.034,y-.016,z+s*.147),(x+j*.041,y-.083,z+s*.274),
+                 (x+j*.031,y-.066,z+s*.383),(x+j*.018,y+.112,z+s*.605)],
+                 [.011,.015,.013,.006],'gold',S,6)
+        m.sweep([(x,y-.084,z+s*.171),(x,y-.169,z+s*.248),(x,y-.193,z+s*.372)],
+                 [.022,.031,.003],'edge',S,7)
+        m.orb((x,y-.123,z+s*.259),(.038,.036,.047),'gem',S,7,4,smooth=False)
+    # A thin lit ribbon deforms with a single shape key. Its center follows the cast.
+    count=len(m.v)
+    m.sweep([(x,y+.153,z-.648),(x,y+.153,z),(x,y+.153,z+.648)],
+            [.005,.006,.005],'light',S,6,True,X)
+    m.string_start=count
+    m.pull=list(range(count+6,count+12))
+    count=len(m.v)
+    m.orb((x,y+.153,z),.021,'light',S,6,4)
+    m.pull.extend(range(count,len(m.v)))
+    m.string_end=len(m.v)
+def expression(obj,m,rig,g):
+    if g!='Neith':return
+    # The sun thread appears only during the draw and returns to the focus on release.
+    origin=V((-1.045,-.045,1.64))
+    pts={v.index:v.co.copy() for v in obj.data.vertices if m.string_start<=v.index<m.string_end}
+    for i,p in pts.items():obj.data.vertices[i].co=origin+(p-origin)*.001
+    obj.shape_key_add(name='Basis')
+    key=obj.shape_key_add(name='Draw')
+    for i,p in pts.items():key.data[i].co=p+(.39*Y if i in m.pull else V())
+    # Key data is carried by the source rig actions. Unity uses the same release frame.
+    rig['draw']=0.0
+    curve=key.driver_add('value')
+    driver=curve.driver;driver.type='AVERAGE'
+    variable=driver.variables.new();variable.name='draw';variable.type='SINGLE_PROP'
+    variable.targets[0].id=rig;variable.targets[0].data_path='["draw"]'

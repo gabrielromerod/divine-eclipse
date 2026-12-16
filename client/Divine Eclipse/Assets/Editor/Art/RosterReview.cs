@@ -30,6 +30,16 @@ namespace DivineEclipse.Art
         {
             int i = Array.IndexOf(Casts, move);
             if(i<0 || entry.release.Length==0) return;
+            if (entry.god=="Neith" && (i==0 || i==2))
+            {
+                // Match the sun-thread blend shape on the Blender rig at every 30 Hz sample.
+                int f=entry.release[i];
+                float Ramp(float a,float b,float x)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,x));
+                var keys=Enumerable.Range(0,Mathf.RoundToInt(clip.length*30)+1)
+                    .Select(n=>new Keyframe(n/30f,100*Ramp(.49f*f,.789f*f,n)*(1-Ramp(f-1,f+.364f,n)))).ToArray();
+                var binding=EditorCurveBinding.FloatCurve("DE_Neith_Regalia",typeof(SkinnedMeshRenderer),"blendShape.Draw");
+                AnimationUtility.SetEditorCurve(clip,binding,new AnimationCurve(keys));
+            }
             AnimationUtility.SetAnimationEvents(clip, new [] { new AnimationEvent {
                 time=entry.release[i]/30f,
                 functionName=nameof(ChampionReleaseVisual.Release),

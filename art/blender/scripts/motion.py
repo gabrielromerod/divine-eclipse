@@ -140,7 +140,7 @@ def pose(g,name,t):
                 if name=='Run':
                     side[1]*=.84 if tank else 1.05 if quick else 1
                     side[3]*=.9 if tank else 1.04 if quick else 1
-                    if j==1 and g in ('Poseidon','Athena','Viracocha'):
+                    if j==1 and g in ('Poseidon','Athena','Viracocha','Anubis'):
                         side[1]=side[1]*.41+7
                         side[3]=side[3]*.36+19
             if name=='Run':
@@ -151,6 +151,11 @@ def pose(g,name,t):
                     arm[1]=[49,4+4*bob,48,51+2*bob]
                 lean+=5 if quick else -1 if tank else 0
                 if tank:offset.z-=.015
+        if name=='H2' and g=='Horus':
+            arc=env(t,.19,.396,.73,.94)
+            arm[1][0]+=31*arc;arm[1][2]+=29*arc
+        if name=='Run' and g=='Anubis':
+            for side in arm:side[0]+=8
         if name=='Death' and g in ('Ares','Athena'):pitch+=16*death
         if g=='Athena' and name in ('Run','Death'):
             swing=env(t,0,.1,.3,.72) if name=='Death' else 1
@@ -189,6 +194,24 @@ def pose(g,name,t):
             if role=='Support':
                 arm[0][1]+=14*punch
                 arm[1][0]+=11*punch
+        if g=='Neith':
+            if name in ('BasicAttack','H2'):
+                u=releases(g)[name]/CLIPS[name]
+                raise_bow=env(t,.006,u*.57,u+.145,.965)
+                pull=env(t,u*.42,u-.084,u+.006,u+.174)
+                snap=env(t,u,u+.089,u+.133,.856)
+                yaw=-3+38*raise_bow
+                lean=5+2*raise_bow-4*pull
+                tilt=2-4*pull
+                look=-4+11*raise_bow;pitch=3-4*pull
+                offset=V((0,-.046*raise_bow,-.059-.058*raise_bow))
+                arm[1]=[39-25*raise_bow,7+82*raise_bow+5*snap,39-23*raise_bow,48+42*raise_bow-7*snap]
+                arm[0]=[29-28*raise_bow+20*pull,11+69*raise_bow-4*pull,28-92*raise_bow,31+66*raise_bow+17*pull]
+            elif name=='Run':
+                arm[1]=[39,9-15*cos(a),39,44-12*cos(a)]
+            else:
+                arm[1][0]+=8
+                arm[1][2]+=7
     D={}
     D['Hips']=rot(-death*90,-tilt*.27,-yaw*.26)
     # Positive X rotation turns the torso forward (-Y).
@@ -227,6 +250,10 @@ def pose(g,name,t):
     D['Sign']=D['RightHand']@rot(grip+5*sin(a)-(grip+1)*death,0,0)
     if add:
         D['Sign']=attribute(g,name,t,death,D)
+        if g=='Neith' and name in ('BasicAttack','H2'):
+            u=releases(g)[name]/CLIPS[name]
+            lift=env(t,.006,u*.55,u+.152,.98)
+            D['Sign']=rot(0,-24,-24).slerp(rot(-3,-7,-37),lift)
     return offset,D,errors
 def animate(rig,g):
     sc=bpy.context.scene
@@ -241,6 +268,10 @@ def animate(rig,g):
         for i in range(count+1):
             t=i/count
             offset,D,err=pose(g,name,t)
+            if g=='Neith':
+                f=releases(g).get(name,0)
+                rig['draw']=env(i,.49*f,.789*f,f-1,f+.364) if name in ('BasicAttack','H2') else 0.
+                rig.keyframe_insert(data_path='["draw"]',frame=i+1)
             metrics.append(err)
             now=D['Sign']
             if last is not None:turns.append(min((now.rotation_difference(last)).angle*180/pi,360-(now.rotation_difference(last)).angle*180/pi))

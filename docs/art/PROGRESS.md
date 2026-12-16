@@ -648,60 +648,60 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Athena · Channel | Played in Unity | [Channel.png](../../art/renders/Athena/Motion/Channel.png) |
 | Athena · Portrait | Sprite 512 px | [DE_Athena_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Athena_Portrait.png) |
 | Athena · Turntable | Rendered | [Turntable.png](../../art/renders/Athena/Turntable.png) |
-| Horus · Source | Queued | Pending |
-| Horus · Model | Queued | Pending |
-| Horus · Atlas | Queued | Pending |
-| Horus · Avatar | Queued | Pending |
-| Horus · Controller | Queued | Pending |
-| Horus · Prefab | Queued | Pending |
-| Horus · Idle | Queued | Pending |
-| Horus · Run | Queued | Pending |
-| Horus · BasicAttack | Queued | Pending |
-| Horus · H1 | Queued | Pending |
-| Horus · H2 | Queued | Pending |
-| Horus · Ultimate | Queued | Pending |
-| Horus · HitReact | Queued | Pending |
-| Horus · Death | Queued | Pending |
-| Horus · Victory | Queued | Pending |
-| Horus · Channel | Queued | Pending |
-| Horus · Portrait | Queued | Pending |
-| Horus · Turntable | Queued | Pending |
-| Neith · Source | Queued | Pending |
-| Neith · Model | Queued | Pending |
-| Neith · Atlas | Queued | Pending |
-| Neith · Avatar | Queued | Pending |
-| Neith · Controller | Queued | Pending |
-| Neith · Prefab | Queued | Pending |
-| Neith · Idle | Queued | Pending |
-| Neith · Run | Queued | Pending |
-| Neith · BasicAttack | Queued | Pending |
-| Neith · H1 | Queued | Pending |
-| Neith · H2 | Queued | Pending |
-| Neith · Ultimate | Queued | Pending |
-| Neith · HitReact | Queued | Pending |
-| Neith · Death | Queued | Pending |
-| Neith · Victory | Queued | Pending |
-| Neith · Channel | Queued | Pending |
-| Neith · Portrait | Queued | Pending |
-| Neith · Turntable | Queued | Pending |
-| Anubis · Source | Queued | Pending |
-| Anubis · Model | Queued | Pending |
-| Anubis · Atlas | Queued | Pending |
-| Anubis · Avatar | Queued | Pending |
-| Anubis · Controller | Queued | Pending |
-| Anubis · Prefab | Queued | Pending |
-| Anubis · Idle | Queued | Pending |
-| Anubis · Run | Queued | Pending |
-| Anubis · BasicAttack | Queued | Pending |
-| Anubis · H1 | Queued | Pending |
-| Anubis · H2 | Queued | Pending |
-| Anubis · Ultimate | Queued | Pending |
-| Anubis · HitReact | Queued | Pending |
-| Anubis · Death | Queued | Pending |
-| Anubis · Victory | Queued | Pending |
-| Anubis · Channel | Queued | Pending |
-| Anubis · Portrait | Queued | Pending |
-| Anubis · Turntable | Queued | Pending |
+| Horus · Source | Saved | [Horus.blend](../../art/blender/source/Horus.blend) |
+| Horus · Model | Exported | [DE_Horus_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Models/DE_Horus_Humanoid.fbx) |
+| Horus · Atlas | Generated | [DE_Horus_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Textures/DE_Horus_Atlas.png) |
+| Horus · Avatar | Valid Humanoid | [DE_Horus_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Models/DE_Horus_Humanoid.fbx) |
+| Horus · Controller | Played 10 clips | [Horus-Unity.json](../../art/evidence/Horus-Unity.json) |
+| Horus · Prefab | Instantiated | [Horus-Unity.json](../../art/evidence/Horus-Unity.json) |
+| Horus · Idle | Played in Unity | [Idle.png](../../art/renders/Horus/Motion/Idle.png) |
+| Horus · Run | Played in Unity | [Run.png](../../art/renders/Horus/Motion/Run.png) |
+| Horus · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Horus/Motion/BasicAttack.png) |
+| Horus · H1 | Played in Unity | [H1.png](../../art/renders/Horus/Motion/H1.png) |
+| Horus · H2 | Played in Unity | [H2.png](../../art/renders/Horus/Motion/H2.png) |
+| Horus · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Horus/Motion/Ultimate.png) |
+| Horus · HitReact | Played in Unity | [HitReact.png](../../art/renders/Horus/Motion/HitReact.png) |
+| Horus · Death | Played in Unity | [Death.png](../../art/renders/Horus/Motion/Death.png) |
+| Horus · Victory | Played in Unity | [Victory.png](../../art/renders/Horus/Motion/Victory.png) |
+| Horus · Channel | Played in Unity | [Channel.png](../../art/renders/Horus/Motion/Channel.png) |
+| Horus · Portrait | Sprite 512 px | [DE_Horus_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Horus_Portrait.png) |
+| Horus · Turntable | Rendered | [Turntable.png](../../art/renders/Horus/Turntable.png) |
+| Neith · Source | Saved | [Neith.blend](../../art/blender/source/Neith.blend) |
+| Neith · Model | Exported | [DE_Neith_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Models/DE_Neith_Humanoid.fbx) |
+| Neith · Atlas | Generated | [DE_Neith_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Textures/DE_Neith_Atlas.png) |
+| Neith · Avatar | Valid Humanoid | [DE_Neith_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Models/DE_Neith_Humanoid.fbx) |
+| Neith · Controller | Played 10 clips | [Neith-Unity.json](../../art/evidence/Neith-Unity.json) |
+| Neith · Prefab | Instantiated | [Neith-Unity.json](../../art/evidence/Neith-Unity.json) |
+| Neith · Idle | Played in Unity | [Idle.png](../../art/renders/Neith/Motion/Idle.png) |
+| Neith · Run | Played in Unity | [Run.png](../../art/renders/Neith/Motion/Run.png) |
+| Neith · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Neith/Motion/BasicAttack.png) |
+| Neith · H1 | Played in Unity | [H1.png](../../art/renders/Neith/Motion/H1.png) |
+| Neith · H2 | Played in Unity | [H2.png](../../art/renders/Neith/Motion/H2.png) |
+| Neith · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Neith/Motion/Ultimate.png) |
+| Neith · HitReact | Played in Unity | [HitReact.png](../../art/renders/Neith/Motion/HitReact.png) |
+| Neith · Death | Played in Unity | [Death.png](../../art/renders/Neith/Motion/Death.png) |
+| Neith · Victory | Played in Unity | [Victory.png](../../art/renders/Neith/Motion/Victory.png) |
+| Neith · Channel | Played in Unity | [Channel.png](../../art/renders/Neith/Motion/Channel.png) |
+| Neith · Portrait | Sprite 512 px | [DE_Neith_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Neith_Portrait.png) |
+| Neith · Turntable | Rendered | [Turntable.png](../../art/renders/Neith/Turntable.png) |
+| Anubis · Source | Saved | [Anubis.blend](../../art/blender/source/Anubis.blend) |
+| Anubis · Model | Exported | [DE_Anubis_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Models/DE_Anubis_Humanoid.fbx) |
+| Anubis · Atlas | Generated | [DE_Anubis_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Textures/DE_Anubis_Atlas.png) |
+| Anubis · Avatar | Valid Humanoid | [DE_Anubis_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Models/DE_Anubis_Humanoid.fbx) |
+| Anubis · Controller | Played 10 clips | [Anubis-Unity.json](../../art/evidence/Anubis-Unity.json) |
+| Anubis · Prefab | Instantiated | [Anubis-Unity.json](../../art/evidence/Anubis-Unity.json) |
+| Anubis · Idle | Played in Unity | [Idle.png](../../art/renders/Anubis/Motion/Idle.png) |
+| Anubis · Run | Played in Unity | [Run.png](../../art/renders/Anubis/Motion/Run.png) |
+| Anubis · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Anubis/Motion/BasicAttack.png) |
+| Anubis · H1 | Played in Unity | [H1.png](../../art/renders/Anubis/Motion/H1.png) |
+| Anubis · H2 | Played in Unity | [H2.png](../../art/renders/Anubis/Motion/H2.png) |
+| Anubis · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Anubis/Motion/Ultimate.png) |
+| Anubis · HitReact | Played in Unity | [HitReact.png](../../art/renders/Anubis/Motion/HitReact.png) |
+| Anubis · Death | Played in Unity | [Death.png](../../art/renders/Anubis/Motion/Death.png) |
+| Anubis · Victory | Played in Unity | [Victory.png](../../art/renders/Anubis/Motion/Victory.png) |
+| Anubis · Channel | Played in Unity | [Channel.png](../../art/renders/Anubis/Motion/Channel.png) |
+| Anubis · Portrait | Sprite 512 px | [DE_Anubis_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Anubis_Portrait.png) |
+| Anubis · Turntable | Rendered | [Turntable.png](../../art/renders/Anubis/Turntable.png) |
 | Tsukuyomi · Source | Queued | Pending |
 | Tsukuyomi · Model | Queued | Pending |
 | Tsukuyomi · Atlas | Queued | Pending |
@@ -833,3 +833,28 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Athena · Mesh audit | Clear at 30 Hz | [Athena-inspection.json](../../art/evidence/Athena-inspection.json) |
 | Athena · Isometric | Inspected | [Isometric.png](../../art/renders/Athena/Isometric.png) |
 | Athena · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Athena/Motion/BasicAttack.png) |
+| DE_Horus_Weave | Generated | [DE_Horus_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Materials/DE_Horus_Weave.mat) |
+| DE_Horus_Inlay | Generated | [DE_Horus_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Materials/DE_Horus_Inlay.mat) |
+| Horus · Release events | Fired all four | [Horus-releases.json](../../art/evidence/Horus-releases.json) |
+| Horus · Unity skin | Clear at 30 Hz | [Horus-skin.json](../../art/evidence/Horus-skin.json) |
+| Horus · Mesh audit | Clear at 30 Hz | [Horus-inspection.json](../../art/evidence/Horus-inspection.json) |
+| Horus · Isometric | Inspected | [Isometric.png](../../art/renders/Horus/Isometric.png) |
+| Horus · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Horus/Motion/BasicAttack.png) |
+| DE_Anubis_Weave | Generated | [DE_Anubis_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Materials/DE_Anubis_Weave.mat) |
+| DE_Anubis_Inlay | Generated | [DE_Anubis_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Materials/DE_Anubis_Inlay.mat) |
+| Anubis · Release events | Fired all four | [Anubis-releases.json](../../art/evidence/Anubis-releases.json) |
+| Anubis · Unity skin | Clear at 30 Hz | [Anubis-skin.json](../../art/evidence/Anubis-skin.json) |
+| Anubis · Mesh audit | Clear at 30 Hz | [Anubis-inspection.json](../../art/evidence/Anubis-inspection.json) |
+| Anubis · Isometric | Inspected | [Isometric.png](../../art/renders/Anubis/Isometric.png) |
+| Anubis · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Anubis/Motion/BasicAttack.png) |
+| DE_Neith_Weave | Generated | [DE_Neith_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Materials/DE_Neith_Weave.mat) |
+| DE_Neith_Inlay | Generated | [DE_Neith_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Materials/DE_Neith_Inlay.mat) |
+| Neith · Release events | Fired all four | [Neith-releases.json](../../art/evidence/Neith-releases.json) |
+| Neith · Unity skin | Clear at 30 Hz | [Neith-skin.json](../../art/evidence/Neith-skin.json) |
+| Neith · Mesh audit | Clear at 30 Hz | [Neith-inspection.json](../../art/evidence/Neith-inspection.json) |
+| Neith · Isometric | Inspected | [Isometric.png](../../art/renders/Neith/Isometric.png) |
+| Neith · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Neith/Motion/BasicAttack.png) |
+| Neith · BasicAttack · Draw | Verified | [BasicAttackDraw.png](../../art/renders/Neith/Unity/BasicAttackDraw.png) |
+| Neith · BasicAttack · Released | Verified | [BasicAttackReleased.png](../../art/renders/Neith/Unity/BasicAttackReleased.png) |
+| Neith · H2 · Draw | Verified | [H2Draw.png](../../art/renders/Neith/Unity/H2Draw.png) |
+| Neith · H2 · Released | Verified | [H2Released.png](../../art/renders/Neith/Unity/H2Released.png) |

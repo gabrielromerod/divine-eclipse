@@ -1,0 +1,82 @@
+{
+  "Idle": {
+    "deepest": [
+      1,
+      "LeftFoot",
+      -0.0
+    ],
+    "groups": {}
+  },
+  "Run": {
+    "deepest": [
+      1,
+      "LeftFoot",
+      0.0
+    ],
+    "groups": {}
+  },
+  "BasicAttack": {
+    "deepest": [
+      1,
+      "RightFoot",
+      -0.0
+    ],
+    "groups": {}
+  },
+  "H1": {
+    "deepest": [
+      1,
+      "RightFoot",
+      -0.0
+    ],
+    "groups": {}
+  },
+  "H2": {
+    "deepest": [
+      1,
+      "RightFoot",
+      -0.0
+    ],
+    "groups": {}
+  },
+  "Ultimate": {
+    "deepest": [
+      1,
+      "RightFoot",
+      -0.0
+    ],
+    "groups": {}
+  },
+  "HitReact": {
+    "deepest": [
+      1,
+      "RightFoot",
+      -0.0
+    ],
+    "groups": {}
+  },
+  "Death": {
+    "deepest": [
+      1,
+      "LeftFoot",
+      -0.0
+    ],
+    "groups": {}
+  },
+  "Victory": {
+    "deepest": [
+      1,
+      "RightFoot",
+      -0.0
+    ],
+    "groups": {}
+  },
+  "Channel": {
+    "deepest": [
+      1,
+      "LeftFoot",
+      -0.0
+    ],
+    "groups": {}
+  }
+}

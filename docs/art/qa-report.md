@@ -13,12 +13,15 @@ Unity and Blender triangle counts agree. Each character has a valid Humanoid ava
 | Ares | [11,200](../../art/evidence/Ares.json) | 2 | 1024 | 2.307 | [22 bones · 10 clips](../../art/evidence/Ares-Unity.json) | [Four angles](../../art/renders/Ares/Turntable.png) | [Isometric](../../art/renders/Ares/Isometric.png) | [Pairs clear](../../art/evidence/Ares-inspection.json) |
 | Athena | [11,482](../../art/evidence/Athena.json) | 2 | 1024 | 2.285 | [22 bones · 10 clips](../../art/evidence/Athena-Unity.json) | [Four angles](../../art/renders/Athena/Turntable.png) | [Isometric](../../art/renders/Athena/Isometric.png) | [Pairs clear](../../art/evidence/Athena-inspection.json) |
 | Ra | [12,908](../../art/evidence/Ra.json) | 2 | 1024 | 2.486 | [22 bones · 10 clips](../../art/evidence/Ra-Unity.json) | [Four angles](../../art/renders/Ra/Turntable.png) | [Isometric](../../art/renders/Ra/Isometric.png) | [Pairs clear](../../art/evidence/Ra-inspection.json) |
+| Horus | [11,160](../../art/evidence/Horus.json) | 2 | 1024 | 2.432 | [22 bones · 10 clips](../../art/evidence/Horus-Unity.json) | [Four angles](../../art/renders/Horus/Turntable.png) | [Isometric](../../art/renders/Horus/Isometric.png) | [Pairs clear](../../art/evidence/Horus-inspection.json) |
+| Neith | [9,208](../../art/evidence/Neith.json) | 2 | 1024 | 2.388 | [22 bones · 10 clips](../../art/evidence/Neith-Unity.json) | [Four angles](../../art/renders/Neith/Turntable.png) | [Isometric](../../art/renders/Neith/Isometric.png) | [Pairs clear](../../art/evidence/Neith-inspection.json) |
+| Anubis | [9,250](../../art/evidence/Anubis.json) | 2 | 1024 | 2.400 | [22 bones · 10 clips](../../art/evidence/Anubis-Unity.json) | [Four angles](../../art/renders/Anubis/Turntable.png) | [Isometric](../../art/renders/Anubis/Isometric.png) | [Pairs clear](../../art/evidence/Anubis-inspection.json) |
 | Amaterasu | [11,878](../../art/evidence/Amaterasu.json) | 2 | 1024 | 2.274 | [22 bones · 10 clips](../../art/evidence/Amaterasu-Unity.json) | [Four angles](../../art/renders/Amaterasu/Turntable.png) | [Isometric](../../art/renders/Amaterasu/Isometric.png) | [Pairs clear](../../art/evidence/Amaterasu-inspection.json) |
 | Inti | [10,656](../../art/evidence/Inti.json) | 2 | 1024 | 2.315 | [22 bones · 10 clips](../../art/evidence/Inti-Unity.json) | [Four angles](../../art/renders/Inti/Turntable.png) | [Isometric](../../art/renders/Inti/Isometric.png) | [Pairs clear](../../art/evidence/Inti-inspection.json) |
 
 ## Motion review
 
-3,145 frames at 30 Hz, including endpoints. Reviewed consecutive contact sheets for jumps, contact shifts, collisions and loop seams. Unity played every state through its controller with root motion off. Loop gap is the maximum mapped joint displacement across the seam. Stance drift compares foot positions over the two contact intervals, with class travel added. The failure threshold is 1 mm.
+4,494 frames at 30 Hz, including endpoints. Reviewed consecutive contact sheets for jumps, contact shifts, collisions and loop seams. Unity played every state through its controller with root motion off. Loop gap is the maximum mapped joint displacement across the seam. Stance drift compares foot positions over the two contact intervals, with class travel added. The failure threshold is 1 mm.
 
 [Mesh inspection](../../art/blender/scripts/audit.py) checks selected free limb, torso, prop and cloth pairs each frame. Intentional joins and grips are excluded. Floor is the lowest sampled vertex relative to ground. Values within 0.01 mm of zero reflect numeric precision. This sampled test cannot exclude contact between frames.
 
@@ -76,6 +79,36 @@ Early checks caught sliding contacts and intersections near a forearm and lower 
 | Ra | [Death](../../art/renders/Ra/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Ra/Unity/Death.png) |
 | Ra | [Victory](../../art/renders/Ra/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Ra/Unity/Victory.png) |
 | Ra | [Channel](../../art/renders/Ra/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Ra/Unity/Channel.png) |
+| Horus | [Idle](../../art/renders/Horus/Motion/Idle.png) | 73 | 2.400 | 0.0009 | — | -0.0 | [Played](../../art/renders/Horus/Unity/Idle.png) |
+| Horus | [Run](../../art/renders/Horus/Motion/Run.png) | 19 | 0.600 | 0.0022 | 0.0069 | 0.0 | [Played](../../art/renders/Horus/Unity/Run.png) |
+| Horus | [BasicAttack](../../art/renders/Horus/Motion/BasicAttack.png) | 33 | 1.067 | — | — | -0.0 | [Played](../../art/renders/Horus/Unity/BasicAttack.png) |
+| Horus | [H1](../../art/renders/Horus/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Horus/Unity/H1.png) |
+| Horus | [H2](../../art/renders/Horus/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Horus/Unity/H2.png) |
+| Horus | [Ultimate](../../art/renders/Horus/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Horus/Unity/Ultimate.png) |
+| Horus | [HitReact](../../art/renders/Horus/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Horus/Unity/HitReact.png) |
+| Horus | [Death](../../art/renders/Horus/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Horus/Unity/Death.png) |
+| Horus | [Victory](../../art/renders/Horus/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Horus/Unity/Victory.png) |
+| Horus | [Channel](../../art/renders/Horus/Motion/Channel.png) | 49 | 1.600 | 0.0005 | — | -0.0 | [Played](../../art/renders/Horus/Unity/Channel.png) |
+| Neith | [Idle](../../art/renders/Neith/Motion/Idle.png) | 73 | 2.400 | 0.0004 | — | -0.0 | [Played](../../art/renders/Neith/Unity/Idle.png) |
+| Neith | [Run](../../art/renders/Neith/Motion/Run.png) | 19 | 0.600 | 0.0029 | 0.0090 | 0.0 | [Played](../../art/renders/Neith/Unity/Run.png) |
+| Neith | [BasicAttack](../../art/renders/Neith/Motion/BasicAttack.png) | 25 | 0.800 | — | — | -0.0 | [Played](../../art/renders/Neith/Unity/BasicAttack.png) |
+| Neith | [H1](../../art/renders/Neith/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Neith/Unity/H1.png) |
+| Neith | [H2](../../art/renders/Neith/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Neith/Unity/H2.png) |
+| Neith | [Ultimate](../../art/renders/Neith/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Neith/Unity/Ultimate.png) |
+| Neith | [HitReact](../../art/renders/Neith/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Neith/Unity/HitReact.png) |
+| Neith | [Death](../../art/renders/Neith/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Neith/Unity/Death.png) |
+| Neith | [Victory](../../art/renders/Neith/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Neith/Unity/Victory.png) |
+| Neith | [Channel](../../art/renders/Neith/Motion/Channel.png) | 49 | 1.600 | 0.0004 | — | -0.0 | [Played](../../art/renders/Neith/Unity/Channel.png) |
+| Anubis | [Idle](../../art/renders/Anubis/Motion/Idle.png) | 73 | 2.400 | 0.0008 | — | -0.0 | [Played](../../art/renders/Anubis/Unity/Idle.png) |
+| Anubis | [Run](../../art/renders/Anubis/Motion/Run.png) | 19 | 0.600 | 0.0026 | 0.0068 | 0.0 | [Played](../../art/renders/Anubis/Unity/Run.png) |
+| Anubis | [BasicAttack](../../art/renders/Anubis/Motion/BasicAttack.png) | 28 | 0.900 | — | — | -0.0 | [Played](../../art/renders/Anubis/Unity/BasicAttack.png) |
+| Anubis | [H1](../../art/renders/Anubis/Motion/H1.png) | 34 | 1.100 | — | — | -0.0 | [Played](../../art/renders/Anubis/Unity/H1.png) |
+| Anubis | [H2](../../art/renders/Anubis/Motion/H2.png) | 41 | 1.333 | — | — | -0.0 | [Played](../../art/renders/Anubis/Unity/H2.png) |
+| Anubis | [Ultimate](../../art/renders/Anubis/Motion/Ultimate.png) | 57 | 1.867 | — | — | -0.0 | [Played](../../art/renders/Anubis/Unity/Ultimate.png) |
+| Anubis | [HitReact](../../art/renders/Anubis/Motion/HitReact.png) | 18 | 0.567 | — | — | -0.0 | [Played](../../art/renders/Anubis/Unity/HitReact.png) |
+| Anubis | [Death](../../art/renders/Anubis/Motion/Death.png) | 51 | 1.667 | — | — | -0.0 | [Played](../../art/renders/Anubis/Unity/Death.png) |
+| Anubis | [Victory](../../art/renders/Anubis/Motion/Victory.png) | 79 | 2.600 | — | — | -0.0 | [Played](../../art/renders/Anubis/Unity/Victory.png) |
+| Anubis | [Channel](../../art/renders/Anubis/Motion/Channel.png) | 49 | 1.600 | 0.0005 | — | -0.0 | [Played](../../art/renders/Anubis/Unity/Channel.png) |
 | Amaterasu | [Idle](../../art/renders/Amaterasu/Motion/Idle.png) | 73 | 2.400 | 0.0007 | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/Idle.png) |
 | Amaterasu | [Run](../../art/renders/Amaterasu/Motion/Run.png) | 19 | 0.600 | 0.0024 | 0.0067 | 0.0 | [Played](../../art/renders/Amaterasu/Unity/Run.png) |
 | Amaterasu | [BasicAttack](../../art/renders/Amaterasu/Motion/BasicAttack.png) | 28 | 0.900 | — | — | -0.0 | [Played](../../art/renders/Amaterasu/Unity/BasicAttack.png) |
@@ -108,6 +141,9 @@ Frames start at zero. The Editor advances each Animator controller across the ke
 | Poseidon | 5.0 | 1.067 | 16 | 17 | 23 | 36 | [4/4](../../art/evidence/Poseidon-releases.json) | [Clear](../../art/evidence/Poseidon-skin.json) | -0.220 | 22.3 |
 | Ares | 6.0 | 0.800 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Ares-releases.json) | [Clear](../../art/evidence/Ares-skin.json) | -0.220 | 28.7 |
 | Athena | 5.5 | 0.900 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Athena-releases.json) | [Clear](../../art/evidence/Athena-skin.json) | -0.219 | 20.7 |
+| Horus | 5.0 | 1.067 | 16 | 17 | 23 | 36 | [4/4](../../art/evidence/Horus-releases.json) | [Clear](../../art/evidence/Horus-skin.json) | -0.220 | 22.3 |
+| Neith | 6.0 | 0.800 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Neith-releases.json) | [Clear](../../art/evidence/Neith-skin.json) | -0.220 | 15.3 |
+| Anubis | 5.5 | 0.900 | 12 | 17 | 23 | 36 | [4/4](../../art/evidence/Anubis-releases.json) | [Clear](../../art/evidence/Anubis-skin.json) | -0.219 | 20.7 |
 
 ## Arena
 

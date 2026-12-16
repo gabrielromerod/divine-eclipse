@@ -1,6 +1,6 @@
 """Original character geometry. All dimensions in meters, facing -Y in Blender."""
 from motion import *
-from roster import regalia_extra,head_extra,wardrobe
+from roster import regalia_extra,head_extra,wardrobe,expression
 WOMEN={'Amaterasu','Athena','Neith','Pachamama'}
 def body(m,g):
     female=g in WOMEN; big=g=='Zeus';bird=g=='Ra'
@@ -123,7 +123,8 @@ def zeus_body(m):
     for z in (1.536,1.744):m.hoop((-1.045,-.049,z),.042,.013,'edge','Sign',12,5,Z)
 def face(m,g):
     if g=='Ra':return falcon(m)
-    if g in ('Horus','Anubis'):return head_extra(m,g)
+    if g=='Horus':return falcon(m,True)
+    if g=='Anubis':return head_extra(m,g)
     w='Head';female=g in WOMEN;mask=g=='Inti';skin='gold' if mask else 'skin'
     m.stack([(1.781,.049,.05,-.084),(1.812,.088,.092,-.048),(1.873,.124,.12,-.029),
              (1.935,.139,.143,-.017),(1.987,.135,.139,-.014),(2.051,.12,.13,-.006),
@@ -227,13 +228,13 @@ def ra_body(m):
     m.bar((x-.145,-.048,1.858),(x+.145,-.048,1.858),.028,'edge',w,8)
     m.orb((x,-.085,1.859),(.047,.02,.047),'gem',w,8,4,smooth=False)
     m.orb((x,-.051,1.413),(.046,.046,.087),'gem',w,7,4,smooth=False)
-def falcon(m):
+def falcon(m,king=False):
     w='Head'
     m.stack([(1.77,.079,.089,-.02),(1.823,.136,.126,-.028),(1.945,.156,.15,-.031),
-             (2.024,.147,.132,-.022),(2.087,.092,.096),(2.108,.062,.079)],'ink',w,16)
+             (2.024,.147,.132,-.022),(2.087,.092,.096),(2.108,.062,.079)],'ivory' if king else 'ink',w,16)
     # The hooked bill, dark cutting edge, eyebrow rims, tear marks and neck stripes.
     m.sweep([(0,-.115,1.948),(0,-.182,1.941),(0,-.246,1.909),(0,-.275,1.855),(0,-.251,1.818)],
-       [(.084,.054),(.082,.062),(.055,.047),(.032,.028),(.004,.005)],['edge','gold','gold','copper'],w,12,True,X)
+       [(.084,.054),(.082,.062),(.055,.047),(.032,.028),(.004,.005)],['copper','ink','black','black'] if king else ['edge','gold','gold','copper'],w,12,True,X)
     m.sweep([(0,-.125,1.862),(0,-.207,1.861),(0,-.246,1.86)],[.058,.034,.019],'leather',w,8,True,X)
     for s in (-1,1):
         for i in range(5):
@@ -259,6 +260,7 @@ def falcon(m):
                 [.05,.041,.038,.018],'ink' if j!=1 else 'gold',w,8)
     m.stack([(2.035,.148,.138,-.009),(2.058,.147,.139,-.01),(2.099,.115,.114,-.009),
              (2.124,.092,.094,-.005)],['gold','trim','edge'],w,16)
+    if king:return head_extra(m,'Horus')
     # Solar disc in a double rim. A raised central crest leans forward.
     m.orb((0,.005,2.283),(.204,.037,.204),'gem',w,28,7)
     m.hoop((0,0,2.283),.211,.022,'gold',w,32,8)

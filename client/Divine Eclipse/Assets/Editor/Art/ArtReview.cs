@@ -199,6 +199,19 @@ namespace DivineEclipse.Art
                             player.Play(hash,0,t);graph.Evaluate(0);
                             var info=player.GetCurrentAnimatorStateInfo(0);
                             Require(info.fullPathHash==hash && player.GetCurrentAnimatorClipInfo(0).Any(c=>c.clip==clip),id+" playback");
+                            if(god=="Neith" && (motion=="BasicAttack" || motion=="H2"))
+                            {
+                                int key=entry.release[motion=="H2"?2:0];
+                                int channel=mesh.GetBlendShapeIndex("Draw");
+                                Require(channel>=0,"Draw shape");
+                                if(i==key-1 || i==key+1)
+                                {
+                                    bool taut=i==key-1;
+                                    Require(taut?skin.GetBlendShapeWeight(channel)>99:skin.GetBlendShapeWeight(channel)<1,"Neith thread "+i);
+                                    review.Frame(Vector3.up*1.15f,Quaternion.Euler(12,235,0),1.39f);
+                                    CapturePose(skin,review.camera,$"art/renders/{god}/Unity/{motion}{(taut?"Draw":"Released")}.png");
+                                }
+                            }
                             sampler.WritePose();
                             var frame=bones.Select(b=>b.position).ToArray();
                             if(i>0) row.maxBoneTravel=Mathf.Max(row.maxBoneTravel,frame.Zip(samples[0],Vector3.Distance).Max());

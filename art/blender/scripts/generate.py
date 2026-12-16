@@ -12,6 +12,7 @@ def build(g,quick):
     mark(g+' · Atlas','Generated',tex)
     rig=armature(g);m=Mesh();body(m,g);face(m,g)
     obj=m.object(f'DE_{g}_Regalia',mats,rig)
+    expression(obj,m,rig,g)
     clips,report=animate(rig,g)
     data=dict(champion=g,triangles=len(obj.data.loop_triangles),vertices=len(obj.data.vertices),materials=len(obj.data.materials),
         speed=speed(g),releaseFrames=releases(g) if g not in MVP else {},maxWeights=max(len(v.groups) for v in obj.data.vertices),texture=list(bpy.data.images.get(tex.name).size),animation=report)
