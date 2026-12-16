@@ -1,0 +1,114 @@
+{
+    "champion": "Ra",
+    "quality": "Mobile",
+    "avatarValid": true,
+    "humanoid": true,
+    "rootMotion": false,
+    "triangles": 12908,
+    "materialCount": 2,
+    "atlasSize": 1024,
+    "mappedBones": 22,
+    "skinnedHeight": 2.486037015914917,
+    "clips": [
+        {
+            "name": "Idle",
+            "frames": 73,
+            "seconds": 2.4000000953674316,
+            "maxBoneTravel": 0.04904172569513321,
+            "loopGapMM": 0.0006590289995074272,
+            "contactDriftMM": 0.0,
+            "played": true,
+            "looping": true
+        },
+        {
+            "name": "Run",
+            "frames": 19,
+            "seconds": 0.6000000238418579,
+            "maxBoneTravel": 0.8945541381835938,
+            "loopGapMM": 0.0023729836102575064,
+            "contactDriftMM": 0.006735806819051504,
+            "played": true,
+            "looping": true
+        },
+        {
+            "name": "BasicAttack",
+            "frames": 28,
+            "seconds": 0.9000000357627869,
+            "maxBoneTravel": 0.907692015171051,
+            "loopGapMM": 0.0,
+            "contactDriftMM": 0.0,
+            "played": true,
+            "looping": false
+        },
+        {
+            "name": "H1",
+            "frames": 34,
+            "seconds": 1.100000023841858,
+            "maxBoneTravel": 0.7869954705238342,
+            "loopGapMM": 0.0,
+            "contactDriftMM": 0.0,
+            "played": true,
+            "looping": false
+        },
+        {
+            "name": "H2",
+            "frames": 41,
+            "seconds": 1.3333333730697632,
+            "maxBoneTravel": 0.8435156345367432,
+            "loopGapMM": 0.0,
+            "contactDriftMM": 0.0,
+            "played": true,
+            "looping": false
+        },
+        {
+            "name": "Ultimate",
+            "frames": 57,
+            "seconds": 1.8666667938232422,
+            "maxBoneTravel": 1.0789008140563965,
+            "loopGapMM": 0.0,
+            "contactDriftMM": 0.0,
+            "played": true,
+            "looping": false
+        },
+        {
+            "name": "HitReact",
+            "frames": 18,
+            "seconds": 0.5666667222976685,
+            "maxBoneTravel": 0.3473437428474426,
+            "loopGapMM": 0.0,
+            "contactDriftMM": 0.0,
+            "played": true,
+            "looping": false
+        },
+        {
+            "name": "Death",
+            "frames": 51,
+            "seconds": 1.6666667461395264,
+            "maxBoneTravel": 1.8075417280197144,
+            "loopGapMM": 0.0,
+            "contactDriftMM": 0.0,
+            "played": true,
+            "looping": false
+        },
+        {
+            "name": "Victory",
+            "frames": 79,
+            "seconds": 2.6000001430511475,
+            "maxBoneTravel": 1.0201101303100586,
+            "loopGapMM": 0.0,
+            "contactDriftMM": 0.0,
+            "played": true,
+            "looping": false
+        },
+        {
+            "name": "Channel",
+            "frames": 49,
+            "seconds": 1.6000001430511475,
+            "maxBoneTravel": 0.07216180860996246,
+            "loopGapMM": 0.0004214684886392206,
+            "contactDriftMM": 0.0,
+            "played": true,
+            "looping": true
+        }
+    ]
+}

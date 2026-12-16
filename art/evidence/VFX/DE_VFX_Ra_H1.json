@@ -1,0 +1,16 @@
+{
+    "god": "Ra",
+    "slot": "H1",
+    "ability": "Solar Sphere",
+    "shape": "Line",
+    "meters": 12.0,
+    "footprintM": 12.0,
+    "warning": 0.3799999952316284,
+    "peakScreenLayers": 0.15643310546875,
+    "peakCoveredLayers": 2.7194244861602783,
+    "peakParticles": 15,
+    "cap": 16,
+    "peakOverdraw": 8,
+    "peakVisibleLayers": 7,
+    "samples": 30
+}

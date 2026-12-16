@@ -74,7 +74,7 @@ def show(g,sc,rig,clips,quick=False):
     rig.animation_data.action=clips['Idle'];sc.frame_set(1)
     files=[]
     for name,yaw,up in [('Front',0,4),('ThreeQuarter',-39,7),('Side',-90,3),('Back',180,4),('Isometric',-45,40)]:
-        aim(cam,yaw,up,2.77,1.13)
+        aim(cam,yaw,up,2.83 if g=="Ra" else 2.77,1.245 if g=="Ra" else 1.13)
         p=out/(name+'.png')
         shoot(sc,p,360 if quick else 640,3 if quick else 12)
         background(p,realm); files.append(p)

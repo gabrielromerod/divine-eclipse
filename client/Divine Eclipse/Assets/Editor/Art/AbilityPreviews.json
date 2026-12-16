@@ -51,6 +51,58 @@
       "accent": "E9AC46",
       "light": "AAEEFF",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Ra",
+      "realm": "Egyptian",
+      "role": "Mage",
+      "slot": "Basic",
+      "ability": "Solar Ray",
+      "shape": "Line",
+      "meters": 8,
+      "warning": 0.19,
+      "accent": "EE812B",
+      "light": "FFE49B",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Ra",
+      "realm": "Egyptian",
+      "role": "Mage",
+      "slot": "H1",
+      "ability": "Solar Sphere",
+      "shape": "Line",
+      "meters": 12,
+      "warning": 0.38,
+      "accent": "EE812B",
+      "light": "FFE49B",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Ra",
+      "realm": "Egyptian",
+      "role": "Mage",
+      "slot": "H2",
+      "ability": "Blinding Flash",
+      "shape": "Area",
+      "meters": 3,
+      "warning": 0.45,
+      "accent": "EE812B",
+      "light": "FFE49B",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
+    },
+    {
+      "god": "Ra",
+      "realm": "Egyptian",
+      "role": "Mage",
+      "slot": "Ultimate",
+      "ability": "Crown of the Sun",
+      "shape": "Ultimate",
+      "meters": 5,
+      "warning": 0.64,
+      "accent": "EE812B",
+      "light": "FFE49B",
+      "preview": "Shape and timing are provisional. Size uses the class or type table."
     }
   ]
 }

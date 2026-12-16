@@ -1,0 +1,16 @@
+{
+    "god": "Ra",
+    "slot": "Ultimate",
+    "ability": "Crown of the Sun",
+    "shape": "Ultimate",
+    "meters": 5.0,
+    "footprintM": 5.0,
+    "warning": 0.6399999856948853,
+    "peakScreenLayers": 0.752410888671875,
+    "peakCoveredLayers": 2.5679616928100586,
+    "peakParticles": 21,
+    "cap": 22,
+    "peakOverdraw": 8,
+    "peakVisibleLayers": 6,
+    "samples": 38
+}

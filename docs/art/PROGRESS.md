@@ -44,24 +44,24 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Zeus · Channel | Played in Unity | [Channel.png](../../art/renders/Zeus/Motion/Channel.png) |
 | Zeus · Portrait | Rendered | [DE_Zeus_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Zeus_Portrait.png) |
 | Zeus · Turntable | Rendered | [Turntable.png](../../art/renders/Zeus/Turntable.png) |
-| Ra · Source | Queued | Pending |
-| Ra · Model | Queued | Pending |
-| Ra · Atlas | Queued | Pending |
-| Ra · Avatar | Queued | Pending |
-| Ra · Controller | Queued | Pending |
-| Ra · Prefab | Queued | Pending |
-| Ra · Idle | Queued | Pending |
-| Ra · Run | Queued | Pending |
-| Ra · BasicAttack | Queued | Pending |
-| Ra · H1 | Queued | Pending |
-| Ra · H2 | Queued | Pending |
-| Ra · Ultimate | Queued | Pending |
-| Ra · HitReact | Queued | Pending |
-| Ra · Death | Queued | Pending |
-| Ra · Victory | Queued | Pending |
-| Ra · Channel | Queued | Pending |
-| Ra · Portrait | Queued | Pending |
-| Ra · Turntable | Queued | Pending |
+| Ra · Source | Saved | [Ra.blend](../../art/blender/source/Ra.blend) |
+| Ra · Model | Exported | [DE_Ra_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Ra/Models/DE_Ra_Humanoid.fbx) |
+| Ra · Atlas | Generated | [DE_Ra_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Ra/Textures/DE_Ra_Atlas.png) |
+| Ra · Avatar | Valid Humanoid | [DE_Ra_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Ra/Models/DE_Ra_Humanoid.fbx) |
+| Ra · Controller | Played 10 clips | [Ra-Unity.json](../../art/evidence/Ra-Unity.json) |
+| Ra · Prefab | Instantiated | [Ra-Unity.json](../../art/evidence/Ra-Unity.json) |
+| Ra · Idle | Played in Unity | [Idle.png](../../art/renders/Ra/Motion/Idle.png) |
+| Ra · Run | Played in Unity | [Run.png](../../art/renders/Ra/Motion/Run.png) |
+| Ra · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Ra/Motion/BasicAttack.png) |
+| Ra · H1 | Played in Unity | [H1.png](../../art/renders/Ra/Motion/H1.png) |
+| Ra · H2 | Played in Unity | [H2.png](../../art/renders/Ra/Motion/H2.png) |
+| Ra · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Ra/Motion/Ultimate.png) |
+| Ra · HitReact | Played in Unity | [HitReact.png](../../art/renders/Ra/Motion/HitReact.png) |
+| Ra · Death | Played in Unity | [Death.png](../../art/renders/Ra/Motion/Death.png) |
+| Ra · Victory | Played in Unity | [Victory.png](../../art/renders/Ra/Motion/Victory.png) |
+| Ra · Channel | Played in Unity | [Channel.png](../../art/renders/Ra/Motion/Channel.png) |
+| Ra · Portrait | Rendered | [DE_Ra_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Ra_Portrait.png) |
+| Ra · Turntable | Rendered | [Turntable.png](../../art/renders/Ra/Turntable.png) |
 | Amaterasu · Source | Queued | Pending |
 | Amaterasu · Model | Queued | Pending |
 | Amaterasu · Atlas | Queued | Pending |
@@ -131,14 +131,14 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Atenea · H2 · Icon | Queued | Pending |
 | Atenea · Ultimate · VFX | Queued | Pending |
 | Atenea · Ultimate · Icon | Queued | Pending |
-| Ra · Basic · VFX | Queued | Pending |
-| Ra · Basic · Icon | Queued | Pending |
-| Ra · H1 · VFX | Queued | Pending |
-| Ra · H1 · Icon | Queued | Pending |
-| Ra · H2 · VFX | Queued | Pending |
-| Ra · H2 · Icon | Queued | Pending |
-| Ra · Ultimate · VFX | Queued | Pending |
-| Ra · Ultimate · Icon | Queued | Pending |
+| Ra · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Egyptian/Ra/Basic_Warning.png) |
+| Ra · Basic · Icon | Sprite 256 px | [DE_Icon_Ra_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ra_Basic.png) |
+| Ra · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Egyptian/Ra/H1_Warning.png) |
+| Ra · H1 · Icon | Sprite 256 px | [DE_Icon_Ra_H1.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ra_H1.png) |
+| Ra · H2 · VFX | Grid and layers checked | [H2_Warning.png](../../art/renders/VFX/Egyptian/Ra/H2_Warning.png) |
+| Ra · H2 · Icon | Sprite 256 px | [DE_Icon_Ra_H2.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ra_H2.png) |
+| Ra · Ultimate · VFX | Grid and layers checked | [Ultimate_Warning.png](../../art/renders/VFX/Egyptian/Ra/Ultimate_Warning.png) |
+| Ra · Ultimate · Icon | Sprite 256 px | [DE_Icon_Ra_Ultimate.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Ra_Ultimate.png) |
 | Horus · Basic · VFX | Queued | Pending |
 | Horus · Basic · Icon | Queued | Pending |
 | Horus · H1 · VFX | Queued | Pending |
@@ -247,3 +247,23 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | DE_Zeus_H1_Seal · Material | Generated | [DE_Zeus_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Zeus/DE_Zeus_H1_Seal.mat) |
 | DE_Zeus_H2_Seal · Material | Generated | [DE_Zeus_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Zeus/DE_Zeus_H2_Seal.mat) |
 | DE_Zeus_Ultimate_Seal · Material | Generated | [DE_Zeus_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Greek/Zeus/DE_Zeus_Ultimate_Seal.mat) |
+| DE_Egyptian_Ring | Generated | [DE_Egyptian_Ring.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Ring.png) |
+| DE_Egyptian_Burst | Generated | [DE_Egyptian_Burst.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Burst.png) |
+| DE_Egyptian_Spark | Generated | [DE_Egyptian_Spark.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Spark.png) |
+| DE_Egyptian_Path | Generated | [DE_Egyptian_Path.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Path.png) |
+| DE_Egyptian_Halo | Generated | [DE_Egyptian_Halo.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Halo.png) |
+| DE_Ra_Basic_Seal | Generated | [DE_Ra_Basic_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Ra/DE_Ra_Basic_Seal.png) |
+| DE_Ra_H1_Seal | Generated | [DE_Ra_H1_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Ra/DE_Ra_H1_Seal.png) |
+| DE_Ra_H2_Seal | Generated | [DE_Ra_H2_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Ra/DE_Ra_H2_Seal.png) |
+| DE_Ra_Ultimate_Seal | Generated | [DE_Ra_Ultimate_Seal.png](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Ra/DE_Ra_Ultimate_Seal.png) |
+| DE_Ra_Weave | Generated | [DE_Ra_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Ra/Materials/DE_Ra_Weave.mat) |
+| DE_Ra_Inlay | Generated | [DE_Ra_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Ra/Materials/DE_Ra_Inlay.mat) |
+| DE_Ra_Basic_Seal · Material | Generated | [DE_Ra_Basic_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Ra/DE_Ra_Basic_Seal.mat) |
+| DE_Egyptian_Ring · Material | Generated | [DE_Egyptian_Ring.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Ring.mat) |
+| DE_Egyptian_Path · Material | Generated | [DE_Egyptian_Path.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Path.mat) |
+| DE_Egyptian_Spark · Material | Generated | [DE_Egyptian_Spark.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Spark.mat) |
+| DE_Egyptian_Burst · Material | Generated | [DE_Egyptian_Burst.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Burst.mat) |
+| DE_Egyptian_Halo · Material | Generated | [DE_Egyptian_Halo.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Marks/DE_Egyptian_Halo.mat) |
+| DE_Ra_H1_Seal · Material | Generated | [DE_Ra_H1_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Ra/DE_Ra_H1_Seal.mat) |
+| DE_Ra_H2_Seal · Material | Generated | [DE_Ra_H2_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Ra/DE_Ra_H2_Seal.mat) |
+| DE_Ra_Ultimate_Seal · Material | Generated | [DE_Ra_Ultimate_Seal.mat](../../client/Divine%20Eclipse/Assets/Art/VFX/Egyptian/Ra/DE_Ra_Ultimate_Seal.mat) |
