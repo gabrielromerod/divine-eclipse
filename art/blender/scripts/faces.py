@@ -101,23 +101,23 @@ def human(m,g):
         h=937+(.7 if g=='Amaterasu' else 1.7 if age==0 else -1.8)
         eye=point(cx,h,6)
         q=rot(0,-s*slope,s*22)
-        w=width*.001;ht=aperture*.001
-        m.orb(eye,(w+.004,.012,ht+.006),'black',H,10,4,q)
+        w=width*.00091;ht=aperture*.00096
+        m.orb(eye,(w+.004,.012,ht+.004),'copper' if solar else 'lips',H,10,4,q)
         m.orb(eye+q@V((0,-.004,0)),(w,.011,ht+.001),'light' if solar else 'ivory',H,10,4,q)
-        center=eye+q@V((-.003*s,-.015,.001))
-        m.orb(center,(ht*1.05,.004,ht*1.08),'black',H,8,4,q)
-        m.orb(center-q@Y*.003,(ht*.8,.003,ht*.8),iris,H,8,4,q)
-        m.orb(center-q@Y*.005,(ht*.49,.003,ht*.62),'black',H,7,4,q)
+        center=eye+q@V((-.005*s,-.015,.001))
+        m.orb(center,(ht*1.218,.004,ht*1.097),'black',H,8,4,q)
+        m.orb(center-q@Y*.003,(ht*1.008,.003,ht*.846),iris,H,8,4,q)
+        m.orb(center-q@Y*.005,(ht*.69,.003,ht*.758),'black',H,7,4,q)
         m.orb(center+V((-.002,-.008,.004)),.0022,'ivory',H,5,3)
         # Weighted brow folds move from the bridge toward the temple.
         a=space-width-4
         b=space+width+5
         lift=8 if g in ('Pachamama','Amaterasu') else 0
-        m.sweep([point(s*x,z,9) for x,z in [(a,956+lift),(space*.84,963+brow*.56+lift),
+        m.sweep([point(s*x,z,9) for x,z in [(a,958+lift),(space*.84,963+brow*.56+lift),
                  (b*.93,965+brow+lift),(b+16,958+brow*.71)]],
                  [.005,.009,.008,.001] if female else [.01,.016,.011,.003],browColor,H,7,True,Z)
-        m.sweep([point(s*x,z,5) for x,z in [(a+4,h-1),(space-3,h+aperture+3),
-                 (b-3,h+slope+3),(b+11,h+slope+10)]],
+        m.sweep([point(s*x,z,11) for x,z in [(a+7,h-1),(space-3,h+aperture+1),
+                 (b-6,h+slope+2),(b+7,h+slope+8)]],
                  [.003,.005,.004,.001],'copper' if solar else 'black',H,6,True,Z)
         if age:
             for j in range(age):

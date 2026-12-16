@@ -62,6 +62,7 @@ def step_motion(phase,velocity):
     arch=sin(pi*u)**1.24
     toe=arch*(57-39*u)-12*env(u,.57,.8,.85,.997)
     z=arch*(.428-.291*u)+.087*sin(pi*u)+.051*env(u,.022,.126,.31,.58)
+    if velocity>5.5:z+=.022*env(u,0,.065,.926,1.)
     return y,z,toe
 
 def stride(g,t,arm):
@@ -80,6 +81,7 @@ def stride(g,t,arm):
         angle=-43*pace*cos(phase+.305)
         bend=73-13*sin(phase-.34)
         wide=26 if role=='Tank' else 17
+        if g in ('Pachamama','Supay'):wide+=10
         arm[i]=[wide+3.1*sin(phase-.14),angle-8,wide+3+3.65*cos(phase),angle+bend]
         if i==1 and g in ('Poseidon','Viracocha','Athena','Anubis','Neith','Pachamama'):
             arm[i]=[23,7+16*sin(phase+.3),28,54+17*sin(phase-.26)]
@@ -308,6 +310,14 @@ def pose(g,name,t):
             else:
                 arm[1][0]+=8
                 arm[1][2]+=7
+    if name=='BasicAttack' and g in ('Susanoo','Supay'):
+        # A longer windup gives the wrist time to roll through the cut.
+        u=releases(g)[name]/CLIPS[name]
+        prepare=env(t,.0,.158,.171,u)
+        strike=env(t,.161,u,u+.074,.963)
+        yaw=-7-31*prepare+39*strike
+        arm[1][:]=[38+27*prepare+7*strike,-15*prepare+66*strike,
+                   29+12*prepare-74*strike,35+9*prepare+52*strike]
     if g=='Raijin' and name in releases(g):
         u=releases(g)[name]/CLIPS[name]
         # A small bow drives both beats. Keep the drum faces visible at the
@@ -320,6 +330,10 @@ def pose(g,name,t):
     if name=='Run':
         offset,lean,tilt,yaw=stride(g,t,arm)
         pitch=2.7+1.04*sin(a*2-.46);look=-1.85*cos(a-.66)
+    if g=='Athena' and name=='BasicAttack':
+        strike=env(t,.21,.44,.50,.9)
+        yaw=12-37*strike
+        lean=2+19*strike
     D={}
     D['Hips']=rot(-death*90,-tilt*.47,-yaw*(.59 if name=='Run' else .26))
     # Positive X rotation turns the torso forward (-Y).
@@ -365,7 +379,7 @@ def pose(g,name,t):
     for tag in ('L','R'):
         D['Cape'+tag]=D['Hips']@rot(-17*death)
         D['Cord'+tag]=D['Cape'+tag]@rot(-5*death)
-        D['Lock'+tag]=D['Head']@rot(-11*death)
+        D['Lock'+tag]=D['Head']@rot(-13*death)
     from gestures import finish
     finish(g,name,t,offset,D)
     return offset,D,errors
@@ -386,7 +400,10 @@ def animate(rig,g):
             if g=='Neith':
                 f=releases(g).get(name,0)
                 rig['draw']=env(i,.49*f,.789*f,f-1,f+.364) if name in ('BasicAttack','H2') else 0.
-                rig.keyframe_insert(data_path='["draw"]',frame=i+1)
+                rig['nock']=env(i,.176*f,.393*f,f-1,f) if name in ('BasicAttack','H2') else 0.
+                for prop in ('draw','nock'):
+                    rig[prop]=float(rig[prop])
+                    rig.keyframe_insert(data_path='["'+prop+'"]',frame=i+1)
             metrics.append(err)
             if g=='Raijin' and name in releases(g) and abs(i-releases(g)[name])<=1:
                 from gestures import origin

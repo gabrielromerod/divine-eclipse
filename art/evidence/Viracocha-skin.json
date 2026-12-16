@@ -2,151 +2,151 @@
   "Idle": {
     "groups": {},
     "deepest": [
-      2,
-      "RightFoot",
-      -0.108
+      45,
+      "LeftFoot",
+      -0.234
     ],
     "end": [
       73,
-      "LeftFoot",
-      -0.004
+      "Sign",
+      -0.006
     ],
-    "peakDisplacementMm": 8.29,
-    "peakFrame": 36
+    "peakDisplacementMm": 3.63,
+    "peakFrame": 31
   },
   "Run": {
     "groups": {},
     "deepest": [
-      2,
-      "LeftFoot",
-      -0.011
+      11,
+      "Sign",
+      -0.046
     ],
     "end": [
       19,
       "LeftFoot",
-      -0.008
+      -0.007
     ],
-    "peakDisplacementMm": 171.44,
-    "peakFrame": 4
+    "peakDisplacementMm": 191.94,
+    "peakFrame": 14
   },
   "BasicAttack": {
     "groups": {},
     "deepest": [
-      9,
-      "LeftFoot",
-      -0.029
+      23,
+      "RightFoot",
+      -0.133
     ],
     "end": [
       33,
-      "LeftFoot",
-      -0.005
+      "LeftSign",
+      -0.006
     ],
-    "peakDisplacementMm": 561.53,
-    "peakFrame": 13
+    "peakDisplacementMm": 208.64,
+    "peakFrame": 14
   },
   "H1": {
     "groups": {},
     "deepest": [
-      10,
+      26,
       "RightFoot",
-      -0.032
+      -0.146
     ],
     "end": [
       34,
-      "LeftFoot",
-      -0.003
+      "LeftSign",
+      -0.007
     ],
-    "peakDisplacementMm": 296.78,
-    "peakFrame": 13
+    "peakDisplacementMm": 196.9,
+    "peakFrame": 15
   },
   "H2": {
     "groups": {},
     "deepest": [
-      24,
+      21,
       "RightFoot",
-      -0.029
+      -0.108
     ],
     "end": [
       41,
-      "LeftFoot",
-      -0.003
+      "LeftSign",
+      -0.007
     ],
-    "peakDisplacementMm": 291.27,
-    "peakFrame": 17
+    "peakDisplacementMm": 145.53,
+    "peakFrame": 20
   },
   "Ultimate": {
     "groups": {},
     "deepest": [
-      52,
-      "LeftFoot",
-      -0.055
+      7,
+      "RightFoot",
+      -0.111
     ],
     "end": [
       57,
-      "LeftFoot",
-      -0.003
+      "LeftSign",
+      -0.006
     ],
-    "peakDisplacementMm": 477.35,
+    "peakDisplacementMm": 207.12,
     "peakFrame": 33
   },
   "HitReact": {
     "groups": {},
     "deepest": [
-      15,
-      "RightFoot",
-      -0.024
+      10,
+      "LeftFoot",
+      -0.057
     ],
     "end": [
       18,
-      "LeftFoot",
-      -0.003
+      "Sign",
+      -0.006
     ],
-    "peakDisplacementMm": 166.17,
+    "peakDisplacementMm": 174.6,
     "peakFrame": 3
   },
   "Death": {
     "groups": {},
     "deepest": [
-      14,
+      23,
       "RightFoot",
-      -0.011
+      -0.117
     ],
     "end": [
       51,
       "RightFoot",
-      -0.005
+      -0.006
     ],
-    "peakDisplacementMm": 138.53,
-    "peakFrame": 26
+    "peakDisplacementMm": 138.57,
+    "peakFrame": 27
   },
   "Victory": {
     "groups": {},
     "deepest": [
-      61,
+      62,
       "RightFoot",
-      -0.22
+      -0.272
     ],
     "end": [
       79,
-      "LeftFoot",
-      -0.003
+      "Sign",
+      -0.006
     ],
-    "peakDisplacementMm": 175.42,
-    "peakFrame": 27
+    "peakDisplacementMm": 57.78,
+    "peakFrame": 22
   },
   "Channel": {
     "groups": {},
     "deepest": [
-      26,
+      27,
       "RightFoot",
-      -0.082
+      -0.17
     ],
     "end": [
       49,
       "LeftFoot",
       -0.049
     ],
-    "peakDisplacementMm": 15.72,
-    "peakFrame": 24
+    "peakDisplacementMm": 7.49,
+    "peakFrame": 2
   }
 }

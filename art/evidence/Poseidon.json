@@ -1,7 +1,7 @@
 {
   "champion": "Poseidon",
-  "triangles": 11748,
-  "vertices": 6239,
+  "triangles": 13336,
+  "vertices": 7089,
   "materials": 2,
   "speed": 5.0,
   "releaseFrames": {
@@ -22,17 +22,27 @@
       "loopJointGapMm": 0.0,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 0.262,
+      "maxSocketTurn": [
+        0.15,
+        36,
+        "LeftSign"
+      ],
+      "maxSignRotationDeg": 0.0,
       "peakTurnFrame": 2
     },
     "Run": {
       "frames": 19,
       "seconds": 0.6,
       "loopJointGapMm": 0.0,
-      "stanceSlideMm": 0.013,
+      "stanceSlideMm": 0.0128,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 1.727,
-      "peakTurnFrame": 10
+      "maxSocketTurn": [
+        13.75,
+        5,
+        "LeftSign"
+      ],
+      "maxSignRotationDeg": 2.41,
+      "peakTurnFrame": 11
     },
     "BasicAttack": {
       "frames": 33,
@@ -40,8 +50,13 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 22.273,
-      "peakTurnFrame": 13
+      "maxSocketTurn": [
+        18.44,
+        13,
+        "LeftSign"
+      ],
+      "maxSignRotationDeg": 10.405,
+      "peakTurnFrame": 27
     },
     "H1": {
       "frames": 34,
@@ -49,8 +64,13 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 9.757,
-      "peakTurnFrame": 17
+      "maxSocketTurn": [
+        11.87,
+        27,
+        "RightHand"
+      ],
+      "maxSignRotationDeg": 10.516,
+      "peakTurnFrame": 28
     },
     "H2": {
       "frames": 41,
@@ -58,8 +78,13 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 17.778,
-      "peakTurnFrame": 17
+      "maxSocketTurn": [
+        10.83,
+        21,
+        "LeftSign"
+      ],
+      "maxSignRotationDeg": 3.357,
+      "peakTurnFrame": 15
     },
     "Ultimate": {
       "frames": 57,
@@ -67,8 +92,13 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 9.781,
-      "peakTurnFrame": 35
+      "maxSocketTurn": [
+        14.21,
+        32,
+        "LeftSign"
+      ],
+      "maxSignRotationDeg": 2.242,
+      "peakTurnFrame": 45
     },
     "HitReact": {
       "frames": 18,
@@ -76,8 +106,13 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 6.502,
-      "peakTurnFrame": 3
+      "maxSocketTurn": [
+        10.91,
+        2,
+        "LeftSign"
+      ],
+      "maxSignRotationDeg": 0.0,
+      "peakTurnFrame": 2
     },
     "Death": {
       "frames": 51,
@@ -85,8 +120,13 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 4.745,
-      "peakTurnFrame": 28
+      "maxSocketTurn": [
+        3.38,
+        21,
+        "Sign"
+      ],
+      "maxSignRotationDeg": 3.384,
+      "peakTurnFrame": 22
     },
     "Victory": {
       "frames": 79,
@@ -94,8 +134,13 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 8.828,
-      "peakTurnFrame": 28
+      "maxSocketTurn": [
+        3.94,
+        25,
+        "LeftSign"
+      ],
+      "maxSignRotationDeg": 0.0,
+      "peakTurnFrame": 2
     },
     "Channel": {
       "frames": 49,
@@ -103,8 +148,13 @@
       "loopJointGapMm": 0.0,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 1.139,
-      "peakTurnFrame": 3
+      "maxSocketTurn": [
+        0.78,
+        48,
+        "LeftSign"
+      ],
+      "maxSignRotationDeg": 0.0,
+      "peakTurnFrame": 2
     }
   }
 }

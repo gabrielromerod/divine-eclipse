@@ -33,10 +33,10 @@ ModelImporter:
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
     importConstraints: 0
-    animationCompression: 0
-    animationRotationError: 0.5
-    animationPositionError: 0.5
-    animationScaleError: 0.5
+    animationCompression: 1
+    animationRotationError: 0.025
+    animationPositionError: 0.01
+    animationScaleError: 0.01
     animationWrapMode: 0
     extraExposedTransformPaths: []
     extraUserProperties: []
@@ -73,6 +73,14 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips
         weight: 0
+      - path: Armature/Hips/CapeL
+        weight: 1
+      - path: Armature/Hips/CapeL/CordL
+        weight: 1
+      - path: Armature/Hips/CapeR
+        weight: 1
+      - path: Armature/Hips/CapeR/CordR
+        weight: 1
       - path: Armature/Hips/LeftUpperLeg
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg
@@ -81,6 +89,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToes
         weight: 0
+      - path: Armature/Hips/LeftUpperLeg/StripL
+        weight: 1
       - path: Armature/Hips/RightUpperLeg
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg
@@ -89,6 +99,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToes
         weight: 0
+      - path: Armature/Hips/RightUpperLeg/StripR
+        weight: 1
       - path: Armature/Hips/Spine
         weight: 0
       - path: Armature/Hips/Spine/Chest
@@ -103,10 +115,18 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign/GripL
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockL
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockR
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm
@@ -116,6 +136,10 @@ ModelImporter:
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/GripR
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/Thread
         weight: 1
       - path: DE_Poseidon_Regalia
         weight: 0
@@ -154,6 +178,14 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips
         weight: 0
+      - path: Armature/Hips/CapeL
+        weight: 1
+      - path: Armature/Hips/CapeL/CordL
+        weight: 1
+      - path: Armature/Hips/CapeR
+        weight: 1
+      - path: Armature/Hips/CapeR/CordR
+        weight: 1
       - path: Armature/Hips/LeftUpperLeg
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg
@@ -162,6 +194,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToes
         weight: 0
+      - path: Armature/Hips/LeftUpperLeg/StripL
+        weight: 1
       - path: Armature/Hips/RightUpperLeg
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg
@@ -170,6 +204,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToes
         weight: 0
+      - path: Armature/Hips/RightUpperLeg/StripR
+        weight: 1
       - path: Armature/Hips/Spine
         weight: 0
       - path: Armature/Hips/Spine/Chest
@@ -184,10 +220,18 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign/GripL
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockL
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockR
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm
@@ -197,6 +241,10 @@ ModelImporter:
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/GripR
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/Thread
         weight: 1
       - path: DE_Poseidon_Regalia
         weight: 0
@@ -235,6 +283,14 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips
         weight: 0
+      - path: Armature/Hips/CapeL
+        weight: 1
+      - path: Armature/Hips/CapeL/CordL
+        weight: 1
+      - path: Armature/Hips/CapeR
+        weight: 1
+      - path: Armature/Hips/CapeR/CordR
+        weight: 1
       - path: Armature/Hips/LeftUpperLeg
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg
@@ -243,6 +299,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToes
         weight: 0
+      - path: Armature/Hips/LeftUpperLeg/StripL
+        weight: 1
       - path: Armature/Hips/RightUpperLeg
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg
@@ -251,6 +309,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToes
         weight: 0
+      - path: Armature/Hips/RightUpperLeg/StripR
+        weight: 1
       - path: Armature/Hips/Spine
         weight: 0
       - path: Armature/Hips/Spine/Chest
@@ -265,10 +325,18 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign/GripL
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockL
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockR
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm
@@ -278,6 +346,10 @@ ModelImporter:
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/GripR
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/Thread
         weight: 1
       - path: DE_Poseidon_Regalia
         weight: 0
@@ -316,6 +388,14 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips
         weight: 0
+      - path: Armature/Hips/CapeL
+        weight: 1
+      - path: Armature/Hips/CapeL/CordL
+        weight: 1
+      - path: Armature/Hips/CapeR
+        weight: 1
+      - path: Armature/Hips/CapeR/CordR
+        weight: 1
       - path: Armature/Hips/LeftUpperLeg
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg
@@ -324,6 +404,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToes
         weight: 0
+      - path: Armature/Hips/LeftUpperLeg/StripL
+        weight: 1
       - path: Armature/Hips/RightUpperLeg
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg
@@ -332,6 +414,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToes
         weight: 0
+      - path: Armature/Hips/RightUpperLeg/StripR
+        weight: 1
       - path: Armature/Hips/Spine
         weight: 0
       - path: Armature/Hips/Spine/Chest
@@ -346,10 +430,18 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign/GripL
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockL
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockR
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm
@@ -359,6 +451,10 @@ ModelImporter:
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/GripR
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/Thread
         weight: 1
       - path: DE_Poseidon_Regalia
         weight: 0
@@ -397,6 +493,14 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips
         weight: 0
+      - path: Armature/Hips/CapeL
+        weight: 1
+      - path: Armature/Hips/CapeL/CordL
+        weight: 1
+      - path: Armature/Hips/CapeR
+        weight: 1
+      - path: Armature/Hips/CapeR/CordR
+        weight: 1
       - path: Armature/Hips/LeftUpperLeg
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg
@@ -405,6 +509,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToes
         weight: 0
+      - path: Armature/Hips/LeftUpperLeg/StripL
+        weight: 1
       - path: Armature/Hips/RightUpperLeg
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg
@@ -413,6 +519,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToes
         weight: 0
+      - path: Armature/Hips/RightUpperLeg/StripR
+        weight: 1
       - path: Armature/Hips/Spine
         weight: 0
       - path: Armature/Hips/Spine/Chest
@@ -427,10 +535,18 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign/GripL
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockL
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockR
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm
@@ -440,6 +556,10 @@ ModelImporter:
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/GripR
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/Thread
         weight: 1
       - path: DE_Poseidon_Regalia
         weight: 0
@@ -478,6 +598,14 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips
         weight: 0
+      - path: Armature/Hips/CapeL
+        weight: 1
+      - path: Armature/Hips/CapeL/CordL
+        weight: 1
+      - path: Armature/Hips/CapeR
+        weight: 1
+      - path: Armature/Hips/CapeR/CordR
+        weight: 1
       - path: Armature/Hips/LeftUpperLeg
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg
@@ -486,6 +614,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToes
         weight: 0
+      - path: Armature/Hips/LeftUpperLeg/StripL
+        weight: 1
       - path: Armature/Hips/RightUpperLeg
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg
@@ -494,6 +624,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToes
         weight: 0
+      - path: Armature/Hips/RightUpperLeg/StripR
+        weight: 1
       - path: Armature/Hips/Spine
         weight: 0
       - path: Armature/Hips/Spine/Chest
@@ -508,10 +640,18 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign/GripL
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockL
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockR
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm
@@ -521,6 +661,10 @@ ModelImporter:
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/GripR
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/Thread
         weight: 1
       - path: DE_Poseidon_Regalia
         weight: 0
@@ -559,6 +703,14 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips
         weight: 0
+      - path: Armature/Hips/CapeL
+        weight: 1
+      - path: Armature/Hips/CapeL/CordL
+        weight: 1
+      - path: Armature/Hips/CapeR
+        weight: 1
+      - path: Armature/Hips/CapeR/CordR
+        weight: 1
       - path: Armature/Hips/LeftUpperLeg
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg
@@ -567,6 +719,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToes
         weight: 0
+      - path: Armature/Hips/LeftUpperLeg/StripL
+        weight: 1
       - path: Armature/Hips/RightUpperLeg
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg
@@ -575,6 +729,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToes
         weight: 0
+      - path: Armature/Hips/RightUpperLeg/StripR
+        weight: 1
       - path: Armature/Hips/Spine
         weight: 0
       - path: Armature/Hips/Spine/Chest
@@ -589,10 +745,18 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign/GripL
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockL
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockR
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm
@@ -602,6 +766,10 @@ ModelImporter:
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/GripR
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/Thread
         weight: 1
       - path: DE_Poseidon_Regalia
         weight: 0
@@ -640,6 +808,14 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips
         weight: 0
+      - path: Armature/Hips/CapeL
+        weight: 1
+      - path: Armature/Hips/CapeL/CordL
+        weight: 1
+      - path: Armature/Hips/CapeR
+        weight: 1
+      - path: Armature/Hips/CapeR/CordR
+        weight: 1
       - path: Armature/Hips/LeftUpperLeg
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg
@@ -648,6 +824,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToes
         weight: 0
+      - path: Armature/Hips/LeftUpperLeg/StripL
+        weight: 1
       - path: Armature/Hips/RightUpperLeg
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg
@@ -656,6 +834,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToes
         weight: 0
+      - path: Armature/Hips/RightUpperLeg/StripR
+        weight: 1
       - path: Armature/Hips/Spine
         weight: 0
       - path: Armature/Hips/Spine/Chest
@@ -670,10 +850,18 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign/GripL
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockL
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockR
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm
@@ -683,6 +871,10 @@ ModelImporter:
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/GripR
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/Thread
         weight: 1
       - path: DE_Poseidon_Regalia
         weight: 0
@@ -721,6 +913,14 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips
         weight: 0
+      - path: Armature/Hips/CapeL
+        weight: 1
+      - path: Armature/Hips/CapeL/CordL
+        weight: 1
+      - path: Armature/Hips/CapeR
+        weight: 1
+      - path: Armature/Hips/CapeR/CordR
+        weight: 1
       - path: Armature/Hips/LeftUpperLeg
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg
@@ -729,6 +929,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToes
         weight: 0
+      - path: Armature/Hips/LeftUpperLeg/StripL
+        weight: 1
       - path: Armature/Hips/RightUpperLeg
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg
@@ -737,6 +939,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToes
         weight: 0
+      - path: Armature/Hips/RightUpperLeg/StripR
+        weight: 1
       - path: Armature/Hips/Spine
         weight: 0
       - path: Armature/Hips/Spine/Chest
@@ -751,10 +955,18 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign/GripL
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockL
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockR
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm
@@ -764,6 +976,10 @@ ModelImporter:
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/GripR
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/Thread
         weight: 1
       - path: DE_Poseidon_Regalia
         weight: 0
@@ -802,6 +1018,14 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips
         weight: 0
+      - path: Armature/Hips/CapeL
+        weight: 1
+      - path: Armature/Hips/CapeL/CordL
+        weight: 1
+      - path: Armature/Hips/CapeR
+        weight: 1
+      - path: Armature/Hips/CapeR/CordR
+        weight: 1
       - path: Armature/Hips/LeftUpperLeg
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg
@@ -810,6 +1034,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/LeftUpperLeg/LeftLowerLeg/LeftFoot/LeftToes
         weight: 0
+      - path: Armature/Hips/LeftUpperLeg/StripL
+        weight: 1
       - path: Armature/Hips/RightUpperLeg
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg
@@ -818,6 +1044,8 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/RightUpperLeg/RightLowerLeg/RightFoot/RightToes
         weight: 0
+      - path: Armature/Hips/RightUpperLeg/StripR
+        weight: 1
       - path: Armature/Hips/Spine
         weight: 0
       - path: Armature/Hips/Spine/Chest
@@ -832,10 +1060,18 @@ ModelImporter:
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/LeftShoulder/LeftUpperArm/LeftLowerArm/LeftHand/LeftSign/GripL
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head
         weight: 0
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockL
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/Neck/Head/LockR
+        weight: 1
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm
@@ -845,6 +1081,10 @@ ModelImporter:
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand
         weight: 0
       - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/GripR
+        weight: 1
+      - path: Armature/Hips/Spine/Chest/UpperChest/RightShoulder/RightUpperArm/RightLowerArm/RightHand/Sign/Thread
         weight: 1
       - path: DE_Poseidon_Regalia
         weight: 0
@@ -1101,6 +1341,26 @@ ModelImporter:
       position: {x: -3.7116876e-24, y: 6.8922647e-15, z: 1.0299997}
       rotation: {x: 0.00000005338507, y: 0.7071068, z: 0.7071068, w: 0.000000053385087}
       scale: {x: 1, y: 0.9999999, z: 0.9999999}
+    - name: CapeL
+      parentName: 
+      position: {x: 0.14000002, y: 0.26500005, z: 0.19500001}
+      rotation: {x: 0.000000048236597, y: 0.13447051, z: 0.9909176, w: -0.0000000101521245}
+      scale: {x: 1, y: 1.0000005, z: 1.0000046}
+    - name: CordL
+      parentName: 
+      position: {x: -0.09000001, y: 0.23734336, z: 0.0028514343}
+      rotation: {x: 0.014754264, y: 0.010077613, z: 0.03445827, w: 0.9992464}
+      scale: {x: 1, y: 0.9999998, z: 0.9999999}
+    - name: CapeR
+      parentName: 
+      position: {x: -0.13999999, y: 0.26500005, z: 0.19500005}
+      rotation: {x: 0.000000048236238, y: 0.13447048, z: 0.9909176, w: -0.000000010152261}
+      scale: {x: 1, y: 0.99999994, z: 0.99999887}
+    - name: CordR
+      parentName: 
+      position: {x: 0.08999998, y: 0.23734333, z: 0.0028516464}
+      rotation: {x: 0.01475425, y: -0.010077555, z: -0.0344582, w: 0.9992464}
+      scale: {x: 1, y: 1.0000001, z: 0.9999999}
     - name: LeftUpperLeg
       parentName: 
       position: {x: 0.14200002, y: -0.024999857, z: -0.000000021441407}
@@ -1121,6 +1381,11 @@ ModelImporter:
       position: {x: 0.000000017639795, y: 0.17997785, z: 0.0000023822172}
       rotation: {x: 0.1489019, y: -0.000000059919294, z: 0.000000009022877, w: 0.98885196}
       scale: {x: 1, y: 1.0000039, z: 0.9999957}
+    - name: StripL
+      parentName: 
+      position: {x: -0.000000015519282, y: 0.030361261, z: -0.16388461}
+      rotation: {x: -0.031303372, y: 0.000000032533563, z: -5.408066e-10, w: 0.99950993}
+      scale: {x: 1, y: 0.99999976, z: 1.0000001}
     - name: RightUpperLeg
       parentName: 
       position: {x: -0.142, y: -0.024999857, z: 0.00000003640761}
@@ -1141,6 +1406,11 @@ ModelImporter:
       position: {x: -0.000000012162525, y: 0.17997783, z: 0.000002377103}
       rotation: {x: 0.1489019, y: -0.000000059919294, z: 0.000000009022877, w: 0.98885196}
       scale: {x: 1, y: 1.0000039, z: 0.9999957}
+    - name: StripR
+      parentName: 
+      position: {x: -0.000000045321606, y: 0.030361257, z: -0.16388462}
+      rotation: {x: -0.031303372, y: 0.000000032533563, z: -5.408066e-10, w: 0.99950993}
+      scale: {x: 1, y: 0.99999976, z: 1.0000001}
     - name: Spine
       parentName: 
       position: {x: -1.5921389e-17, y: 0.13000001, z: -2.2737329e-15}
@@ -1176,6 +1446,16 @@ ModelImporter:
       position: {x: 0.000000042915346, y: 0.301, z: 5.8110695e-15}
       rotation: {x: 1.1428022e-24, y: 3.553895e-16, z: 9.321568e-23, w: 1}
       scale: {x: 1, y: 1, z: 1}
+    - name: LeftSign
+      parentName: 
+      position: {x: 0.000000045057202, y: 0.08899999, z: -0.049000002}
+      rotation: {x: 0.000000058636807, y: -0.0000000031804348, z: 0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: GripL
+      parentName: 
+      position: {x: -0.0000000042837063, y: -0.00000004890013, z: 0.000000004243265}
+      rotation: {x: -0.00000005863681, y: 0.0000000031804321, z: -0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
     - name: Neck
       parentName: 
       position: {x: -3.62295e-15, y: 0.19500014, z: -0.000000030332558}
@@ -1186,6 +1466,16 @@ ModelImporter:
       position: {x: 5.6434214e-15, y: 0.09668996, z: 0.000000039946162}
       rotation: {x: 0.09349032, y: 0.00000011868715, z: 0.0000000029717298, w: 0.9956202}
       scale: {x: 1, y: 0.99999964, z: 1}
+    - name: LockL
+      parentName: 
+      position: {x: 0.11199998, y: 0.1650001, z: 0.17100011}
+      rotation: {x: 0.0014632007, y: 0.16537218, z: 0.9861916, w: 0.00872667}
+      scale: {x: 0.9999999, y: 1.0000004, z: 1.0000012}
+    - name: LockR
+      parentName: 
+      position: {x: -0.11200002, y: 0.1650001, z: 0.17099999}
+      rotation: {x: -0.0014634681, y: 0.16537216, z: 0.9861916, w: -0.008726669}
+      scale: {x: 0.9999999, y: 1, z: 1.0000002}
     - name: RightShoulder
       parentName: 
       position: {x: -0.052, y: 0.124999955, z: 0.00000000454599}
@@ -1208,9 +1498,19 @@ ModelImporter:
       scale: {x: 1, y: 1, z: 1}
     - name: Sign
       parentName: 
-      position: {x: -0.000000044882356, y: 0.08899999, z: -0.045000006}
+      position: {x: -0.000000045057202, y: 0.08899999, z: -0.049000002}
       rotation: {x: -0.0000000031804321, y: -0.0000000586368, z: -0.7071068, w: 0.7071068}
       scale: {x: 1, y: 1, z: 1}
+    - name: GripR
+      parentName: 
+      position: {x: -0.0000000042837263, y: -0.000000048900134, z: -0.0000000030329528}
+      rotation: {x: 0.0000000031804348, y: 0.000000058636807, z: 0.7071068, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: Thread
+      parentName: 
+      position: {x: 0.00000012865094, y: -0.00000014893368, z: 0.157}
+      rotation: {x: 0.00000000843217, y: 0.7071067, z: 0.7071068, w: -0.000000053385072}
+      scale: {x: 1, y: 0.9999997, z: 0.99999994}
     - name: DE_Poseidon_Regalia
       parentName: 
       position: {x: -0, y: 0, z: 0}

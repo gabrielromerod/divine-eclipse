@@ -2,63 +2,63 @@
   "Idle": {
     "deepest": [
       1,
-      "LeftFoot",
-      -0.0
+      "LeftSign",
+      -0.01
     ],
     "groups": {}
   },
   "Run": {
     "deepest": [
-      1,
-      "LeftFoot",
-      0.0
+      2,
+      "LeftSign",
+      -0.02
     ],
     "groups": {}
   },
   "BasicAttack": {
     "deepest": [
       1,
-      "RightFoot",
-      -0.0
+      "Sign",
+      -0.01
     ],
     "groups": {}
   },
   "H1": {
     "deepest": [
       1,
-      "RightFoot",
-      -0.0
+      "Sign",
+      -0.01
     ],
     "groups": {}
   },
   "H2": {
     "deepest": [
       1,
-      "RightFoot",
-      -0.0
+      "Sign",
+      -0.01
     ],
     "groups": {}
   },
   "Ultimate": {
     "deepest": [
       1,
-      "RightFoot",
-      -0.0
+      "Sign",
+      -0.01
     ],
     "groups": {}
   },
   "HitReact": {
     "deepest": [
       1,
-      "RightFoot",
-      -0.0
+      "Sign",
+      -0.01
     ],
     "groups": {}
   },
   "Death": {
     "deepest": [
       1,
-      "LeftFoot",
+      "RightFoot",
       -0.0
     ],
     "groups": {}
@@ -66,8 +66,8 @@
   "Victory": {
     "deepest": [
       1,
-      "RightFoot",
-      -0.0
+      "Sign",
+      -0.01
     ],
     "groups": {}
   },

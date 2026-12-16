@@ -39,6 +39,11 @@ namespace DivineEclipse.Art
                     .Select(n=>new Keyframe(n/30f,100*Ramp(.49f*f,.789f*f,n)*(1-Ramp(f-1,f+.364f,n)))).ToArray();
                 var binding=EditorCurveBinding.FloatCurve("DE_Neith_Regalia",typeof(SkinnedMeshRenderer),"blendShape.Draw");
                 AnimationUtility.SetEditorCurve(clip,binding,new AnimationCurve(keys));
+                var nock=Enumerable.Range(0,keys.Length)
+                    .Select(n=>new Keyframe(n/30f,100*Ramp(.176f*f,.393f*f,n)*(1-Ramp(f-1,f,n)))).ToArray();
+                AnimationUtility.SetEditorCurve(clip,
+                    EditorCurveBinding.FloatCurve("DE_Neith_Regalia",typeof(SkinnedMeshRenderer),"blendShape.Nock"),
+                    new AnimationCurve(nock));
             }
             AnimationUtility.SetAnimationEvents(clip, new [] { new AnimationEvent {
                 time=entry.release[i]/30f,
