@@ -1,0 +1,129 @@
+rivals,champion,action,animation,releaseTick,particles,damage,healing,shield,accepted,locked,releaseCount,animationOK,status
+3,Zeus,Divine Spark,DE_Zeus_Anim_BasicAttack,12,7,82.50,0.00,0.00,True,True,1,True,pass
+3,Zeus,Chain Lightning,DE_Zeus_Anim_H1,17,7,132.00,0.00,0.00,True,True,1,True,pass
+3,Zeus,Electric Field,DE_Zeus_Anim_H2,23,6,99.00,0.00,0.00,True,True,1,True,pass
+3,Zeus,Fury of Olympus,DE_Zeus_Anim_Ultimate,36,7,286.00,0.00,0.00,True,True,1,True,pass
+3,Poseidon,Trident Strike,DE_Poseidon_Anim_BasicAttack,16,6,66.00,0.00,0.00,True,True,1,True,pass
+3,Poseidon,Sea Barrier,DE_Poseidon_Anim_H1,17,7,0.00,0.00,155.00,True,True,1,True,pass
+3,Poseidon,Impact Wave,DE_Poseidon_Anim_H2,23,6,114.40,0.00,0.00,True,True,1,True,pass
+3,Poseidon,Wrath of the Ocean,DE_Poseidon_Anim_Ultimate,36,7,235.40,0.00,0.00,True,True,1,True,pass
+3,Ares,War Slash,DE_Ares_Anim_BasicAttack,12,6,93.50,0.00,0.00,True,True,1,True,pass
+3,Ares,Martial Charge,DE_Ares_Anim_H1,17,7,123.20,0.00,0.00,True,True,1,True,pass
+3,Ares,Devastating Strike,DE_Ares_Anim_H2,23,6,173.80,0.00,0.00,True,True,1,True,pass
+3,Ares,Spartan Fury,DE_Ares_Anim_Ultimate,36,7,271.70,0.00,0.00,True,True,1,True,pass
+3,Athena,Spear of Wisdom,DE_Athena_Anim_BasicAttack,12,7,60.50,0.00,0.00,True,True,1,True,pass
+3,Athena,Aegis Shield,DE_Athena_Anim_H1,17,7,0.00,0.00,150.00,True,True,1,True,pass
+3,Athena,Tactical Inspiration,DE_Athena_Anim_H2,23,6,0.00,104.50,0.00,True,True,1,True,pass
+3,Athena,Protection of Olympus,DE_Athena_Anim_Ultimate,36,7,0.00,145.20,142.00,True,True,1,True,pass
+3,Ra,Solar Ray,DE_Ra_Anim_BasicAttack,12,7,82.50,0.00,0.00,True,True,1,True,pass
+3,Ra,Solar Sphere,DE_Ra_Anim_H1,17,7,165.00,0.00,0.00,True,True,1,True,pass
+3,Ra,Blinding Flash,DE_Ra_Anim_H2,23,6,66.00,0.00,0.00,True,True,1,True,pass
+3,Ra,Crown of the Sun,DE_Ra_Anim_Ultimate,36,7,308.00,0.00,0.00,True,True,1,True,pass
+3,Horus,Celestial Strike,DE_Horus_Anim_BasicAttack,16,6,66.00,0.00,0.00,True,True,1,True,pass
+3,Horus,Protective Wings,DE_Horus_Anim_H1,17,7,0.00,0.00,132.00,True,True,1,True,pass
+3,Horus,Falcon’s Descent,DE_Horus_Anim_H2,23,6,127.60,0.00,0.00,True,True,1,True,pass
+3,Horus,Guardian of the Sky,DE_Horus_Anim_Ultimate,36,7,217.80,0.00,146.00,True,True,1,True,pass
+3,Neith,Divine Arrow,DE_Neith_Anim_BasicAttack,12,7,93.50,0.00,0.00,True,True,1,True,pass
+3,Neith,Trap of Destiny,DE_Neith_Anim_H1,17,6,123.20,0.00,0.00,True,True,1,True,pass
+3,Neith,Precision Shot,DE_Neith_Anim_H2,23,7,181.50,0.00,0.00,True,True,1,True,pass
+3,Neith,Threads of Fate,DE_Neith_Anim_Ultimate,36,7,246.40,0.00,0.00,True,True,1,True,pass
+3,Anubis,Funerary Projectile,DE_Anubis_Anim_BasicAttack,12,7,60.50,0.00,0.00,True,True,1,True,pass
+3,Anubis,Seal of the Underworld,DE_Anubis_Anim_H1,17,6,104.50,0.00,0.00,True,True,1,True,pass
+3,Anubis,Spirit Drain,DE_Anubis_Anim_H2,23,7,138.60,129.59,0.00,True,True,1,True,pass
+3,Anubis,Judgment of Souls,DE_Anubis_Anim_Ultimate,36,7,204.60,170.50,0.00,True,True,1,True,pass
+3,Tsukuyomi,Lunar Fragment,DE_Tsukuyomi_Anim_BasicAttack,12,7,82.50,0.00,0.00,True,True,1,True,pass
+3,Tsukuyomi,Night Mirage,DE_Tsukuyomi_Anim_H1,17,6,122.10,0.00,0.00,True,True,1,True,pass
+3,Tsukuyomi,Lunar Eclipse,DE_Tsukuyomi_Anim_H2,23,6,145.20,0.00,0.00,True,True,1,True,pass
+3,Tsukuyomi,Eternal Night,DE_Tsukuyomi_Anim_Ultimate,36,7,271.70,0.00,0.00,True,True,1,True,pass
+3,Raijin,Thunderous Strike,DE_Raijin_Anim_BasicAttack,16,6,66.00,0.00,0.00,True,True,1,True,pass
+3,Raijin,Resonant Drum,DE_Raijin_Anim_H1,17,6,107.80,0.00,0.00,True,True,1,True,pass
+3,Raijin,Electric Armor,DE_Raijin_Anim_H2,23,7,0.00,0.00,177.00,True,True,1,True,pass
+3,Raijin,Storm of the Heavens,DE_Raijin_Anim_Ultimate,36,7,244.20,0.00,0.00,True,True,1,True,pass
+3,Susanoo,Wind Slash,DE_Susanoo_Anim_BasicAttack,12,6,93.50,0.00,0.00,True,True,1,True,pass
+3,Susanoo,Storm Step,DE_Susanoo_Anim_H1,17,7,102.30,0.00,0.00,True,True,1,True,pass
+3,Susanoo,Cyclonic Slash,DE_Susanoo_Anim_H2,23,6,158.40,0.00,0.00,True,True,1,True,pass
+3,Susanoo,Divine Tempest,DE_Susanoo_Anim_Ultimate,36,7,276.10,0.00,0.00,True,True,1,True,pass
+3,Amaterasu,Radiant Light,DE_Amaterasu_Anim_BasicAttack,12,7,60.50,0.00,0.00,True,True,1,True,pass
+3,Amaterasu,Solar Blessing,DE_Amaterasu_Anim_H1,17,7,0.00,154.00,0.00,True,True,1,True,pass
+3,Amaterasu,Sacred Mirror,DE_Amaterasu_Anim_H2,23,7,0.00,0.00,160.00,True,True,1,True,pass
+3,Amaterasu,Celestial Dawn,DE_Amaterasu_Anim_Ultimate,36,7,198.00,198.00,0.00,True,True,1,True,pass
+3,Inti,Flame of the Intihuatana,DE_Inti_Anim_BasicAttack,12,7,82.50,0.00,0.00,True,True,1,True,pass
+3,Inti,Solar Explosion,DE_Inti_Anim_H1,17,6,143.00,0.00,0.00,True,True,1,True,pass
+3,Inti,Circle of Light,DE_Inti_Anim_H2,23,6,110.00,0.00,0.00,True,True,1,True,pass
+3,Inti,Fury of the Sun,DE_Inti_Anim_Ultimate,36,7,297.00,0.00,0.00,True,True,1,True,pass
+3,Viracocha,Scepter of Creation,DE_Viracocha_Anim_BasicAttack,16,6,66.00,0.00,0.00,True,True,1,True,pass
+3,Viracocha,Ancestral Wall,DE_Viracocha_Anim_H1,17,7,0.00,0.00,188.00,True,True,1,True,pass
+3,Viracocha,Primordial Impact,DE_Viracocha_Anim_H2,23,6,111.10,0.00,0.00,True,True,1,True,pass
+3,Viracocha,Genesis of the World,DE_Viracocha_Anim_Ultimate,36,7,228.80,123.20,0.00,True,True,1,True,pass
+3,Supay,Claw of Ukhu Pacha,DE_Supay_Anim_BasicAttack,12,6,93.50,0.00,0.00,True,True,1,True,pass
+3,Supay,Shadow Step,DE_Supay_Anim_H1,17,7,114.40,0.00,0.00,True,True,1,True,pass
+3,Supay,Mark of the Underworld,DE_Supay_Anim_H2,23,6,104.50,0.00,0.00,True,True,1,True,pass
+3,Supay,Descent into Ukhu Pacha,DE_Supay_Anim_Ultimate,36,7,282.70,111.95,0.00,True,True,1,True,pass
+3,Pachamama,Earth Fragment,DE_Pachamama_Anim_BasicAttack,12,7,60.50,0.00,0.00,True,True,1,True,pass
+3,Pachamama,Ancestral Roots,DE_Pachamama_Anim_H1,17,6,91.30,0.00,0.00,True,True,1,True,pass
+3,Pachamama,Blessing of the Earth,DE_Pachamama_Anim_H2,23,6,0.00,138.60,0.00,True,True,1,True,pass
+3,Pachamama,Rebirth of Nature,DE_Pachamama_Anim_Ultimate,36,7,0.00,266.20,85.00,True,True,1,True,pass
+11,Zeus,Divine Spark,DE_Zeus_Anim_BasicAttack,12,7,82.50,0.00,0.00,True,True,1,True,pass
+11,Zeus,Chain Lightning,DE_Zeus_Anim_H1,17,7,132.00,0.00,0.00,True,True,1,True,pass
+11,Zeus,Electric Field,DE_Zeus_Anim_H2,23,6,99.00,0.00,0.00,True,True,1,True,pass
+11,Zeus,Fury of Olympus,DE_Zeus_Anim_Ultimate,36,7,286.00,0.00,0.00,True,True,1,True,pass
+11,Poseidon,Trident Strike,DE_Poseidon_Anim_BasicAttack,16,6,66.00,0.00,0.00,True,True,1,True,pass
+11,Poseidon,Sea Barrier,DE_Poseidon_Anim_H1,17,7,0.00,0.00,155.00,True,True,1,True,pass
+11,Poseidon,Impact Wave,DE_Poseidon_Anim_H2,23,6,114.40,0.00,0.00,True,True,1,True,pass
+11,Poseidon,Wrath of the Ocean,DE_Poseidon_Anim_Ultimate,36,7,235.40,0.00,0.00,True,True,1,True,pass
+11,Ares,War Slash,DE_Ares_Anim_BasicAttack,12,6,93.50,0.00,0.00,True,True,1,True,pass
+11,Ares,Martial Charge,DE_Ares_Anim_H1,17,7,123.20,0.00,0.00,True,True,1,True,pass
+11,Ares,Devastating Strike,DE_Ares_Anim_H2,23,6,173.80,0.00,0.00,True,True,1,True,pass
+11,Ares,Spartan Fury,DE_Ares_Anim_Ultimate,36,7,271.70,0.00,0.00,True,True,1,True,pass
+11,Athena,Spear of Wisdom,DE_Athena_Anim_BasicAttack,12,7,60.50,0.00,0.00,True,True,1,True,pass
+11,Athena,Aegis Shield,DE_Athena_Anim_H1,17,7,0.00,0.00,150.00,True,True,1,True,pass
+11,Athena,Tactical Inspiration,DE_Athena_Anim_H2,23,6,0.00,104.50,0.00,True,True,1,True,pass
+11,Athena,Protection of Olympus,DE_Athena_Anim_Ultimate,36,7,0.00,145.20,142.00,True,True,1,True,pass
+11,Ra,Solar Ray,DE_Ra_Anim_BasicAttack,12,7,82.50,0.00,0.00,True,True,1,True,pass
+11,Ra,Solar Sphere,DE_Ra_Anim_H1,17,7,165.00,0.00,0.00,True,True,1,True,pass
+11,Ra,Blinding Flash,DE_Ra_Anim_H2,23,6,66.00,0.00,0.00,True,True,1,True,pass
+11,Ra,Crown of the Sun,DE_Ra_Anim_Ultimate,36,7,308.00,0.00,0.00,True,True,1,True,pass
+11,Horus,Celestial Strike,DE_Horus_Anim_BasicAttack,16,6,66.00,0.00,0.00,True,True,1,True,pass
+11,Horus,Protective Wings,DE_Horus_Anim_H1,17,7,0.00,0.00,132.00,True,True,1,True,pass
+11,Horus,Falcon’s Descent,DE_Horus_Anim_H2,23,6,127.60,0.00,0.00,True,True,1,True,pass
+11,Horus,Guardian of the Sky,DE_Horus_Anim_Ultimate,36,7,217.80,0.00,146.00,True,True,1,True,pass
+11,Neith,Divine Arrow,DE_Neith_Anim_BasicAttack,12,7,93.50,0.00,0.00,True,True,1,True,pass
+11,Neith,Trap of Destiny,DE_Neith_Anim_H1,17,6,123.20,0.00,0.00,True,True,1,True,pass
+11,Neith,Precision Shot,DE_Neith_Anim_H2,23,7,181.50,0.00,0.00,True,True,1,True,pass
+11,Neith,Threads of Fate,DE_Neith_Anim_Ultimate,36,7,246.40,0.00,0.00,True,True,1,True,pass
+11,Anubis,Funerary Projectile,DE_Anubis_Anim_BasicAttack,12,7,60.50,0.00,0.00,True,True,1,True,pass
+11,Anubis,Seal of the Underworld,DE_Anubis_Anim_H1,17,6,104.50,0.00,0.00,True,True,1,True,pass
+11,Anubis,Spirit Drain,DE_Anubis_Anim_H2,23,7,138.60,129.59,0.00,True,True,1,True,pass
+11,Anubis,Judgment of Souls,DE_Anubis_Anim_Ultimate,36,7,204.60,170.50,0.00,True,True,1,True,pass
+11,Tsukuyomi,Lunar Fragment,DE_Tsukuyomi_Anim_BasicAttack,12,7,82.50,0.00,0.00,True,True,1,True,pass
+11,Tsukuyomi,Night Mirage,DE_Tsukuyomi_Anim_H1,17,6,122.10,0.00,0.00,True,True,1,True,pass
+11,Tsukuyomi,Lunar Eclipse,DE_Tsukuyomi_Anim_H2,23,6,145.20,0.00,0.00,True,True,1,True,pass
+11,Tsukuyomi,Eternal Night,DE_Tsukuyomi_Anim_Ultimate,36,7,271.70,0.00,0.00,True,True,1,True,pass
+11,Raijin,Thunderous Strike,DE_Raijin_Anim_BasicAttack,16,6,66.00,0.00,0.00,True,True,1,True,pass
+11,Raijin,Resonant Drum,DE_Raijin_Anim_H1,17,6,107.80,0.00,0.00,True,True,1,True,pass
+11,Raijin,Electric Armor,DE_Raijin_Anim_H2,23,7,0.00,0.00,177.00,True,True,1,True,pass
+11,Raijin,Storm of the Heavens,DE_Raijin_Anim_Ultimate,36,7,244.20,0.00,0.00,True,True,1,True,pass
+11,Susanoo,Wind Slash,DE_Susanoo_Anim_BasicAttack,12,6,93.50,0.00,0.00,True,True,1,True,pass
+11,Susanoo,Storm Step,DE_Susanoo_Anim_H1,17,7,102.30,0.00,0.00,True,True,1,True,pass
+11,Susanoo,Cyclonic Slash,DE_Susanoo_Anim_H2,23,6,158.40,0.00,0.00,True,True,1,True,pass
+11,Susanoo,Divine Tempest,DE_Susanoo_Anim_Ultimate,36,7,276.10,0.00,0.00,True,True,1,True,pass
+11,Amaterasu,Radiant Light,DE_Amaterasu_Anim_BasicAttack,12,7,60.50,0.00,0.00,True,True,1,True,pass
+11,Amaterasu,Solar Blessing,DE_Amaterasu_Anim_H1,17,7,0.00,154.00,0.00,True,True,1,True,pass
+11,Amaterasu,Sacred Mirror,DE_Amaterasu_Anim_H2,23,7,0.00,0.00,160.00,True,True,1,True,pass
+11,Amaterasu,Celestial Dawn,DE_Amaterasu_Anim_Ultimate,36,7,198.00,198.00,0.00,True,True,1,True,pass
+11,Inti,Flame of the Intihuatana,DE_Inti_Anim_BasicAttack,12,7,82.50,0.00,0.00,True,True,1,True,pass
+11,Inti,Solar Explosion,DE_Inti_Anim_H1,17,6,143.00,0.00,0.00,True,True,1,True,pass
+11,Inti,Circle of Light,DE_Inti_Anim_H2,23,6,110.00,0.00,0.00,True,True,1,True,pass
+11,Inti,Fury of the Sun,DE_Inti_Anim_Ultimate,36,7,297.00,0.00,0.00,True,True,1,True,pass
+11,Viracocha,Scepter of Creation,DE_Viracocha_Anim_BasicAttack,16,6,66.00,0.00,0.00,True,True,1,True,pass
+11,Viracocha,Ancestral Wall,DE_Viracocha_Anim_H1,17,7,0.00,0.00,188.00,True,True,1,True,pass
+11,Viracocha,Primordial Impact,DE_Viracocha_Anim_H2,23,6,111.10,0.00,0.00,True,True,1,True,pass
+11,Viracocha,Genesis of the World,DE_Viracocha_Anim_Ultimate,36,7,228.80,123.20,0.00,True,True,1,True,pass
+11,Supay,Claw of Ukhu Pacha,DE_Supay_Anim_BasicAttack,12,6,93.50,0.00,0.00,True,True,1,True,pass
+11,Supay,Shadow Step,DE_Supay_Anim_H1,17,7,114.40,0.00,0.00,True,True,1,True,pass
+11,Supay,Mark of the Underworld,DE_Supay_Anim_H2,23,6,104.50,0.00,0.00,True,True,1,True,pass
+11,Supay,Descent into Ukhu Pacha,DE_Supay_Anim_Ultimate,36,7,282.70,111.95,0.00,True,True,1,True,pass
+11,Pachamama,Earth Fragment,DE_Pachamama_Anim_BasicAttack,12,7,60.50,0.00,0.00,True,True,1,True,pass
+11,Pachamama,Ancestral Roots,DE_Pachamama_Anim_H1,17,6,91.30,0.00,0.00,True,True,1,True,pass
+11,Pachamama,Blessing of the Earth,DE_Pachamama_Anim_H2,23,6,0.00,138.60,0.00,True,True,1,True,pass
+11,Pachamama,Rebirth of Nature,DE_Pachamama_Anim_Ultimate,36,7,0.00,266.20,85.00,True,True,1,True,pass

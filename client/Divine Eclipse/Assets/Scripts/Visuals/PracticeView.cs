@@ -73,7 +73,7 @@ namespace DivineEclipse.Visuals
             ResetStage();
             var config=hud.catalog.settings;
             Session=new PracticeSession(world.Map,new UnitySurface(),config.climate,config.progression,
-                config.combat,champion,rivals);
+                config.combat,champion,rivals,world.Passes());
             Session.OnNotice+=Notice;
             stage=new GameObject("Local practice").transform;
             stage.SetParent(transform,false);
@@ -236,6 +236,7 @@ namespace DivineEclipse.Visuals
             while(accrued>=step && !Session.Finished)
             {
                 Session.Tick(movement,held||attackTap);
+                if(shown[2]!=Session.Clock.Event(2))WeatherDisplay();
                 attackTap=false;
                 accrued-=step;
             }

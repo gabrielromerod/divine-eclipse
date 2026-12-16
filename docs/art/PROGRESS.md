@@ -42,6 +42,10 @@ External operations planned for this pass include reading Unity documentation an
 - In-scene CLI captures showed distorted text although the same [mock screens](../../art/renders/Practice/HUD/) passed. Isolate the renderer and capture path in a temporary Play Mode session before accepting the screens.
 - Both ScreenCapture and the Editor target showed the error with scene draws and post-processing disabled. Switching just this panel’s text generator from Advanced to Standard fixed the text in place. No font or shared theme changes. Verified 28 participants and a switch to 300 s in Play Mode.
 - Verified a fresh [selection](../../art/renders/Practice/HUD/roster.png), [preparation](../../art/renders/Practice/HUD/local.png) and [combat](../../art/renders/Practice/HUD/eclipse.png) Game view. Player health changed on a rival hit, the map stayed aligned, and Unity reported zero current errors and warnings. Status effects and a full roster cast audit follow.
+- All [128 Play Mode casts](../../art/evidence/Practice/PlayCasts.csv) passed with real Humanoid states and particle systems in a disposable 450 XP fixture. [Open](../../art/evidence/Practice/PracticeOpen.txt) 1,680, [blocked](../../art/evidence/Practice/PracticeClosed.txt) 1,656 and [restored](../../art/evidence/Practice/PracticeRestored.txt) 1,680 paths passed. The two closed tiles are the only excluded destinations.
+- First session fixture verified both populations but its first assertion correctly failed because the preceding cast sweep had changed the selection. Run it first next time. A separate occupancy probe found zero movement in eight headings at (9, 3, −45) after the landslide. Check both pass centers at (±9, 3, −45) when carving starts.
+- Landslide occupancy now uses [the obstacle sizes](../../client/Divine%20Eclipse/Assets/Scripts/Arena/ClosingPass.cs) before carving. The fixture now places one champion inside each closure and checks unobstructed exits and a nonzero cooldown at phase skip.
+- From fresh selection [43 session checks](../../art/evidence/Practice/Session.txt) passed, including keyboard movement, elevated aim with zero measured offset, live weather, an occupied collapse at both passes with five clear exit headings, skip, defeat, restart and the time limit. [Session captures](../../art/renders/Practice/Session/).
 
 ## Verification snapshot · December 16
 
@@ -1665,3 +1669,6 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Combat | 128 actions, 167 checks, 0 failures | [Combat.txt](../../art/evidence/Practice/Combat.txt) |
 | Practice · Star chart | Original 2,048 × 1,024 sky | [DE_Eclipse_Chart.png](../../client/Divine%20Eclipse/Assets/Art/UI/DE_Eclipse_Chart.png) |
 | Practice · Scene | Bound camera, controls, world, weather and roster | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Practice · PracticeOpen | (160.00, 4.66, 160.00) / 8475 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [PracticeOpen.txt](../../art/evidence/Practice/PracticeOpen.txt) |
+| Practice · PracticeClosed | (160.00, 4.66, 160.00) / 8487 nav triangles / 139 sites / 1656 paths / 144 direct trails / 0 flags | [PracticeClosed.txt](../../art/evidence/Practice/PracticeClosed.txt) |
+| Practice · PracticeRestored | (160.00, 4.66, 160.00) / 8475 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [PracticeRestored.txt](../../art/evidence/Practice/PracticeRestored.txt) |
