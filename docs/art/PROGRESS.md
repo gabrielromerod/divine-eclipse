@@ -108,7 +108,7 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Inti · Channel | Played in Unity | [Channel.png](../../art/renders/Inti/Motion/Channel.png) |
 | Inti · Portrait | Rendered | [DE_Inti_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Inti_Portrait.png) |
 | Inti · Turntable | Rendered | [Turntable.png](../../art/renders/Inti/Turntable.png) |
-| Arena · Scene | Measured and traversed | [Arena.json](../../art/evidence/Arena.json) |
+| Arena · Scene | Assembled | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
 | Zeus · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Zeus/Basic_Warning.png) |
 | Zeus · Basic · Icon | Sprite 256 px | [DE_Icon_Zeus_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_Basic.png) |
 | Zeus · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Zeus/H1_Warning.png) |
@@ -902,3 +902,9 @@ Each entry links to its artifact or validation evidence. Recheck existing files 
 | Pachamama · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Pachamama/Motion/BasicAttack.png) |
 | Lineup · All | Scale inspected | [All.png](../../art/renders/Roster/All.png) |
 | Lineup · By pantheon | Scale inspected | [ByPantheon.png](../../art/renders/Roster/ByPantheon.png) |
+| Arena · Humanoid NavMesh | Baked | [DE_Eclipse_Walkable.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Navigation/DE_Eclipse_Walkable.asset) |
+| Arena · NavMesh Open | 148 paths complete | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Arena · NavMesh Closed | 148 paths complete | [NavMeshClosed.json](../../art/evidence/NavMeshClosed.json) |
+| Arena · Four spawn points | Checked at 90° intervals | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Arena · Collapse obstacles | Two box carvers tested in Play Mode | [NavMeshClosed.json](../../art/evidence/NavMeshClosed.json) |
+| Arena · AI Navigation 2.0.17 | Installed | [manifest.json](../../client/Divine%20Eclipse/Packages/manifest.json) |
