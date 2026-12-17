@@ -111,8 +111,14 @@ namespace DivineEclipse.Visuals
         {
             ResetStage();
             var build=MakeStage(game,"Match");
+            yield return null;
             while(build.MoveNext())
             {
+                // Resolve each first pose with its own placement. Render the party
+                // once behind the loading screen before adding the camp actors.
+                actors[build.Current-1].Sync(game,0,true,CameraUnit);
+                lens.enabled=build.Current==game.Population;
+                if(lens.enabled)PositionCamera(actors[CameraUnit].Body.position+Vector3.up*.83f);
                 progress(build.Current,game.Units.Length);
                 yield return null;
             }
@@ -120,6 +126,7 @@ namespace DivineEclipse.Visuals
             props=new WorldProps(stage);
             hud.Select(game.Player.Name);hud.Population(game.Population-1);hud.Show(game);
             Present(0,true);
+            yield return null;
         }
         void CreateStage(string stageName)
         {
@@ -416,6 +423,12 @@ namespace DivineEclipse.Visuals
             marks.Draw(Session,selectedSlot,aim,showAttack,strokes,actors);
             strokes.Finish();
         }
+        void PositionCamera(Vector3 at)
+        {
+            lens.orthographicSize=zoom;
+            lens.transform.SetPositionAndRotation(at-View*Vector3.forward*Distance,View);
+            if(focus)focus.position=at;
+        }
         void Present(float dt,bool snap,bool attacking=false)
         {
             WeatherDisplay();
@@ -425,9 +438,7 @@ namespace DivineEclipse.Visuals
             var at=actors[CameraUnit].Body.position+Vector3.up*.83f;
             float size=Session.Player.ground.high?11.7f:9.2f;
             zoom=Mathf.Lerp(zoom,size,snap?1:1-Mathf.Exp(-5*dt));
-            lens.orthographicSize=zoom;
-            lens.transform.SetPositionAndRotation(at-View*Vector3.forward*Distance,View);
-            if(focus)focus.position=at;
+            PositionCamera(at);
             // The Greek peristyle is open. Show its interior during a walk underneath.
             if(templeRoof)
             {
