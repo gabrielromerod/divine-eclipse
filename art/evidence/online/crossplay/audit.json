@@ -1,0 +1,75 @@
+{
+  "room": "m2",
+  "mode": "simulated",
+  "difficulty": "normal",
+  "state": "Settled",
+  "anchored": false,
+  "scope": "Supplemental simulated rehearsal on one Mac. Excluded from phone acceptance.",
+  "seconds": 553,
+  "pot": 8000000,
+  "reserve": 1150003,
+  "eventIds": 55,
+  "eventDigestsVerified": 55,
+  "events": {
+    "join": 4,
+    "start": 1,
+    "grant_armor": 4,
+    "reserve_contract": 5,
+    "secure_loot": 4,
+    "credit_altar_tick": 16,
+    "buy_armor": 4,
+    "break_armor": 12,
+    "release_reserve": 3,
+    "settle_distribute": 1,
+    "settle_payout": 1
+  },
+  "accountsAtZero": 15,
+  "residue": 0,
+  "seats": [
+    {
+      "champion": "Anubis",
+      "role": "bot",
+      "place": 1,
+      "stake": 0,
+      "payout": 3119998,
+      "altarTicks": 12,
+      "actions": {}
+    },
+    {
+      "champion": "Amaterasu",
+      "role": "macOS QA peer",
+      "place": 2,
+      "stake": 0,
+      "payout": 1203266,
+      "altarTicks": 0,
+      "actions": {
+        "Ability": 183,
+        "Attack": 183,
+        "Input": 2
+      }
+    },
+    {
+      "champion": "Inti",
+      "role": "WebGL",
+      "place": 3,
+      "stake": 0,
+      "payout": 910000,
+      "altarTicks": 4,
+      "actions": {
+        "Ability": 2,
+        "Attack": 9,
+        "ContractAccept": 1,
+        "Input": 12
+      }
+    },
+    {
+      "champion": "Poseidon",
+      "role": "bot",
+      "place": 4,
+      "stake": 0,
+      "payout": 1616733,
+      "altarTicks": 0,
+      "actions": {}
+    }
+  ]
+}

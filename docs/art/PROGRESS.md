@@ -107,6 +107,7 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Fresh Phantom test profile is in Solana Devnet mode. See `art/evidence/online/web/Devnet.png`. No approvals or transfers. USB still lacks an ADB interface. Read-only slot 534215847 confirms 0 SOL and 20 test USDC. Updated docs/18 and fixed its illustrative payouts to total 7,200,000 units before reserve. The 232 server checks are in `art/evidence/online/reserve-tests.txt`.
 - Phantom setup complete. Local loader rehearsal validated 438 simulated operations, including 436 writes, exact code and reclaimed buffer. See `server/tools/chain/loader.test.mjs`. Check the read-only match audit against the earlier control match before checking the Mac and WebGL result.
 - m2 completed with 55 unique event digests, 15 empty accounts, no duplicate payments. Browser and Mac settlement screens match. See `art/evidence/online/crossplay/`. Restart only the idle simulated API on the tested reserve build. Check schema and /config before the next run.
+- Archived 26 WebGL and native screens, the peer log and independent audit in `art/evidence/online/crossplay/`. Native client and browser settled in m2. Rechecked schema 5, integrity and the 120-second preparation and 15-second altar values after restart. This extra room is excluded from A01–A14 and the phone slots.
 
 ## Unity player journey · 2026-12-16
 
