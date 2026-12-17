@@ -5,12 +5,14 @@ namespace Divine.Api.Http
     /// <summary>Reads who is calling and finds the match they ask about.</summary>
     public static class RequestContext
     {
-        public static string Wallet(this HttpContext context, AuthService auth)
+        public static string Wallet(this HttpContext context, AuthService auth) => context.Player(auth).Wallet;
+
+        public static StoredSession Player(this HttpContext context, AuthService auth)
         {
             string header = context.Request.Headers.Authorization.ToString();
             const string prefix = "Bearer ";
             if (!header.StartsWith(prefix, StringComparison.Ordinal)) throw new InvalidOperationException("UNAUTHORIZED");
-            return auth.Resolve(header.Substring(prefix.Length)) ?? throw new InvalidOperationException("UNAUTHORIZED");
+            return auth.Identity(header.Substring(prefix.Length)) ?? throw new InvalidOperationException("UNAUTHORIZED");
         }
 
         public static void RequireOperator(this HttpContext context, IConfiguration config)

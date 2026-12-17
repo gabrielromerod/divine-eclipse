@@ -43,7 +43,7 @@ namespace Divine.Api.Realtime
             match = MatchViews.Describe(entry),
             you = _wallet,
             champion = entry.Draws[_wallet].Champion,
-            armor = entry.Match.Economy.ArmorValue(_wallet),
+            armor = entry.Match.Paid.Contains(_wallet) ? entry.Match.Economy.ArmorValue(_wallet) : 0,
             earnings = entry.Ledger.Balance(Accounts.Earnings(_wallet)),
             lastSeq = _seq,
         };

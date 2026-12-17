@@ -9,12 +9,14 @@ namespace Divine.Api.Http
         {
             id = entry.Id,
             mode = entry.Mode,
+            difficulty = entry.Difficulty,
             now = entry.Match.Now,
             state = entry.Match.State.ToString(),
             phaseEndsAt = entry.Match.PhaseEndsAt,
             players = entry.Match.Roster.Select(wallet => new
             {
-                wallet,
+                wallet, bot = entry.Bots.Contains(wallet),
+                stakeReason = entry.StakeReasons.GetValueOrDefault(wallet),
                 champion = entry.Draws[wallet].Champion,
                 pantheon = entry.Draws[wallet].Pantheon,
                 stake = entry.Match.StakeOf(wallet),

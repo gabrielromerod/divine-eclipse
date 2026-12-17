@@ -15,16 +15,19 @@ namespace Divine.Core
             public string Wallet = "";
             public long Stake;
             public long Since;
+            public string Difficulty = "normal";
         }
 
         public MatchQueue(int roomSize) { _roomSize = roomSize; }
 
+        public string Difficulty => _waiting.Count == 0 ? "normal" : _waiting[0].Difficulty;
+        public int Count => _waiting.Count;
         public bool Contains(string wallet) => _waiting.Any(w => w.Wallet == wallet);
 
         /// <summary>Adds a player. Returns a full room when enough are waiting, otherwise null.</summary>
-        public List<KeyValuePair<string, long>>? Add(string wallet, long stake, long now)
+        public List<KeyValuePair<string, long>>? Add(string wallet, long stake, long now, string difficulty = "normal")
         {
-            _waiting.Add(new Waiter { Wallet = wallet, Stake = stake, Since = now });
+            _waiting.Add(new Waiter { Wallet = wallet, Stake = stake, Since = now, Difficulty = difficulty });
             if (_waiting.Count < _roomSize) return null;
             return Take(_roomSize);
         }

@@ -35,7 +35,17 @@ namespace Divine.Api.Recovery
                             if (match.State != saved.State) throw new InvalidOperationException("REPLAY_PHASE_MISMATCH");
                             port.Verify();
                             match.Timeline!.Resume(saved.Now, current);
-                            if (match.Live) entry.Connections.Restart(match.Alive.Except(entry.Bots), saved.Remaining, saved.Now);
+                            if (match.Live)
+                            {
+                                var humans = match.Alive.Except(entry.Bots).ToArray();
+                                entry.Connections.Restart(humans, saved.Remaining, saved.Now);
+                                foreach (var h in humans)
+                                {
+                                    var fight = hub.Of(entry.Id)!;
+                                    fight.Steer(h, default);
+                                    store.Append(entry.Id, fight.Steps, saved.Now, h, "Stop", "");
+                                }
+                            }
                             port.Activate();
                             outcome = "restored";
                         }
@@ -56,7 +66,7 @@ namespace Divine.Api.Recovery
                 });
         }
 
-        private static MatchEntry Open(RoomSnapshot saved, ReplayPort port)
+        private MatchEntry Open(RoomSnapshot saved, ReplayPort port)
         {
             var time = new MatchTime(saved.Created);
             var game = new Match(saved.Id, saved.Roster.Length, time, port, port);
@@ -67,7 +77,8 @@ namespace Divine.Api.Recovery
                 game.Join(w, saved.Pieces[i].Sum());
                 draws.Add(w, ChampionDraw.Roster.Single(c => c.Champion == saved.Champions[i]));
             }
-            var entry = new MatchEntry(saved.Id, game, port, draws, saved.Mode, saved.Bots);
+            var entry = new MatchEntry(saved.Id, game, port, draws, saved.Mode, saved.Bots, store.Difficulty(saved.Id));
+            foreach (var p in store.Stakes(saved.Id)) entry.StakeReasons[p.Key] = p.Value;
             foreach (string w in saved.Locked) entry.Picks.Pick(w, draws[w].Champion);
             for (int i = 0; i < saved.Roster.Length; i++)
                 if (!game.PiecesOf(saved.Roster[i]).SequenceEqual(saved.Pieces[i]))

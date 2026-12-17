@@ -14,8 +14,11 @@ namespace Divine.Api.Composition
         {
             if (config["Wallet"] != "solana") return new ChainGate(null);
             string cluster = config["SolanaCluster"] ?? "devnet";
-            var rpc = new HttpSolanaRpc(config["SolanaRpc"] ?? "https://api." + cluster + ".solana.com");
+            string endpoint = config["SolanaRpc"] ?? "https://api.devnet.solana.com";
             string mint = config["UsdcMint"] ?? DevnetUsdc;
+            if (cluster != "devnet" || mint != DevnetUsdc || endpoint.TrimEnd('/') != "https://api.devnet.solana.com")
+                throw new InvalidOperationException("DEVNET_ONLY");
+            var rpc = new HttpSolanaRpc(endpoint);
 
             PayoutKey? key = null;
             string keyFile = config["PayoutKeyFile"] ?? "";

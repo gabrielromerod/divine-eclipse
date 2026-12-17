@@ -14,13 +14,22 @@ CREATE TABLE room_actions (
 CREATE INDEX actions_in_order ON room_actions(match_id,seq);
 CREATE UNIQUE INDEX event_position ON ledger_events(match_id,seq);";
 
+        private const string FundingModes = @"
+ALTER TABLE sessions ADD COLUMN mode TEXT NOT NULL DEFAULT 'legacy';
+ALTER TABLE challenges ADD COLUMN mode TEXT NOT NULL DEFAULT 'legacy';
+CREATE TABLE identity_modes(wallet TEXT PRIMARY KEY, mode TEXT NOT NULL CHECK (mode IN ('solana','simulated')));
+CREATE TABLE bot_seats(match_id TEXT NOT NULL,wallet TEXT NOT NULL,difficulty TEXT NOT NULL,stake INTEGER NOT NULL,
+    reason TEXT NOT NULL,PRIMARY KEY(match_id,wallet));
+CREATE TABLE room_modes(id TEXT PRIMARY KEY, mode TEXT NOT NULL CHECK(mode IN ('solana','simulated')), difficulty TEXT NOT NULL);
+INSERT INTO room_modes SELECT id, mode, 'normal' FROM room_snapshots;";
+
         public static void Run(SqliteDatabase db)
         {
             db.Execute("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
             db.InTransaction(() =>
             {
                 db.Execute("CREATE TABLE IF NOT EXISTS schema_versions(version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)");
-                string[] migrations = { Schema.CreateAll, Replay };
+                string[] migrations = { Schema.CreateAll, Replay, FundingModes };
                 int current = Convert.ToInt32(db.Scalar("SELECT COALESCE(MAX(version),0) FROM schema_versions"));
                 if (current > migrations.Length) throw new InvalidOperationException("DATABASE_NEWER_THAN_SERVER");
                 for (int i = current; i < migrations.Length; i++)

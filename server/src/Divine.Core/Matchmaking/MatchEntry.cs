@@ -7,6 +7,8 @@ namespace Divine.Core
     {
         public string Id { get; }
         public string Mode { get; }
+        public string Difficulty { get; }
+        public Dictionary<string, string> StakeReasons { get; } = new Dictionary<string, string>();
         public IReadOnlyList<string> Bots { get; }
         public SeatConnections Connections { get; } = new SeatConnections();
         public System.Action<string,string,string>? Journal { get; set; }
@@ -17,9 +19,10 @@ namespace Divine.Core
         public IReadOnlyDictionary<string, Draw> Draws => Picks.Current;
 
         public MatchEntry(string id, Match match, ILedgerPort ledger, IReadOnlyDictionary<string, Draw> draws,
-            string mode = "simulated", IReadOnlyList<string>? bots = null)
+            string mode = "simulated", IReadOnlyList<string>? bots = null, string difficulty = "normal")
         {
             Mode = mode;
+            Difficulty = difficulty;
             Bots = bots ?? System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(match.Roster, BotRoster.IsBot));
             Id = id;
             Match = match;

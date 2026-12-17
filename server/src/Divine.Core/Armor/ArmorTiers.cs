@@ -21,7 +21,7 @@ namespace Divine.Core
 
     /// <summary>
     /// The four tiers every armor slot offers. The value of the chosen tier is what the player puts at risk on that
-    /// slot, so three slots at the top tier equal the 15 USDC cap. Proposed rule, pending team consensus.
+    /// slot, so three slots at the top tier equal the 15 USDC cap. Approved per-slot pricing.
     /// </summary>
     public static class ArmorTiers
     {
