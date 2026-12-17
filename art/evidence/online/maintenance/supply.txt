@@ -1,0 +1,11 @@
+✔ four server bots first, four network seats next, then bot matches. Preserve one full room (35.469667ms)
+✔ D01 and D02 route the exact shortfall through bot1 and allow only one test USDC of armor (12.536083ms)
+✔ refuse a reserve one unit short, insufficient fees and wrong cohort or input (0.247667ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 325.345875

@@ -3,10 +3,16 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {digest} from './verify-run.mjs';
-import {players} from './headless-players.mjs';
+import {players,assertLogin} from './headless-players.mjs';
 import {roots} from './accounts.mjs';
 import {hash} from './layout.mjs';
 assert.equal(typeof players,'function');
+const demo='Sign in to Divine Eclipse: '+'e'.repeat(32)+' (Solana Devnet only)';
+assertLogin(demo);
+for(const invalid of [null,{},demo+'\n',demo.replace('ee','g0'),demo.replace('ee','ea '),
+  demo.replace('Solana Devnet only','simulated'),demo.replace(': ',': arbitrary message ')])
+  assert.throws(()=>assertLogin(invalid),/CHALLENGE_REJECTED/);
+console.log('Exact Devnet authentication grammar accepted. Seven changed challenges rejected.');
 for (let i=1;i<=8;i++){
   const path=new URL('../../../art/evidence/online/automated/A0'+i+'.json',import.meta.url);
   const data=JSON.parse(readFileSync(path,'utf8'));

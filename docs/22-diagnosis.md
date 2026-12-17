@@ -137,7 +137,7 @@ The [program identity check](../server/tools/chain/program-identity.mjs) compare
 
 The test-only browser profile completed Phantom onboarding after explicit acceptance of its terms on December 17. The [network control](../art/evidence/online/web/Devnet.png) shows Solana Devnet selected. External traffic was blocked during setup. The only imported identity was the project test address `12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H`. The user’s browser profile was never opened. No wallet signature, payment or payout was requested during setup.
 
-At 22:51 UTC the handset still exposed no ADB interface. Finalized Devnet slot 534215847 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
+At 23:11 UTC the handset still exposed no ADB interface. Finalized Devnet slot 534220869 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
 
 ## Phantom browser sign-in
 
@@ -150,6 +150,18 @@ On December 17, 2026 at 22:59 UTC, a separate localhost instance served the unmo
 
 The API consumed the challenge and returned HTTP 200 for verification and `/me`. Unity reached [profile setup](../art/evidence/online/web/PhantomProfile.jpg). The private database contained one matching Solana session, no open challenge and zero rooms, payment records, jobs or transfers. A nickname hint on the [earlier sign-in view](../art/evidence/online/web/PhantomLogin.jpg) prompted a text correction. The two temporary gateways, tunnel and isolated sign-in API were closed. Mobile prompts, funded tickets, ER commitments and payouts remain unverified.
 
+## Deployment checks
+
+The [read-only readiness check](../art/evidence/online/maintenance/readiness.json) queried Devnet rent for the reviewed SBF file. The first installation needs 1,243,283,775 lamports including a 180,000,000-lamport reserve and an upper fee bound. The observed balance was zero. The [local loader run](../art/evidence/online/maintenance/loader.txt) completed 436 payload writes and two setup and installation transactions. It used synthetic balances and skipped signature verification in LiteSVM. The largest transaction was 1,164 bytes. No operation was sent to Devnet.
+
+From `server/tools/chain/` run `python3 -B ops.py deployment check` for a read-only quote. The [deployment decision](decisions/2026-12-17-online-deployment.md) describes the remaining steps. Keep `server/secrets/` private. The [exclusive maintenance lease](../server/tools/chain/ops.py) and server worker contend for the same file on this host. [Both directions](../art/evidence/online/maintenance/lease.txt) were tested. Only the approved deployment and fixed test cohorts have a sender. Never run the API sender and maintenance sender together.
+
+A `plan` writes the operation IDs and purposes. Before `run`, review the plan and record it here. A `verify` reads prior evidence without submitting. The [sender tests](../art/evidence/online/maintenance/recovery.txt) cover lost replies, late signatures, expiry, changed responses and the wrong network. Preserve the entire private journal through any interruption. Check the chain and account state before recovering a signed operation. A stale or ambiguous operation needs investigation.
+
+The [supply plan](../server/tools/chain/supply-plan.mjs) funds four server bots first. After a settled room it can move unused test USDC from the previous server-controlled cohort to fund the next. A09–A12 use four network identities. A13–A14 use four server bots. Only D01, D02 and D05 use phone tickets. Their top-ups pass through the first funded bot. Phantom wallets are never sources for rebalancing. D02 includes one test USDC of armor. The simulator never requests top-ups. [Budget tests](../art/evidence/online/maintenance/supply.txt) and [database guards](../art/evidence/online/maintenance/custody.txt) cover the reserve and unpaid rooms.
+
+Use only private lab databases below `server/secrets/` and keep the initial API defaults empty. The guard also checks both default `divine.db` paths. It cannot see databases that were moved, deleted or hosted elsewhere. Reconcile those separately before allowing any new funding. Twenty test USDC can fund sequential groups if enough returns to the server. Stop if the next four tickets or fees would no longer be covered. Never assume the pending faucet request succeeded.
+
 ## Devnet operations
 
 Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.
@@ -160,3 +172,4 @@ Check chain state before each retry. Only a confirmed signature proves transfer.
 | `fund-treasury-usdc-001` | Request 20 test USDC from Circle for the same treasury after checking existing funds. | [Finalized in slot 534183695](https://explorer.solana.com/tx/2skx12hEvyT1waNr3HWYHHfqni4vCdSSwEdtUpgqqTZMM7mR2HAJfcCYgX3tmvH8xFdyP51HnDzzNKVSeqjNYnkK?cluster=devnet). Verified 20,000,000 units. |
 | `fund-treasury-sol-002` | One smaller official CLI request for 1 test SOL after verifying zero balance and only the Circle receipt. | CLI failed without a signature. Chain still reports zero lamports. Further requests paused. |
 | `fund-treasury-sol-003` | Request 2 test SOL through the [Foundation faucet](https://faucet.solana.com/) for the same treasury. | Awaiting a human request. The [public Devnet RPC](https://solana.com/developers/docs/references/clusters) has closed CLI airdrops. The faucet directs AI agents away from its form. No further CLI requests. |
+| `fund-treasury-usdc-002` | Top up the same treasury from the [Circle test faucet](https://faucet.circle.com/) after the two-hour limit. Four bot and four client tickets, two Phantom tickets, one 1.00 stake and a four-seat reserve need 29.00 test USDC in total. | One request timed out at 23:06 UTC. Finalized history at 23:11 UTC still showed only the first receipt. No retry. |
