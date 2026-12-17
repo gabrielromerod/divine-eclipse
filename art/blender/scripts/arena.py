@@ -377,23 +377,45 @@ def pathwork(realm,mats):
         m.slab(s*2.317,0,.106,.028,9.959,.007,'copper',0)
     m.traversal='Low'
     m.export(realm,'Way',mats)
+def thunderhead(m):
+    # A high, broken cloud shelf. Leave a window between the two banks to see
+    # the hazard beneath them from the fixed isometric camera.
+    rng=random.Random(1989)
+    for j,(x,y,h,w,d) in enumerate([
+        (-1.69,-.32,4.96,1.78,1.41),(.64,-1.42,5.25,1.97,1.25),(-.14,-.71,5.81,1.45,1.49),
+        (-2.61,.6,5.27,1.19,1.04),(1.88,-.77,4.84,1.25,1.18),(-.37,1.05,4.69,1.6,.86),
+        (2.84,.095,5.04,.91,.83),(-1.83,1.79,4.65,1.12,.65),(.05,-2.61,5.01,.91,.72)]):
+        m.orb((x,y,h),(w,d,.48+.37*rng.random()),'hair',None,8,4,rot(j*5,0,31*j),True)
+    m.orb((0,-.38,5.28),(3.55,1.72,.98),'ink',None,12,5,rot(2,-6,10),True)
+    for j in range(14):
+        t=TAU*j/14
+        r=rng.uniform(.43,.93)
+        m.orb((cos(t)*2.37,sin(t)*1.74-.19,5.26+.38*sin(5*t)),(r*1.42,r,1.08*r),
+              'hair',None,7,4,rot(0,0,14*j),True)
+    # Tapered gusts lift in broken arcs above the windward stones.
+    for j in range(7):
+        for i in range(9):
+            t=(i/9)*.77+j*TAU/7
+            def gust(a,side):
+                span=.002+.066*sin(pi*a/9)
+                u=t+(a-i)*.77/9
+                r=4.025-.24*sin(2*u+j)-.31*(a/9)
+                return m.vertex((r*cos(u),r*sin(u),.51+.33*(j%3)+.136*a+side*span+.22*sin(u*5)),None)
+            m.face([gust(i,-1),gust(i+1,-1),gust(i+1,1),gust(i,1)],'ivory')
+
 def zone(realm,mats):
     m=Kit();k={'Greek':'Lightning','Japanese':'Fog','Egyptian':'Sandstorm','Inca':'Landslide'}[realm]
     if k=='Landslide':
         for i in range(5):
             m.orb((i*1.171-2.32,0,.428),(.921,1.017,1.247-.147*(i%3)),'copper' if i%2 else 'hair',None,7,4,rot(i*17,i*14,42),False)
         m.block(0,.92,0,6.32,1.84,1.94)
+    elif k=='Lightning':
+        thunderhead(m)
     else:
         m.edge(4.15,.027,.107,'cloth',36)
         m.edge(4.04,.035,.071,'gem',36)
         radial(m,3.73,.045,'gold',12,.147,.249)
-        if k=='Lightning':
-            for i in range(4):
-                pts=[(.312,2.864),(-.703,.747),(.032,.928),(-.215,.449),(.844,1.597),(.057,1.413)]
-                t=i*pi*.5
-                m.relief([(x*cos(t)-y*sin(t),y*cos(t)+x*sin(t)) for x,y in pts],.047,'light')
-            m.disc(.013,.433,.075,'gold',8)
-        elif k=='Fog':
+        if k=='Fog':
             for s in (-1,1):
                 x=s*3.917
                 m.slab(x,0,0,.749,.749,.481,'ink')

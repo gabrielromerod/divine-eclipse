@@ -29,6 +29,7 @@ namespace DivineEclipse.Visuals
         PracticeActor[] actors;
         PracticeMarks marks;
         ArenaStrokes strokes;
+        public OlympusStorm Storm { get; private set; }
         Transform stage,focus;
         float accrued,nextHud,zoom;
         bool mouseBasic,attackTap,ended;
@@ -60,11 +61,13 @@ namespace DivineEclipse.Visuals
                 hud.ActionReleased-=ReleaseTouch;
             }
             if(Session!=null)Session.OnNotice-=Notice;
+            Storm?.Dispose();
             strokes?.Dispose();
         }
         void ResetStage()
         {
             if(Session!=null)Session.OnNotice-=Notice;
+            Storm?.Dispose();Storm=null;
             strokes?.Dispose();strokes=null;
             if(stage){stage.gameObject.SetActive(false);Destroy(stage.gameObject);}
             Session=null;actors=null;marks=null;
@@ -90,6 +93,8 @@ namespace DivineEclipse.Visuals
                 actors[i]=new PracticeActor(Session.Units[i],hud.catalog,stage,floorTiles);
             marks=new PracticeMarks(hud.catalog,stage);
             strokes=new ArenaStrokes(stage,hud.catalog.arc);
+            Storm=new OlympusStorm(stage,actors.Length);
+            Storm.Observe(Session);
             hud.Select(champion);hud.Population(rivals);hud.Show(Session);
             Present(0,true);
             hud.Toast("Explore regions and clear camps for XP",3.25f);
@@ -116,6 +121,7 @@ namespace DivineEclipse.Visuals
             Paused=value;
             aimKey=selectedSlot=-1;mouseBasic=attackTap=false;
             foreach(var actor in actors)actor.Freeze(value);
+            Storm.Freeze(value);
             marks.Freeze(value);hud.Show(Session,value);
         }
         void OnApplicationFocus(bool gained)
@@ -245,6 +251,7 @@ namespace DivineEclipse.Visuals
             while(accrued>=step && !Session.Finished)
             {
                 Session.Tick(movement,held||attackTap);
+                Storm.Observe(Session);
                 if(shown[2]!=Session.Clock.Event(2))WeatherDisplay();
                 attackTap=false;
                 accrued-=step;
@@ -263,7 +270,16 @@ namespace DivineEclipse.Visuals
             pendingPose=false;
             strokes.Begin();
             strokes.View=lens.transform.forward;
-            foreach(var actor in actors)actor.FitPose(strokes,(float)Session.Clock.Now);
+            double time=Session.Clock.Now;
+            Storm.Begin(time,actors[0].Body.position);
+            bool full=MotionQuality.Detailed;
+            for(int i=0;i<actors.Length;i++)
+            {
+                var actor=actors[i];
+                actor.FitPose(strokes,(float)time);
+                if(actor.Visible)Storm.Paint(i,actor.Body.position,time,strokes,full);
+            }
+            Storm.Finish(time);
             marks.Draw(Session,selectedSlot,aim,showAttack,strokes,actors);
             strokes.Finish();
         }

@@ -51,6 +51,7 @@ namespace DivineEclipse.Art
             Require(view.enabled && view.lens==Camera.main && view.hud && view.world && view.templeRoof &&
                 view.boundary && view.weather.Length==4 && view.weather.All(f=>f) &&
                 view.objectives.Length==5 && view.objectives.All(c=>c),"saved practice controls and displays");
+            Require(InScene<AudioListener>(scene).Count(a=>a.isActiveAndEnabled)==1 && view.lens.GetComponent<AudioListener>(),"one arena listener");
             var book=view.hud.catalog;
             Require(book && book.arc && book.silhouette && book.settings && book.champions.Length==16 &&
                 book.creatures.Length==9 && book.champions.All(h=>h.portrait && h.prefab && h.icons.Length==4 &&

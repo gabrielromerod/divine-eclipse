@@ -168,6 +168,7 @@ namespace DivineEclipse.Art
             foreach(var s in data.sites)PlaceSite(roots,data,s);
             Place(roots[4],"Eclipse","DroppedGold",13,-5.5f).SetActive(false);
             DressPractice(world,roots);
+            StormShelves(roots[0]);
             LightArena();
             BakeNavigation(board);
             BindPractice(world);
