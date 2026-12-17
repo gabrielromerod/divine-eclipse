@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1891555075147055696}
   - component: {fileID: 7264481197392765497}
   - component: {fileID: 1979463721774587449}
-  - component: {fileID: 1075354271813803661}
+  - component: {fileID: 5033795267812775767}
   - component: {fileID: 1961185128745080434}
   m_Layer: 0
   m_Name: DE_Japanese_Sakura
@@ -92,8 +92,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &1075354271813803661
-BoxCollider:
+--- !u!136 &5033795267812775767
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -110,8 +110,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.63, y: 2.6, z: 0.66}
+  serializedVersion: 2
+  m_Radius: 0.3225
+  m_Height: 2.6
+  m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &1961185128745080434
 MonoBehaviour:

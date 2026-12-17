@@ -152,13 +152,13 @@
       "id": "DE_Inca_FarmTerrace",
       "style": "Stone",
       "boxes": [],
-      "triangles": 2544
+      "triangles": 2532
     },
     {
       "id": "DE_Inca_Quinoa",
       "style": "Grass",
       "boxes": [],
-      "triangles": 16960
+      "triangles": 16880
     },
     {
       "id": "DE_Inca_Quenua",
@@ -224,7 +224,7 @@
       "id": "DE_Inca_Ichu2",
       "style": "Grass",
       "boxes": [],
-      "triangles": 2832
+      "triangles": 2812
     },
     {
       "id": "DE_Inca_Ichu3",
@@ -627,17 +627,17 @@
     },
     {
       "id": "DE_Inca_Standard",
-      "x": 12.63,
+      "x": 11.81,
       "y": 7.2,
-      "z": -72.19,
+      "z": -71.15,
       "yaw": 195,
       "size": 1
     },
     {
       "id": "DE_Inca_Pennant",
-      "x": 12.6585,
+      "x": 11.8385,
       "y": 9.09,
-      "z": -72.0837,
+      "z": -71.0437,
       "yaw": 195,
       "size": 1
     },
@@ -675,17 +675,17 @@
     },
     {
       "id": "DE_Inca_Standard",
-      "x": 16.55,
-      "y": 2.2216,
-      "z": -35.7,
+      "x": 15.05,
+      "y": 2.215,
+      "z": -35.45,
       "yaw": 145,
       "size": 1
     },
     {
       "id": "DE_Inca_Pennant",
-      "x": 16.4869,
-      "y": 4.0772,
-      "z": -35.6099,
+      "x": 14.9869,
+      "y": 4.0737,
+      "z": -35.3599,
       "yaw": 145,
       "size": 1
     },

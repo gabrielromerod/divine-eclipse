@@ -68,7 +68,10 @@ namespace DivineEclipse.Art
             imp.importAnimation=imp.importCameras=imp.importLights=imp.addCollider=false;
             bool architecture=part.style=="Stone" || part.style=="Rock";
             imp.generateSecondaryUV=architecture;
-            if(part.style=="Rock")BakedCollision(imp,true,true);
+            bool convex=part.style=="Rock" || part.id=="DE_Inca_SunStone";
+            if(convex)BakedCollision(imp,true,true);
+            if(part.id.EndsWith("Ford")||part.id.EndsWith("_AndenesStair")||part.id.EndsWith("_FarmTerrace"))
+                TriangleCollision(imp,true);
             imp.importNormals=ModelImporterNormals.Import;
             if(AssetDatabase.WriteImportSettingsIfDirty(file))
                 AssetDatabase.ImportAsset(file,ImportAssetOptions.ForceSynchronousImport);
@@ -85,14 +88,23 @@ namespace DivineEclipse.Art
                 if(!architecture && part.style!="Leaves" && part.style!="Rock")
                     ren.shadowCastingMode=ShadowCastingMode.Off;
                 if(architecture)GameObjectUtility.SetStaticEditorFlags(obj,StaticEditorFlags.ContributeGI|StaticEditorFlags.BatchingStatic);
-                if(part.style=="Rock")
+                if(convex)
                 {
                     var stone=obj.AddComponent<MeshCollider>();
                     stone.convex=true;
                     stone.sharedMesh=mesh;
                 }
-                foreach(var b in part.boxes)
-                    Solid(obj,new Vector3(b.x,b.y,b.z),new Vector3(b.w,b.h,b.d));
+                else foreach(var b in part.boxes)
+                {
+                    if(part.style=="Leaves" && part.boxes.Length==1)
+                    {
+                        var trunk=obj.AddComponent<CapsuleCollider>();
+                        trunk.center=new Vector3(b.x,b.y,b.z);
+                        trunk.radius=(b.w+b.d)*.25f;
+                        trunk.height=b.h;
+                    }
+                    else Solid(obj,new Vector3(b.x,b.y,b.z),new Vector3(b.w,b.h,b.d));
+                }
                 if(obj.TryGetComponent<Collider>(out _))BlockWalk(obj.transform);
                 string dest=$"{EnvironmentRoot}/Prefabs/{part.id}.prefab";
                 var asset=PrefabUtility.SaveAsPrefabAsset(obj,dest);

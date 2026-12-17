@@ -28,6 +28,7 @@ namespace DivineEclipse.Visuals
         readonly List<Rect> tagPositions=new List<Rect>(40);
         PracticeActor[] actors;
         PracticeMarks marks;
+        ArenaStrokes strokes;
         Transform stage,focus;
         float accrued,nextHud,zoom;
         bool mouseBasic,attackTap,ended;
@@ -59,10 +60,12 @@ namespace DivineEclipse.Visuals
                 hud.ActionReleased-=ReleaseTouch;
             }
             if(Session!=null)Session.OnNotice-=Notice;
+            strokes?.Dispose();
         }
         void ResetStage()
         {
             if(Session!=null)Session.OnNotice-=Notice;
+            strokes?.Dispose();strokes=null;
             if(stage){stage.gameObject.SetActive(false);Destroy(stage.gameObject);}
             Session=null;actors=null;marks=null;
             aimKey=selectedSlot=-1;
@@ -86,6 +89,7 @@ namespace DivineEclipse.Visuals
             for(int i=0;i<actors.Length;i++)
                 actors[i]=new PracticeActor(Session.Units[i],hud.catalog,stage,floorTiles);
             marks=new PracticeMarks(hud.catalog,stage);
+            strokes=new ArenaStrokes(stage,hud.catalog.arc);
             hud.Select(champion);hud.Population(rivals);hud.Show(Session);
             Present(0,true);
             hud.Toast("Explore regions and clear camps for XP",3.25f);
@@ -257,7 +261,9 @@ namespace DivineEclipse.Visuals
         {
             if(!pendingPose || actors==null)return;
             pendingPose=false;
-            foreach(var actor in actors)actor.FitPose();
+            strokes.Begin();
+            foreach(var actor in actors)actor.FitPose(strokes);
+            strokes.Finish();
         }
         void Present(float dt,bool snap,bool attacking=false)
         {

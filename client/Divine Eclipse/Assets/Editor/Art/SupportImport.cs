@@ -59,6 +59,15 @@ namespace DivineEclipse.Art
                         if(!rim.Any(w=>(local-w).sqrMagnitude<.000001f))rim.Add(local);
                     }
                     var patch=new PoseFooting.Support{bone=bone,perimeter=rim.ToArray()};
+                    var bottom=samples.Where(v=>v.y<from+.032f).Distinct().ToArray();
+                    var ctr=bottom.Aggregate(Vector3.zero,(a,b)=>a+b)/bottom.Length;
+                    patch.outline=Enumerable.Range(0,12).Select(j=>
+                    {
+                        float angle=j*Mathf.PI/6;
+                        var axis=new Vector3(Mathf.Sin(angle),0,Mathf.Cos(angle));
+                        var point=bottom.OrderByDescending(q=>Vector3.Dot(q-ctr,axis)).First();
+                        return bone.InverseTransformPoint(point);
+                    }).Distinct().ToArray();
                     if(side!=null)
                     {
                         string limb=arm?"Arm":"Leg";

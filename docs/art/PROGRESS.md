@@ -54,6 +54,12 @@ External operations for this pass include consulting public sources, checking th
 - Reassembly kept [1,704 complete paths](../../art/evidence/Practice/Contact.txt). The first independent vertex sweep found 40 creature support flags at step edges, eight toe clips during Assassin strides, and two staff tips with up to 3 mm error. Expand sole samples and fit the animal stance to the slope.
 - All [744 resting probes](../../art/evidence/Presentation/Rest.csv) now pass at 0.05 mm tolerance. All [1,184 ascending poses](../../art/evidence/Presentation/Stairs.csv) pass at 0.5 mm. Test a one-byte terrain lookup per square metre to avoid repeated rays on level ground, preserving mesh queries at every elevation change.
 - Indexed 11,354 flat cells out of 25,600. Repeated the complete contact and navigation sweep after optimization. The largest absolute gap was 0.0052 mm at rest, 0.0074 mm on a planted stride and 0.0038 mm at a moving staff tip. The [arena assembly](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) is ready for the lighting pass.
+- The [23,954-point shell check](../../art/evidence/Presentation/Before/SunStoneAlignment.csv) found one exposed 25.81 cm box corner on the new sun stone at (8.810, −72.964). Fit its carved shape and round the trunk contacts. Preserve the other placements. The [relief meshes](../../art/evidence/Practice/MeshBakes.csv) now also have cooked collisions.
+- Round trunks exposed four capsule-wide openings whose endpoints were off the coarse navigation surface. A trail at (41.76, −45.98) also stopped without a nearby solid. [Positions](../../art/evidence/Presentation/Before/Footpaths.txt). Compare finer navigation bakes, check both highland standards and keep neighboring layouts fixed.
+- The 4 cm trial cleared all 1,006 open passages. Found two real narrow pairs at (13.27, −72.23) and (16.82, −35.75), both next to standards. Move only those standards with their cloth and test whether [continuous ramparts](../../client/Divine%20Eclipse/ArenaTools/Passages.cs) account for the other samples.
+- Only the intended four transforms changed. Re-export [three meshes](../../art/blender/scripts/scenery.py) where grass, crops or field stones respected the adjusted pole clearances. Check the nav cell choices again on this final collision geometry.
+- Compared [six navigation resolutions](../../art/evidence/Presentation/Navigation.txt) with unchanged physical geometry. Select 8 cm at 7,994 triangles. All 1,008 openings, 153 direct trails and 1,704 routes passed. The 76 gaps within the rampart were filled by their adjacent blocks.
+- Saved the revised [NavMesh](../../art/evidence/Practice/Solids.txt). The saved surface passed [798 solid and 1,008 gap probes](../../art/evidence/Practice/LandingProbe.txt). [23,898 contact comparisons](../../art/evidence/Practice/SolidAlignment.csv) show no exposed collider overhang over 20 cm. All 312 [two-way seam tests](../../art/evidence/Practice/Seams.csv) passed. The scene now has 242 static receivers and 1,300 probe positions. Bake once dressing and moving cloth are final.
 
 ## Arena practice · 2026-12-16
 
@@ -1216,7 +1222,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Arena · DE_Japanese_Dawn volume | Assigned | [DE_Japanese_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Japanese_Dawn.asset) |
 | Arena · DE_Inca_Dawn volume | Assigned | [DE_Inca_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Inca_Dawn.asset) |
 | Arena · DE_Egyptian_Dawn volume | Assigned | [DE_Egyptian_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Egyptian_Dawn.asset) |
-| Arena · Lighting | Baked | [LightingData.asset](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/LightingData.asset) |
+| Arena · Lighting | Ready to bake | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
 | Arena · Sky review | Rendered | [EclipseSky.png](../../art/renders/Practice/Map/EclipseSky.png) |
 | Arena · Baked lighting and profiles | Reloaded and tested | [Lighting.json](../../art/evidence/Practice/Lighting.json) |
 | Arena · Lightmap-0_comp_light | 180 receivers | [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) |
@@ -1447,14 +1453,14 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_FittedWall · Model | 536 triangles | [DE_Inca_FittedWall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FittedWall.fbx) |
 | DE_Inca_Cordillera · Model | 2120 triangles | [DE_Inca_Cordillera.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Cordillera.fbx) |
 | DE_Inca_AndenesStair · Model | 1792 triangles | [DE_Inca_AndenesStair.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AndenesStair.fbx) |
-| DE_Inca_FarmTerrace · Model | 2544 triangles | [DE_Inca_FarmTerrace.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FarmTerrace.fbx) |
-| DE_Inca_Quinoa · Model | 16960 triangles | [DE_Inca_Quinoa.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Quinoa.fbx) |
+| DE_Inca_FarmTerrace · Model | 2532 triangles | [DE_Inca_FarmTerrace.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FarmTerrace.fbx) |
+| DE_Inca_Quinoa · Model | 16880 triangles | [DE_Inca_Quinoa.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Quinoa.fbx) |
 | DE_Inca_Quenua · Model | 412 triangles | [DE_Inca_Quenua.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Quenua.fbx) |
 | DE_Inca_TreeFern · Model | 504 triangles | [DE_Inca_TreeFern.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_TreeFern.fbx) |
 | DE_Inca_Urubamba · Model | 2240 triangles | [DE_Inca_Urubamba.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Urubamba.fbx) |
 | DE_Inca_Ichu0 · Model | 1652 triangles | [DE_Inca_Ichu0.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu0.fbx) |
 | DE_Inca_Ichu1 · Model | 912 triangles | [DE_Inca_Ichu1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu1.fbx) |
-| DE_Inca_Ichu2 · Model | 2832 triangles | [DE_Inca_Ichu2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu2.fbx) |
+| DE_Inca_Ichu2 · Model | 2812 triangles | [DE_Inca_Ichu2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu2.fbx) |
 | DE_Inca_Ichu3 · Model | 912 triangles | [DE_Inca_Ichu3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu3.fbx) |
 | Inca · Scenery | 147 placements | [DE_Inca_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Inca_Scenery.json) |
 | DE_Inca_Countryside · Master | Generated | [DE_Inca_Countryside.blend](../../art/blender/source/DE_Inca_Countryside.blend) |
@@ -1469,14 +1475,14 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_FittedWall · Prefab | Stone, 536 triangles | [DE_Inca_FittedWall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FittedWall.prefab) |
 | DE_Inca_Cordillera · Prefab | Horizon, 2120 triangles | [DE_Inca_Cordillera.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Cordillera.prefab) |
 | DE_Inca_AndenesStair · Prefab | Stone, 1792 triangles | [DE_Inca_AndenesStair.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AndenesStair.prefab) |
-| DE_Inca_FarmTerrace · Prefab | Stone, 2544 triangles | [DE_Inca_FarmTerrace.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FarmTerrace.prefab) |
-| DE_Inca_Quinoa · Prefab | Grass, 16960 triangles | [DE_Inca_Quinoa.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Quinoa.prefab) |
+| DE_Inca_FarmTerrace · Prefab | Stone, 2532 triangles | [DE_Inca_FarmTerrace.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FarmTerrace.prefab) |
+| DE_Inca_Quinoa · Prefab | Grass, 16880 triangles | [DE_Inca_Quinoa.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Quinoa.prefab) |
 | DE_Inca_Quenua · Prefab | Leaves, 412 triangles | [DE_Inca_Quenua.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Quenua.prefab) |
 | DE_Inca_TreeFern · Prefab | Leaves, 504 triangles | [DE_Inca_TreeFern.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_TreeFern.prefab) |
 | DE_Inca_Urubamba · Prefab | Water, 2240 triangles | [DE_Inca_Urubamba.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Urubamba.prefab) |
 | DE_Inca_Ichu0 · Prefab | Grass, 1652 triangles | [DE_Inca_Ichu0.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu0.prefab) |
 | DE_Inca_Ichu1 · Prefab | Grass, 912 triangles | [DE_Inca_Ichu1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu1.prefab) |
-| DE_Inca_Ichu2 · Prefab | Grass, 2832 triangles | [DE_Inca_Ichu2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu2.prefab) |
+| DE_Inca_Ichu2 · Prefab | Grass, 2812 triangles | [DE_Inca_Ichu2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu2.prefab) |
 | DE_Inca_Ichu3 · Prefab | Grass, 912 triangles | [DE_Inca_Ichu3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu3.prefab) |
 | Practice · IncaCalibration | (160.00, 4.66, 160.00) / 2520 nav triangles / 141 sites / 1680 paths / 151 direct trails / 1 flags | [IncaCalibration.txt](../../art/evidence/Practice/IncaCalibration.txt) |
 | DE_Inca_Foothills · Model | 560 triangles | [DE_Inca_Foothills.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Foothills.fbx) |
@@ -1789,10 +1795,10 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Japanese_PineIslands · Prefab | Horizon, 2852 triangles | [DE_Japanese_PineIslands.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_PineIslands.prefab) |
 | Practice · Horizon | (160.00, 4.66, 160.00) / 8453 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Horizon.txt](../../art/evidence/Practice/Horizon.txt) |
 | Practice · Plateaus | (160.00, 4.66, 160.00) / 8459 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Plateaus.txt](../../art/evidence/Practice/Plateaus.txt) |
-| Practice · Floor joins | 392 joins, max 0.00121 m separation 10 mm apart, 309 two-way crossings, 0 failures | [Seams.csv](../../art/evidence/Practice/Seams.csv) |
+| Practice · Floor joins | 392 joins, max 0.00123 m separation 10 mm apart, 312 two-way crossings, 0 failures | [Seams.csv](../../art/evidence/Practice/Seams.csv) |
 | Practice · Frontiers | (160.00, 4.66, 160.00) / 8459 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Frontiers.txt](../../art/evidence/Practice/Frontiers.txt) |
 | Practice · Citadel | (160.00, 4.66, 160.00) / 8451 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Citadel.txt](../../art/evidence/Practice/Citadel.txt) |
-| Practice · LandingProbe | 762 solids, 1067 passages, 0 narrow pairs for inspection, 0 failures | [LandingProbe.txt](../../art/evidence/Practice/LandingProbe.txt) |
+| Practice · LandingProbe | 798 solids, 1008 passages, 0 narrow pairs for inspection, 0 failures | [LandingProbe.txt](../../art/evidence/Practice/LandingProbe.txt) |
 | Practice · Sites | 141 measured positions | [Sites.csv](../../art/evidence/Practice/Sites.csv) |
 | Practice · ImportOpen | (160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [ImportOpen.txt](../../art/evidence/Practice/ImportOpen.txt) |
 | Practice · Geometry | Measured by region | [RegionGeometry.csv](../../art/evidence/Practice/RegionGeometry.csv) |
@@ -1902,7 +1908,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Movement · JapaneseWater | Paired exposures | [JapaneseWater.png](../../art/renders/Practice/Ambient/JapaneseWater.png) |
 | Movement · EgyptianGrass | Paired exposures | [EgyptianGrass.png](../../art/renders/Practice/Ambient/EgyptianGrass.png) |
 | Movement · JapaneseSmoke | Paired exposures | [JapaneseSmoke.png](../../art/renders/Practice/Ambient/JapaneseSmoke.png) |
-| Practice · Collider alignment | 762 visible meshes, 23642 samples, 17 outside standing band, 70 inside supports, 0 exposed over 20 cm | [SolidAlignment.csv](../../art/evidence/Practice/SolidAlignment.csv) |
+| Practice · Collider alignment | 798 visible meshes, 23898 samples, 16 outside standing band, 994 inside supports, 0 exposed over 20 cm | [SolidAlignment.csv](../../art/evidence/Practice/SolidAlignment.csv) |
 | Practice · Mac player | Exercised two populations in standalone player | [MacPlayer.json](../../art/evidence/Practice/MacPlayer.json) |
 | Practice · Eclipse retreats | 256 approaches with 16 champions and 0 failures | [RingRetreat.csv](../../art/evidence/Practice/RingRetreat.csv) |
 | DE_Inca_Tambo · Model | 5500 triangles | [DE_Inca_Tambo.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Tambo.fbx) |
@@ -1943,3 +1949,5 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Scarab · Support profile | Fitted | [DE_Scarab_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Prefabs/DE_Scarab_Guardian.prefab) |
 | Sphinx · Support profile | Fitted | [DE_Sphinx_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Prefabs/DE_Sphinx_Guardian.prefab) |
 | Practice · Contact | (160.00, 7.82, 160.00) / 8005 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Contact.txt](../../art/evidence/Practice/Contact.txt) |
+| Practice · Solids | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Solids.txt](../../art/evidence/Practice/Solids.txt) |
+| Practice · Flags | (160.00, 7.82, 160.00) / 7815 nav triangles / 143 sites / 1704 paths / 152 direct trails / 1 flags | [Flags.txt](../../art/evidence/Practice/Flags.txt) |

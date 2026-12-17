@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8985291215281159567}
   - component: {fileID: 8001478372647145073}
   - component: {fileID: 4761251906473683369}
-  - component: {fileID: 4828073723801252975}
+  - component: {fileID: 4985312548753232740}
   - component: {fileID: 6931759220729118023}
   m_Layer: 0
   m_Name: DE_Greek_LaurelTree
@@ -92,8 +92,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &4828073723801252975
-BoxCollider:
+--- !u!136 &4985312548753232740
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -110,8 +110,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.46, y: 2.95, z: 0.46}
+  serializedVersion: 2
+  m_Radius: 0.23
+  m_Height: 2.95
+  m_Direction: 1
   m_Center: {x: 0, y: 1.175, z: 0}
 --- !u!114 &6931759220729118023
 MonoBehaviour:

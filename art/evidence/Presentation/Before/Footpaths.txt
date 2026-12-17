@@ -1,0 +1,10 @@
+(160.00, 7.82, 160.00) / 7803 nav triangles / 143 sites / 1704 paths / 152 direct trails / 1 flags
+obstructed trail Inca.Minor.m1 to Japanese.Junction.E at (41.76, 0.16, -45.98)
+798 solids, 1006 passages, 78 narrow pairs for inspection, 4 failures
+DE_Greek_LaurelTree,DE_Greek_LaurelTree,-19.14,72.39,4.262 off mesh
+DE_Inca_Quenua,DE_Inca_TreeFern,36.72,-47.30,3.358 off mesh
+DE_Inca_TreeFern,DE_Japanese_Sakura,56.98,-57.23,3.591 off mesh
+DE_Japanese_RedPine,DE_Japanese_Sakura,54.44,43.88,5.011 off mesh
+
+DE_Inca_Kallanka,DE_Inca_Standard,13.27,-72.23,1.041
+DE_Inca_Standard,DE_Inca_Tambo,16.82,-35.75,0.249
