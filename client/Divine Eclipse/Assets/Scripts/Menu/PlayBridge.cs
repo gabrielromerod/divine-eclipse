@@ -111,7 +111,6 @@ namespace DivineEclipse.Menu
             }
             if(ticket!=revision||view!=ArenaView)yield break;
             view.lens.enabled=true;view.hud.Root.style.display=DisplayStyle.Flex;
-            attached=true;placing=false;App.FieldReady=true;
             foreach(var prop in view.gameObject.scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Transform>(true)))
                 if(prop.name=="DE_Eclipse_StartingCache")prop.gameObject.SetActive(false);
             view.hud.Root.Q("pause").style.display=DisplayStyle.None;
@@ -134,6 +133,10 @@ namespace DivineEclipse.Menu
             }
             Reflow();
             view.hud.Root.RegisterCallback<GeometryChangedEvent>(_=>Reflow());
+            // Let the arena HUD lay itself out before revealing the match overlay.
+            yield return null;
+            if(ticket!=revision||view!=ArenaView)yield break;
+            attached=true;placing=false;App.FieldReady=true;
             ScreenUI.FieldGame=link.Game;
             BlockMatch=()=>steering||!App.CanAct;
             OnFieldOpened?.Invoke();
