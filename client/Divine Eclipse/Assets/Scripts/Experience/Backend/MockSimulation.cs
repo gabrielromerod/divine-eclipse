@@ -80,6 +80,10 @@ namespace DivineEclipse.Experience
             model.Abandoned=run.Journal.abandoned;
             model.Eliminated=!game.Alive.Contains(who)&&!model.Abandoned;
             model.Pieces=run.Fight.ArmorLeft(who);
+            if(model.Simulation.Armor.Length!=model.Simulation.Units.Length)
+                model.Simulation.Armor=new int[model.Simulation.Units.Length];
+            for(int i=0;i<model.Roster.Length;i++)
+                model.Simulation.Armor[i]=run.Fight.ArmorLeft(model.Roster[i].wallet).Count(n=>n>0);
             model.World=ProjectWorld(run);
             model.Contracts=game.Objectives.ContractsFor(who).Select(c=>new Objective {
                 id=c.Id,kind=c.Kind.ToString(),reward=c.Reward,recipient=c.Recipient,state=c.State.ToString(),

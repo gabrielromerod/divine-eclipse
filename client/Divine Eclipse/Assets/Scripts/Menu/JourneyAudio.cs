@@ -55,11 +55,16 @@ namespace DivineEclipse.Menu
             if(heard!=null)heard.OnNotice+=Listen;
             Volume();
         }
+        int damageFrame=-1;
         void Listen(Notice n)
         {
             if(n.subject!=0)return;
             if(n.kind==Signal.Release)Sound("Cast",n.slot>0?.75f:.42f);
-            if(n.kind==Signal.Damage&&n.amount>4)Sound("Impact",.4f);
+            if(n.kind==Signal.Damage&&n.amount>4&&damageFrame!=Time.frameCount)
+            {
+                damageFrame=Time.frameCount;
+                Sound("Impact",.4f);
+            }
             if(n.kind==Signal.Level||n.kind==Signal.Buff||n.kind==Signal.Blessing)Sound("Chime",.58f);
         }
     }

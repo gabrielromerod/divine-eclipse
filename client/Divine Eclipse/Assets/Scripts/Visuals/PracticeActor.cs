@@ -130,9 +130,9 @@ namespace DivineEclipse.Visuals
             armorRing.gameObject.SetActive(pieces>0 && unit.Alive);
             armorRing.startWidth=armorRing.endWidth=.05f+.06f*pieces;
         }
-        public void Sync(PracticeSession game,float dt,bool snap)
+        public void Sync(PracticeSession game,float dt,bool snap,int observer=0)
         {
-            seen=game.Sees(game.Player,unit);
+            seen=game.Sees(game.Units[observer],unit);
             bool visible=unit.Alive?seen:showDeath&&game.Clock.Now<fallUntil;
             if(visible!=Visible)
             {

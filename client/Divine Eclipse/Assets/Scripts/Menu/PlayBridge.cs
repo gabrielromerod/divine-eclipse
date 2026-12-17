@@ -115,7 +115,16 @@ namespace DivineEclipse.Menu
             foreach(var prop in view.gameObject.scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Transform>(true)))
                 if(prop.name=="DE_Eclipse_StartingCache")prop.gameObject.SetActive(false);
             view.hud.Root.Q("pause").style.display=DisplayStyle.None;
-            view.hud.Root.Q("skip").style.display=DisplayStyle.None;
+            foreach(string key in new[]{"phasebox","map","skip"})view.hud.Root.Q(key).style.display=DisplayStyle.None;
+            void Reflow()
+            {
+                var hud=view.hud.Root;
+                hud.Q("labels").style.top=hud.resolvedStyle.width<1050?157:170;
+            }
+            Reflow();
+            view.hud.Root.RegisterCallback<GeometryChangedEvent>(_=>Reflow());
+            ScreenUI.FieldGame=link.Game;
+            BlockMatch=()=>steering||!App.CanAct;
             OnFieldOpened?.Invoke();
             if(FlowIsLoading&&!App.Match.Disconnected)App.ShowArena();
         }
@@ -189,9 +198,14 @@ namespace DivineEclipse.Menu
                 while(!Game.Clock.Finished&&target-Game.Clock.MatchSeconds+.00001>=Game.Clock.Step)
                     Game.Clock.Advance();
             }
-            public void Steer(GroundPoint axis)=>app.Controls.Input(axis);
-            public void Attack(GroundPoint at)=>app.Controls.Attack(at);
-            public void Ability(int slot,GroundPoint at,bool assist)=>app.Controls.Ability(slot,at,assist);
+            public void Steer(GroundPoint axis)
+            {
+                if(host.steering)return;
+                if(axis.Norm2>.01f&&app.Forging)app.Interrupt();
+                app.Controls.Input(axis);
+            }
+            public void Attack(GroundPoint at){app.Interrupt();app.Controls.Attack(at);}
+            public void Ability(int slot,GroundPoint at,bool assist){app.Interrupt();app.Controls.Ability(slot,at,assist);}
             public void Quit()=>host.ScreenUI.Back();
         }
     }

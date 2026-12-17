@@ -11,6 +11,7 @@ namespace DivineEclipse.Experience
 {
     public sealed partial class MockBackend : IGameBackend
     {
+        public bool Guided {get;private set;}
         public RuleSet Rules {get;}
         public Account User {get;private set;}
         public Adapter Mode=>Adapter.Mock;
