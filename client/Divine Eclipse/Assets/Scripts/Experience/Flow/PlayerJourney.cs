@@ -37,7 +37,7 @@ namespace DivineEclipse.Experience
         }
         void Release()
         {
-            Generation++;processing=false;host.Changed-=Refresh;host.Error-=OnError;
+            Generation++;processing=refreshing=false;host.Changed-=Refresh;host.Error-=OnError;
             host.Dispose();Selected=null;Consent=false;
         }
         public void Switch(IGameBackend service)
@@ -138,7 +138,7 @@ namespace DivineEclipse.Experience
         public void SignOut()
         {
             if(processing)return;
-            Generation++;host.SignOut();Selected=null;Consent=false;
+            Generation++;refreshing=false;Stake=0;LastCharge=null;Intent=null;host.SignOut();Selected=null;Consent=false;
             Flow.Go(Page.Boot);Flow.Go(Page.Title);
         }
         public Task Home()=>Run(async h=>{await h.Me();},()=>Flow.Go(Page.Home));
@@ -146,12 +146,15 @@ namespace DivineEclipse.Experience
         {
             if((page==Page.Stake||page==Page.Queue||page==Page.Draft||page==Page.Payment)&&NeedsTutorial)
                 throw new InvalidOperationException("TUTORIAL_REQUIRED");
+            if(page==Page.Wallet){_=OpenWallet();return;}
+            if(page==Page.Stake){OpenStake();return;}
             Flow.Go(page);
         }
         public void Tick(float seconds)
         {
             if(disposed)return;
             host.Step(seconds);
+            FundingTick(seconds);
         }
     }
 }
