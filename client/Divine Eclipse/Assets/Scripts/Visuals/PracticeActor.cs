@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DivineEclipse.Arena;
+using static DivineEclipse.Arena.Words;
 using UnityEngine.Rendering;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -130,9 +131,9 @@ namespace DivineEclipse.Visuals
             armorRing.gameObject.SetActive(pieces>0 && unit.Alive);
             armorRing.startWidth=armorRing.endWidth=.05f+.06f*pieces;
         }
-        public void Sync(PracticeSession game,float dt,bool snap)
+        public void Sync(PracticeSession game,float dt,bool snap,int observer=0)
         {
-            seen=game.Sees(game.Player,unit);
+            seen=game.Sees(game.Units[observer],unit);
             bool visible=unit.Alive?seen:showDeath&&game.Clock.Now<fallUntil;
             if(visible!=Visible)
             {
@@ -183,9 +184,14 @@ namespace DivineEclipse.Visuals
                 return;
             }
             if(plate?.parent!=parent)Tag(parent);
-            var point=RuntimePanelUtils.CameraTransformWorldToPanel(parent.panel,
-                Body.position+Vector3.up*height,cam);
-            Vector2 p=parent.WorldToLocal(point);
+            var world=Body.position+Vector3.up*height;
+            Vector2 p;
+            if(cam.targetTexture)
+            {
+                var q=cam.WorldToViewportPoint(world);
+                p=new Vector2(q.x*parent.contentRect.width,(1-q.y)*parent.contentRect.height);
+            }
+            else p=parent.WorldToLocal(RuntimePanelUtils.CameraTransformWorldToPanel(parent.panel,world,cam));
             bool onScreen=p.x>=42 && p.x<parent.contentRect.width-42 && p.y>24 && p.y<parent.contentRect.height-18;
             plate.style.display=onScreen?DisplayStyle.Flex:DisplayStyle.None;
             if(!onScreen)return;
@@ -228,8 +234,8 @@ namespace DivineEclipse.Visuals
                 Color fillColor=unit.returning?Color.gray:side==1?new Color32(68,225,212,255):
                     side==2?new Color32(255,180,72,255):side==3?new Color32(94,176,252,255):new Color32(253,88,85,255);
                 bar.style.backgroundColor=fillColor;
-                caption.text=unit.returning?"Returning":unit.Hero?unit.Name+"  "+unit.Xp.Level:
-                    unit.Name+(unit.Kind==Camp.Buff?"  +":"");
+                caption.text=unit.returning?T("practice.returning"):unit.Hero?T("practice.plate",TitleFor(unit),unit.Xp.Level):
+                    unit.Kind==Camp.Buff?T("practice.buff",TitleFor(unit)):TitleFor(unit);
                 lastLevel=unit.Xp.Level;lastSide=side;returning=unit.returning;
             }
             int fill=Mathf.CeilToInt(unit.hp/unit.MaxHp*100);

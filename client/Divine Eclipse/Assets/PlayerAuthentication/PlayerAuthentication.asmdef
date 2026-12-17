@@ -1,0 +1,9 @@
+{
+    "name": "PlayerAuthentication",
+    "references": [
+        "Unity.Services.Core",
+        "Unity.Services.Authentication",
+        "DivineEclipse.Experience"
+    ],
+    "autoReferenced": true
+}

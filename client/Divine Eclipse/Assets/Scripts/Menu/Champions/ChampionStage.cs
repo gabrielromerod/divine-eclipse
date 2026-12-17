@@ -1,4 +1,5 @@
 using System;
+using static DivineEclipse.Arena.Words;
 using System.Collections.Generic;
 using System.Linq;
 using DivineEclipse.Arena;
@@ -16,7 +17,6 @@ namespace DivineEclipse.Menu
     public sealed class ChampionStage
     {
         static readonly string[] Regions = { "Greek", "Japanese", "Inca", "Egyptian" };
-        static readonly string[] Names = { "Griego", "Japonés", "Inca", "Egipcio" };
 
         public readonly VisualElement View;
         public readonly Button Enter, Keep;
@@ -48,7 +48,9 @@ namespace DivineEclipse.Menu
                 if (k > 0) selection.style.scale = new Scale(Vector3.one * k);
             });
             Enter = root.Q<Button>("enter");
-            Keep = new Button { text = "Seguir con el campeón asignado", focusable = false };
+            Enter.name = "draft-confirm";
+            Enter.focusable = true;
+            Keep = new Button { name = "draft-skip", text = T("draft.assigned"), focusable = true };
             Keep.style.width = 300; Keep.style.height = 44;
             root.Q(className: "heading").Add(Keep);
             MakeCards(root.Q("grid"));
@@ -59,11 +61,9 @@ namespace DivineEclipse.Menu
 
         static void Texts(VisualElement root)
         {
-            var heading = root.Q(className: "heading");
-            heading.Query<Label>(className: "kicker").First().text = "DIVINE ECLIPSE    /    PARTIDA";
-            heading.Query<Label>(className: "title").First().text = "Elige tu campeón";
-            root.Query<Label>().Where(l => l.parent.ClassListContains("help")).First().text =
-                "Hay un jugador por panteón. Si pides un campeón de otro panteón, intercambian, salvo que ya haya elegido.";
+            root.Q<Label>("practice-heading").text = T("draft.heading");
+            root.Q<Label>("practice-select").text = T("draft.inspect");
+            root.Q<Label>("practice-keyboard").text = T("draft.pantheons");
         }
 
         void MakeCards(VisualElement grid)
@@ -73,19 +73,19 @@ namespace DivineEclipse.Menu
                 var column = new VisualElement();
                 column.AddToClassList("column");
                 grid.Add(column);
-                var realm = new Label(Names[region].ToUpperInvariant()) { pickingMode = PickingMode.Ignore };
+                var realm = new Label(T("realm." + Regions[region]).ToUpperInvariant()) { pickingMode = PickingMode.Ignore };
                 realm.AddToClassList("realm"); realm.AddToClassList("realm-" + region);
                 column.Add(realm);
                 foreach (var kit in catalog.settings.combat.roster.Where(c => c.region == region).OrderBy(c => c.role))
                 {
                     string id = kit.id;
-                    var card = new Button(() => choose(id)) { name = "pick-" + id, focusable = false };
+                    var card = new Button(() => choose(id)) { name = "choose-" + id, focusable = true };
                     card.AddToClassList("card");
                     var face = new VisualElement { pickingMode = PickingMode.Ignore };
                     face.AddToClassList("face");
                     face.style.backgroundImage = catalog.Champion(id).portrait;
                     card.Add(face);
-                    var name = new Label(id) { pickingMode = PickingMode.Ignore };
+                    var name = new Label(T("hero." + id)) { pickingMode = PickingMode.Ignore };
                     name.AddToClassList("card-name");
                     card.Add(name);
                     var owner = new Label { pickingMode = PickingMode.Ignore };
@@ -112,7 +112,8 @@ namespace DivineEclipse.Menu
                 card.EnableInClassList("selected", row.champion == selected);
                 var owner = owners[row.champion];
                 owner.style.display = taken || row.mine ? DisplayStyle.Flex : DisplayStyle.None;
-                owner.text = taken ? $"de {row.takenBy}" : "TUYO";
+                owner.text = taken ? T("draft.taken", row.takenBy.Length > 9 ? row.takenBy.Substring(0, 7) + "…" : row.takenBy) : T("draft.yours");
+                owner.tooltip = row.takenBy ?? "";
                 owner.style.color = taken ? new Color(.99f, .47f, .40f) : new Color(1f, .84f, .52f);
             }
         }
@@ -125,12 +126,12 @@ namespace DivineEclipse.Menu
             var stats = tuning.Stats(kit.role);
             var root = View.Q("practice");
             root.Q("portrait").style.backgroundImage = art.portrait;
-            root.Q<Label>("champion").text = id;
-            root.Q<Label>("role").text = $"{Names[kit.region]}   /   {KitText.RoleName(kit.role)}".ToUpperInvariant();
-            root.Q<Label>("stats").text = $"{stats.hp:N0} de vida    ·    {stats.speed:0.#} m/s";
-            root.Q<Label>("range").text = $"{stats.range:0.#} m de alcance básico";
+            root.Q<Label>("champion").text = T("hero." + id);
+            root.Q<Label>("role").text = T("common.name",T("realm."+Regions[kit.region]),T("role."+kit.role)).ToUpperInvariant();
+            root.Q<Label>("stats").text = T("practice.stats",stats.hp,stats.speed);
+            root.Q<Label>("range").text = T("practice.range",stats.range);
             rows.Show(art, kit, stats);
-            Enter.text = $"Elegir a {id}";
+            Enter.text = T("draft.confirm",T("hero."+id));
         }
     }
 }

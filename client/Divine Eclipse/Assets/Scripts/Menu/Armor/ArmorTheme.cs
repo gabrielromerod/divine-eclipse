@@ -23,11 +23,7 @@ namespace DivineEclipse.Menu
             _ => new Color32(0x59, 0x67, 0x88, 255),
         };
 
-        public static string PantheonName(string pantheon) => pantheon switch
-        {
-            "Greek" => "Panteón griego", "Egyptian" => "Panteón egipcio", "Japanese" => "Panteón japonés", "Inca" => "Panteón inca", _ => pantheon,
-        };
-
-        public static string PieceName(string piece) => piece switch { "Head" => "Cabeza", "Torso" => "Torso", "Legs" => "Piernas", _ => piece };
+        public static string PantheonName(string pantheon) => Arena.Words.T("realm."+pantheon);
+        public static string PieceName(string piece) => Arena.Words.T("piece."+(piece=="Head"?0:piece=="Torso"?1:2));
     }
 }

@@ -56,6 +56,14 @@ namespace DivineEclipse.Arena.Tests
             yield return Capture("initial","selection","grid","few");
             Assert.That(hud.Count,Is.EqualTo(11));
             Assert.That(hud.Selection,Is.EqualTo("Zeus"));
+            var reached=new System.Collections.Generic.HashSet<string>();
+            for(int column=0;column<4;column++)
+            {
+                for(int row=0;row<4;row++){reached.Add(hud.Selection);hud.StepChoice(0,1);}
+                hud.StepChoice(1,0);
+            }
+            Assert.That(reached.Count,Is.EqualTo(16),"D-pad portrait traversal");
+            Assert.That(hud.Selection,Is.EqualTo("Zeus"));
             Click("few");Click("pick-Amaterasu");
             Assert.That(hud.Count,Is.EqualTo(3));
             Assert.That(hud.Selection,Is.EqualTo("Amaterasu"));
@@ -67,6 +75,8 @@ namespace DivineEclipse.Arena.Tests
             Click("map");
             Assert.That(rootVisualElement.Q("map").ClassListContains("expanded"));
             yield return Capture("navigation","map","radar");
+            var area=rootVisualElement.Q("practice-legend").worldBound;
+            Assert.That(area.xMin>=0&&area.xMax<=hud.Root.worldBound.xMax,"Legend fits the safe width");
             Click("map");
             var stick=rootVisualElement.Q("stick").worldBound.center;
             simulate.MouseDown(stick);
