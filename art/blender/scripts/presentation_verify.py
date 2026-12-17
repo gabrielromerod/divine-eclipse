@@ -226,6 +226,36 @@ def creature_travel():
     print(len(revised)+len(between), "moving creature poses,", len(jobs), "rig and role pairs.")
 
 
+def storm_trace():
+    """Check exposure, a frozen tick, shelter and the independent scheduled hit."""
+    samples = rows("Storm")
+    assert [int(s["tick"]) for s in samples] == [*range(7), 6, 6, 6, 6, *range(7, 62), 2700]
+    assert all(s["charged"] == "True" for s in samples)
+    assert samples[6:11] == [samples[6]] * 5
+    ticks = {int(s["tick"]): s for s in samples}
+    cap = float(ticks[0]["hp"])
+    per_tick = cap * .02 / 30
+    exposed = [ticks[t] for t in range(31)]
+    assert all(s["trail"] == "False" for s in exposed)
+    assert {s["phase"] for s in exposed} == {"Telegraph", "Contact", "Sparks", "Wind"}
+    assert all(abs(float(s["hp"]) - (cap - t * per_tick)) < .003 for t, s in enumerate(exposed))
+    first = next(t for t, s in enumerate(exposed) if s["phase"] == "Contact")
+    assert all(int(s["thunder"]) == int(t >= first) for t, s in enumerate(exposed))
+    for t in range(31, 61):
+        s = ticks[t]
+        assert s["trail"] == "True" and s["phase"] == "Clear" and int(s["triangles"]) == 0
+        assert s["hp"] == ticks[30]["hp"] and int(s["thunder"]) == 1
+    assert float(ticks[61]["hp"]) == 1 and ticks[61]["trail"] == "False"
+    hit = ticks[90 * 30]
+    assert hit["phase"] == "Contact" and hit["thunder"] == "2"
+    assert abs(float(hit["hp"]) - (cap * .92 - per_tick)) < .003
+    for image in ("Boundary", "PlayFlash", "PlayContact", "PlaySparks", "PlayTrail", "Scheduled"):
+        assert (SHOTS / "Storm" / (image + ".png")).is_file()
+    playback = (PROOF / "StormPlayback.txt").read_text().splitlines()
+    assert playback[-1] == "Finished with 0 failures" and sum(l.startswith("PASS ") for l in playback) == 9
+    print(len(samples), "storm observations including four frozen samples and one scheduled hit.")
+
+
 def motion():
     terraces_and_keys()
     creature_travel()
@@ -294,8 +324,7 @@ def motion():
     assert all(r["pass"] == "True" and int(r["leakedAfterReset"]) == 0 for r in casts)
     assert max_abs(casts, "releaseOriginMm") < .05
     assert max_abs(casts, "rightDrumErrorMm") < .5 and max_abs(casts, "leftDrumErrorMm") < .5
-    playback = (PROOF / "StormPlayback.txt").read_text().splitlines()
-    assert playback[-1] == "Finished with 0 failures" and sum(l.startswith("PASS ") for l in playback) == 9
+    storm_trace()
     visible = rows("ViewBounds")
     assert len(visible) == 31 and sum(v["size"] == "11.2" for v in visible) == 30
     assert all(int(v["changedPixels"]) == 0 for v in visible if v["size"] == "11.2")
