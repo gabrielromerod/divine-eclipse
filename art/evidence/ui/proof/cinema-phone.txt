@@ -1,0 +1,31 @@
+Starting
+initialized 1560x720 at 10
+still 3 Intro-loading
+cue 16 intro/shadow 2.525
+still 21 Intro-locked
+skip enabled 3.00
+fx 52 Impact 0.247
+still 55 Intro-ready
+fx 55 Touch 0.390
+still 60 Title-ready
+fx 60 Touch 0.390
+fx 64 Touch 0.390
+cue 81 intro/shadow 2.525
+fx 117 Impact 0.247
+cue 125 intro/cross 3.325
+cue 171 intro/olympus 3.300
+still 201 Intro-council
+cue 218 intro/zeus 3.800
+fx 246 Impact 0.371
+cue 271 intro/egypt 3.250
+cue 318 intro/ra 3.750
+fx 346 Cast 0.208
+cue 371 intro/japan 3.400
+cue 418 intro/amaterasu 3.800
+fx 446 Cast 0.208
+cue 471 intro/andes 3.425
+cue 518 intro/inti 4.275
+still 540 Intro-replay
+first launch / early skip blocked / skip / Settings replay / return
+Layout check on 6 images. No horizontal, vertical or text metric flags in visible Menu controls.
+PASS

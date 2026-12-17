@@ -1,0 +1,135 @@
+{
+  "source": "5b301d6113f93c0575860a995c4211b7091f1ac5",
+  "probe": "c2041ffd77c78fb5f68237d186e0f1aa475fb28658e8d2981f7afd584078462b",
+  "results": [
+    {
+      "name": "mac-player-1",
+      "platform": "6000.7.0f1 | Mobile_RPAsset | Metal | Apple M5 Pro | 1280x720",
+      "captures": [
+        "mac-player-1-Mobile.jpg",
+        "mac-player-1-Web.jpg",
+        "mac-player-1-Desktop.jpg",
+        "mac-player-1-return.jpg"
+      ],
+      "skippedDraws": false,
+      "preload": {
+        "frames": 29,
+        "elapsedMs": 90.103,
+        "meanMs": 3.107,
+        "p50Ms": 0.55,
+        "p95Ms": 24.652,
+        "maxMs": 43.771,
+        "over16ms": 2,
+        "over33ms": 1
+      },
+      "handoff": {
+        "frames": 24,
+        "elapsedMs": 103.083,
+        "meanMs": 4.295,
+        "p50Ms": 0.592,
+        "p95Ms": 17.852,
+        "maxMs": 18.106,
+        "over16ms": 3,
+        "over33ms": 0
+      },
+      "field": {
+        "frames": 300,
+        "elapsedMs": 181.228,
+        "meanMs": 0.604,
+        "p50Ms": 0.524,
+        "p95Ms": 1.128,
+        "maxMs": 3.164,
+        "over16ms": 0,
+        "over33ms": 0
+      }
+    },
+    {
+      "name": "mac-player-2",
+      "platform": "6000.7.0f1 | Mobile_RPAsset | Metal | Apple M5 Pro | 1280x720",
+      "captures": [
+        "mac-player-2-Mobile.jpg",
+        "mac-player-2-Web.jpg",
+        "mac-player-2-Desktop.jpg",
+        "mac-player-2-return.jpg"
+      ],
+      "skippedDraws": false,
+      "preload": {
+        "frames": 23,
+        "elapsedMs": 83.713,
+        "meanMs": 3.64,
+        "p50Ms": 0.648,
+        "p95Ms": 21.628,
+        "maxMs": 42.433,
+        "over16ms": 2,
+        "over33ms": 1
+      },
+      "handoff": {
+        "frames": 24,
+        "elapsedMs": 98.243,
+        "meanMs": 4.093,
+        "p50Ms": 0.611,
+        "p95Ms": 15.815,
+        "maxMs": 17.359,
+        "over16ms": 1,
+        "over33ms": 0
+      },
+      "field": {
+        "frames": 300,
+        "elapsedMs": 144.714,
+        "meanMs": 0.482,
+        "p50Ms": 0.412,
+        "p95Ms": 0.998,
+        "maxMs": 3.682,
+        "over16ms": 0,
+        "over33ms": 0
+      }
+    },
+    {
+      "name": "mac-player-3",
+      "platform": "6000.7.0f1 | Mobile_RPAsset | Metal | Apple M5 Pro | 1280x720",
+      "captures": [
+        "mac-player-3-Mobile.jpg",
+        "mac-player-3-Web.jpg",
+        "mac-player-3-Desktop.jpg",
+        "mac-player-3-return.jpg"
+      ],
+      "skippedDraws": false,
+      "preload": {
+        "frames": 26,
+        "elapsedMs": 83.634,
+        "meanMs": 3.217,
+        "p50Ms": 0.56,
+        "p95Ms": 21.448,
+        "maxMs": 43.212,
+        "over16ms": 2,
+        "over33ms": 1
+      },
+      "handoff": {
+        "frames": 24,
+        "elapsedMs": 100.489,
+        "meanMs": 4.187,
+        "p50Ms": 0.621,
+        "p95Ms": 16.294,
+        "maxMs": 17.27,
+        "over16ms": 1,
+        "over33ms": 0
+      },
+      "field": {
+        "frames": 300,
+        "elapsedMs": 144.903,
+        "meanMs": 0.483,
+        "p50Ms": 0.413,
+        "p95Ms": 0.996,
+        "maxMs": 1.811,
+        "over16ms": 0,
+        "over33ms": 0
+      }
+    }
+  ],
+  "notes": [
+    "Instrumented macOS build. Uncapped Mobile URP preset, no network, zero-delay mock and in-memory account.",
+    "Fresh process per trial. Files and shaders may be cached. Includes rendering and script overhead.",
+    "Intervals between independent end-of-frame samples. Field includes the transition into the first playable frames.",
+    "No device FPS measurement. Counts above 16 and 33 ms use exact 60 Hz and 30 Hz thresholds."
+  ]
+}

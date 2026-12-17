@@ -2,7 +2,7 @@
 
 This section defines every player screen, a small operator console for testing, and the plan to swap fake services for real ones.
 
-The screen catalog is a proposal. The [Unity menu](../client/Divine%20Eclipse/Assets/Scripts/Menu) and [match HUD](../client/Divine%20Eclipse/Assets/Scripts/Match/MatchHud.cs) implement part of this flow. The operator API exists and the console UI remains planned. See [current coverage](16-gameplay-script.md). This proposal addresses [G16, G23, G24 and G28](13-system-map-and-endpoints.md#8-gaps-the-rules-do-not-yet-cover)
+The catalog below describes the target system. See the [implemented player screens and adapters](17-client-states-and-screens.md) for the current controls, local recovery, limitations and guided previews. The operator API exists and the console UI remains planned. This proposal addresses [G16, G23, G24 and G28](13-system-map-and-endpoints.md#8-gaps-the-rules-do-not-yet-cover).
 
 ## Can fakes replace the real providers?
 
@@ -65,7 +65,7 @@ Guards: operator actions need a separate key, carry their own event IDs, and app
 
 ## Player screens
 
-The existing Unity practice and Sun Trial scenes already cover part of combat and training. Everything else below is new.
+The [gameplay walkthrough](16-gameplay-script.md) separates regular matches, guided previews and the two standalone practice scenes.
 
 | # | Screen | Purpose | Data and endpoints | States and errors |
 | --- | --- | --- | --- | --- |

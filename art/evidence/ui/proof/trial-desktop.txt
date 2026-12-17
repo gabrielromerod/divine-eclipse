@@ -1,0 +1,19 @@
+Starting
+initialized 1280x720 at 10
+still 7 SunTrial-title
+title Title remaining 0.00 carrying False
+still 11 SunTrial-running
+running Run remaining 14.60 carrying False
+still 15 SunTrial-paused
+paused Paused remaining 14.60 carrying False
+still 32 SunTrial-pickup
+pickup Run remaining 12.90 carrying True
+still 52 SunTrial-delivery
+delivery Won remaining 11.30 carrying True
+still 206 SunTrial-timeout
+timeout Lost remaining 0.00 carrying False
+still 210 SunTrial-retry
+retry Run remaining 14.60 carrying False
+SunTrial loaded additively from Menu with offline defaults. Existing record preserved.
+Layout check on 7 images. No horizontal, vertical or text metric flags in visible Sun Trial controls.
+PASS

@@ -1,0 +1,46 @@
+Starting
+initialized 1560x720 at 10
+fx 0 Rise 0.520
+still 12 Reconnecting-ready
+fx 13 Impact 0.260
+still 18 Reconnecting-expired
+fx 18 Touch 0.390
+still 24 Reconnecting-restored
+Boss distance 1.0077
+fx 69 Impact 0.358
+fx 69 Impact 0.358
+fx 69 Impact 0.358
+fx 69 Impact 0.650
+still 73 Eliminated-ready
+fx 73 Touch 0.390
+still 81 Eliminated-watching
+fx 81 Touch 0.390
+fx 87 Chime 0.358
+fx 87 Chime 0.358
+fx 87 Impact 0.650
+still 103 Defeat-ready
+fx 103 Touch 0.390
+still 107 Results-ready
+fx 107 Touch 0.390
+still 111 Settlement-delayed
+fx 111 Touch 0.390
+still 115 Settlement-failed
+fx 115 Touch 0.390
+still 119 Settlement-ready
+One result after retry, place 4, payout 675000, ending balance 15675000
+fx 119 Touch 0.390
+fx 119 Rise 0.520
+fx 130 Chime 0.358
+still 135 Cancelled-ready
+fx 135 Rise 0.520
+fx 147 Touch 0.390
+fx 150 Touch 0.390
+fx 152 Touch 0.390
+still 158 Abandoned-ready
+Explicit exit, return 3000000, transferred 0
+fx 158 Touch 0.390
+fx 158 Rise 0.520
+still 162 Home-resume
+still 166 Home-receipt
+Layout check on 14 images. No horizontal, vertical or text metric flags in visible Menu controls.
+PASS

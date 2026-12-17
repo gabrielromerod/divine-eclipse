@@ -1,3 +1,4 @@
+using static DivineEclipse.Arena.Words;
 using System;
 using System.Collections.Generic;
 using DivineEclipse.Menu;
@@ -29,7 +30,7 @@ namespace DivineEclipse.Match
             money = Ui.Body("");
             money.style.fontSize = 14;
             root.Add(money);
-            var title = Ui.Words("Tienda de armadura", 13, Ui.Gold);
+            var title = Ui.Words(T("forge.shop"), 13, Ui.Gold);
             title.style.marginTop = 4;
             root.Add(title);
             shopNote = Ui.Quiet("");
@@ -37,7 +38,7 @@ namespace DivineEclipse.Match
             root.Add(shopNote);
             foreach (var item in shop ?? new ShopRow[0])
             {
-                var button = Ui.Action($"{item.name}  +{Usdc.Show(item.price)}", false);
+                var button = Ui.Action(T("common.pair",T(Has("plate."+item.id)?"plate."+item.id:"plate.fallback"),Usdc.Show(item.price)), false);
                 button.style.height = 26; button.style.fontSize = 12;
                 long price = item.price;
                 button.clicked += () => buy(price);
@@ -64,7 +65,7 @@ namespace DivineEclipse.Match
         public void Money(long earnings, long armor, long[] pieces)
         {
             earned = earnings;
-            money.text = $"Ganado: {Usdc.Show(earnings)}\nArmadura: {Usdc.Show(armor)}";
+            money.text = T("bridge.balance",Usdc.Show(earnings),Usdc.Show(armor));
             Refresh();
         }
 
@@ -78,8 +79,7 @@ namespace DivineEclipse.Match
         // A button works only in a shop and only for what the player has already earned (loot, altars, contracts).
         void Refresh()
         {
-            shopNote.text = !here ? "Ve a una aldea (rosa) o a un santuario (verde)."
-                : "Estás en una tienda. Solo puedes gastar lo que ya ganaste (botín, altares, contratos).";
+            shopNote.text = T(here?"forge.instant":"bridge.away");
             foreach (var item in items) item.Key.SetEnabled(here && earned >= item.Value);
         }
 
@@ -96,9 +96,9 @@ namespace DivineEclipse.Match
             lost = Ui.Card();
             lost.style.position = Position.Absolute;
             lost.style.top = 120; lost.style.left = Length.Percent(50); lost.style.translate = new Translate(Length.Percent(-50), 0);
-            lost.Add(Ui.Title("Se perdió la conexión"));
-            lost.Add(Ui.Body("El servidor dejó de responder. La partida no se puede continuar desde aquí."));
-            var back = Ui.Action("Volver al menú");
+            lost.Add(Ui.Title(T("screen.Offline")));
+            lost.Add(Ui.Body(T("bridge.lost")));
+            var back = Ui.Action(T("bridge.return"));
             back.clicked += () => leave();
             lost.Add(back);
             root.parent.Add(lost);
@@ -110,9 +110,9 @@ namespace DivineEclipse.Match
             ending.style.position = Position.Absolute; ending.style.alignSelf = Align.Center;
             ending.style.top = 120; ending.style.left = Length.Percent(50); ending.style.translate = new Translate(Length.Percent(-50), 0);
             int place = Array.IndexOf(standings, wallet) + 1;
-            ending.Add(Ui.Title(place == 1 ? "¡Victoria!" : "Fin de la partida"));
-            ending.Add(Ui.Body($"Tu puesto: {place} de {standings.Length}\nCobraste: {Usdc.Show(payout)}"));
-            var back = Ui.Action("Volver al menú");
+            ending.Add(Ui.Title(T(place==1?"ending.ascend":"ending.return")));
+            ending.Add(Ui.Body(T("bridge.done",T("ending.rank",place,standings.Length),Usdc.Show(payout))));
+            var back = Ui.Action(T("bridge.return"));
             back.clicked += () => leave();
             ending.Add(back);
             root.parent.Add(ending);

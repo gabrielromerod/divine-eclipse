@@ -6,7 +6,8 @@ using UnityEngine.Networking;
 namespace DivineEclipse.Net
 {
     /// <summary>The HTTP connection to the server. Every call returns the parsed reply or throws <see cref="ApiException"/>.</summary>
-    public static class Api
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public static partial class Api
     {
         public static string Token;
 
@@ -41,7 +42,12 @@ namespace DivineEclipse.Net
                 request.downloadHandler = new DownloadHandlerBuffer();
                 request.timeout = 15;
                 if (!string.IsNullOrEmpty(Token)) request.SetRequestHeader("Authorization", "Bearer " + Token);
-                await request.SendWebRequest();
+                try { await request.SendWebRequest(); }
+                catch (Exception) when (request.result != UnityWebRequest.Result.Success && request.isDone)
+                {
+                    // Newer Unity awaiters can throw on HTTP errors. Retain the
+                    // error body so protocol codes remain visible to the adapter.
+                }
                 string body = request.downloadHandler.text;
                 if (request.result == UnityWebRequest.Result.ConnectionError)
                     throw new ApiException("NO_CONNECTION", request.error);

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2314152b' stroke='%23ffd184' stroke-width='3'/%3E%3C/svg%3E">
+<title>Divine Eclipse · Player journey</title>
+<style>
+@font-face {font-family:Display;src:url("../../../client/Divine%20Eclipse/Assets/Journey/Fonts/Cinzel.ttf")}
+@font-face {font-family:Body;src:url("../../../client/Divine%20Eclipse/Assets/Journey/Fonts/Lato-Regular.ttf")}
+@font-face {font-family:Body;font-weight:700;src:url("../../../client/Divine%20Eclipse/Assets/Journey/Fonts/Lato-Bold.ttf")}
+:root {color-scheme:dark;background:#090b1b;color:#f9f2e6;--gold:#ffda97;--muted:#c1c8df;--line:#39394c;--bg:#14152b;--mint:#8ce3c5;font:16px/1.45 Body,system-ui,sans-serif}
+* {box-sizing:border-box}
+body,figure,h1,h2,p {margin:0}
+main,footer,header>div {width:min(1580px,94vw);margin:auto}
+header {position:relative;overflow:hidden;isolation:isolate;background:url("../../../client/Divine%20Eclipse/Assets/Journey/Graphics/Firmament.png") no-repeat center/cover;border-bottom:1px solid var(--line)}
+header:before {content:"";position:absolute;top:18%;right:14%;height:80%;aspect-ratio:1;border-radius:50%;border:2px solid #ffe1ad;background:#130e25;box-shadow:0 0 9px #ffea9d,0 4px 45px 10px #ff9146,0 0 105px 20px #ec444155;z-index:-2}
+header:after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0a0a1b 0%,#0a0a1b33 36%,transparent 75%),linear-gradient(90deg,#090b1c 0%,rgba(9,11,28,.88) 40%,rgba(9,11,28,.07) 82%),url("../../../client/Divine%20Eclipse/Assets/Journey/Graphics/Invocation_Amaterasu.png") no-repeat right 16% top -15px / auto 175%,url("../../../client/Divine%20Eclipse/Assets/Journey/Graphics/Invocation_Inti.png") no-repeat right 1% top -10px / auto 164%}
+@media(max-width:1000px) {header>div {background:linear-gradient(90deg,#090b1c 0%,rgba(9,11,28,.90) 40%,rgba(9,11,28,.35));box-shadow:0 0 15px 18px #090b1c88}}
+header>div {padding:3.7rem 0 3.2rem}
+small,.kicker {font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1,h2 {font-family:Display,Georgia,serif;font-weight:500}
+h1 {font-size:clamp(2.3rem,5vw,4.2rem);margin:.35rem 0}
+h2 {font-size:1.36rem}
+p {color:var(--muted);max-width:68ch}
+a {color:var(--gold);text-underline-offset:4px}
+nav {display:flex;gap:.8rem 1.4rem;flex-wrap:wrap;margin-top:1.5rem}
+main {padding:1.75rem 0 4rem}
+.filters {display:flex;flex-wrap:wrap;align-items:end;gap:.8rem;margin-bottom:1.2rem}
+.filters>label {flex:1 1 150px}
+.filters>label:first-child {flex:2 1 250px}
+input,select,button {color:inherit;font:inherit;background:var(--bg);border-radius:5px;border:1px solid #595668;min-height:44px;padding:.55rem .85rem}
+input,select {width:100%;margin-top:.22rem}
+select,button {cursor:pointer}
+button:hover,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+#clear {color:var(--gold)}
+.stats {display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--muted);margin:1.25rem 0}
+#count {color:var(--mint);font-variant-numeric:tabular-nums}
+#info {font-size:.96rem;max-width:96ch}
+.grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(355px,100%),1fr));gap:1.1rem}
+.tile {padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;border-color:var(--line);background:var(--bg)}
+.tile img {width:100%;object-fit:contain;background:#080914}
+.tile footer {width:100%;padding:1rem;display:grid;gap:.35rem}
+.cap {display:flex;align-items:center;justify-content:space-between;gap:.9rem;font-size:.85rem;color:var(--muted)}
+.cap b {color:var(--gold)}
+.cap .bad {color:#ff9996}
+.cap .good {color:var(--mint)}
+.name {font-size:1.15rem;font-weight:700}
+.tag {color:var(--muted);font-size:.86rem}
+footer.page {color:var(--muted);padding:1rem 0 3rem;border-top:1px solid var(--line)}
+dialog {width:min(97vw,1620px);max-width:98vw;max-height:97vh;border:1px solid #b39872;background:#0d0e21;color:inherit;border-radius:8px;padding:1rem}
+dialog::backdrop {background:#040415e8}
+.tools {display:flex;align-items:center;gap:.6rem;position:sticky;top:-1rem;background:#0d0e21;padding:.6rem 0;z-index:2;flex-wrap:wrap}
+.tools h2 {margin-right:auto}
+#shots {display:grid;grid-template-columns:1fr;gap:1.5rem;margin:.6rem auto}
+#shots.compare {grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr))}
+#shots img {display:block;max-width:100%;width:auto;max-height:74vh;margin:auto}
+figcaption {overflow-wrap:anywhere;text-align:center;padding:.45rem;color:var(--muted)}
+#close {background:#8c213c}
+.empty {padding:3rem 0;color:var(--muted)}
+@media(max-width:780px) {header {background-position:50% 15%}header>div {padding:2.25rem 0} .tools h2 {width:100%;font-size:1.05rem}.stats {align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}main{padding-top:1rem}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="kicker">Divine Eclipse &nbsp; / &nbsp; Unity · QA</div>
+<h1>Player journey</h1>
+<p>Follow a player from the opening film to the settlement receipt. Compare the same screen on three simulated displays. All amounts use Devnet test USDC with no real value.</p>
+<nav aria-label="Evidence">
+<a href="tutorial.mp4">Narrated tutorial</a>
+<a href="../../renders/cinematic/intro.mp4">Opening film</a>
+<a href="../../renders/cinematic/contact-sheet.jpg">Shot review</a>
+<a href="live-api.txt">Live API test</a>
+<a href="gallery.json">Capture counts</a>
+<a href="../../../docs/17-client-states-and-screens.md">Technical guide</a>
+</nav>
+</div></header>
+<main>
+<div class="filters">
+<label>Search all views<input type="search" id="query" placeholder="Try altar, stake or reconnect" autocomplete="off"></label>
+<label>Collection<select id="group"></select></label>
+<label>State<select id="state"><option>All states</option><option>Success</option><option>Loading</option><option>Empty</option><option>Error</option></select></label>
+<label>Screen size<select id="device"><option value="desktop">Desktop 16∶9</option><option value="phone">Phone 19.5∶9</option><option value="tablet">Tablet 4∶3</option></select></label>
+<button id="clear">Reset</button>
+</div>
+<p id="info"></p>
+<div class="stats"><strong id="count" aria-live="polite"></strong><span>Open an image to compare layouts or use the arrow keys to browse.</span></div>
+<div class="grid" id="grid"></div>
+<dialog id="detail" aria-labelledby="caption">
+<div class="tools">
+<h2 id="caption"></h2>
+<button id="previous" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button>
+<button id="compare" aria-pressed="false">Compare all</button>
+<button id="close">Close</button>
+</div>
+<div id="shots"></div>
+</dialog>
+</main>
+<footer class="page">Captured in Unity Play Mode on Apple Silicon. Screen dimensions describe render targets. They do not measure device performance.</footer>
+<script>
+const rows=/* CAPTURE_ROWS */;
+
+const codexStart=/* CODEX_START */;
+const element=id=>document.getElementById(id);
+const create=(tag,parent,text,style)=>{
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(style) el.className=style;
+  parent.append(el);
+  return el;
+};
+const group=element("group"),state=element("state"),device=element("device"),query=element("query");
+const detail=element("detail"),grid=element("grid"),shots=element("shots");
+const explanations={
+  Screens:"Each page has four states. The test pauses the real screen in each loading, empty and error state. For startup and interruptions, success shows the screen reached on retry.",
+  Interactions:"Forms, settings, combat panels and recovery in Unity. Captures include temporary wallets, induced errors and mock receipts.",
+  Training:"The 37-step course in order, including action frames. Watch the narrated run for pacing and subtitles.",
+  Codex:"Illustrations and rules from How to Play. Planned mechanics have a separate preview label.",
+  Demos:"Scripted chapters use a separate account. Some deliberately preview rules beyond today’s server.",
+  Scenarios:"Forced cases use disposable wallets. The player’s normal account is isolated from these checks.",
+  "One account":"The complete run uses a new wallet and the real tutorial gate. The match clock advances between actions.",
+  "Sun Trial":"The existing standalone training scene. The runner checks delivery, pause, timeout, retry and preservation of the personal best.",
+  "Safe areas":"The test adds margins to the panel to simulate a cutout and bottom gesture area."
+};
+const devices={desktop:"Desktop · 1280 × 720",phone:"Phone · 1560 × 720",tablet:"Tablet · 960 × 720"};
+for(const g of ["All",...Object.keys(explanations)])if(g==="All"||rows.some(r=>r[1]===g))create("option",group,g);
+let list=[],active=0,compare=false;
+function filter(){
+  const part=query.value.trim().toLowerCase();
+  const src=group.value==="Codex"?[["Codex-ready","Codex",codexStart,"Illustration","Play Mode"],...rows]:rows;
+  list=src.filter(row=>(group.value==="All"||group.value===row[1]) &&
+    (state.selectedIndex===0||state.value===row[3])&&row.join(" ").toLowerCase().includes(part));
+  element("info").textContent=explanations[group.value]||"Choose a collection, or search all views by page, chapter or state. Held states use the real UI with injected loading, empty or failure conditions.";
+  element("count").textContent=list.length+" of "+rows.length+" views  ·  "+rows.length*3+" captures";
+  grid.replaceChildren();
+  list.forEach(([key,category,name,kind,source],i)=>{
+    const item=create("button",grid,null,"tile");
+    const thumb=create("img",item);
+    thumb.alt="";thumb.loading="lazy";thumb.decoding="async";
+    thumb.style.aspectRatio=device.value==="phone"?"13 / 6":device.value==="tablet"?"4 / 3":"16 / 9";
+    thumb.src=device.value+"/"+key+".jpg";
+    const info=create("footer",item);
+    const cap=create("span",info,null,"cap");
+    create("span",cap,category+"   /   "+source);
+    create("b",cap,kind,kind==="Error"?"bad":kind==="Success"?"good":"");
+    create("span",info,name,"name");
+    item.onclick=()=>{active=i;paint();detail.showModal()};
+  });
+  if(!list.length)create("p",grid,"No captures match. Clear the filters or choose another collection.","empty");
+}
+function paint(){
+  const [key,category,name,kind]=list[active];
+  element("caption").textContent=name+"  ·  "+kind;
+  shots.replaceChildren();
+  shots.classList.toggle("compare",compare);
+  for(const d of compare?[device.value,...Object.keys(devices).filter(v=>v!==device.value)]:[device.value]){
+    const fig=create("figure",shots);
+    const a=create("a",fig),img=create("img",a);
+    a.href=d+"/"+key+".jpg";a.target="_blank";a.rel="noopener";
+    img.src=a.href;img.alt=name+" "+kind+" · "+devices[d];
+    create("figcaption",fig,devices[d]+"  /  "+key+".jpg");
+  }
+  detail.scrollTop=0;
+}
+function advance(i){active=(list.length+active+i)%list.length;paint()}
+element("previous").onclick=()=>advance(-1);
+element("next").onclick=()=>advance(1);
+element("close").onclick=()=>detail.close();
+element("compare").onclick=event=>{
+  compare=!compare;event.currentTarget.setAttribute("aria-pressed",compare);
+  event.currentTarget.textContent=compare?"Single image":"Compare all";
+  paint();
+};
+detail.onkeydown=event=>{
+  if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+    event.preventDefault();advance(event.key==="ArrowLeft"?-1:1);
+  }
+};
+group.onchange=()=>{state.selectedIndex=0;filter()};
+query.oninput=()=>{group.value="All";state.selectedIndex=0;filter()};
+device.onchange=filter;
+state.onchange=()=>{if(state.selectedIndex!==0)group.value="Screens";filter()};
+element("clear").onclick=()=>{query.value="";group.value="All";state.selectedIndex=0;filter()};
+group.value="Screens";state.value="Success";filter();
+</script>
+</body>
+</html>

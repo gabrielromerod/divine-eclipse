@@ -1,0 +1,129 @@
+{
+  "rulesVersion": "2026-12-16",
+  "ticket": 2000000,
+  "maxEntryStake": 15000000,
+  "maxArmor": 20000000,
+  "faucet": 20000000,
+  "drop": 100000,
+  "cache": 500000,
+  "roomSize": 4,
+  "fundingSeconds": 60,
+  "preparationSeconds": 120,
+  "combatEndSeconds": 900,
+  "suddenDeathSeconds": 60,
+  "botFillSeconds": 20,
+  "reconnectSeconds": 60,
+  "warningSeconds": 5,
+  "relicAt": 720,
+  "captureSeconds": 20,
+  "altarSeconds": 5,
+  "tickCap": 8,
+  "negotiationSeconds": 30,
+  "forgeSeconds": 0,
+  "queueTimeout": 90,
+  "issueSeconds": 90,
+  "lifetimeSeconds": 180,
+  "baseDurability": 100,
+  "maxGain": 200,
+  "midpoint": 6000000,
+  "countries": [
+    "PE",
+    "AR",
+    "BO",
+    "BR",
+    "CL",
+    "CO",
+    "CR",
+    "CU",
+    "EC",
+    "SV",
+    "ES",
+    "US",
+    "GT",
+    "HN",
+    "MX",
+    "NI",
+    "PA",
+    "PY",
+    "DO",
+    "UY",
+    "VE",
+    "OT"
+  ],
+  "shop": [
+    {
+      "id": "plate-s",
+      "price": 250000
+    },
+    {
+      "id": "plate-m",
+      "price": 500000
+    },
+    {
+      "id": "plate-l",
+      "price": 1000000
+    },
+    {
+      "id": "plate-xl",
+      "price": 2000000
+    }
+  ],
+  "contracts": [
+    {
+      "kind": "AltarOfFaith",
+      "reward": 400000,
+      "automatic": true
+    },
+    {
+      "kind": "LostRelic",
+      "reward": 600000,
+      "automatic": true
+    },
+    {
+      "kind": "DivineAlliance",
+      "reward": 800000,
+      "automatic": false
+    },
+    {
+      "kind": "Explorer",
+      "reward": 200000,
+      "automatic": false
+    },
+    {
+      "kind": "Guardian",
+      "reward": 300000,
+      "automatic": false
+    },
+    {
+      "kind": "ChampionHunt",
+      "reward": 500000,
+      "automatic": false
+    }
+  ],
+  "prizeWeights": [
+    70,
+    20,
+    10
+  ],
+  "armorWeights": [
+    70,
+    20,
+    10
+  ],
+  "potWeights": [
+    50,
+    10,
+    30,
+    10
+  ],
+  "prizes": [
+    1680000,
+    480000,
+    240000
+  ],
+  "waveSize": 2,
+  "lootWaves": 4,
+  "waveSeconds": 60,
+  "designForgeSeconds": 4,
+  "designAltarSeconds": 15
+}

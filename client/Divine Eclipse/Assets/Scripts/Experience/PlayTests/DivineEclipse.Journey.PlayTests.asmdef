@@ -1,0 +1,18 @@
+{
+  "name": "DivineEclipse.Journey.PlayTests",
+  "references": [
+    "DivineEclipse.Experience",
+    "DivineEclipse.Arena",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "Unity.UI.TestFramework.Runtime"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "autoReferenced": false
+}

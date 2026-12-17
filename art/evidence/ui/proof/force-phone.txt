@@ -1,0 +1,80 @@
+Starting
+initialized 1560x720 at 10
+fx 0 Rise 0.520
+still 4 Developer-controls
+fx 4 Touch 0.390
+still 10 Scenario-Unreachable
+Unreachable Offline Error NO_CONNECTION
+fx 14 Touch 0.390
+still 20 Scenario-UpdateRequired
+UpdateRequired Update Error UPDATE_REQUIRED
+fx 24 Touch 0.390
+still 30 Scenario-Maintenance
+Maintenance Maintenance Error MAINTENANCE
+fx 34 Touch 0.390
+still 40 Scenario-BadSignature
+BadSignature SignIn Error BAD_SIGNATURE
+fx 44 Touch 0.390
+still 50 Scenario-ExpiredChallenge
+ExpiredChallenge SignIn Error CHALLENGE_EXPIRED
+fx 54 Touch 0.390
+fx 54 Rise 0.520
+still 60 Scenario-FaucetFailure
+FaucetFailure Wallet Error FAUCET_FAILED
+fx 64 Touch 0.390
+fx 64 Rise 0.520
+still 70 Scenario-NeedsSol
+NeedsSol Wallet Ready
+fx 74 Touch 0.390
+fx 74 Rise 0.520
+still 80 Scenario-QueueTimeout
+QueueTimeout Queue Error QUEUE_TIMEOUT
+fx 84 Touch 0.390
+fx 84 Rise 0.520
+still 90 Scenario-ChampionTaken
+ChampionTaken Draft Error CHAMPION_TAKEN
+fx 94 Touch 0.390
+fx 94 Rise 0.520
+still 100 Scenario-PaymentRejected
+PaymentRejected Payment Error PAYMENT_REJECTED
+fx 104 Touch 0.390
+fx 104 Rise 0.520
+still 110 Scenario-PaymentExpired
+PaymentExpired Cancelled Ready
+fx 114 Touch 0.390
+fx 114 Rise 0.520
+still 144 Scenario-Disconnect
+Disconnect Reconnecting Ready
+fx 148 Touch 0.390
+fx 148 Rise 0.520
+still 211 Scenario-Reconnected
+Reconnected Match Ready
+fx 215 Touch 0.390
+fx 215 Rise 0.520
+still 386 Scenario-ResumeExpired
+ResumeExpired Abandoned Ready
+fx 390 Touch 0.390
+fx 390 Rise 0.520
+still 420 Scenario-Abandonment
+Abandonment Abandoned Ready
+fx 424 Touch 0.390
+fx 424 Rise 0.520
+still 430 Scenario-Cancelled
+Cancelled Cancelled Ready
+fx 434 Touch 0.390
+fx 434 Rise 0.520
+still 464 Scenario-Duplicate
+Duplicate Match Ready
+fx 468 Chime 0.358
+fx 468 Touch 0.390
+fx 468 Rise 0.520
+fx 468 Rise 0.520
+still 474 Scenario-SettlementDelayed
+SettlementDelayed Settlement Error NOT_SETTLED
+fx 478 Touch 0.390
+fx 478 Rise 0.520
+fx 478 Rise 0.520
+still 484 Scenario-SettlementFailed
+SettlementFailed Settlement Error SETTLEMENT_FAILED
+Layout check on 20 images. No horizontal, vertical or text metric flags in visible Menu controls.
+PASS

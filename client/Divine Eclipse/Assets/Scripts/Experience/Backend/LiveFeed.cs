@@ -1,0 +1,153 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using DivineEclipse.Arena;
+using DivineEclipse.Net;
+using Newtonsoft.Json.Linq;
+using UnityEngine;
+
+namespace DivineEclipse.Experience
+{
+    public sealed partial class LiveBackend
+    {
+        MatchSocket socket;
+        float moveAt,attackAt;
+        long lastEvent;
+        GroundPoint lastMove;
+        void StartRoom(string id)
+        {
+            Detach();Current=new MatchModel{Id=id};lastEvent=0;
+        }
+        void ApplyRoom(MatchReply info)
+        {
+            if(info?.players==null||!info.players.Any(p=>p.wallet==User.wallet))
+                throw new InvalidOperationException("BAD_RESPONSE");
+            Current.Roster=info.players;Current.EndsAt=info.phaseEndsAt;
+            Current.Transition(Enum.Parse<Phase>(info.state),true);
+            if(Current.Playing&&info.players.Any(p=>p.wallet==User.wallet&&!p.alive))Current.Eliminated=true;
+        }
+        public async Task Resume(string id,int lastSeq)
+        {
+            Detach();
+            await Match(id);
+            if(Current.Terminal){await Result(id);return;}
+            if(Current.Phase==Phase.Funding||Current.Phase==Phase.Ending||Current.Phase==Phase.Settling)return;
+            Current.Snapshot=null;
+            var channel=socket=new MatchSocket();
+            try
+            {
+                await channel.Open(id,Api.Token,Math.Min(View(id).Seq,lastSeq));
+                if(channel!=socket)throw new OperationCanceledException();
+                Current.Disconnected=false;
+            }
+            catch(Exception) when(channel==socket)
+            {
+                Detach();Current.Disconnected=true;throw new ApiException("NO_CONNECTION",null);
+            }
+        }
+        public void Detach()
+        {
+            socket?.Dispose();socket=null;lastMove=default;attackAt=moveAt=0;
+        }
+        public void Step(float seconds)
+        {
+            if(socket==null)return;
+            try
+            {
+                while(socket!=null&&socket.TryRead(out string raw))Handle(raw);
+                if(socket?.Failure!=null&&!Current.Terminal)Lost("NO_CONNECTION");
+            }
+            catch(Exception e)
+            {
+#if UNITY_EDITOR || DEBUG
+                // Log the failing parser location only. Never log packets or credentials.
+                Debug.LogWarning("Match stream "+e.GetType().Name+" "+e.StackTrace);
+#endif
+                Lost(e.Message=="SEQUENCE_GAP"?e.Message:"BAD_RESPONSE");
+            }
+        }
+        void Lost(string why)
+        {
+            Detach();Current.Disconnected=true;
+            Error?.Invoke(why);Changed?.Invoke();
+        }
+        void Handle(string raw)
+        {
+            var message=JsonUtility.FromJson<Typed>(raw);
+            if(message.type=="Snapshot")
+            {
+                var frame=JsonUtility.FromJson<SnapshotMessage>(raw);
+                Current.Snapshot=frame;Current.World=frame.world;
+                if(frame.you!=null&&frame.you.armorLeft!=null)Current.Pieces=frame.you.armorLeft;
+                if(frame.events!=null)foreach(var item in frame.events)
+                    if(item.n>lastEvent){Current.Notice(item);lastEvent=item.n;}
+                var me=frame.you==null?null:frame.units?.FirstOrDefault(u=>u.id==frame.you.unit);
+                if(me!=null&&!me.alive&&!Current.Eliminated){Current.Eliminated=true;Changed?.Invoke();}
+                return;
+            }
+            var j=JObject.Parse(raw);
+            switch(message.type)
+            {
+                case "Welcome":
+                    ApplyRoom(JsonUtility.FromJson<MatchReply>(j["match"].ToString()));
+                    Current.Disconnected=false;goto case "BalanceChanged";
+                case "BalanceChanged":
+                    Current.Armor=(long)j["armor"];Current.Earnings=(long)j["earnings"];break;
+                case "LedgerEvent":AddEntry(Current.Id,j,true);break;
+                case "PhaseChanged":
+                    Current.Transition(Enum.Parse<Phase>((string)j["state"]),true);
+                    Current.EndsAt=(long)j["endsAt"];break;
+                case "MatchEnded":
+                    RecordResult(Current.Id,j["result"],Current.Roster);
+                    User.pendingResult=Current.Id;Detach();break;
+                case "Error":Error?.Invoke(message.code);return;
+                case "ForgeResult":Current.Notice(new EventRow{kind="Forge"+(string)j["status"]});break;
+                default:
+                    if(j["contract"] is JObject contract)
+                    {
+                        var item=JsonUtility.FromJson<Objective>(contract.ToString());
+                        item.proposal=Shares(contract["proposal"]);item.lockedSplit=Shares(contract["lockedSplit"]);
+                        var old=Current.Contracts.Find(c=>c.id==item.id);
+                        if(item.proposal.Count>0)item.proposalUntil=old?.proposalUntil>0?old.proposalUntil:Now+Rules.negotiationSeconds;
+                        Current.Contracts.Remove(old);Current.Contracts.Add(item);
+                    }
+                    else if(j["loot"]!=null||j["relic"]!=null)Current.Notice(new EventRow{kind=message.type});
+                    else return;
+                    break;
+            }
+            Changed?.Invoke();
+        }
+        static Dictionary<string,int> Shares(JToken o)=>o is JObject shares?
+            shares.Properties().ToDictionary(p=>p.Name,p=>(int)p.Value):new Dictionary<string,int>();
+        void Post(JObject packet)
+        {
+            if(socket==null||!socket.Connected||!Current.Playing||Current.Eliminated||Current.Abandoned)return;
+            socket.Send(packet.ToString(Newtonsoft.Json.Formatting.None));
+        }
+        public void Input(GroundPoint axis)
+        {
+            float now=Time.unscaledTime;
+            if((now<moveAt&&axis.Norm2>0)||(axis-lastMove).Norm2<.0004f)return;
+            moveAt=now+.066f;lastMove=axis;
+            Post(new JObject{["type"]="Input",["mx"]=axis.x,["mz"]=axis.z});
+        }
+        public void Attack(GroundPoint aim)
+        {
+            if(Time.unscaledTime<attackAt)return;
+            attackAt=Time.unscaledTime+.12f;
+            Post(new JObject{["type"]="Attack",["x"]=aim.x,["z"]=aim.z});
+        }
+        public void Ability(int slot,GroundPoint aim,bool assist)=>Post(new JObject{
+            ["type"]="Ability",["slot"]=slot,["x"]=aim.x,["z"]=aim.z,["assist"]=assist});
+        public void ContractAccept(string id)=>Post(new JObject{["type"]="ContractAccept",["contractId"]=id});
+        public void CoopPropose(string id,Dictionary<string,int> shares)
+        {
+            var rows=new JObject();foreach(var pair in shares)rows[pair.Key]=pair.Value;
+            Post(new JObject{["type"]="CoopPropose",["contractId"]=id,["shares"]=rows});
+        }
+        public void CoopRespond(string id,bool agree)=>Post(new JObject{["type"]="CoopRespond",["contractId"]=id,["agree"]=agree});
+        public void ForgeStart(string id,long amount)=>Post(new JObject{["type"]="ForgeStart",["purchaseId"]=id,["amount"]=amount});
+        public void ForgeCancel()=>Post(new JObject{["type"]="ForgeCancel"});
+    }
+}

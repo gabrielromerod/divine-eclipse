@@ -1,0 +1,3268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2314152b' stroke='%23ffd184' stroke-width='3'/%3E%3C/svg%3E">
+<title>Divine Eclipse · Player journey</title>
+<style>
+@font-face {font-family:Display;src:url("../../../client/Divine%20Eclipse/Assets/Journey/Fonts/Cinzel.ttf")}
+@font-face {font-family:Body;src:url("../../../client/Divine%20Eclipse/Assets/Journey/Fonts/Lato-Regular.ttf")}
+@font-face {font-family:Body;font-weight:700;src:url("../../../client/Divine%20Eclipse/Assets/Journey/Fonts/Lato-Bold.ttf")}
+:root {color-scheme:dark;background:#090b1b;color:#f9f2e6;--gold:#ffda97;--muted:#c1c8df;--line:#39394c;--bg:#14152b;--mint:#8ce3c5;font:16px/1.45 Body,system-ui,sans-serif}
+* {box-sizing:border-box}
+body,figure,h1,h2,p {margin:0}
+main,footer,header>div {width:min(1580px,94vw);margin:auto}
+header {position:relative;overflow:hidden;isolation:isolate;background:url("../../../client/Divine%20Eclipse/Assets/Journey/Graphics/Firmament.png") no-repeat center/cover;border-bottom:1px solid var(--line)}
+header:before {content:"";position:absolute;top:18%;right:14%;height:80%;aspect-ratio:1;border-radius:50%;border:2px solid #ffe1ad;background:#130e25;box-shadow:0 0 9px #ffea9d,0 4px 45px 10px #ff9146,0 0 105px 20px #ec444155;z-index:-2}
+header:after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0a0a1b 0%,#0a0a1b33 36%,transparent 75%),linear-gradient(90deg,#090b1c 0%,rgba(9,11,28,.88) 40%,rgba(9,11,28,.07) 82%),url("../../../client/Divine%20Eclipse/Assets/Journey/Graphics/Invocation_Amaterasu.png") no-repeat right 16% top -15px / auto 175%,url("../../../client/Divine%20Eclipse/Assets/Journey/Graphics/Invocation_Inti.png") no-repeat right 1% top -10px / auto 164%}
+@media(max-width:1000px) {header>div {background:linear-gradient(90deg,#090b1c 0%,rgba(9,11,28,.90) 40%,rgba(9,11,28,.35));box-shadow:0 0 15px 18px #090b1c88}}
+header>div {padding:3.7rem 0 3.2rem}
+small,.kicker {font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h1,h2 {font-family:Display,Georgia,serif;font-weight:500}
+h1 {font-size:clamp(2.3rem,5vw,4.2rem);margin:.35rem 0}
+h2 {font-size:1.36rem}
+p {color:var(--muted);max-width:68ch}
+a {color:var(--gold);text-underline-offset:4px}
+nav {display:flex;gap:.8rem 1.4rem;flex-wrap:wrap;margin-top:1.5rem}
+main {padding:1.75rem 0 4rem}
+.filters {display:flex;flex-wrap:wrap;align-items:end;gap:.8rem;margin-bottom:1.2rem}
+.filters>label {flex:1 1 150px}
+.filters>label:first-child {flex:2 1 250px}
+input,select,button {color:inherit;font:inherit;background:var(--bg);border-radius:5px;border:1px solid #595668;min-height:44px;padding:.55rem .85rem}
+input,select {width:100%;margin-top:.22rem}
+select,button {cursor:pointer}
+button:hover,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+#clear {color:var(--gold)}
+.stats {display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--muted);margin:1.25rem 0}
+#count {color:var(--mint);font-variant-numeric:tabular-nums}
+#info {font-size:.96rem;max-width:96ch}
+.grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(355px,100%),1fr));gap:1.1rem}
+.tile {padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;border-color:var(--line);background:var(--bg)}
+.tile img {width:100%;object-fit:contain;background:#080914}
+.tile footer {width:100%;padding:1rem;display:grid;gap:.35rem}
+.cap {display:flex;align-items:center;justify-content:space-between;gap:.9rem;font-size:.85rem;color:var(--muted)}
+.cap b {color:var(--gold)}
+.cap .bad {color:#ff9996}
+.cap .good {color:var(--mint)}
+.name {font-size:1.15rem;font-weight:700}
+.tag {color:var(--muted);font-size:.86rem}
+footer.page {color:var(--muted);padding:1rem 0 3rem;border-top:1px solid var(--line)}
+dialog {width:min(97vw,1620px);max-width:98vw;max-height:97vh;border:1px solid #b39872;background:#0d0e21;color:inherit;border-radius:8px;padding:1rem}
+dialog::backdrop {background:#040415e8}
+.tools {display:flex;align-items:center;gap:.6rem;position:sticky;top:-1rem;background:#0d0e21;padding:.6rem 0;z-index:2;flex-wrap:wrap}
+.tools h2 {margin-right:auto}
+#shots {display:grid;grid-template-columns:1fr;gap:1.5rem;margin:.6rem auto}
+#shots.compare {grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr))}
+#shots img {display:block;max-width:100%;width:auto;max-height:74vh;margin:auto}
+figcaption {overflow-wrap:anywhere;text-align:center;padding:.45rem;color:var(--muted)}
+#close {background:#8c213c}
+.empty {padding:3rem 0;color:var(--muted)}
+@media(max-width:780px) {header {background-position:50% 15%}header>div {padding:2.25rem 0} .tools h2 {width:100%;font-size:1.05rem}.stats {align-items:start;flex-direction:column}.grid{grid-template-columns:1fr}main{padding-top:1rem}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="kicker">Divine Eclipse &nbsp; / &nbsp; Unity · QA</div>
+<h1>Player journey</h1>
+<p>Follow a player from the opening film to the settlement receipt. Compare the same screen on three simulated displays. All amounts use Devnet test USDC with no real value.</p>
+<nav aria-label="Evidence">
+<a href="tutorial.mp4">Narrated tutorial</a>
+<a href="../../renders/cinematic/intro.mp4">Opening film</a>
+<a href="../../renders/cinematic/contact-sheet.jpg">Shot review</a>
+<a href="live-api.txt">Live API test</a>
+<a href="gallery.json">Capture counts</a>
+<a href="../../../docs/17-client-states-and-screens.md">Technical guide</a>
+</nav>
+</div></header>
+<main>
+<div class="filters">
+<label>Search all views<input type="search" id="query" placeholder="Try altar, stake or reconnect" autocomplete="off"></label>
+<label>Collection<select id="group"></select></label>
+<label>State<select id="state"><option>All states</option><option>Success</option><option>Loading</option><option>Empty</option><option>Error</option></select></label>
+<label>Screen size<select id="device"><option value="desktop">Desktop 16∶9</option><option value="phone">Phone 19.5∶9</option><option value="tablet">Tablet 4∶3</option></select></label>
+<button id="clear">Reset</button>
+</div>
+<p id="info"></p>
+<div class="stats"><strong id="count" aria-live="polite"></strong><span>Open an image to compare layouts or use the arrow keys to browse.</span></div>
+<div class="grid" id="grid"></div>
+<dialog id="detail" aria-labelledby="caption">
+<div class="tools">
+<h2 id="caption"></h2>
+<button id="previous" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button>
+<button id="compare" aria-pressed="false">Compare all</button>
+<button id="close">Close</button>
+</div>
+<div id="shots"></div>
+</dialog>
+</main>
+<footer class="page">Captured in Unity Play Mode on Apple Silicon. Screen dimensions describe render targets. They do not measure device performance.</footer>
+<script>
+const rows=[
+[
+"Boot-recovered",
+"Screens",
+"Boot",
+"Success",
+"Retry → title"
+],
+[
+"Boot-loading",
+"Screens",
+"Boot",
+"Loading",
+"Held state"
+],
+[
+"Boot-empty",
+"Screens",
+"Boot",
+"Empty",
+"Held state"
+],
+[
+"Boot-error",
+"Screens",
+"Boot",
+"Error",
+"Held state"
+],
+[
+"Intro-ready",
+"Screens",
+"Intro",
+"Success",
+"Play Mode"
+],
+[
+"Intro-loading",
+"Screens",
+"Intro",
+"Loading",
+"Held state"
+],
+[
+"Intro-empty",
+"Screens",
+"Intro",
+"Empty",
+"Held state"
+],
+[
+"Intro-error",
+"Screens",
+"Intro",
+"Error",
+"Held state"
+],
+[
+"Title-ready",
+"Screens",
+"Title",
+"Success",
+"Play Mode"
+],
+[
+"Title-loading",
+"Screens",
+"Title",
+"Loading",
+"Held state"
+],
+[
+"Title-empty",
+"Screens",
+"Title",
+"Empty",
+"Held state"
+],
+[
+"Title-error",
+"Screens",
+"Title",
+"Error",
+"Held state"
+],
+[
+"Notice-ready",
+"Screens",
+"Notice",
+"Success",
+"Play Mode"
+],
+[
+"Notice-loading",
+"Screens",
+"Notice",
+"Loading",
+"Held state"
+],
+[
+"Notice-empty",
+"Screens",
+"Notice",
+"Empty",
+"Held state"
+],
+[
+"Notice-error",
+"Screens",
+"Notice",
+"Error",
+"Held state"
+],
+[
+"SignIn-ready",
+"Screens",
+"Sign In",
+"Success",
+"Play Mode"
+],
+[
+"SignIn-loading",
+"Screens",
+"Sign In",
+"Loading",
+"Held state"
+],
+[
+"SignIn-empty",
+"Screens",
+"Sign In",
+"Empty",
+"Held state"
+],
+[
+"SignIn-error",
+"Screens",
+"Sign In",
+"Error",
+"Held state"
+],
+[
+"Setup-ready",
+"Screens",
+"Setup",
+"Success",
+"Play Mode"
+],
+[
+"Setup-loading",
+"Screens",
+"Setup",
+"Loading",
+"Held state"
+],
+[
+"Setup-empty",
+"Screens",
+"Setup",
+"Empty",
+"Held state"
+],
+[
+"Setup-error",
+"Screens",
+"Setup",
+"Error",
+"Held state"
+],
+[
+"Tutorial-ready",
+"Screens",
+"Tutorial",
+"Success",
+"Play Mode"
+],
+[
+"Tutorial-loading",
+"Screens",
+"Tutorial",
+"Loading",
+"Held state"
+],
+[
+"Tutorial-empty",
+"Screens",
+"Tutorial",
+"Empty",
+"Held state"
+],
+[
+"Tutorial-error",
+"Screens",
+"Tutorial",
+"Error",
+"Held state"
+],
+[
+"Home-ready",
+"Screens",
+"Home",
+"Success",
+"Play Mode"
+],
+[
+"Home-loading",
+"Screens",
+"Home",
+"Loading",
+"Held state"
+],
+[
+"Home-empty",
+"Screens",
+"Home",
+"Empty",
+"Held state"
+],
+[
+"Home-error",
+"Screens",
+"Home",
+"Error",
+"Held state"
+],
+[
+"Wallet-ready",
+"Screens",
+"Wallet",
+"Success",
+"Play Mode"
+],
+[
+"Wallet-loading",
+"Screens",
+"Wallet",
+"Loading",
+"Held state"
+],
+[
+"Wallet-empty",
+"Screens",
+"Wallet",
+"Empty",
+"Held state"
+],
+[
+"Wallet-error",
+"Screens",
+"Wallet",
+"Error",
+"Held state"
+],
+[
+"Stake-ready",
+"Screens",
+"Stake",
+"Success",
+"Play Mode"
+],
+[
+"Stake-loading",
+"Screens",
+"Stake",
+"Loading",
+"Held state"
+],
+[
+"Stake-empty",
+"Screens",
+"Stake",
+"Empty",
+"Held state"
+],
+[
+"Stake-error",
+"Screens",
+"Stake",
+"Error",
+"Held state"
+],
+[
+"Queue-ready",
+"Screens",
+"Queue",
+"Success",
+"Play Mode"
+],
+[
+"Queue-loading",
+"Screens",
+"Queue",
+"Loading",
+"Held state"
+],
+[
+"Queue-empty",
+"Screens",
+"Queue",
+"Empty",
+"Held state"
+],
+[
+"Queue-error",
+"Screens",
+"Queue",
+"Error",
+"Held state"
+],
+[
+"Draft-ready",
+"Screens",
+"Draft",
+"Success",
+"Play Mode"
+],
+[
+"Draft-loading",
+"Screens",
+"Draft",
+"Loading",
+"Held state"
+],
+[
+"Draft-empty",
+"Screens",
+"Draft",
+"Empty",
+"Held state"
+],
+[
+"Draft-error",
+"Screens",
+"Draft",
+"Error",
+"Held state"
+],
+[
+"Payment-ready",
+"Screens",
+"Payment",
+"Success",
+"Play Mode"
+],
+[
+"Payment-loading",
+"Screens",
+"Payment",
+"Loading",
+"Held state"
+],
+[
+"Payment-empty",
+"Screens",
+"Payment",
+"Empty",
+"Held state"
+],
+[
+"Payment-error",
+"Screens",
+"Payment",
+"Error",
+"Held state"
+],
+[
+"Loading-ready",
+"Screens",
+"Loading",
+"Success",
+"Play Mode"
+],
+[
+"Loading-loading",
+"Screens",
+"Loading",
+"Loading",
+"Held state"
+],
+[
+"Loading-empty",
+"Screens",
+"Loading",
+"Empty",
+"Held state"
+],
+[
+"Loading-error",
+"Screens",
+"Loading",
+"Error",
+"Held state"
+],
+[
+"Match-ready",
+"Screens",
+"Match",
+"Success",
+"Play Mode"
+],
+[
+"Match-loading",
+"Screens",
+"Match",
+"Loading",
+"Held state"
+],
+[
+"Match-empty",
+"Screens",
+"Match",
+"Empty",
+"Held state"
+],
+[
+"Match-error",
+"Screens",
+"Match",
+"Error",
+"Held state"
+],
+[
+"Reconnecting-ready",
+"Screens",
+"Reconnecting",
+"Success",
+"Play Mode"
+],
+[
+"Reconnecting-loading",
+"Screens",
+"Reconnecting",
+"Loading",
+"Held state"
+],
+[
+"Reconnecting-empty",
+"Screens",
+"Reconnecting",
+"Empty",
+"Held state"
+],
+[
+"Reconnecting-error",
+"Screens",
+"Reconnecting",
+"Error",
+"Held state"
+],
+[
+"Abandoned-ready",
+"Screens",
+"Abandoned",
+"Success",
+"Play Mode"
+],
+[
+"Abandoned-loading",
+"Screens",
+"Abandoned",
+"Loading",
+"Held state"
+],
+[
+"Abandoned-empty",
+"Screens",
+"Abandoned",
+"Empty",
+"Held state"
+],
+[
+"Abandoned-error",
+"Screens",
+"Abandoned",
+"Error",
+"Held state"
+],
+[
+"Eliminated-ready",
+"Screens",
+"Eliminated",
+"Success",
+"Play Mode"
+],
+[
+"Eliminated-loading",
+"Screens",
+"Eliminated",
+"Loading",
+"Held state"
+],
+[
+"Eliminated-empty",
+"Screens",
+"Eliminated",
+"Empty",
+"Held state"
+],
+[
+"Eliminated-error",
+"Screens",
+"Eliminated",
+"Error",
+"Held state"
+],
+[
+"SuddenDeath-ready",
+"Screens",
+"Sudden Death",
+"Success",
+"Play Mode"
+],
+[
+"SuddenDeath-loading",
+"Screens",
+"Sudden Death",
+"Loading",
+"Held state"
+],
+[
+"SuddenDeath-empty",
+"Screens",
+"Sudden Death",
+"Empty",
+"Held state"
+],
+[
+"SuddenDeath-error",
+"Screens",
+"Sudden Death",
+"Error",
+"Held state"
+],
+[
+"Victory-ready",
+"Screens",
+"Victory",
+"Success",
+"Play Mode"
+],
+[
+"Victory-loading",
+"Screens",
+"Victory",
+"Loading",
+"Held state"
+],
+[
+"Victory-empty",
+"Screens",
+"Victory",
+"Empty",
+"Held state"
+],
+[
+"Victory-error",
+"Screens",
+"Victory",
+"Error",
+"Held state"
+],
+[
+"Defeat-ready",
+"Screens",
+"Defeat",
+"Success",
+"Play Mode"
+],
+[
+"Defeat-loading",
+"Screens",
+"Defeat",
+"Loading",
+"Held state"
+],
+[
+"Defeat-empty",
+"Screens",
+"Defeat",
+"Empty",
+"Held state"
+],
+[
+"Defeat-error",
+"Screens",
+"Defeat",
+"Error",
+"Held state"
+],
+[
+"Results-ready",
+"Screens",
+"Results",
+"Success",
+"Play Mode"
+],
+[
+"Results-loading",
+"Screens",
+"Results",
+"Loading",
+"Held state"
+],
+[
+"Results-empty",
+"Screens",
+"Results",
+"Empty",
+"Held state"
+],
+[
+"Results-error",
+"Screens",
+"Results",
+"Error",
+"Held state"
+],
+[
+"Settlement-ready",
+"Screens",
+"Settlement",
+"Success",
+"Play Mode"
+],
+[
+"Settlement-loading",
+"Screens",
+"Settlement",
+"Loading",
+"Held state"
+],
+[
+"Settlement-empty",
+"Screens",
+"Settlement",
+"Empty",
+"Held state"
+],
+[
+"Settlement-error",
+"Screens",
+"Settlement",
+"Error",
+"Held state"
+],
+[
+"Cancelled-ready",
+"Screens",
+"Cancelled",
+"Success",
+"Play Mode"
+],
+[
+"Cancelled-loading",
+"Screens",
+"Cancelled",
+"Loading",
+"Held state"
+],
+[
+"Cancelled-empty",
+"Screens",
+"Cancelled",
+"Empty",
+"Held state"
+],
+[
+"Cancelled-error",
+"Screens",
+"Cancelled",
+"Error",
+"Held state"
+],
+[
+"History-ready",
+"Screens",
+"History",
+"Success",
+"Play Mode"
+],
+[
+"History-loading",
+"Screens",
+"History",
+"Loading",
+"Held state"
+],
+[
+"History-empty",
+"Screens",
+"History",
+"Empty",
+"Held state"
+],
+[
+"History-error",
+"Screens",
+"History",
+"Error",
+"Held state"
+],
+[
+"Detail-ready",
+"Screens",
+"Detail",
+"Success",
+"Play Mode"
+],
+[
+"Detail-loading",
+"Screens",
+"Detail",
+"Loading",
+"Held state"
+],
+[
+"Detail-empty",
+"Screens",
+"Detail",
+"Empty",
+"Held state"
+],
+[
+"Detail-error",
+"Screens",
+"Detail",
+"Error",
+"Held state"
+],
+[
+"Activity-ready",
+"Screens",
+"Activity",
+"Success",
+"Play Mode"
+],
+[
+"Activity-loading",
+"Screens",
+"Activity",
+"Loading",
+"Held state"
+],
+[
+"Activity-empty",
+"Screens",
+"Activity",
+"Empty",
+"Held state"
+],
+[
+"Activity-error",
+"Screens",
+"Activity",
+"Error",
+"Held state"
+],
+[
+"Profile-ready",
+"Screens",
+"Profile",
+"Success",
+"Play Mode"
+],
+[
+"Profile-loading",
+"Screens",
+"Profile",
+"Loading",
+"Held state"
+],
+[
+"Profile-empty",
+"Screens",
+"Profile",
+"Empty",
+"Held state"
+],
+[
+"Profile-error",
+"Screens",
+"Profile",
+"Error",
+"Held state"
+],
+[
+"Rankings-ready",
+"Screens",
+"Rankings",
+"Success",
+"Play Mode"
+],
+[
+"Rankings-loading",
+"Screens",
+"Rankings",
+"Loading",
+"Held state"
+],
+[
+"Rankings-empty",
+"Screens",
+"Rankings",
+"Empty",
+"Held state"
+],
+[
+"Rankings-error",
+"Screens",
+"Rankings",
+"Error",
+"Held state"
+],
+[
+"Codex-ready",
+"Screens",
+"Codex",
+"Success",
+"Play Mode"
+],
+[
+"Codex-loading",
+"Screens",
+"Codex",
+"Loading",
+"Held state"
+],
+[
+"Codex-empty",
+"Screens",
+"Codex",
+"Empty",
+"Held state"
+],
+[
+"Codex-error",
+"Screens",
+"Codex",
+"Error",
+"Held state"
+],
+[
+"Settings-ready",
+"Screens",
+"Settings",
+"Success",
+"Play Mode"
+],
+[
+"Settings-loading",
+"Screens",
+"Settings",
+"Loading",
+"Held state"
+],
+[
+"Settings-empty",
+"Screens",
+"Settings",
+"Empty",
+"Held state"
+],
+[
+"Settings-error",
+"Screens",
+"Settings",
+"Error",
+"Held state"
+],
+[
+"Credits-ready",
+"Screens",
+"Credits",
+"Success",
+"Play Mode"
+],
+[
+"Credits-loading",
+"Screens",
+"Credits",
+"Loading",
+"Held state"
+],
+[
+"Credits-empty",
+"Screens",
+"Credits",
+"Empty",
+"Held state"
+],
+[
+"Credits-error",
+"Screens",
+"Credits",
+"Error",
+"Held state"
+],
+[
+"Offline-recovered",
+"Screens",
+"Offline",
+"Success",
+"Retry → title"
+],
+[
+"Offline-loading",
+"Screens",
+"Offline",
+"Loading",
+"Held state"
+],
+[
+"Offline-empty",
+"Screens",
+"Offline",
+"Empty",
+"Held state"
+],
+[
+"Offline-error",
+"Screens",
+"Offline",
+"Error",
+"Held state"
+],
+[
+"Error-recovered",
+"Screens",
+"Error",
+"Success",
+"Retry → title"
+],
+[
+"Error-loading",
+"Screens",
+"Error",
+"Loading",
+"Held state"
+],
+[
+"Error-empty",
+"Screens",
+"Error",
+"Empty",
+"Held state"
+],
+[
+"Error-error",
+"Screens",
+"Error",
+"Error",
+"Held state"
+],
+[
+"Maintenance-recovered",
+"Screens",
+"Maintenance",
+"Success",
+"Retry → title"
+],
+[
+"Maintenance-loading",
+"Screens",
+"Maintenance",
+"Loading",
+"Held state"
+],
+[
+"Maintenance-empty",
+"Screens",
+"Maintenance",
+"Empty",
+"Held state"
+],
+[
+"Maintenance-error",
+"Screens",
+"Maintenance",
+"Error",
+"Held state"
+],
+[
+"Update-recovered",
+"Screens",
+"Update",
+"Success",
+"Retry → title"
+],
+[
+"Update-loading",
+"Screens",
+"Update",
+"Loading",
+"Held state"
+],
+[
+"Update-empty",
+"Screens",
+"Update",
+"Empty",
+"Held state"
+],
+[
+"Update-error",
+"Screens",
+"Update",
+"Error",
+"Held state"
+],
+[
+"Practice-ready",
+"Screens",
+"Practice",
+"Success",
+"Play Mode"
+],
+[
+"Practice-loading",
+"Screens",
+"Practice",
+"Loading",
+"Held state"
+],
+[
+"Practice-empty",
+"Screens",
+"Practice",
+"Empty",
+"Held state"
+],
+[
+"Practice-error",
+"Screens",
+"Practice",
+"Error",
+"Held state"
+],
+[
+"Tutorial-welcome",
+"Training",
+"01  Enter the training grounds",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-funds",
+"Training",
+"02  Which funds can you use today?",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-future",
+"Training",
+"03  What could you lose in a future match?",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-pot",
+"Training",
+"04  What funds the prize pool?",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-stake",
+"Training",
+"05  Preview a training stake",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-map",
+"Training",
+"06  Open the field map",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-olympus",
+"Training",
+"07  Select the northern realm",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-desert",
+"Training",
+"08  Find the western river",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-shrines",
+"Training",
+"09  Find eastern cover",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-andes",
+"Training",
+"10  Find the southern high ground",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-move",
+"Training",
+"11  Move to the glowing diamond",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-move-action",
+"Training",
+"11  Move to the glowing diamond",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-cache",
+"Training",
+"12  Did the cache pay your wallet?",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-basic",
+"Training",
+"13  Hit the practice rival",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-basic-action",
+"Training",
+"13  Hit the practice rival",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-one",
+"Training",
+"14  Cast your first ability",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-one-action",
+"Training",
+"14  Cast your first ability",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-two",
+"Training",
+"15  Cast your second ability",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-two-action",
+"Training",
+"15  Cast your second ability",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-ultimate",
+"Training",
+"16  Cast your Ultimate",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-ultimate-action",
+"Training",
+"16  Cast your Ultimate",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-floor",
+"Training",
+"17  Survive a camp hit at one health",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-floor-action",
+"Training",
+"17  Survive a camp hit at one health",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-minor",
+"Training",
+"18  Clear the minor camp",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-minor-action",
+"Training",
+"18  Clear the minor camp",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-boss",
+"Training",
+"19  Who earns the boss reward?",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-accept",
+"Training",
+"20  Accept Altar of Faith",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-altar",
+"Training",
+"21  Hold the purple ring for two credits",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-altar-action",
+"Training",
+"21  Hold the purple ring for two credits",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-ledger",
+"Training",
+"22  Inspect your provisional credits",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-pickup",
+"Training",
+"23  Collect the gold circle",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-pickup-action",
+"Training",
+"23  Collect the gold circle",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-secure",
+"Training",
+"24  Reach the green sanctuary",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-secure-action",
+"Training",
+"24  Reach the green sanctuary",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-lost",
+"Training",
+"25  Select the Lost Relic objective",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-alliance",
+"Training",
+"26  Choose a cooperative split",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-trade",
+"Training",
+"27  Select an armor purchase",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-forge",
+"Training",
+"28  Buy the plate near the sanctuary",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-combat",
+"Training",
+"29  Begin combat",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-exit",
+"Training",
+"30  Step outside the ring",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-exit-action",
+"Training",
+"30  Step outside the ring",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-return",
+"Training",
+"31  Get back inside",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-return-action",
+"Training",
+"31  Get back inside",
+"Action",
+"Play Mode"
+],
+[
+"Tutorial-relic",
+"Training",
+"32  How do you capture the center relic?",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-prizes",
+"Training",
+"33  Inspect the prize split",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-leave",
+"Training",
+"34  What preserves secured earnings?",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-disconnect",
+"Training",
+"35  Choose a safe response to a lost connection",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-settle",
+"Training",
+"36  Compare your net wallet change",
+"Instruction",
+"Play Mode"
+],
+[
+"Tutorial-finish",
+"Training",
+"37  Finish training",
+"Instruction",
+"Play Mode"
+],
+[
+"Codex-page01",
+"Codex",
+"02  Follow the pot",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page02",
+"Codex",
+"03  Where earnings come from",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page03",
+"Codex",
+"04  Divine Ascension",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page04",
+"Codex",
+"05  Your wallet would be at risk",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page05",
+"Codex",
+"06  Read the contract board",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page06",
+"Codex",
+"07  Altar of Faith",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page07",
+"Codex",
+"08  Lost Relic",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page08",
+"Codex",
+"09  Divine Alliance",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page09",
+"Codex",
+"10  Explorer",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page10",
+"Codex",
+"11  Guardian",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page11",
+"Codex",
+"12  Champion Hunt",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page12",
+"Codex",
+"13  Planned contract changes",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page13",
+"Codex",
+"14  Read the purple rings",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page14",
+"Codex",
+"15  Bounty waves",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page15",
+"Codex",
+"16  Green is safe delivery",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page16",
+"Codex",
+"17  The Final Eclipse",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page17",
+"Codex",
+"18  Armor before combat",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page18",
+"Codex",
+"19  Preparation",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page19",
+"Codex",
+"20  Combat",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page20",
+"Codex",
+"21  Closing ground",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page21",
+"Codex",
+"22  Sudden death",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page22",
+"Codex",
+"23  North   /   Olympus",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page23",
+"Codex",
+"24  East   /   Japanese shrines",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page24",
+"Codex",
+"25  South   /   The Andes",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page25",
+"Codex",
+"26  West   /   Egyptian desert",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page26",
+"Codex",
+"27  Center   /   Eclipse Sanctuary",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page27",
+"Codex",
+"28  Experience comes from play",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page28",
+"Codex",
+"29  The buff camp",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page29",
+"Codex",
+"30  Olympus   /   Cyclops",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page30",
+"Codex",
+"31  Japan   /   Oni",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page31",
+"Codex",
+"32  Andes   /   Amaru",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page32",
+"Codex",
+"33  Egypt   /   Sphinx",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page33",
+"Codex",
+"34  What armor protects",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page34",
+"Codex",
+"35  When a plate breaks",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page35",
+"Codex",
+"36  Buy at a forge",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page36",
+"Codex",
+"37  Channeling a plate",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page37",
+"Codex",
+"38  Abandonment",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page38",
+"Codex",
+"39  Combat elimination",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page39",
+"Codex",
+"40  Cancellation",
+"Illustration",
+"Play Mode"
+],
+[
+"Codex-page40",
+"Codex",
+"41  Planned reconnect rule",
+"Illustration",
+"Play Mode"
+],
+[
+"Abandoned-restored",
+"Interactions",
+"Abandoned",
+"Restored",
+"Play Mode"
+],
+[
+"Activity-filter1",
+"Interactions",
+"Activity",
+"Wallet",
+"Play Mode"
+],
+[
+"Activity-filter2",
+"Interactions",
+"Activity",
+"Armor",
+"Play Mode"
+],
+[
+"Activity-filter3",
+"Interactions",
+"Activity",
+"Forfeits",
+"Play Mode"
+],
+[
+"Activity-filter4",
+"Interactions",
+"Activity",
+"Rewards",
+"Play Mode"
+],
+[
+"Activity-match",
+"Interactions",
+"Activity",
+"Match",
+"Play Mode"
+],
+[
+"Activity-refund",
+"Interactions",
+"Activity",
+"Refund",
+"Play Mode"
+],
+[
+"Cancelled-refund",
+"Interactions",
+"Cancelled",
+"Refund",
+"Play Mode"
+],
+[
+"Credits-font1",
+"Interactions",
+"Credits",
+"Cinzel license",
+"Play Mode"
+],
+[
+"Credits-font2",
+"Interactions",
+"Credits",
+"Lato license",
+"Play Mode"
+],
+[
+"Credits-game",
+"Interactions",
+"Credits",
+"Divine Eclipse code  ·  MIT",
+"Play Mode"
+],
+[
+"Credits-voice",
+"Interactions",
+"Credits",
+"Kokoro  ·  Apache 2.0",
+"Play Mode"
+],
+[
+"Demo-Abandoned",
+"Demos",
+"Abandoned",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Draft",
+"Demos",
+"Draft",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Eliminated",
+"Demos",
+"Eliminated",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Ending",
+"Demos",
+"Ending",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Payment",
+"Demos",
+"Payment",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Queue",
+"Demos",
+"Queue",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Rankings",
+"Demos",
+"Pantheon standings",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Reconnecting",
+"Demos",
+"Reconnecting",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Results",
+"Demos",
+"Results",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Settling",
+"Demos",
+"Settling",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Stake",
+"Demos",
+"Stake",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-SuddenDeath",
+"Demos",
+"Sudden death",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Victory",
+"Demos",
+"Last one standing",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-Wallet",
+"Demos",
+"Wallet to arena",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-act-Alliance",
+"Demos",
+"Divine Alliance",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Altar",
+"Demos",
+"Altar of Faith",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Break",
+"Demos",
+"Armor break",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-ChampionHunt",
+"Demos",
+"Champion Hunt",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Delivery",
+"Demos",
+"Lost Relic",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Drop",
+"Demos",
+"Combat defeat",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Eclipse",
+"Demos",
+"Eclipse damage",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Expiry",
+"Demos",
+"Missed reconnect",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Explorer",
+"Demos",
+"Explorer",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Forfeit",
+"Demos",
+"Voluntary exit",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Forge",
+"Demos",
+"At the forge",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Guardian",
+"Demos",
+"Guardian",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Loot",
+"Demos",
+"Secure loot",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Rankings",
+"Demos",
+"Pantheon standings",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Relic",
+"Demos",
+"The Final Eclipse",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Settlement",
+"Demos",
+"Settlement retry",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-SuddenDeath",
+"Demos",
+"Sudden death",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Victory",
+"Demos",
+"Last one standing",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Wallet",
+"Demos",
+"Wallet to arena",
+"Start",
+"Guided demo"
+],
+[
+"Demo-act-Warning",
+"Demos",
+"Regional warning",
+"Start",
+"Guided demo"
+],
+[
+"Demo-altarTick",
+"Demos",
+"Altar Tick",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-approach",
+"Demos",
+"Approach",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-bringBack",
+"Demos",
+"Bring Back",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-capture",
+"Demos",
+"Capture",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-carry",
+"Demos",
+"Carry",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-chapters",
+"Demos",
+"Chapters",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-complete",
+"Demos",
+"Complete",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-contractTicks",
+"Demos",
+"Contract Ticks",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-delayed",
+"Demos",
+"Delayed",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-delegating",
+"Demos",
+"Delegating",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-divide",
+"Demos",
+"Divide",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-done-Alliance",
+"Demos",
+"Divine Alliance",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-Altar",
+"Demos",
+"Altar of Faith",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-Break",
+"Demos",
+"Armor break",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-ChampionHunt",
+"Demos",
+"Champion Hunt",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-Delivery",
+"Demos",
+"Lost Relic",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-Eclipse",
+"Demos",
+"Eclipse damage",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-Explorer",
+"Demos",
+"Explorer",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-Forge",
+"Demos",
+"At the forge",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-Guardian",
+"Demos",
+"Guardian",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-Loot",
+"Demos",
+"Secure loot",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-Relic",
+"Demos",
+"The Final Eclipse",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-Wallet",
+"Demos",
+"Wallet to arena",
+"End",
+"Guided demo"
+],
+[
+"Demo-done-Warning",
+"Demos",
+"Regional warning",
+"End",
+"Guided demo"
+],
+[
+"Demo-expired",
+"Demos",
+"Expired",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-forging",
+"Demos",
+"Forging",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-holding",
+"Demos",
+"Holding",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-interrupt",
+"Demos",
+"Interrupt",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-joint",
+"Demos",
+"Joint",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-locked",
+"Demos",
+"Locked",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-manual",
+"Demos",
+"MANUAL",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-navigation",
+"Demos",
+"Navigation",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-proposal",
+"Demos",
+"Proposal",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-reset",
+"Demos",
+"Reset",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-retry",
+"Demos",
+"Retry",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-share",
+"Demos",
+"Share",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-timeout",
+"Demos",
+"Timeout",
+"Interaction",
+"Guided demo"
+],
+[
+"Demo-warning",
+"Demos",
+"Warning",
+"Interaction",
+"Guided demo"
+],
+[
+"Detail-forfeited",
+"Interactions",
+"Detail",
+"Forfeited",
+"Play Mode"
+],
+[
+"Detail-refund",
+"Interactions",
+"Detail",
+"Refund",
+"Play Mode"
+],
+[
+"Developer-controls",
+"Interactions",
+"Developer",
+"Controls",
+"Play Mode"
+],
+[
+"Draft-alreadyPicked",
+"Interactions",
+"Draft",
+"Already picked",
+"Play Mode"
+],
+[
+"Draft-locked",
+"Interactions",
+"Draft",
+"Locked",
+"Play Mode"
+],
+[
+"Eliminated-watching",
+"Interactions",
+"Eliminated",
+"Watching",
+"Play Mode"
+],
+[
+"Home-fighting",
+"Interactions",
+"Home",
+"Fighting",
+"Play Mode"
+],
+[
+"Home-foregone",
+"Interactions",
+"Home",
+"Foregone",
+"Play Mode"
+],
+[
+"Home-pre-settlement",
+"Interactions",
+"Home",
+"Pre settlement",
+"Play Mode"
+],
+[
+"Home-receipt",
+"Interactions",
+"Home",
+"Receipt",
+"Play Mode"
+],
+[
+"Home-resume",
+"Interactions",
+"Home",
+"Resume",
+"Play Mode"
+],
+[
+"Insets-atlas",
+"Safe areas",
+"atlas",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-book",
+"Safe areas",
+"book",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-confirm",
+"Safe areas",
+"confirm",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-forge.shop",
+"Safe areas",
+"forge shop",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-home",
+"Safe areas",
+"home",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-hud",
+"Safe areas",
+"hud",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-hud.options",
+"Safe areas",
+"hud options",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-notConnected",
+"Safe areas",
+"not Connected",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-notice",
+"Safe areas",
+"notice",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-payment",
+"Safe areas",
+"payment",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-profile",
+"Safe areas",
+"profile",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-selection",
+"Safe areas",
+"selection",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-stake",
+"Safe areas",
+"stake",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-title",
+"Safe areas",
+"title",
+"Safe area",
+"Simulated insets"
+],
+[
+"Insets-wallet",
+"Safe areas",
+"wallet",
+"Safe area",
+"Simulated insets"
+],
+[
+"Intro-council",
+"Interactions",
+"Intro",
+"Council",
+"Play Mode"
+],
+[
+"Intro-locked",
+"Interactions",
+"Intro",
+"Locked",
+"Play Mode"
+],
+[
+"Intro-replay",
+"Interactions",
+"Intro",
+"Replay",
+"Play Mode"
+],
+[
+"Loading-start",
+"Interactions",
+"Loading",
+"Start",
+"Play Mode"
+],
+[
+"Match-activeContract",
+"Interactions",
+"Match",
+"Active contract",
+"Play Mode"
+],
+[
+"Match-atlas",
+"Interactions",
+"Match",
+"Atlas",
+"Play Mode"
+],
+[
+"Match-combat",
+"Interactions",
+"Match",
+"Combat",
+"Play Mode"
+],
+[
+"Match-earnings",
+"Interactions",
+"Match",
+"Earnings",
+"Play Mode"
+],
+[
+"Match-forge.shop",
+"Interactions",
+"Match",
+"Forge shop",
+"Play Mode"
+],
+[
+"Match-funded",
+"Interactions",
+"Match",
+"Funded",
+"Play Mode"
+],
+[
+"Match-hud.options",
+"Interactions",
+"Match",
+"Hud options",
+"Play Mode"
+],
+[
+"Match-leave",
+"Interactions",
+"Match",
+"Leave",
+"Play Mode"
+],
+[
+"Match-personalEmpty",
+"Interactions",
+"Match",
+"Personal empty",
+"Play Mode"
+],
+[
+"Match-public",
+"Interactions",
+"Match",
+"Public",
+"Play Mode"
+],
+[
+"Match-restored",
+"Interactions",
+"Match",
+"Restored",
+"Play Mode"
+],
+[
+"Match-secondOffer",
+"Interactions",
+"Match",
+"Second offer",
+"Play Mode"
+],
+[
+"Payment-accepted",
+"Interactions",
+"Payment",
+"Accepted",
+"Play Mode"
+],
+[
+"Payment-confirmed-ready",
+"Interactions",
+"Payment",
+"Confirmed ready",
+"Play Mode"
+],
+[
+"Payment-declined",
+"Interactions",
+"Payment",
+"Declined",
+"Play Mode"
+],
+[
+"Payment-leavePrompt",
+"Interactions",
+"Payment",
+"Leave prompt",
+"Play Mode"
+],
+[
+"Payment-pending",
+"Interactions",
+"Payment",
+"Pending",
+"Play Mode"
+],
+[
+"Payment-warning",
+"Interactions",
+"Payment",
+"Warning",
+"Play Mode"
+],
+[
+"Practice-combat",
+"Interactions",
+"Practice",
+"Combat",
+"Play Mode"
+],
+[
+"Practice-gamepad",
+"Interactions",
+"Practice",
+"Gamepad",
+"Play Mode"
+],
+[
+"Practice-paused",
+"Interactions",
+"Practice",
+"Paused",
+"Play Mode"
+],
+[
+"Practice-small",
+"Interactions",
+"Practice",
+"Small",
+"Play Mode"
+],
+[
+"Practice-walking",
+"Interactions",
+"Practice",
+"Walking",
+"Play Mode"
+],
+[
+"Profile-victory",
+"Interactions",
+"Profile",
+"Victory",
+"Play Mode"
+],
+[
+"Queue-countdown",
+"Interactions",
+"Queue",
+"Countdown",
+"Play Mode"
+],
+[
+"Queue-finding",
+"Interactions",
+"Queue",
+"Finding",
+"Play Mode"
+],
+[
+"Queue-full",
+"Interactions",
+"Queue",
+"Full",
+"Play Mode"
+],
+[
+"Reconnecting-expired",
+"Interactions",
+"Reconnecting",
+"Expired",
+"Play Mode"
+],
+[
+"Reconnecting-restored",
+"Interactions",
+"Reconnecting",
+"Restored",
+"Play Mode"
+],
+[
+"Results-first",
+"Interactions",
+"Results",
+"First",
+"Play Mode"
+],
+[
+"Results-restored",
+"Interactions",
+"Results",
+"Restored",
+"Play Mode"
+],
+[
+"Results-tiebreak",
+"Interactions",
+"Results",
+"Tiebreak",
+"Play Mode"
+],
+[
+"Run-fallback",
+"One account",
+"Player journey",
+"Fallback",
+"Play Mode"
+],
+[
+"Run-fighting",
+"One account",
+"Player journey",
+"Fighting",
+"Play Mode"
+],
+[
+"Run-ledger",
+"One account",
+"Player journey",
+"Ledger",
+"Play Mode"
+],
+[
+"Run-settled",
+"One account",
+"Player journey",
+"Settled",
+"Play Mode"
+],
+[
+"Run-trained",
+"One account",
+"Player journey",
+"Trained",
+"Play Mode"
+],
+[
+"Scenario-Abandonment",
+"Scenarios",
+"Leave match",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-BadSignature",
+"Scenarios",
+"Invalid signature",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-Cancelled",
+"Scenarios",
+"Verified cancellation",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-ChampionTaken",
+"Scenarios",
+"Champion taken",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-Disconnect",
+"Scenarios",
+"Disconnect",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-Duplicate",
+"Scenarios",
+"Replay ledger event",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-ExpiredChallenge",
+"Scenarios",
+"Expired challenge",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-FaucetFailure",
+"Scenarios",
+"Faucet failure",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-Maintenance",
+"Scenarios",
+"Maintenance",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-NeedsSol",
+"Scenarios",
+"SOL required",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-PaymentExpired",
+"Scenarios",
+"Payment expired",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-PaymentRejected",
+"Scenarios",
+"Payment declined",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-QueueTimeout",
+"Scenarios",
+"Queue timeout",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-Reconnected",
+"Scenarios",
+"Reconnect",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-ResumeExpired",
+"Scenarios",
+"Window expired",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-SettlementDelayed",
+"Scenarios",
+"Delayed settlement",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-SettlementFailed",
+"Scenarios",
+"Failed settlement",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-Unreachable",
+"Scenarios",
+"Server unreachable",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Scenario-UpdateRequired",
+"Scenarios",
+"Update required",
+"Forced case",
+"Isolated wallet"
+],
+[
+"Settings-changed",
+"Interactions",
+"Settings",
+"Changed",
+"Play Mode"
+],
+[
+"Settings-member",
+"Interactions",
+"Settings",
+"Member",
+"Play Mode"
+],
+[
+"Settings-signout",
+"Interactions",
+"Settings",
+"Signout",
+"Play Mode"
+],
+[
+"Settlement-delayed",
+"Interactions",
+"Settlement",
+"Delayed",
+"Play Mode"
+],
+[
+"Settlement-failed",
+"Interactions",
+"Settlement",
+"Failed",
+"Play Mode"
+],
+[
+"Settlement-first",
+"Interactions",
+"Settlement",
+"First",
+"Play Mode"
+],
+[
+"Settlement-refund",
+"Interactions",
+"Settlement",
+"Refund",
+"Play Mode"
+],
+[
+"Setup-edit",
+"Interactions",
+"Setup",
+"Edit",
+"Play Mode"
+],
+[
+"Setup-invalidName",
+"Interactions",
+"Setup",
+"Invalid name",
+"Play Mode"
+],
+[
+"Setup-portrait",
+"Interactions",
+"Setup",
+"Portrait",
+"Play Mode"
+],
+[
+"SignIn-submitted",
+"Interactions",
+"Sign In",
+"Submitted",
+"Play Mode"
+],
+[
+"SignIn-walletPreview",
+"Interactions",
+"Sign In",
+"Wallet preview",
+"Play Mode"
+],
+[
+"Stake-fraction",
+"Interactions",
+"Stake",
+"Fraction",
+"Play Mode"
+],
+[
+"Stake-max",
+"Interactions",
+"Stake",
+"Max",
+"Play Mode"
+],
+[
+"Stake-noFunds",
+"Interactions",
+"Stake",
+"No funds",
+"Play Mode"
+],
+[
+"Stake-overCap",
+"Interactions",
+"Stake",
+"Over cap",
+"Play Mode"
+],
+[
+"Stake-quoting",
+"Interactions",
+"Stake",
+"Quoting",
+"Play Mode"
+],
+[
+"SuddenDeath-field",
+"Interactions",
+"Sudden Death",
+"Field",
+"Play Mode"
+],
+[
+"SunTrial-delivery",
+"Sun Trial",
+"Sun Trial",
+"Delivery",
+"Play Mode"
+],
+[
+"SunTrial-paused",
+"Sun Trial",
+"Sun Trial",
+"Paused",
+"Play Mode"
+],
+[
+"SunTrial-pickup",
+"Sun Trial",
+"Sun Trial",
+"Pickup",
+"Play Mode"
+],
+[
+"SunTrial-retry",
+"Sun Trial",
+"Sun Trial",
+"Retry",
+"Play Mode"
+],
+[
+"SunTrial-running",
+"Sun Trial",
+"Sun Trial",
+"Running",
+"Play Mode"
+],
+[
+"SunTrial-timeout",
+"Sun Trial",
+"Sun Trial",
+"Timeout",
+"Play Mode"
+],
+[
+"SunTrial-title",
+"Sun Trial",
+"Sun Trial",
+"Title",
+"Play Mode"
+],
+[
+"Tutorial-completed",
+"Interactions",
+"Tutorial",
+"Completed",
+"Play Mode"
+],
+[
+"Tutorial-exitReplay",
+"Interactions",
+"Tutorial",
+"Exit replay",
+"Play Mode"
+],
+[
+"Tutorial-quitPrompt",
+"Interactions",
+"Tutorial",
+"Quit prompt",
+"Play Mode"
+],
+[
+"Tutorial-replay",
+"Interactions",
+"Tutorial",
+"Replay",
+"Play Mode"
+],
+[
+"Wallet-cap",
+"Interactions",
+"Wallet",
+"Cap",
+"Play Mode"
+],
+[
+"Wallet-checking",
+"Interactions",
+"Wallet",
+"Checking",
+"Play Mode"
+],
+[
+"Wallet-empty-ready",
+"Interactions",
+"Wallet",
+"Empty ready",
+"Play Mode"
+],
+[
+"Wallet-granting",
+"Interactions",
+"Wallet",
+"Granting",
+"Play Mode"
+]
+];
+
+const codexStart="01  What a ticket buys";
+const element=id=>document.getElementById(id);
+const create=(tag,parent,text,style)=>{
+  const el=document.createElement(tag);
+  if(text) el.textContent=text;
+  if(style) el.className=style;
+  parent.append(el);
+  return el;
+};
+const group=element("group"),state=element("state"),device=element("device"),query=element("query");
+const detail=element("detail"),grid=element("grid"),shots=element("shots");
+const explanations={
+  Screens:"Each page has four states. The test pauses the real screen in each loading, empty and error state. For startup and interruptions, success shows the screen reached on retry.",
+  Interactions:"Forms, settings, combat panels and recovery in Unity. Captures include temporary wallets, induced errors and mock receipts.",
+  Training:"The 37-step course in order, including action frames. Watch the narrated run for pacing and subtitles.",
+  Codex:"Illustrations and rules from How to Play. Planned mechanics have a separate preview label.",
+  Demos:"Scripted chapters use a separate account. Some deliberately preview rules beyond today’s server.",
+  Scenarios:"Forced cases use disposable wallets. The player’s normal account is isolated from these checks.",
+  "One account":"The complete run uses a new wallet and the real tutorial gate. The match clock advances between actions.",
+  "Sun Trial":"The existing standalone training scene. The runner checks delivery, pause, timeout, retry and preservation of the personal best.",
+  "Safe areas":"The test adds margins to the panel to simulate a cutout and bottom gesture area."
+};
+const devices={desktop:"Desktop · 1280 × 720",phone:"Phone · 1560 × 720",tablet:"Tablet · 960 × 720"};
+for(const g of ["All",...Object.keys(explanations)])if(g==="All"||rows.some(r=>r[1]===g))create("option",group,g);
+let list=[],active=0,compare=false;
+function filter(){
+  const part=query.value.trim().toLowerCase();
+  const src=group.value==="Codex"?[["Codex-ready","Codex",codexStart,"Illustration","Play Mode"],...rows]:rows;
+  list=src.filter(row=>(group.value==="All"||group.value===row[1]) &&
+    (state.selectedIndex===0||state.value===row[3])&&row.join(" ").toLowerCase().includes(part));
+  element("info").textContent=explanations[group.value]||"Choose a collection, or search all views by page, chapter or state. Held states use the real UI with injected loading, empty or failure conditions.";
+  element("count").textContent=list.length+" of "+rows.length+" views  ·  "+rows.length*3+" captures";
+  grid.replaceChildren();
+  list.forEach(([key,category,name,kind,source],i)=>{
+    const item=create("button",grid,null,"tile");
+    const thumb=create("img",item);
+    thumb.alt="";thumb.loading="lazy";thumb.decoding="async";
+    thumb.style.aspectRatio=device.value==="phone"?"13 / 6":device.value==="tablet"?"4 / 3":"16 / 9";
+    thumb.src=device.value+"/"+key+".jpg";
+    const info=create("footer",item);
+    const cap=create("span",info,null,"cap");
+    create("span",cap,category+"   /   "+source);
+    create("b",cap,kind,kind==="Error"?"bad":kind==="Success"?"good":"");
+    create("span",info,name,"name");
+    item.onclick=()=>{active=i;paint();detail.showModal()};
+  });
+  if(!list.length)create("p",grid,"No captures match. Clear the filters or choose another collection.","empty");
+}
+function paint(){
+  const [key,category,name,kind]=list[active];
+  element("caption").textContent=name+"  ·  "+kind;
+  shots.replaceChildren();
+  shots.classList.toggle("compare",compare);
+  for(const d of compare?[device.value,...Object.keys(devices).filter(v=>v!==device.value)]:[device.value]){
+    const fig=create("figure",shots);
+    const a=create("a",fig),img=create("img",a);
+    a.href=d+"/"+key+".jpg";a.target="_blank";a.rel="noopener";
+    img.src=a.href;img.alt=name+" "+kind+" · "+devices[d];
+    create("figcaption",fig,devices[d]+"  /  "+key+".jpg");
+  }
+  detail.scrollTop=0;
+}
+function advance(i){active=(list.length+active+i)%list.length;paint()}
+element("previous").onclick=()=>advance(-1);
+element("next").onclick=()=>advance(1);
+element("close").onclick=()=>detail.close();
+element("compare").onclick=event=>{
+  compare=!compare;event.currentTarget.setAttribute("aria-pressed",compare);
+  event.currentTarget.textContent=compare?"Single image":"Compare all";
+  paint();
+};
+detail.onkeydown=event=>{
+  if(event.key==="ArrowLeft"||event.key==="ArrowRight"){
+    event.preventDefault();advance(event.key==="ArrowLeft"?-1:1);
+  }
+};
+group.onchange=()=>{state.selectedIndex=0;filter()};
+query.oninput=()=>{group.value="All";state.selectedIndex=0;filter()};
+device.onchange=filter;
+state.onchange=()=>{if(state.selectedIndex!==0)group.value="Screens";filter()};
+element("clear").onclick=()=>{query.value="";group.value="All";state.selectedIndex=0;filter()};
+group.value="Screens";state.value="Success";filter();
+</script>
+</body>
+</html>

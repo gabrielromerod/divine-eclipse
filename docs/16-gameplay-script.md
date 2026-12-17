@@ -1,30 +1,32 @@
 # 16 · Gameplay script and what works today
 
-Start with the [server setup](15-api-guide-for-unity.md#1-start-the-server). The table preserves the team’s reported checks. “Verified” refers to the indicated server, API or client test. “Not seen” means the screen still needs visual review. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are implemented pending team agreement.
+Start with [Menu](17-client-states-and-screens.md#first-match). **Local simulation** runs without a service. To test **Dev server**, follow [Switch to LiveBackend](17-client-states-and-screens.md#switch-to-livebackend) first. The default server and local simulation use simulated balances. The [optional phone wallet](17-wallet-and-solana-sdk.md) uses Devnet. All paths use test USDC with no real value. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are implemented pending team agreement.
 
-| # | Step | What the player does | State |
+The team’s earlier four-player tests exercise the server. The [Unity gallery](../art/evidence/ui/index.html) covers the current screens. The [loopback run](../art/evidence/ui/live-api.txt) uses one Unity client, three bots and a disposable service on the same Mac.
+
+| # | Step | What the player does | Evidence |
 | --- | --- | --- | --- |
-| 1 | Connect | Types the server address (`http://<IP>:5199`) | Verified through the Unity client code |
-| 2 | Sign in | Wallet name, nickname and country; first sign-in fills the profile | Verified through the API. Screen not seen |
-| 3 | Home | Sees balance and wins, asks for 20 test USDC, opens the profile, signs out | Verified through the API. Screens not seen |
-| 4 | Stake and queue | Chooses 0 to 15 USDC, joins with other people or with bots | Verified, 4 humans and 1 human with bots |
-| 5 | Champion pick | Picks one of four champions; locked ones are unavailable | Verified, 4 players |
-| 6 | Payment | Pays 2 USDC plus the stake within 60 s; unpaid rooms cancel and refund | Verified |
-| 7 | Preparation, 2:00 down to 0 | Runs to an armor cache (0.50 USDC of armor, first to arrive), picks up bounty loot, buys armor at a village or sanctuary. No eliminations. Paid armor starts absorbing hits in combat | Caches and the shop check verified with 4 players. Visuals not seen |
-| 8 | Bounty waves | Two gold-colored simulated USDC pickups appear every minute from minute 1 to minute 4, announced on screen and shown in gold on the minimap | Server verified by tests and compiled in the client; screen not seen |
-| 9 | Fight | The clock counts down to the end. Movement, basic attack and abilities Q, E, R. Armor absorbs damage; broken armor pays the attacker live | Verified live with 4 players: a hit from one player took the target's armor durability from 315 to 240 while its health stayed full, as the armor rule says |
-| 10 | Eclipse | The safe zone shrinks from minute 5 and hurts outside it | Server verified |
-| 11 | Altars, contracts, relic | Stand on an altar for ticks, reach the orange point, hold the center alone for 20 s at minute 12 | Verified by tests |
-| 12 | End | Standings, payout and match history | Verified through the API |
+| 1 | Launch | Watch the opening film or skip after three seconds. Choose Play and read the test-funds notice. | [First launch and replay](../art/evidence/ui/proof/cinema-desktop.txt) |
+| 2 | Sign in | Enter a development wallet name. First sign-in adds a nickname, country and portrait. | [Live sign-in](../art/evidence/ui/live-api.txt) |
+| 3 | Tutorial and Home | Complete training before queueing. Review wins and balance. In Wallet request 20 test USDC. Sign out from Settings. | [One account](../art/evidence/ui/proof/player-tablet.txt) · [Narrated tutorial](../art/evidence/ui/tutorial.mp4) |
+| 4 | Stake and queue | Choose 0 to 15 test USDC, then wait or fill with bots. | [Wallet and queue](../art/evidence/ui/proof/control-phone.txt). Earlier server checks used four humans and one human with bots. |
+| 5 | Champion pick | Choose from [16 champions](decisions/2026-12-17-sixteen-champion-pick.md) or keep the assignment. A lock reserves the entire pantheon. | [Draft and loadout](../art/evidence/ui/live-api.txt) · [Tested controls](../art/evidence/ui/proof/control-desktop.txt) |
+| 6 | Payment | Optionally select **Customize armor**, then **Review total**. Confirm 2 test USDC plus stake within the shared 60 s deadline. Unfunded rooms cancel and refund. | [Payment and cancellation](../art/evidence/ui/proof/control-tablet.txt) |
+| 7 | Preparation, 2:00 down to 0 | Race to a cache for 0.50 test USDC of armor. Carry bounty loot and use the forge in a village or sanctuary. No eliminations. Paid armor starts absorbing hits in combat. | [Match controls](../art/evidence/ui/proof/battle-phone.txt). Earlier cache and shop checks used four players. |
+| 8 | Bounty waves | Look for two gold-colored drops every minute from minute 1 to minute 4. Deliver carried loot to a sanctuary. | [Tutorial delivery](../art/evidence/ui/tablet/Tutorial-secure.jpg) · [Guided example](../art/evidence/ui/proof/demo-tablet.txt) |
+| 9 | Fight | Move, use basic attacks and fire Q, E and R. Check armor damage and provisional earnings. | [Ordinary first place](../art/evidence/ui/proof/fight-desktop.txt). In the earlier four-player test a hit reduced durability from 315 to 240 while health stayed full. |
+| 10 | Eclipse | Stay inside the safe zone as it shrinks from minute 5. Look for regional warnings. | [Guided warnings and boundary](../art/evidence/ui/proof/demo-phone.txt) |
+| 11 | Altars, contracts, relic | Accept a public offer, stand on a purple altar, reach the orange pickup or hold the funded center alone for 20 s at minute 12. | [Contract acceptance](../art/evidence/ui/proof/battle-desktop.txt) · [Objective examples](../art/evidence/ui/proof/demo-desktop.txt) |
+| 12 | End | Watch after elimination or return Home. Review standings, armor returned, gross payout, net change, settlement and history. | [Endings](../art/evidence/ui/proof/ending-phone.txt) · [Tiebreak](../art/evidence/ui/proof/tie-tablet.txt) · [History](../art/evidence/ui/proof/record-desktop.txt) |
 
-## What each thing does, and its one color
+## Map colors
 
-The same color is used on the minimap and in the 3D world.
+The minimap and the arena use the same legend. All amounts below are simulated test USDC.
 
 | Color | Thing | What it does |
 | --- | --- | --- |
 | Gold (circle) | Bounty loot | Two drops appear every minute from minute 1 to minute 4. Walk over one to carry it, then enter a sanctuary to secure 0.10 USDC. If you are eliminated while carrying, it returns to the map |
-| Gold (diamond) | Armor cache | Four near the center. The first player to arrive gets 0.50 USDC of armor, even with no stake. It is armor, not earnings |
+| Gold (diamond) | Armor cache | Four near the center. The first player to arrive gets 0.50 USDC of armor, even with no stake. It equips armor directly |
 | Green | Sanctuary | Secures carried loot. Also a shop |
 | Pink | Village | A shop, in each region |
 | Purple | Altar | While an Altar of Faith contract is open, standing on it earns 0.05 USDC every 5 s, up to 8 times |
@@ -35,7 +37,7 @@ The same color is used on the minimap and in the 3D world.
 | White (dot) | You | |
 | Gray | Creatures | Camps, buffs and bosses, who give XP and never USDC |
 
-Shops sell armor plates paid from earnings only: light 0.25, reinforced 0.50, heavy 1.00 and divine 2.00 USDC.
+Shops accept only provisional earnings. Prices are light 0.25, reinforced 0.50, heavy 1.00 and divine 2.00 USDC.
 
 ## Landing page
 
@@ -45,9 +47,10 @@ From `landing-gods/`, run `npm ci` with the committed lockfile. The [package scr
 
 ## What is not built or not checked
 
-- Real Solana wallet and USDC (simulated in SQLite on purpose).
-- Contract acceptance and the Divine Alliance split as player screens.
-- Reconnecting after a dropped connection, and recovering a match after a server restart.
-- 3D models for armor on the champion (a ring at the feet shows the intact pieces).
-- Playing from two different computers.
-- The look of every screen in a real window.
+- The walkthrough uses simulated funds. Phone authorization and Devnet transfers need a device test. Program custody and MagicBlock settlement remain planned.
+- [Guided previews](17-client-states-and-screens.md#guided-demos) cover future rules. The current server still needs operator completion for Divine Alliance and some multi-survivor finishes.
+- A new client process can restore a local mock match. A dropped socket can rejoin the running service. The server cannot reconstruct active combat from SQLite after its own restart.
+- The armor ring shows piece count. The champion mesh does not change with purchased armor.
+- The three layout sets are Unity render targets. Physical mobile performance, two-computer multiplayer and a broad human playtest are still open.
+
+[Screen map and adapter checklist](17-client-states-and-screens.md) · [Unity API](15-api-guide-for-unity.md) · [Documentation index](README.md)

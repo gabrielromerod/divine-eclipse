@@ -1,0 +1,28 @@
+{
+  "duration": 373.8333333333333,
+  "narration": 37,
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 720,
+      "r_frame_rate": "24/1",
+      "duration": "373.833333",
+      "nb_frames": "8972"
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "duration": "373.833333",
+      "nb_frames": "17525"
+    }
+  ],
+  "bytes": 45348129,
+  "source": "Unity Editor, scripted inputs in the Menu scene. Voice, score and effects mixed at logged frames."
+}

@@ -1,22 +1,23 @@
 using System;
-using Solana.Unity.Rpc.Types;
 using Solana.Unity.SDK;
 using Solana.Unity.Wallet;
 using UnityEngine;
 
 namespace DivineEclipse.Chain
 {
-    /// <summary>Sends the ticket as a USDC transfer to the treasury the server named, and waits until Devnet confirms it.</summary>
+    /// <summary>Sends the ticket as a USDC transfer to the treasury the server named, and returns the transaction signature for server confirmation.</summary>
     public static class TicketPayment
     {
         public static async Awaitable<string> Send(string treasury, string mint, long amount)
         {
-            if (!SolanaWallet.Connected) throw new Exception("Conecta tu billetera de Solana primero.");
+            if (!SolanaWallet.Connected || !SolanaWallet.External || mint != ChainBalances.DevnetUsdc ||
+                string.IsNullOrWhiteSpace(treasury) || amount <= 0)
+                throw new InvalidOperationException("PAYMENT_MISMATCH");
             var sent = await Web3.Wallet.Transfer(new PublicKey(treasury), new PublicKey(mint), (ulong)amount);
             if (!sent.WasSuccessful || string.IsNullOrEmpty(sent.Result))
-                throw new Exception("Devnet rechazó el pago: " + (sent.Reason ?? "sin detalle") + ". Revisa que tengas USDC y SOL de prueba.");
-            bool confirmed = await Web3.Rpc.ConfirmTransaction(sent.Result, Commitment.Confirmed);
-            if (!confirmed) throw new Exception("El pago no se confirmó a tiempo. Firma: " + sent.Result);
+                throw new InvalidOperationException("PAYMENT_REJECTED");
+            // The server verifies this signature. Preserve it even if the first
+            // confirmation request times out so a retry never sends a second transfer.
             return sent.Result;
         }
     }

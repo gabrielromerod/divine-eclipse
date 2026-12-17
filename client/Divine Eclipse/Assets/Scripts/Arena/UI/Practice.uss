@@ -166,7 +166,7 @@
 .ne { right: 13%; top: 18%; }
 .sw { left: 15%; bottom: 18%; }
 .se { right: 13%; bottom: 18%; }
-#practice .legend { bottom: -38px; left: 50%; translate: -50% 0; background-color: var(--plate); padding: 6px 12px; border-radius: var(--radius); letter-spacing: 0; }
+#practice .legend { top: 101%; right: 0; width: 410px; white-space: normal; -unity-text-align: middle-center; background-color: var(--plate); padding: 6px 12px; border-radius: var(--radius); letter-spacing: 0; }
 #practice #map.expanded { right: 30px; }
 #practice .card-name { -unity-font-style: bold; }
 #practice .cast.dim { opacity: 0.94; }
