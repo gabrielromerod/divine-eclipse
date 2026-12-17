@@ -24,9 +24,9 @@ namespace DivineEclipse.Experience
         {
             if(Flow.Here!=Page.Loading)return;
             if(Match.Terminal){ToResult();return;}
-            if(Match.Abandoned){Flow.Go(Page.Abandoned);return;}
-            if(Match.Disconnected){Flow.Go(Page.Reconnecting);return;}
-            if(StreamReady)Flow.Go(Match.Eliminated?Page.Eliminated:Page.Match);
+            if(Match.Abandoned){ExplainExit();return;}
+            if(Match.Disconnected){HandleLoss(0);return;}
+            if(StreamReady){FieldReady=true;watching=false;Flow.Go(Page.Match);EndTick(0);}
         }
     }
 }
