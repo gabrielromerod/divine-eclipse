@@ -10,6 +10,12 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Original Menu loopback passed with operator finish and 25 events. Two WebSocket clients moved, but a 62 s absence was accepted and a killed server lost the match. Baseline evidence in art/evidence/online/baseline/. Installed iOS and Android support. ADB pending authorization. Unity scan found no candidate keys in inspected text or Mac player. Dedicated server keys created only after checking the ignore rule. No transfers yet.
 - Devnet funding plan fund-treasury-sol-001 and fund-treasury-usdc-001 in docs/22-diagnosis.md. Use the official endpoints and verify balances before signing or repeating anything.
 - Recorded approved rules, mode separation, outage holds and restoration in docs/decisions/2026-12-17-online-*.md. See docs/references/sdk-versions.md and docs/22-diagnosis.md. Circle treasury funding finalized. No SOL received, no signing or bot transfers. ADB still lists no device.
+- Testing revised integer settlement for tied placements, simultaneous eliminations and the last abandonment. Baseline reproducible from acaad0a2. New regression cases in server/tests/Divine.Tests/.
+- Updating tutorial control timing and four spoken lessons. Reuse the cached offline narrator and verify normalized takes in art/evidence/ui/voice-training.json.
+- Four revised clips regenerated, 37 speech takes verified from −18.5 to −17.86 LUFS in art/evidence/ui/voice-training.json. Reviewed c96913da’s atlas generation, positioning and Editor capture in art/evidence/online/visuals/map/.
+- Plan fund-treasury-sol-002. Check genesis, balance and all recent treasury receipts, then request 1 test SOL using the official CLI only if the first request never landed. Record result in docs/22-diagnosis.md.
+- Second CLI request fund-treasury-sol-002 returned no signature. Only one Circle receipt, zero SOL. No more funding attempts while blocked. Added rule tests for 450-step altar timing, alliance, Lost Relic and ties.
+- 173 server tests passed, including world control and standings. Baseline ARM64 APK built. Scan uncompressed APK entries for recognizable private keys in art/evidence/online/baseline/android.txt. Verify the current USB connection before device testing.
 
 ## Unity player journey · 2026-12-16
 

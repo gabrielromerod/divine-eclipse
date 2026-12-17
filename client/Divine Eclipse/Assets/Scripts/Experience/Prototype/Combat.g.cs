@@ -95,14 +95,14 @@ using Divine.Core;
 using DivineEclipse.Arena;
     /// <summary>
     /// Turns where champions stand into objective actions, once a second: walking over loot picks it
-    /// up, entering a sanctuary secures it, standing on an altar earns its ticks, reaching the lost
-    /// relic completes its contract and holding the center alone captures the relic. The money rules
+    /// up, entering a sanctuary secures it, standing on an altar earns its ticks, carrying the Lost
+    /// Relic to a sanctuary completes its contract and holding the center alone captures the relic. The money rules
     /// themselves stay in the match; this only decides who is close enough.
     /// </summary>
-    public sealed class WorldRules
+    public sealed partial class WorldRules
     {
         public const float PickupReach = 2.2f;
-        public const int AltarEverySeconds = 5;
+        public const int AltarEverySeconds = ContractRules.AltarSeconds;
         public const int WaveEverySeconds = 60;
         public const int WaveCount = 4;
         private int _wave;
@@ -112,8 +112,6 @@ using DivineEclipse.Arena;
         private readonly PracticeSession _game;
         private readonly IReadOnlyList<string> _wallets;
         private readonly Action<string, int, long, GroundPoint> _announce;
-        private readonly Dictionary<string, long> _lastTick = new Dictionary<string, long>();
-        private long _seconds;
 
         public WorldMap Map { get; }
 
@@ -129,9 +127,9 @@ using DivineEclipse.Arena;
 
         public bool IsVisible(LootDrop drop) => _match.Elapsed >= AppearsAt(drop.Id);
 
-        public void Step()
+        public void Step(bool includeAltar = true)
         {
-            _seconds++;
+            if (includeAltar) Control(MatchCombat.StepsPerSecond);
             if (_wave < WaveCount && _match.Elapsed >= WaveEverySeconds * (_wave + 1))
             {
                 _wave++;
@@ -145,9 +143,9 @@ using DivineEclipse.Arena;
                 if (!unit.Alive || !_match.Alive.Contains(_wallets[i])) continue;
                 Attempt(() => Cache(i, unit));
                 Attempt(() => Loot(i, unit));
-                Attempt(() => Altar(i, unit));
                 Attempt(() => LostRelic(i, unit));
             }
+            Alliance();
             Attempt(Relic);
         }
 
@@ -155,7 +153,8 @@ using DivineEclipse.Arena;
         private static void Attempt(Action action)
         {
             try { action(); }
-            catch (InvalidOperationException) { }
+            catch (InvalidOperationException e) when (e.Message == "WRONG_STATE" || e.Message == "ALREADY_PAID" ||
+                e.Message == "BUDGET_SHORT" || e.Message == "CAP_REACHED" || e.Message == "NOTHING_TO_FUND") { }
         }
 
         private void Loot(int index, Fighter unit)
@@ -190,33 +189,6 @@ using DivineEclipse.Arena;
 
         private bool InSanctuary(GroundPoint p) => Map.Sanctuaries.Any(s => p.Distance(s.Point) <= s.Radius);
 
-        private void Altar(int index, Fighter unit)
-        {
-            if (!Map.Altars.Any(a => unit.position.Distance(a.Point) <= a.Radius + 1f)) return;
-            string wallet = _wallets[index];
-            foreach (Contract c in Active(ContractKind.AltarOfFaith))
-            {
-                if (!c.Accepted.Contains(wallet)) _match.Objectives.Accept(c.Id, wallet);
-                string key = c.Id;
-                if (_lastTick.TryGetValue(key, out long last) && _seconds - last < AltarEverySeconds) continue;
-                _lastTick[key] = _seconds;
-                _match.Objectives.AltarTick(c.Id, wallet, c.TicksPaid + 1);
-                _announce("AltarTick", index, ContractRules.AltarTick, unit.position);
-            }
-        }
-
-        private void LostRelic(int index, Fighter unit)
-        {
-            if (Map.LostRelic == null || unit.position.Distance(Map.LostRelic.Point) > PickupReach + 1) return;
-            string wallet = _wallets[index];
-            foreach (Contract c in Active(ContractKind.LostRelic))
-            {
-                if (!c.Accepted.Contains(wallet)) _match.Objectives.Accept(c.Id, wallet);
-                _match.Objectives.Complete(c.Id, wallet);
-                _announce("ContractDone", index, c.Reward, unit.position);
-            }
-        }
-
         private IEnumerable<Contract> Active(ContractKind kind) =>
             _match.Objectives.Contracts.Where(c => c.Kind == kind && c.State == ContractState.Active).ToList();
 
@@ -230,6 +202,94 @@ using DivineEclipse.Arena;
             _match.Objectives.CaptureRelic(_wallets[near[0]], 1);
             _announce(_match.Objectives.RelicState == RelicState.Captured ? "RelicCaptured" : "RelicProgress",
                 near[0], _match.Objectives.RelicProgress, Map.Relic.Point);
+        }
+    }
+}
+#endregion
+
+#region src/Divine.Combat/World/WorldRules.Contracts.cs
+#nullable disable
+namespace Divine.Combat
+{
+using System.Collections.Generic;
+using System.Linq;
+using Divine.Core;
+using DivineEclipse.Arena;
+    public sealed partial class WorldRules
+    {
+        private readonly Dictionary<(string contract, string wallet, string altar), int> _control =
+            new Dictionary<(string, string, string), int>();
+
+        public int HeldFrames(string contract, string wallet, string altar) =>
+            _control.TryGetValue((contract, wallet, altar), out int frames) ? frames : 0;
+
+        // The server samples every simulation step. A contested ring pauses progress for both players.
+        public void Control(int frames = 1)
+        {
+            foreach (var contract in _match.Objectives.Contracts)
+            {
+                if (contract.Kind != ContractKind.AltarOfFaith || contract.State != ContractState.Active) continue;
+                foreach (var altar in Map.Altars)
+                {
+                    if (contract.State != ContractState.Active) break;
+                    int holder = -1;
+                    for (int i = 0; i < _wallets.Count; i++)
+                    {
+                        Fighter hero = _game.Units[i];
+                        if (!hero.Alive || hero.position.Distance(altar.Point) > altar.Radius) continue;
+                        if (holder != -1) { holder = -1; break; }
+                        holder = i;
+                    }
+                    if (holder < 0) continue;
+                    string wallet = _wallets[holder];
+                    if ((contract.Recipient != null && contract.Recipient != wallet) || !_match.Alive.Contains(wallet)) continue;
+                    if (!contract.Accepted.Contains(wallet)) _match.Objectives.Accept(contract.Id, wallet);
+                    var key = (contract.Id, wallet, altar.Id);
+                    int count = HeldFrames(contract.Id, wallet, altar.Id) + frames;
+                    int duration = AltarEverySeconds * MatchCombat.StepsPerSecond;
+                    _control[key] = count;
+                    if (count < duration) continue;
+                    _match.Objectives.AltarTick(contract.Id, wallet, contract.TicksPaid + 1);
+                    _control[key] -= duration;
+                    _announce("AltarTick", holder, ContractRules.AltarTick, altar.Point);
+                }
+            }
+        }
+
+        private void Alliance()
+        {
+            foreach (var c in Active(ContractKind.DivineAlliance))
+            {
+                if (c.LockedSplit.Count < 2) continue;
+                var participants = Enumerable.Range(0, _wallets.Count).Where(i =>
+                    c.LockedSplit.ContainsKey(_wallets[i]) && _match.Alive.Contains(_wallets[i]) && _game.Units[i].Alive).ToArray();
+                if (participants.Length != c.LockedSplit.Count) continue;
+                if (!Map.Altars.Any(a => participants.All(i => _game.Units[i].position.Distance(a.Point) <= a.Radius))) continue;
+                _match.Objectives.Complete(c.Id, _wallets[participants[0]]);
+                foreach (int i in participants)
+                    _announce("AllianceCompleted", i, c.Reward * c.LockedSplit[_wallets[i]] / 100, _game.Units[i].position);
+            }
+        }
+
+        private void LostRelic(int index, Fighter unit)
+        {
+            if (Map.LostRelic == null) return;
+            string wallet = _wallets[index];
+            foreach (Contract c in Active(ContractKind.LostRelic))
+            {
+                if (c.Carrier == wallet && InSanctuary(unit.position))
+                {
+                    _match.Objectives.Complete(c.Id, wallet);
+                    _announce("ContractDone", index, c.Reward, unit.position);
+                }
+                else if (c.Carrier == null && unit.position.Distance(Map.LostRelic.Point) <= PickupReach &&
+                    (c.Recipient == null || c.Recipient == wallet))
+                {
+                    _match.Objectives.Accept(c.Id, wallet);
+                    _match.Objectives.CarryRelic(c.Id, wallet);
+                    _announce("LostRelicPicked", index, 0, unit.position);
+                }
+            }
         }
     }
 }
@@ -343,7 +403,7 @@ using DivineEclipse.Arena;
         private readonly Dictionary<int, (int by, double at)> _lastDamager = new Dictionary<int, (int, double)>();
         private readonly double[] _dealt;
         private readonly WorldRules _world;
-        private long _steps, _worldSecond;
+        private long _steps;
 
         public PracticeSession Game { get; }
         public IReadOnlyList<string> Wallets => _wallets;
@@ -361,6 +421,8 @@ using DivineEclipse.Arena;
             _shield = new ArmorShield(match, wallets);
             Game.Filter = _shield;
             _dealt = new double[wallets.Count];
+            _kills = new int[wallets.Count];
+            Game.Clock.AllowOvertime(MatchTiming.SuddenDeathSeconds);
             Game.OnNotice += Receive;
             _world = new WorldRules(new WorldMap(data.Map), match, Game, wallets, Announce);
         }
@@ -371,21 +433,35 @@ using DivineEclipse.Arena;
 
         public long[] ArmorLeft(string wallet) => _shield.Remaining(wallet);
 
-        /// <summary>Catches the arena up with real time, then with the match clock.</summary>
+        /// <summary>Bound work per call without discarding outstanding simulation steps.</summary>
         public void Update()
         {
-            if (_match.State == MatchState.Settled || _match.State == MatchState.Cancelled) return;
-            if (_match.Elapsed >= MatchTiming.PreparationSeconds && !Game.Clock.Combat) Game.Skip();
+            if (!Running()) return;
             long owed = (long)(_wall.Elapsed.TotalSeconds * StepsPerSecond) - _steps;
-            for (long i = 0; i < Math.Min(owed, MaxStepsPerUpdate); i++)
-            {
-                Game.Tick(default);
-                _steps++;
-            }
-            if (owed > MaxStepsPerUpdate) _steps += owed - MaxStepsPerUpdate;
-            long second = (long)_wall.Elapsed.TotalSeconds;
-            if (second != _worldSecond) { _worldSecond = second; _world.Step(); }
+            for (long i = 0; i < Math.Min(owed, MaxStepsPerUpdate); i++) AdvanceStep();
+        }
+
+        private bool Running()
+        {
             if (_match.State == MatchState.Ending && _match.Alive.Count > 1) SettleTie();
+            if (_match.State != MatchState.Combat && _match.State != MatchState.SuddenDeath &&
+                _match.State != MatchState.Preparation) return false;
+            if (_match.Elapsed >= MatchTiming.PreparationSeconds && !Game.Clock.Combat) Game.Skip();
+            return true;
+        }
+
+        /// <summary>Exact fixed step used by the host, recovery replay and accelerated tests.</summary>
+        public void AdvanceStep()
+        {
+            if (!Running()) return;
+            _inStep = true;
+            try { Game.Tick(default); }
+            finally { _inStep = false; }
+            _steps++;
+            ResolveDeaths();
+            if (_match.State == MatchState.Ending) return;
+            _world.Control();
+            if (_steps % StepsPerSecond == 0) _world.Step(false);
         }
 
         public void Steer(string wallet, GroundPoint move)
@@ -450,32 +526,56 @@ using DivineEclipse.Arena;
             if (notice.kind == Signal.Defeat && notice.subject < _wallets.Count) Eliminated(notice);
         }
 
+        private readonly int[] _kills;
+        private readonly Dictionary<string, string> _defeats = new Dictionary<string, string>();
+        private bool _inStep;
+
         private void Remember(Notice notice)
         {
-            if (notice.kind != Signal.Damage || notice.other < 0 || notice.other >= _wallets.Count) return;
-            if (notice.subject < _wallets.Count) _lastDamager[notice.subject] = (notice.other, Game.Clock.MatchSeconds);
-            if (notice.slot >= -1) _dealt[notice.other] += notice.amount;
+            if (notice.kind != Signal.Damage || notice.other < 0 || notice.other >= _wallets.Count ||
+                notice.subject >= _wallets.Count || notice.subject == notice.other) return;
+            _lastDamager[notice.subject] = (notice.other, Game.Clock.Now);
+            _dealt[notice.other] += notice.amount;
         }
 
         private void Eliminated(Notice notice)
         {
             string victim = _wallets[notice.subject];
-            // Once the match has a winner or has not reached combat, deaths no longer move money.
             if (_match.State != Core.MatchState.Combat && _match.State != Core.MatchState.SuddenDeath) return;
             if (!_match.Alive.Contains(victim)) return;
-            int by = notice.other >= 0 && notice.other < _wallets.Count ? notice.other : RecentDamager(notice.subject);
-            string killer = by >= 0 && by != notice.subject ? _wallets[by] : null;
-            _match.Eliminate(victim, killer);
+            int by = notice.other >= 0 && notice.other < _wallets.Count && notice.other != notice.subject
+                ? notice.other : RecentDamager(notice.subject);
+            string killer = by >= 0 && !_match.HasAbandoned(_wallets[by]) ? _wallets[by] : null;
+            if (killer != null) _kills[by]++;
+            _defeats[victim] = killer;
+            if (!_inStep) ResolveDeaths();
         }
 
-        // Rule G9: a death with no attacker credits the last player to damage the victim within 10 s.
-        private int RecentDamager(int unit) =>
-            _lastDamager.TryGetValue(unit, out var hit) && Game.Clock.MatchSeconds - hit.at <= LastHitWindow ? hit.by : -1;
+        private void ResolveDeaths()
+        {
+            if (_defeats.Count == 0) return;
+            _match.EliminateTogether(_defeats, wallet => _dealt[IndexOf(wallet)]);
+            _defeats.Clear();
+        }
 
-        /// <summary>Rule G10: at the time limit, survivors rank by the damage they dealt.</summary>
+        private int RecentDamager(int unit) =>
+            _lastDamager.TryGetValue(unit, out var hit) && Game.Clock.Now - hit.at <= LastHitWindow ? hit.by : -1;
+
         private void SettleTie()
         {
-            var order = _match.Alive.OrderByDescending(w => _dealt[IndexOf(w)]).ToList();
+            var ranked = _match.Alive.Select(w => IndexOf(w))
+                .GroupBy(i => (health: (double)Game.Units[i].hp / Game.Units[i].MaxHp, damage: _dealt[i], kills: _kills[i]))
+                .OrderByDescending(g => g.Key.health).ThenByDescending(g => g.Key.damage).ThenByDescending(g => g.Key.kills);
+            var order = new List<string>();
+            foreach (var group in ranked)
+            {
+                int top = group.First();
+                foreach (int i in group)
+                {
+                    order.Add(_wallets[i]);
+                    if (i != top) _match.Tie(_wallets[top], _wallets[i]);
+                }
+            }
             _match.SetTiebreak(order);
         }
     }

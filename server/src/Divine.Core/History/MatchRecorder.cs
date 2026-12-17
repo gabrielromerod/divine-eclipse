@@ -13,10 +13,9 @@ namespace Divine.Core
             IReadOnlyList<string> standings = match.FinalStandings;
             var seats = match.Roster.Select(wallet =>
             {
-                int index = standings.ToList().IndexOf(wallet);
                 Draw draw = entry.Draws[wallet];
                 result.Payouts.TryGetValue(wallet, out long payout);
-                return new SeatRecord(wallet, draw.Champion, draw.Pantheon, match.StakeOf(wallet), index < 0 ? standings.Count + 1 : index + 1, payout);
+                return new SeatRecord(wallet, draw.Champion, draw.Pantheon, match.StakeOf(wallet), match.PlaceOf(wallet), payout);
             }).OrderBy(s => s.Place).ToList();
 
             long pot = seats.Sum(s => s.Payout) + result.PlatformReserve;

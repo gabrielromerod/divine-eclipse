@@ -12,6 +12,18 @@ namespace Divine.Core
         private readonly HashSet<string> _abandoned = new HashSet<string>();
         private IReadOnlyList<string>? _tiebreak;
 
+        private readonly Dictionary<string, string> _tiedWith = new Dictionary<string, string>();
+        public bool Ranked => _tiebreak != null;
+
+        public void Tie(string first, string next) => _tiedWith[next] = first;
+
+        public int Place(string wallet, IReadOnlyList<string> order)
+        {
+            if (_tiedWith.TryGetValue(wallet, out string? first)) wallet = first;
+            for (int i = 0; i < order.Count; i++) if (order[i] == wallet) return i + 1;
+            return order.Count + 1;
+        }
+
         public MatchStandings(MatchRoster roster) { _roster = roster; }
 
         public IReadOnlyList<string> Alive =>
@@ -36,7 +48,12 @@ namespace Divine.Core
         }
 
         /// <summary>Required when several players survive to the end. Order is best first.</summary>
-        public void SetTiebreak(IReadOnlyList<string> survivorsBestFirst) => _tiebreak = survivorsBestFirst;
+        public void SetTiebreak(IReadOnlyList<string> survivorsBestFirst)
+        {
+            var live = Alive;
+            Guard.Require(live.Count == survivorsBestFirst.Count && live.All(survivorsBestFirst.Contains), "BAD_STANDINGS");
+            _tiebreak = survivorsBestFirst.ToList();
+        }
 
         /// <summary>Survivors first, then the eliminated from last out to first out. Abandoned players are unplaced.</summary>
         public List<string> Build()

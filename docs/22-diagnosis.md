@@ -21,6 +21,12 @@ The server passed 168 tests with two NU1903 advisories for System.Text.Json 11.0
 
 The [toolchain inventory](references/sdk-versions.md) covers installed versions and integration sources. Android, iOS, WebGL and macOS modules are present on this Apple Silicon Mac with Xcode 27.3. The USB tree includes a Huawei MNA-LX9, but ADB lists no authorized device. No iPhone was listed. The initial Android build uses a disposable copy of the baseline. No Phantom account has been inspected or used.
 
+## Rule checks
+
+[173 .NET tests](../art/evidence/online/rules.txt) passed after the initial fixes. [OnlineRuleTests](../server/tests/Divine.Tests/OnlineRuleTests.cs) exercise 450 active steps per altar payment, interruptions and contests, split expiry, alliance completion at an altar, sanctuary delivery, simultaneous deaths and shared prizes. [ForfeitTests](../server/tests/Divine.Tests/ForfeitTests.cs) cover the final abandonment. Combat and money tests use local adapters. They do not prove a token transfer.
+
+[Android baseline](../art/evidence/online/baseline/android.txt) covers the APK built from the starting revision. [Editor captures](art/online-visuals.md) show the revised training map and draft. The wallet animation fixture injects phase names for visual checks. It cannot prove a signature.
+
 ## Devnet operations
 
 Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.
@@ -29,3 +35,4 @@ Check chain state before each retry. Only a confirmed signature proves transfer.
 | --- | --- | --- |
 | `fund-treasury-sol-001` | Request 2 Devnet SOL from the official Solana faucet for treasury fees. Address `C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9`. | CLI returned no signature. Rechecked at zero lamports. |
 | `fund-treasury-usdc-001` | Request 20 test USDC from Circle for the same treasury after checking existing funds. | [Finalized in slot 534183695](https://explorer.solana.com/tx/2skx12hEvyT1waNr3HWYHHfqni4vCdSSwEdtUpgqqTZMM7mR2HAJfcCYgX3tmvH8xFdyP51HnDzzNKVSeqjNYnkK?cluster=devnet). Verified 20,000,000 units. |
+| `fund-treasury-sol-002` | One smaller official CLI request for 1 test SOL after verifying zero balance and only the Circle receipt. | CLI failed without a signature. Chain still reports zero lamports. Further requests paused. |

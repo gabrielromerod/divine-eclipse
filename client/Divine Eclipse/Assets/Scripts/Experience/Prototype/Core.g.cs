@@ -373,7 +373,6 @@ using System.Collections.Generic;
             if (_state.Abandoned.Contains(player)) return;
 
             List<string> recipients = _state.Eligible(except: player);
-            if (recipients.Count == 0) throw new InvalidOperationException("NO_ELIGIBLE_RECIPIENTS");
 
             long armor = _state.Ledger.Balance(Accounts.Armor(player));
             long returned = Math.Min(armor, _state.Stake[player]);
@@ -386,7 +385,7 @@ using System.Collections.Generic;
             Add(entries, Accounts.Earnings(player), Accounts.Forfeit, earnings);
             ShareEqually(entries, excess + earnings, recipients);
 
-            if (entries.Count == 0 || _state.Post($"forfeit:{player}", "forfeit", entries))
+            if (_state.Post($"forfeit:{player}", "forfeit", entries))
             {
                 _state.Abandoned.Add(player);
                 _state.Pieces[player] = new long[3];
@@ -395,7 +394,7 @@ using System.Collections.Generic;
 
         private static void ShareEqually(List<LedgerEntry> entries, long pool, List<string> recipients)
         {
-            if (pool == 0) return;
+            if (pool == 0 || recipients.Count == 0) return;
             long[] shares = LargestRemainder.SplitEqually(pool, recipients.Count);
             for (int i = 0; i < recipients.Count; i++)
                 Add(entries, Accounts.Forfeit, Accounts.Earnings(recipients[i]), shares[i]);
@@ -450,7 +449,18 @@ using System.Collections.Generic;
 
         public void Join(string player, long stake, long[]? pieces = null) => _entry.Join(player, stake, pieces);
 
-        public void StartMatch() => _entry.StartMatch();
+        public void StartMatch(IReadOnlyList<string>? roster = null)
+        {
+            // Funding order varies with network latency. All remainder ties use seat order.
+            if (roster != null) _state.Players.Sort((a, b) => Index(roster, a).CompareTo(Index(roster, b)));
+            _entry.StartMatch();
+        }
+
+        private static int Index(IReadOnlyList<string> order, string wallet)
+        {
+            for (int i = 0; i < order.Count; i++) if (order[i] == wallet) return i;
+            throw new System.InvalidOperationException("NOT_IN_ROSTER");
+        }
 
         public void CreditEarning(string sourceId, string bucket, string player, long amount) =>
             _rewards.Credit(sourceId, bucket, player, amount);
@@ -472,7 +482,8 @@ using System.Collections.Generic;
 
         public void Forfeit(string player) => _forfeit.Forfeit(player);
 
-        public Settlement Settle(IReadOnlyList<string> placements) => _settlement.Settle(placements);
+        public Settlement Settle(IReadOnlyList<string> placements, System.Func<string, int>? place = null) =>
+            _settlement.Settle(placements, place);
 
         public Settlement Cancel() => _cancellation.Cancel();
 
@@ -541,12 +552,12 @@ using System.Linq;
         public SettlementService(EconomyState state) { _state = state; }
 
         /// <param name="placements">The top finishers in order, up to three.</param>
-        public Settlement Settle(IReadOnlyList<string> placements)
+        public Settlement Settle(IReadOnlyList<string> placements, Func<string, int>? place = null)
         {
             List<string> eligible = _state.Eligible();
-            if (eligible.Count == 0) throw new InvalidOperationException("NO_ELIGIBLE_RECIPIENTS");
+            if (eligible.Count == 0) return EveryoneLeft();
 
-            var entries = PrizeEntries(placements);
+            var entries = PrizeEntries(placements, place);
             entries.AddRange(UnclaimedEntries(Accounts.Contracts, eligible));
             entries.AddRange(UnclaimedEntries(Accounts.Loot, eligible));
             if (entries.Count > 0) _state.Post("settle:distribute", "settle_distribute", entries);
@@ -556,7 +567,7 @@ using System.Linq;
             return result;
         }
 
-        private List<LedgerEntry> PrizeEntries(IReadOnlyList<string> placements)
+        private List<LedgerEntry> PrizeEntries(IReadOnlyList<string> placements, Func<string, int>? place)
         {
             var entries = new List<LedgerEntry>();
             long fund = _state.Ledger.Balance(Accounts.Ascension);
@@ -564,9 +575,18 @@ using System.Linq;
 
             long[] weights = PrizeWeights.Take(Math.Min(3, placements.Count)).ToArray();
             long[] prizes = LargestRemainder.Split(fund, weights);
-            for (int i = 0; i < prizes.Length; i++)
-                if (prizes[i] > 0)
-                    entries.Add(new LedgerEntry(Accounts.Ascension, Accounts.Earnings(placements[i]), prizes[i]));
+            int offset = 0;
+            while (offset < prizes.Length)
+            {
+                int end = offset + 1;
+                while (place != null && end < placements.Count && place(placements[end]) == place(placements[offset])) end++;
+                long pool = prizes.Skip(offset).Take(end - offset).Sum();
+                var shares = LargestRemainder.SplitEqually(pool, end - offset);
+                for (int i = offset; i < end; i++)
+                    if (shares[i - offset] > 0)
+                        entries.Add(new LedgerEntry(Accounts.Ascension, Accounts.Earnings(placements[i]), shares[i - offset]));
+                offset = end;
+            }
             return entries;
         }
 
@@ -580,6 +600,28 @@ using System.Linq;
             for (int i = 0; i < eligible.Count; i++)
                 if (shares[i] > 0) entries.Add(new LedgerEntry(bucket, Accounts.Earnings(eligible[i]), shares[i]));
             return entries;
+        }
+
+        // Each intact stake was already set aside under returned:<wallet>. Pool everything else.
+        private Settlement EveryoneLeft()
+        {
+            var entries = new List<LedgerEntry>();
+            long total = 0;
+            var protectedAccounts = new HashSet<string>(_state.Players.Select(Accounts.Returned));
+            foreach (var pair in _state.Ledger.Snapshot().OrderBy(p => p.Key, StringComparer.Ordinal))
+            {
+                if (pair.Key == Accounts.External || protectedAccounts.Contains(pair.Key) || pair.Value <= 0) continue;
+                if (pair.Key != Accounts.Pot) entries.Add(new LedgerEntry(pair.Key, Accounts.Pot, pair.Value));
+                total += pair.Value;
+            }
+            long[] weights = _state.Players.Select(p => Usdc.Ticket + _state.Stake[p]).ToArray();
+            var refunds = LargestRemainder.Split(total, weights);
+            for (int i = 0; i < refunds.Length; i++)
+                if (refunds[i] > 0) entries.Add(new LedgerEntry(Accounts.Pot, Accounts.Returned(_state.Players[i]), refunds[i]));
+            _state.Post("settle:all-abandoned", "refund_all_abandoned", entries);
+            var result = PayEveryone();
+            _state.AssertClosed();
+            return result;
         }
 
         private Settlement PayEveryone()
@@ -706,10 +748,9 @@ using System.Linq;
             IReadOnlyList<string> standings = match.FinalStandings;
             var seats = match.Roster.Select(wallet =>
             {
-                int index = standings.ToList().IndexOf(wallet);
                 Draw draw = entry.Draws[wallet];
                 result.Payouts.TryGetValue(wallet, out long payout);
-                return new SeatRecord(wallet, draw.Champion, draw.Pantheon, match.StakeOf(wallet), index < 0 ? standings.Count + 1 : index + 1, payout);
+                return new SeatRecord(wallet, draw.Champion, draw.Pantheon, match.StakeOf(wallet), match.PlaceOf(wallet), payout);
             }).OrderBy(s => s.Place).ToList();
 
             long pot = seats.Sum(s => s.Payout) + result.PlatformReserve;
@@ -871,6 +912,7 @@ using System;
 namespace Divine.Core
 {
 using System.Collections.Generic;
+using System.Linq;
     /// <summary>The actions players and the server perform while a match is being played.</summary>
     public sealed partial class Match
     {
@@ -922,7 +964,8 @@ using System.Collections.Generic;
         public void Abandon(string player)
         {
             Guard.Require(IsPlaying, "WRONG_STATE");
-            if (_standings.HasAbandoned(player)) return;
+            Guard.Require(_roster.Contains(player), "NOT_IN_ROSTER");
+            if (_standings.IsOut(player)) return;
             Economy.Forfeit(player);
             _standings.MarkAbandoned(player);
             Objectives.PlayerOut(player);
@@ -930,6 +973,27 @@ using System.Collections.Generic;
             _standings.MarkEliminated(player);
             CheckForWinner();
         }
+
+        /// <summary>Resolve one simulation step as a group, before testing for a winner.</summary>
+        public void EliminateTogether(IReadOnlyDictionary<string, string?> victims, System.Func<string, double> damage)
+        {
+            Guard.Require(InCombat, "NOT_COMBAT");
+            var active = _standings.Alive;
+            foreach (var group in active.Where(victims.ContainsKey).GroupBy(damage).OrderBy(g => g.Key))
+            {
+                string first = group.First();
+                foreach (var victim in group.Reverse())
+                {
+                    if (first != victim) _standings.Tie(first, victim);
+                    Economy.Eliminate(victim, victims[victim]);
+                    _standings.MarkEliminated(victim);
+                    Objectives.PlayerOut(victim);
+                }
+            }
+            CheckForWinner();
+        }
+
+        public void Tie(string first, string next) => _standings.Tie(first, next);
 
         public void SetTiebreak(IReadOnlyList<string> survivorsBestFirst) => _standings.SetTiebreak(survivorsBestFirst);
 
@@ -983,6 +1047,9 @@ using System.Collections.Generic;
         public IReadOnlyList<string> Alive => _standings.Alive;
         public long Elapsed => _phases.Elapsed(_clock.NowSeconds);
         public long PhaseEndsAt => _phases.EndsAt(State);
+        public bool HasAbandoned(string player) => _standings.HasAbandoned(player);
+        public bool CanFinish => State == MatchState.Ending && (Alive.Count <= 1 || _standings.Ranked);
+        public int PlaceOf(string player) => _standings.Place(player, FinalStandings);
         public long StakeOf(string player) => _roster.StakeOf(player);
 
         /// <summary>The value on each armor slot of a player.</summary>
@@ -1021,7 +1088,7 @@ using System.Collections.Generic;
 
         private void BeginPreparation()
         {
-            Economy.StartMatch();
+            Economy.StartMatch(Roster);
             State = MatchState.Preparation;
             _phases.StartMatch(_clock.NowSeconds);
         }
@@ -1105,7 +1172,7 @@ using System.Collections.Generic;
         {
             List<string> standings = _standings.Build();
             _objectives.CloseOut();
-            Settlement result = _economy.Settle(standings.GetRange(0, Math.Min(3, standings.Count)));
+            Settlement result = _economy.Settle(standings, w => _standings.Place(w, standings));
             PayWallets(result);
             return Last = new MatchOutcome(result, standings);
         }
@@ -1227,6 +1294,18 @@ using System.Linq;
         private readonly HashSet<string> _abandoned = new HashSet<string>();
         private IReadOnlyList<string>? _tiebreak;
 
+        private readonly Dictionary<string, string> _tiedWith = new Dictionary<string, string>();
+        public bool Ranked => _tiebreak != null;
+
+        public void Tie(string first, string next) => _tiedWith[next] = first;
+
+        public int Place(string wallet, IReadOnlyList<string> order)
+        {
+            if (_tiedWith.TryGetValue(wallet, out string? first)) wallet = first;
+            for (int i = 0; i < order.Count; i++) if (order[i] == wallet) return i + 1;
+            return order.Count + 1;
+        }
+
         public MatchStandings(MatchRoster roster) { _roster = roster; }
 
         public IReadOnlyList<string> Alive =>
@@ -1251,7 +1330,12 @@ using System.Linq;
         }
 
         /// <summary>Required when several players survive to the end. Order is best first.</summary>
-        public void SetTiebreak(IReadOnlyList<string> survivorsBestFirst) => _tiebreak = survivorsBestFirst;
+        public void SetTiebreak(IReadOnlyList<string> survivorsBestFirst)
+        {
+            var live = Alive;
+            Guard.Require(live.Count == survivorsBestFirst.Count && live.All(survivorsBestFirst.Contains), "BAD_STANDINGS");
+            _tiebreak = survivorsBestFirst.ToList();
+        }
 
         /// <summary>Survivors first, then the eliminated from last out to first out. Abandoned players are unplaced.</summary>
         public List<string> Build()
@@ -1587,7 +1671,7 @@ using System.Linq;
             foreach (MatchEntry entry in _matches.Values.ToList())
             {
                 entry.Match.Tick();
-                if (entry.Match.State == MatchState.Ending && entry.Match.Alive.Count <= 1) Complete(entry);
+                if (entry.Match.CanFinish) Complete(entry);
             }
         }
 
@@ -1614,11 +1698,9 @@ using System.Linq;
         public Settlement Complete(MatchEntry entry)
         {
             Settlement result = entry.Match.Finish();
-            if (_recorded.Add(entry.Id) && entry.Match.FinalStandings.Count > 0 && !BotRoster.IsBot(entry.Match.FinalStandings[0]))
-            {
-                string winner = entry.Match.FinalStandings[0];
-                _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);
-            }
+            if (_recorded.Add(entry.Id))
+                foreach (var winner in entry.Match.FinalStandings.Where(w => entry.Match.PlaceOf(w) == 1 && !BotRoster.IsBot(w)))
+                    _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);
             _history?.Record(MatchRecorder.Build(entry, _clock.NowSeconds));
             return result;
         }
@@ -1871,6 +1953,8 @@ using System.Collections.Generic;
     /// <summary>Approved amounts and timings for contracts (docs/07-economy.md).</summary>
     public static class ContractRules
     {
+        public const int AltarSeconds = 15;
+        public const int SplitSeconds = 30;
         public const long AltarTick = 50_000;
         public const int AltarMaxTicks = 8;
         public const long LifeSeconds = 180;
@@ -1895,6 +1979,8 @@ using System.Collections.Generic;
         public long ExpiresAt { get; }
         public ContractState State { get; internal set; } = ContractState.Active;
         public long Paid { get; internal set; }
+        public long ProposalEndsAt { get; internal set; }
+        public string? Carrier { get; internal set; }
         public int TicksPaid { get; internal set; }
         public List<string> Accepted { get; } = new List<string>();
         public Dictionary<string, int> Proposal { get; internal set; } = new Dictionary<string, int>();
@@ -2089,16 +2175,30 @@ using System.Linq;
     {
         private readonly ContractBook _book;
 
-        public CoopNegotiation(ContractBook book) { _book = book; }
+        private readonly Func<long> _now;
+        public CoopNegotiation(ContractBook book, Func<long> now) { _book = book; _now = now; }
+
+        public void Expire()
+        {
+            foreach (var contract in _book.All)
+                if (contract.LockedSplit.Count == 0 && contract.Proposal.Count > 0 && _now() >= contract.ProposalEndsAt)
+                {
+                    contract.Proposal.Clear();
+                    contract.Agreed.Clear();
+                }
+        }
 
         public void Propose(string id, string proposer, IReadOnlyDictionary<string, int> shares)
         {
             Contract contract = Open(id);
-            if (!shares.ContainsKey(proposer)) throw new InvalidOperationException("FORBIDDEN");
-            if (shares.Count < 2 || shares.Values.Any(s => s <= 0 || s % 10 != 0) || shares.Values.Sum() != 100)
+            Expire();
+            Guard.Require(contract.Proposal.Count == 0, "SPLIT_PENDING");
+            if (shares == null || !shares.ContainsKey(proposer)) throw new InvalidOperationException("FORBIDDEN");
+            if (shares.Count < 2 || shares.Values.Any(s => s <= 0 || s > 100 || s % 10 != 0) || shares.Values.Sum() != 100)
                 throw new InvalidOperationException("SPLIT_INVALID");
             if (shares.Keys.Any(p => !contract.Accepted.Contains(p))) throw new InvalidOperationException("NOT_ACCEPTED");
 
+            contract.ProposalEndsAt = Math.Min(contract.ExpiresAt, _now() + ContractRules.SplitSeconds);
             contract.Proposal = shares.ToDictionary(p => p.Key, p => p.Value);
             contract.Agreed.Clear();
             contract.Agreed.Add(proposer);
@@ -2107,6 +2207,7 @@ using System.Linq;
         public CoopOutcome Respond(string id, string player, bool agree)
         {
             Contract contract = Open(id);
+            Guard.Require(contract.ProposalEndsAt == 0 || _now() < contract.ProposalEndsAt, "SPLIT_EXPIRED");
             if (!contract.Proposal.ContainsKey(player)) throw new InvalidOperationException("FORBIDDEN");
             if (!agree)
             {
@@ -2125,7 +2226,7 @@ using System.Linq;
         {
             Contract contract = _book.Get(id);
             Guard.Require(contract.Kind == ContractKind.DivineAlliance, "WRONG_STATE");
-            Guard.Require(contract.State == ContractState.Active && contract.LockedSplit.Count == 0, "WRONG_STATE");
+            Guard.Require(contract.State == ContractState.Active && _now() < contract.ExpiresAt && contract.LockedSplit.Count == 0, "WRONG_STATE");
             return contract;
         }
     }
@@ -2258,7 +2359,7 @@ using System.Collections.Generic;
             _match = match;
             _book = new ContractBook(economy);
             _payouts = new ContractPayouts(economy, _book, match.RosterOrder);
-            _coop = new CoopNegotiation(_book);
+            _coop = new CoopNegotiation(_book, match.Now);
             _loot = new LootBook(economy);
             _caches = new CacheBook(economy);
             _relic = new RelicBook(economy, _loot);
@@ -2284,6 +2385,16 @@ using System.Collections.Generic;
         public void AltarTick(string id, string player, int tick) { Playing(); _payouts.AltarTick(id, player, tick, _match.Now()); }
 
         public void Complete(string id, string player) { Playing(); _payouts.Complete(id, player, _match.Now()); }
+
+        public void CarryRelic(string id, string player)
+        {
+            Playing();
+            Acting(player);
+            var c = _book.Get(id);
+            Guard.Require(c.State == ContractState.Active && c.Kind == ContractKind.LostRelic &&
+                c.Carrier == null && c.Accepted.Contains(player) && c.ExpiresAt > _match.Now(), "WRONG_STATE");
+            c.Carrier = player;
+        }
 
         public void ProposeSplit(string id, string proposer, IReadOnlyDictionary<string, int> shares)
         {
@@ -2314,6 +2425,7 @@ using System.Collections.Generic;
         /// <summary>The player was eliminated or abandoned: unsecured loot returns to the map.</summary>
         public void PlayerOut(string player)
         {
+            foreach (var c in _book.All) if (c.Carrier == player) c.Carrier = null;
             _loot.DropCarriedBy(player);
             if (_relic.State == RelicState.Funded) _relic.Interrupt();
         }
@@ -2321,6 +2433,7 @@ using System.Collections.Generic;
         /// <summary>Issues a contract every 90 s until minute 12, expires old ones and funds the relic.</summary>
         public void Tick()
         {
+            _coop.Expire();
             long elapsed = _match.Elapsed();
             long start = _match.Now() - elapsed;
             for (; _nextSlot <= elapsed && _nextSlot < ContractRules.IssueUntilSeconds; _nextSlot += ContractRules.IssueEverySeconds)

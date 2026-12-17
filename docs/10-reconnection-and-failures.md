@@ -14,8 +14,12 @@ Source: design doc §10 · [Spanish original](source/Divine_Eclipse.es.md)
 - A temporary disconnect grants no automatic refund. Preserve credits during the reconnect window.
 - Leaving voluntarily or failing to reconnect within 60 seconds constitutes abandonment. Eliminate the player immediately in combat or at combat start if abandonment occurs during preparation.
 - Abandonment forfeits every credited match reward, including altar ticks, contracts and secured loot. The ticket is not refunded. Under the [paid armor decision](decisions/2026-12-16-paid-armor.md), the player keeps their intact paid armor, capped at the original stake. Unsecured loot drops on the map. Combat elimination alone preserves earnings.
-- Immediately move the balance to a unique, idempotent rollup forfeit entry. Divide it equally among all other participants who did not abandon using [largest remainders](07-economy.md#usdc-precision-and-rounding). Pay these shares once in the same end-of-match settlement after undelegation. The [no-recipient case](11-open-items.md) remains open.
+- Immediately move the balance to a unique, idempotent rollup forfeit entry. Divide it equally among all other participants who did not abandon using [largest remainders](07-economy.md#usdc-precision-and-rounding). Pay these shares once in the same end-of-match settlement after undelegation. If everyone abandons, return intact armor first and divide the rest in proportion to original entries as specified in [§7](07-economy.md#abandonment-and-redistribution).
 - Recover from authoritative state and available checkpoints without duplicating rewards.
+
+### Server downtime
+
+Freeze every active clock, including reconnect windows. A player who was already offline keeps their remaining time. A previously connected player gets a fresh 60 seconds after restoration. Downtime never counts toward abandonment. Cancel under the rules below if downtime exceeds ten minutes or if recovery cannot preserve money exactly. See the [recovery decision](decisions/2026-12-17-online-recovery.md).
 
 ## Cancellations after a verifiable server failure
 

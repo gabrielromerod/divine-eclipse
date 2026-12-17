@@ -41,7 +41,7 @@ namespace Divine.Core
         {
             List<string> standings = _standings.Build();
             _objectives.CloseOut();
-            Settlement result = _economy.Settle(standings.GetRange(0, Math.Min(3, standings.Count)));
+            Settlement result = _economy.Settle(standings, w => _standings.Place(w, standings));
             PayWallets(result);
             return Last = new MatchOutcome(result, standings);
         }

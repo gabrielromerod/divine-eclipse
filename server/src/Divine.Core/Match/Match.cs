@@ -39,6 +39,9 @@ namespace Divine.Core
         public IReadOnlyList<string> Alive => _standings.Alive;
         public long Elapsed => _phases.Elapsed(_clock.NowSeconds);
         public long PhaseEndsAt => _phases.EndsAt(State);
+        public bool HasAbandoned(string player) => _standings.HasAbandoned(player);
+        public bool CanFinish => State == MatchState.Ending && (Alive.Count <= 1 || _standings.Ranked);
+        public int PlaceOf(string player) => _standings.Place(player, FinalStandings);
         public long StakeOf(string player) => _roster.StakeOf(player);
 
         /// <summary>The value on each armor slot of a player.</summary>
@@ -77,7 +80,7 @@ namespace Divine.Core
 
         private void BeginPreparation()
         {
-            Economy.StartMatch();
+            Economy.StartMatch(Roster);
             State = MatchState.Preparation;
             _phases.StartMatch(_clock.NowSeconds);
         }

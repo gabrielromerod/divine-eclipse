@@ -36,7 +36,7 @@ namespace Divine.Core
             _match = match;
             _book = new ContractBook(economy);
             _payouts = new ContractPayouts(economy, _book, match.RosterOrder);
-            _coop = new CoopNegotiation(_book);
+            _coop = new CoopNegotiation(_book, match.Now);
             _loot = new LootBook(economy);
             _caches = new CacheBook(economy);
             _relic = new RelicBook(economy, _loot);
@@ -62,6 +62,16 @@ namespace Divine.Core
         public void AltarTick(string id, string player, int tick) { Playing(); _payouts.AltarTick(id, player, tick, _match.Now()); }
 
         public void Complete(string id, string player) { Playing(); _payouts.Complete(id, player, _match.Now()); }
+
+        public void CarryRelic(string id, string player)
+        {
+            Playing();
+            Acting(player);
+            var c = _book.Get(id);
+            Guard.Require(c.State == ContractState.Active && c.Kind == ContractKind.LostRelic &&
+                c.Carrier == null && c.Accepted.Contains(player) && c.ExpiresAt > _match.Now(), "WRONG_STATE");
+            c.Carrier = player;
+        }
 
         public void ProposeSplit(string id, string proposer, IReadOnlyDictionary<string, int> shares)
         {
@@ -92,6 +102,7 @@ namespace Divine.Core
         /// <summary>The player was eliminated or abandoned: unsecured loot returns to the map.</summary>
         public void PlayerOut(string player)
         {
+            foreach (var c in _book.All) if (c.Carrier == player) c.Carrier = null;
             _loot.DropCarriedBy(player);
             if (_relic.State == RelicState.Funded) _relic.Interrupt();
         }
@@ -99,6 +110,7 @@ namespace Divine.Core
         /// <summary>Issues a contract every 90 s until minute 12, expires old ones and funds the relic.</summary>
         public void Tick()
         {
+            _coop.Expire();
             long elapsed = _match.Elapsed();
             long start = _match.Now() - elapsed;
             for (; _nextSlot <= elapsed && _nextSlot < ContractRules.IssueUntilSeconds; _nextSlot += ContractRules.IssueEverySeconds)

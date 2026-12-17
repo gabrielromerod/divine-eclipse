@@ -97,7 +97,7 @@ namespace Divine.Core
             foreach (MatchEntry entry in _matches.Values.ToList())
             {
                 entry.Match.Tick();
-                if (entry.Match.State == MatchState.Ending && entry.Match.Alive.Count <= 1) Complete(entry);
+                if (entry.Match.CanFinish) Complete(entry);
             }
         }
 
@@ -124,11 +124,9 @@ namespace Divine.Core
         public Settlement Complete(MatchEntry entry)
         {
             Settlement result = entry.Match.Finish();
-            if (_recorded.Add(entry.Id) && entry.Match.FinalStandings.Count > 0 && !BotRoster.IsBot(entry.Match.FinalStandings[0]))
-            {
-                string winner = entry.Match.FinalStandings[0];
-                _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);
-            }
+            if (_recorded.Add(entry.Id))
+                foreach (var winner in entry.Match.FinalStandings.Where(w => entry.Match.PlaceOf(w) == 1 && !BotRoster.IsBot(w)))
+                    _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);
             _history?.Record(MatchRecorder.Build(entry, _clock.NowSeconds));
             return result;
         }
