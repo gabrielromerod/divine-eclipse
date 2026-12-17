@@ -120,3 +120,23 @@ fn partial_room_refunds_paid_seats_only() {
     r.close_out(&j, 2, j.root, r.received, 0, true).unwrap();
     assert!(r.cancelled);
 }
+
+#[test]
+fn cancellation_refunds_every_deposit_with_no_reserve() {
+    let (mut r, mut j) = fixture(false);
+    r.received = [5_000_000, 2_000_000, 0, 3_000_000];
+    r.delegated = true;
+    j.sealed = true;
+    j.sequence = 8;
+    j.index = 2;
+    let shift = [4_999_999, 2_000_001, 0, 3_000_000];
+    let fee = [4_999_999, 2_000_000, 0, 3_000_000];
+    assert!(r.close_out(&j, 8, j.root, shift, 0, true).is_err());
+    assert!(r.close_out(&j, 8, j.root, fee, 1, true).is_err());
+    assert!(!r.closed);
+    r.close_out(&j, 8, j.root, r.received, 0, true).unwrap();
+    assert!(r.closed && r.cancelled);
+    assert_eq!(r.received, r.amounts);
+    assert_eq!(r.reserve, 0);
+    assert!(r.close_out(&j, 8, j.root, r.received, 0, true).is_err());
+}
