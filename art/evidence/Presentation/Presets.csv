@@ -1,0 +1,5 @@
+platform,tier,asset,renderScale,shadowSize,range,cascades,soft,weights,mask,rateHz
+Android,Mobile,Mobile_RPAsset,0.8,1024,42,1,False,2,Shadowmask,24
+Standalone,Desktop,Desktop_RPAsset,1,2048,64,2,True,2,Shadowmask,60
+WebGL,Web,Web_RPAsset,0.8,1024,42,1,False,2,Shadowmask,24
+iPhone,Mobile,Mobile_RPAsset,0.8,1024,42,1,False,2,Shadowmask,24

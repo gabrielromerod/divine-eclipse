@@ -29,7 +29,7 @@ namespace DivineEclipse.Art
         [Serializable] public class LightReport
         {
             public string unity,quality,sky,reflection,lightingData,mode,lightmapper;
-            public int probeCount,probeReceivers,realtime,baked,mapped,probeResolution;
+            public int probeCount,probeReceivers,realtime,mixed,baked,mapped,probeResolution,shadowMasks;
             public float texelsPerMeter;
             public List<LightSample> samples=new List<LightSample>();
             public List<BakedMap> maps=new List<BakedMap>();
@@ -49,11 +49,13 @@ namespace DivineEclipse.Art
                 probeCount=LightmapSettings.lightProbes.count,probeReceivers=renderers.Count(r=>r.lightProbeUsage==LightProbeUsage.BlendProbes),
                 mode=LightmapSettings.lightmapsMode.ToString(),lightmapper=data.lightmapper.ToString(),
                 realtime=lights.Count(l=>l.lightmapBakeType==LightmapBakeType.Realtime),
+                mixed=lights.Count(l=>l.lightmapBakeType==LightmapBakeType.Mixed),
+                shadowMasks=LightmapSettings.lightmaps.Count(m=>m.shadowMask),
                 baked=lights.Count(l=>l.lightmapBakeType==LightmapBakeType.Baked),
                 texelsPerMeter=data.lightmapResolution,mapped=receivers.Length
             };
-            Require(report.realtime==1 && report.baked==9 && lights.Length==10 &&
-                RenderSettings.sun && RenderSettings.sun.type==LightType.Directional,"arena lights");
+            Require(report.realtime==0 && report.mixed==1 && report.shadowMasks>0 && report.baked==9 && lights.Length==10 &&
+                RenderSettings.sun && RenderSettings.sun.type==LightType.Directional && RenderSettings.sun.shadows!=LightShadows.None && RenderSettings.sun.lightmapBakeType==LightmapBakeType.Mixed,"arena lights");
             Require(report.sky==SkyFile && File.Exists(report.lightingData) && File.Exists(report.reflection),"environment data");
             Require(report.probeCount>400 && InScene<SkinnedMeshRenderer>(s).All(r=>r.lightProbeUsage==LightProbeUsage.BlendProbes),
                 "character light probes");

@@ -1,7 +1,7 @@
 {
   "champion": "Tsukuyomi",
-  "triangles": 10802,
-  "vertices": 5704,
+  "triangles": 12962,
+  "vertices": 6844,
   "materials": 2,
   "speed": 5.5,
   "releaseFrames": {
@@ -22,6 +22,11 @@
       "loopJointGapMm": 0.0,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
+      "maxSocketTurn": [
+        0.24,
+        38,
+        "GripR"
+      ],
       "maxSignRotationDeg": 0.137,
       "peakTurnFrame": 4
     },
@@ -31,7 +36,12 @@
       "loopJointGapMm": 0.0,
       "stanceSlideMm": 0.0141,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 14.003,
+      "maxSocketTurn": [
+        15.92,
+        4,
+        "GripR"
+      ],
+      "maxSignRotationDeg": 15.531,
       "peakTurnFrame": 5
     },
     "BasicAttack": {
@@ -40,6 +50,11 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
+      "maxSocketTurn": [
+        20.06,
+        9,
+        "LeftSign"
+      ],
       "maxSignRotationDeg": 9.515,
       "peakTurnFrame": 11
     },
@@ -49,6 +64,11 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
+      "maxSocketTurn": [
+        11.85,
+        16,
+        "Sign"
+      ],
       "maxSignRotationDeg": 11.85,
       "peakTurnFrame": 17
     },
@@ -58,6 +78,11 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
+      "maxSocketTurn": [
+        16.49,
+        16,
+        "Sign"
+      ],
       "maxSignRotationDeg": 16.488,
       "peakTurnFrame": 17
     },
@@ -67,6 +92,11 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
+      "maxSocketTurn": [
+        11.68,
+        32,
+        "LeftSign"
+      ],
       "maxSignRotationDeg": 9.903,
       "peakTurnFrame": 35
     },
@@ -76,7 +106,12 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
-      "maxSignRotationDeg": 6.846,
+      "maxSocketTurn": [
+        10.91,
+        2,
+        "LeftSign"
+      ],
+      "maxSignRotationDeg": 6.567,
       "peakTurnFrame": 3
     },
     "Death": {
@@ -85,6 +120,11 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
+      "maxSocketTurn": [
+        5.33,
+        21,
+        "GripR"
+      ],
       "maxSignRotationDeg": 4.745,
       "peakTurnFrame": 28
     },
@@ -94,6 +134,11 @@
       "loopJointGapMm": null,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
+      "maxSocketTurn": [
+        10.07,
+        25,
+        "RightHand"
+      ],
       "maxSignRotationDeg": 9.439,
       "peakTurnFrame": 29
     },
@@ -103,6 +148,11 @@
       "loopJointGapMm": 0.0,
       "stanceSlideMm": null,
       "reachOverflowMm": 0,
+      "maxSocketTurn": [
+        1.14,
+        23,
+        "Sign"
+      ],
       "maxSignRotationDeg": 1.144,
       "peakTurnFrame": 3
     }

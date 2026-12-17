@@ -25,13 +25,13 @@
         {
             "id": "DE_Inca_AltarCapture",
             "position": {
-                "x": 0.0,
+                "x": 1.0,
                 "y": 0.0,
-                "z": -24.0
+                "z": -25.0
             },
             "reference": 7866,
-            "visible": 7759,
-            "fraction": 0.9863971471786499
+            "visible": 7856,
+            "fraction": 0.9987286925315857
         },
         {
             "id": "DE_Egyptian_AltarCapture",

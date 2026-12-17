@@ -1,6 +1,7 @@
 {
     "champion": "Susanoo",
     "playMode": true,
+    "consoleErrors": 0,
     "items": [
         {
             "move": "BasicAttack",

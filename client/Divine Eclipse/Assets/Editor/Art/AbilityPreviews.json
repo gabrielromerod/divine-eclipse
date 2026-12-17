@@ -633,8 +633,8 @@
       "shape": "Line",
       "meters": 8,
       "warning": 0.19,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "FFE18E",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -646,8 +646,8 @@
       "shape": "Area",
       "meters": 3,
       "warning": 0.38,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "FFE18E",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -659,8 +659,8 @@
       "shape": "Area",
       "meters": 3,
       "warning": 0.45,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "FFE18E",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -672,8 +672,8 @@
       "shape": "Ultimate",
       "meters": 5,
       "warning": 0.64,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "FFE18E",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -685,8 +685,8 @@
       "shape": "Sweep",
       "meters": 2.5,
       "warning": 0.19,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -698,8 +698,8 @@
       "shape": "Guard",
       "meters": 1.05,
       "warning": 0.38,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Decorative aura only."
     },
     {
@@ -711,8 +711,8 @@
       "shape": "Area",
       "meters": 3,
       "warning": 0.45,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -724,8 +724,8 @@
       "shape": "Ultimate",
       "meters": 5,
       "warning": 0.64,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -737,8 +737,8 @@
       "shape": "Sweep",
       "meters": 2.5,
       "warning": 0.19,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -750,8 +750,8 @@
       "shape": "Line",
       "meters": 12,
       "warning": 0.38,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -763,8 +763,8 @@
       "shape": "Area",
       "meters": 3,
       "warning": 0.45,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -776,8 +776,8 @@
       "shape": "Ultimate",
       "meters": 5,
       "warning": 0.64,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -789,8 +789,8 @@
       "shape": "Line",
       "meters": 7,
       "warning": 0.19,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -802,8 +802,8 @@
       "shape": "Area",
       "meters": 3,
       "warning": 0.38,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -815,8 +815,8 @@
       "shape": "Area",
       "meters": 3,
       "warning": 0.45,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     },
     {
@@ -828,8 +828,8 @@
       "shape": "Ultimate",
       "meters": 5,
       "warning": 0.64,
-      "accent": "FFB433",
-      "light": "76E9CA",
+      "accent": "F4BD49",
+      "light": "478356",
       "preview": "Shape and timing are provisional. Size uses the class or type table."
     }
   ]

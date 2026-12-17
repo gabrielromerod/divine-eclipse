@@ -22,7 +22,7 @@
       "id": "DE_Japanese_Pennant",
       "style": "Banner",
       "boxes": [],
-      "triangles": 22
+      "triangles": 74
     },
     {
       "id": "DE_Japanese_Standard",
@@ -255,6 +255,12 @@
       "style": "Grass",
       "boxes": [],
       "triangles": 1440
+    },
+    {
+      "id": "DE_Japanese_CherryDrift",
+      "style": "Blossom",
+      "boxes": [],
+      "triangles": 1116
     }
   ],
   "spots": [
@@ -2036,6 +2042,14 @@
     },
     {
       "id": "DE_Japanese_Sedge3",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_CherryDrift",
       "x": 0,
       "y": 0.0,
       "z": 0,

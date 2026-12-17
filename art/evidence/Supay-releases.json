@@ -1,6 +1,7 @@
 {
     "champion": "Supay",
     "playMode": true,
+    "consoleErrors": 0,
     "items": [
         {
             "move": "BasicAttack",

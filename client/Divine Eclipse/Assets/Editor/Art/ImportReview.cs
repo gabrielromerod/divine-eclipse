@@ -245,7 +245,7 @@ namespace DivineEclipse.Art
                 Require(report.instances.Count==16 && report.clips==160 && report.releases==48,"roster coverage");
                 var trial=EditorSceneManager.OpenScene(TrialPath);
                 report.training=trial.path;
-                report.trainingEnabled=report.buildScenes.SequenceEqual(new[]{TrialPath});
+                report.trainingEnabled=report.buildScenes.SequenceEqual(new[]{"Assets/Scenes/Menu.unity",TrialPath,ArenaPath});
                 RequireScripts(trial,report);
                 Require(report.trainingEnabled && InScene<MonoBehaviour>(trial).Any(b=>b.GetType().Name=="SunTrial") &&
                     Camera.main,"SunTrial regression");

@@ -55,6 +55,17 @@ def scope():
         ui = packages["dependencies"].pop("com.unity.ui.test-framework")
         assert (ui if isinstance(ui,str) else ui["version"]) == "6.7.0"
         assert packages == json.loads(git("show", revision + ":" + rel(path)))
+    seen = unity_metadata()
+    report = dict(base=revision, protected=fixed, changedProtected=[], uniqueGUIDs=len(seen), missingMetadata=[],
+                  packageAdded="com.unity.ui.test-framework@6.7.0",
+                  sunTrialSHA256=digest(UA / "Scenes/SunTrial.unity"),
+                  defaultScenesSHA256=digest(PROJECT / "ProjectSettings/EditorBuildSettings.asset"))
+    write_json(DEST / "Scope.json", report)
+    print(report)
+
+
+def unity_metadata():
+    """Check every tracked asset, directory and GUID without writing to the project."""
     paths = set(git("ls-files", "--", rel(UA)).splitlines())
     seen = {}
     for name in sorted(paths):
@@ -74,12 +85,7 @@ def scope():
     assert all(p.startswith(rel(SRC)+"/") for p in git("ls-files","--","*.blend").splitlines())
     assert not git("ls-files","--others","--exclude-standard","--",rel(UA))
     assert not git("diff", "--name-only","HEAD","--",rel(UA),rel(PROJECT/"Packages"))
-    report = dict(base=revision, protected=fixed, changedProtected=[], uniqueGUIDs=len(seen), missingMetadata=[],
-                  packageAdded="com.unity.ui.test-framework@6.7.0",
-                  sunTrialSHA256=digest(UA / "Scenes/SunTrial.unity"),
-                  defaultScenesSHA256=digest(PROJECT / "ProjectSettings/EditorBuildSettings.asset"))
-    write_json(DEST / "Scope.json", report)
-    print(report)
+    return seen
 
 
 def verify_source(directory=CLEAN):
@@ -240,12 +246,12 @@ def gameplay():
     checks["creatureClips"] = len(guards)
     sites=table("Sites")
     spawns={s["site"] for s in sites if s["role"]=="Spawn"}
-    assert len(spawns)==12 and len(sites)==141
+    assert len(spawns)==12 and len(sites)==143
     for region in ("Greek","Japanese","Inca","Egyptian"):
         roles=Counter(s["role"] for s in sites if s["region"]==region)
         for kind,n in dict(Minor=2,Buff=1,Boss=1,Gold10G=2,Gate=2,Altar=1,Landmark=1,Sanctuary=1,Village=1).items():
             assert roles[kind]==n,(region,kind,roles[kind])
-    for mode,count in (("Open",1680),("Closed",1656),("Restored",1680)):
+    for mode,count in (("Open",1704),("Closed",1680),("Restored",1704)):
         nav = table("Practice"+mode)
         walks = table("Walk"+mode)
         assert len(nav)==len(walks)==count
@@ -256,11 +262,11 @@ def gameplay():
         assert len(pairs)==count
         assert {(a["start"],a["destination"]) for a in nav}=={(a["start"],a["end"]) for a in walks}==pairs
         summary=(DEST/("Practice"+mode+".txt")).read_text()
-        assert summary.startswith("(160.00, 4.66, 160.00)") and summary.strip().endswith("0 flags")
+        assert summary.startswith("(160.00, 7.82, 160.00)") and summary.strip().endswith("0 flags")
         checks["walk"+mode] = dict(routes=count,steps=sum(int(q["steps"]) for q in walks))
     assert table("PracticeOpen")==table("PracticeRestored")
     graph=read(UNITY/"Environment/Arena/DE_Eclipse_Layout.json")
-    assert 2*graph["halfSize"]==160 and len(graph["roads"])==152
+    assert 2*graph["halfSize"]==160 and len(graph["roads"])==153
     assert [s["id"] for s in graph["sites"]]==[s["site"] for s in sites]
     paths={}
     for road in graph["roads"]:
@@ -355,7 +361,7 @@ def gameplay():
         assert len(items)==n and all(s["fraction"]>=threshold for s in items)
         checks[file]=min(s["fraction"] for s in items)
     moving=table("Ambient")
-    assert len(moving)==28 and all(s["pass"]=="True" and int(s["pixelsChanged"])>0 and
+    assert len(moving)==30 and all(s["pass"]=="True" and int(s["pixelsChanged"])>0 and
         (OUT/"Practice/Ambient"/(s["region"]+s["mode"]+".png")).is_file() for s in moving)
     checks["movingGroups"]=len(moving)
     training=read(DEST/"TrainingRegression.json")
@@ -374,9 +380,11 @@ def player():
         assert digest(app_log)==smoke["logSHA256"]
     if "localCopy" in smoke:
         copy = smoke["localCopy"]
-        candidate = PROJECT / build["app"]
-        assert copy["path"]==rel(candidate) and copy["exitCode"]==0
-        original = CLEAN / rel(candidate)
+        candidate = ROOT / copy["path"]
+        assert candidate in (PROJECT / build["app"], PROJECT / "Build/PresentationPolish/Divine Eclipse.app",
+                             PROJECT / "Build/PresentationGrounded/Divine Eclipse.app")
+        assert copy["exitCode"] == 0
+        original = CLEAN / rel(PROJECT / build["app"])
         if original.is_dir() and candidate.is_dir():
             def bundle(app):
                 return {p.relative_to(app):digest(p) for p in app.rglob("*") if p.is_file()}
@@ -443,7 +451,11 @@ def builds():
         assert d["unchangedSceneList"] and d["packedScenes"]==[d["scene"]]
         assert not any("Pre-baked collision is disabled" in s for s in lines)
         counts = tuple(d[k] for k in ("environmentMeshes","championMeshes","guardianMeshes","abilityIcons"))
-        assert counts == ((132,16,9,64) if label=="Arena" else (0,0,0,0)),counts
+        # Include the foundation meshes referenced only by the baked colliders.
+        models = {r["asset"] for r in read(DEST/"Placements.json")["placement"]}
+        models.update(r["asset"] for r in table("MeshBakes"))
+        assert all(k.startswith("Assets/Art/Environment/Arena/") and k.endswith(".fbx") for k in models)
+        assert counts == ((len(models),16,9,64) if label=="Arena" else (0,0,0,0)),counts
         d["notices"]=[]
         if any("To use Unity's dashboard services" in s for s in lines):
             d["notices"].append("Project ID unavailable to Unity Services in the isolated build.")
@@ -459,6 +471,7 @@ def builds():
 
 
 if __name__=="__main__":
+    from presentation_verify import scope as presentation_scope
     for key in sys.argv[1:] or ["gameplay","scope","docs"]:
-        {"gameplay":gameplay,"scope":scope,"import":clean_import,"builds":builds,
+        {"gameplay":gameplay,"scope":presentation_scope,"legacy-scope":scope,"import":clean_import,"builds":builds,
          "frames":frames,"populated":populated,"player":player,"docs":documents}[key]()

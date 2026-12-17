@@ -14,29 +14,29 @@
             "carvedAfterStop": 0,
             "warningSeconds": 5.0,
             "playSeconds": 1.0,
-            "warningDelta": 5.039163112640381,
-            "activeDelta": 5.844473838806152,
-            "animationDelta": 0.760166347026825,
+            "warningDelta": 5.211973190307617,
+            "activeDelta": 7.353642463684082,
+            "animationDelta": 0.7034934759140015,
             "stoppedDelta": 0.0,
             "centers": [
                 {
                     "x": -23.0,
-                    "y": 0.11400000005960464,
+                    "y": 0.0,
                     "z": 34.0
                 },
                 {
                     "x": 12.0,
-                    "y": 0.11400000005960464,
+                    "y": 0.0,
                     "z": 34.0
                 },
                 {
                     "x": -32.0,
-                    "y": 0.11400000005960464,
+                    "y": 0.0,
                     "z": 61.0
                 },
                 {
                     "x": 35.0,
-                    "y": 0.11400000005960464,
+                    "y": 0.0,
                     "z": 60.0
                 }
             ]
@@ -51,9 +51,9 @@
             "carvedAfterStop": 0,
             "warningSeconds": 5.0,
             "playSeconds": 20.0,
-            "warningDelta": 2.8802802562713623,
-            "activeDelta": 9.348661422729492,
-            "animationDelta": 1.470550775527954,
+            "warningDelta": 3.492283582687378,
+            "activeDelta": 10.86852741241455,
+            "animationDelta": 1.614127278327942,
             "stoppedDelta": 0.0,
             "centers": [
                 {
@@ -88,20 +88,20 @@
             "carvedAfterStop": 0,
             "warningSeconds": 5.0,
             "playSeconds": 15.0,
-            "warningDelta": 1.1687496900558472,
-            "activeDelta": 2.314462900161743,
-            "animationDelta": 1.1507887840270996,
+            "warningDelta": 1.5671067237854004,
+            "activeDelta": 2.9673011302948,
+            "animationDelta": 1.2464290857315063,
             "stoppedDelta": 0.0,
             "centers": [
                 {
-                    "x": 9.0,
-                    "y": 3.0920000076293945,
-                    "z": -45.0
+                    "x": 13.0,
+                    "y": 4.892000198364258,
+                    "z": -49.0
                 },
                 {
-                    "x": -9.0,
-                    "y": 3.0920000076293945,
-                    "z": -45.0
+                    "x": -7.0,
+                    "y": 4.892000198364258,
+                    "z": -49.0
                 }
             ]
         },
@@ -115,9 +115,9 @@
             "carvedAfterStop": 0,
             "warningSeconds": 5.0,
             "playSeconds": 20.0,
-            "warningDelta": 2.847374439239502,
-            "activeDelta": 11.945106506347656,
-            "animationDelta": 3.572833776473999,
+            "warningDelta": 2.843090772628784,
+            "activeDelta": 12.245281219482422,
+            "animationDelta": 3.622498035430908,
             "stoppedDelta": 0.0,
             "centers": [
                 {
@@ -149,7 +149,7 @@
             "peakRadius": 113.10151672363281,
             "pixelMeters": 0.16111327707767487,
             "absoluteError": 0.10152050852775574,
-            "insideDelta": 0.002246606396511197,
+            "insideDelta": 0.0022691600024700165,
             "tier": 0
         },
         {
@@ -157,15 +157,15 @@
             "peakRadius": 73.06558990478516,
             "pixelMeters": 0.10408204048871994,
             "absoluteError": 0.06559242308139801,
-            "insideDelta": 0.003397187916561961,
+            "insideDelta": 0.0033530285581946373,
             "tier": 1
         },
         {
             "requested": 53.0,
-            "peakRadius": 52.972049713134766,
+            "peakRadius": 53.04761505126953,
             "pixelMeters": 0.07556640356779099,
-            "absoluteError": 0.02795109897851944,
-            "insideDelta": 0.004722433164715767,
+            "absoluteError": 0.047615304589271545,
+            "insideDelta": 0.004606806207448244,
             "tier": 2
         },
         {
@@ -173,7 +173,7 @@
             "peakRadius": 33.0296516418457,
             "pixelMeters": 0.04705078527331352,
             "absoluteError": 0.029651261866092682,
-            "insideDelta": 0.00770615553483367,
+            "insideDelta": 0.007267570123076439,
             "tier": 3
         },
         {
@@ -181,7 +181,7 @@
             "peakRadius": 15.96875,
             "pixelMeters": 0.022812500596046448,
             "absoluteError": 0.031249582767486572,
-            "insideDelta": 0.00553966173902154,
+            "insideDelta": 0.005544713698327541,
             "tier": 4
         },
         {
@@ -189,7 +189,7 @@
             "peakRadius": 4.063021183013916,
             "pixelMeters": 0.00755208358168602,
             "absoluteError": 0.0630209669470787,
-            "insideDelta": 0.06068611890077591,
+            "insideDelta": 0.06086358800530434,
             "tier": 5
         }
     ],
@@ -202,8 +202,8 @@
                 "z": 31.0
             },
             "indicatorRadius": 1.929999828338623,
-            "halfDelta": 0.9259723424911499,
-            "fullDelta": 1.2799423933029175,
+            "halfDelta": 0.9269322752952576,
+            "fullDelta": 1.2809007167816162,
             "resetDelta": 0.0,
             "walkableSamples": 9,
             "swatch": 1
@@ -216,8 +216,8 @@
                 "z": -6.0
             },
             "indicatorRadius": 1.929999828338623,
-            "halfDelta": 1.3566211462020874,
-            "fullDelta": 1.7663493156433105,
+            "halfDelta": 1.369526743888855,
+            "fullDelta": 1.7792460918426514,
             "resetDelta": 0.0,
             "walkableSamples": 9,
             "swatch": 2
@@ -225,13 +225,13 @@
         {
             "name": "Inca",
             "center": {
-                "x": 0.0,
+                "x": 1.0,
                 "y": 0.0,
-                "z": -24.0
+                "z": -25.0
             },
             "indicatorRadius": 1.929999828338623,
-            "halfDelta": 0.8543339967727661,
-            "fullDelta": 1.2886930704116821,
+            "halfDelta": 0.7476855516433716,
+            "fullDelta": 1.1674808263778687,
             "resetDelta": 0.0,
             "walkableSamples": 9,
             "swatch": 3
@@ -244,8 +244,8 @@
                 "z": -6.0
             },
             "indicatorRadius": 1.929999828338623,
-            "halfDelta": 1.5690498352050781,
-            "fullDelta": 1.9849473237991333,
+            "halfDelta": 1.5814160108566284,
+            "fullDelta": 1.997464895248413,
             "resetDelta": 0.0,
             "walkableSamples": 9,
             "swatch": 0
@@ -258,20 +258,20 @@
                 "z": 0.0
             },
             "indicatorRadius": 2.680000066757202,
-            "halfDelta": 2.842517614364624,
-            "fullDelta": 3.6023013591766357,
+            "halfDelta": 2.8463499546051025,
+            "fullDelta": 3.6061184406280518,
             "resetDelta": 0.0,
             "walkableSamples": 9,
             "swatch": 2
         }
     ],
     "outsideMeanRGB8At33": [
-        112.302001953125,
-        107.14656066894531,
-        101.3792953491211,
-        94.87374877929688,
-        87.41385650634766,
-        78.55873107910156
+        108.12075805664063,
+        103.28587341308594,
+        97.87128448486328,
+        91.7637710571289,
+        84.72893524169922,
+        76.3841552734375
     ],
     "frames": [
         "art/renders/Practice/Events/Greek_Warning.png",

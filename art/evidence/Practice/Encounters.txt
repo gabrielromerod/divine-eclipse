@@ -54,20 +54,6 @@ pass | Egyptian.Minor.m2 leash, return, full reset
 pass | Egyptian.Buff.buff approach, attack and preparation protection
 pass | Egyptian.Buff.buff damage draws aggro beyond approach radius
 pass | Egyptian.Buff.buff leash, return, full reset
-pass | Japanese.Cover.131 AI acquires, breaks lock and keeps only last sighting
-pass | Japanese.Cover.131 revealed through tick 59, hidden at 60 (reveal end 2.0000 s)
-pass | Japanese.Cover.131 mutual visibility inside patch
-pass | Japanese.Cover.131 lock lost before assisted basic release
-pass | Japanese.Cover.131 fixed projectile still connects after entry
-pass | Japanese.Cover.131 no homing after lateral movement in cover
-pass | Japanese.Cover.131 ground effect hits in cover
-pass | Japanese.Cover.132 AI acquires, breaks lock and keeps only last sighting
-pass | Japanese.Cover.132 revealed through tick 59, hidden at 60 (reveal end 2.0000 s)
-pass | Japanese.Cover.132 mutual visibility inside patch
-pass | Japanese.Cover.132 lock lost before assisted basic release
-pass | Japanese.Cover.132 fixed projectile still connects after entry
-pass | Japanese.Cover.132 no homing after lateral movement in cover
-pass | Japanese.Cover.132 ground effect hits in cover
 pass | Japanese.Cover.133 AI acquires, breaks lock and keeps only last sighting
 pass | Japanese.Cover.133 revealed through tick 59, hidden at 60 (reveal end 2.0000 s)
 pass | Japanese.Cover.133 mutual visibility inside patch
@@ -96,20 +82,20 @@ pass | Japanese.Cover.136 lock lost before assisted basic release
 pass | Japanese.Cover.136 fixed projectile still connects after entry
 pass | Japanese.Cover.136 no homing after lateral movement in cover
 pass | Japanese.Cover.136 ground effect hits in cover
-pass | Egyptian.Cover.137 AI acquires, breaks lock and keeps only last sighting
-pass | Egyptian.Cover.137 revealed through tick 59, hidden at 60 (reveal end 2.0000 s)
-pass | Egyptian.Cover.137 mutual visibility inside patch
-pass | Egyptian.Cover.137 lock lost before assisted basic release
-pass | Egyptian.Cover.137 fixed projectile still connects after entry
-pass | Egyptian.Cover.137 no homing after lateral movement in cover
-pass | Egyptian.Cover.137 ground effect hits in cover
-pass | Egyptian.Cover.138 AI acquires, breaks lock and keeps only last sighting
-pass | Egyptian.Cover.138 revealed through tick 59, hidden at 60 (reveal end 2.0000 s)
-pass | Egyptian.Cover.138 mutual visibility inside patch
-pass | Egyptian.Cover.138 lock lost before assisted basic release
-pass | Egyptian.Cover.138 fixed projectile still connects after entry
-pass | Egyptian.Cover.138 no homing after lateral movement in cover
-pass | Egyptian.Cover.138 ground effect hits in cover
+pass | Japanese.Cover.137 AI acquires, breaks lock and keeps only last sighting
+pass | Japanese.Cover.137 revealed through tick 59, hidden at 60 (reveal end 2.0000 s)
+pass | Japanese.Cover.137 mutual visibility inside patch
+pass | Japanese.Cover.137 lock lost before assisted basic release
+pass | Japanese.Cover.137 fixed projectile still connects after entry
+pass | Japanese.Cover.137 no homing after lateral movement in cover
+pass | Japanese.Cover.137 ground effect hits in cover
+pass | Japanese.Cover.138 AI acquires, breaks lock and keeps only last sighting
+pass | Japanese.Cover.138 revealed through tick 59, hidden at 60 (reveal end 2.0000 s)
+pass | Japanese.Cover.138 mutual visibility inside patch
+pass | Japanese.Cover.138 lock lost before assisted basic release
+pass | Japanese.Cover.138 fixed projectile still connects after entry
+pass | Japanese.Cover.138 no homing after lateral movement in cover
+pass | Japanese.Cover.138 ground effect hits in cover
 pass | Egyptian.Cover.139 AI acquires, breaks lock and keeps only last sighting
 pass | Egyptian.Cover.139 revealed through tick 59, hidden at 60 (reveal end 2.0000 s)
 pass | Egyptian.Cover.139 mutual visibility inside patch
@@ -124,6 +110,20 @@ pass | Egyptian.Cover.140 lock lost before assisted basic release
 pass | Egyptian.Cover.140 fixed projectile still connects after entry
 pass | Egyptian.Cover.140 no homing after lateral movement in cover
 pass | Egyptian.Cover.140 ground effect hits in cover
+pass | Egyptian.Cover.141 AI acquires, breaks lock and keeps only last sighting
+pass | Egyptian.Cover.141 revealed through tick 59, hidden at 60 (reveal end 2.0000 s)
+pass | Egyptian.Cover.141 mutual visibility inside patch
+pass | Egyptian.Cover.141 lock lost before assisted basic release
+pass | Egyptian.Cover.141 fixed projectile still connects after entry
+pass | Egyptian.Cover.141 no homing after lateral movement in cover
+pass | Egyptian.Cover.141 ground effect hits in cover
+pass | Egyptian.Cover.142 AI acquires, breaks lock and keeps only last sighting
+pass | Egyptian.Cover.142 revealed through tick 59, hidden at 60 (reveal end 2.0000 s)
+pass | Egyptian.Cover.142 mutual visibility inside patch
+pass | Egyptian.Cover.142 lock lost before assisted basic release
+pass | Egyptian.Cover.142 fixed projectile still connects after entry
+pass | Egyptian.Cover.142 no homing after lateral movement in cover
+pass | Egyptian.Cover.142 ground effect hits in cover
 pass | 3 AI · overlapping damage over time at 4:59 is nonlethal
 pass | 3 AI · delayed hit after 5:00 awards one elimination
 pass | 3 AI · projectile airborne on last preparation tick

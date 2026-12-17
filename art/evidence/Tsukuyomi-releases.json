@@ -1,6 +1,7 @@
 {
     "champion": "Tsukuyomi",
     "playMode": true,
+    "consoleErrors": 0,
     "items": [
         {
             "move": "BasicAttack",

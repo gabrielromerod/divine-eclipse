@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1744306571572580967}
   - component: {fileID: 4227998333982317779}
   - component: {fileID: 5142026749311512883}
-  - component: {fileID: 7405268093926954775}
+  - component: {fileID: 4935062142536097776}
   - component: {fileID: 1965295864164816159}
   m_Layer: 0
   m_Name: DE_Japanese_RedPine
@@ -92,8 +92,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &7405268093926954775
-BoxCollider:
+--- !u!136 &4935062142536097776
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -110,8 +110,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.59, y: 3.1, z: 0.59}
+  serializedVersion: 2
+  m_Radius: 0.295
+  m_Height: 3.1
+  m_Direction: 1
   m_Center: {x: 0, y: 1.25, z: 0}
 --- !u!114 &1965295864164816159
 MonoBehaviour:

@@ -1,0 +1,132 @@
+[
+  {
+    "actor": "Amaru",
+    "camp": "Boss",
+    "speed": 3.5,
+    "samples": 510,
+    "baselineIssues": 0,
+    "correctedIssues": 0,
+    "minVertexMm": -0.000775,
+    "maxSupportMm": 0.003815
+  },
+  {
+    "actor": "Condor",
+    "camp": "Minor",
+    "speed": 3.3,
+    "samples": 510,
+    "baselineIssues": 80,
+    "correctedIssues": 0,
+    "minVertexMm": -0.003934,
+    "maxSupportMm": 0.003934
+  },
+  {
+    "actor": "Cyclops",
+    "camp": "Boss",
+    "speed": 3.5,
+    "samples": 510,
+    "baselineIssues": 33,
+    "correctedIssues": 0,
+    "minVertexMm": -0.004172,
+    "maxSupportMm": 0.004172
+  },
+  {
+    "actor": "Harpy",
+    "camp": "Buff",
+    "speed": 3.7,
+    "samples": 510,
+    "baselineIssues": 79,
+    "correctedIssues": 0,
+    "minVertexMm": -0.001729,
+    "maxSupportMm": 0.001729
+  },
+  {
+    "actor": "Harpy",
+    "camp": "Minor",
+    "speed": 3.3,
+    "samples": 510,
+    "baselineIssues": 80,
+    "correctedIssues": 0,
+    "minVertexMm": -0.003934,
+    "maxSupportMm": 0.003934
+  },
+  {
+    "actor": "Kappa",
+    "camp": "Buff",
+    "speed": 3.7,
+    "samples": 510,
+    "baselineIssues": 39,
+    "correctedIssues": 0,
+    "minVertexMm": -0.003815,
+    "maxSupportMm": 0.003815
+  },
+  {
+    "actor": "Kappa",
+    "camp": "Minor",
+    "speed": 3.3,
+    "samples": 510,
+    "baselineIssues": 42,
+    "correctedIssues": 0,
+    "minVertexMm": -0.003815,
+    "maxSupportMm": 0.003815
+  },
+  {
+    "actor": "Oni",
+    "camp": "Boss",
+    "speed": 3.5,
+    "samples": 510,
+    "baselineIssues": 37,
+    "correctedIssues": 0,
+    "minVertexMm": -0.004292,
+    "maxSupportMm": 0.004292
+  },
+  {
+    "actor": "Puma",
+    "camp": "Buff",
+    "speed": 3.7,
+    "samples": 510,
+    "baselineIssues": 0,
+    "correctedIssues": 0,
+    "minVertexMm": -0.003934,
+    "maxSupportMm": 0.003934
+  },
+  {
+    "actor": "Puma",
+    "camp": "Minor",
+    "speed": 3.3,
+    "samples": 510,
+    "baselineIssues": 0,
+    "correctedIssues": 0,
+    "minVertexMm": -0.003934,
+    "maxSupportMm": 0.003934
+  },
+  {
+    "actor": "Scarab",
+    "camp": "Buff",
+    "speed": 3.7,
+    "samples": 510,
+    "baselineIssues": 5,
+    "correctedIssues": 0,
+    "minVertexMm": -0.002146,
+    "maxSupportMm": 0.002742
+  },
+  {
+    "actor": "Scarab",
+    "camp": "Minor",
+    "speed": 3.3,
+    "samples": 510,
+    "baselineIssues": 3,
+    "correctedIssues": 0,
+    "minVertexMm": -0.004172,
+    "maxSupportMm": 0.004172
+  },
+  {
+    "actor": "Sphinx",
+    "camp": "Boss",
+    "speed": 3.5,
+    "samples": 510,
+    "baselineIssues": 0,
+    "correctedIssues": 0,
+    "minVertexMm": -0.003695,
+    "maxSupportMm": 0.007153
+  }
+]

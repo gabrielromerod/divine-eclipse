@@ -13,6 +13,9 @@ namespace DivineEclipse.Visuals
         readonly Fighter unit;
         readonly Animator animator;
         readonly GameObject model;
+        readonly PoseFooting support;
+        readonly PoseSprings springs;
+        public readonly DivineMotion motion;
         readonly int idle,run,react,death;
         readonly int[] actions=new int[4];
         readonly float height;
@@ -26,12 +29,16 @@ namespace DivineEclipse.Visuals
         public Transform Body=>model.transform;
         public bool Visible=>model.activeSelf;
 
-        public PracticeActor(Fighter fighter,PracticeCatalog catalog,Transform parent)
+        public PracticeActor(Fighter fighter,PracticeCatalog catalog,Transform parent,PoseFooting.SurfaceTiles tiles=null)
         {
             unit=fighter;
             model=Object.Instantiate(unit.Hero?catalog.Champion(unit.Name).prefab:catalog.Creature(unit.Name),parent);
             model.name=$"DE_{unit.Name}_{unit.Id}";
             animator=model.GetComponentInChildren<Animator>();
+            support=model.GetComponent<PoseFooting>();
+            if(support)support.tiles=tiles;
+            motion=model.GetComponent<DivineMotion>();
+            if(unit.Hero)springs=new PoseSprings(model.transform,unit.Id,unit.Name=="Neith");
             animator.applyRootMotion=false;
             animator.keepAnimatorStateOnDisable=true;
             // Only the shared session can emit a release. Imported preview events otherwise duplicate the FX.
@@ -79,8 +86,23 @@ namespace DivineEclipse.Visuals
         }
         public void Cue(Notice n,double now)
         {
-            if(n.kind==Signal.Respawn){fallUntil=holdUntil=0;showDeath=false;pose=0;return;}
+            if(n.kind==Signal.Respawn){if(motion)motion.ResetMotion();fallUntil=holdUntil=0;showDeath=false;pose=0;return;}
             if(!Visible)return;
+            if(motion)
+            {
+                if(n.kind==Signal.Start)motion.Charge((float)now,n.amount,n.slot);
+                if(n.kind==Signal.Release || n.kind==Signal.Impact)
+                {
+                    ArenaFooting.At(n.point,out var point);
+                    if(n.kind==Signal.Release)
+                    {
+                        springs.Release(n.slot);
+                        motion.ConfirmRelease((float)now,n.slot,point+Vector3.up*.73f,unit.Kit.actions[n.slot].shape==Shape.Bolt);
+                    }
+                    else motion.Impact((float)now,point+Vector3.up*.76f);
+                }
+                if(n.kind==Signal.Defeat)motion.ResetMotion();
+            }
             if(n.kind==Signal.Start)
             {
                 Animate(actions[n.slot],.045f,true);
@@ -115,6 +137,7 @@ namespace DivineEclipse.Visuals
             if(visible!=Visible)
             {
                 model.SetActive(visible);pose=0;snap=true;
+                if(!visible && motion)motion.ResetMotion();
                 if(!visible && plate!=null)plate.style.display=DisplayStyle.None;
             }
             if(!visible)return;
@@ -126,11 +149,21 @@ namespace DivineEclipse.Visuals
             Body.SetPositionAndRotation(Vector3.Lerp(Body.position,at,k),
                 Quaternion.Slerp(Body.rotation,heading,snap?1:1-Mathf.Exp(-25*dt)));
             ShowArmor(game);
+            springs?.Advance(dt,snap,MotionQuality.Detailed);
+            if(support)support.Advance(unit.moving,game.Clock.Now<holdUntil||unit.Busy,!unit.Alive,snap,dt);
             if(!unit.Alive)return;
             if(pose==0 && unit.Busy)Animate(actions[unit.slot]);
             if(game.Clock.Now<holdUntil || unit.Busy)return;
             Animate(unit.moving?run:idle);
             animator.speed=unit.moving && unit.Hero?unit.Speed/unit.Stats.speed:1;
+        }
+        public void FitPose(ArenaStrokes strokes,float now)
+        {
+            if(!Visible || !support)return;
+            support.Fit();
+            springs?.Apply();
+            strokes.Contact(support);
+            if(motion)motion.Paint(strokes,now,MotionQuality.Detailed);
         }
         void Tag(VisualElement parent)
         {

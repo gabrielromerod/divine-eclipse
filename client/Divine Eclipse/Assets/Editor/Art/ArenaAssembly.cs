@@ -136,6 +136,9 @@ namespace DivineEclipse.Art
         }
         [MenuItem("Divine Eclipse/Art/Build arena modules")]
         public static void BuildKit() => ImportModules(_=>true);
+        public static void BuildIncaArchitecture() =>
+            ImportModules(m=>m.realm=="Inca" && (m.kind=="Wall" || m.kind=="Altar" ||
+                m.kind=="Sanctuary" || m.kind=="Gate"));
         public static void BuildPickups() => ImportModules(m=>m.role=="Pickup");
         public static void BuildPatina()
         {
@@ -218,6 +221,7 @@ namespace DivineEclipse.Art
             key.shadows=LightShadows.Soft;key.shadowStrength=.789f;
             key.shadowBias=.04f;key.shadowNormalBias=.28f;RenderSettings.sun=key;
             var cam=new GameObject("Isometric camera").AddComponent<Camera>();
+            cam.gameObject.AddComponent<AudioListener>();
             cam.tag="MainCamera";cam.orthographic=true;cam.orthographicSize=11.2f;
             cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.043f,.061f,.126f);
             cam.transform.SetPositionAndRotation(Iso*Vector3.back*29.56f,Iso);

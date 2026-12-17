@@ -1,0 +1,2 @@
+(160.00, 7.82, 160.00) / 7815 nav triangles / 143 sites / 1704 paths / 152 direct trails / 1 flags
+obstructed trail Inca.Minor.m1 to Japanese.Junction.E at (41.76, 0.16, -45.98)

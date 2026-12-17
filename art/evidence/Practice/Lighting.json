@@ -6,12 +6,14 @@
     "lightingData": "Assets/Scenes/Arena_MVP/LightingData.asset",
     "mode": "NonDirectional",
     "lightmapper": "ProgressiveGPU",
-    "probeCount": 1298,
-    "probeReceivers": 597,
-    "realtime": 1,
+    "probeCount": 1300,
+    "probeReceivers": 558,
+    "realtime": 0,
+    "mixed": 1,
     "baked": 9,
-    "mapped": 257,
+    "mapped": 242,
     "probeResolution": 128,
+    "shadowMasks": 3,
     "texelsPerMeter": 5.0,
     "samples": [
         {
@@ -23,14 +25,14 @@
                 "z": 0.0
             },
             "incident": {
-                "r": 0.42419031262397766,
-                "g": 0.36098647117614746,
-                "b": 0.9069535732269287,
+                "r": 0.45709362626075745,
+                "g": 0.38543790578842163,
+                "b": 0.9249134659767151,
                 "a": 1.0
             },
             "temperature": 0.0,
             "tint": 0.0,
-            "mean8BitDelta": 4.389725208282471
+            "mean8BitDelta": 4.393961429595947
         },
         {
             "region": "Greek",
@@ -41,14 +43,14 @@
                 "z": 31.0
             },
             "incident": {
-                "r": 0.21214623749256134,
-                "g": 0.3949121832847595,
-                "b": 0.6978569030761719,
+                "r": 0.3200233578681946,
+                "g": 0.5434533953666687,
+                "b": 0.9015886187553406,
                 "a": 1.0
             },
             "temperature": -12.0,
             "tint": -3.0,
-            "mean8BitDelta": 6.4683451652526855
+            "mean8BitDelta": 6.48004150390625
         },
         {
             "region": "Japanese",
@@ -59,32 +61,32 @@
                 "z": -6.0
             },
             "incident": {
-                "r": 0.6098242998123169,
-                "g": 0.21506692469120026,
-                "b": 0.3222266137599945,
+                "r": 0.6602261662483215,
+                "g": 0.23823761940002441,
+                "b": 0.34276971220970154,
                 "a": 1.0
             },
             "temperature": 5.0,
             "tint": 10.0,
-            "mean8BitDelta": 1.7611265182495117
+            "mean8BitDelta": 1.7363145351409912
         },
         {
             "region": "Inca",
             "profile": "Assets/Art/Environment/Arena/Lighting/DE_Inca_Dawn.asset",
             "point": {
-                "x": 0.0,
+                "x": 1.0,
                 "y": 1.600000023841858,
-                "z": -24.0
+                "z": -25.0
             },
             "incident": {
-                "r": 0.1856740564107895,
-                "g": 0.5858660936355591,
-                "b": 0.4682674705982208,
+                "r": 0.2689700126647949,
+                "g": 0.7924385070800781,
+                "b": 0.6125880479812622,
                 "a": 1.0
             },
             "temperature": -6.0,
             "tint": -10.0,
-            "mean8BitDelta": 2.8248744010925293
+            "mean8BitDelta": 2.8832194805145264
         },
         {
             "region": "Egyptian",
@@ -95,35 +97,35 @@
                 "z": -6.0
             },
             "incident": {
-                "r": 0.6349154114723206,
-                "g": 0.31858256459236145,
-                "b": 0.1960599273443222,
+                "r": 0.8969438672065735,
+                "g": 0.4498208463191986,
+                "b": 0.2562522888183594,
                 "a": 1.0
             },
             "temperature": 15.0,
             "tint": 1.0,
-            "mean8BitDelta": 3.687201499938965
+            "mean8BitDelta": 3.629686117172241
         }
     ],
     "maps": [
         {
             "asset": "Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr",
             "format": "BC6H",
-            "receivers": 180,
+            "receivers": 173,
             "width": 1024,
             "height": 1024
         },
         {
             "asset": "Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr",
             "format": "BC6H",
-            "receivers": 26,
+            "receivers": 53,
             "width": 512,
             "height": 512
         },
         {
             "asset": "Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr",
             "format": "BC6H",
-            "receivers": 51,
+            "receivers": 16,
             "width": 512,
             "height": 512
         }

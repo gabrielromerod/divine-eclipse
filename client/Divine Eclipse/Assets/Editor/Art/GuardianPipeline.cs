@@ -40,6 +40,10 @@ namespace DivineEclipse.Art
             imp.avatarSetup=ModelImporterAvatarSetup.CreateFromThisModel;
             imp.importCameras=imp.importLights=imp.addCollider=false;
             imp.importNormals=ModelImporterNormals.Import;
+            imp.animationCompression=ModelImporterAnimationCompression.KeyframeReduction;
+            imp.animationRotationError=.025f;
+            imp.animationPositionError=.01f;
+            imp.animationScaleError=.01f;
             imp.materialImportMode=ModelImporterMaterialImportMode.None;
             var takes=imp.defaultClipAnimations;
             Require(takes.Length==info.clips.Length,info.id+" expected takes, got "+takes.Length);
@@ -88,7 +92,10 @@ namespace DivineEclipse.Art
                 a.runtimeAnimatorController=controller;
                 var skin=obj.GetComponentInChildren<SkinnedMeshRenderer>();
                 skin.sharedMaterial=mat;
+                skin.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.On;
+                skin.receiveShadows=true;
                 skin.lightProbeUsage=UnityEngine.Rendering.LightProbeUsage.BlendProbes;
+                FitSupport(obj,info.id,false);
                 Folder(info.Home+"/Prefabs");
                 Require(PrefabUtility.SaveAsPrefabAsset(obj,info.PrefabFile),info.id+" save");
                 Record(info.id+" · Prefab","Built",info.PrefabFile);

@@ -16,20 +16,20 @@
   "PlayCastsActions": 128,
   "creatureClips": 49,
   "walkOpen": {
-    "routes": 1680,
-    "steps": 415406
+    "routes": 1704,
+    "steps": 422727
   },
   "walkClosed": {
-    "routes": 1656,
-    "steps": 409490
+    "routes": 1680,
+    "steps": 415883
   },
   "walkRestored": {
-    "routes": 1680,
-    "steps": 415406
+    "routes": 1704,
+    "steps": 422727
   },
   "layout": {
-    "trails": 152,
-    "nodes": 100,
+    "trails": 153,
+    "nodes": 102,
     "terminalLandmarks": [
       "Greek.Landmark.temple"
     ],
@@ -38,34 +38,34 @@
     "minExits": 7,
     "stairs": 6,
     "seams": 392,
-    "crossings": 309,
-    "maxHeightErrorM": 0.00121
+    "crossings": 313,
+    "maxHeightErrorM": 0.00123
   },
   "alignment": {
-    "samples": 23642,
-    "abovePlayer": 17,
-    "insideBase": 70,
+    "samples": 24441,
+    "abovePlayer": 16,
+    "insideBase": 1026,
     "maxExposedM": 0.1742
   },
   "movement": {
-    "sweeps": 3048,
-    "gaps": 1067,
+    "sweeps": 3296,
+    "gaps": 1090,
     "narrow": 0,
-    "minWidth": 1.561
+    "minWidth": 1.568
   },
-  "meshInstances": 107,
+  "meshInstances": 113,
   "patrol": {
     "runs": 8,
     "agents": 56,
-    "maxIdleSeconds": 3.97
+    "maxIdleSeconds": 1.23
   },
   "ringRetreat": {
     "approaches": 256,
     "finalHits": 64,
-    "slowestEntry": 5.433,
+    "slowestEntry": 6.6,
     "latestFirstHit": 3.167
   },
   "Sightlines": 1.0,
   "CaptureSightlines": 0.9806763529777527,
-  "movingGroups": 28
+  "movingGroups": 30
 }

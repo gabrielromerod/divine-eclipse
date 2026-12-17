@@ -1,0 +1,30 @@
+{
+  "check": "codesign --verify --deep --strict --verbose=2",
+  "verification": "Local macOS integrity verification only. No notarization or distribution identity claimed.",
+  "apps": [
+    {
+      "label": "TrainingBuild",
+      "validOnDisk": true,
+      "satisfiesDesignatedRequirement": true,
+      "exitCode": 0,
+      "executableSHA256": "9974d73e7c9eaf71acbd7b8e2b67e9bfa08cf0196ced2983a3e85c2dbe33c3e6",
+      "revision": "4a7f9495099cab736debf57926e6693af4d0f294"
+    },
+    {
+      "label": "ArenaBuild",
+      "validOnDisk": true,
+      "satisfiesDesignatedRequirement": true,
+      "exitCode": 0,
+      "executableSHA256": "068d4b4ee74b0e5b7d1bf7f9727fd83fefd0969774ebfaf6261587969e63d870",
+      "revision": "4a7f9495099cab736debf57926e6693af4d0f294"
+    },
+    {
+      "label": "LocalCopy",
+      "validOnDisk": true,
+      "satisfiesDesignatedRequirement": true,
+      "exitCode": 0,
+      "executableSHA256": "068d4b4ee74b0e5b7d1bf7f9727fd83fefd0969774ebfaf6261587969e63d870",
+      "revision": "4a7f9495099cab736debf57926e6693af4d0f294"
+    }
+  ]
+}

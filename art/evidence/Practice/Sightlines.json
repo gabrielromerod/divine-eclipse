@@ -70,8 +70,8 @@
             "id": "DE_Inca_Explorer",
             "position": {
                 "x": 0.0,
-                "y": 1.5,
-                "z": -35.0
+                "y": 2.4000000953674316,
+                "z": -37.0
             },
             "reference": 6507,
             "visible": 6507,
@@ -80,20 +80,20 @@
         {
             "id": "DE_Eclipse_Gold10G",
             "position": {
-                "x": 0.0,
-                "y": 3.0,
-                "z": -45.0
+                "x": 3.0,
+                "y": 4.800000190734863,
+                "z": -49.0
             },
-            "reference": 10061,
-            "visible": 10061,
+            "reference": 10063,
+            "visible": 10063,
             "fraction": 1.0
         },
         {
             "id": "DE_Eclipse_Gold10G",
             "position": {
-                "x": -39.0,
-                "y": 0.9473999738693237,
-                "z": -65.0
+                "x": -41.0,
+                "y": 3.5650999546051025,
+                "z": -66.0
             },
             "reference": 10063,
             "visible": 10063,

@@ -5,6 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import math, random
 from routes import *
 from arena import Kit
+import andes
 from form import *
 from motion import rot
 
@@ -16,7 +17,7 @@ HUES=[
 'D69251 FFD889 965035 694633 296954 7BAC46 E16828 C4D454',
 '726998 E7DAB7 413C6F 614277 3F557A 819ECB B3B1FF 87C4DA']
 def palette(i):
-    return dict(zip('skin ivory hair leather shadow lips copper edge'.split(),HUES[i].split()),black='D39A54',gem='83C768')
+    return dict(zip('skin ivory hair leather shadow lips copper edge'.split(),HUES[i].split()),black='CB984F' if i==2 else 'D39A54',gem='83C768')
 def rock(m,p,rx,ry,h,seed=12,n=8):
     x,y,z=p;g=random.Random(seed)
     pts=[g.uniform(.83,1.02) for _ in range(n)]
@@ -53,6 +54,34 @@ def flag(m,w,h,k='trim'):
         m.face([m.vertex(pt,None) for pt in [(-w/2,a,z),(w/2,a,z),(w/2,b,z+h*.2),(-w/2,b,z+h*.2)]],
                k if j in (0,4) else 'cloth',[(0,0),(1,0),(1,1),(0,1)])
     m.panel([(0,.08,h*.28),(.27*w,.08,h*.5),(0,.08,h*.72),(-.27*w,.08,h*.5)],'gold',None,.01)
+def pennant_rig(m,name):
+    # The crossbar is 20 cm above the woven panel. Two sewn loops remain
+    # fixed while three overlapping bands flex down the warp.
+    top=1.45
+    for x in (-.387,.387):
+        m.sweep([(x,0,top-.028),(x,-.07,top+.149),(x,-.11,top+.207)],
+                [.024,.021,.021],'gold',None,5)
+    data=bpy.data.armatures.new(name+' loom')
+    rig=bpy.data.objects.new('Loom',data)
+    bpy.context.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active=rig
+    rig.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    for j in range(3):
+        bone=data.edit_bones.new('Weft'+str(j))
+        bone.head=Z*top*(1-j/3)
+        bone.tail=Z*top*(1-(j+1)/3)
+        if j:bone.parent=data.edit_bones['Weft'+str(j-1)]
+        bone.align_roll(Y)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for i,(_,_,z) in enumerate(m.v):
+        phase=max(0,min(2,3*(top-z)/top-.5))
+        j=int(phase)
+        a=phase-j
+        key='Weft'+str(j)
+        m.w[i]={key:1-a,'Weft'+str(j+1):a} if a>.001 else key
+    return rig
+
 def plant(m,g,p,count=10,l=.65,w=.088):
     for j in range(count):
         t=j*2.4+g.random()*.31
@@ -92,11 +121,24 @@ class Region:
         name=self.prefix+k
         old=json.loads((UA/'Editor/Art/ArenaKit.json').read_text())
         assert name not in {item['id'] for item in old['parts']},name
+        rig=pennant_rig(m,name) if k=="Pennant" else None
         m.mi=[0]*len(m.f)
-        ob=m.object(name,[self.mat])
+        ob=m.object(name,[self.mat],rig)
+        if style=='Grass' or hasattr(m,'gust'):
+            # Alpha remains linear on the FBX round trip. Roots follow the
+            # local ground, including the stepped southern elevation profile.
+            flex=ob.data.color_attributes.new(name='Gust',type='FLOAT_COLOR',domain='POINT')
+            if style=='Grass':
+                fixed=getattr(m,'fixed',set())
+                values=[(1,1,1,0 if j in fixed else ease(.122,.809,z-height(self.i,-x,-y)))
+                        for j,(x,y,z) in enumerate(m.v)]
+            else:values=m.gust
+            assert len(values)==len(m.v)
+            flex.data.foreach_set('color',np.array(values,dtype=np.float32).ravel())
         file=ROOT_ASSETS/'Models'/(name+'.fbx')
-        if not self.only or k in self.only or not file.exists():fbx([ob],file)
-        ob.location=(len(self.assets)%6*17,len(self.assets)//6*20,0)
+        if not self.only or k in self.only or style in (self.only or ()) or not file.exists():
+            fbx([rig,ob] if rig else [ob],file,rigged=bool(rig))
+        (rig or ob).location=(len(self.assets)%6*17,len(self.assets)//6*20,0)
         tri=len(ob.data.loop_triangles)
         mark(name+' · Model',str(tri)+' triangles',file)
         self.assets[k]=dict(id=name,style=style,boxes=m.boxes,triangles=tri)
@@ -129,7 +171,6 @@ class Region:
             x,z=x0+cos(angle)*r,z0+sin(angle)*r
             span=self.footprint[k]*size
             if not self.clear(x,z,span,1.85,.09) or self.road(x,z)>span+4:continue
-            if self.i==2 and abs(x)<22 and z<54 and abs(x)<7.1:continue
             slope=max(abs(height(self.i,x+a*span,z+b*span)-height(self.i,x,z)) for a,b in [(0,1),(0,-1),(1,0),(-1,0)])
             if slope>1.04:continue
             yaw=math.degrees(atan2(x-x0,z-z0))
@@ -167,7 +208,8 @@ class Region:
         m.bar((0,-.38,0),(0,.37,.06),.096,'hair',None,5,.035)
         self.asset('Swallow',m,'Flight')
         m=Kit()
-        flag(m,.93,1.45)
+        if self.i==2:andes.standard(m)
+        else:flag(m,.93,1.45)
         self.asset('Pennant',m,'Banner')
         m=Kit()
         m.disc(-.19,.29,.42,'hair',6,.22)
@@ -216,7 +258,10 @@ def water(reg,kind,sample,start,stop):
             if reg.road(a,z)<.05:continue
             p=V((-a,-z,height(reg.i,a,z)))
             if rng.random()<.53:
+                rock_start=len(bank.v)
                 rock(bank,p,rng.uniform(.21,.54),.29,.18,j,5)
+                if not hasattr(bank,'fixed'):bank.fixed=set()
+                bank.fixed.update(range(rock_start,len(bank.v)))
             else:plant(bank,rng,p,7,.74,.112)
     # Stepping stones trace each actual crossing, leaving open water between trails.
     used=[]
@@ -260,107 +305,96 @@ def quilt(reg,kind,gen,n,allow=lambda x,z:True,style='Grass'):
             reg.put(key,0,0)
 
 def terraces(reg):
-    m=Kit()
-    for j in range(10):
-        m.slab(0,-j*.5-.25,j*.15-.092,3.7,.525,.248,'skin' if j%4 else 'ivory',.019)
-        for sign in [-1,1]:
-            m.slab(1.69*sign,-j*.5-.25,j*.15+.14,.26,.493,.038,'gold' if j in (0,4,9) else 'hair',0)
-    reg.asset('AndenesStair',m)
-    for z in (28,38,48):
-        for x in [-9,9]:reg.put('AndenesStair',x,z)
-    m=Kit()
-    # Crop beds follow the three ascending grades. The short stone lips are below step height.
-    for j in range(5):
-        for b in range(5):
-            m.slab(-2.4+b*1.2,-j-.12,.30*j-.088,1.191,.27,.35,('skin','hair','skin','ivory')[(j+b)%4],.02)
-        m.slab(0,-j-.57,j*.3+.052,6.02,.86,.205,'lips',.018)
-    reg.asset('FarmTerrace',m,'Stone')
-    m=Kit()
-    for j in range(5):
-        for b in range(9):plant(m,reg.seed,(-2.64+b*.66,-j-.57,.3*j+.212),5,.33,.083)
-    reg.asset('Quinoa',m,'Grass')
-    for z in (28,38,48):
-        for x in (-19.3,-13,0,13,19.3):
-            if any(reg.road(x+a,z+b)<-.08 for a in (-2.9,0,2.9) for b in (.4,2.5,4.7)):continue
-            reg.put('FarmTerrace',x,z);reg.put('Quinoa',x,z)
-
-def inca_home(m,citadel):
-    # Dry masonry in broken courses and sloped lintels. Doors are solid, recessed panels.
-    w,d= (6,4.8) if citadel else (4.36,3.4)
-    h=3.3 if citadel else 2.5
-    m.slab(0,0,-3.06,w+.17,d+.17,3.29,'hair')
-    # Exposed foundations show the courses where they meet a slope.
-    for row in range(4):
-        for j in range(3):
-            m.slab((j-1)*(w+.24)/3,0,-.38-row*.59,(w+.24)/3-.024,d+.25,.572,
-                   'hair' if (row+j)%3 else 'skin',.026)
-    taper(m,0,0,.2,w,d,h,w-.32,d-.27,'skin')
-    for row in range(5):
-        n=4+row%2
-        u=(w-.055*row)/n
-        for l in range(n):
-            x=(l-(n-1)*.5)*u
-            m.slab(x,0,row*h/5+.22,u-.012,d+.09-.048*row,h/5-.015,('ivory','skin','skin','skin','hair')[(row*2+l)%5],.027)
-    for sign in (-1,1):
-        # Trapezoidal window recesses and a wool band.
-        for x in (-w*.332,w*.332):
-            taper(m,x,sign*d*.5,h*.47,.66,.19,h*.36,.48,.19,'ink')
-            m.slab(x,sign*d*.51,h*.84,.84,.25,.14,'ivory')
-        taper(m,0,sign*(d*.5+.05),.2,1.23,.2,h*.76,.85,.2,'leather')
-        m.slab(0,sign*(d*.5+.08),h*.76+.19,1.5,.33,.27,'hair')
+    # Low relieved treads on the same continuous grade used by the capsule.
+    stone=Kit()
+    for j in range(16):
+        t=(j+.5)/16
+        split=.33*sin(2.83*j)
+        for a,b in [(-1.81,split),(split,1.81)]:
+            stone.slab((a+b)/2,-RUN*t,t*RISE-.163,b-a-.011,RUN/16-.004,.225,
+                       'skin' if j%3 else 'ivory',.018)
         for s in (-1,1):
-            m.box((s*.56,sign*(d*.5+.105),.22+h*.38),(.136,.18,h*.76),'gold',None,rot(0,-5.8*s,0))
-        if sign==1:m.slab(0,0,h+.08,w+.13,d+.23,.22,'trim',0)
-    for a in (-1,1):
-        m.panel([(a*(w/2-.12),-d/2,h+.23),(a*(w/2-.12),d/2,h+.23),
-                 (a*(w/2-.12),0,h+1.85)],'skin',None,.1,X)
-    for s in (-1,1):
-        for j in range(4):
-            dep=(d+.95)*.5
-            y=s*dep*(j+.5)/4
-            z=h+2.016-1.97*(j+.5)/4
-            m.box((0,y,z),(w+.64,.5+dep*.22,.216),'black',None,rot(-s*math.degrees(math.atan2(1.97,dep)),0,0),.032)
-        for b in range(13):
-            x=(w+.42)*(b/12-.5)
-            m.bar((x,0,h+2.144),(x,s*(d/2+.48),h+.14),.061,'leather' if b%4==0 else 'black',None,5)
-    m.bar((-.55*w,0,h+2.13),(.55*w,0,h+2.13),.136,'copper' if citadel else 'leather',None,7)
-    return w+.18,h+.49,d+.18
+            stone.slab(s*1.92,-RUN*t,t*RISE-.175,.21,RUN/16-.009,.287,'hair',.021)
+    reg.asset('AndenesStair',stone)
+    for l,r,z in FLIGHTS:
+        for x in (l,r):reg.put('AndenesStair',x,z)
+
+    # Follow the contours with continuous low retaining lips and alternating crops.
+    # Keep the two stair shoulders, landings, turns and alternate trails open.
+    bands=Kit();crops=Kit();rng=random.Random(457)
+    for l,r,z in FLIGHTS:
+        for j in range(6):
+            for a,b in [(-23,l-2.45),(l+2.45,r-2.45),(r+2.45,23)]:
+                n=max(2,round(b-a))
+                for i in range(n):
+                    x=a+(b-a)*i/n
+                    x1=x+(b-a)/n
+                    def ridge(u):
+                        return z+j-.68*sin(u*.25+z*.13)*sin((u-a)*pi/(b-a))*sin((j+.5)*pi/6)
+                    y=ridge(x);y1=ridge(x1)
+                    if any(reg.road(u,v+t)<.19 for u,v in [(x,y),(x1,y1)] for t in (0,.85)):continue
+                    if any(hypot(x-u,y-v)<r+.75 for u,v,r in reg.solids):continue
+                    left=height(2,x,y+.46)+.078;right=height(2,x1,y1+.46)+.078
+                    p=V((-x,-y,left));q=V((-x1,-y1,right))
+                    def plate(v,k):
+                        bands.face([bands.vertex(u,None) for u in v],k)
+                    plate([p-Z*.49,q-Z*.49,q,p],rng.choice(['skin','skin','hair','ivory']))
+                    plate([p,q,q-Y*.17,p-Y*.17],'skin')
+                    plate([p-Y*.17,q-Y*.17,q-Y,p-Y],['lips','shadow','lips','lips','shadow','gem'][j])
+                    for stride in (.26,.71):
+                        point=p.lerp(q,stride)-Y*rng.uniform(.42,.8)
+                        plant(crops,rng,point,5,.357 if j%2 else .49,.093)
+    for k,m,style in [('FarmTerrace',bands,'Stone'),('Quinoa',crops,'Grass')]:
+        reg.asset(k,m,style)
+        reg.put(k,0,0)
 
 def inca(reg):
     reg.common()
-    for high,k in [(False,'AylluHouse'),(True,'Kallanka')]:
+    for k in ['AylluHouse','Kallanka','Tambo']:
         m=Kit()
-        reg.asset(k,m,body=inca_home(m,high))
+        reg.asset(k,m,body=andes.house(m,k))
+
+    # The carved stone emerges asymmetrically from the parent rock. A narrow
+    # off-axis upright, facet and shelf replace the old stacked square plinth.
     m=Kit()
-    for h,w,d,x in [(-.42,3.5,2.9,0),(.39,3.05,2.36,.05),(.92,2.66,1.99,-.12),(1.39,1.9,1.64,.23)]:
-        taper(m,x,0,h,w,d,.53 if h>0 else .86,w-.18,d-.19,'skin' if h<1 else 'ivory')
-    taper(m,.48,-.16,1.92,1,.86,1.62,.78,.69,'ivory')
-    m.slab(.48,-.16,3.47,.86,.75,.086,'gold',.012)
-    m.slab(0,0,.31,3.52,2.94,.11,'gold',.012)
-    m.slab(0,0,-2.43,3.45,2.85,2.09,'hair')
-    m.block(0,-.72,0,3.4,3.67,2.78)
-    m.block(-.25,1.56,0,2.03,.87,1.76)
-    m.block(-.48,2.73,.16,.88,1.62,.81)
-    reg.asset('SunStone',m,r=2.17)
+    rock(m,(0,0,0),1.95,1.58,1.3,193,9)
+    # Chisel the ledge and offset upright from one asymmetric mass. The shelf
+    # turns into a pitched facet on the west rather than a stack of plinths.
+    cut=[(-1.46,-.54),(-.85,-1.15),(.76,-1.03),(1.46,-.28),(1.26,.85),
+         (.52,1.13),(-.99,.93),(-1.51,.48)]
+    rings=[]
+    for size,z,offset in [(1.026,.33,0),(1,1.14,0),(.94,1.29,.03)]:
+        pts=[V((u*size+offset,v*size,z+.13*u-.055*v)) for u,v in cut]
+        rings.append((Z*z,X,Y,None,lambda v,a,i,pts=pts:pts[i]))
+    m.loft(rings,['skin','ivory'],len(cut),False)
+    m.panel([(-1.29,-.69,1.05),(-1.01,-.69,1.73),(.15,-.69,2.31),
+             (.24,-.69,1.83),(.77,-.69,1.5),(.63,-.69,.98)],'skin',None,1.46,Y)
+    taper(m,.41,-.084,1.28,1.063,1.138,1.83,.756,.799,'skin')
+    m.block(0,.46,0,2.92,1.83,2.23)
+    m.block(-.41,2.18,.084,1.06,1.842,1.14)
+    m.block(.63,1.559,0,1.09,.66,1.387)
+    reg.asset('SunStone',m,r=2.04)
     m=Kit()
-    for j in range(4):
-        n=4+j%2
-        for b in range(n):
-            m.slab((b-(n-1)*.5)*5.1/n,0,j*.49-.33,5.1/n-.016,1-j*.069,.487,('skin','ivory','skin','hair')[(b+j)%4],.042)
-    reg.asset('FittedWall',m,body=(5.1,1.57,.92))
+    andes.ashlar(m,(0,0),4.86,1.04,-1.51,1.47,13)
+    andes.paving(m,(0,0),4.74,.95,1.488,87)
+    reg.asset('FittedWall',m,body=(4.86,1.47,1.04))
     from horizons import cordillera
     cordillera(reg)
-    # Preserve the layout sequence that placed the calibrated village and forests.
-    for _ in range(18*(3+5*9*3)+33):reg.seed.random()
-    reg.put('SunStone',-8,72,14,1.05,.83)
-    reg.put('Kallanka',-15.98,70.53,42,1.01,.34)
-    reg.put('Kallanka',-.29,73.8,-32,1.03,1.41)
-    reg.put('Kallanka',8.68,68,-58,.83)
-    reg.put('FittedWall',-2.7,69.7,8,.68)
-    reg.put('FittedWall',-10,60.32, -43,.82)
-    reg.put('FittedWall',-20.55,64.64,-65,.82)
-    reg.flags([(-10.45,68.75,15),(-6.1,76.17,-10),(12,54,0),(22,65,-35)])
-    reg.town(['AylluHouse','AylluHouse','Kallanka'],(-22,55),7,18.8)
+    # Place the principal groups on firm shelves. Offsets are local coordinates.
+    reg.put('SunStone',-9.85,74.55,23,1.08)
+    reg.put('Kallanka',-16.8,71.56,13,.88)
+    reg.put('Kallanka',5.92,69.28,-16,.84)
+    reg.put('Tambo',-19.52,35.3,13,.83)
+    reg.put('FittedWall',-4.1,72.08,-17,.87)
+    reg.put('FittedWall',13.7,72,9,.82)
+    reg.flags([(-11.81,71.15,15),(-.24,72.1,-10),(11.1,54,0),(-15.05,35.45,-35)])
+    # Doorways face the nearest branch of the village road. Set foundations on
+    # both sides of the path and leave a turning court between the two groups.
+    for j,(x,z,yaw,size) in enumerate([(-23,65.5,32,.74),(-19.25,57,-17,.78),
+        (-29.5,51.5,-78,.79),(-20.5,50,90,.73),(-24.5,73.35,67,.81),(-35.5,52,-11,.75)]):
+        assert reg.clear(x,z,reg.footprint['AylluHouse']*size,1.51,.015),(x,z,reg.road(x,z))
+        reg.put('AylluHouse',x,z,yaw,size)
+        if j in (0,3,5):reg.put('Hearth',x,z,0,size,4.06*size)
     terraces(reg)
     m=Kit()
     m.sweep([(0,0,-.43),(0,0,.85),(.11,0,1.76),(.15,-.06,3.18)],[.43,.31,.32,.17],'leather',None,7,False)
@@ -372,20 +406,37 @@ def inca(reg):
     reg.asset('Quenua',m,'Leaves',(.61,2.7,.59),.4)
     m=Kit()
     m.disc(-.3,.23,2.81,'leather',7,.14)
+    # Shorter, arching leaflets and a broken trunk separate these rosettes
+    # from the tall date palms at the other side of the ford.
+    for j in range(5):
+        a=j*2.4
+        origin=V((.17*cos(a),.17*sin(a),.14))
+        for k in range(3):
+            b=a+k*.61
+            frond(m,origin,origin+V((cos(b)*.78,sin(b)*.78,.39+.09*k)),.138,'lips',.31)
     for j in range(15):
         t=2.4*j
-        frond(m,(0,0,2.43),(1.79*cos(t),1.79*sin(t),1.8+j*.097),.29,'edge' if j%4==0 else 'lips',.76)
+        tip=V((1.86*cos(t),1.86*sin(t),1.71+j*.093))
+        frond(m,(0,0,2.43),tip,.29,'gem' if j%4==0 else 'lips',.76)
+        for k in (1,2,3):
+            u=k*.216
+            a=V((0,0,2.43)).lerp(tip,u)+Z*(.379*sin(u*pi))
+            for sign in (-1,1):
+                v=V((cos(t+.91*sign),sin(t+.91*sign),-.08))*(.75-.103*k)
+                frond(m,a,a+v,.077,'shadow' if j%4 else 'lips',.141)
     reg.asset('TreeFern',m,'Leaves',(.4,2.5,.4),.24)
     def stream(z):return 30+math.sin(z*.19)*3.12+(z-41)*.244,1.43+.45*math.sin(z*.46)
-    def reserved(x,z):return (abs(x-stream(z)[0])<stream(z)[1]+.24 and z>38) or (abs(x)<23 and 25<z<54)
+    def reserved(x,z):return (abs(x-stream(z)[0])<stream(z)[1]+.24 and z>38) or (abs(x)<24 and 25<z<58) or z>74
     water(reg,'Urubamba',stream,38,78)
-    reg.scatter(['Quenua','TreeFern','TreeFern'],67,(-64,46,-22,77),reserved,(.79,1.31),1.86)
-    reg.scatter(['Quenua','TreeFern'],49,exclude=reserved)
-    reg.scatter(['Outcrop'],41,exclude=reserved,sc=(.43,1.11))
-    # Leave a full stride clear at the desert crossing, including the navmesh inset.
+    reg.scatter(['Quenua','TreeFern','TreeFern'],56,(-64,46,-22,77),reserved,(.79,1.31),1.86)
+    reg.scatter(['Quenua','TreeFern'],38,exclude=reserved)
+    reg.scatter(['Outcrop'],31,exclude=reserved,sc=(.43,1.11))
+    # Keep the climbing sightline from the southwest pickup clear at the
+    # fixed camera yaw. Retain the full spacing of the older canopy.
     for spot in reg.spots:
-        if spot['id'].endswith('_Outcrop') and hypot(spot['x']+25.509,spot['z']+28.3611)<.1:
-            spot.update(x=-24.96,z=-28.76,y=round(height(2,24.96,28.76),4))
+        if spot['id']!=reg.prefix+'Quenua':continue
+        x,z=local(reg.i,spot['x'],spot['z'])
+        if z>69 and abs(x+z-(41+66))<1.4:spot['size']=min(spot['size'],.81)
     reg.wildlife([(-48,64),(-13,63),(34,51)])
     def ichu(m,g,p):
         if p.x>22 and p.y<-44:plant(m,g,p,7,g.uniform(.73,1.36),.19)
@@ -395,6 +446,60 @@ def inca(reg):
                 a=g.uniform(-.16,.16);b=g.uniform(-.16,.16)
                 m.face([m.vertex(w,None) for w in [v+X*a+Y*b,v-X*a-Y*b,v+Z*g.uniform(.33,.89)+X*.24]],'edge' if j%3 else 'lips')
     quilt(reg,'Ichu',ichu,114,lambda x,z:not reserved(x,z))
+    # The southern edge climbs with the ridge. Reuse the inclined section on
+    # the opposite slope, turned 180 degrees. Sample each collider in metres.
+    m=Kit()
+    for x in (-15,-5,5,15):
+        andes.ashlar(m,(x,0),10,.97,-.24,1.57,seed=129+x,ends=False)
+    m.v=[(x,y,h+height(2,40-x,79.5)) for x,y,h in m.v]
+    for x in range(20,60):
+        y=height(2,x+.5,79.5)
+        m.block(x-39.5,y+.66,0,1,1.81,.97)
+    reg.asset('Incline',m,r=20)
+    for sign in (-1,1):
+        reg.put('Incline',40*sign,79.5,0 if sign>0 else 180,dy=-height(2,40*sign,79.5))
+
+def airborne(reg):
+    """One atlas mesh per region. Every group travels around an existing plant or orrery."""
+    g=random.Random(19373+reg.i)
+    key=['LaurelTree','Sakura','TreeFern','DatePalm','Armillary'][reg.i]
+    sites=[spot for spot in reg.spots if spot['id']==reg.prefix+key]
+    if not sites:return
+    m=Kit()
+    m.gust=[]
+    for j,spot in enumerate(sites):
+        if reg.i!=4 and j%2!=0:continue
+        x,z=local(reg.i,spot['x'],spot['z'])
+        for i in range(9 if reg.i==1 else 5 if reg.i==4 else 3):
+            phase=g.random()
+            a=(i*2.4+j)*1.521
+            wide=g.uniform(.83,1.99) if reg.i!=4 else .62
+            h=2.82 if reg.i==1 else 2.78 if reg.i==4 else g.uniform(.81,1.74)
+            p=V((-x+cos(a)*wide,-z+sin(a)*wide,spot['y']+h))
+            length=g.uniform(.068,.116) if reg.i==1 else g.uniform(.1,.174)
+            u=V((cos(a),sin(a),0))*length
+            v=Z.cross(u)
+            def facet(vertices,k,weights):
+                m.face([m.vertex(q,None) for q in vertices],k)
+                m.gust.extend((w,0,0,phase) for w in weights)
+            if reg.i==1:
+                # Two folded, notched blossom lobes.
+                for s in (-1,1):
+                    facet([p-u*.73,p+v*s*.49+Z*.031,p+u*.72+v*.21*s,p+u*.46],
+                          'copper' if i%4 else 'ivory',[0,1,1,0])
+            else:
+                # Short forewings over a narrow tapered abdomen.
+                tones=['edge',None,'copper','light','ivory']
+                for s in (-1,1):
+                    facet([p-v*.27,p+u*s*.74-v*.55+Z*.021,p+u*s+v*.31+Z*.039,p+v*.24],
+                          tones[reg.i],[0,1,1,0])
+                    facet([p,p+u*s*.61+v*.36+Z*.032,p+u*s*.41+v*.61+Z*.024],
+                          'gold' if reg.i in (0,2,4) else 'gem',[0,1,1])
+                facet([p-u*.11-v*.38,p+v*.95,p+u*.11-v*.38],'gold',[0,0,0])
+    name=['MeadowWings','CherryDrift','ForestWings','RiverWings','VesperWings'][reg.i]
+    style='Blossom' if reg.i==1 else 'Orbit' if reg.i==4 else 'Wings'
+    reg.asset(name,m,style)
+    reg.put(name,0,0)
 
 if __name__=='__main__':
     from villages import greek, japanese, egyptian, eclipse
@@ -403,4 +508,5 @@ if __name__=='__main__':
     for realm in args[:split]:
         init();reg=Region(REALMS.index(realm),set(args[split+1:]))
         globals()[realm.lower()](reg)
+        airborne(reg)
         reg.save()

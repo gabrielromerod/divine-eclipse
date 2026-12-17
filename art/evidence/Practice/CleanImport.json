@@ -1,5 +1,5 @@
 {
-  "revision": "dc39500e4145770e3aafd293d49d553ab99f9d3e",
+  "revision": "4a7f9495099cab736debf57926e6693af4d0f294",
   "unity": "6000.7.0f1",
   "snapshot": [
     "Assets",
@@ -7,8 +7,8 @@
     "ProjectSettings"
   ],
   "newLibrary": true,
-  "initialRefreshSeconds": 63.974,
-  "distinctAssetPaths": 1398,
+  "initialRefreshSeconds": 109.981,
+  "distinctAssetPaths": 1425,
   "exitCode": 0,
   "validation": "DIVINE_ECLIPSE_IMPORT_OK 16 valid avatars, 160 played clips, 48 releases, 64 effects, 64 icons, 74 kit modules, Assets/Scenes/SunTrial.unity",
   "importErrors": 0,
@@ -24,11 +24,11 @@
     "WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe'",
     "Token refresh failed. Unity resolved local entitlement details."
   ],
-  "logSHA256": "c6af89b04aec2fb4cb36f51a41050eb39d84eed9fa0eacfc571e809e7af58e5b",
+  "logSHA256": "a9163cb273e94b1853b9738a17a54bdffd222580ca3b8d1065a9728d04cfd4f4",
   "matchesWorkingEditor": {
-    "Sites.csv": "1e72531be62081dd38b4cfe008da480c3ce0889213e32012c521e5b64cc4d067",
-    "ImportOpen.txt": "ec466b136d1efe3cc7f688945ecf1d0c6b94ce4e45b8377057613736987fffd2",
-    "ImportOpen.csv": "10896aafdb5805b93d73b0ff53a9f1b825ea632e1f420e7665f9896d0f531a85",
-    "MeshBakes.csv": "c1b9a17b3c91996e4af23181c777aefbc144dc485c6f32df3b1e9c39f0f467aa"
+    "Sites.csv": "6cb3239152d5cc01aa81b94dd48353fa849e9f54b75084394e8537042ee2fbda",
+    "ImportOpen.txt": "a63c6ad0223d3633bd378f32f6bd97c580224a741275440e32260060830de661",
+    "ImportOpen.csv": "e51e4b1f668be9d4171188b071064f2755ec5993497ef5ff1b5363b6cb2d02d1",
+    "MeshBakes.csv": "d042eda3e693cbf38710295808bd40df69f44f6b10eefa2ddd53029c99f4ad8a"
   }
 }

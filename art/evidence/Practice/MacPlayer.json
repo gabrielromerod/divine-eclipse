@@ -1,31 +1,27 @@
 {
   "date": "2026-12-16",
   "engine": "6000.7.0f1",
-  "revision": "dc39500e4145770e3aafd293d49d553ab99f9d3e",
-  "playerSHA256": "cb633722a935d20b11d42e16b5115d27c95c7f51b73fb46dfd1b6091fda1d000",
-  "logSHA256": "7bb5ef485875ed07b200860b818a09a92d02f31683b66e1feb24df07afcb3348",
+  "revision": "4a7f9495099cab736debf57926e6693af4d0f294",
+  "playerSHA256": "068d4b4ee74b0e5b7d1bf7f9727fd83fefd0969774ebfaf6261587969e63d870",
+  "logSHA256": "aa862db67de909d13a78b6ac62e0da1f6d245c150c7b08a9068b06f01bedbd58",
   "exitCode": 0,
   "exceptionsOrErrors": 0,
   "device": "Apple M5 Pro",
   "surfaces": [
-    "1280x720",
-    "3024x1662",
     "1280x720"
   ],
   "shutdownNotices": 15,
   "existingAnonymousSignIn": true,
-  "method": "Visual observations from the windowed arm64 player, using real keyboard and pointer input. No frame timing or performance inference.",
+  "method": "Observed with keyboard and pointer in the local windowed arm64 player. No device frame timing inferred.",
   "observed": [
-    "The roster displayed 16 champions with Zeus and 11 AI selected. Return started practice.",
-    "Zeus started at 950 HP and zero XP. Moving up reached Olympus. At 00:08, Q had 6.6 s left, HP was 725 and discovery gave 40 XP.",
-    "Escape paused Zeus at 00:15. Change champion returned to the roster.",
-    "Selected Pachamama and 3 AI. The panel showed 1,050 HP, 5.5 m/s and 7 m basic range. Enter arena started a fresh run.",
-    "Moving down reached the Andes with 40 XP. Moving left reached high ground. Skip to combat showed 05:00 and 113 m, and the expanded map showed camp, buff and boss locations.",
-    "The pause panel at 05:03 kept the 40 XP. Restart returned Pachamama to the sanctuary at 00:00 with 1,050 HP and zero XP.",
-    "Quit the standalone player normally."
+    "All 16 portraits appeared with 11 AI selected. Raijin entered the arena, cast Resonant Drum and showed a 6.6 s cooldown at the sampled frame.",
+    "Climbed through the terraces and saw Andes / High ground at 80 XP. Skip to combat and Escape paused Raijin at 05:00.",
+    "Changed to Athena and three AI. Spear of Wisdom showed 7 m range, 55 damage and one attack per second. Reached Olympus with 40 XP and activated Aegis Shield on the trail.",
+    "Off the road the HUD changed to Storm damage. It returned to Trail on the road. On re-entry a bolt visibly connected to Athena at 886 HP. The same strike was visible at 1 HP during preparation at 01:08.",
+    "Skipping to combat while exposed at 1 HP produced defeat at 05:00. Restart restored the sanctuary at 00:00 with 1,050 HP, 0 XP and no storm. Quit the test build normally."
   ],
   "localCopy": {
-    "path": "client/Divine Eclipse/Build/PracticeArena/Divine Eclipse.app",
+    "path": "client/Divine Eclipse/Build/PresentationGrounded/Divine Eclipse.app",
     "matchingEntries": 217,
     "signatureCheck": "codesign --verify --deep --strict",
     "exitCode": 0,

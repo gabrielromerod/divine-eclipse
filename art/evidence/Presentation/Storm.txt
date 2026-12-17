@@ -1,0 +1,5 @@
+Continuous · 20.9985 / 1050.0 HP in 1 s (1.9999%). One cue through four paused samples.
+Road · (13.80, 32.40) charged True, trail True, loss 0.0000, display Clear.
+Preparation · 1 HP preserved.
+Regional · 90.000 s, 8.0000% plus one exposure tick.
+Thunder · 24000 Hz mono, peak 0.9300, RMS 0.1131

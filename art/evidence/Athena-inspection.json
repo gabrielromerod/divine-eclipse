@@ -18,7 +18,7 @@
   "BasicAttack": {
     "deepest": [
       1,
-      "RightFoot",
+      "LeftFoot",
       -0.0
     ],
     "groups": {}
@@ -58,7 +58,7 @@
   "Death": {
     "deepest": [
       1,
-      "LeftFoot",
+      "RightFoot",
       -0.0
     ],
     "groups": {}

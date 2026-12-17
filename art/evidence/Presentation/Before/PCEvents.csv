@@ -1,0 +1,11 @@
+pipeline,location,sample,seconds,actors,starts,damageEvents,profilerSRP,debuggerSRP,profilerDynamic,debuggerDynamic,staticBatches,instanced,hybrid,otherEvents
+PC_RPAsset,Spawn,30,0.667,6,0,0,17,17,0,0,0,0,0,DrawProcedural=7 DynamicGeometry=1 Mesh=3 SRPBatch=17
+PC_RPAsset,Greek,30,0.667,13,12,9,18,18,40,0,0,3,0,ClearDepthStencil=1 ComputeDispatch=4 DrawProcedural=7 DynamicGeometry=40 InstancedMesh=3 Mesh=5 SRPBatch=18
+PC_RPAsset,Japanese,30,0.667,13,12,9,22,22,40,0,0,3,0,ClearDepthStencil=1 ComputeDispatch=4 DrawProcedural=7 DynamicGeometry=40 InstancedMesh=3 Mesh=5 SRPBatch=22
+PC_RPAsset,Inca,30,0.667,13,12,9,21,21,38,0,0,3,0,ClearDepthStencil=1 ComputeDispatch=4 DrawProcedural=7 DynamicGeometry=38 InstancedMesh=3 Mesh=5 SRPBatch=21
+PC_RPAsset,Egyptian,30,0.667,13,12,9,20,20,40,0,0,3,0,ClearDepthStencil=1 ComputeDispatch=4 DrawProcedural=7 DynamicGeometry=40 InstancedMesh=3 Mesh=5 SRPBatch=20
+PC_RPAsset,Spawn,78,1.467,7,0,0,17,17,0,0,0,0,0,DrawProcedural=7 DynamicGeometry=1 Mesh=3 SRPBatch=17
+PC_RPAsset,Greek,78,1.467,13,21,17,18,18,40,0,0,2,0,ClearDepthStencil=1 ComputeDispatch=6 DrawProcedural=7 DynamicGeometry=34 InstancedMesh=2 Mesh=4 SRPBatch=18
+PC_RPAsset,Japanese,78,1.467,13,21,17,22,22,41,0,0,2,0,ClearDepthStencil=1 ComputeDispatch=6 DrawProcedural=7 DynamicGeometry=34 InstancedMesh=2 Mesh=4 SRPBatch=22
+PC_RPAsset,Inca,78,1.467,13,21,17,21,21,41,0,0,3,0,ClearDepthStencil=1 ComputeDispatch=6 DrawProcedural=7 DynamicGeometry=34 InstancedMesh=3 Mesh=5 SRPBatch=21
+PC_RPAsset,Egyptian,78,1.467,13,21,17,20,20,41,0,0,3,0,ClearDepthStencil=1 ComputeDispatch=6 DrawProcedural=7 DynamicGeometry=34 InstancedMesh=3 Mesh=5 SRPBatch=20

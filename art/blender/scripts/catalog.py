@@ -14,7 +14,7 @@ PALS={
     'Greek':    ('172858','315BC0','E9AC46','AAEEFF'),
     'Egyptian': ('092F43','117F89','EE812B','FFE49B'),
     'Japanese': ('431537','BA2943','F3958B','FFF1DA'),
-    'Inca':     ('342044','763888','FFB433','76E9CA'),
+    'Inca':     ('402B21','A52E24','F4BD49','478356'),
     'Eclipse':  ('16182F','484665','D6A95D','E2DDFF')}
 MVP={'Zeus':'Greek','Ra':'Egyptian','Amaterasu':'Japanese','Inti':'Inca'}
 SLOTS=['Basic','H1','H2','Ultimate']
@@ -28,7 +28,8 @@ def rows(name):
 IDS={'Poseidón':'Poseidon','Atenea':'Athena'}
 def identity(g):return IDS.get(g,g)
 ROSTER={identity(r[1]):(r[0],r[2]) for r in rows('04-pantheons-and-champions.md') if r[0] in PALS}
-NAMES={(identity(g),'Basic' if s=='Basic attack' else s):n for g,s,n,es in rows('glossary.md') if identity(g) in ROSTER}
+NAMES={(identity(g),'Basic' if s=='Basic attack' else s):n for row in rows('glossary.md') if len(row)==4
+       for g,s,n,es in [row] if identity(g) in ROSTER}
 assert len(ROSTER)==16 and len(NAMES)==64
 CHAMPS={**MVP,**{g:r for g,(r,role) in ROSTER.items()}}
 def speed(g):return {'Tank':5.,'Assassin':6.}.get(ROSTER[g][1],5.5)

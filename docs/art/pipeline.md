@@ -1,6 +1,6 @@
 # Art production pipeline
 
-Start with the [style guide](style-guide.md), [checklist](PROGRESS.md), [asset manifest](asset-manifest.md) and [art instructions](../../art/AGENTS.md). Keep all outputs local. Run one generator at a time because Blender and the Editor update the same checklist.
+Start with the [style guide](style-guide.md), [cultural references](references.md), [checklist](PROGRESS.md), [asset manifest](asset-manifest.md) and [art instructions](../../art/AGENTS.md). Keep all outputs local. Run one generator at a time because Blender and the Editor update the same checklist.
 
 ## Preview the arena
 
@@ -73,9 +73,11 @@ unity command console status
 
 Run the example after the source, all frames and four effect prefabs exist. For changed effects use `BuildEffects("Poseidon")`, `TestEffects("Poseidon")` and `ImportIcons("Poseidon")` as appropriate. Recheck the 1 m grid after changing any emitter.
 
-The importer reconstructs the reference T pose from the inverse bind matrices, maps 22 Humanoid bones, extracts native clips, sets three loops and disables root motion. Select animation states by their full clip names. The practice motor moves the actor. The planned competitive server will retain movement authority. For the extended roster the import mask also retains the animated Sign transform. [Roster.json](../../client/Divine%20Eclipse/Assets/Editor/Art/Roster.json) defines the release frame for each slot. The [display receiver](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/ChampionReleaseVisual.cs) reuses one instance per slot and responds only to release calls. TestReleases crosses each key in the controller graph and checks the actual Particle Systems.
+The [faces](../../art/blender/scripts/faces.py), [fittings](../../art/blender/scripts/fittings.py) and [gestures](../../art/blender/scripts/gestures.py) extend the shared generator. Rebuild Horus and Raijin first after changes to the common skeleton. Compare the Blender and Unity poses, especially finger closure and clearance at release.
 
-After TestChampion, run `generate_art skin Poseidon` from the root to check the temporary posed mesh samples in art/.scratch. Inspect rendered contact sheets before marking the character reviewed. Preserve the four original characters and use the extended roster as the regeneration target.
+The importer reconstructs the reference T pose from the inverse bind matrices, maps 22 Humanoid bones, extracts native clips, sets three loops and disables root motion. Select animation states by their full clip names. The practice motor moves the actor. The planned competitive server will retain movement authority. The import mask preserves animated helper transforms as well as the shared Humanoid mapping. [Roster.json](../../client/Divine%20Eclipse/Assets/Editor/Art/Roster.json) defines the release frame for each slot. The [display receiver](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/ChampionReleaseVisual.cs) reuses one instance per slot and responds only to release calls. Use `TestReleases("Poseidon")` to check events and Particle Systems for each of the twelve added champions. In practice, [PracticeActor](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeActor.cs) disables Animator callbacks for all 16. Only a confirmed simulation release calls [DivineMotion](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/DivineMotion.cs). Check failures, projectile origins and impacts separately.
+
+After TestChampion, run `generate_art skin Poseidon` from the root to check the temporary posed mesh samples in art/.scratch. Inspect rendered contact sheets before marking the character reviewed. All 16 champions follow the [presentation decision](../decisions/2026-12-16-presentation-polish.md). Refresh the color and grayscale lineups with `practice_art presentation` and the sampled run and attack sheets with `practice_art presentation motion`. The shell helper is below.
 
 [Ability previews](../../client/Divine%20Eclipse/Assets/Editor/Art/AbilityPreviews.json) store per-slot presentation choices. Edit [signals.py](../../art/blender/scripts/signals.py) to persist a change through regeneration. A preview has no authority over collision or rewards.
 
@@ -85,7 +87,7 @@ After TestChampion, run `generate_art skin Poseidon` from the root to check the 
 
 ### Source and terrain
 
-[Routes](../../art/blender/scripts/routes.py) owns the trail centerlines, widths and ground heights. [Landscape](../../art/blender/scripts/landscape.py) samples the same network for five surfaces, road masks and the [runtime layout](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Eclipse_Layout.json). [Scenery](../../art/blender/scripts/scenery.py), [villages](../../art/blender/scripts/villages.py) and [horizons](../../art/blender/scripts/horizons.py) generate regional meshes, colliders, animated materials and placement catalogs. Keep horizon geometry outside the walkable square.
+[Routes](../../art/blender/scripts/routes.py) owns the trail centerlines, widths and ground heights. [Landscape](../../art/blender/scripts/landscape.py) samples the same network for five surfaces, road masks and the [runtime layout](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Eclipse_Layout.json). [Scenery](../../art/blender/scripts/scenery.py), [villages](../../art/blender/scripts/villages.py) and [horizons](../../art/blender/scripts/horizons.py) generate regional meshes, colliders, animated materials and placement catalogs. [Andes](../../art/blender/scripts/andes.py) builds the southern masonry, thatch, roads and planting. Keep horizon geometry outside the walkable square. When moving an Inca site, review the cross-border roads, both rockfall detours and the [visibility test](../../client/Divine%20Eclipse/ArenaTools/RidgeReview.cs).
 
 Run from the repository root. The example shows a full environment pass. To change a single region, pass only its name to the appropriate Blender script. Regenerate the affected landscapes and placements together when a road or grade changes.
 
@@ -119,17 +121,24 @@ unity command script recompile_status --format json
 unity command console status --format json
 ```
 
-1. After creature edits, call `practice_editor 'Guardians()'` followed by `practice_editor 'VerifyGuardians()'`. This [importer](../../client/Divine%20Eclipse/Assets/Editor/Art/GuardianPipeline.cs) maps clips, writes controllers and prefabs, plays every state and samples motion. If bindings change, use `unity command script eval 'return DivineEclipse.Art.ArtPipeline.PrepareCatalog().name;'` to refresh the catalog. The [settings initializer](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeLoadouts.cs) preserves existing Inspector tuning.
+1. After creature edits, call `practice_editor 'Guardians()'` followed by `practice_editor 'VerifyGuardians()'`. This [importer](../../client/Divine%20Eclipse/Assets/Editor/Art/GuardianPipeline.cs) maps clips, writes controllers and prefabs, plays every state and samples motion. If bindings change, use `unity command script eval 'return DivineEclipse.Art.ArtPipeline.PrepareCatalog().name;'` to refresh the catalog. The [settings initializer](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeLoadouts.cs) preserves existing Inspector tuning. Run `practice_editor 'SupportProfiles()'` after character or creature mesh and motion changes. This samples each prefab and saves the contact geometry. Keep root motion off. The local motor supplies the position. There is no NavMeshAgent on these actors.
 2. Call `practice_editor 'AssemblePractice("LayoutCheck")'` after a layout change. **Divine Eclipse → Art → Assemble Arena MVP** calls the same [assembler](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeAssembly.cs). It reads the catalogs, places the props and sites, bakes the NavMesh, saves the scene and checks routes. Inspect the first failed pair before moving on. Use `PrebakePractice()` only to repair missing collision import flags. `BuildKit()` updates shared module prefabs separately.
 3. Call `PrepareLighting()` then `BakeLighting()` via the same helper. [Lighting](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaLighting.cs) recreates the sky, volumes, probes, baked lights and directional light. Check receivers and the saved maps.
 4. Call `InstallVisuals()`, then `TestLighting()` and `TestArena()`. [Display installation](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaDisplays.cs) also binds the practice camera, view, regional events, ring and dials. Use `InstallPractice()` alone for a binding repair in a scene that already has its displays.
 5. Run `unity command script eval --timeout 300 'return DivineEclipse.Art.ArenaPreview.CaptureMobile();'` to refresh the [47 display checks](qa-report.md#event-previews). Verify the current scene, console and quality tier on return.
 
+## Quality and lighting
+
+- Review the [quality table](qa-report.md#quality-presets) and run `practice_editor 'InspectPresets()'`. Use [ConfigurePresets](../../client/Divine%20Eclipse/Assets/Editor/Art/PresentationQuality.cs) only to rebuild the project settings when Play Mode and lightmapping are stopped. All scenes use these defaults. Mobile and Web have separate pipelines and share renderer data. Desktop retains the PC pipeline GUID. To roll back, restore the settings, corresponding URP assets and metadata together from the prior revision `e3036ee2` in a clean checkout.
+- Bake the static architecture and terrain. Check the saved probes, mixed directional light, shadow masks and lightmaps before installing the runtime displays. Keep moving actors and vegetation out of the static bake. [PoseFooting](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PoseFooting.cs) samples ground support. Compare the deformed mesh with its cast shadow in the [shadow checks](qa-report.md#contacts-and-shadows).
+- `InstallVisuals()` calls [FitScenery](../../client/Divine%20Eclipse/Assets/Editor/Art/SceneryBudget.cs) on the baked arena. Repeat the fit after changing the baked renderer set. Review the gameplay comparisons before accepting a change to culling or overview detail.
+- For collision-only updates to the existing bake, `practice_editor 'RefitSupports("ColumnsAndTrees")'` refits posts and trunks, rebuilds navigation and saves the scene. Confirm the renderer and lightmap comparison in [SurfaceFit](../../art/evidence/Presentation/SurfaceFit.json). Moving geometry requires the full assembly and bake sequence.
+
 ### Runtime boundary
 
 [PracticeSettings](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeSettings.cs) stores [Inspector tuning](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset). [PracticeSession](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeSession.cs), [actions](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeActions.cs), [rules](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeRules.cs) and [AI](../../client/Divine%20Eclipse/Assets/Scripts/Arena/PracticeBrains.cs) share one simulation. [UnitySurface](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UnitySurface.cs) supplies collision and navigation. [PracticeView](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeView.cs) binds controls and displays. Local XP and temporary effects disappear with the session. Keep competitive authority, USDC and settlement outside this code.
 
-After running `report.py`, check the manifest and QA report against the [current treasury rules](../07-economy.md). The generator still emits legacy wording. Preserve asset identifiers and restore the 0.10 USDC pickup description, Guardian name and absence of practice payouts before publishing.
+Preserve legacy asset identifiers and the Guardian name. The [treasury rules](../07-economy.md) apply to the design. Practice offers no payouts.
 
 After a tuning change, export the actual asset from the project directory. Review [§4](../04-pantheons-and-champions.md) against the decision before committing its generated subsection.
 
@@ -148,8 +157,9 @@ practice_probe() {
 ```
 
 - **Edit Mode** — Run `practice_probe RuleChecks`, `practice_probe CombatCases`, `practice_probe EncounterRules`, `practice_probe Rivals`, `practice_probe Rivals Four`, `practice_probe Journeys`, `practice_probe RingRetreat`, `practice_probe SolidAlignment` and `practice_probe AmbientReview`. These exercise the saved map, both populations, contested encounters, the clock, late [Eclipse retreats](../../art/evidence/Practice/RingRetreat.csv), cover and motion.
+- **Pose and scene checks** — On a clean, saved arena use `practice_editor` for each of `SupportReview()`, `ShadowReview()`, `DrapeReview()`, `PennantReview()`, `MotionReview()`, `StormReview()`, `VisibilityReview()`, `MeasureScene()` and `RouteReport("ImportOpen")`. Run `practice_probe RidgeReview`, `practice_probe RidgeReview Keys`, `practice_probe SolidAlignment Contact` and `practice_probe Passages ProbeBake`. Inspect discrepancies before reporting. The two surface tests distinguish a projected perimeter from standing capsule contact. Run `practice_probe TravelReview` and `practice_probe TravelReview Interpolate` for whole and half frames of each creature’s stride. Check the lowest rendered vertex and closest supporting limb on ascending and descending terrain before accepting changes.
 - **Interface** — On a saved scene run `unity command test run -- --mode playmode --filter ArenaHudStates --async-tests true`. Poll `unity command test status --format json` to completion. Inspect the current twelve light and dark images in `Temp/UIStates` before keeping them and the result under [HUD](../../art/renders/Practice/HUD) and [UIStates.json](../../art/evidence/Practice/UIStates.json). Capture the actual Game view at selection, entry and during the Eclipse too.
-- **Play Mode** — Start Arena_MVP and leave the selection screen open. Run `practice_probe PracticeFlow`. It returns before its coroutine completes. Wait for the current [Session.txt](../../art/evidence/Practice/Session.txt) to end with the check count and zero failures. Run `practice_probe FieldReview` separately from selection and wait for [Field.txt](../../art/evidence/Practice/Field.txt) to report completion. Do not drive the HUD or run overlapping probes. Confirm that selection has returned before the next group.
+- **Play Mode** — Start Arena_MVP and leave the selection screen open. Run `practice_probe PracticeFlow`. It returns before its coroutine completes. Wait for the current [Session.txt](../../art/evidence/Practice/Session.txt) to end with the check count and zero failures. Run `practice_probe FieldReview` separately from selection and wait for [Field.txt](../../art/evidence/Practice/Field.txt) to report completion. Do not drive the HUD or run overlapping probes. Confirm that selection has returned before the next group. Run `practice_probe PracticeShadows` and `practice_probe StormPlayback` separately at selection. Wait for each to complete before continuing. From the repository root use `practice_art presentation distance` to build the contact comparison from the camera pairs.
 
 ```sh
 practice_probe LiveCasts
@@ -222,25 +232,51 @@ The windowed check uses the arena app from this build. The QA generator verifies
 
 ### Renderer comparison
 
-Run the [fixed-camera comparison](../../client/Divine%20Eclipse/Assets/Editor/Art/FrameReview.cs) on Metal with multithreaded rendering. The recorder exits the batch process itself. Let each process finish. Keep the populated probe out of the snapshot until the clean import, builds and paired rendering check have finished.
+Compare the previous 160 m scene at `e3036ee2` to the current one. The [previous measurements](../../art/evidence/Presentation/Before/) used the same Metal machine, engine, resolution and capture windows. Repeat the baseline when any of those or the comparator changes. Use a separate disposable archive of that revision with the current [FrameReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/FrameReview.cs) in its Editor directory. Measure Mobile and PC there. Web used Mobile in that revision.
+
+For a current comparison, keep the clean snapshot and shell from [Mac builds](#mac-builds). Finish the builds first. Run each recorder in its own process. The recorders exit automatically. Leave graphics and multithreaded rendering on.
 
 ```sh
-practice_batch Performance FrameReview.MeasureBatch -force-gfx-mt
-python3 art/blender/scripts/practice_verify.py frames
-cp "$project/ArenaTools/PopulationReview.cs" "$DE_SNAPSHOT/$project/Assets/Editor/Art/"
-practice_batch Population PopulationReview.Measure -force-gfx-mt
-python3 art/blender/scripts/practice_verify.py populated
+measure_profiles() {
+    sample="$DE_SNAPSHOT/art/evidence/Practice"
+    captures="$DE_SNAPSHOT/art/renders/Practice/Populated"
+    results="$DE_SNAPSHOT/results"
+    mkdir -p "$sample" "$captures" "$results" || return 1
+    for tier in "$@"
+    do
+        DE_PROFILE="$tier" practice_batch "$tier" FrameReview.MeasureBatch -force-gfx-mt || return 1
+        cp "$sample/EditorFrames.json" "$results/$tier.json" || return 1
+    done
+    cp "$project/ArenaTools/PopulationReview.cs" "$DE_SNAPSHOT/$project/Assets/Editor/Art/" || return 1
+    for tier in "$@"
+    do
+        DE_PROFILE="$tier" practice_batch "${tier}Crowd" PopulationReview.Measure -force-gfx-mt || return 1
+        cp "$sample/Populated.csv" "$results/${tier}Crowd.csv" || return 1
+        mkdir -p "$results/$tier" || return 1
+        cp "$captures/"*.png "$results/$tier/" || return 1
+        for frame in 30 78
+        do
+            DE_BATCH_PROBE="$frame" DE_PROFILE="$tier" practice_batch "${tier}Events$frame" PopulationReview.Measure -force-gfx-mt || return 1
+        done
+        head -n 1 "$sample/CameraBatches30.csv" > "$results/${tier}Events.csv"
+        for frame in 30 78
+        do
+            tail -n +2 "$sample/CameraBatches$frame.csv" >> "$results/${tier}Events.csv"
+        done
+    done
+}
+measure_profiles Mobile Web Desktop
 ```
 
-For the [120 m baseline](../../art/evidence/Practice/BeforeFrames.json), use a separate archive of `5dd0f6c` and replace only the disposable Editor's FrameReview.cs with the same comparator. Run `FrameReview.MeasureBatch` and collect its `art/evidence/Practice/EditorFrames.json` as BeforeFrames.json. The comparator identifies the scene by its roots. Reuse those samples while the comparator, hardware and rendering settings are the same. The [populated check](../../client/Divine%20Eclipse/ArenaTools/PopulationReview.cs) injects a test formation, starts ordinary AI and binds the Mobile pipeline for the duration of the disposable process.
+Check each recorder log and the pipeline name in every result. The [populated probe](../../client/Divine%20Eclipse/ArenaTools/PopulationReview.cs) samples 120 frames in each of five locations. The two Frame Debugger passes independently replay the same formation. Compare the events against the matching frame of the uninterrupted run. The batch method and limits are in [Editor rendering](qa-report.md#editor-rendering). Keep only reviewed measurements in [After](../../art/evidence/Presentation/After/) and the tier folders in [Populated](../../art/renders/Presentation/Populated/). Keep the probe out of the real Assets directory.
 
 ## Publish the evidence locally
 
-From the repository root, regenerate the provisional ability table only after verifying the [tuning export](../../art/evidence/Practice/Tuning.json). Review the changed measurements before committing. The scope check expects the Unity changes and metadata to be committed. The documentation check resolves links against tracked files.
+From the repository root, review the new results and commit the Unity changes with their metadata before checking scope. The [presentation checks](../../art/blender/scripts/presentation_verify.py) compare against the committed pre-polish revision. Keep the previous fitting trials and the renderer comparison against `cde116b0` with this pass. If another pass changes the scenery, collect a new reference for it. The final documentation check resolves links against tracked files, so stage the new evidence first.
 
 ```sh
-python3 art/blender/scripts/practice_notes.py
-python3 art/blender/scripts/practice_verify.py gameplay scope
+python3 art/blender/scripts/practice_verify.py gameplay
+python3 art/blender/scripts/presentation_verify.py
 python3 art/blender/scripts/report.py
 python3 art/blender/scripts/practice_verify.py docs
 ```
@@ -265,3 +301,5 @@ The lighting and preview work used the following Unity 6000.7 manual pages, URP 
 | Camera and volume APIs | [UniversalAdditionalCameraData](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.7/api/UnityEngine.Rendering.Universal.UniversalAdditionalCameraData.html) · [VolumeProfile](https://docs.unity3d.com/Packages/com.unity.render-pipelines.core@17.7/api/UnityEngine.Rendering.VolumeProfile.html) |
 | Depth and profiling | [World position from scene depth](https://docs.unity.com/en-us/engine/6000.7/manual/materials-and-shaders/shaders/writing-custom-shaders-urp/writing-shaders-urp/reconstruct-world-position) · [Profiler counters](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/profiler/counters-reference) · [Rendering statistics](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/graphics-performance-profiling/profiling/rendering-statistics) · [Rendering Profiler](https://docs.unity.com/en-us/engine/6000.7/manual/analysis/graphics-performance-profiling/profile-rendering/profiler-rendering) |
 | Navigation | [NavMesh Surface](https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshSurface.html) · [NavMesh Obstacle](https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshObstacle.html) · [NavMesh Modifier](https://docs.unity3d.com/Packages/com.unity.ai.navigation@2.0/manual/NavMeshModifier.html) |
+| Quality and geometry | [Quality settings](https://docs.unity3d.com/6000.7/Documentation/Manual/class-QualitySettings.html) · [LOD groups](https://docs.unity3d.com/6000.7/Documentation/Manual/class-LODGroup.html) |
+| Solid surfaces | [Mesh collider](https://docs.unity3d.com/6000.7/Documentation/Manual/class-MeshCollider.html) · [Layer collision rules](https://docs.unity3d.com/6000.7/Documentation/Manual/LayerBasedCollision.html) · [CapsuleCast](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/Physics.CapsuleCast.html) |

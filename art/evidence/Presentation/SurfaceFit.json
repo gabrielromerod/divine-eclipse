@@ -1,0 +1,38 @@
+{
+  "prior": "cde116b0",
+  "renderers": 861,
+  "changedVisualProperties": 0,
+  "bakedFilesChanged": 0,
+  "passes": [
+    {
+      "source": "Before/GroundedSweeps.csv",
+      "solids": 798,
+      "contacts": 16885,
+      "sampled": 779,
+      "maxM": 0.2317,
+      "columns": 0.2317,
+      "posts": 0.1176,
+      "trees": 0.0825
+    },
+    {
+      "source": "Before/ColumnFit.csv",
+      "solids": 824,
+      "contacts": 16940,
+      "sampled": 801,
+      "maxM": 0.0825,
+      "columns": 0.02236,
+      "posts": 0.0,
+      "trees": 0.0825
+    },
+    {
+      "source": "GroundedSweeps.csv",
+      "solids": 824,
+      "contacts": 16940,
+      "sampled": 801,
+      "maxM": 0.04322,
+      "columns": 0.02236,
+      "posts": 0.0,
+      "trees": 0.01535
+    }
+  ]
+}

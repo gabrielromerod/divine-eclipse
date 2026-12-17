@@ -27,6 +27,10 @@ public sealed class PracticeFlow
     {
         var test=new PracticeFlow{view=Object.FindAnyObjectByType<PracticeView>()};
         if(!Application.isPlaying || !test.view || test.view.Running)throw new Exception("Start at selection");
+        // The fixture simulates the first session. A previous selection changes
+        // the default portrait, and injected input devices can outlive a preview.
+        if(test.view.hud.Selection!="Zeus" || test.view.hud.Count!=11)
+            throw new Exception("Run PracticeFlow first after entering Play Mode");
         test.file=ArtPipeline.Output(ArtPipeline.ProofFolder+"Session.txt");
         test.folder=ArtPipeline.Output("art/renders/Practice/Session/.folder");
         test.folder=Path.GetDirectoryName(test.folder);

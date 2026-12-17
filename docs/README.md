@@ -35,6 +35,8 @@ December 16, 2026 · [Wallet USDC and settlement](decisions/2026-12-16-wallet-us
 
 December 16, 2026 · [Arena expansion](decisions/2026-12-16-arena-expansion.md) · [Terrain and visibility](decisions/2026-12-16-regional-terrain.md) · [Jungle encounters](decisions/2026-12-16-jungle-encounters.md) · [Local practice](decisions/2026-12-16-arena-practice.md). These decisions update the English rules. The source preserves the original design.
 
+[Presentation polish](decisions/2026-12-16-presentation-polish.md) sets the [reference and identity rules](art/references.md) for the ridge rebuild and all sixteen champions.
+
 [Full roster art and detailed arena](decisions/2026-12-16-full-roster-art.md) extends visual production to the remaining 12 champions.
 
 [Fake-first server](decisions/2026-12-16-fake-first-server.md) is proposed. It builds the server on fakes before any Solana service.

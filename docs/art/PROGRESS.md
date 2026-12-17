@@ -1,6 +1,165 @@
 # Art production log
 
-Earlier art pass on `art/full-roster` from `art/mvp-assets` at `79eca18` · started 2026-12-16 · [approved brief](https://chatgpt.com/space/page_516aed26b2888191a51ed0875012ce6d)
+## Presentation polish · 2026-12-16
+
+[Approved brief](https://chatgpt.com/space/page_e993cd6605488191b1ff6da093141163) · Local branch `art/presentation-polish` from `origin/main` at `e3036ee2`. The two pre-existing user settings stay outside all commits.
+
+**Current results** · [Checklist and limits](qa-report.md#presentation-checklist) · [Terraces](qa-report.md#andean-ridge) · [Roster](qa-report.md#champion-identities) · [Rig contacts](qa-report.md#contacts-and-shadows) · [Camera comparisons](qa-report.md#editor-rendering) · [Builds](qa-report.md#import-and-regression)
+
+The [manifest](asset-manifest.md) and [checklist](#checklist) track the current assets. The chronological log below includes earlier failures and measurements taken before the fixes.
+
+The plan was to record references and the 160 m baseline, rebuild the south, calibrate Horus and Raijin, update the roster, verify contact and collisions, add motion and weather, polish ambient life, profile three presets, then verify import and Mac play.
+
+External operations for this pass include consulting public sources, checking the CLI, communicating with the project Editor, running Blender with graphics access, Unity imports, rendering, light and navigation bakes, Play Mode, isolated batch Editors and local Mac builds. These may write normal application caches, preferences and logs. Keep builds and raw logs in ignored storage. No uploads, asset downloads, push or merge.
+
+- Verified the branch base and prior [practice evidence](qa-report.md#local-practice). User settings hashes begin `ef1b27b1` and `6e3b3ed3`.
+- Recorded the [decision](../decisions/2026-12-16-presentation-polish.md), [sources](references.md) and [style rules](style-guide.md). Saved the [prior Inca views and roster](../../art/renders/Presentation/Before/) and [Mobile baseline](../../art/evidence/Presentation/Before/Mobile.json). CLI 1.3.0, Unity 6000.7.0f1 in Edit Mode, console cursor 158, no current errors.
+- The isolated baseline completed 11 views per renderer and 600 populated frames each. [Desktop](../../art/evidence/Presentation/Before/PCCrowd.csv) reached 472 draws, [Mobile and previous Web](../../art/evidence/Presentation/Before/MobileCrowd.csv) reached 276. Updated [catalog parsing](../../art/blender/scripts/catalog.py) to tolerate non-ability glossary tables. The [road graph](../../art/blender/scripts/routes.py) passes its connectivity and level platform checks.
+- Exported the 7.2 m ridge terrain and original road mask. The first gate export stopped in the textile generator before writing any Inca modules. Renamed a local coordinate that shadowed the atlas array. [Generator](../../art/blender/scripts/form.py).
+- The second textile export passed. Replaced the stepped [sanctuary](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Sanctuary.fbx), gate, wall and altar. [Shared masonry](../../art/blender/scripts/andes.py) uses irregular polygon boundaries and beveled joints. Added selective module import.
+- The old scatter pass found only one safe building site. The revised [ridge](../../art/blender/scripts/routes.py) continues toward the mountains and frees space for the settlement while preserving both alternate routes. Recheck after assembly.
+- Moving the approach alone still left only one house. Calculated explicit plots along the village road and checked them against road, objective and neighbour clearances. The southern wall now follows the ridge. [Scenery](../../art/blender/scripts/scenery.py).
+- The foundation check rejected two plots next to the village center and the upper camp. Shifted both 0.25–0.28 m outward, keeping the safety margins unchanged. [Plot check](../../art/blender/scripts/scenery.py).
+- The second check flagged the gap to the large hall. Moved the upper house north of the camp in local coordinates and rechecked the full footprint. [Inca placement data](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Inca_Scenery.json).
+- All six homes passed the foundation check. Blender exported the [countryside](../../art/blender/source/DE_Inca_Countryside.blend) with 147 placements and 114 blocking pieces. Regenerate the terrain and run the navigation checks against this revision.
+- The [terrain](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Eclipse_Layout.json) exported 153 roads and 143 sites. [Amaru](../../art/evidence/Practice/Guardians/Amaru.json) exported with 12,680 triangles, one 1024 atlas, one material, feline head and stone and gold scales. Unity reported a clean scene and no compilation errors before import.
+- Unity played all [49 creature clips](../../art/evidence/Practice/Guardians.csv). [Ridge01](../../art/evidence/Practice/Ridge01.txt) had 1,704 complete paths but four direct capsule traversals failed on the steep forest and ford shoulders. Eased local relief, preserving the ridge and all six stairs. Rebake required.
+- [Ridge02](../../art/evidence/Practice/Ridge02.txt) cleared 152 trails. At (−42.24, −41.42) a clear 0.16 m step sampled behind the actor across the Egyptian seam. Added a shared level approach before the slope on both diagonals.
+- [Ridge03](../../art/evidence/Practice/Ridge03.txt) passed 1,704 routes and all 153 direct traversals, 160 × 160 m. Reviewed five working views. Improve the pale stair edges, rectangular road joints, dark lintels, visor-like cornice and isolated forest crowns. Preserve tested corridors.
+- Reviewed the [revised views](../../art/renders/Presentation/Ridge/) and [Amaru](../../art/renders/Practice/Guardians/Amaru_Idle.png). [Ridge04](../../art/evidence/Practice/Ridge04.txt) again passed every path and direct trail. [Terrain and encounter probes](../../art/evidence/Practice/Rules.txt) passed 45 cases. Save the final playable scene, shared materials, NavMesh and lightmaps together after the lighting and display passes.
+- Horus and Raijin calibration started. The original [faces](../../art/renders/Presentation/Before/Portraits.png) share eye and jaw shapes. Keep 22 Humanoid mappings and add helper sockets for bilateral grips and secondary motion. Original Raijin had 14,946 triangles.
+- The first calibration found bracer and pommel intersections in the run and drum contact exceeding the playing surface. Widened arm clearance, corrected the tip target and expanded the [intersection audit](../../art/blender/scripts/audit.py) to include each palm and both sockets. Retest before export.
+- Second calibration removed Horus’s bracer hits. The expanded check caught a small finger chord inside both handles and Raijin’s rear swing touched the two lowest drums. Adjusted the finger curl and swept the lower rack backward. [Fittings](../../art/blender/scripts/fittings.py).
+- Calibration three had zero flagged body or prop pairs across the Blender frame samples. Horus measured 12,332 triangles and Raijin 14,860. [Importer](../../client/Divine%20Eclipse/Assets/Editor/Art/ArtPipeline.cs) now retains helper curves and tests keyframe reduction against Humanoid contact.
+- Both playing heads met on all four programmed beats, with zero separation at release before retargeting. Smoothing the measured 93° victory wrist change and the 47° Horus transition. [Socket metrics](../../art/blender/scripts/motion.py).
+- Raijin’s victory peak fell to 10.8° per frame. Horus’s basic peak dropped to 36.97° during the strike. Both checks again cleared all sampled intersections. Export the revised calibration pair and compare the skinned Unity samples.
+- Unity validated [Horus](../../art/evidence/Horus-Unity.json) and [Raijin](../../art/evidence/Raijin-Unity.json) with 22 mappings, 10 states each and 0.01 mm measured stance drift. The skinned sample audit found zero tested intersections. Rendering the full animation sheets.
+- Inspected both runs and basic actions in sequence. The drum ring narrowed too much at the isometric strike. Adjusted Raijin’s chest to drive a short bow through both beats. Retest the four strikes and regenerate those frame sets only.
+- Both contacts now read from the three-quarter camera. Regenerated [Raijin’s basic](../../art/renders/Raijin/Motion/BasicAttack.png), H1, H2 and Ultimate and retested Unity. Both calibration sets pass the [Horus](../../art/evidence/Horus-skin.json) and [Raijin](../../art/evidence/Raijin-skin.json) skinned checks. Runtime effects and shadow evidence follow the roster.
+- First roster inspection measured 9,386–14,926 triangles on 13 additional models. Correcting shoulder and bracer contacts during windup and falls, the left bracer orientation on the shield bash and staff clearance in the raised poses. [Gestures](../../art/blender/scripts/gestures.py).
+- Second inspection cleared Athena, Poseidon, Anubis, Ra, Amaterasu, Inti, Viracocha, Pachamama and Tsukuyomi in Blender. Neith’s first always-visible string crossed her bracer. Reoriented the bow at rest, separated nocking from the draw and added checks for each contact. [Bow](../../art/blender/scripts/roster.py).
+- Corrected the nock key to start from the neutral mesh so the held arrow and draw do not double the string displacement. Adjusted the carrying angle, draw-side elbow and two remaining wrist clearances. [Calibration source](../../art/blender/scripts/gestures.py).
+- Zeus and Ares now clear the skin checks. Neith’s string stays present and no longer crosses her head. Switched the draw and recovery to continuous two-arm targets outside the torso. [IK and timing](../../art/blender/scripts/gestures.py).
+- A frame sweep of Neith’s carrying pose found a continuous clear wrist path from the resting bow to the draw on the opposite side of the bracer. Retest the full mesh against these angles. [Bow motion](../../art/blender/scripts/gestures.py).
+- Neith’s revised bow clears all ten Blender checks. Exported the other 13 champions for the [portrait comparison](../../art/renders/Roster/Portraits.png) and Unity skin checks.
+- Unity imported 16 valid Humanoids and sampled 160 states, with 0.01–0.06 mm of stance drift. [Monochrome portraits](../../art/renders/Presentation/Profiles.png) show separate profiles. A [retargeted bash](../../art/evidence/Athena-skin.json) clipped Athena’s helm. Refit that guard, smooth two fast wrist turns and ease the Assassin’s late stride.
+- Retargeted [Athena](../../art/evidence/Athena-skin.json) now clears her shield through the bash. The revised Assassin stride has zero solver overflow. Supay, Ares and Neith finished importing after their first samples, so only those three need the skin check repeated alongside the six portrait refinements.
+- All 16 imported skins cleared the monitored contact pairs across all ten states. Inspected [Susanoo’s cut](../../art/renders/Susanoo/Motion/BasicAttack.png) through the fastest part of the arc. Rendering each authored frame from the final source rigs while measuring creature contact.
+- Measured the prior [nine idle meshes](../../art/evidence/Presentation/Before/Rest.csv) at alternate 30 Hz frames. Both birds hovered 246–440 mm at rest and Amaru sank 15.98 mm. Correct bind positions and lock idle supports in the source before testing the terrain.
+- Regenerated nine grounded creature rigs. All 49 clips now stay within 0.001 mm of the authored support height in Blender, including the deliberate lift on boss specials. [Per-creature reports](../../art/evidence/Practice/Guardians). Checking imported motion against the visible surfaces.
+- Unity played [all 49 imported creature states](../../art/evidence/Practice/Guardians.csv) including four specials. Editor captures are in [Guardians](../../art/renders/Practice/Guardians). The next check measures actual skinned vertices against the arena.
+- Unity rotated Athena’s bracer normal downward at impact even though the bash cleared the helmet. Measured (−0.25, −0.97, 0.00) on the forearm and (−0.19, 0.00, 0.98) at the existing left socket. Transfer the shield to the socket, then recheck attack frames. [Shield source](../../art/blender/scripts/roster.py).
+- Testing the shield separately exposed contact between its old posts and the forearm. Change the mounting to a vertical handgrip in the left socket so it has a stable orientation through the cut. [Hand poses](../../art/blender/scripts/fittings.py).
+- The [Unity shield bash](../../art/renders/Athena/Unity/BasicAttack.png) now faces the target. All ten states cleared the hand and shield contact checks at 12,814 triangles. Confirmed [Neith at full draw](../../art/renders/Neith/Unity/BasicAttackDraw.png) and [on release](../../art/renders/Neith/Unity/BasicAttackReleased.png). Refreshing the affected frame sheets and group captures.
+- Inspected four [pantheon sheets](../../art/renders/Presentation/GreekMotion.png), common-scale [lineup](../../art/renders/Roster/ByPantheon.png) and [16 portraits](../../art/renders/Roster/Portraits.png). [7,192 frames](../../art/evidence/SequenceReview.json) match all 160 clip sheets with at least 10 px margin and identical rendered loop endpoints. Imported loop joint errors stay below 0.003 mm.
+- Created [25 import-time profiles](../../art/evidence/Presentation/Supports.csv) from the rendered soles, poles, talons and coil. Sampling the original terrain plus ten visible overlays for contact while the NavMesh retains the continuous grades.
+- Reassembly kept [1,704 complete paths](../../art/evidence/Practice/Contact.txt). The first independent vertex sweep found 40 creature support flags at step edges, eight toe clips during Assassin strides, and two staff tips with up to 3 mm error. Expand sole samples and fit the animal stance to the slope.
+- All [744 resting probes](../../art/evidence/Presentation/Rest.csv) now pass at 0.05 mm tolerance. All [1,184 ascending poses](../../art/evidence/Presentation/Stairs.csv) pass at 0.5 mm. Test a one-byte terrain lookup per square metre to avoid repeated rays on level ground, preserving mesh queries at every elevation change.
+- Indexed 11,354 flat cells out of 25,600. Repeated the complete contact and navigation sweep after optimization. The largest absolute gap was 0.0052 mm at rest, 0.0074 mm on a planted stride and 0.0038 mm at a moving staff tip. The [arena assembly](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) is ready for the lighting pass.
+- The [23,954-point shell check](../../art/evidence/Presentation/Before/SunStoneAlignment.csv) found one exposed 25.81 cm box corner on the new sun stone at (8.810, −72.964). Fit its carved shape and round the trunk contacts. Preserve the other placements. The [relief meshes](../../art/evidence/Practice/MeshBakes.csv) now also have cooked collisions.
+- Round trunks exposed four capsule-wide openings whose endpoints were off the coarse navigation surface. A trail at (41.76, −45.98) also stopped without a nearby solid. [Positions](../../art/evidence/Presentation/Before/Footpaths.txt). Compare finer navigation bakes, check both highland standards and keep neighboring layouts fixed.
+- The 4 cm trial cleared all 1,006 open passages. Found two real narrow pairs at (13.27, −72.23) and (16.82, −35.75), both next to standards. Move only those standards with their cloth and test whether [continuous ramparts](../../client/Divine%20Eclipse/ArenaTools/Passages.cs) account for the other samples.
+- Only the intended four transforms changed. Re-export [three meshes](../../art/blender/scripts/scenery.py) where grass, crops or field stones respected the adjusted pole clearances. Check the nav cell choices again on this final collision geometry.
+- Compared [six navigation resolutions](../../art/evidence/Presentation/Navigation.txt) with unchanged physical geometry. Select 8 cm at 7,994 triangles. All 1,008 openings, 153 direct trails and 1,704 routes passed. The 76 gaps within the rampart were filled by their adjacent blocks.
+- Saved the revised [NavMesh](../../art/evidence/Practice/Solids.txt). The saved surface passed [798 solid and 1,008 gap probes](../../art/evidence/Practice/LandingProbe.txt). [23,898 contact comparisons](../../art/evidence/Practice/SolidAlignment.csv) show no exposed collider overhang over 20 cm. All 312 [two-way seam tests](../../art/evidence/Practice/Seams.csv) passed. The scene now has 242 static receivers and 1,300 probe positions. Bake once dressing and moving cloth are final.
+- The [Mobile peak shadow test](../../art/renders/Presentation/Shadows/Raijin.png) measured 29,111 changed pixels from idle to Raijin’s strike. All 16 champion renders completed. The first creature lookup used a state name instead of the imported clip name. Correct the observer and include all nine creatures.
+- All 25 skinned meshes darkened the ground and changed the outline between poses. The initial fixed crop clips part of the Sphinx wing and the extended trident. Fit the review camera to projected vertices for both poses. Keep the isometric pitch, range and actual arena floor.
+- The final crop follows each skinned mesh and its projected outline. All 25 [Mobile casting comparisons](../../art/evidence/Presentation/Shadows.csv) pass before the bake. [Peak attacks](../../art/renders/Presentation/Shadows/) now include the extended wing and trident. Next measure accessory motion after retargeting.
+- The first spring build compiles with lifecycle warnings about the quality cache. Clear it at the Play boundary. Skin [regional textiles](../../art/blender/scripts/scenery.py) to three articulated sections with fixed suspension loops. Keep both pole and fabric transforms intact.
+- The imported [three-link cloth and accessory solver](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PennantWind.cs) compile without errors or warnings. Check the twelve banner placements on the assembled arena and run the lower and higher frequency spring sweeps.
+- The static scenery importer kept the three transforms but stripped skinning from the first [pennant](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Pennant.fbx). Assembly stopped before saving. Give only this cloth the Generic rig setting and verify it before reassembling.
+- Both profiles passed all [64 motion sweeps](../../art/evidence/Presentation/Springs.csv) with zero hand or foot drift. Foreground roofs obscure two close views. Move the inspection lens closer, keeping its angle. Track one indexed hem vertex throughout each sample to avoid swapping cloth corners.
+- Recaptured [accessory sequences](../../art/renders/Presentation/Springs/) with clear sightlines. All 12 [pole attachments](../../art/evidence/Presentation/Pennants.csv) stayed in contact. Every indexed hem moved at least 348 mm. [Solver measurements](../../art/evidence/Presentation/Springs.csv) show 24 or 60 steps per second, four or eight simulated cloth joints and one extra for Neith. The hands and feet were unchanged.
+- Derived [attribute sockets](../../client/Divine%20Eclipse/Assets/Editor/Art/SupportImport.cs) on all 16 skins. A first disposable probe did not enable animation off screen and read Raijin’s idle transform instead of a strike. Enforcing AlwaysAnimate and checking the state put all eight tips within 0.3 mm of their intended points. Preserve the actual pose and make the check repeatable.
+- The effects and [shared contour mesh](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/ArenaStrokes.cs) compile cleanly. Correct the camera argument to the new motion check. Use the real release values and shot speed from the saved practice configuration.
+- The first [128 release samples](../../art/evidence/Presentation/Releases.csv) passed both tiers. Peak Raijin error 0.2384 mm. The south arch intruded in the preview of two descending strikes. Use an open west court for the capture, and check that a cancelled or hidden cast cannot produce a projectile.
+- The west-court [release views](../../art/renders/Presentation/Releases/) now show both sky impacts. Repeated [128 checks](../../art/evidence/Presentation/Releases.csv) with cancellation and state clearing. None produced an early or retained shot. [Anubis’s full stride](../../art/renders/Presentation/Supports/) keeps the staff on the surface. No effect adds particle emitters.
+- Replaced three sources of the old Olympus floor treatment. Generate [overhead thunderheads](../../art/blender/scripts/arena.py), embedded windward stones and an unmarked terrain texture. Keep the four existing 4.15 m zones and all navigation contacts.
+- The first Olympus [cloud test](../../art/evidence/Practice/StormShelf.txt) retains all routes. The banks looked disconnected in the unbaked isometric view. Increase the overlapping billows and contrast, vary gust height and taper the wind strands before shooting the strike.
+- Unity reimported the [cloud mesh](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Lightning.fbx) and compiled the storm observer cleanly. Check off-road samples, shelter, 1 HP protection, the separate scheduled strike and generated audio. Use clock snapshots and the saved practice settings.
+- The [practice simulation](../../art/evidence/Presentation/Storm.txt) measured 1.9999% in one second, clear shelter on an actual charged trail, 1 HP during preparation and 8% at 90 s. Checked [bolt placement](../../art/renders/Presentation/Storm/Strike.png) and generated PCM. The existing arena camera had no AudioListener. Add exactly one and include it in the runtime check.
+- One [arena camera listener](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaAssembly.cs) is saved. The clean compilation includes a scene validation for it. Keep [thunder PCM](../../art/evidence/Presentation/Thunder.wav) local to practice. Next verify moving shadows, vegetation, water and life in the other regions without altering their placements.
+- Checked the saved [ambient inventory](../../art/evidence/Practice/Ambient.csv) before enhancing it. The old grass shader displaced roots and tips equally. Add a per-vertex flexibility channel, moving wing and petal groups, and preserve all original regional transforms and collider records.
+- The placement comparison caught a reused variable in the bank generator that would have omitted three fords. Keep the original river start, mark only rock vertices and regenerate before letting Unity assemble the scene.
+- The [layout comparison](../../art/evidence/Presentation/AmbientLayout.csv) now matches all 707 prior transforms and every collision definition. Added five nonblocking flight groups. Give the neutral orreries their own ring animation without moving the bases.
+- The 30-group [animation check](../../client/Divine%20Eclipse/ArenaTools/AmbientReview.cs) found no visible ember pulse and reloaded wing bounds only 0.8 m wide for a 4.44 m flight arc. Mask the atlas inlay directly and reapply [shader travel bounds](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/SceneryBounds.cs) on load. Rebuild the affected prefabs and test the saved geometry.
+- The ember shot, new shadows and bounds now pass. The first anchor test expected reeds and short sedge to have identical tip travel, even though [sedge](../../art/blender/scripts/villages.py) grows to 0.63 m and full flex starts at 0.809 m. Check for pinned roots and moving tips on every mesh and retain the recorded peak.
+- All [30 material groups](../../art/evidence/Practice/Ambient.csv) passed paired frames, displacement bounds, root and caster checks. [Life02](../../art/evidence/Practice/Life02.txt) still reaches 1,704 routes and 153 direct trails. All 798 solids, 1,008 openings and 45 rules passed. The saved scene is staged for the shadowmask bake and display binding.
+- Checked the project's two URP assets and quality map. Standalone uses PC, WebGL shares Mobile. Apply the three approved project-wide profiles through the Editor. Preserve the PC GUID for dependent scenes and renderer data. Other platform defaults and the pre-existing project and dedicated-server changes stay untouched.
+- Verified the [three tiers](../../art/evidence/Presentation/Presets.csv) in memory and on disk. Unity needed a full settings save to persist the WebGL default. Both existing local files retain their original hashes. Use the saved [Progressive GPU settings](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaLighting.cs) for the mixed bake, then check receivers, the sun mask and the loaded probes before captures.
+- The first mixed bake wrote three sun masks and 1,300 probes in 14.78 s. [Sightline testing](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaSightlines.cs) found 12.94% visible at the pickup (−41, 3.57, −66). The uphill tree at (−33.34, 5.91, −73.98) projected 40 triangles across it. Fit a shorter ridge tree, preserve the pickup and resample the affected navigation and light.
+- The new Inca placement export changes only the overgrown tree’s scale from 1.2427 to 0.81. Regenerate the NavMesh and bake for this adjustment. The motion budget now follows the applied pipeline when Standalone Play Mode filters platform names.
+- After the adjustment, [19 silhouettes](../../art/evidence/Practice/Sightlines.json) are fully visible and the [five dials](../../art/evidence/Practice/CaptureSightlines.json) retain at least 98.06%. [Navigation](../../art/evidence/Practice/Canopy.txt) remains complete. Saved [three atlases and sun masks](../../art/evidence/Practice/Lighting.json) for 242 surfaces in 16.89 s, 1,300 probes, restored all practice displays and captured [28 views](../../art/renders/Practice/Map/). Next sample the Metal renderer using a disposable checkout, local Unity caches and normal licensing.
+- All [47 preview frames](../../art/evidence/Practice/EventPreviews.json) pass after the lighting and weather change. Profile pass P01 on 3df86c94 lowered fight draws in both measured tiers. Mobile exceeded budget by three draws at the Japanese altar and one to three SRP batches in several views. Trace individual Frame Debugger breaks in the existing disposable Editor before adjusting renderers. Track the old batch Editor's UPM shutdown EPIPE separately from import errors.
+- P01 showed SRPBatch totals, but the initial trace had no individual draw metadata. Collect each local event after selecting its Frame Debugger limit in the scratch project. Do this after the 16 measured frames and leave the production sampler unchanged.
+- P02 in the scratch project eliminated static batch overages by using identical ground finish keywords and one baked queue. The populated trace initially requested event data too early. Allow another Editor tick to retrieve the prior captured frame. Investigate the overly broad regional bounds visible from Japan.
+- The separate populated trace held the simulation past its sample window while waiting for GPU data. Bound the diagnostic to five Editor ticks with practice paused. Preserve the original untimed counter windows and compare the actual camera views.
+- P04 uses the [4 px matte finish](../../art/blender/scripts/arena.py), retaining zero metal and each ground material’s smoothness. In the scratch Editor, all SRP batch counts meet the previous budget. Three excess draws remain at the Japanese altar, where meshes from all five regions pass the ordinary rectangular bounds test. Add conservative view bounds and compare timed and untimed images.
+- FitScenery stopped before saving. The Editor had one in-memory visibility component and zero LOD groups. Unity’s missing-component proxy passed a C# null-coalescing check. Use TryGetComponent to handle both missing and previously created groups before retrying.
+- The five overview LOD groups and [62 conservative mesh bounds](../../client/Divine%20Eclipse/Assets/Editor/Art/SceneryBudget.cs) reduced the Japanese altar from 175 to 164 draws, below its prior 172. Eight paired images differed in 1–10 pixels out of 451,584. Isolate the shadow pass, repeated renders and reduced detail before accepting them.
+- P05 now passes the Editor draw and batch limits in both measured tiers. All eight small image deltas disappeared with the caster set held constant. Restrict the optimization to surfaces that cannot cast in real time and verify that all views still meet the budget. The full-board overview intentionally omits only the smallest wings and petals.
+- With native caster culling restored, P06 passed all Mobile views and populated fights. Keep only 37 non-casting surfaces in the custom check. Attach the fit to display installation, recheck the 30 camera pairs and verify all three profiles after a clean import.
+- Final [paired visibility check](../../art/evidence/Presentation/ViewBounds.csv) passed 30 gameplay shots at 896 × 504, 37 meshes and 434 spans. The 84 m overview reduces airborne detail on 74 pixels. In the [full camera comparison](../../art/renders/Practice/Map/LandmarkComparison.png), broad green triangles on the far side of the ridge still compete with the settlement. Refine this non-traversable rock edge before the final region captures.
+- The first cliff render confirmed the rough ledges read from gameplay, but green seams and slab-like wall tops remained conspicuous. Extend fitted joints over parapets and lintels, add woven accents and match the Inca court surface to the 169 mm deck. Only southern meshes change. Verify the saved collider and placement definitions before rebaking.
+- Compared all 74 modules plus the southern countryside [JSON](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Inca_Scenery.json) against the last commit. Only six triangle values changed. The short plaza wall also needs a cap. Regenerate its FBX, then bake the revised stonework and inspect the resulting masks and sightlines.
+- Final ridge bake completed in 12.93 s. The [arena](../../art/renders/Presentation/After/IncaIsometric.png) retains its 160 m extent, 7,994 navigation triangles and [all open routes](../../art/evidence/Practice/RidgeFinal.txt). New [inventory](../../art/evidence/Practice/Placements.json) counts 582,418 active scene triangles before culling. Recapture moving shadows, ground contact and all event previews against this bake.
+- Post-bake checks passed for [25 posed shadows](../../art/evidence/Presentation/Shadows.csv), 744 resting contacts, 1,184 stair samples, 128 release trials, 64 spring sequences and all previews. Validate [12a408d3](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) in a fresh Library under ignored art/.scratch/PresentationRelease. Run local graphics batch, licensing and package cache, then separate Training and Arena macOS compilations and renderer comparisons. Use ordinary Play Mode in the existing Editor for QA, with temporary tick control. Keep both user settings out of the snapshot.
+- Clean batch [import](../../art/evidence/Practice/CleanImport.json) passed on 12a408d3. [Practice](../../art/evidence/Practice/Session.txt) passed 43 checks, [field](../../art/evidence/Practice/Field.txt) passed four boss encounters and [storm playback](../../art/evidence/Presentation/StormPlayback.txt) passed 9 checks in ordinary Play Mode, including [lightning in the HUD](../../art/renders/Presentation/Storm/PlayHUD.png), actual AudioSource playback, pause, exit and restart. Recheck sweeps, seams, exits and each path with the final scene.
+- Final Play Mode [open](../../art/evidence/Practice/WalkOpen.csv), [closed](../../art/evidence/Practice/WalkClosed.csv) and [restored](../../art/evidence/Practice/WalkRestored.csv) traversals passed 5,088 walks and 30 corner tests. All 128 ability casts, 798 solids, 1,008 openings, 312 crossings and 153 trail checks passed. [Raijin](../../art/renders/Presentation/After/Practice.png) showed the high ground indicator on the ridge stairs. Recheck the saved scene HUD while the isolated Mac arena player compiles.
+- The [HUD play test](../../art/evidence/Practice/UIStates.json) passed. Inspected all twelve light and dark views and saved [selection](../../art/renders/Presentation/After/Select.png), [ridge](../../art/renders/Presentation/After/Practice.png) and [late Eclipse](../../art/renders/Presentation/After/Eclipse.png) Game views, the last two with staged position or clock. Restored the original tick setting, verified the saved Arena_MVP in Edit Mode and zero current console errors and warnings. The [gameplay audit](../../art/evidence/Practice/Gameplay.json) passed. The training build succeeded, pending verification alongside the arena build.
+- Added a [Git layout and scope audit](../../art/evidence/Presentation/Scope.json) against e3036ee. All 116 sites, 108 road spans and 560 prior scenery positions outside the south match by coordinates, including the center. Verified 1,498 unique Unity asset GUIDs. The [contact rollup](../../art/evidence/Presentation/Contacts.json) counts four idle poses per support and staff tip at each of three sites. Verified all 25 rigs, motion and effect samples.
+- Both [arena](../../art/evidence/Practice/ArenaBuild.json) and [training](../../art/evidence/Practice/TrainingBuild.json) arm64 players compiled from 12a408d3 with zero errors and two Services warnings each. Checked packed scenes and SHA-256 values. The arena contains all 137 displayed and three collider-only meshes. Profile all three pipelines in the clean copy, first 11 fixed views then 600 populated frames each. Check signatures locally, leave player builds ignored.
+- Both local bundles passed macOS deep strict signature verification using the normal system signing service. The sandbox alone also rejected the old unmodified build. No re-signing or credentials used. All [33 fixed profile views](../../art/evidence/Presentation/After/) fit the corresponding draw and SRP batch ceilings. Only after those runs, copy the populated profiling fixture into the isolated Editor copy and save each tier's independent counters and samples.
+- The [comparison](../../art/evidence/Presentation/Performance.csv) passed 48/48 matched views for mean and peak draws and batches. Each of the 12 [boss fights](../../art/renders/Presentation/Populated/) recorded 33 starts and 23 damage events. All six isolated profiling Editors saved complete results and returned 0. Their package helper logged a broken pipe during teardown. Verify the Mac arena in a separate ignored Build/PresentationPolish folder without replacing the earlier build. Windowed run uses the project's existing startup, which can sign in anonymously. Keep the player log private.
+- Verified the [windowed arena](../../art/evidence/Practice/MacPlayer.json) from 12a408d3. The copied local bundle passed a byte check on 217 files and exited 0. Raijin reached both Shrines and Andes by keyboard, gained high ground and kept 80 XP at skip. Athena restarted with 1,050 HP and zero XP. Fix the remaining hammer emblem and nameplate crop, check the remaining Inca UI and effects against the palette, then check cast visibility with the normal practice camera. Keep the first player and its evidence separate from the next build.
+- The card crop was caused by fitting a 140 px image behind an 84 px opening. Adjusting eye height in [the stylesheet](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Practice.uss) only. The [64 px grid](../../art/renders/UI/Readability64.png) also revealed pre-polish violet accents and a stepped platform under Inti’s flame. Regenerate four Andean icon sets and their effect colors, Viracocha’s fitted stone wall, Inti’s carved gnomon and Raijin’s crossed sticks. Keep all attack shapes, timing, emitters and stats.
+- Regenerated [icons](../../art/renders/UI/Readability64.png), 3 seals and 16 Andean effect tints. [Unity previews](../../art/evidence/VFX/) passed 20/20 with peaks of 19–20 live particles and 8–10 overlapping layers. Check the roster with the updated styles and sample shadows in the ordinary running scene. Rebuild the affected QA sheets.
+- All 48 standalone animation events on the 12 extension controllers fired at the authored keys. The Desktop [running-camera probe](../../client/Divine%20Eclipse/ArenaTools/PracticeShadows.cs) found 559–3,009 darkened pixels per pose on the court, stairs and approach with 0.73 shadow strength. The stair contrast is weak. Compare one temporary Play Mode light adjustment against the saved settings with the same framing, then restore or persist only the measured choice.
+- At 0.95 sun strength with a tighter soft kernel, stair contrast increased from 559 to 919 pixels on Athena and 829 to 1,351 on Raijin. Every restored image matched the initial render. Compare the medium filter with the same power and retain the best compromise at normal distance.
+- The medium kernel produced lower stair contrast than the narrow filter at the same strength. Keep the narrow soft filter on the mixed sun. While the 48 standalone preview emitters fired, Unity also reported 48 callbacks to a second Release method on DivineMotion. The practice simulation suppresses preview events. Rename its visual hook, detect errors in the standalone probe, then rerun both paths in ordinary Play Mode.
+- Recompiled the release hook with zero errors. Unity saved exactly the shadow strength and soft filter fields, then its deferred Undo entry marked the scene dirty. The lighting guard correctly stopped before any probe ran. Flush the named undo record, confirm a two-field diff, and repeat the lighting and render checks.
+- All 48 preview keys passed with zero captured callback errors and all 128 simulation casts passed. The [final contrast run](../../art/evidence/Presentation/GameplayShadows.csv) restored exactly, including 932/1,363 pixels on the stairs. Running the input fixture after several staged actors failed its fresh-selection precondition and eight synthetic keyboard checks. Restart Play Mode for a clean input session and check real movement again.
+- The fresh input session passed all [43 keyboard and state checks](../../art/evidence/Practice/Session.txt), then [18 field checks](../../art/evidence/Practice/Field.txt) passed. The test now requires the fresh default selection before replacing evidence. Verified [128 casts](../../art/evidence/Practice/PlayCasts.csv), six live shadow comparisons, zero current errors or warnings, 47 event frames, 20 revised effect previews, 30 visibility pairs and 25 [attack shadows](../../art/evidence/Presentation/Shadows.csv). Recheck the corrected build from a new Library at art/.scratch/PresentationFinal. The gameplay script hook and actor-independent effect assets changed since 12a408d3. Reconfirm graphics counters against the recorded baseline.
+- On the final controller and HUD, [ArenaHudStates](../../art/evidence/Practice/UIStates.json) passed. Reviewed [six states in light and dark](../../art/renders/Practice/HUD) including the portrait crops and Raijin’s drum mark. The offline verifier also passed all 414 field, session, rule, combat and encounter checks and both sets of 128 action cases.
+- The empty-Library [batch import](../../art/evidence/Practice/CleanImport.json) of `cde116b0` exited 0 after a 206.491 s initial refresh. [Both scenes](../../art/evidence/Practice/ImportReview.json) opened with zero import errors or art warnings. Inspected [all 16 instances](../../art/renders/Practice/InArena). The two authentication warnings remain outside this pass. Refreshed the [manifest](asset-manifest.md) from 861 scene renderers and 143 site records.
+- Training compilation exited 0. While the Arena build compiles, add a read-only Editor check outside Assets for vision at each landing, player and AI reach, and the actual imported animation keys. Run it against Arena_MVP in Edit Mode. The build inputs stay unchanged.
+- The [read-only ridge probe](../../client/Divine%20Eclipse/ArenaTools/RidgeReview.cs) passed [192 observations](../../art/evidence/Presentation/HighGround.csv) on the saved surface. All 16 champions in both roles retain their speed and four ranges. [160 native clips](../../art/evidence/Presentation/AnimationKeys.csv) use 472,539 keys against 1,870,812 samples for dense 30 Hz float curves. This is a key count, independent of file compression or runtime memory.
+- Add an optional, separate Frame Debugger pass to [PopulationReview](../../client/Divine%20Eclipse/ArenaTools/PopulationReview.cs). The generic Editor batch counter reported zero. Validate SRP flushes and dynamic batches in the populated scenes as well as the 11 fixed views. Use the disposable baseline and final snapshots only, without modifying the running project, and retain separate evidence.
+- The first optional replay in PresentationBase ended on an empty event list at the spawn. No file was written. Pause the isolated Editor on the target frame and take the camera sample after the pause has settled. Keep the main profiles uninterrupted.
+- Pausing before the capture succeeded on all five previous Mobile views. Frame Debugger SRP counts equaled profiler flushes. The debugger separately reports DynamicGeometry and InstancedMesh events in fights, distinct from Unity’s profiler batch categories. Check the second release window and record both kinds of observations.
+- Validated [ten previous Mobile/Web](../../art/evidence/Presentation/Before/MobileEvents.csv) and [ten previous PC](../../art/evidence/Presentation/Before/PCEvents.csv) camera captures. All 20 SRP event counts match their uninterrupted samples. Nineteen dynamic batch readings repeat exactly. Use uninterrupted data for the paired performance test and keep event types separate.
+- Updated the [style guide](style-guide.md), [art instructions](../../art/AGENTS.md), [open items](../11-open-items.md) and [project status](../../README.md#project-status). The generator now includes sampled contact precision, collision limits, profile comparisons, the revised [asset inventory](asset-manifest.md) and unchanged approved visual-marker wording. Hold final publication until the new builds and frame measurements finish.
+- The 17.42 cm maximum in the perimeter audit belongs to a convex outcrop on a slope at (−11.529, 75.544). Test reachable approaches with the existing ArenaFooting sweep in Edit Mode and compare each physical contact against the rendered footprint in the character's standing band. Preserve the original comparison.
+- Both `cde116b0` arm64 players compiled with zero errors. The [grounded contact baseline](../../art/evidence/Presentation/Before/GroundedSweeps.csv) found 0.01 mm at the original outcrop, but a 23.17 cm box corner at (16.837, 48.344) on a Greek shaft, 11 cm exposed foundation shortfall at the peristyle and 11.76 cm on central posts. Revise only collision shapes, preserve transforms and the light bake, rebake the NavMesh and re-run affected tests and the release from the corrected scene.
+- The first revised shape pass reduced the Greek column contact gap to 2.24 cm, with [all 1,704 routes](../../art/evidence/Practice/Rounded01.txt). Two diagonal sweeps still diverged by 21 cm near the square plinths at (−5.57, 67.87) and (3.57, 67.87). Compare navigation resolutions on the same collision geometry before changing any bake setting.
+- One of [nine bake resolutions](../../art/evidence/Presentation/RoundedVoxels.txt), 0.0625 m, passed 1,084 bidirectional openings, 1,704 NavMesh routes and 153 direct trails. Keep the documented 0.46 m physics capsule and unchanged 0.5 m navigation agent. Use the finer grid in both the incremental and clean assembly paths.
+- The saved bake passed 45 terrain, 169 combat and 139 encounter checks, 192 elevation observations, eight complete AI sessions and 256 retreats. All 861 renderer entries match pre-refit data except 15 collider counts. All largest remaining tree deviations point toward the same local edge. Check the measured centerline of the two bent tree species in memory before accepting the current 8.25 cm worst case.
+- All [five fitted centerlines](../../art/evidence/Presentation/TreeTrials.txt) preserve the complete graph. A 64 mm local correction gave the smallest worst case on the 122 curved trunks. The maximum over all accessible solids became 4.322 cm at a beveled Kallanka corner. Apply the same transform in assembly and prefab updates.
+- Final column and tree refit preserved all 861 renderers and their lightmaps. [Contact measurements](../../art/evidence/Presentation/SurfaceFit.json) put the maximum gap at 4.322 cm over 16,940 grounded hits. [Play checks](../../art/evidence/Practice/Gameplay.json) passed 3,296 solid sweeps, 1,090 openings, 5,088 walks across three path states, 414 checks and both sets of 128 casts. Unity is back in Edit Mode, clean, with auto tick off. New physics and navigation assets require an isolated import, both Mac builds, signing verification, profiler and Frame Debugger captures and a local player check. Keep the previous generated Mac build in scratch during the replacement.
+- The [clean import](../../art/evidence/Practice/CleanImport.json) at e56bde59 refreshed 1,425 distinct paths from a new Library, with zero import errors or art warnings. All 16 avatars, 160 clips, 48 preview callbacks, 64 effects, 64 icons, 74 shared modules and both scenes passed. Inspected [the 16 imported models](../../art/renders/Practice/InArena/).
+- Both Mac arm64 builds passed with no errors. [Arena](../../art/evidence/Practice/ArenaBuild.json) and [training](../../art/evidence/Practice/TrainingBuild.json) each reported two isolated-build warnings. The new [pipeline instructions](pipeline.md#renderer-comparison) cover all three profiles, matched fights and independent Frame Debugger replays.
+- Verified both builds and the local copy with [macOS codesign](../../art/evidence/Presentation/Signatures.json). All 217 files match. The 33 fixed views recorded 16 frames each after warmup. Added the populated test to the disposable snapshot only after import and builds finished.
+- The [48 measured comparisons](../../art/evidence/Presentation/Performance.csv) passed means and peaks for draws and measured batches. In the Inca Mobile fight, draws fell from 276 to 220 at peak, while triangles rose from 415,545 to 460,002. The isolated Package Manager logged a pipe failure after the profiling counters were saved. The recorder processes returned zero.
+- The [independent Frame Debugger checks](../../art/evidence/Presentation/CameraEvents.csv) matched all 50 live SRP samples at frame 30 or 78. Compared the revised boss views and the normal entrance. Running the verified local arm64 arena in a 1,280 × 720 window for both roster sizes. Keep player IDs and the Unity log out of Git.
+- An earlier player was already open at the local review path. Left its result screen untouched. Close only the new QA process started from this shell and launch the identical signed snapshot at its separate path to disambiguate the windows. Keep the first launch log in ignored storage.
+- The [windowed player](../../art/evidence/Practice/MacPlayer.json) at e56bde59 passed both roster sizes. Raijin reached the terraces with 11 rivals. With three rivals, Athena saw a bolt, returned to safe trail, re-entered the storm and held at 1 HP before the combat transition. Restart restored full health. Normal exit 0, no logged errors. Rechecked all 217 local bundle entries.
+- Additional motion review. The resting checks cover every creature, but the moving stair captures cover champions. Use the saved arena and disposable prefab instances in Edit Mode to measure support while each of the nine creature rigs runs on the court, stairs and slope. Compare both directions to reveal downhill errors.
+- The [initial travel sweep](../../art/evidence/Presentation/Before/Travel.csv) measured 398 unsupported frames of 3,354. Peaks reached 75.512 mm in tilted talons. Root rotation was counted as part of the step lift. Separate the clip’s vertical motion from the slope, then repeat the travel, attack, landing and import checks.
+- Separating pose lift and slope removed all moving gaps. The [first correction](../../art/evidence/Presentation/Before/TiltCorrection.csv) also revealed a scarab shell touching the descending stair by up to 9.643 mm in three poses. Test the height of the six-legged shell against its uphill supports. All 744 rest and 1,184 moving champion readings still passed.
+- The highest leg approximation left two 7.43 mm contacts and one 1.17 mm contact in the half-frame pass. Remove that exception. Raise the underside of the scarab’s low shell in the [generator](../../art/blender/scripts/creatures.py) while keeping its top, joints, texture and extent in plan. Regenerate only the scarab with Blender and reimport it with its retained bindings.
+- The final [run](../../art/evidence/Presentation/Travel.csv) and [half-frame](../../art/evidence/Presentation/HalfSteps.csv) passes recorded 6,630 poses from 13 role and rig pairs with every support within 0.008 mm. All 49 creature clips, 25 peak shadows, 744 rest measurements and 1,184 moving champion poses passed again. The runtime support and regenerated scarab change the assembled player. Recheck the final production commit with a new isolated import, both players, camera comparisons, signatures and a windowed test from its own path.
+- The [role summary](../../art/evidence/Presentation/CreatureTravel.json) cross-checks configured speeds and sample positions for every creature and both travel directions. Refresh the current Play Mode input and field checks after the motion correction, then return the saved arena to Edit Mode.
+- The [clean import](../../art/evidence/Practice/CleanImport.json) of `4a7f9495` checked 1,425 paths with no import errors or art warnings. [Play Mode](../../art/evidence/Practice/Session.txt) passed all 43 checks and [field review](../../art/evidence/Practice/Field.txt) all 18. The editor is back in Edit Mode. After both builds exit, measure the same 11 fixed cameras, five populated routes and Frame Debugger samples for each preset on this revision.
+- Added independent checks for all [67 storm samples](../../art/evidence/Presentation/Storm.csv). They confirm four frozen observations, one audio cue, one second of shelter, continuous 2% exposure and the separate 8% hit at 90 s. The windowed test will use a new ignored `Build/PresentationGrounded` path to leave the earlier local player undisturbed.
+- Regenerated the [asset manifest](asset-manifest.md) after adding TravelReview. The inventory check now finds all 1,244 tracked assets and review scripts. All internal links and anchors pass across 68 Markdown files. Regenerate the report and rerun coverage against the final build evidence.
+- Both `4a7f9495` [arena](../../art/evidence/Practice/ArenaBuild.json) and [training](../../art/evidence/Practice/TrainingBuild.json) players built for arm64 with zero errors. Each had two isolated Services and symbol notices. Confirm bundle identity and local signatures with macOS. Keep the new local build separate from the running player.
+- Local [signatures](../../art/evidence/Presentation/Signatures.json) passed on both builds and the 217-file local copy. All three 11-camera runs exited 0. The isolated profiler’s Package Manager again reported EPIPE after writing the measurements. Run the populated camera tests in the same snapshot with the separate measurement script.
+- The three fixed passes sampled 528 frames. The five populated scenarios produced 1,800 frames. Average and peak draw calls and batch counts pass all [48 comparisons](../../art/evidence/Presentation/Performance.csv). Replay samples 30 and 78 with Unity’s Frame Debugger for an independent batch comparison before starting the windowed player.
+- All [50 Frame Debugger replays](../../art/evidence/Presentation/CameraEvents.csv) matched the continuous SRP counts. The primary batch counter is unavailable, so the battle comparison uses per-frame SRP flushes plus dynamic batches. Geometry cost rose in 15 views. Run the new arm64 player at 1,280 × 720 in a separate window for input, terrain and restart checks, then quit only that test session.
+- In the 1,280 × 720 player, Raijin with 11 AI crossed into the Andes and reached high ground with 80 XP. Combat skip and pause showed 05:00. With three AI, Athena used Aegis Shield, left the trail and took storm damage, returned to the trail, then drew a visible bolt on re-entry. Check the health floor, defeat and restart before quitting.
+- The [standalone test](../../art/evidence/Practice/MacPlayer.json) confirmed a bolt at 1 HP during preparation, defeat at 05:00 after the skip, and a fresh 1,050 HP at 00:00 on restart. The test player exited 0 with no logged exceptions or errors and 15 Unity thread finalization notices. All 217 local entries match the build. The app is in the ignored `client/Divine Eclipse/Build/PresentationGrounded/Divine Eclipse.app` directory.
+- Regenerated the [QA report](qa-report.md) and [manifest](asset-manifest.md) from the final measurements. The documentation audit found 1,244 inventory items, 1,885 checklist entries and no missing local paths. The six temporary Unity projects created by this pass have no Editor locks. Release only their ignored Library caches. Keep all measurements, source, build products, logs and the working Editor’s Library.
+- Finished the local pass. The final runtime revision is `4a7f9495`. Later commits cover validation, measurements and documentation. All six snapshot caches were released and the working Editor’s Library remains intact. Both pre-existing settings match the original hashes. The [scope audit](../../art/evidence/Presentation/Scope.json) and [QA checklist](qa-report.md#presentation-checklist) record the protected files and limits. Device and browser frame rates remain unmeasured. No push or merge.
 
 ## Arena practice · 2026-12-16
 
@@ -124,6 +283,8 @@ The baseline includes unrelated Unity preloaded asset changes and an untracked d
 
 ## Full roster plan · December 16
 
+Earlier art pass on `art/full-roster` from `art/mvp-assets` at `79eca18` · started 2026-12-16 · [approved brief](https://chatgpt.com/space/page_516aed26b2888191a51ed0875012ce6d)
+
 1. Baseline review complete. No unresolved art defects in the measured baseline. Preserve all four originals byte for byte. Keep physical device tests deferred.
 2. Calibrate Poseidon against Zeus. Prove 5 m/s foot contacts, Humanoid import, ten clips, four release events, effects, portrait and rendering before scaling to eleven more.
 3. Complete remaining models in pantheon batches. Verify the lineup, scale, timings, cloth clearance and each release.
@@ -155,16 +316,16 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Zeus · Avatar | Valid Humanoid | [DE_Zeus_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Models/DE_Zeus_Humanoid.fbx) |
 | Zeus · Controller | Played 10 clips | [Zeus-Unity.json](../../art/evidence/Zeus-Unity.json) |
 | Zeus · Prefab | Instantiated | [Zeus-Unity.json](../../art/evidence/Zeus-Unity.json) |
-| Zeus · Idle | Played in Unity | [Idle.png](../../art/renders/Zeus/Motion/Idle.png) |
-| Zeus · Run | Played in Unity | [Run.png](../../art/renders/Zeus/Motion/Run.png) |
-| Zeus · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Zeus/Motion/BasicAttack.png) |
-| Zeus · H1 | Played in Unity | [H1.png](../../art/renders/Zeus/Motion/H1.png) |
-| Zeus · H2 | Played in Unity | [H2.png](../../art/renders/Zeus/Motion/H2.png) |
-| Zeus · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Zeus/Motion/Ultimate.png) |
-| Zeus · HitReact | Played in Unity | [HitReact.png](../../art/renders/Zeus/Motion/HitReact.png) |
-| Zeus · Death | Played in Unity | [Death.png](../../art/renders/Zeus/Motion/Death.png) |
-| Zeus · Victory | Played in Unity | [Victory.png](../../art/renders/Zeus/Motion/Victory.png) |
-| Zeus · Channel | Played in Unity | [Channel.png](../../art/renders/Zeus/Motion/Channel.png) |
+| Zeus · Idle | Rendered | [Idle.png](../../art/renders/Zeus/Motion/Idle.png) |
+| Zeus · Run | Rendered | [Run.png](../../art/renders/Zeus/Motion/Run.png) |
+| Zeus · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Zeus/Motion/BasicAttack.png) |
+| Zeus · H1 | Rendered | [H1.png](../../art/renders/Zeus/Motion/H1.png) |
+| Zeus · H2 | Rendered | [H2.png](../../art/renders/Zeus/Motion/H2.png) |
+| Zeus · Ultimate | Rendered | [Ultimate.png](../../art/renders/Zeus/Motion/Ultimate.png) |
+| Zeus · HitReact | Rendered | [HitReact.png](../../art/renders/Zeus/Motion/HitReact.png) |
+| Zeus · Death | Rendered | [Death.png](../../art/renders/Zeus/Motion/Death.png) |
+| Zeus · Victory | Rendered | [Victory.png](../../art/renders/Zeus/Motion/Victory.png) |
+| Zeus · Channel | Rendered | [Channel.png](../../art/renders/Zeus/Motion/Channel.png) |
 | Zeus · Portrait | Rendered | [DE_Zeus_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Zeus_Portrait.png) |
 | Zeus · Turntable | Rendered | [Turntable.png](../../art/renders/Zeus/Turntable.png) |
 | Ra · Source | Saved | [Ra.blend](../../art/blender/source/Ra.blend) |
@@ -173,16 +334,16 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Ra · Avatar | Valid Humanoid | [DE_Ra_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Ra/Models/DE_Ra_Humanoid.fbx) |
 | Ra · Controller | Played 10 clips | [Ra-Unity.json](../../art/evidence/Ra-Unity.json) |
 | Ra · Prefab | Instantiated | [Ra-Unity.json](../../art/evidence/Ra-Unity.json) |
-| Ra · Idle | Played in Unity | [Idle.png](../../art/renders/Ra/Motion/Idle.png) |
-| Ra · Run | Played in Unity | [Run.png](../../art/renders/Ra/Motion/Run.png) |
-| Ra · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Ra/Motion/BasicAttack.png) |
-| Ra · H1 | Played in Unity | [H1.png](../../art/renders/Ra/Motion/H1.png) |
-| Ra · H2 | Played in Unity | [H2.png](../../art/renders/Ra/Motion/H2.png) |
-| Ra · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Ra/Motion/Ultimate.png) |
-| Ra · HitReact | Played in Unity | [HitReact.png](../../art/renders/Ra/Motion/HitReact.png) |
-| Ra · Death | Played in Unity | [Death.png](../../art/renders/Ra/Motion/Death.png) |
-| Ra · Victory | Played in Unity | [Victory.png](../../art/renders/Ra/Motion/Victory.png) |
-| Ra · Channel | Played in Unity | [Channel.png](../../art/renders/Ra/Motion/Channel.png) |
+| Ra · Idle | Rendered | [Idle.png](../../art/renders/Ra/Motion/Idle.png) |
+| Ra · Run | Rendered | [Run.png](../../art/renders/Ra/Motion/Run.png) |
+| Ra · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Ra/Motion/BasicAttack.png) |
+| Ra · H1 | Rendered | [H1.png](../../art/renders/Ra/Motion/H1.png) |
+| Ra · H2 | Rendered | [H2.png](../../art/renders/Ra/Motion/H2.png) |
+| Ra · Ultimate | Rendered | [Ultimate.png](../../art/renders/Ra/Motion/Ultimate.png) |
+| Ra · HitReact | Rendered | [HitReact.png](../../art/renders/Ra/Motion/HitReact.png) |
+| Ra · Death | Rendered | [Death.png](../../art/renders/Ra/Motion/Death.png) |
+| Ra · Victory | Rendered | [Victory.png](../../art/renders/Ra/Motion/Victory.png) |
+| Ra · Channel | Rendered | [Channel.png](../../art/renders/Ra/Motion/Channel.png) |
 | Ra · Portrait | Rendered | [DE_Ra_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Ra_Portrait.png) |
 | Ra · Turntable | Rendered | [Turntable.png](../../art/renders/Ra/Turntable.png) |
 | Amaterasu · Source | Saved | [Amaterasu.blend](../../art/blender/source/Amaterasu.blend) |
@@ -191,16 +352,16 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Amaterasu · Avatar | Valid Humanoid | [DE_Amaterasu_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Models/DE_Amaterasu_Humanoid.fbx) |
 | Amaterasu · Controller | Played 10 clips | [Amaterasu-Unity.json](../../art/evidence/Amaterasu-Unity.json) |
 | Amaterasu · Prefab | Instantiated | [Amaterasu-Unity.json](../../art/evidence/Amaterasu-Unity.json) |
-| Amaterasu · Idle | Played in Unity | [Idle.png](../../art/renders/Amaterasu/Motion/Idle.png) |
-| Amaterasu · Run | Played in Unity | [Run.png](../../art/renders/Amaterasu/Motion/Run.png) |
-| Amaterasu · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Amaterasu/Motion/BasicAttack.png) |
-| Amaterasu · H1 | Played in Unity | [H1.png](../../art/renders/Amaterasu/Motion/H1.png) |
-| Amaterasu · H2 | Played in Unity | [H2.png](../../art/renders/Amaterasu/Motion/H2.png) |
-| Amaterasu · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Amaterasu/Motion/Ultimate.png) |
-| Amaterasu · HitReact | Played in Unity | [HitReact.png](../../art/renders/Amaterasu/Motion/HitReact.png) |
-| Amaterasu · Death | Played in Unity | [Death.png](../../art/renders/Amaterasu/Motion/Death.png) |
-| Amaterasu · Victory | Played in Unity | [Victory.png](../../art/renders/Amaterasu/Motion/Victory.png) |
-| Amaterasu · Channel | Played in Unity | [Channel.png](../../art/renders/Amaterasu/Motion/Channel.png) |
+| Amaterasu · Idle | Rendered | [Idle.png](../../art/renders/Amaterasu/Motion/Idle.png) |
+| Amaterasu · Run | Rendered | [Run.png](../../art/renders/Amaterasu/Motion/Run.png) |
+| Amaterasu · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Amaterasu/Motion/BasicAttack.png) |
+| Amaterasu · H1 | Rendered | [H1.png](../../art/renders/Amaterasu/Motion/H1.png) |
+| Amaterasu · H2 | Rendered | [H2.png](../../art/renders/Amaterasu/Motion/H2.png) |
+| Amaterasu · Ultimate | Rendered | [Ultimate.png](../../art/renders/Amaterasu/Motion/Ultimate.png) |
+| Amaterasu · HitReact | Rendered | [HitReact.png](../../art/renders/Amaterasu/Motion/HitReact.png) |
+| Amaterasu · Death | Rendered | [Death.png](../../art/renders/Amaterasu/Motion/Death.png) |
+| Amaterasu · Victory | Rendered | [Victory.png](../../art/renders/Amaterasu/Motion/Victory.png) |
+| Amaterasu · Channel | Rendered | [Channel.png](../../art/renders/Amaterasu/Motion/Channel.png) |
 | Amaterasu · Portrait | Rendered | [DE_Amaterasu_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Amaterasu_Portrait.png) |
 | Amaterasu · Turntable | Rendered | [Turntable.png](../../art/renders/Amaterasu/Turntable.png) |
 | Inti · Source | Saved | [Inti.blend](../../art/blender/source/Inti.blend) |
@@ -209,19 +370,19 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Inti · Avatar | Valid Humanoid | [DE_Inti_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Models/DE_Inti_Humanoid.fbx) |
 | Inti · Controller | Played 10 clips | [Inti-Unity.json](../../art/evidence/Inti-Unity.json) |
 | Inti · Prefab | Instantiated | [Inti-Unity.json](../../art/evidence/Inti-Unity.json) |
-| Inti · Idle | Played in Unity | [Idle.png](../../art/renders/Inti/Motion/Idle.png) |
-| Inti · Run | Played in Unity | [Run.png](../../art/renders/Inti/Motion/Run.png) |
-| Inti · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Inti/Motion/BasicAttack.png) |
-| Inti · H1 | Played in Unity | [H1.png](../../art/renders/Inti/Motion/H1.png) |
-| Inti · H2 | Played in Unity | [H2.png](../../art/renders/Inti/Motion/H2.png) |
-| Inti · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Inti/Motion/Ultimate.png) |
-| Inti · HitReact | Played in Unity | [HitReact.png](../../art/renders/Inti/Motion/HitReact.png) |
-| Inti · Death | Played in Unity | [Death.png](../../art/renders/Inti/Motion/Death.png) |
-| Inti · Victory | Played in Unity | [Victory.png](../../art/renders/Inti/Motion/Victory.png) |
-| Inti · Channel | Played in Unity | [Channel.png](../../art/renders/Inti/Motion/Channel.png) |
+| Inti · Idle | Rendered | [Idle.png](../../art/renders/Inti/Motion/Idle.png) |
+| Inti · Run | Rendered | [Run.png](../../art/renders/Inti/Motion/Run.png) |
+| Inti · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Inti/Motion/BasicAttack.png) |
+| Inti · H1 | Rendered | [H1.png](../../art/renders/Inti/Motion/H1.png) |
+| Inti · H2 | Rendered | [H2.png](../../art/renders/Inti/Motion/H2.png) |
+| Inti · Ultimate | Rendered | [Ultimate.png](../../art/renders/Inti/Motion/Ultimate.png) |
+| Inti · HitReact | Rendered | [HitReact.png](../../art/renders/Inti/Motion/HitReact.png) |
+| Inti · Death | Rendered | [Death.png](../../art/renders/Inti/Motion/Death.png) |
+| Inti · Victory | Rendered | [Victory.png](../../art/renders/Inti/Motion/Victory.png) |
+| Inti · Channel | Rendered | [Channel.png](../../art/renders/Inti/Motion/Channel.png) |
 | Inti · Portrait | Rendered | [DE_Inti_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Inti_Portrait.png) |
 | Inti · Turntable | Rendered | [Turntable.png](../../art/renders/Inti/Turntable.png) |
-| Arena · Scene | Measured and traversed | [Arena.json](../../art/evidence/Arena.json) |
+| Arena · Scene | Verified the 160 m playable surface | [PracticeOpen.txt](../../art/evidence/Practice/PracticeOpen.txt) |
 | Zeus · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Zeus/Basic_Warning.png) |
 | Zeus · Basic · Icon | Sprite 256 px | [DE_Icon_Zeus_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_Basic.png) |
 | Zeus · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Zeus/H1_Warning.png) |
@@ -713,17 +874,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Poseidon · Avatar | Valid Humanoid | [DE_Poseidon_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Models/DE_Poseidon_Humanoid.fbx) |
 | Poseidon · Controller | Played 10 clips | [Poseidon-Unity.json](../../art/evidence/Poseidon-Unity.json) |
 | Poseidon · Prefab | Instantiated | [Poseidon-Unity.json](../../art/evidence/Poseidon-Unity.json) |
-| Poseidon · Idle | Played in Unity | [Idle.png](../../art/renders/Poseidon/Motion/Idle.png) |
-| Poseidon · Run | Played in Unity | [Run.png](../../art/renders/Poseidon/Motion/Run.png) |
-| Poseidon · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Poseidon/Motion/BasicAttack.png) |
-| Poseidon · H1 | Played in Unity | [H1.png](../../art/renders/Poseidon/Motion/H1.png) |
-| Poseidon · H2 | Played in Unity | [H2.png](../../art/renders/Poseidon/Motion/H2.png) |
-| Poseidon · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Poseidon/Motion/Ultimate.png) |
-| Poseidon · HitReact | Played in Unity | [HitReact.png](../../art/renders/Poseidon/Motion/HitReact.png) |
-| Poseidon · Death | Played in Unity | [Death.png](../../art/renders/Poseidon/Motion/Death.png) |
-| Poseidon · Victory | Played in Unity | [Victory.png](../../art/renders/Poseidon/Motion/Victory.png) |
-| Poseidon · Channel | Played in Unity | [Channel.png](../../art/renders/Poseidon/Motion/Channel.png) |
-| Poseidon · Portrait | Sprite 512 px | [DE_Poseidon_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Poseidon_Portrait.png) |
+| Poseidon · Idle | Rendered | [Idle.png](../../art/renders/Poseidon/Motion/Idle.png) |
+| Poseidon · Run | Rendered | [Run.png](../../art/renders/Poseidon/Motion/Run.png) |
+| Poseidon · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Poseidon/Motion/BasicAttack.png) |
+| Poseidon · H1 | Rendered | [H1.png](../../art/renders/Poseidon/Motion/H1.png) |
+| Poseidon · H2 | Rendered | [H2.png](../../art/renders/Poseidon/Motion/H2.png) |
+| Poseidon · Ultimate | Rendered | [Ultimate.png](../../art/renders/Poseidon/Motion/Ultimate.png) |
+| Poseidon · HitReact | Rendered | [HitReact.png](../../art/renders/Poseidon/Motion/HitReact.png) |
+| Poseidon · Death | Rendered | [Death.png](../../art/renders/Poseidon/Motion/Death.png) |
+| Poseidon · Victory | Rendered | [Victory.png](../../art/renders/Poseidon/Motion/Victory.png) |
+| Poseidon · Channel | Rendered | [Channel.png](../../art/renders/Poseidon/Motion/Channel.png) |
+| Poseidon · Portrait | Rendered | [DE_Poseidon_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Poseidon_Portrait.png) |
 | Poseidon · Turntable | Rendered | [Turntable.png](../../art/renders/Poseidon/Turntable.png) |
 | Ares · Source | Saved | [Ares.blend](../../art/blender/source/Ares.blend) |
 | Ares · Model | Exported | [DE_Ares_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Models/DE_Ares_Humanoid.fbx) |
@@ -731,17 +892,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Ares · Avatar | Valid Humanoid | [DE_Ares_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Models/DE_Ares_Humanoid.fbx) |
 | Ares · Controller | Played 10 clips | [Ares-Unity.json](../../art/evidence/Ares-Unity.json) |
 | Ares · Prefab | Instantiated | [Ares-Unity.json](../../art/evidence/Ares-Unity.json) |
-| Ares · Idle | Played in Unity | [Idle.png](../../art/renders/Ares/Motion/Idle.png) |
-| Ares · Run | Played in Unity | [Run.png](../../art/renders/Ares/Motion/Run.png) |
-| Ares · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Ares/Motion/BasicAttack.png) |
-| Ares · H1 | Played in Unity | [H1.png](../../art/renders/Ares/Motion/H1.png) |
-| Ares · H2 | Played in Unity | [H2.png](../../art/renders/Ares/Motion/H2.png) |
-| Ares · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Ares/Motion/Ultimate.png) |
-| Ares · HitReact | Played in Unity | [HitReact.png](../../art/renders/Ares/Motion/HitReact.png) |
-| Ares · Death | Played in Unity | [Death.png](../../art/renders/Ares/Motion/Death.png) |
-| Ares · Victory | Played in Unity | [Victory.png](../../art/renders/Ares/Motion/Victory.png) |
-| Ares · Channel | Played in Unity | [Channel.png](../../art/renders/Ares/Motion/Channel.png) |
-| Ares · Portrait | Sprite 512 px | [DE_Ares_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Ares_Portrait.png) |
+| Ares · Idle | Rendered | [Idle.png](../../art/renders/Ares/Motion/Idle.png) |
+| Ares · Run | Rendered | [Run.png](../../art/renders/Ares/Motion/Run.png) |
+| Ares · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Ares/Motion/BasicAttack.png) |
+| Ares · H1 | Rendered | [H1.png](../../art/renders/Ares/Motion/H1.png) |
+| Ares · H2 | Rendered | [H2.png](../../art/renders/Ares/Motion/H2.png) |
+| Ares · Ultimate | Rendered | [Ultimate.png](../../art/renders/Ares/Motion/Ultimate.png) |
+| Ares · HitReact | Rendered | [HitReact.png](../../art/renders/Ares/Motion/HitReact.png) |
+| Ares · Death | Rendered | [Death.png](../../art/renders/Ares/Motion/Death.png) |
+| Ares · Victory | Rendered | [Victory.png](../../art/renders/Ares/Motion/Victory.png) |
+| Ares · Channel | Rendered | [Channel.png](../../art/renders/Ares/Motion/Channel.png) |
+| Ares · Portrait | Rendered | [DE_Ares_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Ares_Portrait.png) |
 | Ares · Turntable | Rendered | [Turntable.png](../../art/renders/Ares/Turntable.png) |
 | Athena · Source | Saved | [Athena.blend](../../art/blender/source/Athena.blend) |
 | Athena · Model | Exported | [DE_Athena_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Models/DE_Athena_Humanoid.fbx) |
@@ -749,17 +910,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Athena · Avatar | Valid Humanoid | [DE_Athena_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Models/DE_Athena_Humanoid.fbx) |
 | Athena · Controller | Played 10 clips | [Athena-Unity.json](../../art/evidence/Athena-Unity.json) |
 | Athena · Prefab | Instantiated | [Athena-Unity.json](../../art/evidence/Athena-Unity.json) |
-| Athena · Idle | Played in Unity | [Idle.png](../../art/renders/Athena/Motion/Idle.png) |
-| Athena · Run | Played in Unity | [Run.png](../../art/renders/Athena/Motion/Run.png) |
-| Athena · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Athena/Motion/BasicAttack.png) |
-| Athena · H1 | Played in Unity | [H1.png](../../art/renders/Athena/Motion/H1.png) |
-| Athena · H2 | Played in Unity | [H2.png](../../art/renders/Athena/Motion/H2.png) |
-| Athena · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Athena/Motion/Ultimate.png) |
-| Athena · HitReact | Played in Unity | [HitReact.png](../../art/renders/Athena/Motion/HitReact.png) |
-| Athena · Death | Played in Unity | [Death.png](../../art/renders/Athena/Motion/Death.png) |
-| Athena · Victory | Played in Unity | [Victory.png](../../art/renders/Athena/Motion/Victory.png) |
-| Athena · Channel | Played in Unity | [Channel.png](../../art/renders/Athena/Motion/Channel.png) |
-| Athena · Portrait | Sprite 512 px | [DE_Athena_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Athena_Portrait.png) |
+| Athena · Idle | Rendered | [Idle.png](../../art/renders/Athena/Motion/Idle.png) |
+| Athena · Run | Rendered | [Run.png](../../art/renders/Athena/Motion/Run.png) |
+| Athena · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Athena/Motion/BasicAttack.png) |
+| Athena · H1 | Rendered | [H1.png](../../art/renders/Athena/Motion/H1.png) |
+| Athena · H2 | Rendered | [H2.png](../../art/renders/Athena/Motion/H2.png) |
+| Athena · Ultimate | Rendered | [Ultimate.png](../../art/renders/Athena/Motion/Ultimate.png) |
+| Athena · HitReact | Rendered | [HitReact.png](../../art/renders/Athena/Motion/HitReact.png) |
+| Athena · Death | Rendered | [Death.png](../../art/renders/Athena/Motion/Death.png) |
+| Athena · Victory | Rendered | [Victory.png](../../art/renders/Athena/Motion/Victory.png) |
+| Athena · Channel | Rendered | [Channel.png](../../art/renders/Athena/Motion/Channel.png) |
+| Athena · Portrait | Rendered | [DE_Athena_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Athena_Portrait.png) |
 | Athena · Turntable | Rendered | [Turntable.png](../../art/renders/Athena/Turntable.png) |
 | Horus · Source | Saved | [Horus.blend](../../art/blender/source/Horus.blend) |
 | Horus · Model | Exported | [DE_Horus_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Models/DE_Horus_Humanoid.fbx) |
@@ -767,17 +928,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Horus · Avatar | Valid Humanoid | [DE_Horus_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Models/DE_Horus_Humanoid.fbx) |
 | Horus · Controller | Played 10 clips | [Horus-Unity.json](../../art/evidence/Horus-Unity.json) |
 | Horus · Prefab | Instantiated | [Horus-Unity.json](../../art/evidence/Horus-Unity.json) |
-| Horus · Idle | Played in Unity | [Idle.png](../../art/renders/Horus/Motion/Idle.png) |
-| Horus · Run | Played in Unity | [Run.png](../../art/renders/Horus/Motion/Run.png) |
-| Horus · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Horus/Motion/BasicAttack.png) |
-| Horus · H1 | Played in Unity | [H1.png](../../art/renders/Horus/Motion/H1.png) |
-| Horus · H2 | Played in Unity | [H2.png](../../art/renders/Horus/Motion/H2.png) |
-| Horus · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Horus/Motion/Ultimate.png) |
-| Horus · HitReact | Played in Unity | [HitReact.png](../../art/renders/Horus/Motion/HitReact.png) |
-| Horus · Death | Played in Unity | [Death.png](../../art/renders/Horus/Motion/Death.png) |
-| Horus · Victory | Played in Unity | [Victory.png](../../art/renders/Horus/Motion/Victory.png) |
-| Horus · Channel | Played in Unity | [Channel.png](../../art/renders/Horus/Motion/Channel.png) |
-| Horus · Portrait | Sprite 512 px | [DE_Horus_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Horus_Portrait.png) |
+| Horus · Idle | Rendered | [Idle.png](../../art/renders/Horus/Motion/Idle.png) |
+| Horus · Run | Rendered | [Run.png](../../art/renders/Horus/Motion/Run.png) |
+| Horus · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Horus/Motion/BasicAttack.png) |
+| Horus · H1 | Rendered | [H1.png](../../art/renders/Horus/Motion/H1.png) |
+| Horus · H2 | Rendered | [H2.png](../../art/renders/Horus/Motion/H2.png) |
+| Horus · Ultimate | Rendered | [Ultimate.png](../../art/renders/Horus/Motion/Ultimate.png) |
+| Horus · HitReact | Rendered | [HitReact.png](../../art/renders/Horus/Motion/HitReact.png) |
+| Horus · Death | Rendered | [Death.png](../../art/renders/Horus/Motion/Death.png) |
+| Horus · Victory | Rendered | [Victory.png](../../art/renders/Horus/Motion/Victory.png) |
+| Horus · Channel | Rendered | [Channel.png](../../art/renders/Horus/Motion/Channel.png) |
+| Horus · Portrait | Rendered | [DE_Horus_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Horus_Portrait.png) |
 | Horus · Turntable | Rendered | [Turntable.png](../../art/renders/Horus/Turntable.png) |
 | Neith · Source | Saved | [Neith.blend](../../art/blender/source/Neith.blend) |
 | Neith · Model | Exported | [DE_Neith_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Models/DE_Neith_Humanoid.fbx) |
@@ -785,17 +946,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Neith · Avatar | Valid Humanoid | [DE_Neith_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Models/DE_Neith_Humanoid.fbx) |
 | Neith · Controller | Played 10 clips | [Neith-Unity.json](../../art/evidence/Neith-Unity.json) |
 | Neith · Prefab | Instantiated | [Neith-Unity.json](../../art/evidence/Neith-Unity.json) |
-| Neith · Idle | Played in Unity | [Idle.png](../../art/renders/Neith/Motion/Idle.png) |
-| Neith · Run | Played in Unity | [Run.png](../../art/renders/Neith/Motion/Run.png) |
-| Neith · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Neith/Motion/BasicAttack.png) |
-| Neith · H1 | Played in Unity | [H1.png](../../art/renders/Neith/Motion/H1.png) |
-| Neith · H2 | Played in Unity | [H2.png](../../art/renders/Neith/Motion/H2.png) |
-| Neith · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Neith/Motion/Ultimate.png) |
-| Neith · HitReact | Played in Unity | [HitReact.png](../../art/renders/Neith/Motion/HitReact.png) |
-| Neith · Death | Played in Unity | [Death.png](../../art/renders/Neith/Motion/Death.png) |
-| Neith · Victory | Played in Unity | [Victory.png](../../art/renders/Neith/Motion/Victory.png) |
-| Neith · Channel | Played in Unity | [Channel.png](../../art/renders/Neith/Motion/Channel.png) |
-| Neith · Portrait | Sprite 512 px | [DE_Neith_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Neith_Portrait.png) |
+| Neith · Idle | Rendered | [Idle.png](../../art/renders/Neith/Motion/Idle.png) |
+| Neith · Run | Rendered | [Run.png](../../art/renders/Neith/Motion/Run.png) |
+| Neith · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Neith/Motion/BasicAttack.png) |
+| Neith · H1 | Rendered | [H1.png](../../art/renders/Neith/Motion/H1.png) |
+| Neith · H2 | Rendered | [H2.png](../../art/renders/Neith/Motion/H2.png) |
+| Neith · Ultimate | Rendered | [Ultimate.png](../../art/renders/Neith/Motion/Ultimate.png) |
+| Neith · HitReact | Rendered | [HitReact.png](../../art/renders/Neith/Motion/HitReact.png) |
+| Neith · Death | Rendered | [Death.png](../../art/renders/Neith/Motion/Death.png) |
+| Neith · Victory | Rendered | [Victory.png](../../art/renders/Neith/Motion/Victory.png) |
+| Neith · Channel | Rendered | [Channel.png](../../art/renders/Neith/Motion/Channel.png) |
+| Neith · Portrait | Rendered | [DE_Neith_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Neith_Portrait.png) |
 | Neith · Turntable | Rendered | [Turntable.png](../../art/renders/Neith/Turntable.png) |
 | Anubis · Source | Saved | [Anubis.blend](../../art/blender/source/Anubis.blend) |
 | Anubis · Model | Exported | [DE_Anubis_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Models/DE_Anubis_Humanoid.fbx) |
@@ -803,17 +964,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Anubis · Avatar | Valid Humanoid | [DE_Anubis_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Models/DE_Anubis_Humanoid.fbx) |
 | Anubis · Controller | Played 10 clips | [Anubis-Unity.json](../../art/evidence/Anubis-Unity.json) |
 | Anubis · Prefab | Instantiated | [Anubis-Unity.json](../../art/evidence/Anubis-Unity.json) |
-| Anubis · Idle | Played in Unity | [Idle.png](../../art/renders/Anubis/Motion/Idle.png) |
-| Anubis · Run | Played in Unity | [Run.png](../../art/renders/Anubis/Motion/Run.png) |
-| Anubis · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Anubis/Motion/BasicAttack.png) |
-| Anubis · H1 | Played in Unity | [H1.png](../../art/renders/Anubis/Motion/H1.png) |
-| Anubis · H2 | Played in Unity | [H2.png](../../art/renders/Anubis/Motion/H2.png) |
-| Anubis · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Anubis/Motion/Ultimate.png) |
-| Anubis · HitReact | Played in Unity | [HitReact.png](../../art/renders/Anubis/Motion/HitReact.png) |
-| Anubis · Death | Played in Unity | [Death.png](../../art/renders/Anubis/Motion/Death.png) |
-| Anubis · Victory | Played in Unity | [Victory.png](../../art/renders/Anubis/Motion/Victory.png) |
-| Anubis · Channel | Played in Unity | [Channel.png](../../art/renders/Anubis/Motion/Channel.png) |
-| Anubis · Portrait | Sprite 512 px | [DE_Anubis_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Anubis_Portrait.png) |
+| Anubis · Idle | Rendered | [Idle.png](../../art/renders/Anubis/Motion/Idle.png) |
+| Anubis · Run | Rendered | [Run.png](../../art/renders/Anubis/Motion/Run.png) |
+| Anubis · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Anubis/Motion/BasicAttack.png) |
+| Anubis · H1 | Rendered | [H1.png](../../art/renders/Anubis/Motion/H1.png) |
+| Anubis · H2 | Rendered | [H2.png](../../art/renders/Anubis/Motion/H2.png) |
+| Anubis · Ultimate | Rendered | [Ultimate.png](../../art/renders/Anubis/Motion/Ultimate.png) |
+| Anubis · HitReact | Rendered | [HitReact.png](../../art/renders/Anubis/Motion/HitReact.png) |
+| Anubis · Death | Rendered | [Death.png](../../art/renders/Anubis/Motion/Death.png) |
+| Anubis · Victory | Rendered | [Victory.png](../../art/renders/Anubis/Motion/Victory.png) |
+| Anubis · Channel | Rendered | [Channel.png](../../art/renders/Anubis/Motion/Channel.png) |
+| Anubis · Portrait | Rendered | [DE_Anubis_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Anubis_Portrait.png) |
 | Anubis · Turntable | Rendered | [Turntable.png](../../art/renders/Anubis/Turntable.png) |
 | Tsukuyomi · Source | Saved | [Tsukuyomi.blend](../../art/blender/source/Tsukuyomi.blend) |
 | Tsukuyomi · Model | Exported | [DE_Tsukuyomi_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Models/DE_Tsukuyomi_Humanoid.fbx) |
@@ -821,17 +982,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Tsukuyomi · Avatar | Valid Humanoid | [DE_Tsukuyomi_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Models/DE_Tsukuyomi_Humanoid.fbx) |
 | Tsukuyomi · Controller | Played 10 clips | [Tsukuyomi-Unity.json](../../art/evidence/Tsukuyomi-Unity.json) |
 | Tsukuyomi · Prefab | Instantiated | [Tsukuyomi-Unity.json](../../art/evidence/Tsukuyomi-Unity.json) |
-| Tsukuyomi · Idle | Played in Unity | [Idle.png](../../art/renders/Tsukuyomi/Motion/Idle.png) |
-| Tsukuyomi · Run | Played in Unity | [Run.png](../../art/renders/Tsukuyomi/Motion/Run.png) |
-| Tsukuyomi · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Tsukuyomi/Motion/BasicAttack.png) |
-| Tsukuyomi · H1 | Played in Unity | [H1.png](../../art/renders/Tsukuyomi/Motion/H1.png) |
-| Tsukuyomi · H2 | Played in Unity | [H2.png](../../art/renders/Tsukuyomi/Motion/H2.png) |
-| Tsukuyomi · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Tsukuyomi/Motion/Ultimate.png) |
-| Tsukuyomi · HitReact | Played in Unity | [HitReact.png](../../art/renders/Tsukuyomi/Motion/HitReact.png) |
-| Tsukuyomi · Death | Played in Unity | [Death.png](../../art/renders/Tsukuyomi/Motion/Death.png) |
-| Tsukuyomi · Victory | Played in Unity | [Victory.png](../../art/renders/Tsukuyomi/Motion/Victory.png) |
-| Tsukuyomi · Channel | Played in Unity | [Channel.png](../../art/renders/Tsukuyomi/Motion/Channel.png) |
-| Tsukuyomi · Portrait | Sprite 512 px | [DE_Tsukuyomi_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Tsukuyomi_Portrait.png) |
+| Tsukuyomi · Idle | Rendered | [Idle.png](../../art/renders/Tsukuyomi/Motion/Idle.png) |
+| Tsukuyomi · Run | Rendered | [Run.png](../../art/renders/Tsukuyomi/Motion/Run.png) |
+| Tsukuyomi · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Tsukuyomi/Motion/BasicAttack.png) |
+| Tsukuyomi · H1 | Rendered | [H1.png](../../art/renders/Tsukuyomi/Motion/H1.png) |
+| Tsukuyomi · H2 | Rendered | [H2.png](../../art/renders/Tsukuyomi/Motion/H2.png) |
+| Tsukuyomi · Ultimate | Rendered | [Ultimate.png](../../art/renders/Tsukuyomi/Motion/Ultimate.png) |
+| Tsukuyomi · HitReact | Rendered | [HitReact.png](../../art/renders/Tsukuyomi/Motion/HitReact.png) |
+| Tsukuyomi · Death | Rendered | [Death.png](../../art/renders/Tsukuyomi/Motion/Death.png) |
+| Tsukuyomi · Victory | Rendered | [Victory.png](../../art/renders/Tsukuyomi/Motion/Victory.png) |
+| Tsukuyomi · Channel | Rendered | [Channel.png](../../art/renders/Tsukuyomi/Motion/Channel.png) |
+| Tsukuyomi · Portrait | Rendered | [DE_Tsukuyomi_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Tsukuyomi_Portrait.png) |
 | Tsukuyomi · Turntable | Rendered | [Turntable.png](../../art/renders/Tsukuyomi/Turntable.png) |
 | Raijin · Source | Saved | [Raijin.blend](../../art/blender/source/Raijin.blend) |
 | Raijin · Model | Exported | [DE_Raijin_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Models/DE_Raijin_Humanoid.fbx) |
@@ -849,7 +1010,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Raijin · Death | Played in Unity | [Death.png](../../art/renders/Raijin/Motion/Death.png) |
 | Raijin · Victory | Played in Unity | [Victory.png](../../art/renders/Raijin/Motion/Victory.png) |
 | Raijin · Channel | Played in Unity | [Channel.png](../../art/renders/Raijin/Motion/Channel.png) |
-| Raijin · Portrait | Sprite 512 px | [DE_Raijin_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Raijin_Portrait.png) |
+| Raijin · Portrait | Rendered | [DE_Raijin_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Raijin_Portrait.png) |
 | Raijin · Turntable | Rendered | [Turntable.png](../../art/renders/Raijin/Turntable.png) |
 | Susanoo · Source | Saved | [Susanoo.blend](../../art/blender/source/Susanoo.blend) |
 | Susanoo · Model | Exported | [DE_Susanoo_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Models/DE_Susanoo_Humanoid.fbx) |
@@ -857,17 +1018,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Susanoo · Avatar | Valid Humanoid | [DE_Susanoo_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Models/DE_Susanoo_Humanoid.fbx) |
 | Susanoo · Controller | Played 10 clips | [Susanoo-Unity.json](../../art/evidence/Susanoo-Unity.json) |
 | Susanoo · Prefab | Instantiated | [Susanoo-Unity.json](../../art/evidence/Susanoo-Unity.json) |
-| Susanoo · Idle | Played in Unity | [Idle.png](../../art/renders/Susanoo/Motion/Idle.png) |
-| Susanoo · Run | Played in Unity | [Run.png](../../art/renders/Susanoo/Motion/Run.png) |
-| Susanoo · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Susanoo/Motion/BasicAttack.png) |
-| Susanoo · H1 | Played in Unity | [H1.png](../../art/renders/Susanoo/Motion/H1.png) |
-| Susanoo · H2 | Played in Unity | [H2.png](../../art/renders/Susanoo/Motion/H2.png) |
-| Susanoo · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Susanoo/Motion/Ultimate.png) |
-| Susanoo · HitReact | Played in Unity | [HitReact.png](../../art/renders/Susanoo/Motion/HitReact.png) |
-| Susanoo · Death | Played in Unity | [Death.png](../../art/renders/Susanoo/Motion/Death.png) |
-| Susanoo · Victory | Played in Unity | [Victory.png](../../art/renders/Susanoo/Motion/Victory.png) |
-| Susanoo · Channel | Played in Unity | [Channel.png](../../art/renders/Susanoo/Motion/Channel.png) |
-| Susanoo · Portrait | Sprite 512 px | [DE_Susanoo_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Susanoo_Portrait.png) |
+| Susanoo · Idle | Rendered | [Idle.png](../../art/renders/Susanoo/Motion/Idle.png) |
+| Susanoo · Run | Rendered | [Run.png](../../art/renders/Susanoo/Motion/Run.png) |
+| Susanoo · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Susanoo/Motion/BasicAttack.png) |
+| Susanoo · H1 | Rendered | [H1.png](../../art/renders/Susanoo/Motion/H1.png) |
+| Susanoo · H2 | Rendered | [H2.png](../../art/renders/Susanoo/Motion/H2.png) |
+| Susanoo · Ultimate | Rendered | [Ultimate.png](../../art/renders/Susanoo/Motion/Ultimate.png) |
+| Susanoo · HitReact | Rendered | [HitReact.png](../../art/renders/Susanoo/Motion/HitReact.png) |
+| Susanoo · Death | Rendered | [Death.png](../../art/renders/Susanoo/Motion/Death.png) |
+| Susanoo · Victory | Rendered | [Victory.png](../../art/renders/Susanoo/Motion/Victory.png) |
+| Susanoo · Channel | Rendered | [Channel.png](../../art/renders/Susanoo/Motion/Channel.png) |
+| Susanoo · Portrait | Rendered | [DE_Susanoo_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Susanoo_Portrait.png) |
 | Susanoo · Turntable | Rendered | [Turntable.png](../../art/renders/Susanoo/Turntable.png) |
 | Viracocha · Source | Saved | [Viracocha.blend](../../art/blender/source/Viracocha.blend) |
 | Viracocha · Model | Exported | [DE_Viracocha_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Models/DE_Viracocha_Humanoid.fbx) |
@@ -875,17 +1036,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Viracocha · Avatar | Valid Humanoid | [DE_Viracocha_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Models/DE_Viracocha_Humanoid.fbx) |
 | Viracocha · Controller | Played 10 clips | [Viracocha-Unity.json](../../art/evidence/Viracocha-Unity.json) |
 | Viracocha · Prefab | Instantiated | [Viracocha-Unity.json](../../art/evidence/Viracocha-Unity.json) |
-| Viracocha · Idle | Played in Unity | [Idle.png](../../art/renders/Viracocha/Motion/Idle.png) |
-| Viracocha · Run | Played in Unity | [Run.png](../../art/renders/Viracocha/Motion/Run.png) |
-| Viracocha · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Viracocha/Motion/BasicAttack.png) |
-| Viracocha · H1 | Played in Unity | [H1.png](../../art/renders/Viracocha/Motion/H1.png) |
-| Viracocha · H2 | Played in Unity | [H2.png](../../art/renders/Viracocha/Motion/H2.png) |
-| Viracocha · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Viracocha/Motion/Ultimate.png) |
-| Viracocha · HitReact | Played in Unity | [HitReact.png](../../art/renders/Viracocha/Motion/HitReact.png) |
-| Viracocha · Death | Played in Unity | [Death.png](../../art/renders/Viracocha/Motion/Death.png) |
-| Viracocha · Victory | Played in Unity | [Victory.png](../../art/renders/Viracocha/Motion/Victory.png) |
-| Viracocha · Channel | Played in Unity | [Channel.png](../../art/renders/Viracocha/Motion/Channel.png) |
-| Viracocha · Portrait | Sprite 512 px | [DE_Viracocha_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Viracocha_Portrait.png) |
+| Viracocha · Idle | Rendered | [Idle.png](../../art/renders/Viracocha/Motion/Idle.png) |
+| Viracocha · Run | Rendered | [Run.png](../../art/renders/Viracocha/Motion/Run.png) |
+| Viracocha · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Viracocha/Motion/BasicAttack.png) |
+| Viracocha · H1 | Rendered | [H1.png](../../art/renders/Viracocha/Motion/H1.png) |
+| Viracocha · H2 | Rendered | [H2.png](../../art/renders/Viracocha/Motion/H2.png) |
+| Viracocha · Ultimate | Rendered | [Ultimate.png](../../art/renders/Viracocha/Motion/Ultimate.png) |
+| Viracocha · HitReact | Rendered | [HitReact.png](../../art/renders/Viracocha/Motion/HitReact.png) |
+| Viracocha · Death | Rendered | [Death.png](../../art/renders/Viracocha/Motion/Death.png) |
+| Viracocha · Victory | Rendered | [Victory.png](../../art/renders/Viracocha/Motion/Victory.png) |
+| Viracocha · Channel | Rendered | [Channel.png](../../art/renders/Viracocha/Motion/Channel.png) |
+| Viracocha · Portrait | Rendered | [DE_Viracocha_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Viracocha_Portrait.png) |
 | Viracocha · Turntable | Rendered | [Turntable.png](../../art/renders/Viracocha/Turntable.png) |
 | Supay · Source | Saved | [Supay.blend](../../art/blender/source/Supay.blend) |
 | Supay · Model | Exported | [DE_Supay_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Models/DE_Supay_Humanoid.fbx) |
@@ -893,17 +1054,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Supay · Avatar | Valid Humanoid | [DE_Supay_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Models/DE_Supay_Humanoid.fbx) |
 | Supay · Controller | Played 10 clips | [Supay-Unity.json](../../art/evidence/Supay-Unity.json) |
 | Supay · Prefab | Instantiated | [Supay-Unity.json](../../art/evidence/Supay-Unity.json) |
-| Supay · Idle | Played in Unity | [Idle.png](../../art/renders/Supay/Motion/Idle.png) |
-| Supay · Run | Played in Unity | [Run.png](../../art/renders/Supay/Motion/Run.png) |
-| Supay · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Supay/Motion/BasicAttack.png) |
-| Supay · H1 | Played in Unity | [H1.png](../../art/renders/Supay/Motion/H1.png) |
-| Supay · H2 | Played in Unity | [H2.png](../../art/renders/Supay/Motion/H2.png) |
-| Supay · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Supay/Motion/Ultimate.png) |
-| Supay · HitReact | Played in Unity | [HitReact.png](../../art/renders/Supay/Motion/HitReact.png) |
-| Supay · Death | Played in Unity | [Death.png](../../art/renders/Supay/Motion/Death.png) |
-| Supay · Victory | Played in Unity | [Victory.png](../../art/renders/Supay/Motion/Victory.png) |
-| Supay · Channel | Played in Unity | [Channel.png](../../art/renders/Supay/Motion/Channel.png) |
-| Supay · Portrait | Sprite 512 px | [DE_Supay_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Supay_Portrait.png) |
+| Supay · Idle | Rendered | [Idle.png](../../art/renders/Supay/Motion/Idle.png) |
+| Supay · Run | Rendered | [Run.png](../../art/renders/Supay/Motion/Run.png) |
+| Supay · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Supay/Motion/BasicAttack.png) |
+| Supay · H1 | Rendered | [H1.png](../../art/renders/Supay/Motion/H1.png) |
+| Supay · H2 | Rendered | [H2.png](../../art/renders/Supay/Motion/H2.png) |
+| Supay · Ultimate | Rendered | [Ultimate.png](../../art/renders/Supay/Motion/Ultimate.png) |
+| Supay · HitReact | Rendered | [HitReact.png](../../art/renders/Supay/Motion/HitReact.png) |
+| Supay · Death | Rendered | [Death.png](../../art/renders/Supay/Motion/Death.png) |
+| Supay · Victory | Rendered | [Victory.png](../../art/renders/Supay/Motion/Victory.png) |
+| Supay · Channel | Rendered | [Channel.png](../../art/renders/Supay/Motion/Channel.png) |
+| Supay · Portrait | Rendered | [DE_Supay_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Supay_Portrait.png) |
 | Supay · Turntable | Rendered | [Turntable.png](../../art/renders/Supay/Turntable.png) |
 | Pachamama · Source | Saved | [Pachamama.blend](../../art/blender/source/Pachamama.blend) |
 | Pachamama · Model | Exported | [DE_Pachamama_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Models/DE_Pachamama_Humanoid.fbx) |
@@ -911,59 +1072,59 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Pachamama · Avatar | Valid Humanoid | [DE_Pachamama_Humanoid.fbx](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Models/DE_Pachamama_Humanoid.fbx) |
 | Pachamama · Controller | Played 10 clips | [Pachamama-Unity.json](../../art/evidence/Pachamama-Unity.json) |
 | Pachamama · Prefab | Instantiated | [Pachamama-Unity.json](../../art/evidence/Pachamama-Unity.json) |
-| Pachamama · Idle | Played in Unity | [Idle.png](../../art/renders/Pachamama/Motion/Idle.png) |
-| Pachamama · Run | Played in Unity | [Run.png](../../art/renders/Pachamama/Motion/Run.png) |
-| Pachamama · BasicAttack | Played in Unity | [BasicAttack.png](../../art/renders/Pachamama/Motion/BasicAttack.png) |
-| Pachamama · H1 | Played in Unity | [H1.png](../../art/renders/Pachamama/Motion/H1.png) |
-| Pachamama · H2 | Played in Unity | [H2.png](../../art/renders/Pachamama/Motion/H2.png) |
-| Pachamama · Ultimate | Played in Unity | [Ultimate.png](../../art/renders/Pachamama/Motion/Ultimate.png) |
-| Pachamama · HitReact | Played in Unity | [HitReact.png](../../art/renders/Pachamama/Motion/HitReact.png) |
-| Pachamama · Death | Played in Unity | [Death.png](../../art/renders/Pachamama/Motion/Death.png) |
-| Pachamama · Victory | Played in Unity | [Victory.png](../../art/renders/Pachamama/Motion/Victory.png) |
-| Pachamama · Channel | Played in Unity | [Channel.png](../../art/renders/Pachamama/Motion/Channel.png) |
-| Pachamama · Portrait | Sprite 512 px | [DE_Pachamama_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Pachamama_Portrait.png) |
+| Pachamama · Idle | Rendered | [Idle.png](../../art/renders/Pachamama/Motion/Idle.png) |
+| Pachamama · Run | Rendered | [Run.png](../../art/renders/Pachamama/Motion/Run.png) |
+| Pachamama · BasicAttack | Rendered | [BasicAttack.png](../../art/renders/Pachamama/Motion/BasicAttack.png) |
+| Pachamama · H1 | Rendered | [H1.png](../../art/renders/Pachamama/Motion/H1.png) |
+| Pachamama · H2 | Rendered | [H2.png](../../art/renders/Pachamama/Motion/H2.png) |
+| Pachamama · Ultimate | Rendered | [Ultimate.png](../../art/renders/Pachamama/Motion/Ultimate.png) |
+| Pachamama · HitReact | Rendered | [HitReact.png](../../art/renders/Pachamama/Motion/HitReact.png) |
+| Pachamama · Death | Rendered | [Death.png](../../art/renders/Pachamama/Motion/Death.png) |
+| Pachamama · Victory | Rendered | [Victory.png](../../art/renders/Pachamama/Motion/Victory.png) |
+| Pachamama · Channel | Rendered | [Channel.png](../../art/renders/Pachamama/Motion/Channel.png) |
+| Pachamama · Portrait | Rendered | [DE_Pachamama_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Pachamama_Portrait.png) |
 | Pachamama · Turntable | Rendered | [Turntable.png](../../art/renders/Pachamama/Turntable.png) |
 | Roster configuration | Art timings | [Roster.json](../../client/Divine%20Eclipse/Assets/Editor/Art/Roster.json) |
 | DE_Poseidon_Weave | Generated | [DE_Poseidon_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Materials/DE_Poseidon_Weave.mat) |
 | DE_Poseidon_Inlay | Generated | [DE_Poseidon_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Materials/DE_Poseidon_Inlay.mat) |
-| Poseidon · Release events | Fired four in Play Mode | [Poseidon-releases.json](../../art/evidence/Poseidon-releases.json) |
-| Poseidon · Unity skin | Clear at 30 Hz | [Poseidon-skin.json](../../art/evidence/Poseidon-skin.json) |
+| Poseidon · Release events | Fired all four | [Poseidon-releases.json](../../art/evidence/Poseidon-releases.json) |
+| Poseidon · Unity skin | Sampled | [Poseidon-skin.json](../../art/evidence/Poseidon-skin.json) |
 | Lineup · Calibration | Rendered | [Calibration.png](../../art/renders/Roster/Calibration.png) |
 | Poseidon · Mesh audit | Clear at 30 Hz | [Poseidon-inspection.json](../../art/evidence/Poseidon-inspection.json) |
 | Poseidon · Isometric | Inspected | [Isometric.png](../../art/renders/Poseidon/Isometric.png) |
 | Poseidon · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Poseidon/Motion/BasicAttack.png) |
 | DE_Ares_Weave | Generated | [DE_Ares_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Materials/DE_Ares_Weave.mat) |
 | DE_Ares_Inlay | Generated | [DE_Ares_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Materials/DE_Ares_Inlay.mat) |
-| Ares · Release events | Fired four in Play Mode | [Ares-releases.json](../../art/evidence/Ares-releases.json) |
-| Ares · Unity skin | Clear at 30 Hz | [Ares-skin.json](../../art/evidence/Ares-skin.json) |
+| Ares · Release events | Fired all four | [Ares-releases.json](../../art/evidence/Ares-releases.json) |
+| Ares · Unity skin | Sampled | [Ares-skin.json](../../art/evidence/Ares-skin.json) |
 | Ares · Mesh audit | Clear at 30 Hz | [Ares-inspection.json](../../art/evidence/Ares-inspection.json) |
 | Ares · Isometric | Inspected | [Isometric.png](../../art/renders/Ares/Isometric.png) |
 | Ares · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Ares/Motion/BasicAttack.png) |
 | DE_Athena_Weave | Generated | [DE_Athena_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Materials/DE_Athena_Weave.mat) |
 | DE_Athena_Inlay | Generated | [DE_Athena_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Materials/DE_Athena_Inlay.mat) |
-| Athena · Unity skin | Clear at 30 Hz | [Athena-skin.json](../../art/evidence/Athena-skin.json) |
-| Athena · Release events | Fired four in Play Mode | [Athena-releases.json](../../art/evidence/Athena-releases.json) |
+| Athena · Unity skin | Sampled | [Athena-skin.json](../../art/evidence/Athena-skin.json) |
+| Athena · Release events | Fired all four | [Athena-releases.json](../../art/evidence/Athena-releases.json) |
 | Athena · Mesh audit | Clear at 30 Hz | [Athena-inspection.json](../../art/evidence/Athena-inspection.json) |
 | Athena · Isometric | Inspected | [Isometric.png](../../art/renders/Athena/Isometric.png) |
 | Athena · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Athena/Motion/BasicAttack.png) |
 | DE_Horus_Weave | Generated | [DE_Horus_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Materials/DE_Horus_Weave.mat) |
 | DE_Horus_Inlay | Generated | [DE_Horus_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Materials/DE_Horus_Inlay.mat) |
-| Horus · Release events | Fired four in Play Mode | [Horus-releases.json](../../art/evidence/Horus-releases.json) |
-| Horus · Unity skin | Clear at 30 Hz | [Horus-skin.json](../../art/evidence/Horus-skin.json) |
+| Horus · Release events | Fired all four | [Horus-releases.json](../../art/evidence/Horus-releases.json) |
+| Horus · Unity skin | Sampled | [Horus-skin.json](../../art/evidence/Horus-skin.json) |
 | Horus · Mesh audit | Clear at 30 Hz | [Horus-inspection.json](../../art/evidence/Horus-inspection.json) |
 | Horus · Isometric | Inspected | [Isometric.png](../../art/renders/Horus/Isometric.png) |
 | Horus · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Horus/Motion/BasicAttack.png) |
 | DE_Anubis_Weave | Generated | [DE_Anubis_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Materials/DE_Anubis_Weave.mat) |
 | DE_Anubis_Inlay | Generated | [DE_Anubis_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Materials/DE_Anubis_Inlay.mat) |
-| Anubis · Release events | Fired four in Play Mode | [Anubis-releases.json](../../art/evidence/Anubis-releases.json) |
-| Anubis · Unity skin | Clear at 30 Hz | [Anubis-skin.json](../../art/evidence/Anubis-skin.json) |
+| Anubis · Release events | Fired all four | [Anubis-releases.json](../../art/evidence/Anubis-releases.json) |
+| Anubis · Unity skin | Sampled | [Anubis-skin.json](../../art/evidence/Anubis-skin.json) |
 | Anubis · Mesh audit | Clear at 30 Hz | [Anubis-inspection.json](../../art/evidence/Anubis-inspection.json) |
 | Anubis · Isometric | Inspected | [Isometric.png](../../art/renders/Anubis/Isometric.png) |
 | Anubis · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Anubis/Motion/BasicAttack.png) |
 | DE_Neith_Weave | Generated | [DE_Neith_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Materials/DE_Neith_Weave.mat) |
 | DE_Neith_Inlay | Generated | [DE_Neith_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Materials/DE_Neith_Inlay.mat) |
-| Neith · Release events | Fired four in Play Mode | [Neith-releases.json](../../art/evidence/Neith-releases.json) |
-| Neith · Unity skin | Clear at 30 Hz | [Neith-skin.json](../../art/evidence/Neith-skin.json) |
+| Neith · Release events | Fired all four | [Neith-releases.json](../../art/evidence/Neith-releases.json) |
+| Neith · Unity skin | Sampled | [Neith-skin.json](../../art/evidence/Neith-skin.json) |
 | Neith · Mesh audit | Clear at 30 Hz | [Neith-inspection.json](../../art/evidence/Neith-inspection.json) |
 | Neith · Isometric | Inspected | [Isometric.png](../../art/renders/Neith/Isometric.png) |
 | Neith · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Neith/Motion/BasicAttack.png) |
@@ -973,16 +1134,16 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Neith · H2 · Released | Verified | [H2Released.png](../../art/renders/Neith/Unity/H2Released.png) |
 | DE_Raijin_Weave | Generated | [DE_Raijin_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Materials/DE_Raijin_Weave.mat) |
 | DE_Raijin_Inlay | Generated | [DE_Raijin_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Materials/DE_Raijin_Inlay.mat) |
-| Raijin · Release events | Fired four in Play Mode | [Raijin-releases.json](../../art/evidence/Raijin-releases.json) |
-| Raijin · Unity skin | Clear at 30 Hz | [Raijin-skin.json](../../art/evidence/Raijin-skin.json) |
+| Raijin · Release events | Fired all four | [Raijin-releases.json](../../art/evidence/Raijin-releases.json) |
+| Raijin · Unity skin | Sampled | [Raijin-skin.json](../../art/evidence/Raijin-skin.json) |
 | DE_Susanoo_Weave | Generated | [DE_Susanoo_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Materials/DE_Susanoo_Weave.mat) |
 | DE_Susanoo_Inlay | Generated | [DE_Susanoo_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Materials/DE_Susanoo_Inlay.mat) |
-| Susanoo · Release events | Fired four in Play Mode | [Susanoo-releases.json](../../art/evidence/Susanoo-releases.json) |
-| Susanoo · Unity skin | Clear at 30 Hz | [Susanoo-skin.json](../../art/evidence/Susanoo-skin.json) |
+| Susanoo · Release events | Fired all four | [Susanoo-releases.json](../../art/evidence/Susanoo-releases.json) |
+| Susanoo · Unity skin | Sampled | [Susanoo-skin.json](../../art/evidence/Susanoo-skin.json) |
 | DE_Tsukuyomi_Weave | Generated | [DE_Tsukuyomi_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Materials/DE_Tsukuyomi_Weave.mat) |
 | DE_Tsukuyomi_Inlay | Generated | [DE_Tsukuyomi_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Materials/DE_Tsukuyomi_Inlay.mat) |
-| Tsukuyomi · Release events | Fired four in Play Mode | [Tsukuyomi-releases.json](../../art/evidence/Tsukuyomi-releases.json) |
-| Tsukuyomi · Unity skin | Clear at 30 Hz | [Tsukuyomi-skin.json](../../art/evidence/Tsukuyomi-skin.json) |
+| Tsukuyomi · Release events | Fired all four | [Tsukuyomi-releases.json](../../art/evidence/Tsukuyomi-releases.json) |
+| Tsukuyomi · Unity skin | Sampled | [Tsukuyomi-skin.json](../../art/evidence/Tsukuyomi-skin.json) |
 | Susanoo · Mesh audit | Clear at 30 Hz | [Susanoo-inspection.json](../../art/evidence/Susanoo-inspection.json) |
 | Susanoo · Isometric | Inspected | [Isometric.png](../../art/renders/Susanoo/Isometric.png) |
 | Susanoo · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Susanoo/Motion/BasicAttack.png) |
@@ -994,12 +1155,12 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Raijin · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Raijin/Motion/BasicAttack.png) |
 | DE_Viracocha_Weave | Generated | [DE_Viracocha_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Materials/DE_Viracocha_Weave.mat) |
 | DE_Viracocha_Inlay | Generated | [DE_Viracocha_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Materials/DE_Viracocha_Inlay.mat) |
-| Viracocha · Release events | Fired four in Play Mode | [Viracocha-releases.json](../../art/evidence/Viracocha-releases.json) |
-| Viracocha · Unity skin | Clear at 30 Hz | [Viracocha-skin.json](../../art/evidence/Viracocha-skin.json) |
+| Viracocha · Release events | Fired all four | [Viracocha-releases.json](../../art/evidence/Viracocha-releases.json) |
+| Viracocha · Unity skin | Sampled | [Viracocha-skin.json](../../art/evidence/Viracocha-skin.json) |
 | DE_Supay_Weave | Generated | [DE_Supay_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Materials/DE_Supay_Weave.mat) |
 | DE_Supay_Inlay | Generated | [DE_Supay_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Materials/DE_Supay_Inlay.mat) |
-| Supay · Release events | Fired four in Play Mode | [Supay-releases.json](../../art/evidence/Supay-releases.json) |
-| Supay · Unity skin | Clear at 30 Hz | [Supay-skin.json](../../art/evidence/Supay-skin.json) |
+| Supay · Release events | Fired all four | [Supay-releases.json](../../art/evidence/Supay-releases.json) |
+| Supay · Unity skin | Sampled | [Supay-skin.json](../../art/evidence/Supay-skin.json) |
 | Viracocha · Mesh audit | Clear at 30 Hz | [Viracocha-inspection.json](../../art/evidence/Viracocha-inspection.json) |
 | Viracocha · Isometric | Inspected | [Isometric.png](../../art/renders/Viracocha/Isometric.png) |
 | Viracocha · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Viracocha/Motion/BasicAttack.png) |
@@ -1008,18 +1169,18 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Supay · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Supay/Motion/BasicAttack.png) |
 | DE_Pachamama_Weave | Generated | [DE_Pachamama_Weave.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Materials/DE_Pachamama_Weave.mat) |
 | DE_Pachamama_Inlay | Generated | [DE_Pachamama_Inlay.mat](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Materials/DE_Pachamama_Inlay.mat) |
-| Pachamama · Release events | Fired four in Play Mode | [Pachamama-releases.json](../../art/evidence/Pachamama-releases.json) |
-| Pachamama · Unity skin | Clear at 30 Hz | [Pachamama-skin.json](../../art/evidence/Pachamama-skin.json) |
+| Pachamama · Release events | Fired all four | [Pachamama-releases.json](../../art/evidence/Pachamama-releases.json) |
+| Pachamama · Unity skin | Sampled | [Pachamama-skin.json](../../art/evidence/Pachamama-skin.json) |
 | Pachamama · Mesh audit | Clear at 30 Hz | [Pachamama-inspection.json](../../art/evidence/Pachamama-inspection.json) |
 | Pachamama · Isometric | Inspected | [Isometric.png](../../art/renders/Pachamama/Isometric.png) |
 | Pachamama · Motion sheets | Inspected | [BasicAttack.png](../../art/renders/Pachamama/Motion/BasicAttack.png) |
-| Lineup · All | Scale inspected | [All.png](../../art/renders/Roster/All.png) |
-| Lineup · By pantheon | Scale inspected | [ByPantheon.png](../../art/renders/Roster/ByPantheon.png) |
+| Lineup · All | Rendered | [All.png](../../art/renders/Roster/All.png) |
+| Lineup · By pantheon | Rendered | [ByPantheon.png](../../art/renders/Roster/ByPantheon.png) |
 | Arena · Humanoid NavMesh | Baked | [DE_Eclipse_Walkable.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Navigation/DE_Eclipse_Walkable.asset) |
-| Arena · NavMesh Open | 220 paths complete | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
-| Arena · NavMesh Closed | 220 paths complete | [NavMeshClosed.json](../../art/evidence/NavMeshClosed.json) |
-| Arena · Four spawn points | Checked at 90° intervals | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
-| Arena · Collapse obstacles | Two box carvers tested in Play Mode | [NavMeshClosed.json](../../art/evidence/NavMeshClosed.json) |
+| Arena · NavMesh Open | 1,704 paths complete | [PracticeOpen.csv](../../art/evidence/Practice/PracticeOpen.csv) |
+| Arena · NavMesh Closed | 1,680 paths complete | [PracticeClosed.csv](../../art/evidence/Practice/PracticeClosed.csv) |
+| Arena · Four spawn points | Prior art pass, superseded by 12 practice starts | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Arena · Collapse obstacles | Checked both carvers and restored openings | [WalkClosed.csv](../../art/evidence/Practice/WalkClosed.csv) |
 | Arena · AI Navigation 2.0.17 | Installed | [manifest.json](../../client/Divine%20Eclipse/Packages/manifest.json) |
 | DE_Eclipse_Gold10G · Model | Exported | [DE_Eclipse_Gold10G.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Gold10G.fbx) |
 | DE_Eclipse_DroppedGold · Model | Exported | [DE_Eclipse_DroppedGold.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_DroppedGold.fbx) |
@@ -1166,9 +1327,9 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Arena · Lighting | Baked | [LightingData.asset](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/LightingData.asset) |
 | Arena · Sky review | Rendered | [EclipseSky.png](../../art/renders/Practice/Map/EclipseSky.png) |
 | Arena · Baked lighting and profiles | Reloaded and tested | [Lighting.json](../../art/evidence/Practice/Lighting.json) |
-| Arena · Lightmap-0_comp_light | 180 receivers | [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) |
-| Arena · Lightmap-1_comp_light | 26 receivers | [Lightmap-1_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr) |
-| Arena · Lightmap-2_comp_light | 51 receivers | [Lightmap-2_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr) |
+| Arena · Lightmap-0_comp_light | 173 receivers | [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) |
+| Arena · Lightmap-1_comp_light | 53 receivers | [Lightmap-1_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr) |
+| Arena · Lightmap-2_comp_light | 16 receivers | [Lightmap-2_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr) |
 | Arena · Lightmap-3_comp_light | 37 receivers | [Lightmap-3_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-3_comp_light.exr) |
 | Arena · Baked reflection | Reloaded | [ReflectionProbe-0.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-0.exr) |
 | Arena · Baked environment | Saved by Unity | [ReflectionProbe-1.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-1.exr) |
@@ -1260,7 +1421,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Preview sheet · Landmarks | Generated | [Landmarks.png](../../art/renders/Arena/Events/Landmarks.png) |
 | Arena · Capture visibility | Compared five capture indicators | [CaptureSightlines.json](../../art/evidence/Practice/CaptureSightlines.json) |
 | Arena · Placement inventory | Measured | [Placements.json](../../art/evidence/Practice/Placements.json) |
-| Arena · Editor rendering | 352 paired frames, 22 Frame Debugger captures | [Comparison.csv](../../art/evidence/Practice/Comparison.csv) |
+| Arena · Editor rendering | 48 matching views compared for means and peaks | [Performance.csv](../../art/evidence/Presentation/Performance.csv) |
 | Arena · Material baseline | 11 views and 176 frames | [BeforeAtlas.json](../../art/evidence/BeforeAtlas.json) |
 | DE_Eclipse_Surface | Generated | [DE_Eclipse_Surface.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Surface.png) |
 | DE_Eclipse_Patina · Material | Generated | [DE_Eclipse_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Patina.mat) |
@@ -1269,7 +1430,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Egyptian_Patina · Material | Generated | [DE_Egyptian_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Patina.mat) |
 | DE_Inca_Patina · Material | Generated | [DE_Inca_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Patina.mat) |
 | Arena · Material comparison | Measured | [MaterialComparison.json](../../art/evidence/MaterialComparison.json) |
-| Arena · NavMesh reopened | 1,680 walked after reopening | [WalkRestored.csv](../../art/evidence/Practice/WalkRestored.csv) |
+| Arena · NavMesh reopened | 1,704 walks after reopening | [WalkRestored.csv](../../art/evidence/Practice/WalkRestored.csv) |
 | Zeus · In arena | Instantiated | [Zeus.png](../../art/renders/Roster/InArena/Zeus.png) |
 | Poseidon · In arena | Instantiated | [Poseidon.png](../../art/renders/Roster/InArena/Poseidon.png) |
 | Ares · In arena | Instantiated | [Ares.png](../../art/renders/Roster/InArena/Ares.png) |
@@ -1286,10 +1447,10 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Viracocha · In arena | Instantiated | [Viracocha.png](../../art/renders/Roster/InArena/Viracocha.png) |
 | Supay · In arena | Instantiated | [Supay.png](../../art/renders/Roster/InArena/Supay.png) |
 | Pachamama · In arena | Instantiated | [Pachamama.png](../../art/renders/Roster/InArena/Pachamama.png) |
-| Integration · Arena and training | 16 champions and default scene checked | [ImportReview.json](../../art/evidence/Practice/ImportReview.json) |
+| Integration · Arena and training | Both scenes loaded and 160 clips played | [ImportReview.json](../../art/evidence/Practice/ImportReview.json) |
 | Arena · 16 champion comparison | Rendered | [UnityArena.png](../../art/renders/Roster/UnityArena.png) |
 | Integration · SunTrial | Exercised in Play Mode | [TrainingRegression.json](../../art/evidence/Practice/TrainingRegression.json) |
-| Integration · Clean batch import | 0 import errors, 0 art warnings | [CleanImport.json](../../art/evidence/Practice/CleanImport.json) |
+| Integration · Clean batch import | 4a7f9495 · 0 import errors, 0 art warnings | [CleanImport.json](../../art/evidence/Practice/CleanImport.json) |
 | DE_Eclipse_Ground · Triangle collision | Pre-baked | [DE_Eclipse_Ground.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Ground.fbx.meta) |
 | DE_Eclipse_Way · Triangle collision | Pre-baked | [DE_Eclipse_Way.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Way.fbx.meta) |
 | DE_Eclipse_Sanctuary · Triangle collision | Pre-baked | [DE_Eclipse_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Sanctuary.fbx.meta) |
@@ -1318,12 +1479,12 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_CornerL · Triangle collision | Pre-baked | [DE_Inca_CornerL.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerL.fbx.meta) |
 | DE_Inca_Altar · Triangle collision | Pre-baked | [DE_Inca_Altar.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Altar.fbx.meta) |
 | DE_Inca_Sanctuary · Triangle collision | Pre-baked | [DE_Inca_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Sanctuary.fbx.meta) |
-| Arena · Player collision | 107 pre-baked mesh colliders | [MeshBakes.csv](../../art/evidence/Practice/MeshBakes.csv) |
-| Integration · MacBuild | Compiled Sun Trial for macOS arm64 | [TrainingBuild.json](../../art/evidence/Practice/TrainingBuild.json) |
-| Integration · ArenaBuild | Compiled for macOS arm64 | [ArenaBuild.json](../../art/evidence/Practice/ArenaBuild.json) |
-| Integration · Scope and metadata | 1,455 distinct GUIDs, protected paths unchanged | [Scope.json](../../art/evidence/Practice/Scope.json) |
+| Arena · Player collision | 113 pre-baked mesh instances | [MeshBakes.csv](../../art/evidence/Practice/MeshBakes.csv) |
+| Integration · MacBuild | 4a7f9495 · Sun Trial, 0 errors and 2 notices | [TrainingBuild.json](../../art/evidence/Practice/TrainingBuild.json) |
+| Integration · ArenaBuild | 4a7f9495 · Arena_MVP, 0 errors and 2 notices | [ArenaBuild.json](../../art/evidence/Practice/ArenaBuild.json) |
+| Integration · Scope and metadata | 1,498 distinct GUIDs, protected paths unchanged | [Scope.json](../../art/evidence/Presentation/Scope.json) |
 | Integration · Baseline import | Passed before collision baking | [ImportBeforeCollision.json](../../art/evidence/ImportBeforeCollision.json) |
-| Arena · NavMesh restored | 1,680 paths match the open state | [PracticeRestored.csv](../../art/evidence/Practice/PracticeRestored.csv) |
+| Arena · NavMesh restored | 1,704 paths match the open state | [PracticeRestored.csv](../../art/evidence/Practice/PracticeRestored.csv) |
 | Project status | Updated | [README.md](../../README.md) |
 | Arena · Module bindings | Verified | [ArenaKit.json](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaKit.json) |
 | DE_Eclipse_Capture · Shader | Compiled in arena build | [DE_Eclipse_Capture.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Capture.shader) |
@@ -1386,51 +1547,51 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_Outcrop · Model | 60 triangles | [DE_Inca_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Outcrop.fbx) |
 | DE_Inca_Hearth · Model | 144 triangles | [DE_Inca_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Hearth.fbx) |
 | DE_Inca_Swallow · Model | 48 triangles | [DE_Inca_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Swallow.fbx) |
-| DE_Inca_Pennant · Model | 22 triangles | [DE_Inca_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Pennant.fbx) |
+| DE_Inca_Pennant · Model | 100 triangles | [DE_Inca_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Pennant.fbx) |
 | DE_Inca_Standard · Model | 108 triangles | [DE_Inca_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Standard.fbx) |
-| DE_Inca_AylluHouse · Model | 1972 triangles | [DE_Inca_AylluHouse.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AylluHouse.fbx) |
-| DE_Inca_Kallanka · Model | 1972 triangles | [DE_Inca_Kallanka.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Kallanka.fbx) |
+| DE_Inca_AylluHouse · Model | 5076 triangles | [DE_Inca_AylluHouse.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AylluHouse.fbx) |
+| DE_Inca_Kallanka · Model | 3780 triangles | [DE_Inca_Kallanka.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Kallanka.fbx) |
 | DE_Inca_SunStone · Model | 144 triangles | [DE_Inca_SunStone.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_SunStone.fbx) |
-| DE_Inca_FittedWall · Model | 504 triangles | [DE_Inca_FittedWall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FittedWall.fbx) |
-| DE_Inca_Cordillera · Model | 1360 triangles | [DE_Inca_Cordillera.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Cordillera.fbx) |
-| DE_Inca_AndenesStair · Model | 520 triangles | [DE_Inca_AndenesStair.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AndenesStair.fbx) |
-| DE_Inca_FarmTerrace · Model | 840 triangles | [DE_Inca_FarmTerrace.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FarmTerrace.fbx) |
-| DE_Inca_Quinoa · Model | 900 triangles | [DE_Inca_Quinoa.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Quinoa.fbx) |
+| DE_Inca_FittedWall · Model | 576 triangles | [DE_Inca_FittedWall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FittedWall.fbx) |
+| DE_Inca_Cordillera · Model | 2120 triangles | [DE_Inca_Cordillera.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Cordillera.fbx) |
+| DE_Inca_AndenesStair · Model | 1792 triangles | [DE_Inca_AndenesStair.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AndenesStair.fbx) |
+| DE_Inca_FarmTerrace · Model | 2532 triangles | [DE_Inca_FarmTerrace.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FarmTerrace.fbx) |
+| DE_Inca_Quinoa · Model | 16880 triangles | [DE_Inca_Quinoa.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Quinoa.fbx) |
 | DE_Inca_Quenua · Model | 412 triangles | [DE_Inca_Quenua.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Quenua.fbx) |
-| DE_Inca_TreeFern · Model | 84 triangles | [DE_Inca_TreeFern.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_TreeFern.fbx) |
+| DE_Inca_TreeFern · Model | 504 triangles | [DE_Inca_TreeFern.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_TreeFern.fbx) |
 | DE_Inca_Urubamba · Model | 2240 triangles | [DE_Inca_Urubamba.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Urubamba.fbx) |
-| DE_Inca_Ichu0 · Model | 1372 triangles | [DE_Inca_Ichu0.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu0.fbx) |
+| DE_Inca_Ichu0 · Model | 1652 triangles | [DE_Inca_Ichu0.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu0.fbx) |
 | DE_Inca_Ichu1 · Model | 912 triangles | [DE_Inca_Ichu1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu1.fbx) |
-| DE_Inca_Ichu2 · Model | 2552 triangles | [DE_Inca_Ichu2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu2.fbx) |
+| DE_Inca_Ichu2 · Model | 2812 triangles | [DE_Inca_Ichu2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu2.fbx) |
 | DE_Inca_Ichu3 · Model | 912 triangles | [DE_Inca_Ichu3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu3.fbx) |
-| Inca · Scenery | 186 placements | [DE_Inca_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Inca_Scenery.json) |
+| Inca · Scenery | 148 placements | [DE_Inca_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Inca_Scenery.json) |
 | DE_Inca_Countryside · Master | Generated | [DE_Inca_Countryside.blend](../../art/blender/source/DE_Inca_Countryside.blend) |
 | DE_Inca_Outcrop · Prefab | Rock, 60 triangles | [DE_Inca_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Outcrop.prefab) |
 | DE_Inca_Hearth · Prefab | Smoke, 144 triangles | [DE_Inca_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Hearth.prefab) |
 | DE_Inca_Swallow · Prefab | Flight, 48 triangles | [DE_Inca_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Swallow.prefab) |
-| DE_Inca_Pennant · Prefab | Banner, 22 triangles | [DE_Inca_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Pennant.prefab) |
+| DE_Inca_Pennant · Prefab | 3 cloth joints, 100 triangles | [DE_Inca_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Pennant.prefab) |
 | DE_Inca_Standard · Prefab | Stone, 108 triangles | [DE_Inca_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Standard.prefab) |
-| DE_Inca_AylluHouse · Prefab | Stone, 1972 triangles | [DE_Inca_AylluHouse.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AylluHouse.prefab) |
-| DE_Inca_Kallanka · Prefab | Stone, 1972 triangles | [DE_Inca_Kallanka.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Kallanka.prefab) |
+| DE_Inca_AylluHouse · Prefab | Stone, 5076 triangles | [DE_Inca_AylluHouse.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AylluHouse.prefab) |
+| DE_Inca_Kallanka · Prefab | Stone, 3780 triangles | [DE_Inca_Kallanka.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Kallanka.prefab) |
 | DE_Inca_SunStone · Prefab | Stone, 144 triangles | [DE_Inca_SunStone.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_SunStone.prefab) |
-| DE_Inca_FittedWall · Prefab | Stone, 504 triangles | [DE_Inca_FittedWall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FittedWall.prefab) |
-| DE_Inca_Cordillera · Prefab | Horizon, 1360 triangles | [DE_Inca_Cordillera.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Cordillera.prefab) |
-| DE_Inca_AndenesStair · Prefab | Stone, 520 triangles | [DE_Inca_AndenesStair.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AndenesStair.prefab) |
-| DE_Inca_FarmTerrace · Prefab | Stone, 840 triangles | [DE_Inca_FarmTerrace.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FarmTerrace.prefab) |
-| DE_Inca_Quinoa · Prefab | Grass, 900 triangles | [DE_Inca_Quinoa.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Quinoa.prefab) |
+| DE_Inca_FittedWall · Prefab | Stone, 576 triangles | [DE_Inca_FittedWall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FittedWall.prefab) |
+| DE_Inca_Cordillera · Prefab | Horizon, 2120 triangles | [DE_Inca_Cordillera.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Cordillera.prefab) |
+| DE_Inca_AndenesStair · Prefab | Stone, 1792 triangles | [DE_Inca_AndenesStair.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AndenesStair.prefab) |
+| DE_Inca_FarmTerrace · Prefab | Stone, 2532 triangles | [DE_Inca_FarmTerrace.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FarmTerrace.prefab) |
+| DE_Inca_Quinoa · Prefab | Grass, 16880 triangles | [DE_Inca_Quinoa.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Quinoa.prefab) |
 | DE_Inca_Quenua · Prefab | Leaves, 412 triangles | [DE_Inca_Quenua.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Quenua.prefab) |
-| DE_Inca_TreeFern · Prefab | Leaves, 84 triangles | [DE_Inca_TreeFern.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_TreeFern.prefab) |
+| DE_Inca_TreeFern · Prefab | Leaves, 504 triangles | [DE_Inca_TreeFern.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_TreeFern.prefab) |
 | DE_Inca_Urubamba · Prefab | Water, 2240 triangles | [DE_Inca_Urubamba.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Urubamba.prefab) |
-| DE_Inca_Ichu0 · Prefab | Grass, 1372 triangles | [DE_Inca_Ichu0.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu0.prefab) |
+| DE_Inca_Ichu0 · Prefab | Grass, 1652 triangles | [DE_Inca_Ichu0.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu0.prefab) |
 | DE_Inca_Ichu1 · Prefab | Grass, 912 triangles | [DE_Inca_Ichu1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu1.prefab) |
-| DE_Inca_Ichu2 · Prefab | Grass, 2552 triangles | [DE_Inca_Ichu2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu2.prefab) |
+| DE_Inca_Ichu2 · Prefab | Grass, 2812 triangles | [DE_Inca_Ichu2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu2.prefab) |
 | DE_Inca_Ichu3 · Prefab | Grass, 912 triangles | [DE_Inca_Ichu3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu3.prefab) |
 | Practice · IncaCalibration | (160.00, 4.66, 160.00) / 2520 nav triangles / 141 sites / 1680 paths / 151 direct trails / 1 flags | [IncaCalibration.txt](../../art/evidence/Practice/IncaCalibration.txt) |
-| DE_Inca_Foothills · Model | 560 triangles | [DE_Inca_Foothills.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Foothills.fbx) |
-| DE_Inca_UrubambaFord · Model | 232 triangles | [DE_Inca_UrubambaFord.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_UrubambaFord.fbx) |
+| DE_Inca_Foothills · Model | 7403 triangles | [DE_Inca_Foothills.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Foothills.fbx) |
+| DE_Inca_UrubambaFord · Model | 244 triangles | [DE_Inca_UrubambaFord.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_UrubambaFord.fbx) |
 | DE_Inca_UrubambaBank · Model | 3480 triangles | [DE_Inca_UrubambaBank.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_UrubambaBank.fbx) |
-| DE_Inca_Foothills · Prefab | Horizon, 560 triangles | [DE_Inca_Foothills.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Foothills.prefab) |
-| DE_Inca_UrubambaFord · Prefab | Horizon, 232 triangles | [DE_Inca_UrubambaFord.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_UrubambaFord.prefab) |
+| DE_Inca_Foothills · Prefab | Horizon, 7403 triangles | [DE_Inca_Foothills.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Foothills.prefab) |
+| DE_Inca_UrubambaFord · Prefab | Horizon, 244 triangles | [DE_Inca_UrubambaFord.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_UrubambaFord.prefab) |
 | DE_Inca_UrubambaBank · Prefab | Grass, 3480 triangles | [DE_Inca_UrubambaBank.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_UrubambaBank.prefab) |
 | Practice · Inca | (160.00, 4.66, 160.00) / 2530 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Inca.txt](../../art/evidence/Practice/Inca.txt) |
 | Practice · IncaDetour | (160.00, 4.66, 160.00) / 2542 nav triangles / 139 sites / 1656 paths / 144 direct trails / 0 flags | [IncaDetour.txt](../../art/evidence/Practice/IncaDetour.txt) |
@@ -1439,7 +1600,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Greek_Outcrop · Model | 60 triangles | [DE_Greek_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Outcrop.fbx) |
 | DE_Greek_Hearth · Model | 144 triangles | [DE_Greek_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Hearth.fbx) |
 | DE_Greek_Swallow · Model | 48 triangles | [DE_Greek_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Swallow.fbx) |
-| DE_Greek_Pennant · Model | 22 triangles | [DE_Greek_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Pennant.fbx) |
+| DE_Greek_Pennant · Model | 74 triangles | [DE_Greek_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Pennant.fbx) |
 | DE_Greek_Standard · Model | 108 triangles | [DE_Greek_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Standard.fbx) |
 | DE_Greek_Acropolis · Model | 1056 triangles | [DE_Greek_Acropolis.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Acropolis.fbx) |
 | DE_Greek_WhiteHouse · Model | 1156 triangles | [DE_Greek_WhiteHouse.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_WhiteHouse.fbx) |
@@ -1448,18 +1609,18 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Greek_LaurelTree · Model | 288 triangles | [DE_Greek_LaurelTree.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_LaurelTree.fbx) |
 | DE_Greek_MarbleCliffs · Model | 696 triangles | [DE_Greek_MarbleCliffs.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_MarbleCliffs.fbx) |
 | DE_Greek_CloudBank · Model | 364 triangles | [DE_Greek_CloudBank.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CloudBank.fbx) |
-| DE_Greek_StormMark · Model | 383 triangles | [DE_Greek_StormMark.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_StormMark.fbx) |
+| DE_Greek_StormMark · Model | 4632 triangles | [DE_Greek_StormMark.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_StormMark.fbx) |
 | DE_Greek_Thyme0 · Model | 1460 triangles | [DE_Greek_Thyme0.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme0.fbx) |
 | DE_Greek_Thyme1 · Model | 1460 triangles | [DE_Greek_Thyme1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme1.fbx) |
 | DE_Greek_Thyme2 · Model | 1460 triangles | [DE_Greek_Thyme2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme2.fbx) |
 | DE_Greek_Thyme3 · Model | 1460 triangles | [DE_Greek_Thyme3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme3.fbx) |
-| Greek · Scenery | 183 placements | [DE_Greek_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Greek_Scenery.json) |
+| Greek · Scenery | 184 placements | [DE_Greek_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Greek_Scenery.json) |
 | DE_Greek_Countryside · Master | Generated | [DE_Greek_Countryside.blend](../../art/blender/source/DE_Greek_Countryside.blend) |
 | DE_Greek_Peristyle · Model | 5088 triangles | [DE_Greek_Peristyle.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Peristyle.fbx) |
 | DE_Greek_Outcrop · Prefab | Rock, 60 triangles | [DE_Greek_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Outcrop.prefab) |
 | DE_Greek_Hearth · Prefab | Smoke, 144 triangles | [DE_Greek_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Hearth.prefab) |
 | DE_Greek_Swallow · Prefab | Flight, 48 triangles | [DE_Greek_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Swallow.prefab) |
-| DE_Greek_Pennant · Prefab | Banner, 22 triangles | [DE_Greek_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Pennant.prefab) |
+| DE_Greek_Pennant · Prefab | 3 cloth joints, 74 triangles | [DE_Greek_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Pennant.prefab) |
 | DE_Greek_Standard · Prefab | Stone, 108 triangles | [DE_Greek_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Standard.prefab) |
 | DE_Greek_Peristyle · Prefab | Stone, 5088 triangles | [DE_Greek_Peristyle.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Peristyle.prefab) |
 | DE_Greek_Acropolis · Prefab | Stone, 1056 triangles | [DE_Greek_Acropolis.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Acropolis.prefab) |
@@ -1469,7 +1630,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Greek_LaurelTree · Prefab | Leaves, 288 triangles | [DE_Greek_LaurelTree.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_LaurelTree.prefab) |
 | DE_Greek_MarbleCliffs · Prefab | Horizon, 696 triangles | [DE_Greek_MarbleCliffs.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_MarbleCliffs.prefab) |
 | DE_Greek_CloudBank · Prefab | Cloud, 364 triangles | [DE_Greek_CloudBank.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CloudBank.prefab) |
-| DE_Greek_StormMark · Prefab | Pulse, 383 triangles | [DE_Greek_StormMark.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_StormMark.prefab) |
+| DE_Greek_StormMark · Prefab | Cinder, 4632 triangles | [DE_Greek_StormMark.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_StormMark.prefab) |
 | DE_Greek_Thyme0 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme0.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme0.prefab) |
 | DE_Greek_Thyme1 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme1.prefab) |
 | DE_Greek_Thyme2 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme2.prefab) |
@@ -1479,7 +1640,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Japanese_Outcrop · Model | 60 triangles | [DE_Japanese_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Outcrop.fbx) |
 | DE_Japanese_Hearth · Model | 144 triangles | [DE_Japanese_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Hearth.fbx) |
 | DE_Japanese_Swallow · Model | 48 triangles | [DE_Japanese_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Swallow.fbx) |
-| DE_Japanese_Pennant · Model | 22 triangles | [DE_Japanese_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Pennant.fbx) |
+| DE_Japanese_Pennant · Model | 74 triangles | [DE_Japanese_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Pennant.fbx) |
 | DE_Japanese_Standard · Model | 108 triangles | [DE_Japanese_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Standard.fbx) |
 | DE_Japanese_Tenshu · Model | 12150 triangles | [DE_Japanese_Tenshu.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Tenshu.fbx) |
 | DE_Japanese_Machiya · Model | 2916 triangles | [DE_Japanese_Machiya.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Machiya.fbx) |
@@ -1501,13 +1662,13 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Japanese_Sedge1 · Model | 1440 triangles | [DE_Japanese_Sedge1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge1.fbx) |
 | DE_Japanese_Sedge2 · Model | 1440 triangles | [DE_Japanese_Sedge2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge2.fbx) |
 | DE_Japanese_Sedge3 · Model | 1440 triangles | [DE_Japanese_Sedge3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge3.fbx) |
-| Japanese · Scenery | 223 placements | [DE_Japanese_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Japanese_Scenery.json) |
+| Japanese · Scenery | 224 placements | [DE_Japanese_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Japanese_Scenery.json) |
 | DE_Japanese_Countryside · Master | Generated | [DE_Japanese_Countryside.blend](../../art/blender/source/DE_Japanese_Countryside.blend) |
 | DE_Japanese_Madake · Model | 248 triangles | [DE_Japanese_Madake.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Madake.fbx) |
 | DE_Japanese_Outcrop · Prefab | Rock, 60 triangles | [DE_Japanese_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Outcrop.prefab) |
 | DE_Japanese_Hearth · Prefab | Smoke, 144 triangles | [DE_Japanese_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Hearth.prefab) |
 | DE_Japanese_Swallow · Prefab | Flight, 48 triangles | [DE_Japanese_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Swallow.prefab) |
-| DE_Japanese_Pennant · Prefab | Banner, 22 triangles | [DE_Japanese_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Pennant.prefab) |
+| DE_Japanese_Pennant · Prefab | 3 cloth joints, 74 triangles | [DE_Japanese_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Pennant.prefab) |
 | DE_Japanese_Standard · Prefab | Stone, 108 triangles | [DE_Japanese_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Standard.prefab) |
 | DE_Japanese_Tenshu · Prefab | Stone, 12150 triangles | [DE_Japanese_Tenshu.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Tenshu.prefab) |
 | DE_Japanese_Machiya · Prefab | Stone, 2916 triangles | [DE_Japanese_Machiya.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Machiya.prefab) |
@@ -1535,7 +1696,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Egyptian_Outcrop · Model | 60 triangles | [DE_Egyptian_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Outcrop.fbx) |
 | DE_Egyptian_Hearth · Model | 144 triangles | [DE_Egyptian_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Hearth.fbx) |
 | DE_Egyptian_Swallow · Model | 48 triangles | [DE_Egyptian_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Swallow.fbx) |
-| DE_Egyptian_Pennant · Model | 22 triangles | [DE_Egyptian_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Pennant.fbx) |
+| DE_Egyptian_Pennant · Model | 74 triangles | [DE_Egyptian_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Pennant.fbx) |
 | DE_Egyptian_Standard · Model | 108 triangles | [DE_Egyptian_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Standard.fbx) |
 | DE_Egyptian_PylonCourt · Model | 1960 triangles | [DE_Egyptian_PylonCourt.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_PylonCourt.fbx) |
 | DE_Egyptian_SolarObelisk · Model | 368 triangles | [DE_Egyptian_SolarObelisk.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_SolarObelisk.fbx) |
@@ -1554,17 +1715,17 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Egyptian_OasisGrass1 · Model | 1344 triangles | [DE_Egyptian_OasisGrass1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass1.fbx) |
 | DE_Egyptian_OasisGrass2 · Model | 1344 triangles | [DE_Egyptian_OasisGrass2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass2.fbx) |
 | DE_Egyptian_OasisGrass3 · Model | 1344 triangles | [DE_Egyptian_OasisGrass3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass3.fbx) |
-| Egyptian · Scenery | 149 placements | [DE_Egyptian_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Egyptian_Scenery.json) |
+| Egyptian · Scenery | 150 placements | [DE_Egyptian_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Egyptian_Scenery.json) |
 | DE_Egyptian_Countryside · Master | Generated | [DE_Egyptian_Countryside.blend](../../art/blender/source/DE_Egyptian_Countryside.blend) |
 | DE_Eclipse_Countryside · Texture | 1024 px | [DE_Eclipse_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Countryside.png) |
 | DE_Eclipse_Armillary · Model | 824 triangles | [DE_Eclipse_Armillary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Armillary.fbx) |
 | DE_Eclipse_Meridian · Model | 48 triangles | [DE_Eclipse_Meridian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Meridian.fbx) |
-| Eclipse · Scenery | 5 placements | [DE_Eclipse_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Eclipse_Scenery.json) |
+| Eclipse · Scenery | 6 placements | [DE_Eclipse_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Eclipse_Scenery.json) |
 | DE_Eclipse_Countryside · Master | Generated | [DE_Eclipse_Countryside.blend](../../art/blender/source/DE_Eclipse_Countryside.blend) |
 | DE_Egyptian_Outcrop · Prefab | Rock, 60 triangles | [DE_Egyptian_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Outcrop.prefab) |
 | DE_Egyptian_Hearth · Prefab | Smoke, 144 triangles | [DE_Egyptian_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Hearth.prefab) |
 | DE_Egyptian_Swallow · Prefab | Flight, 48 triangles | [DE_Egyptian_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Swallow.prefab) |
-| DE_Egyptian_Pennant · Prefab | Banner, 22 triangles | [DE_Egyptian_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Pennant.prefab) |
+| DE_Egyptian_Pennant · Prefab | 3 cloth joints, 74 triangles | [DE_Egyptian_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Pennant.prefab) |
 | DE_Egyptian_Standard · Prefab | Stone, 108 triangles | [DE_Egyptian_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Standard.prefab) |
 | DE_Egyptian_PylonCourt · Prefab | Stone, 1960 triangles | [DE_Egyptian_PylonCourt.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_PylonCourt.prefab) |
 | DE_Egyptian_SolarObelisk · Prefab | Stone, 368 triangles | [DE_Egyptian_SolarObelisk.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_SolarObelisk.prefab) |
@@ -1583,7 +1744,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Egyptian_OasisGrass1 · Prefab | Grass, 1344 triangles | [DE_Egyptian_OasisGrass1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass1.prefab) |
 | DE_Egyptian_OasisGrass2 · Prefab | Grass, 1344 triangles | [DE_Egyptian_OasisGrass2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass2.prefab) |
 | DE_Egyptian_OasisGrass3 · Prefab | Grass, 1344 triangles | [DE_Egyptian_OasisGrass3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass3.prefab) |
-| DE_Eclipse_Armillary · Prefab | Pulse, 824 triangles | [DE_Eclipse_Armillary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Armillary.prefab) |
+| DE_Eclipse_Armillary · Prefab | Orrery, 824 triangles | [DE_Eclipse_Armillary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Armillary.prefab) |
 | DE_Eclipse_Meridian · Prefab | Pulse, 48 triangles | [DE_Eclipse_Meridian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Meridian.prefab) |
 | Practice · Dressed | (160.00, 4.66, 160.00) / 8504 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Dressed.txt](../../art/evidence/Practice/Dressed.txt) |
 | Practice · DressingAudit | 762 solids, 1031 passages, 3 narrow pairs for inspection, 3 failures | [DressingAudit.txt](../../art/evidence/Practice/DressingAudit.txt) |
@@ -1591,9 +1752,9 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Eclipse_TempleDeck · Model | 124 triangles | [DE_Eclipse_TempleDeck.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_TempleDeck.fbx) |
 | DE_Eclipse_CentralDeck · Model | 124 triangles | [DE_Eclipse_CentralDeck.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_CentralDeck.fbx) |
 | Practice · Passages | (160.00, 4.66, 160.00) / 8473 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Passages.txt](../../art/evidence/Practice/Passages.txt) |
-| Practice · Traversal | 762 solids, 1067 passages, 0 narrow pairs for inspection, 0 failures | [Traversal.txt](../../art/evidence/Practice/Traversal.txt) |
+| Practice · Traversal | 824 solids, 1090 passages, 0 narrow pairs for inspection, 0 failures | [Traversal.txt](../../art/evidence/Practice/Traversal.txt) |
 | Practice · DressedFinal | (160.00, 4.66, 160.00) / 8475 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [DressedFinal.txt](../../art/evidence/Practice/DressedFinal.txt) |
-| Practice · Exits | 152 trails, 0 dead ends, 0 exitless platforms, 0 broken stairs | [Exits.csv](../../art/evidence/Practice/Exits.csv) |
+| Practice · Exits | 153 trails, 0 dead ends, 0 exitless platforms, 0 broken stairs | [Exits.csv](../../art/evidence/Practice/Exits.csv) |
 | Practice · Terrain and clock | 45 cases, 0 failures | [Rules.txt](../../art/evidence/Practice/Rules.txt) |
 | Harpy · Atlas | 1024 px | [DE_Harpy_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Textures/DE_Harpy_Atlas.png) |
 | Harpy · Model | 1740 triangles | [DE_Harpy_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Models/DE_Harpy_Guardian.fbx) |
@@ -1652,7 +1813,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Puma · Source | Saved | [DE_Puma.blend](../../art/blender/source/DE_Puma.blend) |
 | Puma · Movement | Verified | [Puma.json](../../art/evidence/Practice/Guardians/Puma.json) |
 | Amaru · Atlas | 1024 px | [DE_Amaru_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Textures/DE_Amaru_Atlas.png) |
-| Amaru · Model | 8976 triangles | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
+| Amaru · Model | 12680 triangles | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
 | Amaru · Idle | Baked | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
 | Amaru · Run | Baked | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
 | Amaru · Attack | Baked | [DE_Amaru_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Models/DE_Amaru_Guardian.fbx) |
@@ -1722,26 +1883,26 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Sphinx · Special frame | Captured | [Sphinx_Special.png](../../art/renders/Practice/Guardians/Sphinx_Special.png) |
 | Practice · Guardians | 49 clips played | [Guardians.csv](../../art/evidence/Practice/Guardians.csv) |
 | Practice · Tuning | 16 kits, three camp profiles, climate and progression | [DE_Practice.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) |
-| Practice · Roam11 | 11 of 11 roamed, 16 clears, 86 boss hits, 4 boss kills, 4 contested, 167 PvP hits including 1 on player. 1.99 s CPU | [Roam11.csv](../../art/evidence/Practice/Roam11.csv) |
-| Practice · Roam3 | 3 of 3 roamed, 12 clears, 51 boss hits, 1 boss kills, 2 contested, 32 PvP hits including 1 on player. 0.81 s CPU | [Roam3.csv](../../art/evidence/Practice/Roam3.csv) |
+| Practice · Roam11 | 11 of 11 roamed, 15 clears, 65 boss hits, 3 boss kills, 3 contested, 194 PvP hits including 10 on player. 2.70 s CPU | [Roam11.csv](../../art/evidence/Practice/Roam11.csv) |
+| Practice · Roam3 | 3 of 3 roamed, 7 clears, 47 boss hits, 1 boss kills, 1 contested, 26 PvP hits including 4 on player. 1.40 s CPU | [Roam3.csv](../../art/evidence/Practice/Roam3.csv) |
 | Practice · Combat | 128 actions, 169 checks, 0 failures | [Combat.txt](../../art/evidence/Practice/Combat.txt) |
 | Practice · Star chart | Original 2,048 × 1,024 sky | [DE_Eclipse_Chart.png](../../client/Divine%20Eclipse/Assets/Art/UI/DE_Eclipse_Chart.png) |
 | Practice · Scene | Bound camera, controls, world, weather and roster | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Practice · PracticeOpen | (160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [PracticeOpen.txt](../../art/evidence/Practice/PracticeOpen.txt) |
-| Practice · PracticeClosed | (160.00, 4.66, 160.00) / 8453 nav triangles / 139 sites / 1656 paths / 144 direct trails / 0 flags | [PracticeClosed.txt](../../art/evidence/Practice/PracticeClosed.txt) |
-| Practice · PracticeRestored | (160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [PracticeRestored.txt](../../art/evidence/Practice/PracticeRestored.txt) |
+| Practice · PracticeOpen | (160.00, 7.82, 160.00) / 9289 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [PracticeOpen.txt](../../art/evidence/Practice/PracticeOpen.txt) |
+| Practice · PracticeClosed | (160.00, 7.82, 160.00) / 9317 nav triangles / 141 sites / 1680 paths / 145 direct trails / 0 flags | [PracticeClosed.txt](../../art/evidence/Practice/PracticeClosed.txt) |
+| Practice · PracticeRestored | (160.00, 7.82, 160.00) / 9289 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [PracticeRestored.txt](../../art/evidence/Practice/PracticeRestored.txt) |
 | DE_Japanese_InlandSea · Model | 216 triangles | [DE_Japanese_InlandSea.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_InlandSea.fbx) |
 | DE_Japanese_PineIslands · Model | 2852 triangles | [DE_Japanese_PineIslands.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_PineIslands.fbx) |
 | DE_Japanese_InlandSea · Prefab | Water, 216 triangles | [DE_Japanese_InlandSea.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_InlandSea.prefab) |
 | DE_Japanese_PineIslands · Prefab | Horizon, 2852 triangles | [DE_Japanese_PineIslands.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_PineIslands.prefab) |
 | Practice · Horizon | (160.00, 4.66, 160.00) / 8453 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Horizon.txt](../../art/evidence/Practice/Horizon.txt) |
 | Practice · Plateaus | (160.00, 4.66, 160.00) / 8459 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Plateaus.txt](../../art/evidence/Practice/Plateaus.txt) |
-| Practice · Floor joins | 392 joins, max 0.00121 m separation 10 mm apart, 309 two-way crossings, 0 failures | [Seams.csv](../../art/evidence/Practice/Seams.csv) |
+| Practice · Floor joins | 392 joins, max 0.00123 m separation 10 mm apart, 313 two-way crossings, 0 failures | [Seams.csv](../../art/evidence/Practice/Seams.csv) |
 | Practice · Frontiers | (160.00, 4.66, 160.00) / 8459 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Frontiers.txt](../../art/evidence/Practice/Frontiers.txt) |
 | Practice · Citadel | (160.00, 4.66, 160.00) / 8451 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Citadel.txt](../../art/evidence/Practice/Citadel.txt) |
-| Practice · LandingProbe | 762 solids, 1067 passages, 0 narrow pairs for inspection, 0 failures | [LandingProbe.txt](../../art/evidence/Practice/LandingProbe.txt) |
-| Practice · Sites | 141 measured positions | [Sites.csv](../../art/evidence/Practice/Sites.csv) |
-| Practice · ImportOpen | (160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [ImportOpen.txt](../../art/evidence/Practice/ImportOpen.txt) |
+| Practice · LandingProbe | 824 solids, 1090 passages, 0 narrow pairs for inspection, 0 failures | [LandingProbe.txt](../../art/evidence/Practice/LandingProbe.txt) |
+| Practice · Sites | 143 measured positions | [Sites.csv](../../art/evidence/Practice/Sites.csv) |
+| Practice · ImportOpen | (160.00, 7.82, 160.00) / 9289 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [ImportOpen.txt](../../art/evidence/Practice/ImportOpen.txt) |
 | Practice · Geometry | Measured by region | [RegionGeometry.csv](../../art/evidence/Practice/RegionGeometry.csv) |
 | Practice · TopDown | Mobile profile | [TopDown.png](../../art/renders/Practice/Map/TopDown.png) |
 | Practice · Isometric | Mobile profile | [Isometric.png](../../art/renders/Practice/Map/Isometric.png) |
@@ -1788,12 +1949,12 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Preview · Edge_16m | Captured on Mobile | [Edge_16m.png](../../art/renders/Practice/Events/Edge_16m.png) |
 | Preview · Radius_4m | Captured on Mobile | [Radius_4m.png](../../art/renders/Practice/Events/Radius_4m.png) |
 | Preview · Edge_4m | Captured on Mobile | [Edge_4m.png](../../art/renders/Practice/Events/Edge_4m.png) |
-| Practice · Camera stress | 600 frames | [Populated.csv](../../art/evidence/Practice/Populated.csv) |
+| Practice · Camera stress | 600 frames per profile | [MobileCrowd.csv](../../art/evidence/Presentation/After/MobileCrowd.csv) |
 | Practice · Play Mode | 43 checks | [Session.txt](../../art/evidence/Practice/Session.txt) |
 | Practice · Cast matrix | 128 casts | [PlayCasts.csv](../../art/evidence/Practice/PlayCasts.csv) |
 | Practice · HUD | UI Toolkit fixture passed | [UIStates.json](../../art/evidence/Practice/UIStates.json) |
 | Practice · All routes | 5,016 routes, 1,240,302 steps | [Gameplay.json](../../art/evidence/Practice/Gameplay.json) |
-| Practice · Ambient movement | 28 moving groups | [Ambient.csv](../../art/evidence/Practice/Ambient.csv) |
+| Practice · Ambient movement | 30 moving groups verified | [Ambient.csv](../../art/evidence/Practice/Ambient.csv) |
 | Practice · Rival exploration | Eight trials | [Journeys.csv](../../art/evidence/Practice/Journeys.csv) |
 | Practice · Amaterasu at spawn | Instantiated in clean import | [Amaterasu.png](../../art/renders/Practice/InArena/Amaterasu.png) |
 | Practice · Supay at spawn | Instantiated in clean import | [Supay.png](../../art/renders/Practice/InArena/Supay.png) |
@@ -1849,6 +2010,188 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Movement · JapaneseWater | Paired exposures | [JapaneseWater.png](../../art/renders/Practice/Ambient/JapaneseWater.png) |
 | Movement · EgyptianGrass | Paired exposures | [EgyptianGrass.png](../../art/renders/Practice/Ambient/EgyptianGrass.png) |
 | Movement · JapaneseSmoke | Paired exposures | [JapaneseSmoke.png](../../art/renders/Practice/Ambient/JapaneseSmoke.png) |
-| Practice · Collider alignment | 762 visible meshes, 23642 samples, 17 outside standing band, 70 inside supports, 0 exposed over 20 cm | [SolidAlignment.csv](../../art/evidence/Practice/SolidAlignment.csv) |
+| Practice · Collider alignment | 824 visible meshes, 24441 samples, 16 outside standing band, 1026 inside supports, 0 exposed over 20 cm | [SolidAlignment.csv](../../art/evidence/Practice/SolidAlignment.csv) |
 | Practice · Mac player | Exercised two populations in standalone player | [MacPlayer.json](../../art/evidence/Practice/MacPlayer.json) |
 | Practice · Eclipse retreats | 256 approaches with 16 champions and 0 failures | [RingRetreat.csv](../../art/evidence/Practice/RingRetreat.csv) |
+| DE_Inca_Tambo · Model | 5500 triangles | [DE_Inca_Tambo.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Tambo.fbx) |
+| DE_Inca_Incline · Model | 3064 triangles | [DE_Inca_Incline.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Incline.fbx) |
+| DE_Inca_Tambo · Prefab | Stone, 5500 triangles | [DE_Inca_Tambo.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Tambo.prefab) |
+| DE_Inca_Incline · Prefab | Stone, 3064 triangles | [DE_Inca_Incline.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Incline.prefab) |
+| Practice · Ridge01 | (160.00, 8.79, 160.00) / 8058 nav triangles / 143 sites / 1704 paths / 149 direct trails / 4 flags | [Ridge01.txt](../../art/evidence/Practice/Ridge01.txt) |
+| Practice · Ridge02 | (160.00, 7.82, 160.00) / 8007 nav triangles / 143 sites / 1704 paths / 152 direct trails / 1 flags | [Ridge02.txt](../../art/evidence/Practice/Ridge02.txt) |
+| Practice · Ridge03 | (160.00, 7.82, 160.00) / 8008 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Ridge03.txt](../../art/evidence/Practice/Ridge03.txt) |
+| Practice · Ridge04 | (160.00, 7.82, 160.00) / 8005 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Ridge04.txt](../../art/evidence/Practice/Ridge04.txt) |
+| Zeus · Unity skin | Sampled | [Zeus-skin.json](../../art/evidence/Zeus-skin.json) |
+| Ra · Unity skin | Sampled | [Ra-skin.json](../../art/evidence/Ra-skin.json) |
+| Amaterasu · Unity skin | Sampled | [Amaterasu-skin.json](../../art/evidence/Amaterasu-skin.json) |
+| Inti · Unity skin | Sampled | [Inti-skin.json](../../art/evidence/Inti-skin.json) |
+| Zeus · Support profile | Fitted | [DE_Zeus_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Zeus/Prefabs/DE_Zeus_Champion.prefab) |
+| Poseidon · Support profile | Fitted | [DE_Poseidon_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Poseidon/Prefabs/DE_Poseidon_Champion.prefab) |
+| Ares · Support profile | Fitted | [DE_Ares_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Ares/Prefabs/DE_Ares_Champion.prefab) |
+| Athena · Support profile | Fitted | [DE_Athena_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Greek/Athena/Prefabs/DE_Athena_Champion.prefab) |
+| Ra · Support profile | Fitted | [DE_Ra_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Ra/Prefabs/DE_Ra_Champion.prefab) |
+| Horus · Support profile | Fitted | [DE_Horus_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Horus/Prefabs/DE_Horus_Champion.prefab) |
+| Neith · Support profile | Fitted | [DE_Neith_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Neith/Prefabs/DE_Neith_Champion.prefab) |
+| Anubis · Support profile | Fitted | [DE_Anubis_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Egyptian/Anubis/Prefabs/DE_Anubis_Champion.prefab) |
+| Tsukuyomi · Support profile | Fitted | [DE_Tsukuyomi_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Tsukuyomi/Prefabs/DE_Tsukuyomi_Champion.prefab) |
+| Raijin · Support profile | Fitted | [DE_Raijin_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Raijin/Prefabs/DE_Raijin_Champion.prefab) |
+| Susanoo · Support profile | Fitted | [DE_Susanoo_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Susanoo/Prefabs/DE_Susanoo_Champion.prefab) |
+| Amaterasu · Support profile | Fitted | [DE_Amaterasu_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Japanese/Amaterasu/Prefabs/DE_Amaterasu_Champion.prefab) |
+| Inti · Support profile | Fitted | [DE_Inti_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Inti/Prefabs/DE_Inti_Champion.prefab) |
+| Viracocha · Support profile | Fitted | [DE_Viracocha_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Viracocha/Prefabs/DE_Viracocha_Champion.prefab) |
+| Supay · Support profile | Fitted | [DE_Supay_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Supay/Prefabs/DE_Supay_Champion.prefab) |
+| Pachamama · Support profile | Fitted | [DE_Pachamama_Champion.prefab](../../client/Divine%20Eclipse/Assets/Art/Characters/Inca/Pachamama/Prefabs/DE_Pachamama_Champion.prefab) |
+| Harpy · Support profile | Fitted | [DE_Harpy_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Prefabs/DE_Harpy_Guardian.prefab) |
+| Cyclops · Support profile | Fitted | [DE_Cyclops_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Cyclops/Prefabs/DE_Cyclops_Guardian.prefab) |
+| Kappa · Support profile | Fitted | [DE_Kappa_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Kappa/Prefabs/DE_Kappa_Guardian.prefab) |
+| Oni · Support profile | Fitted | [DE_Oni_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Japanese/Oni/Prefabs/DE_Oni_Guardian.prefab) |
+| Condor · Support profile | Fitted | [DE_Condor_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Condor/Prefabs/DE_Condor_Guardian.prefab) |
+| Puma · Support profile | Fitted | [DE_Puma_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Puma/Prefabs/DE_Puma_Guardian.prefab) |
+| Amaru · Support profile | Fitted | [DE_Amaru_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Inca/Amaru/Prefabs/DE_Amaru_Guardian.prefab) |
+| Scarab · Support profile | Fitted | [DE_Scarab_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Scarab/Prefabs/DE_Scarab_Guardian.prefab) |
+| Sphinx · Support profile | Fitted | [DE_Sphinx_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Prefabs/DE_Sphinx_Guardian.prefab) |
+| Practice · Contact | (160.00, 7.82, 160.00) / 8005 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Contact.txt](../../art/evidence/Practice/Contact.txt) |
+| Practice · Solids | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Solids.txt](../../art/evidence/Practice/Solids.txt) |
+| Practice · Flags | Superseded trial with one flagged trail. Follow-up passed 153 trails | [Ties.txt](../../art/evidence/Practice/Ties.txt) |
+| Practice · Ties | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Ties.txt](../../art/evidence/Practice/Ties.txt) |
+| Arena · DE_Greek_StormShelf | Created | [DE_Greek_StormShelf.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_StormShelf.mat) |
+| Practice · StormShelf | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [StormShelf.txt](../../art/evidence/Practice/StormShelf.txt) |
+| DE_Greek_MeadowWings · Model | 504 triangles | [DE_Greek_MeadowWings.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_MeadowWings.fbx) |
+| DE_Egyptian_RiverWings · Model | 777 triangles | [DE_Egyptian_RiverWings.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_RiverWings.fbx) |
+| DE_Japanese_CherryDrift · Model | 1116 triangles | [DE_Japanese_CherryDrift.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CherryDrift.fbx) |
+| DE_Inca_ForestWings · Model | 588 triangles | [DE_Inca_ForestWings.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_ForestWings.fbx) |
+| DE_Eclipse_VesperWings · Model | 140 triangles | [DE_Eclipse_VesperWings.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_VesperWings.fbx) |
+| DE_Greek_MeadowWings · Prefab | Wings, 504 triangles | [DE_Greek_MeadowWings.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_MeadowWings.prefab) |
+| DE_Japanese_CherryDrift · Prefab | Blossom, 1116 triangles | [DE_Japanese_CherryDrift.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_CherryDrift.prefab) |
+| DE_Inca_ForestWings · Prefab | Wings, 588 triangles | [DE_Inca_ForestWings.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_ForestWings.prefab) |
+| DE_Egyptian_RiverWings · Prefab | Wings, 777 triangles | [DE_Egyptian_RiverWings.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_RiverWings.prefab) |
+| DE_Eclipse_VesperWings · Prefab | Orbit, 140 triangles | [DE_Eclipse_VesperWings.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_VesperWings.prefab) |
+| Practice · Life01 | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Life01.txt](../../art/evidence/Practice/Life01.txt) |
+| Practice · Life02 | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Life02.txt](../../art/evidence/Practice/Life02.txt) |
+| Practice · Canopy | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Canopy.txt](../../art/evidence/Practice/Canopy.txt) |
+| DE_Eclipse_StoneFinish | Linear finish | [DE_Eclipse_StoneFinish.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_StoneFinish.png) |
+| Practice · RidgeFinal | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [RidgeFinal.txt](../../art/evidence/Practice/RidgeFinal.txt) |
+| Presentation · Terrace vision | 192 positions passed | [HighGround.csv](../../art/evidence/Presentation/HighGround.csv) |
+| Presentation · Animation keys | 160 clips inspected | [AnimationKeys.csv](../../art/evidence/Presentation/AnimationKeys.csv) |
+| Presentation · Grounded sweeps | 16940 grounded contacts on 801 of 824 solids, largest plan gap 0.04322 m | [GroundedSweeps.csv](../../art/evidence/Presentation/GroundedSweeps.csv) |
+| Practice · Rounded01 | (160.00, 7.82, 160.00) / 8007 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Rounded01.txt](../../art/evidence/Practice/Rounded01.txt) |
+| Practice · RoundedTrial | (160.00, 7.82, 160.00) / 9294 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [RoundedTrial.txt](../../art/evidence/Practice/RoundedTrial.txt) |
+| Practice · RoundedFinal | (160.00, 7.82, 160.00) / 9291 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [RoundedFinal.txt](../../art/evidence/Practice/RoundedFinal.txt) |
+| Practice · ColumnsAndTrees | (160.00, 7.82, 160.00) / 9289 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [ColumnsAndTrees.txt](../../art/evidence/Practice/ColumnsAndTrees.txt) |
+| Integration · Mac integrity | Both builds and local copy passed | [Signatures.json](../../art/evidence/Presentation/Signatures.json) |
+| Presentation · Props | Renderer and lightmap bindings preserved | [SurfaceFit.json](../../art/evidence/Presentation/SurfaceFit.json) |
+| Presentation · Profiles | Android and iOS use Mobile, Web and Desktop have separate assets | [Presets.csv](../../art/evidence/Presentation/Presets.csv) |
+| Presentation · Arena selection | Reviewed crops and icon updates | [Select.png](../../art/renders/Presentation/After/Select.png) |
+| Presentation · Field check | 18 checks passed | [Field.txt](../../art/evidence/Practice/Field.txt) |
+| Presentation · Against live inputs | 128 practice controls passed | [PlayCasts.csv](../../art/evidence/Practice/PlayCasts.csv) |
+| Generator or verification · andes.py | Source | [andes.py](../../art/blender/scripts/andes.py) |
+| Generator or verification · arena.py | Source | [arena.py](../../art/blender/scripts/arena.py) |
+| Generator or verification · audit.py | Source | [audit.py](../../art/blender/scripts/audit.py) |
+| Generator or verification · catalog.py | Source | [catalog.py](../../art/blender/scripts/catalog.py) |
+| Generator or verification · champions.py | Source | [champions.py](../../art/blender/scripts/champions.py) |
+| Generator or verification · creatures.py | Source | [creatures.py](../../art/blender/scripts/creatures.py) |
+| Generator or verification · faces.py | Source | [faces.py](../../art/blender/scripts/faces.py) |
+| Generator or verification · fittings.py | Source | [fittings.py](../../art/blender/scripts/fittings.py) |
+| Generator or verification · form.py | Source | [form.py](../../art/blender/scripts/form.py) |
+| Generator or verification · generate.py | Source | [generate.py](../../art/blender/scripts/generate.py) |
+| Generator or verification · gestures.py | Source | [gestures.py](../../art/blender/scripts/gestures.py) |
+| Generator or verification · horizons.py | Source | [horizons.py](../../art/blender/scripts/horizons.py) |
+| Generator or verification · icons.py | Source | [icons.py](../../art/blender/scripts/icons.py) |
+| Generator or verification · landscape.py | Source | [landscape.py](../../art/blender/scripts/landscape.py) |
+| Generator or verification · motion.py | Source | [motion.py](../../art/blender/scripts/motion.py) |
+| Generator or verification · practice_verify.py | Source | [practice_verify.py](../../art/blender/scripts/practice_verify.py) |
+| Generator or verification · presentation.py | Source | [presentation.py](../../art/blender/scripts/presentation.py) |
+| Generator or verification · presentation_verify.py | Source | [presentation_verify.py](../../art/blender/scripts/presentation_verify.py) |
+| Generator or verification · roster.py | Source | [roster.py](../../art/blender/scripts/roster.py) |
+| Generator or verification · routes.py | Source | [routes.py](../../art/blender/scripts/routes.py) |
+| Generator or verification · scenery.py | Source | [scenery.py](../../art/blender/scripts/scenery.py) |
+| Generator or verification · signals.py | Source | [signals.py](../../art/blender/scripts/signals.py) |
+| Generator or verification · studio.py | Source | [studio.py](../../art/blender/scripts/studio.py) |
+| Generator or verification · villages.py | Source | [villages.py](../../art/blender/scripts/villages.py) |
+| Practice checks · AmbientReview.cs | Review tool | [AmbientReview.cs](../../client/Divine%20Eclipse/ArenaTools/AmbientReview.cs) |
+| Practice checks · Exits.cs | Review tool | [Exits.cs](../../client/Divine%20Eclipse/ArenaTools/Exits.cs) |
+| Practice checks · Passages.cs | Review tool | [Passages.cs](../../client/Divine%20Eclipse/ArenaTools/Passages.cs) |
+| Practice checks · PopulationReview.cs | Review tool | [PopulationReview.cs](../../client/Divine%20Eclipse/ArenaTools/PopulationReview.cs) |
+| Practice checks · PracticeFlow.cs | Review tool | [PracticeFlow.cs](../../client/Divine%20Eclipse/ArenaTools/PracticeFlow.cs) |
+| Practice checks · PracticeShadows.cs | Review tool | [PracticeShadows.cs](../../client/Divine%20Eclipse/ArenaTools/PracticeShadows.cs) |
+| Practice checks · RidgeReview.cs | Review tool | [RidgeReview.cs](../../client/Divine%20Eclipse/ArenaTools/RidgeReview.cs) |
+| Practice checks · SolidAlignment.cs | Review tool | [SolidAlignment.cs](../../client/Divine%20Eclipse/ArenaTools/SolidAlignment.cs) |
+| Practice checks · StormPlayback.cs | Review tool | [StormPlayback.cs](../../client/Divine%20Eclipse/ArenaTools/StormPlayback.cs) |
+| Art tools · DrapeReview.cs | Imported | [DrapeReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/DrapeReview.cs) |
+| Art tools · GuardianPipeline.cs | Imported | [GuardianPipeline.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/GuardianPipeline.cs) |
+| Art tools · Guardians.json | Imported | [Guardians.json](../../client/Divine%20Eclipse/Assets/Editor/Art/Guardians.json) |
+| Art tools · MotionReview.cs | Imported | [MotionReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/MotionReview.cs) |
+| Art tools · PracticeAssembly.cs | Imported | [PracticeAssembly.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeAssembly.cs) |
+| Art tools · PracticeBindings.cs | Imported | [PracticeBindings.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeBindings.cs) |
+| Art tools · PracticeDressing.cs | Imported | [PracticeDressing.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeDressing.cs) |
+| Art tools · PracticeReview.cs | Imported | [PracticeReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeReview.cs) |
+| Art tools · PresentationQuality.cs | Imported | [PresentationQuality.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PresentationQuality.cs) |
+| Art tools · PresentationReview.cs | Imported | [PresentationReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PresentationReview.cs) |
+| Art tools · SceneryBudget.cs | Imported | [SceneryBudget.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/SceneryBudget.cs) |
+| Art tools · StormReview.cs | Imported | [StormReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/StormReview.cs) |
+| Art tools · SupportImport.cs | Imported | [SupportImport.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/SupportImport.cs) |
+| Art tools · SupportReview.cs | Imported | [SupportReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/SupportReview.cs) |
+| Practice UI · Practice.uss | Checked in Play Mode | [Practice.uss](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Practice.uss) |
+| Visuals · ArenaStrokes.cs | Imported | [ArenaStrokes.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/ArenaStrokes.cs) |
+| Visuals · DivineMotion.cs | Imported | [DivineMotion.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/DivineMotion.cs) |
+| Visuals · OlympusStorm.cs | Imported | [OlympusStorm.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/OlympusStorm.cs) |
+| Visuals · PennantWind.cs | Imported | [PennantWind.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PennantWind.cs) |
+| Visuals · PoseFooting.cs | Imported | [PoseFooting.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PoseFooting.cs) |
+| Visuals · PoseSprings.cs | Imported | [PoseSprings.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PoseSprings.cs) |
+| Visuals · PracticeActor.cs | Imported | [PracticeActor.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeActor.cs) |
+| Visuals · PracticeMarks.cs | Imported | [PracticeMarks.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeMarks.cs) |
+| Visuals · PracticeView.cs | Imported | [PracticeView.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeView.cs) |
+| Visuals · SceneryBounds.cs | Imported | [SceneryBounds.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/SceneryBounds.cs) |
+| Visuals · SceneryVisibility.cs | Imported | [SceneryVisibility.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/SceneryVisibility.cs) |
+| URP · Desktop_RPAsset.asset | Measured on Metal | [Desktop_RPAsset.asset](../../client/Divine%20Eclipse/Assets/Settings/Desktop_RPAsset.asset) |
+| URP · Mobile_RPAsset.asset | Measured on Metal | [Mobile_RPAsset.asset](../../client/Divine%20Eclipse/Assets/Settings/Mobile_RPAsset.asset) |
+| URP · Web_RPAsset.asset | Measured on Metal | [Web_RPAsset.asset](../../client/Divine%20Eclipse/Assets/Settings/Web_RPAsset.asset) |
+| Settings · QualitySettings.asset | Verified platform defaults | [QualitySettings.asset](../../client/Divine%20Eclipse/ProjectSettings/QualitySettings.asset) |
+| Camera · Web · Japanese28 | Captured with active practice simulation | [Japanese28.png](../../art/renders/Presentation/Populated/Web/Japanese28.png) |
+| Camera · Web · Spawn78 | Captured with active practice simulation | [Spawn78.png](../../art/renders/Presentation/Populated/Web/Spawn78.png) |
+| Camera · Web · Greek78 | Captured with active practice simulation | [Greek78.png](../../art/renders/Presentation/Populated/Web/Greek78.png) |
+| Camera · Web · Egyptian28 | Captured with active practice simulation | [Egyptian28.png](../../art/renders/Presentation/Populated/Web/Egyptian28.png) |
+| Camera · Web · Inca28 | Captured with active practice simulation | [Inca28.png](../../art/renders/Presentation/Populated/Web/Inca28.png) |
+| Camera · Web · Egyptian78 | Captured with active practice simulation | [Egyptian78.png](../../art/renders/Presentation/Populated/Web/Egyptian78.png) |
+| Camera · Web · Japanese78 | Captured with active practice simulation | [Japanese78.png](../../art/renders/Presentation/Populated/Web/Japanese78.png) |
+| Camera · Web · Spawn28 | Captured with active practice simulation | [Spawn28.png](../../art/renders/Presentation/Populated/Web/Spawn28.png) |
+| Camera · Web · Greek28 | Captured with active practice simulation | [Greek28.png](../../art/renders/Presentation/Populated/Web/Greek28.png) |
+| Camera · Web · Inca78 | Captured with active practice simulation | [Inca78.png](../../art/renders/Presentation/Populated/Web/Inca78.png) |
+| Camera · Desktop · Japanese28 | Captured with active practice simulation | [Japanese28.png](../../art/renders/Presentation/Populated/Desktop/Japanese28.png) |
+| Camera · Desktop · Spawn78 | Captured with active practice simulation | [Spawn78.png](../../art/renders/Presentation/Populated/Desktop/Spawn78.png) |
+| Camera · Desktop · Greek78 | Captured with active practice simulation | [Greek78.png](../../art/renders/Presentation/Populated/Desktop/Greek78.png) |
+| Camera · Desktop · Egyptian28 | Captured with active practice simulation | [Egyptian28.png](../../art/renders/Presentation/Populated/Desktop/Egyptian28.png) |
+| Camera · Desktop · Inca28 | Captured with active practice simulation | [Inca28.png](../../art/renders/Presentation/Populated/Desktop/Inca28.png) |
+| Camera · Desktop · Egyptian78 | Captured with active practice simulation | [Egyptian78.png](../../art/renders/Presentation/Populated/Desktop/Egyptian78.png) |
+| Camera · Desktop · Japanese78 | Captured with active practice simulation | [Japanese78.png](../../art/renders/Presentation/Populated/Desktop/Japanese78.png) |
+| Camera · Desktop · Spawn28 | Captured with active practice simulation | [Spawn28.png](../../art/renders/Presentation/Populated/Desktop/Spawn28.png) |
+| Camera · Desktop · Greek28 | Captured with active practice simulation | [Greek28.png](../../art/renders/Presentation/Populated/Desktop/Greek28.png) |
+| Camera · Desktop · Inca78 | Captured with active practice simulation | [Inca78.png](../../art/renders/Presentation/Populated/Desktop/Inca78.png) |
+| Camera · Mobile · Japanese28 | Captured with active practice simulation | [Japanese28.png](../../art/renders/Presentation/Populated/Mobile/Japanese28.png) |
+| Camera · Mobile · Spawn78 | Captured with active practice simulation | [Spawn78.png](../../art/renders/Presentation/Populated/Mobile/Spawn78.png) |
+| Camera · Mobile · Greek78 | Captured with active practice simulation | [Greek78.png](../../art/renders/Presentation/Populated/Mobile/Greek78.png) |
+| Camera · Mobile · Egyptian28 | Captured with active practice simulation | [Egyptian28.png](../../art/renders/Presentation/Populated/Mobile/Egyptian28.png) |
+| Camera · Mobile · Inca28 | Captured with active practice simulation | [Inca28.png](../../art/renders/Presentation/Populated/Mobile/Inca28.png) |
+| Camera · Mobile · Egyptian78 | Captured with active practice simulation | [Egyptian78.png](../../art/renders/Presentation/Populated/Mobile/Egyptian78.png) |
+| Camera · Mobile · Japanese78 | Captured with active practice simulation | [Japanese78.png](../../art/renders/Presentation/Populated/Mobile/Japanese78.png) |
+| Camera · Mobile · Spawn28 | Captured with active practice simulation | [Spawn28.png](../../art/renders/Presentation/Populated/Mobile/Spawn28.png) |
+| Camera · Mobile · Greek28 | Captured with active practice simulation | [Greek28.png](../../art/renders/Presentation/Populated/Mobile/Greek28.png) |
+| Camera · Mobile · Inca78 | Captured with active practice simulation | [Inca78.png](../../art/renders/Presentation/Populated/Mobile/Inca78.png) |
+| Samples · Mobile · Fixed views | 176 frames | [Mobile.json](../../art/evidence/Presentation/After/Mobile.json) |
+| Samples · Mobile · Populated views | 600 frames | [MobileCrowd.csv](../../art/evidence/Presentation/After/MobileCrowd.csv) |
+| Samples · Web · Fixed views | 176 frames | [Web.json](../../art/evidence/Presentation/After/Web.json) |
+| Samples · Web · Populated views | 600 frames | [WebCrowd.csv](../../art/evidence/Presentation/After/WebCrowd.csv) |
+| Samples · Desktop · Fixed views | 176 frames | [Desktop.json](../../art/evidence/Presentation/After/Desktop.json) |
+| Samples · Desktop · Populated views | 600 frames | [DesktopCrowd.csv](../../art/evidence/Presentation/After/DesktopCrowd.csv) |
+| Samples · Mobile · Frame Debugger | 10 practice frames | [MobileEvents.csv](../../art/evidence/Presentation/After/MobileEvents.csv) |
+| Samples · Web · Frame Debugger | 10 practice frames | [WebEvents.csv](../../art/evidence/Presentation/After/WebEvents.csv) |
+| Samples · Desktop · Frame Debugger | 10 practice frames | [DesktopEvents.csv](../../art/evidence/Presentation/After/DesktopEvents.csv) |
+| Presentation · Replay audit | 50 SRP batch counts confirmed | [CameraEvents.csv](../../art/evidence/Presentation/CameraEvents.csv) |
+| Integration · Windowed arena | Both populations, storm, high ground, defeat and restart | [MacPlayer.json](../../art/evidence/Practice/MacPlayer.json) |
+| Presentation · Creature trial | Earlier correction, three low shell contacts | [TiltCorrection.csv](../../art/evidence/Presentation/Before/TiltCorrection.csv) |
+| Presentation · Creature Travel | 13 rig and role pairs, 3354 poses, 0 outside 0.5 mm, range -0.0042 to 0.0038 mm | [Travel.csv](../../art/evidence/Presentation/Travel.csv) |
+| Presentation · Creature HalfSteps | 13 rig and role pairs, 3276 poses, 0 outside 0.5 mm, range -0.0043 to 0.0072 mm | [HalfSteps.csv](../../art/evidence/Presentation/HalfSteps.csv) |
+| Presentation · Creature baseline | 398 raised frames on sloped terrain | [Travel.csv](../../art/evidence/Presentation/Before/Travel.csv) |
+| Practice checks · TravelReview.cs | In-engine contact checks | [TravelReview.cs](../../client/Divine%20Eclipse/ArenaTools/TravelReview.cs) |
+| Presentation · Creature support summary | 6,630 poses on flat ground, stairs and incline | [CreatureTravel.json](../../art/evidence/Presentation/CreatureTravel.json) |
+| Integration · Local integrity | Both arm64 players and the local copy passed codesign | [Signatures.json](../../art/evidence/Presentation/Signatures.json) |

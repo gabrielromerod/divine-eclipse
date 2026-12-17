@@ -25,20 +25,69 @@ namespace DivineEclipse.Art
         static readonly string[] Places={"Spawn","Greek","Japanese","Inca","Egyptian"};
         static readonly string[] Counters={"Triangles Count","Draw Calls Count","SetPass Calls Count",
             "SRP Batcher Draw Calls Count","SRPBatcher.Flush","Static Batches Count",
-            "Dynamic Batches Count","Instanced Batches Count"};
+            "Dynamic Batches Count","Instanced Batches Count","Shadow Casters Count"};
         static readonly List<string> history=new List<string>{
-            "tier,pipeline,location,sample,seconds,activeModels,starts,damageEvents,triangles,draws,setPass,srpDraws,srpFlushes,staticBatches,dynamicBatches,instancedBatches"};
+            "tier,pipeline,location,sample,seconds,activeModels,starts,damageEvents,triangles,draws,setPass,srpDraws,srpFlushes,staticBatches,dynamicBatches,instancedBatches,shadowCasters"};
         static readonly List<ProfilerRecorder> probes=new List<ProfilerRecorder>();
         static int index=-1,frame,lastFrame=-1,casts,hits,settle;
         static PracticeView view;
         static RenderTexture target;
         static double end;
 
+        // Never run the debugger during a timed sample set. This optional, isolated
+        // pass replays the same encounters and inspects the camera events directly.
+        static int captureAt,captureUpdates,pauseFrames;
+        static readonly Type DebuggerType=typeof(Editor).Assembly.GetType(
+            "UnityEditorInternal.FrameDebuggerInternal.FrameDebuggerUtility");
+        const System.Reflection.BindingFlags Access=System.Reflection.BindingFlags.Public |
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
+        static readonly List<string> batches=new List<string>{
+            "pipeline,location,sample,seconds,actors,starts,damageEvents,profilerSRP,debuggerSRP,profilerDynamic,debuggerDynamic,staticBatches,instanced,hybrid,otherEvents"};
+
+        static void Debugger(bool enable)
+        {
+            if(!Application.isBatchMode || DebuggerType==null)throw new InvalidOperationException("Use a 6.7 batch Editor");
+            DebuggerType.GetMethod("SetEnabled",Access).Invoke(null,new object[]{enable,UnityEditorInternal.ProfilerDriver.connectedProfiler});
+            captureUpdates=enable?1:0;
+            if(!enable)return;
+            DebuggerType.GetMethod("EnterCapturingScope",Access).Invoke(null,null);
+            try{view.lens.Render();}
+            finally{DebuggerType.GetMethod("LeaveCapturingScope",Access).Invoke(null,null);}
+        }
+        static void ReadBatches()
+        {
+            var events=(Array)DebuggerType.GetMethod("GetFrameEvents",Access).Invoke(null,null);
+            if(events==null || events.Length==0)
+            {
+                if(++captureUpdates>120)throw new TimeoutException("Frame Debugger readback "+Places[index]);
+                if(captureUpdates==8)Debug.Log("Capture status: paused="+EditorApplication.isPaused+
+                    " local="+DebuggerType.GetProperty("locallySupported",Access).GetValue(null));
+                if(captureUpdates==10 || captureUpdates==30)view.lens.Render();
+                EditorApplication.QueuePlayerLoopUpdate();
+                return;
+            }
+            var field=events.GetType().GetElementType().GetField("m_Type",
+                System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic);
+            var counts=events.Cast<object>().GroupBy(e=>field.GetValue(e).ToString()).ToDictionary(g=>g.Key,g=>g.Count());
+            int Count(string key)=>counts.TryGetValue(key,out int n)?n:0;
+            var previous=history.Last().Split(',');
+            string list=string.Join(" ",counts.OrderBy(c=>c.Key).Select(c=>c.Key+"="+c.Value));
+            string line=string.Join(",",previous.Skip(1).Take(7))+
+                $",{previous[12]},{Count("SRPBatch")},{previous[14]},{Count("DynamicBatch")},{Count("StaticBatch")},"+
+                $"{Count("InstancedMesh")},{Count("HybridBatch")},{list}";
+            Debug.Log("PRACTICE_EVENTS "+line);
+            if(Count("SRPBatch")<=0)throw new InvalidOperationException("No SRP groups in camera");
+            batches.Add(line);
+            Debugger(false);
+            if(EditorApplication.isPaused)EditorApplication.isPaused=false;
+            Advance();
+        }
+
         public static void Measure()
         {
             if(!Application.isBatchMode || Application.isPlaying)throw new InvalidOperationException("Isolated batch Editor only");
             EditorSceneManager.OpenScene(ArtPipeline.ArenaPath);
-            QualitySettings.SetQualityLevel(Array.IndexOf(QualitySettings.names,"Mobile"),true);
+            FrameReview.SelectProfile();
             SessionState.SetBool(Key,true);
             Monitor();
             EditorApplication.EnterPlaymode();
@@ -55,14 +104,12 @@ namespace DivineEclipse.Art
         {
             // The Editor restores the play configuration on entry. Select the tier
             // there too and verify it again only after the first warmup renders.
-            int mobile=Array.IndexOf(QualitySettings.names,"Mobile");
-            if(mobile>=0)QualitySettings.SetQualityLevel(mobile,true);
-            // Standalone excludes the Mobile tier. Set only the pipeline for this
-            // disposable Play Mode run, keeping the actual desktop tier in the CSV.
-            if(GraphicsSettings.currentRenderPipeline.name!="Mobile_RPAsset")
-                QualitySettings.renderPipeline=AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>("Assets/Settings/Mobile_RPAsset.asset");
+            FrameReview.SelectProfile();
             Debug.Log("PRACTICE_PROFILE tier "+QualitySettings.names[QualitySettings.GetQualityLevel()]+
                 " pipeline "+GraphicsSettings.currentRenderPipeline.name);
+            string frameKey=Environment.GetEnvironmentVariable("DE_BATCH_PROBE");
+            if(!string.IsNullOrEmpty(frameKey) && (!int.TryParse(frameKey,out captureAt) || captureAt<1 || captureAt>Frames))
+                throw new InvalidOperationException("Choose a frame in the measurement window");
             Time.captureDeltaTime=1f/60f;
             target=new RenderTexture(Width,Height,24,RenderTextureFormat.ARGB32);
             view.lens.targetTexture=target;
@@ -78,7 +125,8 @@ namespace DivineEclipse.Art
         {
             if(++index==Places.Length)
             {
-                File.WriteAllLines(ArtPipeline.Output(ArtPipeline.ProofFolder+"Populated.csv"),history);
+                string file=captureAt>0?"CameraBatches"+captureAt+".csv":"Populated.csv";
+                File.WriteAllLines(ArtPipeline.Output(ArtPipeline.ProofFolder+file),captureAt>0?batches:history);
                 Exit(true);return;
             }
             frame=casts=hits=0;
@@ -108,6 +156,12 @@ namespace DivineEclipse.Art
             try
             {
                 if(EditorApplication.timeSinceStartup>end)throw new TimeoutException("Population sample timed out");
+                if(pauseFrames>0)
+                {
+                    if(--pauseFrames==0)Debugger(true);
+                    return;
+                }
+                if(captureUpdates>0){ReadBatches();return;}
                 if(!EditorApplication.isPlaying || !Application.isPlaying || lastFrame==Time.frameCount)return;
                 lastFrame=Time.frameCount;
                 if(++settle<8)return;
@@ -120,7 +174,7 @@ namespace DivineEclipse.Art
                 if(!view.Running || view.Session.Finished)throw new Exception("Session ended early");
                 if(++frame<=Preroll)return;
                 int sample=frame-Preroll;
-                if(GraphicsSettings.currentRenderPipeline.name!="Mobile_RPAsset")
+                if(GraphicsSettings.currentRenderPipeline.name!=FrameReview.PipelineName)
                     throw new Exception("Incorrect profile "+GraphicsSettings.currentRenderPipeline.name);
                 long Counter(int k)=>probes[k].LastValue;
                 long Count(int k)=>probes[k].Count==0?0:probes[k].GetSample(probes[k].Count-1).Count;
@@ -128,7 +182,16 @@ namespace DivineEclipse.Art
                 int active=view.GetComponentsInChildren<Animator>().Length;
                 history.Add($"{QualitySettings.names[QualitySettings.GetQualityLevel()]},{GraphicsSettings.currentRenderPipeline.name},"+
                     $"{Places[index]},{sample},{view.Session.Clock.Now:F3},{active},{casts},{hits},"+
-                    $"{Counter(0)},{Counter(1)},{Counter(2)},{Counter(3)},{Count(4)},{Counter(5)},{Counter(6)},{Counter(7)}");
+                    $"{Counter(0)},{Counter(1)},{Counter(2)},{Counter(3)},{Count(4)},{Counter(5)},{Counter(6)},{Counter(7)},{Counter(8)}");
+                if(captureAt>0)
+                {
+                    if(sample==captureAt)
+                    {
+                        EditorApplication.isPaused=true;
+                        pauseFrames=3;
+                    }
+                    return;
+                }
                 if(sample==28 || sample==78)
                 {
                     var old=RenderTexture.active;
@@ -152,6 +215,7 @@ namespace DivineEclipse.Art
         }
         static void Exit(bool success)
         {
+            if(captureUpdates>0)Debugger(false);
             SessionState.EraseBool(Key);
             EditorApplication.update-=Tick;
             foreach(var probe in probes)probe.Dispose();

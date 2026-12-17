@@ -8,7 +8,7 @@ from form import *
 COLORS=[
     ('606f59','a3b877','c7ae8a','d8ccbb','a19687','e3c38e'),
     ('34524c','748f56','986a59','b48b6b','685458','c1684c'),
-    ('325952','8b9e53','967053','968b76','57554f','e8ae56'),
+    ('224641','96ad56','9c6644','b4a790','4e5145','cc9946'),
     ('c48450','f9d18a','ffda8e','e9b875','b57952','8d5e42'),
     ('282844','52577e','595877','69638b','373453','dbab64')]
 def field(rng,h,w,k):
@@ -42,7 +42,7 @@ def ground(i,graph,fn):
     if i==1:
         grass=tint(grass,rgb('fdbbb4'),(grit+grain*.4-2.15)*1.83)
     if i==2:
-        courses=(z+2)%10
+        courses=(z+.9*np.sin(x*.31))%11
         grass=tint(grass,rgb('abb654'),((abs(x)<23)&(z>28)&(z<54))*(.14+.14*np.sin(courses*2.2)))
     if i!=4:
         # Both sides of a diagonal share the same silt and gravel at the join.
@@ -77,10 +77,30 @@ def ground(i,graph,fn):
         a=x+.033*mid+.023*detail;b=z+.025*mid-.026*detail
         if i==1:a,b=(a+b)*.71,(b-a)*.71
         nx=[1.89,.85,1.12,2,1.45][i];nz=[1.11,1.48,.60,2,1.45][i]
+        if i==2:
+            # Offset dry joints and rough, uneven stone flags. Avoid a brick grid.
+            a=a+.123*np.sin(1.44*z+np.sin(x*2.7))+.038*grain
+            b=b+.105*np.sin(x*1.91+np.cos(z*1.13))+.03*detail
         col=a/nx+.5*(np.floor(b/nz)%2)
         row=b/nz
         delta=np.minimum((.5-abs(col%1-.5))*nx,(.5-abs(row%1-.5))*nz)
         stones=rng.uniform(-.13,.11,(512,512))[np.floor(row).astype(int)%512,np.floor(col).astype(int)%512]
+        if i==2:
+            # Use the two nearest displaced sites for the abutting polygon edges.
+            # The chipped surface varies per slab. Edge relief stays legible at 2K.
+            u0=a/nx; v0=b/nz
+            cx=np.floor(u0).astype(int);cy=np.floor(v0).astype(int)
+            scatter=rng.uniform(-.325,.325,(3,256,256)).astype('f')
+            first=np.full_like(u0,8); second=first.copy()
+            for dx in (-1,0,1):
+                for dy in (-1,0,1):
+                    ix,iy=cx+dx,cy+dy
+                    sx,sy,tintSeed=scatter[:,ix%256,iy%256]
+                    dd=(u0-ix-.5-sx)**2+(v0-iy-.5-sy)**2
+                    second=np.minimum(second,np.maximum(dd,first))
+                    stones=np.where(dd<first,tintSeed*.36,stones)
+                    first=np.minimum(first,dd)
+            delta=.422*(np.sqrt(second)-np.sqrt(first))
         road=stone*(.98+stones+.056*grain+.049*mid)[...,None]
         road=tint(road,mortar,((.062-delta)*18))
         road*=1+(.108*np.exp(-((delta-.09)/.044)**2))[...,None]
@@ -95,12 +115,15 @@ def ground(i,graph,fn):
         if site['region']!=i:continue
         a,b=graph.xy(i,n)
         k=site['kind']
-        if k not in ('Minor','Buff','Boss','Lightning','Cover','Sanctuary','Altar','Pass'):continue
+        if k not in ('Minor','Buff','Boss','Cover','Sanctuary','Altar','Pass'):continue
         r=site['radius']; d=np.hypot(x-a,z-b)
+        if i==2 and k in ('Boss','Buff','Minor','Pass','Altar','Sanctuary'):
+            # Simple earth courts without decorative rings or ground glyphs.
+            court=tint(soil,stone,.45+brush*.31+grain*.14)
+            out=tint(out,court,(r+.44-d+.22*grain)*.97)
+            continue
         if k=='Cover':
             out=tint(out,rgb('337465') if i==1 else rgb('789645'),(r+.21-d+mid*.15)*1.1)
-        elif k=='Lightning':
-            out=tint(out,rgb('475569'),(r+.24-d)*.65)
         else:
             out=tint(out,mortar,(r+.31-d)*.62)
             floor=tint(soil,stone,.55+brush*.39)
@@ -126,6 +149,10 @@ def ground(i,graph,fn):
                 elif k=='Buff':
                     floor=tint(floor,trim,(abs(d-r*.445+np.cos(6*angle)*.34)<.136)*.84)
             out=tint(out,floor,(r-.07-d)*5)
+    if i==2:
+        for a,b,rx,rz in [(-10,69,6.5,4.8),(-25,59,5.5,4.7),(-2,64,6,6)]:
+            court=np.maximum(abs(x-a)/rx,abs(z-b)/rz)
+            out=tint(out,road,(1.07-court+.05*grain)*9)
     if i==0:
         # A marble court around the acropolis, laid flush with the walkable hilltop.
         court=np.maximum(abs(x+1),abs(z-71.26))

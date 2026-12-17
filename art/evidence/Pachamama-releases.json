@@ -1,6 +1,7 @@
 {
     "champion": "Pachamama",
     "playMode": true,
+    "consoleErrors": 0,
     "items": [
         {
             "move": "BasicAttack",

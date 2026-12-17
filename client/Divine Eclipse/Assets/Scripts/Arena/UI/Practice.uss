@@ -70,7 +70,13 @@
 #practice .card:hover .face { scale: 1.06 1.06; }
 #practice .card:hover .card-name { color: var(--accent); }
 #practice .card.selected { border-width: 3px; border-color: var(--accent); }
-#practice .face { transition-property: scale; transition-duration: 0.13s; width: 140px; height: 140px; position: absolute; top: -12px; }
+#practice .face { transition-property: scale; transition-duration: 0.13s; width: 140px; height: 140px; position: absolute; top: -22px; }
+/* The name occupies the lower 28 px. Raise the eyeline on tall headpieces
+   while retaining the full, square portrait in the detail panel. */
+#practice #pick-Raijin .face, #practice #pick-Viracocha .face { top: -37px; }
+#practice #pick-Horus .face, #practice #pick-Neith .face, #practice #pick-Anubis .face,
+#practice #pick-Ra .face, #practice #pick-Pachamama .face, #practice #pick-Tsukuyomi .face,
+#practice #pick-Susanoo .face { top: -32px; }
 #practice .card-name { width: 144px; height: 28px; -unity-text-align: middle-center; font-size: 17px; background-color: rgba(10,15,31,0.97); }
 #practice .card.selected .card-name, #practice .card.selected:hover .card-name { background-color: var(--accent); color: var(--ink); -unity-font-style: bold; }
 #details { width: 534px; height: 507px; justify-content: space-between; }
@@ -80,7 +86,7 @@
 #practice #champion { font-size: 46px; margin-bottom: 8px; }
 #practice .realm-0 { color: #aee0ff; }
 #practice .realm-1 { color: #ffa9ad; }
-#practice .realm-2 { color: #e5b8ff; }
+#practice .realm-2 { color: #ffdb81; }
 #practice .realm-3 { color: #84f4e5; }
 #practice .stats { color: var(--muted); height: 24px; }
 #kit { height: 252px; justify-content: space-between; }

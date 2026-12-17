@@ -38,7 +38,8 @@ namespace DivineEclipse.Art
                 Require(BakedCollision(importer,entry.convex,false),entry.path+" pre-bake");
                 rows.Add($"{entry.path},{entry.convex},{entry.count},True");
             }
-            Require(meshes.Count(m=>m.convex)==4,"regional convex outcrop bakes");
+            Require(meshes.Count(m=>m.convex && m.path.EndsWith("_Outcrop.fbx"))==4 &&
+                    meshes.Any(m=>m.convex && m.path.EndsWith("_SunStone.fbx")),"outcrop and sun stone convex bakes");
             File.WriteAllLines(Output(ProofFolder+"MeshBakes.csv"),rows);
             return $"{meshes.Length} meshes, {meshes.Sum(m=>m.count)} colliders, {changes} changed";
         }
@@ -50,6 +51,7 @@ namespace DivineEclipse.Art
             Require(view.enabled && view.lens==Camera.main && view.hud && view.world && view.templeRoof &&
                 view.boundary && view.weather.Length==4 && view.weather.All(f=>f) &&
                 view.objectives.Length==5 && view.objectives.All(c=>c),"saved practice controls and displays");
+            Require(InScene<AudioListener>(scene).Count(a=>a.isActiveAndEnabled)==1 && view.lens.GetComponent<AudioListener>(),"one arena listener");
             var book=view.hud.catalog;
             Require(book && book.arc && book.silhouette && book.settings && book.champions.Length==16 &&
                 book.creatures.Length==9 && book.champions.All(h=>h.portrait && h.prefab && h.icons.Length==4 &&
@@ -108,11 +110,12 @@ namespace DivineEclipse.Art
             var cost=new List<string>{"region,activeRenderers,activeTriangles,totalTriangles,colliders"};
             foreach(Transform root in world.transform)
             {
-                var geometry=root.GetComponentsInChildren<MeshFilter>(true);
-                var active=geometry.Where(m=>m.gameObject.activeInHierarchy && m.GetComponent<Renderer>().enabled).ToArray();
-                int Count(MeshFilter filter)
+                var geometry=root.GetComponentsInChildren<Renderer>(true)
+                    .Where(r=>r is SkinnedMeshRenderer || r is MeshRenderer && r.GetComponent<MeshFilter>()).ToArray();
+                var active=geometry.Where(m=>m.gameObject.activeInHierarchy && m.enabled).ToArray();
+                int Count(Renderer r)
                 {
-                    var mesh=filter.sharedMesh;
+                    var mesh=r is SkinnedMeshRenderer skin?skin.sharedMesh:r.GetComponent<MeshFilter>().sharedMesh;
                     return Enumerable.Range(0,mesh.subMeshCount).Sum(i=>(int)mesh.GetIndexCount(i)/3);
                 }
                 string region=root.name.Split(' ').Last();

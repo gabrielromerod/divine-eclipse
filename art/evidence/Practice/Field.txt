@@ -1,9 +1,9 @@
 pass | Local champion is the only subject of the occlusion pass
 pass | Roof is present from outside
-pass | Open ground, 0 changed pixels at 1280 × 720
+pass | Open ground, 13 changed pixels at 1280 × 720
 pass | Local champion is the only subject of the occlusion pass
 pass | Roof reveals the peristyle
-pass | Under roof, 1714 changed pixels at 1280 × 720
+pass | Under roof, 1776 changed pixels at 1280 × 720
 pass | 3 of 3 clustered labels visible, 5 total, 0 overlaps
 pass | 0 intersections with HUD controls
 pass | Selecting a different champion restores the roof
@@ -11,7 +11,7 @@ pass | Cyclops special in progress with target area at 15.35, 56.23
 pass | Cyclops single impact, 128.00 HP lost
 pass | Oni special in progress with target area at 61.35, 9.23
 pass | Oni single impact, 128.00 HP lost
-pass | Amaru special in progress with target area at -20.65, -62.77
+pass | Amaru special in progress with target area at -20.65, -65.77
 pass | Amaru single impact, 128.00 HP lost
 pass | Sphinx special in progress with target area at -64.65, -15.77
 pass | Sphinx single impact, 128.00 HP lost

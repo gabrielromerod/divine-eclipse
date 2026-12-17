@@ -11,9 +11,7 @@ GameObject:
   - component: {fileID: 3055354509201951906}
   - component: {fileID: 4432994559670008220}
   - component: {fileID: 4053664659062649585}
-  - component: {fileID: 3252304233258639126}
-  - component: {fileID: 5188339972017139772}
-  - component: {fileID: 1700853999138587065}
+  - component: {fileID: 3362094224458593975}
   - component: {fileID: 3189999029710092755}
   m_Layer: 0
   m_Name: DE_Inca_SunStone
@@ -94,8 +92,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &3252304233258639126
-BoxCollider:
+--- !u!64 &3362094224458593975
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -112,51 +110,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 3.4, y: 3.67, z: 2.78}
-  m_Center: {x: 0, y: -0.72, z: 0}
---- !u!65 &5188339972017139772
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5260329863539957225}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.03, y: 0.87, z: 1.76}
-  m_Center: {x: -0.25, y: 1.56, z: 0}
---- !u!65 &1700853999138587065
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5260329863539957225}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.88, y: 1.62, z: 0.81}
-  m_Center: {x: -0.48, y: 2.73, z: 0.16}
+  serializedVersion: 5
+  m_Convex: 1
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -6933605266943774801, guid: 925b70b54e4b24ef0895373a8e3da712, type: 3}
 --- !u!114 &3189999029710092755
 MonoBehaviour:
   m_ObjectHideFlags: 0

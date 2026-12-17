@@ -397,7 +397,7 @@
       "id": "DE_Greek_Lightning",
       "realm": "Greek",
       "kind": "Lightning",
-      "triangles": 212,
+      "triangles": 1874,
       "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
@@ -1149,18 +1149,18 @@
       "id": "DE_Inca_Wall",
       "realm": "Inca",
       "kind": "Wall",
-      "triangles": 336,
+      "triangles": 522,
       "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
       "boxes": [
         {
           "x": 0,
-          "y": 0.845,
+          "y": 0.785,
           "z": 0,
           "w": 10,
-          "h": 1.69,
-          "d": 1
+          "h": 1.57,
+          "d": 0.97
         }
       ]
     },
@@ -1168,7 +1168,7 @@
       "id": "DE_Inca_Gate",
       "realm": "Inca",
       "kind": "Gate",
-      "triangles": 560,
+      "triangles": 1044,
       "materials": 1,
       "textureSize": 1024,
       "role": "Detail",
@@ -1203,7 +1203,7 @@
       "id": "DE_Inca_Altar",
       "realm": "Inca",
       "kind": "Altar",
-      "triangles": 930,
+      "triangles": 718,
       "materials": 1,
       "textureSize": 1024,
       "role": "Low",
@@ -1230,7 +1230,7 @@
       "id": "DE_Inca_Sanctuary",
       "realm": "Inca",
       "kind": "Sanctuary",
-      "triangles": 3172,
+      "triangles": 3846,
       "materials": 1,
       "textureSize": 1024,
       "role": "Low",

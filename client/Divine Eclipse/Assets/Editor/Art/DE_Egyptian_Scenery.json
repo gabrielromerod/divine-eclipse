@@ -22,7 +22,7 @@
       "id": "DE_Egyptian_Pennant",
       "style": "Banner",
       "boxes": [],
-      "triangles": 22
+      "triangles": 74
     },
     {
       "id": "DE_Egyptian_Standard",
@@ -192,6 +192,12 @@
       "style": "Grass",
       "boxes": [],
       "triangles": 1344
+    },
+    {
+      "id": "DE_Egyptian_RiverWings",
+      "style": "Wings",
+      "boxes": [],
+      "triangles": 777
     }
   ],
   "spots": [
@@ -1381,6 +1387,14 @@
     },
     {
       "id": "DE_Egyptian_OasisGrass3",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 270,
+      "size": 1
+    },
+    {
+      "id": "DE_Egyptian_RiverWings",
       "x": 0,
       "y": 0.0,
       "z": 0,

@@ -25,8 +25,6 @@ namespace DivineEclipse.Art
             surface.agentTypeID=0;
             surface.collectObjects=CollectObjects.Children;
             surface.useGeometry=NavMeshCollectGeometry.PhysicsColliders;
-            surface.overrideVoxelSize=true;
-            surface.voxelSize=.095f;
             surface.overrideTileSize=true;
             surface.tileSize=256;
             var modules=Modules().ToDictionary(m=>m.id);
@@ -54,6 +52,14 @@ namespace DivineEclipse.Art
                 if(m.role=="Relic" || m.role=="Pickup")
                     t.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild=true;
             }
+            RebuildNavigation(surface);
+        }
+
+        static void RebuildNavigation(NavMeshSurface surface)
+        {
+            // Resolve the diagonal routes between neighboring column bases.
+            surface.overrideVoxelSize=true;
+            surface.voxelSize=.0625f;
             Physics.SyncTransforms();
             Folder(EnvironmentRoot+"/Navigation");
             surface.BuildNavMesh();
