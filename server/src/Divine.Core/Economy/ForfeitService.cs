@@ -18,7 +18,6 @@ namespace Divine.Core
             if (_state.Abandoned.Contains(player)) return;
 
             List<string> recipients = _state.Eligible(except: player);
-            if (recipients.Count == 0) throw new InvalidOperationException("NO_ELIGIBLE_RECIPIENTS");
 
             long armor = _state.Ledger.Balance(Accounts.Armor(player));
             long returned = Math.Min(armor, _state.Stake[player]);
@@ -31,7 +30,7 @@ namespace Divine.Core
             Add(entries, Accounts.Earnings(player), Accounts.Forfeit, earnings);
             ShareEqually(entries, excess + earnings, recipients);
 
-            if (entries.Count == 0 || _state.Post($"forfeit:{player}", "forfeit", entries))
+            if (_state.Post($"forfeit:{player}", "forfeit", entries))
             {
                 _state.Abandoned.Add(player);
                 _state.Pieces[player] = new long[3];
@@ -40,7 +39,7 @@ namespace Divine.Core
 
         private static void ShareEqually(List<LedgerEntry> entries, long pool, List<string> recipients)
         {
-            if (pool == 0) return;
+            if (pool == 0 || recipients.Count == 0) return;
             long[] shares = LargestRemainder.SplitEqually(pool, recipients.Count);
             for (int i = 0; i < recipients.Count; i++)
                 Add(entries, Accounts.Forfeit, Accounts.Earnings(recipients[i]), shares[i]);

@@ -112,6 +112,8 @@ namespace Divine.Tests
 
             fight.Game.Units[0].position = fight.World.Map.Altars[0].Point;
             long before = rig.Match.Economy.Balance(Accounts.Earnings("zeus"));
+            for (int second = 0; second < 14; second++) fight.World.Step();
+            Assert.Equal(before, rig.Match.Economy.Balance(Accounts.Earnings("zeus")));
             fight.World.Step();
             Assert.Equal(before + ContractRules.AltarTick, rig.Match.Economy.Balance(Accounts.Earnings("zeus")));
 

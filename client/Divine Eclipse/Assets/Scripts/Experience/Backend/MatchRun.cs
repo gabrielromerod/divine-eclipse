@@ -124,8 +124,7 @@ namespace DivineEclipse.Experience
             Fight.AdvanceTick();
             if(ExitPlace==0&&!Journal.abandoned&&!Fight.Game.Player.Alive)
                 ExitPlace=Game.Alive.Count+1;
-            // The real host needs an operator for multiple survivors. Settle after
-            // MatchCombat's ordering, using the same idempotent completion service.
+            // Resolve the same server standings after the last authoritative fight step.
             if(Game.State==MatchState.Ending)
             {
                 director.Complete(Entry);

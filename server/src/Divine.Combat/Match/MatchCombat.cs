@@ -24,7 +24,7 @@ namespace Divine.Combat
         private readonly Dictionary<int, (int by, double at)> _lastDamager = new Dictionary<int, (int, double)>();
         private readonly double[] _dealt;
         private readonly WorldRules _world;
-        private long _steps, _worldSecond;
+        private long _steps;
 
         public PracticeSession Game { get; }
         public IReadOnlyList<string> Wallets => _wallets;
@@ -42,6 +42,8 @@ namespace Divine.Combat
             _shield = new ArmorShield(match, wallets);
             Game.Filter = _shield;
             _dealt = new double[wallets.Count];
+            _kills = new int[wallets.Count];
+            Game.Clock.AllowOvertime(MatchTiming.SuddenDeathSeconds);
             Game.OnNotice += Receive;
             _world = new WorldRules(new WorldMap(data.Map), match, Game, wallets, Announce);
         }
@@ -52,21 +54,35 @@ namespace Divine.Combat
 
         public long[] ArmorLeft(string wallet) => _shield.Remaining(wallet);
 
-        /// <summary>Catches the arena up with real time, then with the match clock.</summary>
+        /// <summary>Bound work per call without discarding outstanding simulation steps.</summary>
         public void Update()
         {
-            if (_match.State == MatchState.Settled || _match.State == MatchState.Cancelled) return;
-            if (_match.Elapsed >= MatchTiming.PreparationSeconds && !Game.Clock.Combat) Game.Skip();
+            if (!Running()) return;
             long owed = (long)(_wall.Elapsed.TotalSeconds * StepsPerSecond) - _steps;
-            for (long i = 0; i < Math.Min(owed, MaxStepsPerUpdate); i++)
-            {
-                Game.Tick(default);
-                _steps++;
-            }
-            if (owed > MaxStepsPerUpdate) _steps += owed - MaxStepsPerUpdate;
-            long second = (long)_wall.Elapsed.TotalSeconds;
-            if (second != _worldSecond) { _worldSecond = second; _world.Step(); }
+            for (long i = 0; i < Math.Min(owed, MaxStepsPerUpdate); i++) AdvanceStep();
+        }
+
+        private bool Running()
+        {
             if (_match.State == MatchState.Ending && _match.Alive.Count > 1) SettleTie();
+            if (_match.State != MatchState.Combat && _match.State != MatchState.SuddenDeath &&
+                _match.State != MatchState.Preparation) return false;
+            if (_match.Elapsed >= MatchTiming.PreparationSeconds && !Game.Clock.Combat) Game.Skip();
+            return true;
+        }
+
+        /// <summary>Exact fixed step used by the host, recovery replay and accelerated tests.</summary>
+        public void AdvanceStep()
+        {
+            if (!Running()) return;
+            _inStep = true;
+            try { Game.Tick(default); }
+            finally { _inStep = false; }
+            _steps++;
+            ResolveDeaths();
+            if (_match.State == MatchState.Ending) return;
+            _world.Control();
+            if (_steps % StepsPerSecond == 0) _world.Step(false);
         }
 
         public void Steer(string wallet, GroundPoint move)

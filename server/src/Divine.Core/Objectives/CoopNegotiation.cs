@@ -14,16 +14,30 @@ namespace Divine.Core
     {
         private readonly ContractBook _book;
 
-        public CoopNegotiation(ContractBook book) { _book = book; }
+        private readonly Func<long> _now;
+        public CoopNegotiation(ContractBook book, Func<long> now) { _book = book; _now = now; }
+
+        public void Expire()
+        {
+            foreach (var contract in _book.All)
+                if (contract.LockedSplit.Count == 0 && contract.Proposal.Count > 0 && _now() >= contract.ProposalEndsAt)
+                {
+                    contract.Proposal.Clear();
+                    contract.Agreed.Clear();
+                }
+        }
 
         public void Propose(string id, string proposer, IReadOnlyDictionary<string, int> shares)
         {
             Contract contract = Open(id);
-            if (!shares.ContainsKey(proposer)) throw new InvalidOperationException("FORBIDDEN");
-            if (shares.Count < 2 || shares.Values.Any(s => s <= 0 || s % 10 != 0) || shares.Values.Sum() != 100)
+            Expire();
+            Guard.Require(contract.Proposal.Count == 0, "SPLIT_PENDING");
+            if (shares == null || !shares.ContainsKey(proposer)) throw new InvalidOperationException("FORBIDDEN");
+            if (shares.Count < 2 || shares.Values.Any(s => s <= 0 || s > 100 || s % 10 != 0) || shares.Values.Sum() != 100)
                 throw new InvalidOperationException("SPLIT_INVALID");
             if (shares.Keys.Any(p => !contract.Accepted.Contains(p))) throw new InvalidOperationException("NOT_ACCEPTED");
 
+            contract.ProposalEndsAt = Math.Min(contract.ExpiresAt, _now() + ContractRules.SplitSeconds);
             contract.Proposal = shares.ToDictionary(p => p.Key, p => p.Value);
             contract.Agreed.Clear();
             contract.Agreed.Add(proposer);
@@ -32,6 +46,7 @@ namespace Divine.Core
         public CoopOutcome Respond(string id, string player, bool agree)
         {
             Contract contract = Open(id);
+            Guard.Require(contract.ProposalEndsAt == 0 || _now() < contract.ProposalEndsAt, "SPLIT_EXPIRED");
             if (!contract.Proposal.ContainsKey(player)) throw new InvalidOperationException("FORBIDDEN");
             if (!agree)
             {
@@ -50,7 +65,7 @@ namespace Divine.Core
         {
             Contract contract = _book.Get(id);
             Guard.Require(contract.Kind == ContractKind.DivineAlliance, "WRONG_STATE");
-            Guard.Require(contract.State == ContractState.Active && contract.LockedSplit.Count == 0, "WRONG_STATE");
+            Guard.Require(contract.State == ContractState.Active && _now() < contract.ExpiresAt && contract.LockedSplit.Count == 0, "WRONG_STATE");
             return contract;
         }
     }

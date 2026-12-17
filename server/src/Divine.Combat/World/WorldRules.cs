@@ -8,14 +8,14 @@ namespace Divine.Combat
 {
     /// <summary>
     /// Turns where champions stand into objective actions, once a second: walking over loot picks it
-    /// up, entering a sanctuary secures it, standing on an altar earns its ticks, reaching the lost
-    /// relic completes its contract and holding the center alone captures the relic. The money rules
+    /// up, entering a sanctuary secures it, standing on an altar earns its ticks, carrying the Lost
+    /// Relic to a sanctuary completes its contract and holding the center alone captures the relic. The money rules
     /// themselves stay in the match; this only decides who is close enough.
     /// </summary>
-    public sealed class WorldRules
+    public sealed partial class WorldRules
     {
         public const float PickupReach = 2.2f;
-        public const int AltarEverySeconds = 5;
+        public const int AltarEverySeconds = ContractRules.AltarSeconds;
         public const int WaveEverySeconds = 60;
         public const int WaveCount = 4;
         private int _wave;
@@ -25,8 +25,6 @@ namespace Divine.Combat
         private readonly PracticeSession _game;
         private readonly IReadOnlyList<string> _wallets;
         private readonly Action<string, int, long, GroundPoint> _announce;
-        private readonly Dictionary<string, long> _lastTick = new Dictionary<string, long>();
-        private long _seconds;
 
         public WorldMap Map { get; }
 
@@ -42,9 +40,9 @@ namespace Divine.Combat
 
         public bool IsVisible(LootDrop drop) => _match.Elapsed >= AppearsAt(drop.Id);
 
-        public void Step()
+        public void Step(bool includeAltar = true)
         {
-            _seconds++;
+            if (includeAltar) Control(MatchCombat.StepsPerSecond);
             if (_wave < WaveCount && _match.Elapsed >= WaveEverySeconds * (_wave + 1))
             {
                 _wave++;
@@ -58,9 +56,9 @@ namespace Divine.Combat
                 if (!unit.Alive || !_match.Alive.Contains(_wallets[i])) continue;
                 Attempt(() => Cache(i, unit));
                 Attempt(() => Loot(i, unit));
-                Attempt(() => Altar(i, unit));
                 Attempt(() => LostRelic(i, unit));
             }
+            Alliance();
             Attempt(Relic);
         }
 
@@ -68,7 +66,8 @@ namespace Divine.Combat
         private static void Attempt(Action action)
         {
             try { action(); }
-            catch (InvalidOperationException) { }
+            catch (InvalidOperationException e) when (e.Message == "WRONG_STATE" || e.Message == "ALREADY_PAID" ||
+                e.Message == "BUDGET_SHORT" || e.Message == "CAP_REACHED" || e.Message == "NOTHING_TO_FUND") { }
         }
 
         private void Loot(int index, Fighter unit)
@@ -102,33 +101,6 @@ namespace Divine.Combat
         }
 
         private bool InSanctuary(GroundPoint p) => Map.Sanctuaries.Any(s => p.Distance(s.Point) <= s.Radius);
-
-        private void Altar(int index, Fighter unit)
-        {
-            if (!Map.Altars.Any(a => unit.position.Distance(a.Point) <= a.Radius + 1f)) return;
-            string wallet = _wallets[index];
-            foreach (Contract c in Active(ContractKind.AltarOfFaith))
-            {
-                if (!c.Accepted.Contains(wallet)) _match.Objectives.Accept(c.Id, wallet);
-                string key = c.Id;
-                if (_lastTick.TryGetValue(key, out long last) && _seconds - last < AltarEverySeconds) continue;
-                _lastTick[key] = _seconds;
-                _match.Objectives.AltarTick(c.Id, wallet, c.TicksPaid + 1);
-                _announce("AltarTick", index, ContractRules.AltarTick, unit.position);
-            }
-        }
-
-        private void LostRelic(int index, Fighter unit)
-        {
-            if (Map.LostRelic == null || unit.position.Distance(Map.LostRelic.Point) > PickupReach + 1) return;
-            string wallet = _wallets[index];
-            foreach (Contract c in Active(ContractKind.LostRelic))
-            {
-                if (!c.Accepted.Contains(wallet)) _match.Objectives.Accept(c.Id, wallet);
-                _match.Objectives.Complete(c.Id, wallet);
-                _announce("ContractDone", index, c.Reward, unit.position);
-            }
-        }
 
         private IEnumerable<Contract> Active(ContractKind kind) =>
             _match.Objectives.Contracts.Where(c => c.Kind == kind && c.State == ContractState.Active).ToList();

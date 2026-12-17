@@ -9,6 +9,8 @@ namespace Divine.Core
     /// <summary>Approved amounts and timings for contracts (docs/07-economy.md).</summary>
     public static class ContractRules
     {
+        public const int AltarSeconds = 15;
+        public const int SplitSeconds = 30;
         public const long AltarTick = 50_000;
         public const int AltarMaxTicks = 8;
         public const long LifeSeconds = 180;
@@ -33,6 +35,8 @@ namespace Divine.Core
         public long ExpiresAt { get; }
         public ContractState State { get; internal set; } = ContractState.Active;
         public long Paid { get; internal set; }
+        public long ProposalEndsAt { get; internal set; }
+        public string? Carrier { get; internal set; }
         public int TicksPaid { get; internal set; }
         public List<string> Accepted { get; } = new List<string>();
         public Dictionary<string, int> Proposal { get; internal set; } = new Dictionary<string, int>();
