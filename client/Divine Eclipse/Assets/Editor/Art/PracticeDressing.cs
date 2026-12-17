@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using DivineEclipse.Arena;
+using DivineEclipse.Visuals;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -59,12 +60,36 @@ namespace DivineEclipse.Art
             else mat.SetFloat("_Smoothness",.105f);
             return Save(mat,EnvironmentRoot+"/Materials/"+mat.name+".mat");
         }
+        static GameObject Weave(SceneryPart part,Material material,string file)
+        {
+            var obj=Object.Instantiate(Load<GameObject>(file));
+            try
+            {
+                obj.name=part.id;
+                var rig=obj.AddComponent<PennantWind>();
+                rig.cloth=obj.GetComponentInChildren<SkinnedMeshRenderer>();
+                Require(rig.cloth && rig.cloth.sharedMesh.GetIndexCount(0)==part.triangles*3,
+                    "Missing banner skin "+part.id);
+                rig.cloth.sharedMaterial=material;
+                rig.cloth.shadowCastingMode=ShadowCastingMode.TwoSided;
+                rig.cloth.reflectionProbeUsage=ReflectionProbeUsage.Off;
+                rig.cloth.quality=SkinQuality.Bone2;
+                var b=rig.cloth.localBounds;b.Expand(1.3f);rig.cloth.localBounds=b;
+                rig.warp=Enumerable.Range(0,3).Select(i=>rig.cloth.bones.Single(j=>j.name=="Weft"+i)).ToArray();
+                var result=PrefabUtility.SaveAsPrefabAsset(obj,$"{EnvironmentRoot}/Prefabs/{part.id}.prefab");
+                Require(result,"banner "+part.id);
+                Record(part.id+" · Prefab","3 cloth joints, "+part.triangles+" triangles",AssetDatabase.GetAssetPath(result));
+                return result;
+            }
+            finally{Object.DestroyImmediate(obj);}
+        }
         static GameObject MakeCountryPart(SceneryPart part,Material material)
         {
             string file=$"{EnvironmentRoot}/Models/{part.id}.fbx";
             var imp=(ModelImporter)AssetImporter.GetAtPath(file);
             Require(imp!=null,file);
-            imp.animationType=ModelImporterAnimationType.None;
+            imp.animationType=part.style=="Banner"?ModelImporterAnimationType.Generic:ModelImporterAnimationType.None;
+            if(part.style=="Banner")imp.avatarSetup=ModelImporterAvatarSetup.NoAvatar;
             imp.importAnimation=imp.importCameras=imp.importLights=imp.addCollider=false;
             bool architecture=part.style=="Stone" || part.style=="Rock";
             imp.generateSecondaryUV=architecture;
@@ -75,6 +100,7 @@ namespace DivineEclipse.Art
             imp.importNormals=ModelImporterNormals.Import;
             if(AssetDatabase.WriteImportSettingsIfDirty(file))
                 AssetDatabase.ImportAsset(file,ImportAssetOptions.ForceSynchronousImport);
+            if(part.style=="Banner")return Weave(part,material,file);
             var mesh=Load<GameObject>(file).GetComponentInChildren<MeshFilter>().sharedMesh;
             Require(mesh.subMeshCount==1 && mesh.GetIndexCount(0)==part.triangles*3,part.id+" triangle count");
             var obj=new GameObject(part.id);

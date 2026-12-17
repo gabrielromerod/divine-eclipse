@@ -14,6 +14,7 @@ namespace DivineEclipse.Visuals
         readonly Animator animator;
         readonly GameObject model;
         readonly PoseFooting support;
+        readonly PoseSprings springs;
         readonly int idle,run,react,death;
         readonly int[] actions=new int[4];
         readonly float height;
@@ -35,6 +36,7 @@ namespace DivineEclipse.Visuals
             animator=model.GetComponentInChildren<Animator>();
             support=model.GetComponent<PoseFooting>();
             if(support)support.tiles=tiles;
+            if(unit.Hero)springs=new PoseSprings(model.transform,unit.Id,unit.Name=="Neith");
             animator.applyRootMotion=false;
             animator.keepAnimatorStateOnDisable=true;
             // Only the shared session can emit a release. Imported preview events otherwise duplicate the FX.
@@ -84,6 +86,7 @@ namespace DivineEclipse.Visuals
         {
             if(n.kind==Signal.Respawn){fallUntil=holdUntil=0;showDeath=false;pose=0;return;}
             if(!Visible)return;
+            if(n.kind==Signal.Release)springs?.Release(n.slot);
             if(n.kind==Signal.Start)
             {
                 Animate(actions[n.slot],.045f,true);
@@ -117,6 +120,7 @@ namespace DivineEclipse.Visuals
             float k=snap || (Body.position-at).sqrMagnitude>1?1:1-Mathf.Exp(-39*dt);
             Body.SetPositionAndRotation(Vector3.Lerp(Body.position,at,k),
                 Quaternion.Slerp(Body.rotation,heading,snap?1:1-Mathf.Exp(-25*dt)));
+            springs?.Advance(dt,snap,MotionQuality.Detailed);
             if(support)support.Advance(unit.moving,game.Clock.Now<holdUntil||unit.Busy,!unit.Alive,snap,dt);
             if(!unit.Alive)return;
             if(pose==0 && unit.Busy)Animate(actions[unit.slot]);
@@ -128,6 +132,7 @@ namespace DivineEclipse.Visuals
         {
             if(!Visible || !support)return;
             support.Fit();
+            springs?.Apply();
             strokes.Contact(support);
         }
         void Tag(VisualElement parent)
