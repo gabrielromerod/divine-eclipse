@@ -84,15 +84,18 @@ namespace DivineEclipse.Experience
                 var gameClock=FieldGame.Clock;
                 var remainingTime=match.EndsAt>0?Timer(App.SecondsLeft):T("hud.wait");
                 var radius=match.Snapshot?.zone?.radius??(float)gameClock.Radius;
-                phase.text=T(match.Phase==Phase.Combat?"hud.clockZone":"hud.clock",
+                bool finishing=match.Phase==Phase.Ending||match.Phase==Phase.Settling;
+                phase.text=finishing?T("phase."+match.Phase):T(match.Phase==Phase.Combat?"hud.clockZone":"hud.clock",
                     T("phase."+match.Phase),remainingTime,Mathf.CeilToInt(radius));
+                forge.SetEnabled(!finishing);
+                book.SetEnabled(!finishing);
                 balance.text=T("hud.earnings",Show(match.Earnings));
-                string tip=world?.carrying>0?T("hud.carry",world.carrying,Show(world.carrying*App.Rules.drop)):
+                string tip=App.WaitingOnHost?T("hud.operator"):!finishing&&world?.carrying>0?T("hud.carry",world.carrying,Show(world.carrying*App.Rules.drop)):
                     App.Forging?T("forge.still"):App.Guided?T("mode.guided"):"";
                 hint.text=tip;Visible(hint,tip.Length>0);
                 if(match.Eliminated)tracking.text=T("hud.spectate",Watching?.Invoke()??T("hud.wait"));
                 var relic=world?.relic;
-                Visible(capture,relic?.state=="Funded");
+                Visible(capture,!finishing&&relic?.state=="Funded");
                 if(relic?.state=="Funded")
                 {
                     ratio=Mathf.Clamp01(relic.progress/Math.Max(1,App.Rules.captureSeconds));
@@ -120,6 +123,14 @@ namespace DivineEclipse.Experience
         void MatchMenu()
         {
             var box=ModalBox(T("hud.options"));box.style.maxWidth=640;
+            if(!App.Match.Playing)
+            {
+                LabelAt(box,T(App.WaitingOnHost?"hud.operator":"phase."+App.Match.Phase),"gold copy break");
+                LabelAt(box,T("hud.waitResult"),"body copy break");
+                Btn(box,"go.resume",()=>CloseModal(),"primary");
+                Btn(box,"go.home",()=>App.Go(Page.Home));
+                return;
+            }
             LabelAt(box,T("hud.unpaused"),"small warning break copy");
             LabelAt(box,T("hud.inputs"),"copy small break");
             if(App.Match.Phase==Phase.SuddenDeath)LabelAt(box,T("ending.tie"),"small copy gold break");
