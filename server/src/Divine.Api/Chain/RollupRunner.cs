@@ -6,7 +6,7 @@ namespace Divine.Api.Chain
     // Reads a consistent frame under SQLite, then performs RPCs outside the match lock.
     public sealed class RollupRunner(SqliteDatabase db,ProofStore proofs,ChainJobs jobs,IRollup chain,JobPump pump,
         SeatFunding funding,ProofPolicy recovery,RefundReview refunds,ChainTransferLog transfers,
-        IMatchHistory history,IProfileStore profiles,MatchDirector director)
+        IMatchHistory history,IProfileStore profiles,MatchDirector director,Composition.BotFunds funds)
     {
         public async Task Step(ProofRecord record,long now,CancellationToken stop)
         {
@@ -38,6 +38,8 @@ namespace Divine.Api.Chain
             var pending=f.Jobs.FirstOrDefault(j=>j.InFlight);
             if(f.Ended&&f.Room.Paid.Length==0&&f.Job("open")==null)
             {proofs.Save(p with {Status="unfunded"});return;}
+            if(f.Funded && !f.Ended && f.Room.Paid.Length==0 && f.Job("open")==null && !funds.CanStart(f.Id))
+                throw new IOException("TREASURY_RESERVE");
             var net=await chain.Request(new("inspect",f.For("open")),stop);
             if(p.Room=="" && net.Table!=""){
                 proofs.Save(p with {Room=net.Table,Ledger=net.Ledger});

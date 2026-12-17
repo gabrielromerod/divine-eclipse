@@ -62,8 +62,9 @@ namespace Divine.Tests.Chain
             Seat=ms.All().Single().Snapshot;
             var pump=new JobPump(Jobs,Er);
             var review=new RefundReview(Db,ms,Transfers,Rooms);
-            var funding=new SeatFunding(Rooms,log,Jobs,Store,pump,Er,review);
-            _runner=new RollupRunner(Db,Store,Jobs,Er,pump,funding,Policy,review,Transfers,stats,profile,Rooms);
+            var funds=new Divine.Api.Composition.BotFunds(Store);
+            var funding=new SeatFunding(Rooms,log,Jobs,Store,pump,Er,review,funds);
+            _runner=new RollupRunner(Db,Store,Jobs,Er,pump,funding,Policy,review,Transfers,stats,profile,Rooms,funds);
         }
 
         public async Task Step(){

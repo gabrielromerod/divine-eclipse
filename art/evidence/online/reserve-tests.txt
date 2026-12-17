@@ -1,0 +1,1 @@
+Passed!  - Failed:     0, Passed:   232, Skipped:     0, Total:   232, Duration: 8 s - Divine.Tests.dll (net10.0)

@@ -68,6 +68,7 @@ POST /matches/m7/payment-confirm {"signature":"sim:<reference>"}   -> {"payment"
 POST /matches/m7/leave                                  leave before or during the match
 ```
 
+- `TREASURY_RESERVE` on a fresh payment intent means new Devnet entries are paused. Check the [reserve policy](decisions/2026-12-17-online-reserve.md). Keep any signed deposit pending until reconciled. Never change its mode or sign a substitute for a missing receipt.
 - Optional `pieces` selects the head, torso and leg tiers from `GET /config`. Supply three integer prices. Their sum must equal `stake` or the server rejects the request with `BAD_LOADOUT`.
 - A room holds four. Players on different platforms can share a queue for the same mode. The first waiting player selects the bot difficulty (`easy`, `normal` or `hard`). The roster includes the bot flag and each bot’s `stakeReason`. A funded room cannot substitute simulated tickets. If there are too few eligible wallets, immediate fill returns `BOTS_UNAVAILABLE`. With `fillBots:true` the server fills empty seats at once; otherwise it waits, and after `BotFillSeconds` it starts with bots anyway.
 - Poll `GET /matches/{id}` once a second while the state is `Open` or `Funding`. It becomes `Preparation` when all four paid, or `Cancelled` after 60 s with refunds.

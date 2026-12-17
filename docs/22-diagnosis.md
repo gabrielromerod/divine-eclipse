@@ -120,6 +120,14 @@ The server offers simulated matches with `Ledger=local` by default. A judge depl
 
 The [program identity check](../server/tools/chain/program-identity.mjs) compares the loader, authority and reviewed compiled bytes. The [receipt reader](../server/tools/chain/evidence.mjs) checks canonical signed instructions and SPL amounts per account. The [commit reader](../server/tools/chain/commit-proof.mjs) verifies base state, index and the validator transaction. Recovery without ER history requires an exact full-state receipt. Opaque commits still need the SDK signature. An unavailable receipt delays payment. An inconsistent one holds the room. These are offline validation results, with live rehearsal pending.
 
+## Admission and test wallets
+
+[232 server tests](../art/evidence/online/reserve-tests.txt) passed after the [reserve check](decisions/2026-12-17-online-reserve.md). The [tests](../server/tests/Divine.Tests/Chain/TreasuryTests.cs) cover four human identities, insufficient SOL or test USDC, a held deposit, subsequent rooms, stale observations and a failed refresh. The prior check ran only during bot selection.
+
+The test-only browser profile completed Phantom onboarding after explicit acceptance of its terms on December 17. The [network control](../art/evidence/online/web/Devnet.png) shows Solana Devnet selected. External traffic was blocked during setup. The only imported identity was the project test address `12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H`. The user’s browser profile was never opened. No wallet signature, payment or payout was requested during setup.
+
+At 22:51 UTC the handset still exposed no ADB interface. Finalized Devnet slot 534215847 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
+
 ## Devnet operations
 
 Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.
