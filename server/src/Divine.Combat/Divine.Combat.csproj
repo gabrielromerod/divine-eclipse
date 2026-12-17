@@ -10,6 +10,7 @@
   <ItemGroup>
     <Compile Include="$(ArenaDir)ArenaMap.cs;$(ArenaDir)ClosingPass.cs;$(ArenaDir)CombatTuning.cs;$(ArenaDir)Fighter.cs;$(ArenaDir)HumanCommands.cs;$(ArenaDir)PracticeActions.cs;$(ArenaDir)PracticeBrains.cs;$(ArenaDir)PracticeRules.cs;$(ArenaDir)PracticeSession.cs" LinkBase="Arena" />
     <None Include="..\..\data\*.json" Link="data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\navigation.bin.gz" Link="data\navigation.bin.gz" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\Divine.Core\Divine.Core.csproj" />
   </ItemGroup>
 

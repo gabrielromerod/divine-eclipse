@@ -37,6 +37,12 @@ The [combat restart](../art/evidence/online/combat-restart.json) reached Combat 
 
 [180 server tests](../art/evidence/online/modes.txt) passed. [ModeTests](../server/tests/Divine.Tests/Api/ModeTests.cs) interleaves simulated aliases with signed Ed25519 challenges on one server, rejects wallet impersonation and cross-room access, and checks all three stake tiers, eligibility and weights. This test exercises no external payment. [Payment API tests](../server/tests/Divine.Tests/Api/ApiChainPaymentTests.cs) sign fresh challenges and use a substitute receipt reader. Without fresh reserve checks no Solana bot can be admitted. The service on loopback advertises simulated mode only.
 
+## Navigation and visibility
+
+The original server used an unobstructed square and an older layout. The [Unity export](../client/Divine%20Eclipse/AgentScripts/ExportSurface.cs) samples walkability, millimeter floor height, obstructions and two closing passes on a 0.25 m grid. Its header binds the grid to the SHA-256 of the map. Regenerate with `python3 server/tools/export_combat_data.py --layout-only` at the repository root, then `unity command script run --file AgentScripts/ExportSurface.cs --entry ExportSurface.Export --timeout 180` in the Unity project with Menu open. Recheck the [routes](../server/tests/Divine.Tests/NavigationTests.cs) after any geometry change. This is a sampled approximation of Unity collision.
+
+[187 tests](../art/evidence/online/navigation.txt) passed after switching smoothing to cell traversal. Each of the four primary spawns reached 48 destinations in both pass states. The [visibility tests](../server/tests/Divine.Tests/VisibilityTests.cs) check concealed carriers, visible targeting, the six-tick cap and the 300/301-step last-hit boundary. Unity compiled the mirror with zero errors. Phone testing remains open.
+
 ## Devnet operations
 
 Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.

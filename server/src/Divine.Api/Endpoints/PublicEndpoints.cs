@@ -23,7 +23,7 @@ namespace Divine.Api.Endpoints
                 tickCap = ContractRules.AltarMaxTicks,
                 negotiationSeconds = ContractRules.SplitSeconds,
                 reconnectSeconds = SeatConnections.Grace,
-                maxLagMs = 200,
+                maxLagMs = Divine.Combat.AimHistory.LimitMs,
                 difficulties = new[] { "easy", "normal", "hard" },
                 armorTiers = ArmorTiers.Values,
                 maxEntryStake = Usdc.MaxEntryStake,

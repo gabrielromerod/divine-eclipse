@@ -33,7 +33,13 @@ namespace DivineEclipse.Match
                 int index = Local(row.id);
                 if (index >= game.Units.Length) continue;
                 var unit = game.Units[index];
+                bool hiddenBefore = unit.masked;
+                unit.masked = row.masked;
+                unit.moving = row.moving;
+                if (row.masked) { unit.hp = row.alive ? Mathf.Max(1,unit.hp) : 0; continue; }
+                unit.revealed = row.hidden ? 0 : game.Clock.Now + .5;
                 goal[index] = new GroundPoint(row.x, row.z);
+                if (hiddenBefore) unit.position = goal[index];
                 if (!unit.Alive && row.hp > 0) unit.position = goal[index];
                 unit.direction = new GroundPoint(row.dx, row.dz);
                 unit.hp = row.hp;
@@ -77,7 +83,7 @@ namespace DivineEclipse.Match
         {
             if (!System.Enum.TryParse(row.kind, out Signal kind)) return;
             int subject = Local(row.unit);
-            if (subject >= game.Units.Length) return;
+            if (subject < 0 || subject >= game.Units.Length) return;
             Fighter other = row.other >= 0 && Local(row.other) < game.Units.Length ? game.Units[Local(row.other)] : null;
             game.Emit(new Notice(kind, game.Units[subject], new GroundPoint(row.x, row.z), row.slot, row.amount, other));
         }

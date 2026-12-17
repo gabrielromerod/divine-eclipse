@@ -12,15 +12,17 @@ namespace Divine.Combat
             var game = fight.Game;
             int mine = fight.IndexOf(wallet);
             var you = mine < 0 ? null : game.Units[mine];
+            bool Visible(int id) => fight.VisibleTo(mine,id);
+            bool Show(CombatEvent e) => (e.Unit < 0 || Visible(e.Unit)) && (e.Other < 0 || Visible(e.Other));
             return new
             {
                 type = "Snapshot",
                 step = fight.Steps,
                 seconds = Math.Round(game.Clock.MatchSeconds, 2),
                 zone = new { radius = Math.Round(game.Clock.Radius, 2), tier = game.Clock.Tier, rate = game.Clock.EclipseRate },
-                units = game.Units.Select(Unit).ToArray(),
-                armor = Enumerable.Range(0, game.Units.Length).Select(i => Pieces(fight, match, i)).ToArray(),
-                shots = game.Impacts.Where(i => i.kind == ImpactType.Flight)
+                units = game.Units.Select(u => Unit(u, Visible(u.Id))).ToArray(),
+                armor = Enumerable.Range(0, game.Units.Length).Select(i => Visible(i) ? Pieces(fight, match, i) : 0).ToArray(),
+                shots = game.Impacts.Where(i => i.kind == ImpactType.Flight && Visible(i.owner.Id))
                     .Select(i => new { owner = i.owner.Id, slot = i.slot, x = R(i.position.x), z = R(i.position.z), dx = R(i.direction.x), dz = R(i.direction.z) }).ToArray(),
                 you = you == null ? null : new
                 {
@@ -31,16 +33,16 @@ namespace Divine.Combat
                     armorLeft = fight.ArmorLeft(wallet),
                 },
                 world = WorldFrame.For(fight, match, wallet),
-                events = fight.Since(lastEvent).ToArray(),
+                events = fight.Since(lastEvent).Where(Show).ToArray(),
             };
         }
 
-        private static object Unit(Fighter u) => new
+        private static object Unit(Fighter u, bool visible) => !visible ? (object)new { id = u.Id, hero = u.Hero, alive = u.Alive, masked = true } : new
         {
             id = u.Id, name = u.Name, hero = u.Hero, team = u.Team, alive = u.Alive,
             x = R(u.position.x), z = R(u.position.z), dx = R(u.direction.x), dz = R(u.direction.z),
             hp = R(u.hp), max = R(u.MaxHp), shield = R(u.shield), slot = u.slot, level = u.Xp.Level,
-            hidden = u.Hidden,
+            hidden = u.Hidden, moving = u.moving,
         };
 
         /// <summary>How many of a champion's three armor pieces are still intact.</summary>

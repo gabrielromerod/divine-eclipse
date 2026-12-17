@@ -27,6 +27,14 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Separated signed Devnet identities from simulated aliases, rooms and collection. Bot stakes now respect the final human cap and a reserve check. Schema 3 and API regression under test.
 - 177 pre-existing tests passed with mode separation. Added interleaved-room and signed challenge checks plus tests of bot stake probabilities and reserves. Restart now also clears stale movement input.
 - 180 tests passed, Unity recompile 80475d7ea0d542668ba6fa9d36107139 passed, API running on schema 3 with integrity ok. See art/evidence/online/modes.txt. Device still missing.
+- Found the server uses an empty square. Export walkability, elevation and sight blockers from Arena_MVP for server navigation in server/data/navigation.bin.gz. Do not save changes to the scene.
+- First surface export stopped at compilation on the ambiguous CompressionLevel name. Explicitly use the .NET compression type and rerun the unsaved scene read.
+- The layout guard caught a stale server export. 141 sites and 152 roads versus 143 sites and 153 roads in the scene, including a displaced Inca altar. Refresh only server layout and preserve approved match timings.
+- Arena_MVP export succeeded. The 641 × 641 grid has 355,573 walkable cells, 85,460 elevated cells and two temporary closures. Run every primary spawn through the real server routes with both states of the passes.
+- Collision checks passed but some smoothed paths clipped corners. Replace sampled route lines with traversal of every crossed cell, then check the same sweeps again.
+- Route and collision tests passed for 4 spawns × 48 objectives × 2 closure states. Added server-side visibility filtering, six-tick aim history and a 10-second attribution boundary test. Check snapshots, client mirroring and the signed-in regression suite.
+- 187 tests passed, including the exact 300- and 301-frame attribution boundary. Corrected socket casing so combat events match Unity DTOs. Verify Editor compile and protocol tests before committing.
+- 187 regression tests and Unity compilation passed. Navigation, visibility and recovery evidence in art/evidence/online/navigation.txt. Refresh the local API and recheck USB.
 
 ## Unity player journey · 2026-12-16
 

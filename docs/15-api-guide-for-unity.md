@@ -95,6 +95,8 @@ Other messages: `BalanceChanged` (live earnings), `PhaseChanged`, `LedgerEvent`,
 
 Walking over loot picks it up and entering a sanctuary secures it. Use **Contracts** to accept an offer or negotiate a split. The current world checks can also accept Altar of Faith and Lost Relic on contact. Stay alone at the center to capture the funded relic.
 
+Use the last `Snapshot.step` as `tick` on attack and ability messages. Aim tracking uses at most six observed steps (200 ms). The target must still be visible and the cast must obey the current range, line of sight and cooldown. A `masked` unit has no position, health or animation data. Hide it immediately until a later unmasked sample.
+
 ## 5b. Shop
 
 `GET /shop` lists the armor plates for sale. `GET /matches/{id}/shop` tells one player what they can buy right now: `atShop`, `earnings`, each item's `canBuy` and `why` (`NOT_AT_SHOP`, `BALANCE_SHORT` or `CAP_REACHED`) and the shop `locations` (four villages and four sanctuaries). Buy with `POST /matches/{id}/armor/buy` `{"purchaseId":"<unique>","amount":250000}` or with the `ForgeStart` socket message. Only earnings can be spent: loot, altar ticks and contract rewards count, but armor from caches does not. Weapons are not sold; champions keep their own abilities.

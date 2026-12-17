@@ -136,10 +136,10 @@ namespace DivineEclipse.Experience
         {
             if(Time.unscaledTime<attackAt)return;
             attackAt=Time.unscaledTime+.12f;
-            Post(new JObject{["type"]="Attack",["x"]=aim.x,["z"]=aim.z});
+            Post(new JObject{["type"]="Attack",["tick"]=Current.Snapshot?.step??-1,["x"]=aim.x,["z"]=aim.z});
         }
         public void Ability(int slot,GroundPoint aim,bool assist)=>Post(new JObject{
-            ["type"]="Ability",["slot"]=slot,["x"]=aim.x,["z"]=aim.z,["assist"]=assist});
+            ["type"]="Ability",["tick"]=Current.Snapshot?.step??-1,["slot"]=slot,["x"]=aim.x,["z"]=aim.z,["assist"]=assist});
         public void ContractAccept(string id)=>Post(new JObject{["type"]="ContractAccept",["contractId"]=id});
         public void CoopPropose(string id,Dictionary<string,int> shares)
         {

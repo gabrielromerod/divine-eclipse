@@ -130,7 +130,7 @@ namespace Divine.Api.Realtime
 
         private async Task Send(object message)
         {
-            byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(message);
+            byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(message, JsonSerializerOptions.Web);
             await _sendLock.WaitAsync(_lifetime);
             try { if (_socket.State == WebSocketState.Open) await _socket.SendAsync(bytes, WebSocketMessageType.Text, true, _lifetime); }
             finally { _sendLock.Release(); }

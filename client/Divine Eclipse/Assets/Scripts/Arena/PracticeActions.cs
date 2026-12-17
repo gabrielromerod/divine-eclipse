@@ -56,7 +56,7 @@ namespace DivineEclipse.Arena
         static GroundPoint ClampAim(GroundPoint from,GroundPoint to,float range)
             => (to-from).Norm2>range*range ? from+(to-from).Unit*range:to;
 
-        public bool Cast(Fighter u,int slot,GroundPoint aim,bool assist=false)
+        public bool Cast(Fighter u,int slot,GroundPoint aim,bool assist=false,int preferred=-1)
         {
             if(Finished||!u.Hero||!u.Ready(slot))return false;
             ActionSpec spec=u.Kit.actions[slot];
@@ -72,7 +72,10 @@ namespace DivineEclipse.Arena
             else if(spec.shape==Shape.Aid && assist)aim=u.position;
             else if(slot==0||assist)
             {
-                target=Assisted(u,range);
+                var selected=preferred>=0&&preferred<Units.Length?Units[preferred]:null;
+                target=selected!=null && Rival(u,selected) && Sees(u,selected)
+                    && u.position.Distance(selected.position)<=range && Surface.Clear(u.position,selected.position)
+                    ?selected:Assisted(u,range);
                 if(target==null && slot==0)return false;
                 aim=target?.position??u.position;
             }
