@@ -14,15 +14,22 @@ namespace DivineEclipse.Chain
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
     public static partial class SolanaWallet
     {
+#if !UNITY_WEBGL || UNITY_EDITOR
         static SolanaWalletAdapter active;
+#endif
         static bool busy;
         static int generation;
-        public static string Address=>active?.Account?.PublicKey.Key;
+
         public static bool Connected=>!string.IsNullOrEmpty(Address);
-        public static bool External=>active!=null&&Connected;
+        public static bool External=>Connected;
         public static bool PhoneAppsAvailable=>Application.platform==RuntimePlatform.Android||
             Application.platform==RuntimePlatform.IPhonePlayer;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        public static bool Available=>DEPhantomAvailable()==1;
+        public static string Address=>hasBrowserSession?DEPhantomRead(0):null;
+#else
         public static bool Available=>PhoneAppsAvailable;
+        public static string Address=>active?.Account?.PublicKey.Key;
 
         static async Task<T> Prompt<T>(Func<Task<T>> request,string code)
         {
@@ -41,20 +48,35 @@ namespace DivineEclipse.Chain
             catch(Exception)when(handle==generation){throw new InvalidOperationException(code);}
             finally{busy=false;}
         }
-        public static async Awaitable ConnectPhoneApp()
+#endif
+        public static async Awaitable ConnectExternal()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if(External)return;
+            if(!Available)throw new InvalidOperationException("WALLET_CONNECT");
+            string who=await Browser(0,"",null,"WALLET_CONNECT");
+            hasBrowserSession=true;
+            if(who!=Address||new PublicKey(who).Key!=who)
+            {Disconnect();throw new InvalidOperationException("WALLET_CONNECT");}
+#else
             if(!PhoneAppsAvailable)throw new InvalidOperationException("PHONE_REQUIRED");
             if(External)return;
             var adapter=WalletHost.Create();
             var account=await Prompt(()=>adapter.Login(),"WALLET_CONNECT");
             if(account==null||adapter.RpcCluster!=RpcCluster.DevNet)throw new InvalidOperationException("WALLET_CONNECT");
             active=adapter;
+#endif
         }
         public static void Disconnect()
         {
             generation++;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            hasBrowserSession=false;
+            DEPhantomClose();
+#else
             var previous=active;active=null;
             if(previous!=null)previous.Logout();
+#endif
         }
         public static async Awaitable<string> Sign(string message)
         {
@@ -65,7 +87,11 @@ namespace DivineEclipse.Chain
                 throw new InvalidOperationException("BAD_SIGNATURE");
             var content=Encoding.UTF8.GetBytes(message);
             string who=Address;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            byte[] payload=Convert.FromBase64String(await Browser(1,who,content,"BAD_SIGNATURE"));
+#else
             byte[] payload=await Prompt(()=>active.SignMessage(content),"BAD_SIGNATURE");
+#endif
             // MWA can return message || signature, while deep links return the detached signature.
             return VerifyChallenge(who,content,payload);
         }
@@ -80,9 +106,13 @@ namespace DivineEclipse.Chain
         }
         internal static async Awaitable<byte[]> SignTicket(byte[] wire)
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return Convert.FromBase64String(await Browser(2,Address,wire,"PAYMENT_REJECTED"));
+#else
             var signed=await Prompt(()=>active.SignTransaction(Transaction.Deserialize(wire)),"PAYMENT_REJECTED");
             if(signed==null)throw new InvalidOperationException("PAYMENT_REJECTED");
             return signed.Serialize();
+#endif
         }
     }
 }
