@@ -50,10 +50,13 @@ namespace Divine.Core
         public void BuyArmor(string purchaseId, string player, long amount) =>
             _armor.Buy(purchaseId, player, amount);
 
+        public bool GrantArmor(string eventKey, string fromAccount, string player, long amount) =>
+            _armor.Grant(eventKey, fromAccount, player, amount);
+
         public void BreakPiece(string victim, ArmorPiece piece, IReadOnlyList<Attacker> attackers) =>
             _armor.Break(victim, piece, attackers);
 
-        public void Eliminate(string victim, string eliminator) => _armor.Eliminate(victim, eliminator);
+        public void Eliminate(string victim, string? eliminator) => _armor.Eliminate(victim, eliminator);
 
         public void Forfeit(string player) => _forfeit.Forfeit(player);
 

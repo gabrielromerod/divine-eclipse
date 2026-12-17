@@ -61,6 +61,12 @@ namespace Divine.Tests.Api
 
             Client zeus = await Connect(t, "zeus");
             await zeus.Until("Welcome");
+            // Armor is only sold at a village or sanctuary, so stand in one first.
+            var hub = t.Rig.Services.GetService(typeof(Divine.Combat.CombatHub)) as Divine.Combat.CombatHub;
+            Divine.Combat.MatchCombat? fight = null;
+            for (int i = 0; i < 50 && (fight = hub!.Of(t.MatchId)) == null; i++) await Task.Delay(50);
+            var shop = fight!.World.Map.Shops[0].Point;
+            fight.Game.Units[fight.IndexOf("zeus")].position = shop;
             await zeus.Send(new { type = "ForgeStart", purchaseId = "f1", amount = 50_000 });
 
             Assert.Equal(3_050_000, (await zeus.Until("ForgeResult")).GetProperty("armor").GetInt64());
@@ -69,13 +75,17 @@ namespace Divine.Tests.Api
         }
 
         [Fact]
-        public async Task CombatMessagesAreRefusedUntilTheSimulationExists()
+        public async Task SnapshotsStreamAndInteractIsStillRefused()
         {
             using ApiTable t = await ApiTable.SeatFour();
             await t.PayAll();
             Client zeus = await Connect(t, "zeus");
             await zeus.Until("Welcome");
-            await zeus.Send(new { type = "Attack" });
+            await zeus.Send(new { type = "Input", mx = 1, mz = 0 });
+            var frame = await zeus.Until("Snapshot");
+            Assert.Equal(0, frame.GetProperty("you").GetProperty("unit").GetInt32());
+            Assert.True(frame.GetProperty("units").GetArrayLength() >= 4);
+            await zeus.Send(new { type = "Interact" });
             Assert.Equal("NOT_IMPLEMENTED", (await zeus.Until("Error")).GetProperty("code").GetString());
         }
 

@@ -4,7 +4,7 @@ namespace Divine.Core
     public static class MatchTiming
     {
         public const long FundingSeconds = 60;
-        public const long PreparationSeconds = 5 * 60;
+        public const long PreparationSeconds = 2 * 60;
         public const long CombatEndSeconds = 15 * 60;
         public const long SuddenDeathSeconds = 60;
     }

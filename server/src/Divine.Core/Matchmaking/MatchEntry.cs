@@ -8,14 +8,15 @@ namespace Divine.Core
         public string Id { get; }
         public Match Match { get; }
         public ILedgerPort Ledger { get; }
-        public IReadOnlyDictionary<string, Draw> Draws { get; }
+        public ChampionPicks Picks { get; }
+        public IReadOnlyDictionary<string, Draw> Draws => Picks.Current;
 
         public MatchEntry(string id, Match match, ILedgerPort ledger, IReadOnlyDictionary<string, Draw> draws)
         {
             Id = id;
             Match = match;
             Ledger = ledger;
-            Draws = draws;
+            Picks = new ChampionPicks(draws);
         }
     }
 

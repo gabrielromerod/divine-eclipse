@@ -71,6 +71,24 @@ namespace DivineEclipse.Arena.UI
             p.Stroke();
             if(game.Clock.Combat)Circle(p,center,r*game.Clock.Radius/(half*Mathf.Sqrt(2)),Gold,1.7f);
             Circle(p,center,3,Gold);
+            float scale=r/(half*Mathf.Sqrt(2));
+            foreach(var m in game.Markers)
+            {
+                var at=Point(m.at);
+                switch(m.kind)
+                {
+                    case MarkerKind.Sanctuary:Circle(p,at,m.radius*scale,new Color32(120,235,150,255),1.4f);break;
+                    case MarkerKind.Altar:Circle(p,at,3,new Color32(190,120,255,255));Circle(p,at,m.radius*scale,new Color32(190,120,255,255),1.2f);break;
+                    case MarkerKind.Loot:Circle(p,at,m.mine?5.2f:4.2f,m.mine?Color.white:Color.black);Circle(p,at,m.mine?3.6f:3f,new Color32(255,221,64,255));break;
+                    case MarkerKind.Cache:
+                        // Armor cache: a gold diamond, so every free reward on the map reads as gold.
+                        p.BeginPath();p.MoveTo(at+Vector2.up*5);p.LineTo(at+Vector2.right*5);p.LineTo(at+Vector2.down*5);p.LineTo(at+Vector2.left*5);p.ClosePath();
+                        p.fillColor=new Color32(255,214,64,255);p.Fill();p.strokeColor=Color.white;p.lineWidth=1.2f;p.Stroke();break;
+                    case MarkerKind.Shop:Circle(p,at,4.2f,Color.white);Circle(p,at,3,new Color32(255,140,200,255));break;
+                    case MarkerKind.LostRelic:Circle(p,at,3,new Color32(255,160,60,255));break;
+                    case MarkerKind.Relic:Circle(p,at,4.5f,new Color32(255,90,90,255));Circle(p,at,6.5f,new Color32(255,90,90,255),1.4f);break;
+                }
+            }
             foreach(var u in game.Units)
             {
                 if(u.Hero||u.Kind==Camp.Minor&&r<100)continue;

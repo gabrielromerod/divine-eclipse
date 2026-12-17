@@ -26,6 +26,8 @@ namespace Divine.Tests.Api
             Operator.DefaultRequestHeaders.Add("X-Operator-Key", OperatorKey);
         }
 
+        public IServiceProvider Services => _factory.Services;
+
         public HttpClient Operator { get; }
 
         public HttpClient Anonymous() => _factory.CreateClient();

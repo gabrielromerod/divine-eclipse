@@ -55,6 +55,8 @@ namespace DivineEclipse.Arena
         public float Step=>1f/c.ticksPerSecond;
         // Add seconds in tick space so a two-second reveal ends exactly 60 steps after the cast.
         public double After(float seconds)=>(Ticks+(double)(seconds*c.ticksPerSecond))/c.ticksPerSecond;
+        public double PreparationSeconds=>c.preparation;
+        public double DurationSeconds=>c.duration;
         public bool Combat=>MatchSeconds>=c.preparation;
         public bool Finished=>MatchSeconds>=c.duration;
         public int Tier { get; private set; }

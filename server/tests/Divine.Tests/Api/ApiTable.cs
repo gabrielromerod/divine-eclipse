@@ -59,6 +59,18 @@ namespace Divine.Tests.Api
         public Task<HttpResponseMessage> Play(string player, string path, object? body = null) =>
             Players[player].PostAsJsonAsync($"/matches/{MatchId}/{path}", body ?? new { });
 
+        /// <summary>Moves a champion into a village so the shop rule lets it buy.</summary>
+        public async Task StandAtShop(string player) => await Place(player, null);
+
+        /// <summary>Puts a champion at a point, or in the first village when none is given. Waits for the fight to exist.</summary>
+        public async Task Place(string player, DivineEclipse.Arena.GroundPoint? point)
+        {
+            var hub = (Divine.Combat.CombatHub)Rig.Services.GetService(typeof(Divine.Combat.CombatHub))!;
+            Divine.Combat.MatchCombat? fight = null;
+            for (int i = 0; i < 60 && (fight = hub.Of(MatchId)) == null; i++) await Task.Delay(50);
+            fight!.Game.Units[fight.IndexOf(player)].position = point ?? hub.Layout.Shops[0].Point;
+        }
+
         public void Dispose() => Rig.Dispose();
     }
 }

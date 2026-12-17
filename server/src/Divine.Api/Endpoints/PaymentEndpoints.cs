@@ -36,7 +36,9 @@ namespace Divine.Api.Endpoints
                     SimulatedPayment.Verify(SimulatedPayment.Reference(entry.Id, wallet, amount), body.Signature);
 
                     CollectStatus status = entry.Match.Pay(wallet);
-                    if (status == CollectStatus.InsufficientFunds) throw new InvalidOperationException("BALANCE_SHORT");
+                    // A wallet that was never funded is the same refusal: nothing was collected.
+                    if (status == CollectStatus.InsufficientFunds || status == CollectStatus.UnknownWallet)
+                        throw new InvalidOperationException("BALANCE_SHORT");
                     return Results.Ok(new { payment = status.ToString(), state = entry.Match.State.ToString() });
                 }));
         }

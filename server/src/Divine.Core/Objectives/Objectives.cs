@@ -28,6 +28,7 @@ namespace Divine.Core
         private readonly CoopNegotiation _coop;
         private readonly LootBook _loot;
         private readonly RelicBook _relic;
+        private readonly CacheBook _caches;
         private long _nextSlot = ContractRules.IssueEverySeconds;
 
         internal Objectives(MatchEconomy economy, ObjectiveContext match)
@@ -37,12 +38,14 @@ namespace Divine.Core
             _payouts = new ContractPayouts(economy, _book, match.RosterOrder);
             _coop = new CoopNegotiation(_book);
             _loot = new LootBook(economy);
+            _caches = new CacheBook(economy);
             _relic = new RelicBook(economy, _loot);
         }
 
         public IReadOnlyList<Contract> Contracts => _book.All;
         public IReadOnlyList<Contract> ContractsFor(string player) => _book.VisibleTo(player);
         public IReadOnlyList<LootDrop> Loot => _loot.All;
+        public IReadOnlyList<ArmorCache> Caches => _caches.All;
         public RelicState RelicState => _relic.State;
         public long RelicFund => _relic.Fund;
         public long RelicProgress => _relic.Progress;
@@ -75,6 +78,8 @@ namespace Divine.Core
         }
 
         public void Pickup(string lootId, string player) { Playing(); Acting(player); _loot.Pickup(lootId, player); }
+
+        public void TakeCache(string cacheId, string player) { Playing(); Acting(player); _caches.Take(cacheId, player); }
 
         public void Secure(string lootId, string player) { Playing(); _loot.Secure(lootId, player); }
 

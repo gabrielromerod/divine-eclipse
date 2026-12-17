@@ -21,12 +21,15 @@ namespace DivineEclipse.Visuals
         public PracticeSession Session { get; private set; }
         public bool Running=>Session!=null;
         public bool Paused { get; private set; }
+        // Set during a server match: the session is a mirror and every action goes to the server.
+        public IMatchLink Link { get; set; }
 
         readonly Weather[] shown=new Weather[4];
         readonly string[] blessings={"Strength","Healing","Vitality","Resistance"};
         readonly List<Rect> tagPositions=new List<Rect>(40);
         PracticeActor[] actors;
         PracticeMarks marks;
+        WorldProps props;
         Transform stage,focus;
         float accrued,nextHud,zoom;
         bool mouseBasic,attackTap,ended;
@@ -62,8 +65,9 @@ namespace DivineEclipse.Visuals
         void ResetStage()
         {
             if(Session!=null)Session.OnNotice-=Notice;
+            Link=null;
             if(stage){stage.gameObject.SetActive(false);Destroy(stage.gameObject);}
-            Session=null;actors=null;marks=null;
+            Session=null;actors=null;marks=null;props=null;
             aimKey=selectedSlot=-1;
             mouseBasic=attackTap=ended=Paused=false;
             accrued=nextHud=0;zoom=9.2f;
@@ -89,8 +93,28 @@ namespace DivineEclipse.Visuals
             Present(0,true);
             hud.Toast("Explore regions and clear camps for XP",3.25f);
         }
+        // Builds a mirror of a server match. Every champion is listed, the local player first.
+        public PracticeSession OpenMatch(IReadOnlyList<string> lineup)
+        {
+            ResetStage();
+            var config=hud.catalog.settings;
+            Session=PracticeSession.ForMatch(world.Map,new UnitySurface(),config.climate,config.progression,
+                config.combat,lineup,world.Passes());
+            Session.OnNotice+=Notice;
+            stage=new GameObject("Server match").transform;
+            stage.SetParent(transform,false);
+            actors=new PracticeActor[Session.Units.Length];
+            for(int i=0;i<actors.Length;i++)
+                actors[i]=new PracticeActor(Session.Units[i],hud.catalog,stage);
+            marks=new PracticeMarks(hud.catalog,stage);
+            props=new WorldProps(stage);
+            hud.Select(lineup[0]);hud.Population(lineup.Count-1);hud.Show(Session);
+            Present(0,true);
+            return Session;
+        }
         public void Choose()
         {
+            if(Link!=null){Link.Quit();return;}
             ResetStage();hud.Show(null);
             lens.orthographicSize=11.2f;
             lens.transform.SetPositionAndRotation(View*Vector3.back*Distance,View);
@@ -98,7 +122,7 @@ namespace DivineEclipse.Visuals
         }
         public void Skip()
         {
-            if(!Running||Session.Finished||Paused||Session.Clock.Combat)return;
+            if(!Running||Link!=null||Session.Finished||Paused||Session.Clock.Combat)return;
             Session.Skip();
             hud.Toast("Combat begins   ·   Alliances have ended");
             WeatherDisplay();hud.Refresh();
@@ -107,7 +131,7 @@ namespace DivineEclipse.Visuals
         void Resume()=>SetPause(false);
         public void SetPause(bool value)
         {
-            if(!Running || Session.Finished || Paused==value)return;
+            if(!Running || Link!=null || Session.Finished || Paused==value)return;
             Paused=value;
             aimKey=selectedSlot=-1;mouseBasic=attackTap=false;
             foreach(var actor in actors)actor.Freeze(value);
@@ -181,6 +205,7 @@ namespace DivineEclipse.Visuals
         void Request(int slot,GroundPoint target,bool assist)
         {
             var p=Session.Player;
+            if(Link!=null){Link.Ability(slot,target,assist);return;}
             if(Session.Cast(p,slot,target,assist)){hud.Refresh();return;}
             if(!p.Xp.Unlocked(slot))hud.Toast("Unlock at "+Session.Awards.thresholds[slot==2?1:3]+" XP",1.1f);
             else if(p.Ready(slot))hud.Toast(Session.Clock.Now<p.rootEnd?"Rooted":"Aim at clear ground",1);
@@ -235,6 +260,16 @@ namespace DivineEclipse.Visuals
             if(Paused || ended)return;
             var movement=Controls(keys);
             bool held=mouseBasic || hud.Attacking || keys!=null && keys.spaceKey.isPressed;
+            if(Link!=null)
+            {
+                Link.Steer(movement);
+                if(held||attackTap)
+                    Link.Attack(Session.Assisted(Session.Player,Session.Reach(Session.Player,0))?.position??Session.Player.position);
+                attackTap=false;
+                Link.Advance(Time.deltaTime);
+                Present(Time.deltaTime,false,held);
+                return;
+            }
             accrued+=Time.deltaTime;
             float step=Session.Clock.Step;
             while(accrued>=step && !Session.Finished)
@@ -255,6 +290,7 @@ namespace DivineEclipse.Visuals
         {
             WeatherDisplay();
             foreach(var actor in actors)actor.Sync(Session,dt,snap);
+            if(props!=null)props.Sync(Session,Time.time);
             var at=actors[0].Body.position+Vector3.up*.83f;
             float size=Session.Player.ground.high?11.7f:9.2f;
             zoom=Mathf.Lerp(zoom,size,snap?1:1-Mathf.Exp(-5*dt));

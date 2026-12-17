@@ -37,6 +37,7 @@ namespace Divine.Core
         public IReadOnlyList<string> Roster => _roster.Players;
         public IReadOnlyCollection<string> Paid => _roster.Paid;
         public IReadOnlyList<string> Alive => _standings.Alive;
+        public long Elapsed => _phases.Elapsed(_clock.NowSeconds);
         public long PhaseEndsAt => _phases.EndsAt(State);
         public long StakeOf(string player) => _roster.StakeOf(player);
 

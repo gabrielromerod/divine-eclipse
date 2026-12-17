@@ -8,10 +8,11 @@ namespace Divine.Api.Endpoints
     {
         public static void MapPlay(this IEndpointRouteBuilder app)
         {
-            app.MapPost("/matches/{id}/armor/buy", (string id, BuyArmorRequest body, HttpContext http, AuthService auth, MatchDirector director) =>
+            app.MapPost("/matches/{id}/armor/buy", (string id, BuyArmorRequest body, HttpContext http, AuthService auth, MatchDirector director, Divine.Combat.CombatHub hub) =>
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, wallet) =>
                 {
                     if (string.IsNullOrWhiteSpace(body.PurchaseId)) throw new ArgumentException("purchaseId");
+                    Divine.Combat.ShopRule.Require(hub, id, wallet);
                     entry.Match.BuyArmor(body.PurchaseId, wallet, body.Amount);
                     return Results.Ok(new
                     {

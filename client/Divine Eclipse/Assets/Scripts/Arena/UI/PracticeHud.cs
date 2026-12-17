@@ -348,8 +348,10 @@ namespace DivineEclipse.Arena.UI
             hp.EnableInClassList("critical",u.hp<.25f*u.MaxHp);
             xp.style.width=Length.Percent(full?100:100f*(u.Xp.Experience-start)/(milestones[level]-start));
             labels["phase"].text=clock.Combat?$"Combat    {Math.Ceiling(clock.Radius)} m":"Preparation";
-            labels["time"].text=TimeText(clock.MatchSeconds);
-            Toggle(skip,!clock.Combat);
+            // Preparation counts down to the fight. In the fight the clock counts down to the end of the match.
+            labels["time"].text=TimeText(Math.Max(0,(clock.Combat?clock.DurationSeconds:clock.PreparationSeconds)-clock.MatchSeconds));
+            // In a server match the countdown alone ends preparation, so there is no skip button.
+            Toggle(skip,!clock.Combat && !session.Versus);
             Toggle(labels["toast"],clock.Now<hideAt);
             for(int i=0;i<4;i++)
             {

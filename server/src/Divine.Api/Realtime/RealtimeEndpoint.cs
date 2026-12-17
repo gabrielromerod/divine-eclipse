@@ -1,3 +1,4 @@
+using Divine.Combat;
 using Divine.Core;
 
 namespace Divine.Api.Realtime
@@ -8,7 +9,7 @@ namespace Divine.Api.Realtime
         public static void MapRealtime(this WebApplication app)
         {
             app.UseWebSockets();
-            app.Map("/ws/matches/{id}", async (string id, HttpContext http, AuthService auth, MatchDirector director) =>
+            app.Map("/ws/matches/{id}", async (string id, HttpContext http, AuthService auth, MatchDirector director, CombatHub hub) =>
             {
                 if (!http.WebSockets.IsWebSocketRequest)
                 {
@@ -16,7 +17,7 @@ namespace Divine.Api.Realtime
                     return;
                 }
                 using var socket = await http.WebSockets.AcceptWebSocketAsync();
-                await new MatchSession(socket, director, auth, id).Run(http.RequestAborted);
+                await new MatchSession(socket, director, auth, hub, id).Run(http.RequestAborted);
             });
         }
     }

@@ -97,6 +97,17 @@ namespace DivineEclipse.Visuals
                 Animate(death,.06f);animator.speed=1;fallUntil=now+1.75;
             }
         }
+        LineRenderer armorRing;
+        // A cyan ring at the feet shows how many armor pieces are still intact (thicker is stronger).
+        void ShowArmor(PracticeSession game)
+        {
+            int pieces=unit.Hero && unit.Id<game.Armor.Length?game.Armor[unit.Id]:0;
+            if(pieces>0 && armorRing==null)
+                armorRing=WorldProps.Ring(model.transform,new Color32(90,220,255,255),.95f,.08f,.1f);
+            if(armorRing==null)return;
+            armorRing.gameObject.SetActive(pieces>0 && unit.Alive);
+            armorRing.startWidth=armorRing.endWidth=.05f+.06f*pieces;
+        }
         public void Sync(PracticeSession game,float dt,bool snap)
         {
             seen=game.Sees(game.Player,unit);
@@ -114,6 +125,7 @@ namespace DivineEclipse.Visuals
             float k=snap || (Body.position-at).sqrMagnitude>1?1:1-Mathf.Exp(-39*dt);
             Body.SetPositionAndRotation(Vector3.Lerp(Body.position,at,k),
                 Quaternion.Slerp(Body.rotation,heading,snap?1:1-Mathf.Exp(-25*dt)));
+            ShowArmor(game);
             if(!unit.Alive)return;
             if(pose==0 && unit.Busy)Animate(actions[unit.slot]);
             if(game.Clock.Now<holdUntil || unit.Busy)return;
