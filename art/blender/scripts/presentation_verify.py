@@ -121,7 +121,37 @@ def max_abs(samples, field):
     return max(abs(float(r[field])) for r in samples if r[field])
 
 
+def terraces_and_keys():
+    # The ridge check places every kit in both observer roles on the actual ground.
+    ground, curves = rows("HighGround"), rows("AnimationKeys")
+    assert len(ground) == 192 and len(curves) == 160
+    assert Counter((r["observer"], r["control"]) for r in ground) == {
+        pair: 6 for pair in product(ROSTER, ("AI", "human"))}
+    for name in ROSTER:
+        samples = [r for r in ground if r["observer"] == name]
+        for control in ("human", "AI"):
+            heights = [round(float(r["y"]), 3) for r in samples if r["control"] == control]
+            assert heights == [0, 0, 2.4, 4.8, 7.2, 7.369]
+        for k in ("basicM", "h1M", "h2M", "ultimateM", "speedMps"):
+            assert len({r[k] for r in samples}) == 1
+        for r in samples:
+            high = float(r["y"]) >= 1.25
+            assert r["high"] == r["visibleAt21"] == r["visibleAt24"] == str(high)
+            assert r["sightM"] == ("24" if high else "19")
+            assert r["visibleAt19"] == "True" and r["visibleAt25"] == r["visibleInCoverAt1"] == "False"
+            assert float(r["speedMps"]) == speed(name)
+        clips = {c["name"]: c for c in read(CHECK / (name + "-Unity.json"))["clips"]}
+        assert set(clips) == {r["clip"] for r in curves if r["actor"] == name} == set(CLIPS)
+        for row in (r for r in curves if r["actor"] == name):
+            assert row["compression"] == "KeyframeReduction" and int(row["fps"]) == 30
+            assert int(row["frames"]) == clips[row["clip"]]["frames"]
+            assert (float(row["rotationError"]),float(row["positionError"]),float(row["scaleError"])) == (.025,.01,.01)
+            assert 0 < int(row["storedKeys"]) < int(row["denseReferenceKeys"]) == int(row["frames"]) * int(row["floatCurves"])
+    print(len(ground), "vision comparisons,", sum(int(c["storedKeys"]) for c in curves), "keys across", len(curves), "clips.")
+
+
 def motion():
+    terraces_and_keys()
     creatures = {g["id"] for g in table("Guardians")}
     actors = set(ROSTER).union(creatures)
     assert len(creatures) == 9 and len(actors) == 25
