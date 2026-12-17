@@ -94,8 +94,9 @@ def main(argv):
             actor(key);audit.unity_check(key)
     elif task=='details':
         import signals,icons
-        signals.generate(g)
-        icons.generate(g)
+        for key in [g,*options]:
+            signals.generate(key)
+            icons.generate(key)
     elif task=='signals':
         import signals
         signals.generate(g)

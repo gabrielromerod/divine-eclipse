@@ -24,6 +24,23 @@ def checkpoints():
                          for i in (0,2,4,7,9,11,13,16))
         proof_grid(files,8,OUT/f'Presentation/{region}Motion.png',1)
 
+def at_distance():
+    folder=OUT/'Presentation/Distance'
+    pairs=[]
+    for file in sorted(folder.glob('*_Control.png')):
+        name=file.name.removesuffix('_Control.png')
+        a=read(folder/(name+'.png'))[:,:,:3].astype(np.int16)
+        b=read(file)[:,:,:3].astype(np.int16)
+        d=np.maximum(0,(b-a).sum(axis=2))
+        y,x=np.where(d>36)
+        print(name,len(x),min(x),min(y),max(x),max(y))
+        # Native pixels with the same camera and lighting. The third column
+        # maps reductions in the summed RGB channels to a scalar brightness.
+        pairs.append(np.hstack([v[258:466,533:822] for v in
+            (a,b,np.repeat(np.minimum(255,d*2)[:,:,None],3,axis=2))]))
+    png(OUT/'Presentation/Distance.png',np.vstack(pairs).astype(np.uint8))
+
 if __name__=='__main__':
-    if 'motion' in sys.argv:checkpoints()
+    if 'distance' in sys.argv:at_distance()
+    elif 'motion' in sys.argv:checkpoints()
     else:identities()

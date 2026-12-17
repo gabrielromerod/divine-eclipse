@@ -6,11 +6,11 @@
     "meters": 1.0499999523162842,
     "footprintM": 1.0499999523162842,
     "warning": 0.44999998807907104,
-    "peakScreenLayers": 0.0382843017578125,
-    "peakCoveredLayers": 2.962219715118408,
+    "peakScreenLayers": 0.0241546630859375,
+    "peakCoveredLayers": 2.9533581733703613,
     "peakParticles": 17,
     "cap": 18,
-    "peakOverdraw": 12,
-    "peakVisibleLayers": 10,
+    "peakOverdraw": 10,
+    "peakVisibleLayers": 9,
     "samples": 32
 }

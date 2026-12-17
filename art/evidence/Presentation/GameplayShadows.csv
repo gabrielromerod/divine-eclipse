@@ -1,0 +1,7 @@
+actor,location,x,z,pipeline,zoom,casters,changedPx,peakRGBSum,meanRGBSum,restoredDeltaPx
+Athena,Court,8.00,-11.00,Desktop_RPAsset,9.20,1,2517,209,109.0,0
+Athena,Road,9.00,-35.80,Desktop_RPAsset,11.70,1,932,197,92.1,0
+Athena,Meadow,13.80,32.40,Desktop_RPAsset,9.20,1,2642,258,164.3,0
+Raijin,Court,8.00,-11.00,Desktop_RPAsset,9.20,1,2761,233,106.3,0
+Raijin,Road,9.00,-35.80,Desktop_RPAsset,11.70,1,1363,320,88.6,0
+Raijin,Meadow,13.80,32.40,Desktop_RPAsset,9.20,1,3028,310,158.6,0

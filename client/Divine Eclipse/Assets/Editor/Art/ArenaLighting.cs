@@ -145,7 +145,10 @@ namespace DivineEclipse.Art
             sun.shadowBias=.19f;
             sun.shadowNormalBias=.32f;
             sun.shadowNearPlane=.15f;
-            sun.shadowStrength=.73f;
+            // Keep the drum ring and spear visible at a 9.2–11.7 m ortho
+            // size. The budget pipelines already use hard shadows.
+            options.softShadowQuality=SoftShadowQuality.Low;
+            sun.shadowStrength=.95f;
             sun.lightmapBakeType=LightmapBakeType.Mixed;
             Record("Arena · Corona skybox","Assigned",SkyFile);
         }

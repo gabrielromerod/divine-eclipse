@@ -5,7 +5,7 @@ from itertools import product
 import json
 import sys
 
-from catalog import CHECK, CLIPS, OUT, ROOT, ROSTER, UA, UNITY, rel, speed, write_json
+from catalog import CHECK, CLIPS, MVP, OUT, ROOT, ROSTER, SLOTS, UA, UNITY, icon, rel, speed, vfx, write_json
 from practice_verify import PROJECT, DEST, read, table, unity_metadata
 from verify import git, digest
 
@@ -50,15 +50,40 @@ def compare_layout():
     return dict(sites=sum(sites.values()), roads=sum(roads.values()), dressing=preserved)
 
 
+def verify_emblems():
+    # The basic emblem is shared by the icon and actor-independent particle seal.
+    # Check that palette changes in serialized effects stop at the color field.
+    andes = [name for name, (realm, role) in ROSTER.items() if realm == "Inca"]
+    icons = {icon(name, slot) for name in andes for slot in SLOTS}
+    icons.add(icon("Raijin", "Basic"))
+    def seal(name, slot):
+        return vfx(name, slot).parent / f"DE_{name}_{slot}_Seal.png"
+    seals = {seal("Raijin", "Basic"), seal("Inti", "Basic"), seal("Viracocha", "H1")}
+    effects = {vfx(name, slot) for name in andes for slot in SLOTS}
+    revised = {ROOT / f for f in git("diff", "--name-only", BASE, "--", rel(UNITY / "VFX"),
+                                        rel(UNITY / "UI/AbilityIcons")).splitlines()}
+    assert revised == icons | seals | effects, revised ^ (icons | seals | effects)
+    for prefab in effects:
+        delta = git("diff", "-U0", BASE, "--", rel(prefab))
+        edits = [s[1:].lstrip() for s in delta.splitlines() if s.startswith(("+", "-"))
+                 and not s.startswith(("---","+++"))]
+        assert edits and all(s.startswith("maxColor:") for s in edits), prefab
+    previews = UA / "Editor/Art/AbilityPreviews.json"
+    def inputs(items):
+        return [{k:v for k,v in x.items() if k not in ("accent","light")} for x in items["items"]]
+    assert inputs(read(previews)) == inputs(before(previews))
+    return dict(icons=len(icons), seals=len(seals), recoloredEffects=len(effects),
+                changedEffectGeometryOrTiming=0)
+
+
 def scope():
     revision = git("rev-parse", BASE)
     git("merge-base", "--is-ancestor", revision, "HEAD")
     groups = {
         "programsAndServer": [ROOT / p for p in ("server", "programs", "backend")],
         "site": [ROOT / p for p in ("web", "landing", "presentation", "site")],
-        "simulation": [UA / "Scripts/Arena", UNITY / "Environment/Arena/DE_Practice.asset",
+        "simulation": [*(UA / "Scripts/Arena").rglob("*.cs"), UNITY / "Environment/Arena/DE_Practice.asset",
                        DEST / "Tuning.json", UA / "Editor/Art/Roster.json"],
-        "effectsAndIcons": [UNITY / "VFX", UNITY / "UI/AbilityIcons"],
         "training": [UA / "Scenes/SunTrial.unity", UA / "Training", UA / "Settings/TrainingPanel.asset",
                      PROJECT / "ProjectSettings/EditorBuildSettings.asset"],
         "services": [UA / "PlayerAuthentication", UA / "Resources/Telemetry", PROJECT / "Packages"],
@@ -76,7 +101,8 @@ def scope():
                  "docs/README.md", "docs/11-open-items.md", "README.md", "art/",
                  rel(PROJECT / "ArenaTools") + "/", rel(PROJECT / "ProjectSettings/QualitySettings.asset"),
                  *(rel(UA / p) + "/" for p in ["Art", "Editor/Art", "Scripts/Visuals", "Settings"]),
-                 rel(UA / "Scenes/Arena_MVP.unity"), rel(UA / "Scenes/Arena_MVP") + "/")
+                 rel(UA / "Scripts/Arena/UI/Practice.uss"), rel(UA / "Scenes/Arena_MVP.unity"),
+                 rel(UA / "Scenes/Arena_MVP") + "/")
     changes = git("diff", "--name-only", revision, "HEAD").splitlines()
     outside = [p for p in changes if not p.startswith(permitted)]
     assert not outside, outside
@@ -86,7 +112,7 @@ def scope():
                   sunTrialSHA256=digest(UA / "Scenes/SunTrial.unity"),
                   defaultScenesSHA256=digest(PROJECT / "ProjectSettings/EditorBuildSettings.asset"),
                   tuningSHA256=digest(UNITY / "Environment/Arena/DE_Practice.asset"),
-                  otherRegions=compare_layout())
+                  otherRegions=compare_layout(), displayEdits=verify_emblems())
     write_json(PROOF / "Scope.json", result)
     print("Unchanged simulation, design and services.", len(metadata), "unique GUIDs.", result["otherRegions"])
 
@@ -126,6 +152,10 @@ def motion():
             assert Counter(r["clip"] for r in walk) == {"Run": 37, "BasicAttack": 37}
             if g == "Anubis":
                 assert all(r["staffGapMm"] for r in walk if r["clip"] == "Run")
+            if g not in MVP:
+                receipt = read(CHECK / (g + "-releases.json"))
+                assert receipt["playMode"] and receipt["consoleErrors"] == 0 and len(receipt["items"]) == 4
+                assert all(r["fired"] == 1 for r in receipt["items"])
             summary["maxPlantedGapMm"] = max_abs(walk, "stanceGapMm")
             if int(profile["staffTips"]):
                 summary["maxWalkingTipGapMm"] = max_abs(walk, "staffGapMm")
@@ -134,6 +164,10 @@ def motion():
                 clips = read(CHECK / (g + suffix + ".json"))
                 assert set(clips) == set(CLIPS) and not any(c["groups"] for c in clips.values()), g
         summaries.append(summary)
+    trials = rows("GameplayShadows")
+    assert len(trials) == 6 and {(s["actor"], s["location"]) for s in trials} == set(
+        product(("Athena", "Raijin"), ("Court", "Road", "Meadow")))
+    assert all(int(s["changedPx"]) >= 500 and int(s["restoredDeltaPx"]) == 0 for s in trials)
     springs = rows("Springs")
     qualities = ("Budget", "Desktop")
     assert len(springs) == 64 and {(r["actor"], r["quality"], r["clip"]) for r in springs} == set(
