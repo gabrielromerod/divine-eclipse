@@ -1,5 +1,5 @@
 {
-  "revision": "12a408d325aa4fa5a7ee3271778ed35c8b5afe7f",
+  "revision": "cde116b070ad1da0ca08d1afd4c9665b1fbf97be",
   "unity": "6000.7.0f1",
   "snapshot": [
     "Assets",
@@ -7,7 +7,7 @@
     "ProjectSettings"
   ],
   "newLibrary": true,
-  "initialRefreshSeconds": 89.32,
+  "initialRefreshSeconds": 206.491,
   "distinctAssetPaths": 1425,
   "exitCode": 0,
   "validation": "DIVINE_ECLIPSE_IMPORT_OK 16 valid avatars, 160 played clips, 48 releases, 64 effects, 64 icons, 74 kit modules, Assets/Scenes/SunTrial.unity",
@@ -24,7 +24,7 @@
     "WARNING: Shader Unsupported: 'Universal Render Pipeline/VR/SpatialMapping/Wireframe'",
     "Token refresh failed. Unity resolved local entitlement details."
   ],
-  "logSHA256": "48bfcb53c0d794a4a5120f1987ee2bfb5d474ebae9870cdf9cfe4a2394b97faf",
+  "logSHA256": "e357f51b33c7748d330be104ca682fc27dd56e78e2f93c04b7a2a9d6f470f8ba",
   "matchesWorkingEditor": {
     "Sites.csv": "6cb3239152d5cc01aa81b94dd48353fa849e9f54b75084394e8537042ee2fbda",
     "ImportOpen.txt": "9d41ad9e59702d930ab91128943ffcb4e4bd7f1417a7bff7c7f40501f31e9a6b",

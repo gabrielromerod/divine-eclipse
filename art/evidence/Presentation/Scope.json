@@ -3,8 +3,7 @@
   "protected": {
     "programsAndServer": 14,
     "site": 0,
-    "simulation": 45,
-    "effectsAndIcons": 682,
+    "simulation": 19,
     "training": 9,
     "services": 8,
     "design": 12
@@ -37,5 +36,11 @@
         "addition": "DE_Eclipse_VesperWings"
       }
     }
+  },
+  "displayEdits": {
+    "icons": 17,
+    "seals": 3,
+    "recoloredEffects": 16,
+    "changedEffectGeometryOrTiming": 0
   }
 }
