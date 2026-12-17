@@ -17,10 +17,21 @@ namespace DivineEclipse.Experience
                 statements[id]=view=new LedgerView(User.wallet,id,Rules.rulesVersion);
             return view;
         }
+        // ASP.NET serializes HTTP DTOs in camel case. The socket uses
+        // JsonSerializer directly, so nested transfers keep CLR member names.
+        static LedgerEntry Transfer(JToken token)
+        {
+            if(token is not JObject row)throw new InvalidOperationException("BAD_RESPONSE");
+            string from=(string)(row["from"]??row["From"]),to=(string)(row["to"]??row["To"]);
+            var amount=row["amount"]??row["Amount"];
+            if(string.IsNullOrEmpty(from)||string.IsNullOrEmpty(to)||amount?.Type!=JTokenType.Integer)
+                throw new InvalidOperationException("BAD_RESPONSE");
+            return new LedgerEntry(from,to,(long)amount);
+        }
         void AddEntry(string id,JToken row,bool realtime)
         {
             var v=View(id);
-            var entries=row["entries"].Select(e=>new LedgerEntry((string)e["from"],(string)e["to"],(long)e["amount"])).ToArray();
+            var entries=row["entries"].Select(Transfer).ToArray();
             if(!v.Apply((int)row["seq"],(string)row["eventId"],(string)row[realtime?"kind":"type"],entries,realtime?Now:0))return;
             if(id==Current.Id)Current.Sequence=v.Seq;
             for(int i=v.Rows.Count-1;i>=0&&v.Rows[i].seq==v.Seq;i--)User.Record(v.Rows[i]);

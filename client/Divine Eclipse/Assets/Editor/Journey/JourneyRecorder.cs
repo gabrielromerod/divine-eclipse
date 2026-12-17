@@ -17,8 +17,8 @@ using Object=UnityEngine.Object;
 namespace DivineEclipse.Tools
 {
     // A separate render target for each real panel avoids taking pictures of
-    // other windows. This runner uses an in-memory account and never touches
-    // the player's preferences, files or network.
+    // other windows. Captures use isolated accounts. Only the explicit
+    // live check invokes the localhost transport and restores its preferences.
     [InitializeOnLoad]
     public sealed partial class JourneyRecorder
     {
@@ -78,7 +78,7 @@ namespace DivineEclipse.Tools
             width=task.StartsWith("intro")?1920:task.EndsWith("phone")?1560:task.EndsWith("tablet")?960:1280;
             height=width==1920?1080:720;
             fps=movie?24:10;
-            if(task!="loading"&&!task.StartsWith("relaunch"))Time.captureFramerate=fps;
+            if(task!="loading"&&task!="live-check"&&!task.StartsWith("relaunch"))Time.captureFramerate=fps;
             Application.runInBackground=true;
             QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
             Application.logMessageReceived+=Message;
@@ -164,6 +164,7 @@ namespace DivineEclipse.Tools
                 if(encoder.ExitCode!=0)errors.Add("Encoder failure");
                 encoder.Dispose();
             }
+            restorePreferences?.Invoke();
             Application.logMessageReceived-=Message;
             foreach(var error in errors)Log(error);
             Log(errors.Count==0?"PASS":"FAIL");
@@ -210,6 +211,7 @@ namespace DivineEclipse.Tools
         {
             yield return null;
             Log($"initialized {width}x{height} at {fps}");
+            if(kind=="live-check"){yield return LivePass();yield break;}
             if(kind.StartsWith("relaunch")){yield return RecoveryPass();yield break;}
             if(kind.StartsWith("scout")){yield return SelectLocations();yield break;}
             if(kind.StartsWith("cinema")||kind.StartsWith("cut")||kind=="intro")
