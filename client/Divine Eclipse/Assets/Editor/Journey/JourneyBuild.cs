@@ -33,6 +33,7 @@ namespace DivineEclipse.Tools
             Directory.CreateDirectory(Proof);
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             DivineEclipse.Art.ArtPipeline.ValidatePlayerPresets();
+            PrologueCut.ValidateLens();
             string[] expected={"Assets/Scenes/Menu.unity","Assets/Scenes/SunTrial.unity","Assets/Scenes/Arena_MVP.unity"};
             var paths=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();
             if(!expected.SequenceEqual(paths))throw new InvalidDataException("Unexpected player scene order");
