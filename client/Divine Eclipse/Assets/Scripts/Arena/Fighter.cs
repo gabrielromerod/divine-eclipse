@@ -70,7 +70,7 @@ namespace DivineEclipse.Arena
         public GroundPoint position,direction,aim;
         public Footing ground;
         public int slot=-1,locked=-1,lastHit=-1,defeats,clears;
-        public bool moving,returning;
+        public bool moving,returning,masked;
         public float hp,shield,slow,haste,resist,vulnerable;
         public double release,recovery,shieldEnd,slowEnd,hasteEnd,resistEnd,vulnerableEnd;
         public double revealed,blindEnd,rootEnd,buffEnd,respawnAt=double.PositiveInfinity;

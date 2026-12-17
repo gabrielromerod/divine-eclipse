@@ -18,7 +18,7 @@ namespace Divine.Combat
             _room = start.Room;
             var seats = _room.Match.Roster;
             Fight = new MatchCombat(_data, _room.Match, seats,
-                seats.Select(w => _room.Draws[w].Champion).ToArray(), _room.Bots);
+                seats.Select(w => _room.Draws[w].Champion).ToArray(), _room.Bots, new ServerSurface(_data.Grid), _data.Grid.Passes);
             foreach (var wallet in seats.Where(_room.Match.HasAbandoned)) Fight.Remove(wallet);
         }
 

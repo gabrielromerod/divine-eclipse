@@ -22,12 +22,12 @@ namespace Divine.Api.Realtime
                 case "Ack": return new { type = "Acked", seq = Int(message, "seq") };
                 case "Leave": return Leave(match, wallet, hub.Of(entry.Id));
                 case "Input": Fight(hub, entry)?.Steer(wallet, Point(message, "mx", "mz")); return null;
-                case "Attack": Fight(hub, entry)?.Order(wallet, 0, Point(message, "x", "z"), true); return null;
+                case "Attack": Fight(hub, entry)?.Submit(wallet, 0, Point(message, "x", "z"), true, Tick(message)); return null;
                 case "Ability":
                     int slot = Int(message, "slot");
                     if (slot < 1 || slot > 3) throw new ArgumentException("slot");
                     bool assist = message.TryGetProperty("assist", out JsonElement a) && a.GetBoolean();
-                    Fight(hub, entry)?.Order(wallet, slot, Point(message, "x", "z"), assist);
+                    Fight(hub, entry)?.Submit(wallet, slot, Point(message, "x", "z"), assist, Tick(message));
                     return null;
                 case "ForgeStart": return Forge(message, match, wallet, Fight(hub, entry));
                 case "ForgeCancel": return new { type = "ForgeResult", status = "cancelled" };
@@ -81,6 +81,8 @@ namespace Divine.Api.Realtime
         }
 
         private static string Text(JsonElement message, string name) => message.GetProperty(name).GetString() ?? "";
+
+        private static long Tick(JsonElement m) => m.TryGetProperty("tick", out var t) ? t.GetInt64() : -1;
 
         private static int Int(JsonElement message, string name) =>
             message.TryGetProperty(name, out JsonElement value) ? value.GetInt32() : 0;

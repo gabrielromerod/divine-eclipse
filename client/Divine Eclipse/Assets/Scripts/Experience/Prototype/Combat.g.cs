@@ -8,8 +8,8 @@ using System;
 using System.Collections.Generic;
 using DivineEclipse.Arena;
     /// <summary>
-    /// The server's ground: an open square with no scenery. Walls and rocks the Unity scene adds are
-    /// visual only for now, so the server keeps every unit inside the arena edge.
+    /// Open ground for the offline replay and geometry-independent rule fixtures.
+    /// Network games pass ServerSurface from GameEngine.
     /// </summary>
     public sealed class FlatSurface : IArenaSurface
     {
@@ -410,13 +410,14 @@ using DivineEclipse.Arena;
         public IReadOnlyCollection<string> Bots { get; }
 
         public MatchCombat(ArenaData data, Core.Match match, IReadOnlyList<string> wallets,
-            IReadOnlyList<string> champions, IReadOnlyCollection<string> bots)
+            IReadOnlyList<string> champions, IReadOnlyCollection<string> bots,
+            IArenaSurface surface = null, ClosingPass[] passes = null)
         {
             _match = match;
             _wallets = wallets;
             Bots = bots;
-            Game = PracticeSession.ForMatch(data.Map, new FlatSurface(data.Map.halfSize), data.Climate,
-                data.Progression, data.Tuning, champions);
+            Game = PracticeSession.ForMatch(data.Map, surface ?? new FlatSurface(data.Map.halfSize), data.Climate,
+                data.Progression, data.Tuning, champions, passes);
             for (int i = 0; i < wallets.Count; i++) if (bots.Contains(wallets[i])) Game.Humans.Remove(i);
             _shield = new ArmorShield(match, wallets);
             Game.Filter = _shield;
@@ -427,6 +428,8 @@ using DivineEclipse.Arena;
             _world = new WorldRules(new WorldMap(data.Map), match, Game, wallets, Announce);
         }
 
+        partial void BeforeStep();
+        partial void AfterStep();
         public long Steps => _steps;
 
         // Exclude replay CPU time from the amount of live simulation owed.
@@ -457,10 +460,12 @@ using DivineEclipse.Arena;
         public void AdvanceStep()
         {
             if (!Running()) return;
+            BeforeStep();
             _inStep = true;
             try { Game.Tick(default); }
             finally { _inStep = false; }
             _steps++;
+            AfterStep();
             ResolveDeaths();
             if (_match.State == MatchState.Ending) return;
             _world.Control();
