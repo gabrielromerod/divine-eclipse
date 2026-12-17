@@ -15,6 +15,13 @@ namespace DivineEclipse.Chain
             public Task Set(string value){if(!string.IsNullOrEmpty(value))token=value;return Task.CompletedTask;}
             public Task Clear(){token=null;return Task.CompletedTask;}
         }
+        // The system chooser must not substitute another installed wallet.
+        sealed class PhantomPackage : IMwaWalletSelectionCache
+        {
+            public Task<string> GetSelectedWalletPackage()=>Task.FromResult("app.phantom");
+            public Task SetSelectedWalletPackage(string packageName)=>Task.CompletedTask;
+            public Task ClearSelectedWalletPackage()=>Task.CompletedTask;
+        }
         const string Site="https://github.com/gabrielromerod/divine-eclipse";
         public static SolanaWalletAdapter Create()
         {
@@ -38,7 +45,7 @@ namespace DivineEclipse.Chain
                     SessionEncryptionPassword=Guid.NewGuid().ToString("N")+Guid.NewGuid().ToString("N")
                 }
             };
-            return new SolanaWalletAdapter(options,RpcCluster.DevNet,authCache:new MemoryCache());
+            return new SolanaWalletAdapter(options,RpcCluster.DevNet,authCache:new MemoryCache(),walletSelectionCache:new PhantomPackage());
         }
     }
 }
