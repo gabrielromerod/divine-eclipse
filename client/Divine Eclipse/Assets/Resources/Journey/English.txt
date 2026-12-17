@@ -372,7 +372,7 @@ step.accept	Accept Altar of Faith
 voice.training.accept	Open contracts have a shared budget and an expiry time. Accept Altar of Faith. Follow the purple ring to earn a series of small credits.
 do.accept	Accept contract
 step.altar	Hold the purple ring for two credits
-voice.training.altar	Stand inside the purple circle. Watch your provisional earnings change. The first credit arrives on contact. Hold for another tick. If you step away, paid ticks stay credited.
+voice.training.altar	Stand inside the purple circle. Every fifteen seconds of control earns five cents in test USDC. Hold for two credits. Stepping away pauses the timer. Your paid ticks stay credited.
 do.altar	Hold altar
 step.ledger	Inspect your provisional credits
 voice.training.ledger	Open the activity log. Each altar credit has a unique event identifier. Repeating a message cannot pay it twice. These funds are still inside the match.
@@ -384,11 +384,11 @@ step.secure	Reach the green sanctuary
 voice.training.secure	Deliver the bounty to the green sanctuary to secure it. If you fall or leave before delivery, the bounty drops and someone else can pick it up.
 do.secure	Secure loot
 step.lost	Select the Lost Relic objective
-voice.training.lost	The orange marker is the Lost Relic. In the current prototype, reaching it completes the contract. The center relic is different. Select the orange objective.
+voice.training.lost	The orange marker is the Lost Relic. Carry it to a sanctuary to complete the contract. The center relic is different. Select the orange objective.
 do.lost	Lost Relic
 wrong.lost	Center relic
 step.alliance	Choose a cooperative split
-voice.training.alliance	An alliance can divide a contract. Players propose shares in ten percent steps and must agree before the offer expires. Completion currently needs an operator. Pick a valid split.
+voice.training.alliance	An alliance can divide a contract. Players propose shares in ten percent steps and must agree before the offer expires. Stand together at the same altar to finish. Pick a valid split.
 do.alliance	60 / 40
 wrong.alliance	65 / 35
 step.trade	Select an armor purchase
@@ -418,7 +418,7 @@ voice.training.leave	Combat elimination preserves your earnings. Abandoning forf
 do.leave	Combat elimination
 wrong.leave	Abandoning
 step.disconnect	Choose a safe response to a lost connection
-voice.training.disconnect	If the connection drops, try to resume. A lost connection alone does not count as leaving this prototype. A verified match cancellation refunds the ticket and armor stake.
+voice.training.disconnect	If your connection drops, return within sixty seconds. Missing the deadline counts as leaving. Server downtime pauses that clock. A verified cancellation before settlement refunds your ticket and armor stake.
 do.disconnect	Reconnect
 wrong.disconnect	Leave permanently
 step.settle	Compare your net wallet change
@@ -581,7 +581,7 @@ load.waiting	Arena ready   ·   Waiting for match
 load.ready	Arena ready   ·   Match ready
 load.percent	Arena assets   ·   {0}%
 tip.0	Carry each {0} bounty to a green sanctuary. Falling or abandoning first drops it.
-tip.1	An active purple altar pays {0} on contact, then every {1} seconds while held.
+tip.1	An active purple altar pays {0} every {1} seconds of control.
 tip.2	Preparation lasts {0}. While its health floor holds, no champion can fall below 1 HP.
 tip.3	Camps and bosses grant XP or temporary powers. They never pay test USDC.
 tip.4	Losing a fight preserves secured earnings. Leaving while alive forfeits them, with no ticket refund.
@@ -635,9 +635,9 @@ name.DivineAlliance	Divine Alliance
 name.Explorer	Explorer
 name.Guardian	Guardian
 name.ChampionHunt	Champion Hunt
-goal.AltarOfFaith	Stand on purple for {0} on arrival and every {1} s. Up to {2} payments across this contract.
-goal.LostRelic	Reach the orange marker to recover the Lost Relic.
-goal.DivineAlliance	Agree on a split before completing a cooperative objective.
+goal.AltarOfFaith	Earn {0} per {1} s on purple. Leaving pauses the clock. Up to {2} payments per contract.
+goal.LostRelic	Carry the orange Lost Relic to a sanctuary.
+goal.DivineAlliance	Agree on a split and stand together at one altar.
 goal.Explorer	Discover the assigned locations.
 goal.Guardian	Protect the marked objective.
 goal.ChampionHunt	Eliminate the assigned rival in combat.
@@ -669,7 +669,7 @@ split.part	{0}%   ·   {1}
 split.less	−10%
 split.more	+10%
 split.send	Propose split
-split.finish	Everyone in the split must agree. The current prototype requires an operator to complete the objective.
+split.finish	Everyone in the split must agree. Then meet at the same altar.
 error.SPLIT_INVALID	Include yourself and a partner. Use positive shares in steps of 10% that add up to 100%.
 error.NOT_ACCEPTED	A partner must accept the contract first.
 forge.shop	Forge
@@ -823,7 +823,7 @@ codex.ticks	Moving away stops new payments. You keep earlier credits unless you 
 codex.orange	This is separate from the Final Eclipse relic.
 codex.futurecontract	This objective is part of the design and can be previewed in the guide.
 topic.contractDesign	Planned contract changes
-codex.contractDesign	The design calls for altar payments at {0} s intervals and carrying the Lost Relic to a sanctuary. The guide also demonstrates a {1} s deadline for accepting a proposed split. These differ from ordinary prototype matches.
+codex.contractDesign	Altar control pays every {0} s. Carry the Lost Relic to a sanctuary. All partners have {1} s to agree to an alliance split. Meet at the same altar.
 topic.altars	Read the purple rings
 codex.altars	Each realm has a regional altar. Check the contract board before crossing the ring. While the contract is active, stand inside to collect its remaining ticks.
 topic.loot	Bounty waves
@@ -841,7 +841,7 @@ codex.combat	Eliminations and armor damage are now possible. Watch regional warn
 topic.final	Closing ground
 codex.final	At {0}, the central objective becomes the focus. The ring eventually shrinks to {1} m. Damage outside it increases. Stay mobile and time your return.
 topic.sudden	Sudden death
-codex.sudden	Survivors have up to {0} more seconds. {1} The offline simulation completes the result automatically. A live room may wait for an operator.
+codex.sudden	Survivors have up to {0} more seconds. {1} Exact ties share places and split the prizes.
 topic.north	North   /   Olympus
 codex.north	Stick to the paths near storm clouds. A charged patch off the trail costs {0:0%} of maximum health each second. A lightning strike during a regional event costs {1:0%}. Watch the warning.
 topic.east	East   /   Japanese shrines
@@ -984,7 +984,7 @@ bridge.done	{0}\nPayout   {1}
 bridge.center	Hold the center alone. Capture progress   {0} s
 bridge.cache	Reach a square gold cache first for armor.
 bridge.altar	Stand on an active purple altar to earn test USDC.
-bridge.find	Reach the Lost Relic at the orange marker.
+bridge.find	Collect the orange relic and carry it to a sanctuary.
 bridge.goal	Bring gold pickups to a green sanctuary. Buy armor at pink villages.
 bridge.captured	The center relic has been claimed.
 trial.tag	WAR OF THE PANTHEONS

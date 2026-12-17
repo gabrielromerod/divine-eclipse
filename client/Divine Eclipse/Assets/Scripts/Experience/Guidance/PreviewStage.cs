@@ -239,7 +239,7 @@ namespace DivineEclipse.Experience
             {
                 case Chapter.Altar:
                 case Chapter.Wallet:
-                    if(!Near(sites.Altars[0].Radius)){consecutive=0;Hold=0;break;}
+                    if(!Near(sites.Altars[0].Radius))break;
                     consecutive++;Hold=(float)consecutive/(Hz*rules.altarSeconds);
                     if(consecutive>=Hz*rules.altarSeconds)
                     {
