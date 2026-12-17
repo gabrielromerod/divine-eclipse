@@ -39,6 +39,12 @@ External operations for this pass include Git ref checks and local commits, Unit
 - First training pass reached Home through 37 actions on the real arena. Review found the prompt over the health panel. Split captions from the objective, made the compass interactive and moved delivery to Greek.Sanctuary.shrine.
 - Re-tested the route in 4:3 through all 37 lessons. Added the original 80 s score and five synthesized cues with separate gains for music, SFX and voice. See client/Tools/journey_score.py.
 - Tutorial verification passed at 960 × 720, 1280 × 720 and 1560 × 720. Recorded 8,972 frames in 373.83 s with 37 cues and matching audio and video durations. See art/evidence/ui/tutorial.mp4, tutorial-actions.txt, tutorial-capture.json and training.jsonl. Inputs are scripted, sound is mixed at recorded frames.
+- Implemented wallet, armor preview, queue, champion pick, rechecked payment and reconnect-to-room navigation. Get a fresh match state before every submit, retry or leave. See Experience/Flow/Entry.cs.
+- Added the wallet, activity preview, faucet and stake screen with exact test USDC input, a durability graph and three piece values. See Experience/UI/WalletAndStake.cs.
+- Added matchmaking, instant bot fill, room locks and the shared funding countdown. Payment uses an explicit test wallet confirmation. See Experience/UI/RoomScreens.cs.
+- 15 Edit Mode tests passed. Verified exact quotes including one micro-unit, waiting-room restart, shared deadline, declined and expired payments, locked picks, cancel and retry with a single debit. See art/evidence/ui/entry.jsonl.
+- All three pre-match click paths reached a paid room. Tablet review found a control below its card and an invisible wallet activity action. Constraining the scroll regions and checking all primary buttons against the viewport.
+- The second 4:3, 16:9 and 19.5:9 click pass reached confirmed payment with the controls visible. See art/evidence/ui/payment-controls.txt and */Stake-ready.jpg.
 
 ## Presentation polish · 2026-12-16
 

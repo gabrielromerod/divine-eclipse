@@ -130,12 +130,12 @@ namespace DivineEclipse.Experience
             if(App.InRoom||user.queued)
             {
                 LabelAt(main,user.queued?T("home.queue"):T("home.active",user.openMatchId),"gold strong space");
-                Btn(main,"go.resume",()=>ResumeRequested?.Invoke(),"primary");
+                Btn(main,"go.resume",()=>_=App.ResumeRoom(),"primary");
             }
             else if(!string.IsNullOrEmpty(user.pendingResult))
             {
                 LabelAt(main,T("home.result",user.pendingResult),"strong space");
-                Btn(main,"home.view",()=>ResumeRequested?.Invoke(),"primary");
+                Btn(main,"home.view",()=>_=App.ResumeRoom(),"primary");
             }
             else Btn(main,"go.play",()=>App.Go(Page.Stake),"primary space");
             var secondary=Box(main,"row");
@@ -147,6 +147,5 @@ namespace DivineEclipse.Experience
             Link("go.rankings",Page.Rankings);Link("go.codex",Page.Codex);
             Footer(page);
         }
-        public event Action ResumeRequested;
     }
 }

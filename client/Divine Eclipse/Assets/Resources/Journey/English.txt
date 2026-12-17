@@ -489,3 +489,85 @@ practice.ready	Opening practice
 practice.back	Exit practice
 error.SCENE_UNAVAILABLE	The arena could not open. Return to the menu and try again.
 train.meters	{0:0.0} m
+common.short	{0}…{1}
+wallet.available	AVAILABLE BALANCE
+wallet.checking	Checking your test wallet…
+wallet.requesting	Requesting test funds…
+wallet.address	Test wallet   /   {0}
+wallet.sol	Preview only. A connected wallet would need test SOL for network fees. No SOL is needed for this simulation.
+wallet.received	Added {0} to your test wallet.
+wallet.limit	The faucet becomes available below {0}.
+wallet.grant	Get {0}
+wallet.risk	This build uses simulated funds. In a future mainnet match, entry and armor would come from your own wallet. A loss could cost both.
+wallet.recent	Recent activity
+wallet.none	No entries yet. Request test funds to add your first transaction.
+wallet.begin	Choose an armor stake
+stake.checking	Confirming the armor quote and joining the queue…
+stake.label	OPTIONAL   /   {0} – {1}
+stake.amount	Armor stake in test USDC
+stake.ticket	Entry ticket
+stake.total	Total from your test wallet
+stake.instant	Play now with bots
+stake.quote	Armor durability
+stake.diminishing	Each extra unit adds less protection. The server quotes the whole stake, then calculates combat durability per piece.
+stake.whole	Whole-stake quote
+stake.individual	IN COMBAT
+stake.durability	{0} durability
+stake.each	{0}   ·   {1} HP
+stake.zero	An unfunded piece absorbs nothing. Armor from all sources is capped at {0}. Broken value is at risk.
+piece.0	Head
+piece.1	Torso
+piece.2	Legs
+record.undated	Time unavailable
+record.format	MMM d, yyyy   HH:mm 'UTC'
+event.ticket	Ticket
+event.stake	Armor stake
+event.altar	Altar tick
+event.contract	Contract
+event.loot	Secured loot
+event.armorBuy	Armor purchase
+event.armorBreak	Break credit
+event.armorLost	Armor lost
+event.forfeit	Forfeited
+event.forfeitShare	Forfeit share
+event.prize	Final prize
+event.refund	Refund
+event.settlement	Settlement
+event.faucet	Test faucet
+event.cache	Cache armor
+event.relic	Final relic
+event.unclaimed	Unclaimed pool
+error.CHAMPION_NOT_FOUND	This champion is unavailable in this room.
+queue.found	ROOM FOUND
+queue.wait	SEEKING RIVALS
+queue.filled	{0} of {1} champions ready
+queue.fill	Forming a room of {0}
+queue.assigned	Initial assignment   ·   {0}
+queue.bots	Empty seats fill with bots in {0}
+queue.humans	Waiting for more players
+queue.cancel	Cancel search
+queue.again	Try another search
+queue.pick	Choose a champion
+draft.assignment	Assigning
+draft.locking	Confirming your champion…
+draft.explain	Choose a champion before paying. Each can fight for only one player.
+draft.empty	Waiting for the room’s champion list.
+draft.taken	Locked by {0}
+draft.pick	Choose
+draft.mine	Assigned to you
+draft.locked	Locked for you
+draft.shared	Selection and payment share {0} seconds.
+draft.keep	Skip and keep {0}
+realm.Unknown	Unassigned
+pay.confirmed	PAYMENT CONFIRMED
+pay.heading	PAYMENT REQUEST
+pay.stop	Cancel this entry?
+pay.before	If funding has already closed, we’ll check the room before leaving. Once you have paid, leaving during a match can forfeit your earnings.
+pay.cancel	Cancel entry
+pay.enter	Enter the arena
+pay.pending	Waiting for the test wallet…
+pay.wait	Keep this screen open while we check your payment. Avoid submitting twice.
+pay.wallet	From your test wallet   ·   {0}
+pay.risk	Only test funds are used here. In the planned mainnet version, a ticket and any broken armor could be lost. Leaving a paid match forfeits earnings.
+pay.simulate	Pay {0}
+pay.others	Waiting for the other payments. If funding expires, the cancelled room returns your entry.

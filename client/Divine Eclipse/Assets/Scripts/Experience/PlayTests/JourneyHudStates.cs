@@ -60,6 +60,23 @@ namespace DivineEclipse.Experience.PlayTests
             app.CompleteTutorial().GetAwaiter().GetResult();
             Assert.That(app.Account.avatar,Is.EqualTo("Ra"));
             yield return Capture("Home","go.play","balance");
+            Click("balance");
+            yield return Capture("Wallet-empty","wallet-grant");
+            Click("wallet-grant");
+            yield return Capture("Wallet","wallet-total","wallet.begin","go.activity");
+            Click("wallet.begin");
+            Click("stake-6000000");
+            yield return Capture("Stake","cost","go.match","stake.instant");
+            Click("stake.instant");
+            yield return Capture("Queue","queue.pick");
+            Click("queue.pick");
+            yield return Capture("Draft","choose-Zeus","draft-skip");
+            Click("choose-Zeus");
+            yield return Capture("Payment","pay-authorize");
+            Click("pay-authorize");
+            yield return Capture("Payment-confirmed","pay.enter");
+            Assert.That(app.Account.balance,Is.EqualTo(12000000));
+            Assert.That(app.Match.Playing,Is.True);
         }
         void Click(string id)
         {
@@ -78,6 +95,11 @@ namespace DivineEclipse.Experience.PlayTests
                 var element=rootVisualElement.Q(name);
                 Assert.That(element,Is.Not.Null,name);
                 Assert.That(element.layout.width>0&&element.layout.height>0,name);
+                if(element is Button)
+                {
+                    var b=element.worldBound;
+                    Assert.That(b.yMin>=-1&&b.yMax<=721&&b.xMin>=-1&&b.xMax<=target.width+1,key+" "+name+" "+b);
+                }
                 Debug.Log($"[UI check] {key} {name} {element.worldBound}");
             }
             var shot=new Texture2D(target.width,target.height,TextureFormat.RGB24,false);
