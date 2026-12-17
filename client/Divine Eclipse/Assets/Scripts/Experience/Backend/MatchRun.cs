@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Collections.Generic;
 using Divine.Combat;
 using Divine.Core;
@@ -20,9 +21,10 @@ namespace DivineEclipse.Experience
         readonly MatchDirector director;
         readonly ArenaData data;
         public MatchCombat Fight {get;private set;}
+        public int ExitPlace {get;private set;}
         public Divine.Core.Match Game=>Entry.Match;
         public bool Finished=>Game.State==MatchState.Settled||Game.State==MatchState.Cancelled;
-        public MatchRun(ArenaData data,string wallet,RunJournal journal,RuleSet rules)
+        MatchRun(ArenaData data,string wallet,RunJournal journal,RuleSet rules)
         {
             if(journal.revision!=data.revision)throw new InvalidOperationException("SAVE_VERSION");
             this.data=data;Journal=journal;Wallet=wallet;
@@ -33,6 +35,25 @@ namespace DivineEclipse.Experience
             if(Entry.Id!=journal.id) throw new InvalidOperationException("SAVE_DAMAGED");
             Statement=new LedgerView(wallet,Entry.Id,rules.rulesVersion);
             if(!string.IsNullOrEmpty(journal.pick)) Entry.Picks.Pick(wallet,journal.pick);
+        }
+        public static MatchRun Start(ArenaData data,string wallet,RunJournal journal,RuleSet rules)
+        {
+            if(journal.paid||journal.tick!=0)throw new InvalidOperationException("WRONG_STATE");
+            return new MatchRun(data,wallet,journal,rules);
+        }
+
+        // Keep replay private until both the checksum and the elapsed time have
+        // been resolved. A closed sign-in cannot publish a half-restored match.
+        public static async Task<MatchRun> Recover(ArenaData data,string wallet,RunJournal journal,
+            RuleSet rules,Func<int> currentTick,Func<Task> pause)
+        {
+            var match=new MatchRun(data,wallet,journal,rules);
+            await match.Replay(currentTick,pause);
+            return match;
+        }
+        async Task Replay(Func<int> currentTick,Func<Task> pause)
+        {
+            var journal=Journal;
             if(journal.paid)
             {
                 int target=journal.tick;
@@ -44,12 +65,28 @@ namespace DivineEclipse.Experience
                         Apply(journal.inputs[next++]);
                     if(journal.tick>=target)break;
                     OneStep();
+                    if(pause!=null&&(journal.tick&15)==0)await pause();
                 }
                 if(next!=journal.inputs.Count||target!=journal.tick)throw new InvalidOperationException("SAVE_DAMAGED");
             }
             ReadLedger();
             if(!string.IsNullOrEmpty(journal.digest)&&journal.digest!=Digest())
                 throw new InvalidOperationException("REPLAY_DIVERGED");
+
+            // Simulate the time the client was away without creating commands.
+            // Use modest slices even on a slow phone or the WebGL main thread.
+            if(!journal.paid)return;
+            int owed=currentTick();
+            while(!Finished&&journal.tick<owed)
+            {
+                OneStep();
+                if(pause!=null&&(journal.tick&15)==0)
+                {
+                    await pause();
+                    owed=currentTick();
+                }
+            }
+            ReadLedger();
         }
         public void ReadLedger()
         {
@@ -84,6 +121,8 @@ namespace DivineEclipse.Experience
             Bank.NowSeconds=Journal.paidAt+Journal.tick/MatchCombat.StepsPerSecond;
             if(Journal.tick%MatchCombat.StepsPerSecond==0) Game.Tick();
             Fight.AdvanceTick();
+            if(ExitPlace==0&&!Journal.abandoned&&!Fight.Game.Player.Alive)
+                ExitPlace=Game.Alive.Count+1;
             // The real host needs an operator for multiple survivors. Settle after
             // MatchCombat's ordering, using the same idempotent completion service.
             if(Game.State==MatchState.Ending)

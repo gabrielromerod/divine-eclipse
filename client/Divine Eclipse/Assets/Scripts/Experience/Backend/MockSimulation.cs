@@ -19,9 +19,9 @@ namespace DivineEclipse.Experience
             lastEvent=ActivityIndex=nextSave=0;lastAttack=-100;lastFrame=-1;lastMove=default;
             proposed.Clear();Stage=null;
         }
-        int TargetTick()
+        int TargetTick(RunJournal journal)
         {
-            long elapsed=clock()-(run.Journal.startedMs>0?run.Journal.startedMs:run.Journal.paidAt*1000);
+            long elapsed=clock()-(journal.startedMs>0?journal.startedMs:journal.paidAt*1000);
             return (int)Math.Clamp(elapsed*MatchCombat.StepsPerSecond/1000,0,
                 (long)(Rules.combatEndSeconds+Rules.suddenDeathSeconds+3)*MatchCombat.StepsPerSecond);
         }
@@ -34,7 +34,7 @@ namespace DivineEclipse.Experience
                 if(o.kind=="Attack")lastAttack=o.tick;
                 if(o.kind=="CoopPropose")proposed[o.id]=run.Journal.paidAt+o.tick/MatchCombat.StepsPerSecond;
             }
-            run.AdvanceTo(Now,TargetTick());
+            run.AdvanceTo(Now,TargetTick(run.Journal));
             if(run.Finished)Finish();
             else {Sync();Checkpoint();}
         }
@@ -43,7 +43,7 @@ namespace DivineEclipse.Experience
             if(User==null)return;
             if(run==null){TryFill();return;}
             if(!run.Journal.paid&&Now<run.Game.PhaseEndsAt)return;
-            var target=TargetTick();
+            var target=TargetTick(run.Journal);
             if(run.Journal.paid&&target<=run.Journal.tick)return;
             PrepareFrame(target);
             if(run.Finished){Finish();return;}
@@ -78,6 +78,8 @@ namespace DivineEclipse.Experience
             if(run.Fight==null)return;
             model.Simulation=run.Fight.Game;
             model.Abandoned=run.Journal.abandoned;
+            if(model.Abandoned&&!run.Finished)model.Preserved=run.Ledger.Balance(Accounts.Returned(who));
+            if(model.ExitPlace==0)model.ExitPlace=run.ExitPlace;
             model.Eliminated=!game.Alive.Contains(who)&&!model.Abandoned;
             model.Pieces=run.Fight.ArmorLeft(who);
             if(model.Simulation.Armor.Length!=model.Simulation.Units.Length)

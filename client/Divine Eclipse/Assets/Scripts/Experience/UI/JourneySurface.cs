@@ -251,7 +251,11 @@ namespace DivineEclipse.Experience
             if(Flow.Busy){Pulse(body);return;}
             if(Flow.State==PanelState.Empty)LabelAt(body,T("state.empty"),"copy");
             if(Flow.Here==Page.Update||Flow.Here==Page.Maintenance||Flow.Here==Page.Error||Flow.Here==Page.Offline)
-                Btn(body,"go.retry",()=>_ = App.Boot(false),"primary");
+            {
+                Btn(body,"go.retry",()=>_ = App.RetryBoot(),"primary");
+                if(Flow.Here==Page.Error&&App.Rules!=null&&!App.InRoom&&App.Account?.queued!=true)
+                    Btn(body,"go.end",LogOut,"outline");
+            }
             else if(Flow.Allows(Page.Home))Btn(body,"go.home",()=>App.Go(Page.Home));
         }
         void Pulse(VisualElement p)

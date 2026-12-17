@@ -81,7 +81,18 @@ namespace DivineEclipse.Experience
             Require(Scenario!=Scenario.BadSignature&&wallet==name&&expected!=null&&challenge==expected&&
                 signature=="dev:"+name+":"+challenge,"BAD_SIGNATURE");
             var profile=store.Read(name);
-            MatchRun recovered=profile.run==null?null:new MatchRun(data,name,profile.run,Rules);
+            int checkpoint=generation;
+            var clockBudget=System.Diagnostics.Stopwatch.StartNew();
+            async Task Pause()
+            {
+                if(clockBudget.Elapsed.TotalMilliseconds<4)return;
+                await Awaitable.NextFrameAsync();
+                if(disposed||generation!=checkpoint)throw new OperationCanceledException();
+                clockBudget.Restart();
+            }
+            MatchRun recovered=profile.run==null?null:await MatchRun.Recover(data,name,profile.run,Rules,
+                ()=>TargetTick(profile.run),delay==0?null:Pause);
+            if(disposed||generation!=checkpoint)throw new OperationCanceledException();
             User=profile;run=recovered;Current=new MatchModel();ResetClocks();
             if(run!=null)
             {

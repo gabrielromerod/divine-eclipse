@@ -69,7 +69,7 @@ namespace DivineEclipse.Experience
                     AtFall=Match.Earnings;Dropped=held>0;
                     int alive=Live?Match.Snapshot?.units?.Count(u=>u.hero&&u.alive)??-1:
                         Match.Roster.Count(p=>p.alive);
-                    FallPlace=alive+1;
+                    FallPlace=Match.ExitPlace>0?Match.ExitPlace:alive+1;
                     Flow.Go(Page.Eliminated);
                 }
                 return;
@@ -163,7 +163,7 @@ namespace DivineEclipse.Experience
         {
             var id=Match.Id;
             Forfeit=-Account.activity.Where(e=>e.type=="forfeit"&&e.matchId==id).Sum(e=>e.amount);
-            ArmorAtExit=Match.Result?.returned??gear;
+            ArmorAtExit=Match.Result?.returned??Match.Preserved??gear;
             Dropped=held>0;
             Flow.Go(Page.Abandoned);
         }

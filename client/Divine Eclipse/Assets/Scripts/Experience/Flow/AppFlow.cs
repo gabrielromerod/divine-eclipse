@@ -30,7 +30,7 @@ namespace DivineEclipse.Experience
             void Add(Page a,params Page[] to)=>routes[a]=new HashSet<Page>(to);
             Add(Page.Boot,Page.Title,Page.Intro,Page.Maintenance,Page.Update,Page.SignIn,Page.Home,Page.Setup,Page.Tutorial);
             Add(Page.Intro,Page.Title,Page.Settings);
-            Add(Page.Title,Page.Notice,Page.Settings,Page.Credits,Page.SignIn,Page.Home);
+            Add(Page.Title,Page.Notice,Page.Settings,Page.Credits,Page.SignIn,Page.Setup,Page.Tutorial,Page.Home);
             Add(Page.Notice,Page.Title,Page.SignIn);
             Add(Page.SignIn,Page.Title,Page.Setup,Page.Tutorial,Page.Home);
             Add(Page.Setup,Page.SignIn,Page.Tutorial,Page.Home,Page.Profile);
