@@ -24,6 +24,27 @@ namespace DivineEclipse.Visuals
         public bool Paused { get; private set; }
         // Set during a server match: the session is a mirror and every action goes to the server.
         public IMatchLink Link { get; set; }
+        public Func<bool> Blocked;
+        public Func<Vector2,bool> OverOverlay;
+        public bool AssistKeyboard;
+        public Func<GroundPoint> GuidedDirection;
+        bool suppressUntilRelease;
+        public void ClearHeld()
+        {
+            aimKey=selectedSlot=-1;mouseBasic=attackTap=false;
+            suppressUntilRelease=true;
+            if(hud.Root!=null){hud.CancelGestures();hud.Hint(-1);}
+            Link?.Steer(default);
+        }
+        public void AttachSession(PracticeSession game,IMatchLink link)
+        {
+            ResetStage();
+            Session=game;Link=link;
+            CreateStage("Journey");
+            props=new WorldProps(stage);
+            hud.Select(game.Player.Name);hud.Population(game.Population-1);hud.Show(game);
+            Present(0,true);
+        }
 
         readonly Weather[] shown=new Weather[4];
         readonly string[] blessings={"Strength","Healing","Vitality","Resistance"};
@@ -207,7 +228,7 @@ namespace DivineEclipse.Visuals
         }
         void ReleaseTouch(int slot,Vector2 motion)
         {
-            if(!hud.Active)return;
+            if(!hud.Active||Blocked?.Invoke()==true)return;
             if(slot==0){attackTap=true;return;}
             Request(slot,TouchTarget(slot,motion),motion.sqrMagnitude<=.01f);
         }
@@ -233,12 +254,25 @@ namespace DivineEclipse.Visuals
                 if(keyboard.eKey.wasPressedThisFrame)aimKey=2;
                 if(keyboard.rKey.wasPressedThisFrame)aimKey=3;
             }
+            var pad=Gamepad.current;
+            if(pad!=null)
+            {
+                input+=pad.leftStick.ReadValue();
+                if(pad.buttonWest.wasPressedThisFrame)attackTap=true;
+                int use=pad.leftShoulder.wasPressedThisFrame?1:pad.rightShoulder.wasPressedThisFrame?2:
+                    pad.buttonNorth.wasPressedThisFrame?3:-1;
+                if(use>0)
+                {
+                    Vector2 point=pad.rightStick.ReadValue();
+                    Request(use,TouchTarget(use,point),point.sqrMagnitude<=.01f);
+                }
+            }
             var mouse=Mouse.current;
             Vector2 pixel=mouse==null?Vector2.zero:mouse.position.ReadValue();
             if(mouse!=null)
             {
                 if(!mouse.leftButton.isPressed)mouseBasic=false;
-                if(mouse.leftButton.wasPressedThisFrame && !hud.OverControl(pixel))mouseBasic=attackTap=true;
+                if(mouse.leftButton.wasPressedThisFrame && !hud.OverControl(pixel) && OverOverlay?.Invoke(pixel)!=true)mouseBasic=attackTap=true;
                 if(mouse.rightButton.wasPressedThisFrame && aimKey>0){aimKey=-1;hud.Hint(-1);}
             }
             selectedSlot=hud.Aiming;
@@ -247,7 +281,7 @@ namespace DivineEclipse.Visuals
             {
                 selectedSlot=aimKey;
                 hud.Hint(aimKey);
-                bool assist=mouse==null || hud.OverControl(pixel) || !GroundUnder(pixel,out aim);
+                bool assist=AssistKeyboard || mouse==null || hud.OverControl(pixel) || OverOverlay?.Invoke(pixel)==true || !GroundUnder(pixel,out aim);
                 if(assist)aim=TouchTarget(aimKey,default);
                 var key=keyboard==null?null:aimKey==1?keyboard.qKey:aimKey==2?keyboard.eKey:keyboard.rKey;
                 if(key==null || !key.isPressed)
@@ -265,10 +299,18 @@ namespace DivineEclipse.Visuals
                 if(hud.Root!=null && hud.Root.visible && keys!=null && keys.enterKey.wasPressedThisFrame)hud.Confirm();
                 return;
             }
-            if(!Session.Finished && keys!=null && keys.escapeKey.wasPressedThisFrame)SetPause(!Paused);
+            bool blocked=Blocked?.Invoke()==true;
+            if(!blocked && !Session.Finished && (keys?.escapeKey.wasPressedThisFrame==true||
+                Gamepad.current?.startButton.wasPressedThisFrame==true))SetPause(!Paused);
             if(Paused || ended)return;
-            var movement=Controls(keys);
-            bool held=mouseBasic || hud.Attacking || keys!=null && keys.spaceKey.isPressed;
+            if(blocked && !suppressUntilRelease)ClearHeld();
+            if(suppressUntilRelease&&!blocked&&!hud.Attacking&&hud.Stick.sqrMagnitude<.001f &&
+                Mouse.current?.leftButton.isPressed!=true && keys?.spaceKey.isPressed!=true &&
+                Gamepad.current?.buttonWest.isPressed!=true)suppressUntilRelease=false;
+            var movement=blocked?default:GuidedDirection!=null?GuidedDirection():Controls(keys);
+            bool held=!blocked&&!suppressUntilRelease&&(mouseBasic || hud.Attacking ||
+                keys?.spaceKey.isPressed==true || Gamepad.current?.buttonWest.isPressed==true);
+            if(blocked)attackTap=false;
             if(Link!=null)
             {
                 Link.Steer(movement);

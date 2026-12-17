@@ -11,6 +11,7 @@ namespace DivineEclipse.Menu
 {
     // Menu remains loaded while the arena and cinematic are additive. The
     // existing Menu asset keeps its GUID and its original build index.
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
     [RequireComponent(typeof(UIDocument))]
     public sealed partial class MenuController:MonoBehaviour
     {
@@ -42,6 +43,9 @@ namespace DivineEclipse.Menu
             menuCamera=Camera.main;
             if(menuCamera&&!menuCamera.GetComponent<AudioListener>())menuCamera.gameObject.AddComponent<AudioListener>();
             SetupRuntime();
+#if UNITY_EDITOR
+            if(BeforeBoot?.Invoke(this)==true)return;
+#endif
             try{StartSession(Create(Settings.backend),false);}
             catch(Exception e)
             {
@@ -49,6 +53,10 @@ namespace DivineEclipse.Menu
                 StartSession(Create(Adapter.Mock),false,true);App.Error(PlayerJourney.Code(e));
             }
         }
+#if UNITY_EDITOR
+        public static Func<MenuController,bool> BeforeBoot;
+        public PanelSettings ExhibitPanel=>panel;
+#endif
         partial void SetupRuntime();
         partial void BindRuntime();
         partial void OnPage(Page page);
@@ -69,7 +77,7 @@ namespace DivineEclipse.Menu
             ScreenUI=new JourneySurface(document.rootVisualElement,App,JourneyAssets.Load()){Prefs=Options};
             ScreenUI.Opened+=Opened;ScreenUI.DebugRequested+=Developer;
             BindRuntime();
-            if(!skipBoot)_=App.Boot(!Options.introSeen&&!sandbox,Options.remembered);
+            if(!skipBoot)_=App.Boot(!Options.introSeen&&!sandbox,sandbox?null:Options.remembered);
         }
         void Opened(Page page)
         {
@@ -82,7 +90,7 @@ namespace DivineEclipse.Menu
         void Update()
         {
             if(quitting||App==null)return;
-            float dt=Time.unscaledDeltaTime;
+            float dt=Time.captureFramerate>0?Time.deltaTime:Time.unscaledDeltaTime;
             if(width!=Screen.width||height!=Screen.height||previousArea!=Screen.safeArea)
             {
                 width=Screen.width;height=Screen.height;previousArea=Screen.safeArea;ScreenUI.Fit();
