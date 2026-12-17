@@ -134,6 +134,11 @@ External operations for this pass include consulting public sources, checking th
 - The saved bake passed 45 terrain, 169 combat and 139 encounter checks, 192 elevation observations, eight complete AI sessions and 256 retreats. All 861 renderer entries match pre-refit data except 15 collider counts. All largest remaining tree deviations point toward the same local edge. Check the measured centerline of the two bent tree species in memory before accepting the current 8.25 cm worst case.
 - All [five fitted centerlines](../../art/evidence/Presentation/TreeTrials.txt) preserve the complete graph. A 64 mm local correction gave the smallest worst case on the 122 curved trunks. The maximum over all accessible solids became 4.322 cm at a beveled Kallanka corner. Apply the same transform in assembly and prefab updates.
 - Final column and tree refit preserved all 861 renderers and their lightmaps. [Contact measurements](../../art/evidence/Presentation/SurfaceFit.json) put the maximum gap at 4.322 cm over 16,940 grounded hits. [Play checks](../../art/evidence/Practice/Gameplay.json) passed 3,296 solid sweeps, 1,090 openings, 5,088 walks across three path states, 414 checks and both sets of 128 casts. Unity is back in Edit Mode, clean, with auto tick off. New physics and navigation assets require an isolated import, both Mac builds, signing verification, profiler and Frame Debugger captures and a local player check. Keep the previous generated Mac build in scratch during the replacement.
+- The [clean import](../../art/evidence/Practice/CleanImport.json) at e56bde59 refreshed 1,425 distinct paths from a new Library, with zero import errors or art warnings. All 16 avatars, 160 clips, 48 preview callbacks, 64 effects, 64 icons, 74 shared modules and both scenes passed. Inspected [the 16 imported models](../../art/renders/Practice/InArena/).
+- Both Mac arm64 builds passed with no errors. [Arena](../../art/evidence/Practice/ArenaBuild.json) and [training](../../art/evidence/Practice/TrainingBuild.json) each reported two isolated-build warnings. The new [pipeline instructions](pipeline.md#renderer-comparison) cover all three profiles, matched fights and independent Frame Debugger replays.
+- Verified both builds and the local copy with [macOS codesign](../../art/evidence/Presentation/Signatures.json). All 217 files match. The 33 fixed views recorded 16 frames each after warmup. Added the populated test to the disposable snapshot only after import and builds finished.
+- The [48 measured comparisons](../../art/evidence/Presentation/Performance.csv) passed means and peaks for draws and measured batches. In the Inca Mobile fight, draws fell from 276 to 220 at peak, while triangles rose from 415,545 to 460,002. The isolated Package Manager logged a pipe failure after the profiling counters were saved. The recorder processes returned zero.
+- The [independent Frame Debugger checks](../../art/evidence/Presentation/CameraEvents.csv) matched all 50 live SRP samples at frame 30 or 78. Compared the revised boss views and the normal entrance. Running the verified local arm64 arena in a 1,280 × 720 window for both roster sizes. Keep player IDs and the Unity log out of Git.
 
 ## Arena practice · 2026-12-16
 
@@ -354,7 +359,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Inti · Channel | Rendered | [Channel.png](../../art/renders/Inti/Motion/Channel.png) |
 | Inti · Portrait | Rendered | [DE_Inti_Portrait.png](../../client/Divine%20Eclipse/Assets/Art/UI/Portraits/DE_Inti_Portrait.png) |
 | Inti · Turntable | Rendered | [Turntable.png](../../art/renders/Inti/Turntable.png) |
-| Arena · Scene | Measured and traversed | [Arena.json](../../art/evidence/Arena.json) |
+| Arena · Scene | Verified the 160 m playable surface | [PracticeOpen.txt](../../art/evidence/Practice/PracticeOpen.txt) |
 | Zeus · Basic · VFX | Grid and layers checked | [Basic_Warning.png](../../art/renders/VFX/Greek/Zeus/Basic_Warning.png) |
 | Zeus · Basic · Icon | Sprite 256 px | [DE_Icon_Zeus_Basic.png](../../client/Divine%20Eclipse/Assets/Art/UI/AbilityIcons/DE_Icon_Zeus_Basic.png) |
 | Zeus · H1 · VFX | Grid and layers checked | [H1_Warning.png](../../art/renders/VFX/Greek/Zeus/H1_Warning.png) |
@@ -1149,10 +1154,10 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Lineup · All | Rendered | [All.png](../../art/renders/Roster/All.png) |
 | Lineup · By pantheon | Rendered | [ByPantheon.png](../../art/renders/Roster/ByPantheon.png) |
 | Arena · Humanoid NavMesh | Baked | [DE_Eclipse_Walkable.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Navigation/DE_Eclipse_Walkable.asset) |
-| Arena · NavMesh Open | 220 paths complete | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
-| Arena · NavMesh Closed | 220 paths complete | [NavMeshClosed.json](../../art/evidence/NavMeshClosed.json) |
-| Arena · Four spawn points | Checked at 90° intervals | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
-| Arena · Collapse obstacles | Two box carvers tested in Play Mode | [NavMeshClosed.json](../../art/evidence/NavMeshClosed.json) |
+| Arena · NavMesh Open | 1,704 paths complete | [PracticeOpen.csv](../../art/evidence/Practice/PracticeOpen.csv) |
+| Arena · NavMesh Closed | 1,680 paths complete | [PracticeClosed.csv](../../art/evidence/Practice/PracticeClosed.csv) |
+| Arena · Four spawn points | Prior art pass, superseded by 12 practice starts | [NavMeshOpen.json](../../art/evidence/NavMeshOpen.json) |
+| Arena · Collapse obstacles | Checked both carvers and restored openings | [WalkClosed.csv](../../art/evidence/Practice/WalkClosed.csv) |
 | Arena · AI Navigation 2.0.17 | Installed | [manifest.json](../../client/Divine%20Eclipse/Packages/manifest.json) |
 | DE_Eclipse_Gold10G · Model | Exported | [DE_Eclipse_Gold10G.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Gold10G.fbx) |
 | DE_Eclipse_DroppedGold · Model | Exported | [DE_Eclipse_DroppedGold.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_DroppedGold.fbx) |
@@ -1393,7 +1398,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Preview sheet · Landmarks | Generated | [Landmarks.png](../../art/renders/Arena/Events/Landmarks.png) |
 | Arena · Capture visibility | Compared five capture indicators | [CaptureSightlines.json](../../art/evidence/Practice/CaptureSightlines.json) |
 | Arena · Placement inventory | Measured | [Placements.json](../../art/evidence/Practice/Placements.json) |
-| Arena · Editor rendering | 352 paired frames, 22 Frame Debugger captures | [Comparison.csv](../../art/evidence/Practice/Comparison.csv) |
+| Arena · Editor rendering | 48 matching views compared for means and peaks | [Performance.csv](../../art/evidence/Presentation/Performance.csv) |
 | Arena · Material baseline | 11 views and 176 frames | [BeforeAtlas.json](../../art/evidence/BeforeAtlas.json) |
 | DE_Eclipse_Surface | Generated | [DE_Eclipse_Surface.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Surface.png) |
 | DE_Eclipse_Patina · Material | Generated | [DE_Eclipse_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Patina.mat) |
@@ -1402,7 +1407,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Egyptian_Patina · Material | Generated | [DE_Egyptian_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Patina.mat) |
 | DE_Inca_Patina · Material | Generated | [DE_Inca_Patina.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Inca_Patina.mat) |
 | Arena · Material comparison | Measured | [MaterialComparison.json](../../art/evidence/MaterialComparison.json) |
-| Arena · NavMesh reopened | 1,680 walked after reopening | [WalkRestored.csv](../../art/evidence/Practice/WalkRestored.csv) |
+| Arena · NavMesh reopened | 1,704 walks after reopening | [WalkRestored.csv](../../art/evidence/Practice/WalkRestored.csv) |
 | Zeus · In arena | Instantiated | [Zeus.png](../../art/renders/Roster/InArena/Zeus.png) |
 | Poseidon · In arena | Instantiated | [Poseidon.png](../../art/renders/Roster/InArena/Poseidon.png) |
 | Ares · In arena | Instantiated | [Ares.png](../../art/renders/Roster/InArena/Ares.png) |
@@ -1419,7 +1424,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Viracocha · In arena | Instantiated | [Viracocha.png](../../art/renders/Roster/InArena/Viracocha.png) |
 | Supay · In arena | Instantiated | [Supay.png](../../art/renders/Roster/InArena/Supay.png) |
 | Pachamama · In arena | Instantiated | [Pachamama.png](../../art/renders/Roster/InArena/Pachamama.png) |
-| Integration · Arena and training | 16 champions and default scene checked | [ImportReview.json](../../art/evidence/Practice/ImportReview.json) |
+| Integration · Arena and training | Both scenes loaded and 160 clips played | [ImportReview.json](../../art/evidence/Practice/ImportReview.json) |
 | Arena · 16 champion comparison | Rendered | [UnityArena.png](../../art/renders/Roster/UnityArena.png) |
 | Integration · SunTrial | Exercised in Play Mode | [TrainingRegression.json](../../art/evidence/Practice/TrainingRegression.json) |
 | Integration · Clean batch import | 0 import errors, 0 art warnings | [CleanImport.json](../../art/evidence/Practice/CleanImport.json) |
@@ -1451,12 +1456,12 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_CornerL · Triangle collision | Pre-baked | [DE_Inca_CornerL.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_CornerL.fbx.meta) |
 | DE_Inca_Altar · Triangle collision | Pre-baked | [DE_Inca_Altar.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Altar.fbx.meta) |
 | DE_Inca_Sanctuary · Triangle collision | Pre-baked | [DE_Inca_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Sanctuary.fbx.meta) |
-| Arena · Player collision | 107 pre-baked mesh colliders | [MeshBakes.csv](../../art/evidence/Practice/MeshBakes.csv) |
+| Arena · Player collision | 113 pre-baked mesh instances | [MeshBakes.csv](../../art/evidence/Practice/MeshBakes.csv) |
 | Integration · MacBuild | Compiled Sun Trial for macOS arm64 | [TrainingBuild.json](../../art/evidence/Practice/TrainingBuild.json) |
 | Integration · ArenaBuild | Compiled for macOS arm64 | [ArenaBuild.json](../../art/evidence/Practice/ArenaBuild.json) |
-| Integration · Scope and metadata | 1,455 distinct GUIDs, protected paths unchanged | [Scope.json](../../art/evidence/Practice/Scope.json) |
+| Integration · Scope and metadata | 1,498 distinct GUIDs, protected paths unchanged | [Scope.json](../../art/evidence/Presentation/Scope.json) |
 | Integration · Baseline import | Passed before collision baking | [ImportBeforeCollision.json](../../art/evidence/ImportBeforeCollision.json) |
-| Arena · NavMesh restored | 1,680 paths match the open state | [PracticeRestored.csv](../../art/evidence/Practice/PracticeRestored.csv) |
+| Arena · NavMesh restored | 1,704 paths match the open state | [PracticeRestored.csv](../../art/evidence/Practice/PracticeRestored.csv) |
 | Project status | Updated | [README.md](../../README.md) |
 | Arena · Module bindings | Verified | [ArenaKit.json](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaKit.json) |
 | DE_Eclipse_Capture · Shader | Compiled in arena build | [DE_Eclipse_Capture.shader](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Capture.shader) |
@@ -2050,3 +2055,112 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · RoundedTrial | (160.00, 7.82, 160.00) / 9294 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [RoundedTrial.txt](../../art/evidence/Practice/RoundedTrial.txt) |
 | Practice · RoundedFinal | (160.00, 7.82, 160.00) / 9291 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [RoundedFinal.txt](../../art/evidence/Practice/RoundedFinal.txt) |
 | Practice · ColumnsAndTrees | (160.00, 7.82, 160.00) / 9289 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [ColumnsAndTrees.txt](../../art/evidence/Practice/ColumnsAndTrees.txt) |
+| Integration · Mac integrity | Both builds and local copy passed | [Signatures.json](../../art/evidence/Presentation/Signatures.json) |
+| Presentation · Props | Renderer and lightmap bindings preserved | [SurfaceFit.json](../../art/evidence/Presentation/SurfaceFit.json) |
+| Presentation · Profiles | Android and iOS use Mobile, Web and Desktop have separate assets | [Presets.csv](../../art/evidence/Presentation/Presets.csv) |
+| Presentation · Arena selection | Reviewed crops and icon updates | [Select.png](../../art/renders/Presentation/After/Select.png) |
+| Presentation · Field check | 18 checks passed | [Field.txt](../../art/evidence/Practice/Field.txt) |
+| Presentation · Against live inputs | 128 practice controls passed | [PlayCasts.csv](../../art/evidence/Practice/PlayCasts.csv) |
+| Generator or verification · andes.py | Source | [andes.py](../../art/blender/scripts/andes.py) |
+| Generator or verification · arena.py | Source | [arena.py](../../art/blender/scripts/arena.py) |
+| Generator or verification · audit.py | Source | [audit.py](../../art/blender/scripts/audit.py) |
+| Generator or verification · catalog.py | Source | [catalog.py](../../art/blender/scripts/catalog.py) |
+| Generator or verification · champions.py | Source | [champions.py](../../art/blender/scripts/champions.py) |
+| Generator or verification · creatures.py | Source | [creatures.py](../../art/blender/scripts/creatures.py) |
+| Generator or verification · faces.py | Source | [faces.py](../../art/blender/scripts/faces.py) |
+| Generator or verification · fittings.py | Source | [fittings.py](../../art/blender/scripts/fittings.py) |
+| Generator or verification · form.py | Source | [form.py](../../art/blender/scripts/form.py) |
+| Generator or verification · generate.py | Source | [generate.py](../../art/blender/scripts/generate.py) |
+| Generator or verification · gestures.py | Source | [gestures.py](../../art/blender/scripts/gestures.py) |
+| Generator or verification · horizons.py | Source | [horizons.py](../../art/blender/scripts/horizons.py) |
+| Generator or verification · icons.py | Source | [icons.py](../../art/blender/scripts/icons.py) |
+| Generator or verification · landscape.py | Source | [landscape.py](../../art/blender/scripts/landscape.py) |
+| Generator or verification · motion.py | Source | [motion.py](../../art/blender/scripts/motion.py) |
+| Generator or verification · practice_verify.py | Source | [practice_verify.py](../../art/blender/scripts/practice_verify.py) |
+| Generator or verification · presentation.py | Source | [presentation.py](../../art/blender/scripts/presentation.py) |
+| Generator or verification · presentation_verify.py | Source | [presentation_verify.py](../../art/blender/scripts/presentation_verify.py) |
+| Generator or verification · roster.py | Source | [roster.py](../../art/blender/scripts/roster.py) |
+| Generator or verification · routes.py | Source | [routes.py](../../art/blender/scripts/routes.py) |
+| Generator or verification · scenery.py | Source | [scenery.py](../../art/blender/scripts/scenery.py) |
+| Generator or verification · signals.py | Source | [signals.py](../../art/blender/scripts/signals.py) |
+| Generator or verification · studio.py | Source | [studio.py](../../art/blender/scripts/studio.py) |
+| Generator or verification · villages.py | Source | [villages.py](../../art/blender/scripts/villages.py) |
+| Practice checks · AmbientReview.cs | Review tool | [AmbientReview.cs](../../client/Divine%20Eclipse/ArenaTools/AmbientReview.cs) |
+| Practice checks · Exits.cs | Review tool | [Exits.cs](../../client/Divine%20Eclipse/ArenaTools/Exits.cs) |
+| Practice checks · Passages.cs | Review tool | [Passages.cs](../../client/Divine%20Eclipse/ArenaTools/Passages.cs) |
+| Practice checks · PopulationReview.cs | Review tool | [PopulationReview.cs](../../client/Divine%20Eclipse/ArenaTools/PopulationReview.cs) |
+| Practice checks · PracticeFlow.cs | Review tool | [PracticeFlow.cs](../../client/Divine%20Eclipse/ArenaTools/PracticeFlow.cs) |
+| Practice checks · PracticeShadows.cs | Review tool | [PracticeShadows.cs](../../client/Divine%20Eclipse/ArenaTools/PracticeShadows.cs) |
+| Practice checks · RidgeReview.cs | Review tool | [RidgeReview.cs](../../client/Divine%20Eclipse/ArenaTools/RidgeReview.cs) |
+| Practice checks · SolidAlignment.cs | Review tool | [SolidAlignment.cs](../../client/Divine%20Eclipse/ArenaTools/SolidAlignment.cs) |
+| Practice checks · StormPlayback.cs | Review tool | [StormPlayback.cs](../../client/Divine%20Eclipse/ArenaTools/StormPlayback.cs) |
+| Art tools · DrapeReview.cs | Imported | [DrapeReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/DrapeReview.cs) |
+| Art tools · GuardianPipeline.cs | Imported | [GuardianPipeline.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/GuardianPipeline.cs) |
+| Art tools · Guardians.json | Imported | [Guardians.json](../../client/Divine%20Eclipse/Assets/Editor/Art/Guardians.json) |
+| Art tools · MotionReview.cs | Imported | [MotionReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/MotionReview.cs) |
+| Art tools · PracticeAssembly.cs | Imported | [PracticeAssembly.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeAssembly.cs) |
+| Art tools · PracticeBindings.cs | Imported | [PracticeBindings.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeBindings.cs) |
+| Art tools · PracticeDressing.cs | Imported | [PracticeDressing.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeDressing.cs) |
+| Art tools · PracticeReview.cs | Imported | [PracticeReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PracticeReview.cs) |
+| Art tools · PresentationQuality.cs | Imported | [PresentationQuality.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PresentationQuality.cs) |
+| Art tools · PresentationReview.cs | Imported | [PresentationReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/PresentationReview.cs) |
+| Art tools · SceneryBudget.cs | Imported | [SceneryBudget.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/SceneryBudget.cs) |
+| Art tools · StormReview.cs | Imported | [StormReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/StormReview.cs) |
+| Art tools · SupportImport.cs | Imported | [SupportImport.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/SupportImport.cs) |
+| Art tools · SupportReview.cs | Imported | [SupportReview.cs](../../client/Divine%20Eclipse/Assets/Editor/Art/SupportReview.cs) |
+| Practice UI · Practice.uss | Checked in Play Mode | [Practice.uss](../../client/Divine%20Eclipse/Assets/Scripts/Arena/UI/Practice.uss) |
+| Visuals · ArenaStrokes.cs | Imported | [ArenaStrokes.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/ArenaStrokes.cs) |
+| Visuals · DivineMotion.cs | Imported | [DivineMotion.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/DivineMotion.cs) |
+| Visuals · OlympusStorm.cs | Imported | [OlympusStorm.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/OlympusStorm.cs) |
+| Visuals · PennantWind.cs | Imported | [PennantWind.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PennantWind.cs) |
+| Visuals · PoseFooting.cs | Imported | [PoseFooting.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PoseFooting.cs) |
+| Visuals · PoseSprings.cs | Imported | [PoseSprings.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PoseSprings.cs) |
+| Visuals · PracticeActor.cs | Imported | [PracticeActor.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeActor.cs) |
+| Visuals · PracticeMarks.cs | Imported | [PracticeMarks.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeMarks.cs) |
+| Visuals · PracticeView.cs | Imported | [PracticeView.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeView.cs) |
+| Visuals · SceneryBounds.cs | Imported | [SceneryBounds.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/SceneryBounds.cs) |
+| Visuals · SceneryVisibility.cs | Imported | [SceneryVisibility.cs](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/SceneryVisibility.cs) |
+| URP · Desktop_RPAsset.asset | Measured on Metal | [Desktop_RPAsset.asset](../../client/Divine%20Eclipse/Assets/Settings/Desktop_RPAsset.asset) |
+| URP · Mobile_RPAsset.asset | Measured on Metal | [Mobile_RPAsset.asset](../../client/Divine%20Eclipse/Assets/Settings/Mobile_RPAsset.asset) |
+| URP · Web_RPAsset.asset | Measured on Metal | [Web_RPAsset.asset](../../client/Divine%20Eclipse/Assets/Settings/Web_RPAsset.asset) |
+| Settings · QualitySettings.asset | Verified platform defaults | [QualitySettings.asset](../../client/Divine%20Eclipse/ProjectSettings/QualitySettings.asset) |
+| Camera · Web · Japanese28 | Captured with active practice simulation | [Japanese28.png](../../art/renders/Presentation/Populated/Web/Japanese28.png) |
+| Camera · Web · Spawn78 | Captured with active practice simulation | [Spawn78.png](../../art/renders/Presentation/Populated/Web/Spawn78.png) |
+| Camera · Web · Greek78 | Captured with active practice simulation | [Greek78.png](../../art/renders/Presentation/Populated/Web/Greek78.png) |
+| Camera · Web · Egyptian28 | Captured with active practice simulation | [Egyptian28.png](../../art/renders/Presentation/Populated/Web/Egyptian28.png) |
+| Camera · Web · Inca28 | Captured with active practice simulation | [Inca28.png](../../art/renders/Presentation/Populated/Web/Inca28.png) |
+| Camera · Web · Egyptian78 | Captured with active practice simulation | [Egyptian78.png](../../art/renders/Presentation/Populated/Web/Egyptian78.png) |
+| Camera · Web · Japanese78 | Captured with active practice simulation | [Japanese78.png](../../art/renders/Presentation/Populated/Web/Japanese78.png) |
+| Camera · Web · Spawn28 | Captured with active practice simulation | [Spawn28.png](../../art/renders/Presentation/Populated/Web/Spawn28.png) |
+| Camera · Web · Greek28 | Captured with active practice simulation | [Greek28.png](../../art/renders/Presentation/Populated/Web/Greek28.png) |
+| Camera · Web · Inca78 | Captured with active practice simulation | [Inca78.png](../../art/renders/Presentation/Populated/Web/Inca78.png) |
+| Camera · Desktop · Japanese28 | Captured with active practice simulation | [Japanese28.png](../../art/renders/Presentation/Populated/Desktop/Japanese28.png) |
+| Camera · Desktop · Spawn78 | Captured with active practice simulation | [Spawn78.png](../../art/renders/Presentation/Populated/Desktop/Spawn78.png) |
+| Camera · Desktop · Greek78 | Captured with active practice simulation | [Greek78.png](../../art/renders/Presentation/Populated/Desktop/Greek78.png) |
+| Camera · Desktop · Egyptian28 | Captured with active practice simulation | [Egyptian28.png](../../art/renders/Presentation/Populated/Desktop/Egyptian28.png) |
+| Camera · Desktop · Inca28 | Captured with active practice simulation | [Inca28.png](../../art/renders/Presentation/Populated/Desktop/Inca28.png) |
+| Camera · Desktop · Egyptian78 | Captured with active practice simulation | [Egyptian78.png](../../art/renders/Presentation/Populated/Desktop/Egyptian78.png) |
+| Camera · Desktop · Japanese78 | Captured with active practice simulation | [Japanese78.png](../../art/renders/Presentation/Populated/Desktop/Japanese78.png) |
+| Camera · Desktop · Spawn28 | Captured with active practice simulation | [Spawn28.png](../../art/renders/Presentation/Populated/Desktop/Spawn28.png) |
+| Camera · Desktop · Greek28 | Captured with active practice simulation | [Greek28.png](../../art/renders/Presentation/Populated/Desktop/Greek28.png) |
+| Camera · Desktop · Inca78 | Captured with active practice simulation | [Inca78.png](../../art/renders/Presentation/Populated/Desktop/Inca78.png) |
+| Camera · Mobile · Japanese28 | Captured with active practice simulation | [Japanese28.png](../../art/renders/Presentation/Populated/Mobile/Japanese28.png) |
+| Camera · Mobile · Spawn78 | Captured with active practice simulation | [Spawn78.png](../../art/renders/Presentation/Populated/Mobile/Spawn78.png) |
+| Camera · Mobile · Greek78 | Captured with active practice simulation | [Greek78.png](../../art/renders/Presentation/Populated/Mobile/Greek78.png) |
+| Camera · Mobile · Egyptian28 | Captured with active practice simulation | [Egyptian28.png](../../art/renders/Presentation/Populated/Mobile/Egyptian28.png) |
+| Camera · Mobile · Inca28 | Captured with active practice simulation | [Inca28.png](../../art/renders/Presentation/Populated/Mobile/Inca28.png) |
+| Camera · Mobile · Egyptian78 | Captured with active practice simulation | [Egyptian78.png](../../art/renders/Presentation/Populated/Mobile/Egyptian78.png) |
+| Camera · Mobile · Japanese78 | Captured with active practice simulation | [Japanese78.png](../../art/renders/Presentation/Populated/Mobile/Japanese78.png) |
+| Camera · Mobile · Spawn28 | Captured with active practice simulation | [Spawn28.png](../../art/renders/Presentation/Populated/Mobile/Spawn28.png) |
+| Camera · Mobile · Greek28 | Captured with active practice simulation | [Greek28.png](../../art/renders/Presentation/Populated/Mobile/Greek28.png) |
+| Camera · Mobile · Inca78 | Captured with active practice simulation | [Inca78.png](../../art/renders/Presentation/Populated/Mobile/Inca78.png) |
+| Samples · Mobile · Fixed views | 176 frames | [Mobile.json](../../art/evidence/Presentation/After/Mobile.json) |
+| Samples · Mobile · Populated views | 600 frames | [MobileCrowd.csv](../../art/evidence/Presentation/After/MobileCrowd.csv) |
+| Samples · Web · Fixed views | 176 frames | [Web.json](../../art/evidence/Presentation/After/Web.json) |
+| Samples · Web · Populated views | 600 frames | [WebCrowd.csv](../../art/evidence/Presentation/After/WebCrowd.csv) |
+| Samples · Desktop · Fixed views | 176 frames | [Desktop.json](../../art/evidence/Presentation/After/Desktop.json) |
+| Samples · Desktop · Populated views | 600 frames | [DesktopCrowd.csv](../../art/evidence/Presentation/After/DesktopCrowd.csv) |
+| Samples · Mobile · Frame Debugger | 10 practice frames | [MobileEvents.csv](../../art/evidence/Presentation/After/MobileEvents.csv) |
+| Samples · Web · Frame Debugger | 10 practice frames | [WebEvents.csv](../../art/evidence/Presentation/After/WebEvents.csv) |
+| Samples · Desktop · Frame Debugger | 10 practice frames | [DesktopEvents.csv](../../art/evidence/Presentation/After/DesktopEvents.csv) |
+| Presentation · Replay audit | 50 SRP batch counts confirmed | [CameraEvents.csv](../../art/evidence/Presentation/CameraEvents.csv) |
