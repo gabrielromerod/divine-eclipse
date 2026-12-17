@@ -10,6 +10,15 @@ ONLY=set()
 STATIC_EXPORT=False
 COMPOSITES={}
 
+def stone_mask():
+    # Nonmetallic finish, alpha one. URP multiplies the alpha by the
+    # material's original smoothness when sharing the mapped Lit variant.
+    pixels=np.zeros((4,4,4),dtype=np.uint8)
+    pixels[:,:,3]=255
+    path=BASE/'Textures'/'DE_Eclipse_StoneFinish.png'
+    png(path,pixels)
+    mark(path.stem,'Linear finish',path)
+
 def patina_mask():
     # Reuse the exact 4 x 4 UV islands in form.py. PNG red is metallic, alpha is smoothness.
     a=np.zeros((128,128,4),dtype=np.uint8)
@@ -514,6 +523,8 @@ def generate(task='kit',selected=()):
     global STATIC_EXPORT
     init();ENTRIES.clear();ONLY.clear();COMPOSITES.clear()
     STATIC_EXPORT=task=='patina'
+    stone_mask()
+    if task=='finish':return
     mask=patina_mask()
     if task=='update':
         assert selected,'choose the modified module IDs or kinds'

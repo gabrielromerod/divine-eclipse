@@ -71,7 +71,7 @@ namespace DivineEclipse.Art
                 Require(rig.cloth && rig.cloth.sharedMesh.GetIndexCount(0)==part.triangles*3,
                     "Missing banner skin "+part.id);
                 rig.cloth.sharedMaterial=material;
-                rig.cloth.shadowCastingMode=ShadowCastingMode.TwoSided;
+                rig.cloth.shadowCastingMode=ShadowCastingMode.On; // Both passes have Cull Off.
                 rig.cloth.reflectionProbeUsage=ReflectionProbeUsage.Off;
                 rig.cloth.quality=SkinQuality.Bone2;
                 var b=rig.cloth.localBounds;b.Expand(1.3f);rig.cloth.localBounds=b;
@@ -114,7 +114,7 @@ namespace DivineEclipse.Art
                 if(part.style=="Grass" || part.style=="Wings" || part.style=="Blossom" || part.style=="Orbit")
                     Require(mesh.HasVertexAttribute(VertexAttribute.Color),part.id+" missing motion data");
                 if(part.style=="Flight" || part.style=="Grass" || part.style=="Wings" || part.style=="Blossom" || part.style=="Orbit")
-                    ren.shadowCastingMode=ShadowCastingMode.TwoSided;
+                    ren.shadowCastingMode=ShadowCastingMode.On;
                 else if(!architecture && part.style!="Leaves" && part.style!="Koi" && part.style!="Pulse" && part.style!="Orrery")
                     ren.shadowCastingMode=ShadowCastingMode.Off;
                 // Expand culling bounds for procedural wing beats and lateral flight.
