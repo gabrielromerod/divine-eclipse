@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #090B0E;
+  --bg-stone: #12161D;
+  --border-stone: #232A36;
+  --gold-inti: #EAB308;
+  --red-imperial: #B91C1C;
+  --solana-green: #14F195;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: #F8FAFC;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-myth {
+  font-family: 'Cinzel', serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+@layer components {
+/* ---------- Superficies ---------- */
+.stone-card {
+  background: linear-gradient(180deg, rgba(22, 27, 36, 0.92) 0%, rgba(12, 15, 20, 0.96) 100%);
+  border: 1px solid var(--border-stone);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.gold-glow {
+  box-shadow: 0 0 25px rgba(234, 179, 8, 0.25);
+}
+
+/* Muro de piedra andina: bloques desfasados muy sutiles */
+.bg-stone-wall {
+  background-color: var(--bg-obsidian);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 2px, transparent 2px);
+  background-size: 96px 48px;
+}
+
+.text-gold {
+  background: linear-gradient(180deg, #FEF3C7 0%, #FACC15 40%, #CA8A04 75%, #854D0E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Botones ---------- */
+.btn-gold,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.9rem;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-gold {
+  color: #0B0B0B;
+  background: linear-gradient(180deg, #FDE047 0%, #EAB308 55%, #CA8A04 100%);
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  border: 0;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.btn-gold:disabled {
+  filter: grayscale(0.8) brightness(0.6);
+  transform: none;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  color: #FACC15;
+  background: rgba(234, 179, 8, 0.06);
+  border: 1px solid rgba(234, 179, 8, 0.55);
+}
+
+.btn-ghost:hover {
+  background: rgba(234, 179, 8, 0.14);
+  transform: translateY(-2px);
+}
+
+}
+
+/* ---------- Animaciones ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes float-up {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.8); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -52px) scale(1.05); }
+}
+
+.floater {
+  position: absolute;
+  pointer-events: none;
+  animation: float-up 1.2s ease-out forwards;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+.spin-slow { animation: spin-slow 40s linear infinite; }
+.spin-slow-reverse { animation: spin-slow 60s linear infinite reverse; }
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 1.4s ease-out infinite;
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.14); }
+}
+
+.hero-zoom { animation: hero-zoom 40s ease-in-out infinite alternate; }
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.bounce-soft { animation: bounce-soft 1.8s ease-in-out infinite; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.fade-in { animation: fade-in 0.45s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+

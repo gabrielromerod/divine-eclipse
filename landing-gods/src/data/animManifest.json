@@ -1,0 +1,434 @@
+{
+  "zeus": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 28,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "poseidon": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 33,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "ares": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 25,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "athena": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 28,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "ra": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 28,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "horus": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 33,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "neith": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 25,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "anubis": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 28,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "tsukuyomi": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 28,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "raijin": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 33,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "susanoo": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 25,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "amaterasu": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 28,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "inti": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 28,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "viracocha": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 33,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "supay": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 25,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  },
+  "pachamama": {
+    "Idle": {
+      "frames": 73,
+      "cols": 8,
+      "cell": 208
+    },
+    "BasicAttack": {
+      "frames": 28,
+      "cols": 8,
+      "cell": 208
+    },
+    "H1": {
+      "frames": 34,
+      "cols": 8,
+      "cell": 208
+    },
+    "H2": {
+      "frames": 41,
+      "cols": 8,
+      "cell": 208
+    },
+    "Ultimate": {
+      "frames": 57,
+      "cols": 8,
+      "cell": 208
+    }
+  }
+}
