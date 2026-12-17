@@ -1,0 +1,14 @@
+✔ top-level secure origin and a Phantom provider are required (11.9775ms)
+✔ connect, challenge and two-party deposit return without broadcasting (34.314541ms)
+✔ wrong challenge or corrupted countersignature never opens a signing prompt (6.26425ms)
+✔ a changed account invalidates the operation and its session (2.2695ms)
+✔ a cancelled or concurrent approval cannot overwrite a new login (2.104666ms)
+✔ rejected transactions return no exception body or alternate signature (23.629875ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.179208

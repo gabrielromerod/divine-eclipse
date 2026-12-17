@@ -6,13 +6,14 @@ path to the log relative to that project. Prints a path-free JSON report.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 
 
 def inspect(project, log, platform):
     data = (project / log).read_text(errors="replace")
-    report = project.parent.parent / "art/evidence/ui" / f"{platform}-build.json"
+    report = Path(os.environ.get("DE_BUILD_PROOF", project.parent.parent / "art/evidence/ui")) / f"{platform}-build.json"
     build = json.loads(report.read_text())
     output = project / build["artifact"]
     binary = (output / "Contents/MacOS/Divine Eclipse" if platform == "mac"

@@ -1,0 +1,17 @@
+{
+    "engine": "6000.7.0f1",
+    "platform": "StandaloneOSX",
+    "artifact": "Build/Journey/Divine Eclipse.app",
+    "result": "Succeeded",
+    "sha256": "a0bc994ac6901ec643532f517f7678e18a7210e59347450878cc114c294bacf4",
+    "scenes": [
+        "Assets/Scenes/Menu.unity",
+        "Assets/Scenes/SunTrial.unity",
+        "Assets/Scenes/Arena_MVP.unity"
+    ],
+    "errors": 0,
+    "warnings": 4,
+    "bytes": 314964743,
+    "seconds": 69.34626399999999,
+    "mockDefault": true
+}

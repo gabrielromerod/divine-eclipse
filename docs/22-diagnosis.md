@@ -94,6 +94,14 @@ In a [four-seat combat run](../art/evidence/online/complete-restart.json), one o
 
 The [wallet tests](../client/Divine%20Eclipse/Assets/Scripts/Experience/Tests/OnlineWalletTests.cs) use an expired synthetic deposit to exercise the SDK serializer, reject altered message fields, check both signature formats and restrict receipt URLs. The [wallet flow](17-wallet-and-solana-sdk.md) still needs Phantom, device and chain evidence.
 
+## Remote player checks
+
+The WebGL and Apple Silicon players were built from matching inputs. Compare [Web imports and binary](../art/evidence/online/web/check.json) with the [Mac report](../art/evidence/online/mac/check.json). The [Web](../art/evidence/online/web/scan.txt) and [Mac](../art/evidence/online/mac/scan.txt) scans found no plaintext key candidates in 11 and 248 files respectively. These checks include decompressed Web assets. The build warnings and unavailable Unity Cloud token remain in the reports.
+
+Chrome for Testing with an isolated profile loaded the [title](../art/evidence/online/web/Title.jpg), the [server address](../art/evidence/online/web/Server.jpg), [connected](../art/evidence/online/web/Connected.jpg) to the local player gateway and showed the [simulated queue](../art/evidence/online/web/Modes.jpg). Simulated authentication opened [profile setup](../art/evidence/online/web/Profile.jpg) and [mandatory training](../art/evidence/online/web/Training.jpg). The injected Phantom provider was detected. [Six browser adapter tests](../art/evidence/online/web/browser-signatures.txt) used synthetic data and the locked serializer. No extension approval or funded transaction is claimed.
+
+[Policy tests](../art/evidence/online/web/relay-rules.txt) and a [46-event simulated match](../art/evidence/online/web/relay-match.json) passed through the loopback relay. A temporary Cloudflare connector returned HTTPS 200 for the player and its simulated configuration, 404 for operator logs and lab controls. WSS returned `UNAUTHORIZED` to an invalid Resume. The [cross-transport check](../server/tools/online/edge-check.mjs) uses two network clients on one host. It does not count as physical cross-play.
+
 ## Program verification
 
 [Six host tests and LiteSVM](../art/evidence/online/ledger-program.txt) passed against the [Anchor program](../programs/README.md). The in-memory test executes the SBF binary and SPL token transfers. Duplicate payment and settlement attempts fail. A wrong fourth destination rolls back the other transfers. Simulated attestation leaves all test token balances unchanged. Rust and JavaScript agree on both mode-specific journal hashes. The test supplies signer flags, a stand-in for the Magic executable check and a returned-journal fixture. It does not execute a real MagicBlock commit.

@@ -50,7 +50,8 @@ namespace DivineEclipse.Menu
             Settings=GameSettings.Load();
             Settings.address=PlayerPrefs.GetString("divine.server",Settings.address);
 #if UNITY_WEBGL && !UNITY_EDITOR
-            if(Uri.TryCreate(Application.absoluteURL,UriKind.Absolute,out var site)&&site.Scheme=="https")
+            if(Uri.TryCreate(Application.absoluteURL,UriKind.Absolute,out var site)&&
+                (site.Scheme=="https"||site.Scheme=="http"&&(site.Host=="localhost"||site.Host=="127.0.0.1")))
                 Settings.address=site.GetLeftPart(UriPartial.Authority);
 #endif
             Options=Preferences.Read();Options.Apply();

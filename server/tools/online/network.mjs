@@ -14,9 +14,12 @@ export async function until(action, description, seconds = 10) {
 
 export class Player {
   #token;
-  constructor(base,wallet,mode,level) {
+  constructor(base,wallet,mode,level,allowedHost) {
     const u=new URL(base);
-    if(u.hostname!=='127.0.0.1'||u.protocol!=='http:')throw Error('Local harness only');
+    const local=u.hostname==='127.0.0.1'&&u.protocol==='http:'&&base===u.origin;
+    const assigned=mode==='simulated' && allowedHost && /^[a-z0-9-]+\.trycloudflare\.com$/.test(allowedHost)
+      && base==='https://'+allowedHost;
+    if(!local && !assigned)throw Error('Use loopback or the assigned simulated-only HTTPS host');
     this.base=base; this.wallet=wallet;this.mode=mode;this.level=level;
     this.requested=new Set();this.frames=0; this.errors=[]; this.events=new Map(); this.orders=0; this.joins=0; this.steps=0;
   }

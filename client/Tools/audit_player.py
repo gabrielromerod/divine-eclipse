@@ -1,5 +1,5 @@
 """Check packaged plaintext for common private-key encodings. Never output matching data."""
-import argparse,hashlib,pathlib as p,re,zipfile
+import argparse,hashlib,pathlib as p,re,zipfile,subprocess
 suspicious=re.compile(rb'''(?i)(?:(?:secretkey|privatekey|keypair|mnemonic|seedphrase|private_key|secret_key|seed_phrase|recoveryphrase)["'\s]*[:=]\s*(?:["'][a-zA-Z0-9+/=]{42,}|["'](?:[A-Za-z]+\s+){11,}|[[]{1}\s*\d{1,3}\s*,)|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----|\[\s*(?:\d{1,3}\s*,\s*){63}\d{1,3}\s*\])'''.replace(b'[[]{1}',b'\\['))
 def audit(b,path):
  if suspicious.search(b):
@@ -32,9 +32,21 @@ def verify(target):
     elif target.is_dir():
         for file in target.rglob('*'):
             if file.is_file() and not file.is_symlink():
-                with file.open('rb') as data:
-                    hits+=scan(data,str(file.relative_to(target)))
-                    count+=1
+                label=str(file.relative_to(target))
+                if file.suffix=='.br':
+                    reader="process.stdin.pipe(require('node:zlib').createBrotliDecompress()).pipe(process.stdout)"
+                    with file.open("rb") as raw, subprocess.Popen(["node","-e",reader], stdin=raw,
+                            stdout=subprocess.PIPE,stderr=subprocess.DEVNULL) as proc:
+                        found=scan(proc.stdout,label)
+                        if found:
+                            hits+=found
+                            proc.stdout.close()
+                        elif proc.wait()!=0:
+                            raise RuntimeError("Decompression failed for "+label)
+                else:
+                    with file.open('rb') as data:
+                        hits+=scan(data,label)
+                count+=1
     print('Inspected',count,'entries. Plaintext key candidates:',hits)
     return 1 if hits or not count else 0
 

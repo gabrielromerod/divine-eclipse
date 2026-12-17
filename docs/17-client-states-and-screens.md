@@ -90,7 +90,7 @@ The match lifecycle is **Open → Funding → Delegating → Preparation → Com
 | Intro | [Unity Timeline](../client/Divine%20Eclipse/Assets/Resources/Journey/TheFirstEclipse.playable), Menu audio, camera and Arena_MVP actors. First-view preference is local. |
 | Title | Local animated art. Play starts consent. Settings and Credits work before sign-in. |
 | Notice | Local acknowledgement required before signing in. |
-| SignIn | `Challenge` and `Verify` with a development identity. In Solana mode, **Connect with Phantom** requests a Devnet signature on a supported phone. Retry expired challenges and rejected signatures. |
+| SignIn | `Challenge` and `Verify` with a development identity. In Solana mode, **Connect with Phantom** requests a Devnet signature on a supported phone or in WebGL with the Phantom extension. Retry expired challenges and rejected signatures. |
 | Setup | `SaveProfile`. Country list from configuration. Live stores avatar and tutorial progress on the device per address and wallet. |
 | Tutorial | `SaveLesson` and `CompleteTutorial`. The player completes an action or answers a question at each step. A fallback appears after repeated failures. Both adapters enforce the tutorial gate in the client. |
 | Home | `Me`, `Match`, `Result` and the current queue, room or unacknowledged result. A saved ID alone cannot determine whether the player can fight. |
@@ -220,12 +220,13 @@ mkdir -p "$project/Logs"
 "$editor" -batchmode -quit -projectPath "$project" -buildTarget StandaloneOSX \
   -logFile "$project/Logs/JourneyMac.log" -executeMethod DivineEclipse.Tools.JourneyBuild.Mac
 python3 client/Tools/inspect_build.py mac "$project" Logs/JourneyMac.log
+npm ci --ignore-scripts --prefix server/tools/chain
 "$editor" -batchmode -quit -projectPath "$project" -buildTarget WebGL \
   -logFile "$project/Logs/JourneyWeb.log" -executeMethod DivineEclipse.Tools.JourneyBuild.Web
 python3 client/Tools/inspect_build.py web "$project" Logs/JourneyWeb.log
 ```
 
-Open `client/Divine Eclipse/Build/Journey/Divine Eclipse.app` to play on Mac. For Web, run `python3 client/Tools/preview_web.py` at the repository root. Open [the local player](http://127.0.0.1:8173/) and press **Play**. Use Ctrl+C to stop. The [preview server](../client/Tools/preview_web.py) only serves the selected build on loopback and sets headers for its compressed files. Build products stay out of Git.
+Open `client/Divine Eclipse/Build/Journey/Divine Eclipse.app` to play on Mac. For Web, run `python3 client/Tools/preview_web.py` at the repository root. Open [the local player](http://127.0.0.1:8173/) and press **Play**. Use Ctrl+C to stop. The [preview server](../client/Tools/preview_web.py) only serves the selected build on loopback and sets headers for its compressed files. Build products stay out of Git. Use the [player gateway](15-api-guide-for-unity.md#remote-player-gateway) for online browser play. The Web postprocessor checks the pinned browser bundle. When building from a separate copy, set `DE_SOLANA_WEB3` to the absolute path of `server/tools/chain/node_modules/@solana/web3.js`.
 
 To profile the Mobile preset from a clean Git revision, run `python3 client/Tools/probe_player.py "$editor"` from the repository root. The [runner](../client/Tools/probe_player.py) puts its separate Mac player, three timed samples and 12 screenshots under `art/.scratch/journey/player/`. It reuses completed samples for the same revision and driver. The [browser verification guide](../art/evidence/ui/browser/README.md#repeat-the-touch-path) gives the touch replay command.
 

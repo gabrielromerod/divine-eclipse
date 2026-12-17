@@ -40,7 +40,7 @@ namespace DivineEclipse.Experience
             {
                 WalletStage="connecting";
                 await ChainBalances.CheckNetwork();CheckGeneration(handle);
-                await SolanaWallet.ConnectPhoneApp();CheckGeneration(handle);
+                await SolanaWallet.ConnectExternal();CheckGeneration(handle);
                 if(!SolanaWallet.External)throw new InvalidOperationException("WALLET_CONNECT");
                 string wallet=SolanaWallet.Address;
                 var challenge=await Challenge(wallet);

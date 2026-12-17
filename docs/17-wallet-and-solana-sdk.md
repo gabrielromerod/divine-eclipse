@@ -14,7 +14,7 @@ Menu starts offline. Choose **Play online**, enter the API base address and choo
 
 | Step | Screen | What happens |
 | --- | --- | --- |
-| 1 | Sign in | In `simulated` mode, enter a development name. In `solana` mode, select **Connect with Phantom** on a phone. The connection waits up to 90 seconds. |
+| 1 | Sign in | In `simulated` mode, enter a development name. In `solana` mode, select **Connect with Phantom** on a phone or in a supported desktop browser. The connection waits up to 90 seconds. |
 | 2 | Wallet approval | The wallet signs the challenge. The server verifies it and opens the session. |
 | 3 | Profile | Choose a nickname, country and portrait. Complete the tutorial before queueing. |
 | 4 | Home → Wallet | Read the balance and copy the address. In Solana mode, the [SOL](https://faucet.solana.com) and [USDC](https://faucet.circle.com) faucet buttons copy the public address and open the corresponding site. Select Solana Devnet there. |
@@ -25,13 +25,19 @@ Menu starts offline. Choose **Play online**, enter the API base address and choo
 
 On Android and iOS, [SolanaWallet](../client/Divine%20Eclipse/Assets/Scripts/Chain/SolanaWallet.cs) uses [WalletHost.Create](../client/Divine%20Eclipse/Assets/Scripts/Chain/WalletHost.cs) to initialize the adapter on Devnet. The SDK host survives scene changes. Android uses an in-memory Mobile Wallet Adapter authorization cache. The iOS deep-link scheme is `divineeclipse`. The app verifies the exact challenge and detached or message-prefixed signature against the chosen account. It checks the Devnet genesis before reading token balances. A cold launch requires a fresh wallet connection.
 
+## Browser connection
+
+Use the [player gateway](15-api-guide-for-unity.md#remote-player-gateway) in a top-level HTTPS page or on loopback. The [Web bridge](../client/Divine%20Eclipse/Assets/WebGLTemplates/Eclipse/phantom.js) checks the injected Phantom provider and the active account for each prompt. [Unity](../client/Divine%20Eclipse/Assets/Scripts/Chain/BrowserWallet.cs) consumes the response once. Account changes, rejected signatures or a modified serialized message invalidate the request. The wallet signs the deposit. Only the server broadcasts it.
+
+For acceptance use only a new, isolated test profile, a verified extension and the dedicated Devnet account. Verify Testnet Mode, the project challenge, the expected program, treasury, signer, mint and exact ticket plus stake before approval. Record public receipts in the [diagnosis](22-diagnosis.md). Native desktop builds use simulated entry.
+
 ## Check a phone connection
 
 Use a phone build with Phantom set to Devnet and a reachable [Solana-mode server](15-api-guide-for-unity.md#signing-in-with-a-real-solana-wallet). Choose **Connect with Phantom**, approve the connection and sign the challenge. Confirm the public address shown in Wallet matches the selected account. Repeat after signing out. Verify ticket approval separately with test USDC.
 
 | Connection error | What to check |
 | --- | --- |
-| `PHONE_REQUIRED` | Use Android or iOS for Phantom. In the Editor, choose offline simulation or a simulated server. |
+| `PHONE_REQUIRED` | Use Android, iOS or a supported browser with Phantom. In the Editor, choose offline simulation or a simulated server. |
 | `WALLET_TIMEOUT` | The wallet did not respond within 90 seconds. Open Phantom on Devnet and retry. |
 | `WALLET_CONNECT` | The adapter failed or returned no account. Check the selected account and approve the connection when prompted. |
 

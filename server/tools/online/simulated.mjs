@@ -1,4 +1,5 @@
 // Real loopback HTTP + WebSocket exercise. This executable never loads a key or permits a non-local ledger.
+import {createGateway} from "./gateway.mjs";
 import {Player,until} from './network.mjs';
 import {decide} from './headless.mjs';
 import {spawn} from 'node:child_process';
@@ -18,7 +19,9 @@ await once(listener,'listening');
 const port=listener.address().port;
 listener.close();
 const log=openSync(join(dir,'lab.log'),'w',0o600);
-const base='http://127.0.0.1:'+port;
+const gateway=process.argv.includes('--gateway')?createGateway({api:port}).listen(0,'127.0.0.1'):null;
+if(gateway)await once(gateway,'listening');
+const base='http://127.0.0.1:'+(gateway?.address().port??port);
 const out=resolve(process.argv[2]||dir);
 const count=Number(process.argv[3]||1);
 const server=spawn('dotnet',[lab,'local',String(port),join(dir,'lab.db')],
@@ -108,7 +111,7 @@ async function finish({id,level,clients,money,i}){
   assert.equal(totals.n,4);assert.equal(totals.paid+result.platformReserve,pot);
   assert.equal(db.prepare('select count(*) n from ledger_witness where match_id=?').get(id).n,ledger.length);
   db.close();
-  const report={mode:'simulated',anchor:'local',id,level,clients:clients.map(c=>c.report()),pot,entryValues,ledger,
+  const report={...(gateway?{gateway:true}:{}),mode:'simulated',anchor:'local',id,level,clients:clients.map(c=>c.report()),pot,entryValues,ledger,
     allAccounts:[...balances],result};
   writeFileSync(join(out,id+'.json'),JSON.stringify(report,null,2)+'\n');
   console.log(id,'settled',ledger.length,'events, zero residue, errors',clients.flatMap(c=>c.errors));
@@ -121,5 +124,6 @@ try{
   await Promise.all(groups.map(finish));
   assert.ok(!readFileSync(join(dir,'lab.log'),'utf8').includes('fail:'));
 }finally{
+  gateway?.close();
   if(server.exitCode===null){const stopped=once(server,'exit');server.kill('SIGTERM');await stopped;}
 }

@@ -39,4 +39,4 @@ Run from `server/`.
 
 ## Running for several computers
 
-Copy `.env.example` to `.env`. `DIVINE_HOST=0.0.0.0` and `DIVINE_PORT` make the server reachable from other computers on the network. Players point their client at `http://<server computer address>:<port>`. `BotFillSeconds` fills empty seats with bots after that wait. A player can also send `fillBots: true` when joining the queue to start at once.
+Bind the API to `127.0.0.1`. Use the [player gateway](../docs/15-api-guide-for-unity.md#remote-player-gateway) for remote HTTPS and WSS. Never tunnel the operator listener. `BotFillSeconds` fills empty seats with bots after that wait. A player can also send `fillBots: true` when joining the queue to start at once.
