@@ -83,6 +83,44 @@ namespace DivineEclipse.Art
             }
             finally{Object.DestroyImmediate(obj);}
         }
+        // The shared olive and cherry stem bends toward negative local Z at
+        // capsule height. Keep the visual root and the planting site fixed.
+        const float CanopyCenterZ=-.064f;
+        static bool CurvedStem(string id)=>id=="DE_Greek_OliveTree" || id=="DE_Japanese_Sakura";
+
+        static void RoundSupport(GameObject obj,Vector3 center,float radius,float height)
+        {
+            var shaft=obj.AddComponent<CapsuleCollider>();
+            shaft.center=center;
+            shaft.radius=radius;
+            shaft.height=height;
+        }
+
+        // Match the square foundation and the round stem separately. On a slope
+        // only one can be exposed. The dimensions come from villages.column.
+        static void CountrySolids(GameObject obj,SceneryPart part)
+        {
+            foreach(var b in part.boxes)
+            {
+                var center=new Vector3(b.x,b.y,b.z);
+                if(part.id=="DE_Greek_RuinedShaft" || part.id=="DE_Greek_Peristyle")
+                {
+                    float height=part.id=="DE_Greek_RuinedShaft"?2.70f:4.40f;
+                    var axis=new Vector3(b.x,0,b.z);
+                    Solid(obj,axis+Vector3.down*1.725f,new Vector3(1.21f,3.79f,1.21f));
+                    RoundSupport(obj,axis+Vector3.up*(height*.5f),.51f,height+.44f);
+                }
+                else if(part.id.EndsWith("_Standard",StringComparison.Ordinal))
+                    RoundSupport(obj,center,.09f,b.h);
+                else if(part.style=="Leaves" && part.boxes.Length==1)
+                {
+                    if(CurvedStem(part.id))center.z=CanopyCenterZ;
+                    RoundSupport(obj,center,(b.w+b.d)*.25f,b.h);
+                }
+                else Solid(obj,center,new Vector3(b.w,b.h,b.d));
+            }
+        }
+
         static GameObject MakeCountryPart(SceneryPart part,Material material)
         {
             string file=$"{EnvironmentRoot}/Models/{part.id}.fbx";
@@ -128,17 +166,7 @@ namespace DivineEclipse.Art
                     stone.convex=true;
                     stone.sharedMesh=mesh;
                 }
-                else foreach(var b in part.boxes)
-                {
-                    if(part.style=="Leaves" && part.boxes.Length==1)
-                    {
-                        var trunk=obj.AddComponent<CapsuleCollider>();
-                        trunk.center=new Vector3(b.x,b.y,b.z);
-                        trunk.radius=(b.w+b.d)*.25f;
-                        trunk.height=b.h;
-                    }
-                    else Solid(obj,new Vector3(b.x,b.y,b.z),new Vector3(b.w,b.h,b.d));
-                }
+                else CountrySolids(obj,part);
                 if(obj.TryGetComponent<Collider>(out _))BlockWalk(obj.transform);
                 string dest=$"{EnvironmentRoot}/Prefabs/{part.id}.prefab";
                 var asset=PrefabUtility.SaveAsPrefabAsset(obj,dest);

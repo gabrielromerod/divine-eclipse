@@ -78,13 +78,65 @@ namespace DivineEclipse.Art
             {
                 var post=Group("Column",obj.transform);
                 post.localPosition=b.center;
-                Solid(post.gameObject,Vector3.zero,b.size);
+                if(deck=="CentralDeck")RoundSupport(post.gameObject,Vector3.zero,b.size.x*.5f,b.size.y);
+                else Solid(post.gameObject,Vector3.zero,b.size);
                 if(b.center.y-b.size.y*.5f>2)post.gameObject.AddComponent<NavMeshModifier>().ignoreFromBuild=true;
                 else BlockWalk(post);
                 b.enabled=false;
                 PrefabUtility.RecordPrefabInstancePropertyModifications(b);
             }
             PrefabUtility.RecordPrefabInstancePropertyModifications(obj);
+        }
+
+        // Update the colliders of an already lit map without regenerating the
+        // scene or replacing renderer identities and their baked lightmap links.
+        public static string RefitSupports(string label)
+        {
+            var scene=EditableArena();
+            var world=Object.FindAnyObjectByType<ArenaWorld>();
+            var surface=world.GetComponent<NavMeshSurface>();
+            var posts=world.GetComponentsInChildren<Transform>().Where(t=>t.name=="Column" &&
+                t.parent.name=="DE_Eclipse_Sanctuary").ToArray();
+            Require(surface && posts.Length==8,"arena surface and eight central posts");
+            foreach(string realm in Regions.Take(4))
+            foreach(var part in Countryside(realm).parts.Where(p=>CurvedStem(p.id) || p.id.EndsWith("_Standard",StringComparison.Ordinal) ||
+                        p.id=="DE_Greek_Peristyle" || p.id=="DE_Greek_RuinedShaft"))
+            {
+                string path=$"{EnvironmentRoot}/Prefabs/{part.id}.prefab";
+                var rounds=Load<GameObject>(path).GetComponents<CapsuleCollider>();
+                if(rounds.Length==part.boxes.Length && (!CurvedStem(part.id) || rounds[0].center.z==CanopyCenterZ))continue;
+                var root=PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    if(CurvedStem(part.id) && root.TryGetComponent<CapsuleCollider>(out var trunk))
+                    {
+                        var ctr=trunk.center;
+                        ctr.z=CanopyCenterZ;
+                        trunk.center=ctr;
+                    }
+                    else
+                    {
+                        foreach(var c in root.GetComponents<Collider>())Object.DestroyImmediate(c);
+                        CountrySolids(root,part);
+                    }
+                    Require(root.GetComponents<CapsuleCollider>().Length==part.boxes.Length,"rounded "+part.id);
+                    Require(PrefabUtility.SaveAsPrefabAsset(root,path),path);
+                }
+                finally{PrefabUtility.UnloadPrefabContents(root);}
+            }
+            foreach(var post in posts)
+            {
+                if(!post.TryGetComponent<BoxCollider>(out var box))continue;
+                RoundSupport(post.gameObject,box.center,box.size.x*.5f,box.size.y);
+                Object.DestroyImmediate(box);
+            }
+            Require(posts.All(t=>t.GetComponent<CapsuleCollider>()),"central collisions");
+            Require(world.GetComponentsInChildren<CapsuleCollider>().Count(t=>t.name=="DE_Greek_Peristyle" ||
+                t.name=="DE_Greek_RuinedShaft")==26,"refreshed Greek pillars");
+            RebuildNavigation(surface);
+            EditorSceneManager.MarkSceneDirty(scene);
+            Require(EditorSceneManager.SaveScene(scene),"collision update");
+            return RouteReport(label);
         }
 
         static float Orientation(ArenaMap data,Site s,GameObject prefab)

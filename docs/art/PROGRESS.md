@@ -126,6 +126,14 @@ External operations for this pass include consulting public sources, checking th
 - The first optional replay in PresentationBase ended on an empty event list at the spawn. No file was written. Pause the isolated Editor on the target frame and take the camera sample after the pause has settled. Keep the main profiles uninterrupted.
 - Pausing before the capture succeeded on all five previous Mobile views. Frame Debugger SRP counts equaled profiler flushes. The debugger separately reports DynamicGeometry and InstancedMesh events in fights, distinct from Unity’s profiler batch categories. Check the second release window and record both kinds of observations.
 - Validated [ten previous Mobile/Web](../../art/evidence/Presentation/Before/MobileEvents.csv) and [ten previous PC](../../art/evidence/Presentation/Before/PCEvents.csv) camera captures. All 20 SRP event counts match their uninterrupted samples. Nineteen dynamic batch readings repeat exactly. Use uninterrupted data for the paired performance test and keep event types separate.
+- Updated the [style guide](style-guide.md), [art instructions](../../art/AGENTS.md), [open items](../11-open-items.md) and [project status](../../README.md#project-status). The generator now includes sampled contact precision, collision limits, profile comparisons, the revised [asset inventory](asset-manifest.md) and unchanged approved visual-marker wording. Hold final publication until the new builds and frame measurements finish.
+- The 17.42 cm maximum in the perimeter audit belongs to a convex outcrop on a slope at (−11.529, 75.544). Test reachable approaches with the existing ArenaFooting sweep in Edit Mode and compare each physical contact against the rendered footprint in the character's standing band. Preserve the original comparison.
+- Both `cde116b0` arm64 players compiled with zero errors. The [grounded contact baseline](../../art/evidence/Presentation/Before/GroundedSweeps.csv) found 0.01 mm at the original outcrop, but a 23.17 cm box corner at (16.837, 48.344) on a Greek shaft, 11 cm exposed foundation shortfall at the peristyle and 11.76 cm on central posts. Revise only collision shapes, preserve transforms and the light bake, rebake the NavMesh and re-run affected tests and the release from the corrected scene.
+- The first revised shape pass reduced the Greek column contact gap to 2.24 cm, with [all 1,704 routes](../../art/evidence/Practice/Rounded01.txt). Two diagonal sweeps still diverged by 21 cm near the square plinths at (−5.57, 67.87) and (3.57, 67.87). Compare navigation resolutions on the same collision geometry before changing any bake setting.
+- One of [nine bake resolutions](../../art/evidence/Presentation/RoundedVoxels.txt), 0.0625 m, passed 1,084 bidirectional openings, 1,704 NavMesh routes and 153 direct trails. Keep the documented 0.46 m physics capsule and unchanged 0.5 m navigation agent. Use the finer grid in both the incremental and clean assembly paths.
+- The saved bake passed 45 terrain, 169 combat and 139 encounter checks, 192 elevation observations, eight complete AI sessions and 256 retreats. All 861 renderer entries match pre-refit data except 15 collider counts. All largest remaining tree deviations point toward the same local edge. Check the measured centerline of the two bent tree species in memory before accepting the current 8.25 cm worst case.
+- All [five fitted centerlines](../../art/evidence/Presentation/TreeTrials.txt) preserve the complete graph. A 64 mm local correction gave the smallest worst case on the 122 curved trunks. The maximum over all accessible solids became 4.322 cm at a beveled Kallanka corner. Apply the same transform in assembly and prefab updates.
+- Final column and tree refit preserved all 861 renderers and their lightmaps. [Contact measurements](../../art/evidence/Presentation/SurfaceFit.json) put the maximum gap at 4.322 cm over 16,940 grounded hits. [Play checks](../../art/evidence/Practice/Gameplay.json) passed 3,296 solid sweeps, 1,090 openings, 5,088 walks across three path states, 414 checks and both sets of 128 casts. Unity is back in Edit Mode, clean, with auto tick off. New physics and navigation assets require an isolated import, both Mac builds, signing verification, profiler and Frame Debugger captures and a local player check. Keep the previous generated Mac build in scratch during the replacement.
 
 ## Arena practice · 2026-12-16
 
@@ -1716,7 +1724,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Eclipse_TempleDeck · Model | 124 triangles | [DE_Eclipse_TempleDeck.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_TempleDeck.fbx) |
 | DE_Eclipse_CentralDeck · Model | 124 triangles | [DE_Eclipse_CentralDeck.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_CentralDeck.fbx) |
 | Practice · Passages | (160.00, 4.66, 160.00) / 8473 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Passages.txt](../../art/evidence/Practice/Passages.txt) |
-| Practice · Traversal | 798 solids, 1008 passages, 0 narrow pairs for inspection, 0 failures | [Traversal.txt](../../art/evidence/Practice/Traversal.txt) |
+| Practice · Traversal | 824 solids, 1090 passages, 0 narrow pairs for inspection, 0 failures | [Traversal.txt](../../art/evidence/Practice/Traversal.txt) |
 | Practice · DressedFinal | (160.00, 4.66, 160.00) / 8475 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [DressedFinal.txt](../../art/evidence/Practice/DressedFinal.txt) |
 | Practice · Exits | 153 trails, 0 dead ends, 0 exitless platforms, 0 broken stairs | [Exits.csv](../../art/evidence/Practice/Exits.csv) |
 | Practice · Terrain and clock | 45 cases, 0 failures | [Rules.txt](../../art/evidence/Practice/Rules.txt) |
@@ -1852,21 +1860,21 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Combat | 128 actions, 169 checks, 0 failures | [Combat.txt](../../art/evidence/Practice/Combat.txt) |
 | Practice · Star chart | Original 2,048 × 1,024 sky | [DE_Eclipse_Chart.png](../../client/Divine%20Eclipse/Assets/Art/UI/DE_Eclipse_Chart.png) |
 | Practice · Scene | Bound camera, controls, world, weather and roster | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Practice · PracticeOpen | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [PracticeOpen.txt](../../art/evidence/Practice/PracticeOpen.txt) |
-| Practice · PracticeClosed | (160.00, 7.82, 160.00) / 8006 nav triangles / 141 sites / 1680 paths / 145 direct trails / 0 flags | [PracticeClosed.txt](../../art/evidence/Practice/PracticeClosed.txt) |
-| Practice · PracticeRestored | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [PracticeRestored.txt](../../art/evidence/Practice/PracticeRestored.txt) |
+| Practice · PracticeOpen | (160.00, 7.82, 160.00) / 9289 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [PracticeOpen.txt](../../art/evidence/Practice/PracticeOpen.txt) |
+| Practice · PracticeClosed | (160.00, 7.82, 160.00) / 9317 nav triangles / 141 sites / 1680 paths / 145 direct trails / 0 flags | [PracticeClosed.txt](../../art/evidence/Practice/PracticeClosed.txt) |
+| Practice · PracticeRestored | (160.00, 7.82, 160.00) / 9289 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [PracticeRestored.txt](../../art/evidence/Practice/PracticeRestored.txt) |
 | DE_Japanese_InlandSea · Model | 216 triangles | [DE_Japanese_InlandSea.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_InlandSea.fbx) |
 | DE_Japanese_PineIslands · Model | 2852 triangles | [DE_Japanese_PineIslands.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_PineIslands.fbx) |
 | DE_Japanese_InlandSea · Prefab | Water, 216 triangles | [DE_Japanese_InlandSea.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_InlandSea.prefab) |
 | DE_Japanese_PineIslands · Prefab | Horizon, 2852 triangles | [DE_Japanese_PineIslands.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_PineIslands.prefab) |
 | Practice · Horizon | (160.00, 4.66, 160.00) / 8453 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Horizon.txt](../../art/evidence/Practice/Horizon.txt) |
 | Practice · Plateaus | (160.00, 4.66, 160.00) / 8459 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Plateaus.txt](../../art/evidence/Practice/Plateaus.txt) |
-| Practice · Floor joins | 392 joins, max 0.00123 m separation 10 mm apart, 312 two-way crossings, 0 failures | [Seams.csv](../../art/evidence/Practice/Seams.csv) |
+| Practice · Floor joins | 392 joins, max 0.00123 m separation 10 mm apart, 313 two-way crossings, 0 failures | [Seams.csv](../../art/evidence/Practice/Seams.csv) |
 | Practice · Frontiers | (160.00, 4.66, 160.00) / 8459 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Frontiers.txt](../../art/evidence/Practice/Frontiers.txt) |
 | Practice · Citadel | (160.00, 4.66, 160.00) / 8451 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Citadel.txt](../../art/evidence/Practice/Citadel.txt) |
-| Practice · LandingProbe | 798 solids, 1008 passages, 0 narrow pairs for inspection, 0 failures | [LandingProbe.txt](../../art/evidence/Practice/LandingProbe.txt) |
+| Practice · LandingProbe | 824 solids, 1090 passages, 0 narrow pairs for inspection, 0 failures | [LandingProbe.txt](../../art/evidence/Practice/LandingProbe.txt) |
 | Practice · Sites | 143 measured positions | [Sites.csv](../../art/evidence/Practice/Sites.csv) |
-| Practice · ImportOpen | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [ImportOpen.txt](../../art/evidence/Practice/ImportOpen.txt) |
+| Practice · ImportOpen | (160.00, 7.82, 160.00) / 9289 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [ImportOpen.txt](../../art/evidence/Practice/ImportOpen.txt) |
 | Practice · Geometry | Measured by region | [RegionGeometry.csv](../../art/evidence/Practice/RegionGeometry.csv) |
 | Practice · TopDown | Mobile profile | [TopDown.png](../../art/renders/Practice/Map/TopDown.png) |
 | Practice · Isometric | Mobile profile | [Isometric.png](../../art/renders/Practice/Map/Isometric.png) |
@@ -1974,7 +1982,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Movement · JapaneseWater | Paired exposures | [JapaneseWater.png](../../art/renders/Practice/Ambient/JapaneseWater.png) |
 | Movement · EgyptianGrass | Paired exposures | [EgyptianGrass.png](../../art/renders/Practice/Ambient/EgyptianGrass.png) |
 | Movement · JapaneseSmoke | Paired exposures | [JapaneseSmoke.png](../../art/renders/Practice/Ambient/JapaneseSmoke.png) |
-| Practice · Collider alignment | 798 visible meshes, 23898 samples, 16 outside standing band, 994 inside supports, 0 exposed over 20 cm | [SolidAlignment.csv](../../art/evidence/Practice/SolidAlignment.csv) |
+| Practice · Collider alignment | 824 visible meshes, 24441 samples, 16 outside standing band, 1026 inside supports, 0 exposed over 20 cm | [SolidAlignment.csv](../../art/evidence/Practice/SolidAlignment.csv) |
 | Practice · Mac player | Exercised two populations in standalone player | [MacPlayer.json](../../art/evidence/Practice/MacPlayer.json) |
 | Practice · Eclipse retreats | 256 approaches with 16 champions and 0 failures | [RingRetreat.csv](../../art/evidence/Practice/RingRetreat.csv) |
 | DE_Inca_Tambo · Model | 5500 triangles | [DE_Inca_Tambo.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Tambo.fbx) |
@@ -2037,3 +2045,8 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · RidgeFinal | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [RidgeFinal.txt](../../art/evidence/Practice/RidgeFinal.txt) |
 | Presentation · Terrace vision | 192 positions passed | [HighGround.csv](../../art/evidence/Presentation/HighGround.csv) |
 | Presentation · Animation keys | 160 clips inspected | [AnimationKeys.csv](../../art/evidence/Presentation/AnimationKeys.csv) |
+| Presentation · Grounded sweeps | 16940 grounded contacts on 801 of 824 solids, largest plan gap 0.04322 m | [GroundedSweeps.csv](../../art/evidence/Presentation/GroundedSweeps.csv) |
+| Practice · Rounded01 | (160.00, 7.82, 160.00) / 8007 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Rounded01.txt](../../art/evidence/Practice/Rounded01.txt) |
+| Practice · RoundedTrial | (160.00, 7.82, 160.00) / 9294 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [RoundedTrial.txt](../../art/evidence/Practice/RoundedTrial.txt) |
+| Practice · RoundedFinal | (160.00, 7.82, 160.00) / 9291 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [RoundedFinal.txt](../../art/evidence/Practice/RoundedFinal.txt) |
+| Practice · ColumnsAndTrees | (160.00, 7.82, 160.00) / 9289 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [ColumnsAndTrees.txt](../../art/evidence/Practice/ColumnsAndTrees.txt) |

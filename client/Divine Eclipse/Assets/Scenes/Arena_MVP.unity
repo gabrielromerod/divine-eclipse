@@ -2058,8 +2058,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 41219523}
-  - component: {fileID: 41219525}
   - component: {fileID: 41219524}
+  - component: {fileID: 41219525}
   m_Layer: 0
   m_Name: Column
   m_TagString: Untagged
@@ -2102,8 +2102,8 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffffi
---- !u!65 &41219525
-BoxCollider:
+--- !u!136 &41219525
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2120,8 +2120,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.827, y: 1.58, z: 0.827}
+  serializedVersion: 2
+  m_Radius: 0.4135
+  m_Height: 1.58
+  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &43301318
 GameObject:
@@ -2132,8 +2134,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 43301319}
-  - component: {fileID: 43301321}
   - component: {fileID: 43301320}
+  - component: {fileID: 43301321}
   m_Layer: 0
   m_Name: Column
   m_TagString: Untagged
@@ -2176,8 +2178,8 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffffi
---- !u!65 &43301321
-BoxCollider:
+--- !u!136 &43301321
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2194,8 +2196,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.827, y: 1.58, z: 0.827}
+  serializedVersion: 2
+  m_Radius: 0.4135
+  m_Height: 1.58
+  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &43406413
 PrefabInstance:
@@ -11838,8 +11842,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 267931198}
-  - component: {fileID: 267931200}
   - component: {fileID: 267931199}
+  - component: {fileID: 267931200}
   m_Layer: 0
   m_Name: Column
   m_TagString: Untagged
@@ -11882,8 +11886,8 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffffi
---- !u!65 &267931200
-BoxCollider:
+--- !u!136 &267931200
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -11900,8 +11904,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.827, y: 1.58, z: 0.827}
+  serializedVersion: 2
+  m_Radius: 0.4135
+  m_Height: 1.58
+  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &271284441
 PrefabInstance:
@@ -22426,8 +22432,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 571863708}
-  - component: {fileID: 571863710}
   - component: {fileID: 571863709}
+  - component: {fileID: 571863710}
   m_Layer: 0
   m_Name: Column
   m_TagString: Untagged
@@ -22470,8 +22476,8 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffffi
---- !u!65 &571863710
-BoxCollider:
+--- !u!136 &571863710
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -22488,8 +22494,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.827, y: 1.58, z: 0.827}
+  serializedVersion: 2
+  m_Radius: 0.4135
+  m_Height: 1.58
+  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &572842297
 PrefabInstance:
@@ -43602,8 +43610,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1137257240}
-  - component: {fileID: 1137257242}
   - component: {fileID: 1137257241}
+  - component: {fileID: 1137257242}
   m_Layer: 0
   m_Name: Column
   m_TagString: Untagged
@@ -43646,8 +43654,8 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffffi
---- !u!65 &1137257242
-BoxCollider:
+--- !u!136 &1137257242
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -43664,8 +43672,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.827, y: 1.58, z: 0.827}
+  serializedVersion: 2
+  m_Radius: 0.4135
+  m_Height: 1.58
+  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1137311282
 PrefabInstance:
@@ -63218,8 +63228,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1681192159}
-  - component: {fileID: 1681192161}
   - component: {fileID: 1681192160}
+  - component: {fileID: 1681192161}
   m_Layer: 0
   m_Name: Column
   m_TagString: Untagged
@@ -63262,8 +63272,8 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffffi
---- !u!65 &1681192161
-BoxCollider:
+--- !u!136 &1681192161
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -63280,8 +63290,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.827, y: 1.58, z: 0.827}
+  serializedVersion: 2
+  m_Radius: 0.4135
+  m_Height: 1.58
+  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1685573403
 PrefabInstance:
@@ -64421,8 +64433,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1714818122}
-  - component: {fileID: 1714818124}
   - component: {fileID: 1714818123}
+  - component: {fileID: 1714818124}
   m_Layer: 0
   m_Name: Column
   m_TagString: Untagged
@@ -64465,8 +64477,8 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffffi
---- !u!65 &1714818124
-BoxCollider:
+--- !u!136 &1714818124
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -64483,8 +64495,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.827, y: 1.58, z: 0.827}
+  serializedVersion: 2
+  m_Radius: 0.4135
+  m_Height: 1.58
+  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &1714891122
 PrefabInstance:
@@ -72191,8 +72205,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1933773969}
-  - component: {fileID: 1933773971}
   - component: {fileID: 1933773970}
+  - component: {fileID: 1933773971}
   m_Layer: 0
   m_Name: Column
   m_TagString: Untagged
@@ -72235,8 +72249,8 @@ MonoBehaviour:
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
   m_AffectedAgents: ffffffffi
---- !u!65 &1933773971
-BoxCollider:
+--- !u!136 &1933773971
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -72253,8 +72267,10 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.827, y: 1.58, z: 0.827}
+  serializedVersion: 2
+  m_Radius: 0.4135
+  m_Height: 1.58
+  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1935481306
 GameObject:
@@ -74758,7 +74774,7 @@ MonoBehaviour:
   m_OverrideTileSize: 1
   m_TileSize: 256
   m_OverrideVoxelSize: 1
-  m_VoxelSize: 0.08
+  m_VoxelSize: 0.0625
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: 4194783224c0d4f20b02fa75d9004018, type: 2}
   m_BuildHeightMesh: 0

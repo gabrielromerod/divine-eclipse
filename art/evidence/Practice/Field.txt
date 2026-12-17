@@ -3,7 +3,7 @@ pass | Roof is present from outside
 pass | Open ground, 13 changed pixels at 1280 × 720
 pass | Local champion is the only subject of the occlusion pass
 pass | Roof reveals the peristyle
-pass | Under roof, 1777 changed pixels at 1280 × 720
+pass | Under roof, 1779 changed pixels at 1280 × 720
 pass | 3 of 3 clustered labels visible, 5 total, 0 overlaps
 pass | 0 intersections with HUD controls
 pass | Selecting a different champion restores the roof

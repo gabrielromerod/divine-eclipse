@@ -150,6 +150,40 @@ def terraces_and_keys():
     print(len(ground), "vision comparisons,", sum(int(c["storedKeys"]) for c in curves), "keys across", len(curves), "clips.")
 
 
+def surface_fit():
+    passes = []
+    groups = {
+        "columns": {"DE_Greek_Peristyle","DE_Greek_RuinedShaft"},
+        "posts": {"DE_Eclipse_Sanctuary.Column"},
+        "trees": {"DE_Greek_OliveTree","DE_Japanese_Sakura"}
+    }
+    for source in ("Before/GroundedSweeps","Before/ColumnFit","GroundedSweeps"):
+        contacts = rows(source)
+        for r in contacts:
+            assert int(r["total"]) == sum(int(r[k]) for k in
+                ("offNavOrNoFloor","initialOverlap","otherHit","noContact","contacts"))
+            assert bool(r["maxGapM"]) == (int(r["contacts"]) > 0)
+        count = sum(int(r["contacts"]) for r in contacts)
+        peaks = {k:max_abs([r for r in contacts if r["solid"] in models],"maxGapM") for k,models in groups.items()}
+        passes.append(dict(source=source+".csv",solids=len(contacts),contacts=count,
+                           sampled=sum(int(r["contacts"])>0 for r in contacts),maxM=max_abs(contacts,"maxGapM"),**peaks))
+    first, intermediate, last = passes
+    assert last["maxM"] < .05 and last["columns"] < first["columns"] and last["posts"] < first["posts"]
+    assert last["trees"] < intermediate["trees"] and last["contacts"] >= first["contacts"]
+    assert Counter(r["solid"] for r in contacts) == Counter(r["solid"] for r in table("TraversalSolids"))
+    original, current = (json.loads(git("show", "cde116b0:" + rel(DEST / "Placements.json"))),
+                         read(DEST / "Placements.json"))
+    def renderers(data):
+        return {p["hierarchy"]:{k:v for k,v in p.items() if k!="colliders"} for p in data["placement"]}
+    assert renderers(original) == renderers(current)
+    assert not git("diff","--name-only","cde116b0","--",rel(UA/"Scenes/Arena_MVP"))
+    assert len({r["start"] for r in table("PracticeOpen")}) == 12
+    assert (DEST/"PracticeOpen.csv").read_bytes() == (DEST/"PracticeRestored.csv").read_bytes()
+    write_json(PROOF/"SurfaceFit.json",dict(prior="cde116b0",renderers=len(renderers(current)),
+        changedVisualProperties=0,bakedFilesChanged=0,passes=passes))
+    print(last["contacts"], "grounded contacts,", last["maxM"], "m maximum. Renderer bindings preserved.")
+
+
 def motion():
     terraces_and_keys()
     creatures = {g["id"] for g in table("Guardians")}
@@ -356,5 +390,5 @@ def compare():
 
 
 if __name__ == "__main__":
-    for step in sys.argv[1:] or ["scope", "motion", "compare", "replays"]:
-        {"scope": scope, "motion": motion, "compare": compare, "replays": replays}[step]()
+    for step in sys.argv[1:] or ["scope", "motion", "surface", "compare", "replays"]:
+        {"scope": scope, "motion": motion, "surface": surface_fit, "compare": compare, "replays": replays}[step]()
