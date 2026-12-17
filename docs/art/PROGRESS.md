@@ -139,6 +139,8 @@ External operations for this pass include consulting public sources, checking th
 - Verified both builds and the local copy with [macOS codesign](../../art/evidence/Presentation/Signatures.json). All 217 files match. The 33 fixed views recorded 16 frames each after warmup. Added the populated test to the disposable snapshot only after import and builds finished.
 - The [48 measured comparisons](../../art/evidence/Presentation/Performance.csv) passed means and peaks for draws and measured batches. In the Inca Mobile fight, draws fell from 276 to 220 at peak, while triangles rose from 415,545 to 460,002. The isolated Package Manager logged a pipe failure after the profiling counters were saved. The recorder processes returned zero.
 - The [independent Frame Debugger checks](../../art/evidence/Presentation/CameraEvents.csv) matched all 50 live SRP samples at frame 30 or 78. Compared the revised boss views and the normal entrance. Running the verified local arm64 arena in a 1,280 × 720 window for both roster sizes. Keep player IDs and the Unity log out of Git.
+- An earlier player was already open at the local review path. Left its result screen untouched. Close only the new QA process started from this shell and launch the identical signed snapshot at its separate path to disambiguate the windows. Keep the first launch log in ignored storage.
+- The [windowed player](../../art/evidence/Practice/MacPlayer.json) at e56bde59 passed both roster sizes. Raijin reached the terraces with 11 rivals. With three rivals, Athena saw a bolt, returned to safe trail, re-entered the storm and held at 1 HP before the combat transition. Restart restored full health. Normal exit 0, no logged errors. Rechecked all 217 local bundle entries.
 
 ## Arena practice · 2026-12-16
 
@@ -2164,3 +2166,4 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Samples · Web · Frame Debugger | 10 practice frames | [WebEvents.csv](../../art/evidence/Presentation/After/WebEvents.csv) |
 | Samples · Desktop · Frame Debugger | 10 practice frames | [DesktopEvents.csv](../../art/evidence/Presentation/After/DesktopEvents.csv) |
 | Presentation · Replay audit | 50 SRP batch counts confirmed | [CameraEvents.csv](../../art/evidence/Presentation/CameraEvents.csv) |
+| Integration · Windowed arena | Both populations, storm, high ground, defeat and restart | [MacPlayer.json](../../art/evidence/Practice/MacPlayer.json) |

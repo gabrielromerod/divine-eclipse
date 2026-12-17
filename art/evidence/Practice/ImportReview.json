@@ -4,7 +4,7 @@
     "pipeline": "Mobile_RPAsset",
     "arena": "Assets/Scenes/Arena_MVP.unity",
     "training": "Assets/Scenes/SunTrial.unity",
-    "routes": "(160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags ",
+    "routes": "(160.00, 7.82, 160.00) / 9289 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags ",
     "buildScenes": [
         "Assets/Scenes/SunTrial.unity"
     ],

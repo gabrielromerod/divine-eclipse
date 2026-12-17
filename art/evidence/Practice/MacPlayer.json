@@ -1,9 +1,9 @@
 {
   "date": "2026-12-16",
   "engine": "6000.7.0f1",
-  "revision": "12a408d325aa4fa5a7ee3271778ed35c8b5afe7f",
-  "playerSHA256": "5a2746cc621297f047cf74e2fb524d96a988868e2c1a421fd9e7f51d31bf7128",
-  "logSHA256": "2616a0916484df7551a73cb9c202b5d1d9552f09aa1a4331f36eb66fc5e28787",
+  "revision": "e56bde593049c4519d31fa23fa75d0226111de94",
+  "playerSHA256": "63c475f6792643d1f0cff434c4d9af3b5c18cc242b4f65d7a9ce2c1af449736f",
+  "logSHA256": "fcd681643cb095e25e650d264f86aad1520e77ace9fb334c953555f586a99d2b",
   "exitCode": 0,
   "exceptionsOrErrors": 0,
   "device": "Apple M5 Pro",
@@ -14,11 +14,11 @@
   "existingAnonymousSignIn": true,
   "method": "Observed with keyboard and pointer in the local windowed arm64 player. No device frame timing inferred.",
   "observed": [
-    "Roster opened with 16 champions and 11 rivals. Selected Raijin and pressed Return.",
-    "Moved through the shrines and into the Andes. Resonant Drum showed 6.5 seconds remaining and discovery granted 80 XP across both regions.",
-    "Climbing the stone stairs showed Andes / High ground. Skipped and paused at 05:00 with 80 XP.",
-    "Selected Athena and three rivals. Entered Olympus, gained 40 XP, and exchanged attacks with Supay. Escape and restart returned to 00:00 at 1,050 HP and zero XP.",
-    "Quit the standalone player normally. The first review found a hammer on the basic icon and low framing on some roster cards."
+    "All 16 portraits appeared. With 11 AI selected, Raijin showed crossed drumsticks and taiko. Return entered the arena.",
+    "Ran to the Andes, cast Resonant Drum and saw the cooldown read 6.3 s. On the terraces the HUD showed High ground with 80 XP. Skip and Escape paused the clock at 05:00.",
+    "Changed to Athena and three AI. Her card showed Spear of Wisdom with 7 m range, 55 damage and one attack per second. Walked to Olympus, activated Aegis Shield and gained 40 XP on discovery.",
+    "Leaving the path changed the HUD from Trail to Storm damage. It returned to Trail on the road. Saw a lightning bolt connect with Athena off the road and her HP stop at 1 during preparation.",
+    "Skipped to combat inside the storm and saw defeat at 05:00. Restart returned Athena to the sanctuary at 00:00 with 1,050 HP, 0 XP and no storm. Quit the test build normally."
   ],
   "localCopy": {
     "path": "client/Divine Eclipse/Build/PresentationPolish/Divine Eclipse.app",
