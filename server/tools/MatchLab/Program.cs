@@ -39,6 +39,8 @@ app.MapPlayer();
 app.MapMatches();
 app.MapChampions();
 app.MapArmor();
+app.MapCatalog();
+app.MapRankings();
 app.MapShop();
 app.MapStats();
 app.MapPayments();

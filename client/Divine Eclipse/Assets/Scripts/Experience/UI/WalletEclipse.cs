@@ -48,7 +48,7 @@ namespace DivineEclipse.Experience
             {
                 var stage=WalletStage?.Invoke();
                 string prompt=stage switch {
-                    "connecting" or "signing" or "confirming"=>"eclipse."+stage,
+                    "connecting" or "signing" or "confirming" or "preparing" or "verifying"=>"eclipse."+stage,
                     _=>Has(Flow.Message??"")?Flow.Message:
                         key==Page.Payment?"pay.pending":key==Page.SignIn?"eclipse.signIn":"wallet.checking"
                 };

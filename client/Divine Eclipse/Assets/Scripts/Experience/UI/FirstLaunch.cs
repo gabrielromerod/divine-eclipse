@@ -27,7 +27,8 @@ namespace DivineEclipse.Experience
             var group=Box(page,"title-group");
             LabelAt(group,T("game"),"display title-logo center");
             LabelAt(group,T("subtitle"),"banner center");
-            Btn(group,"title.action",App.Play,"primary title-play");
+            Btn(group,App.Live?"online.play":"title.action",App.Play,"primary title-play");
+            if(!App.Guided)Btn(group,App.Live?"server.switch":"online.join",Servers,"compact outline");
             var lower=Box(group,"row space");
             Btn(lower,"go.settings",()=>App.Go(Page.Settings),"flat");
             Btn(lower,"go.credits",()=>App.Go(Page.Credits),"flat");
@@ -35,6 +36,7 @@ namespace DivineEclipse.Experience
         void Notice()
         {
             var box=Card("notice.kicker",()=>App.Go(Page.Title));
+            if(App.Live)Modes(box);
             LabelAt(box,T(App.DevnetWallet?"devnet.lead":"notice.lead"),"h2 copy strong break");
             LabelAt(box,T(App.DevnetWallet?"devnet.today":"notice.today"),"copy quiet break");
             Box(box,"line");
@@ -58,6 +60,7 @@ namespace DivineEclipse.Experience
             field.RegisterCallback<KeyDownEvent>(e=>{
                 if(e.keyCode==KeyCode.Return&&enter.enabledSelf)_=App.SignIn(Wallet);
             });
+            if(App.Live)return;
             Btn(body,"signin.sdk",()=>{
                 var dialog=ModalBox(T("signin.sdk"));
                 LabelAt(dialog,T("signin.future"),"body copy break");

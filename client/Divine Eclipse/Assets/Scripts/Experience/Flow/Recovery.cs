@@ -113,7 +113,7 @@ namespace DivineEclipse.Experience
                 Alert?.Invoke("hud.restored");return;
             }
             if(retrying)return;
-            if(ResumeLeft==0)
+            if(!Live&&ResumeLeft==0)
             {
                 if(ForcedExpiry)
                 {
@@ -159,7 +159,7 @@ namespace DivineEclipse.Experience
                 await host.Resume(Match.Id,Match.Sequence);
                 if(Flow.Visit!=visit||Generation!=gen)return;
                 if(Match.Terminal){FinishRoute();return;}
-                if(Match.Abandoned){ExplainExit();return;}
+                if(Match.Abandoned){TimeoutExit=true;ExplainExit();return;}
                 Flow.Show();
             }
             catch(Exception e)
@@ -221,8 +221,9 @@ namespace DivineEclipse.Experience
             Flow.Go(Page.Settlement,PanelState.Loading);
             return Run(async h=>{
                 var receipt=await h.Settlement(id);
-                if(receipt?.complete!=true||receipt.id!=id)throw new InvalidOperationException("NOT_SETTLED");
+                if(receipt==null||receipt.id!=id)throw new InvalidOperationException("NOT_SETTLED");
                 Selected=receipt;
+                if(!receipt.complete)throw new InvalidOperationException("NOT_SETTLED");
             },()=>{
                 host.Acknowledge(id);
                 Flow.Show();

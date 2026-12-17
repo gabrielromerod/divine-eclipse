@@ -226,7 +226,7 @@ namespace DivineEclipse.Experience
         }
         void ModeTag(VisualElement el)
         {
-            var label=LabelAt(el,T(App.Guided?"mode.demo":App.Live?"mode.live":"mode.mock"),"kicker pill","mode");
+            var label=LabelAt(el,T(App.Guided?"mode.demo":App.Live?(App.DevnetWallet?"online.solana":"mode.live"):"mode.mock"),"kicker pill","mode");
             label.pickingMode=PickingMode.Position;
             label.RegisterCallback<PointerDownEvent>(_=>DebugTap());
         }
@@ -275,6 +275,7 @@ namespace DivineEclipse.Experience
             if(Flow.Here==Page.Update||Flow.Here==Page.Maintenance||Flow.Here==Page.Error||Flow.Here==Page.Offline)
             {
                 Btn(body,"go.retry",()=>_ = App.RetryBoot(),"primary");
+                if(App.Live)Btn(body,"server.switch",Servers,"outline");
                 if(Flow.Here==Page.Error&&App.Rules!=null&&!App.InRoom&&App.Account?.queued!=true)
                     Btn(body,"go.end",LogOut,"outline");
             }

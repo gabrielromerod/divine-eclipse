@@ -22,6 +22,7 @@ namespace Divine.Api.Http
                 stake = entry.Match.StakeOf(wallet),
                 paid = entry.Match.Paid.Contains(wallet),
                 alive = entry.Match.Alive.Contains(wallet),
+                abandoned = entry.Match.HasAbandoned(wallet),
             }),
         };
 
@@ -32,6 +33,7 @@ namespace Divine.Api.Http
             {
                 id = entry.Id,
                 state = entry.Match.State.ToString(),
+                mode = entry.Mode,
                 standings = entry.Match.FinalStandings,
                 payouts = result.Payouts,
                 rows = entry.Match.FinalStandings.Select((wallet, i) => new
@@ -61,6 +63,7 @@ namespace Divine.Api.Http
             {
                 id = e.Id,
                 state = e.Match.State.ToString(),
+                mode = e.Mode,
                 place = e.Match.FinalStandings.Contains(wallet) ? e.Match.PlaceOf(wallet) : 0,
                 payout = e.Match.Result!.Payouts.GetValueOrDefault(wallet),
             });

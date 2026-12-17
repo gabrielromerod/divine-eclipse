@@ -33,6 +33,8 @@ namespace DivineEclipse.Experience
     [Serializable] public sealed class Receipt
     {
         public string id,state,champion,pantheon,winnerPantheon,reason,transaction;
+        [NonSerialized] public ProofReply proof;
+        public string mode;
         public string[] standings=Array.Empty<string>(),heroes=Array.Empty<string>();
         public long[] prizes=Array.Empty<long>(),payouts=Array.Empty<long>();
         public int place;
@@ -54,7 +56,7 @@ namespace DivineEclipse.Experience
     public enum Phase { Open, Funding, Delegating, Preparation, Combat, SuddenDeath, Ending, Settling, Settled, Cancelled }
     public sealed class MatchModel
     {
-        public string Id;
+        public string Id,TicketSignature;
         public Phase Phase { get; private set; }
         public long EndsAt, Earnings, Armor, StartedAt;
         public int Sequence, ExitPlace;

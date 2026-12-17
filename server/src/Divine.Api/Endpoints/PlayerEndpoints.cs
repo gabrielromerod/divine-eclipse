@@ -59,7 +59,7 @@ namespace Divine.Api.Endpoints
                 if (request.Mode != null && user.Mode != request.Mode) throw new InvalidOperationException("MODE_MISMATCH");
                 return director.Run(() =>
                 {
-                    MatchEntry? entry = director.Enqueue(wallet, request.Stake, request.FillBots, user.Mode, request.Difficulty);
+                    MatchEntry? entry = director.Enqueue(wallet, request.Stake, request.FillBots, user.Mode, request.Difficulty, request.Pieces);
                     log.LogInformation("{Wallet} joined the queue (stake {Stake}) -> {Result}", wallet.Tag(), request.Stake, entry == null ? "waiting" : "match " + entry.Id);
                     return entry == null
                         ? Results.Ok(new { status = "queued" })
