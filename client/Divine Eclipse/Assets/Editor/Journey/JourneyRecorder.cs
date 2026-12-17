@@ -213,6 +213,7 @@ namespace DivineEclipse.Tools
         {
             yield return null;
             Log($"initialized {width}x{height} at {fps}");
+            if(kind.StartsWith("trial")){yield return TrialPass();yield break;}
             if(kind.StartsWith("control")){yield return ControlPass();yield break;}
             if(kind.StartsWith("matrix")){yield return MatrixPass();yield break;}
             if(kind=="live-check"){yield return LivePass();yield break;}
