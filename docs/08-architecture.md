@@ -6,7 +6,7 @@ Source: design doc §8 · [Spanish original](source/Divine_Eclipse.es.md)
 
 ## Current implementation
 
-The Unity [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) connects to the [.NET 10 API](../server/src/Divine.Api/Program.cs). HTTP handles login, matchmaking, champion selection and simulated payment. The [match client](../client/Divine%20Eclipse/Assets/Scripts/Match/MatchLink.cs) sends commands over WebSocket and mirrors server snapshots in Arena_MVP. The [combat server](../server/src/Divine.Combat) runs the fight at 30 Hz. [World rules](../server/src/Divine.Combat/World/WorldRules.cs) check objective positions once per second.
+The Unity [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) defaults to an offline four-player simulation. The [shared backend interface](17-client-states-and-screens.md#screen-to-backend-map) also supports the [.NET 10 API](../server/src/Divine.Api/Program.cs) through LiveBackend. HTTP handles login, matchmaking, champion selection and simulated payment. The [connected client](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/LiveFeed.cs) sends commands over WebSocket and mirrors server snapshots in Arena_MVP. The [combat server](../server/src/Divine.Combat) runs the fight at 30 Hz. [World rules](../server/src/Divine.Combat/World/WorldRules.cs) check objective positions once per second.
 
 [SQLite adapters](../server/src/Divine.Persistence) store profiles, sessions, simulated funds and ledger records. Active fights remain in memory. A stored ledger alone cannot restore a match after a restart. See the [API guide](15-api-guide-for-unity.md) and [remaining checks](16-gameplay-script.md#what-is-not-built-or-not-checked).
 

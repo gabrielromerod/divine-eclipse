@@ -1,6 +1,6 @@
 # 15 · API guide for the Unity team
 
-Use this guide for the current prototype. The [HTTP client](../client/Divine%20Eclipse/Assets/Scripts/Net) and [match bridge](../client/Divine%20Eclipse/Assets/Scripts/Match) implement the Unity flow. The [target catalog](13-system-map-and-endpoints.md) also describes future integrations.
+Use this guide for the current prototype. The [Live adapter](17-client-states-and-screens.md#switch-to-livebackend) wraps the [HTTP and WebSocket clients](../client/Divine%20Eclipse/Assets/Scripts/Net). Unity defaults to the offline simulation. The [target catalog](13-system-map-and-endpoints.md) also describes future integrations.
 
 ## 1. Start the server
 
@@ -9,7 +9,7 @@ Use this guide for the current prototype. The [HTTP client](../client/Divine%20E
 3. From `server/` run `dotnet run --project src/Divine.Api --no-launch-profile`.
 4. For a same-machine test use `http://localhost:5199`. For a trusted LAN, bind to the server’s LAN address and enter `http://<server IP>:5199` on the other computer. Cross-computer play still needs verification.
 
-Open [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) and press **Play**. Enter the server address and sign in. On first use, set a nickname and country. Select **Pedir 20 USDC de prueba** for simulated funds and **Jugar ahora con bots** for a bot match. The prototype uses development signatures and a SQLite bank.
+Open [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) and press **Play**. At the title screen press F8 or tap **LOCAL SIMULATION** five times. Enter the server address in Developer tools, select **Live adapter**, then sign in. On first use set a nickname, country and portrait and complete training. In Wallet select **Get 20.00 test USDC**, choose a stake, then **Play now with bots** for a bot match. The prototype uses development signatures and a SQLite bank.
 
 ## 2. Sign in
 
@@ -81,7 +81,7 @@ The server sends `Welcome` first, then a **`Snapshot` 10 times a second**:
 
 Other messages: `BalanceChanged` (live earnings), `PhaseChanged`, `LedgerEvent`, contract, loot and relic events, and `MatchEnded` with the standings and your payout. Coordinates are metres on the arena ground; x and z are the horizontal axes.
 
-Objectives need no button: walking over loot picks it up, entering a sanctuary secures it, standing on an altar earns ticks, and being alone at the center captures the relic.
+Walking over loot picks it up and entering a sanctuary secures it. Use **Contracts** to accept an offer or negotiate a split. The current world checks can also accept Altar of Faith and Lost Relic on contact. Stay alone at the center to capture the funded relic.
 
 ## 5b. Shop
 
@@ -89,7 +89,7 @@ Objectives need no button: walking over loot picks it up, entering a sanctuary s
 
 ## 6. Results
 
-`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends. `GET /me` then shows it in `history`.
+`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends. `GET /me` then shows it in `history`. While the server awaits a result, `NOT_ENDED` means keep waiting. The player checks `GET /matches/{id}/settlement` after the result and re-reads the wallet. See the [loopback test](../art/evidence/ui/live-api.txt).
 
 ## 7. Errors
 

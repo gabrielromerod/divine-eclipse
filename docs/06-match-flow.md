@@ -62,6 +62,8 @@ The automatic clock switches to lethal combat at minute 2. **Skip to combat** ad
 
 ### Playing in Unity
 
+For a four-seat test match, start with the [Menu walkthrough](17-client-states-and-screens.md#first-match). The instructions below cover free practice, also available from Home.
+
 Open [Arena_MVP](../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) and press **Play**. Select a [champion](04-pantheons-and-champions.md), choose **11** or **3** AI champions, then select **Enter arena**. Move out of the center to discover a region. Explore three different regions for 120 XP and a second ability, or fight [camps](04-pantheons-and-champions.md#jungle-encounters) along the way. The Ultimate unlocks at 450 XP.
 
 | Action | Keyboard and mouse | Touch |

@@ -11,14 +11,14 @@
 [![Chain](https://img.shields.io/badge/Chain-Solana_Devnet-423A83?style=flat-square)](docs/08-architecture.md)
 [![MagicBlock](https://img.shields.io/badge/MagicBlock-Ephemeral_Rollups-982C46?style=flat-square)](docs/08-architecture.md)
 [![Engine](https://img.shields.io/badge/Engine-Unity-423A83?style=flat-square)](docs/08-architecture.md)
-[![Status](https://img.shields.io/badge/Status-Server_prototype-916310?style=flat-square)](#project-status)
+[![Status](https://img.shields.io/badge/Status-Playable_prototype-916310?style=flat-square)](#project-status)
 [![License](https://img.shields.io/badge/Code_license-MIT-982C46?style=flat-square)](LICENSE)
 
 **In this [mobile battle royale](docs/01-concept.md), entry tickets fund the rewards players can secure while the fight is still underway.**
 
 In the [four-player prototype](docs/16-gameplay-script.md) and [planned MVP](docs/09-mvp-scope.md), Zeus, Ra, Amaterasu, and Inti share one isometric arena. Combat elimination preserves [secured USDC earnings](docs/07-economy.md). [Abandonment](docs/10-reconnection-and-failures.md) forfeits them.
 
-[Play locally in Unity](#2-play-the-arena) with any of the [16 champions](docs/06-match-flow.md#local-arena-practice) and up to 11 AI opponents.
+[Watch the opening film](art/renders/cinematic/intro.mp4) · [Play offline](docs/17-client-states-and-screens.md#first-match) · [Explore all 16 champions in practice](docs/06-match-flow.md#local-arena-practice)
 
 **[The challenge](#the-challenge)** · **[How a match plays](#how-a-match-plays)** · **[The Divine Treasury](#the-divine-treasury)** · **[How we use MagicBlock](#how-we-use-magicblock)** · **[Get started](#get-started)** · **[Team](#team)** · **[Documentation](#documentation)**
 
@@ -95,22 +95,26 @@ flowchart LR
 
 ## Project status
 
-**Four-player server prototype · Local practice · Landing page v1**
+**Playable offline journey · Four-player server prototype · Local practice**
 
-Start in [Menu](docs/15-api-guide-for-unity.md) for a server match or open [Arena_MVP](#2-play-the-arena) directly for offline practice. The [gameplay walkthrough](docs/16-gameplay-script.md) distinguishes tested behavior from screens awaiting review.
+Open [Menu](docs/17-client-states-and-screens.md#first-match) to play a four-seat match against three bots without a server. [The walkthrough](docs/16-gameplay-script.md) covers controls, objectives and payouts. **All balances in this build are simulated test USDC with no real value.**
+
+[Opening film](art/renders/cinematic/intro.mp4) · [Narrated training run](art/evidence/ui/tutorial.mp4) · [Compare screen layouts](art/evidence/ui/index.html) · [Evidence guide](docs/17-client-states-and-screens.md#verification-results)
 
 [![The 160 m arena at the eclipse, from the isometric camera](art/renders/Practice/Map/Isometric.png)](docs/art/qa-report.md#arena)
 
 | Area | Current state |
 | --- | --- |
 | [Game design](docs/README.md) | Complete and documented |
-| [Unity client](docs/06-match-flow.md#playing-in-unity) | Arena practice and Sun Trial [imported and built for Apple Silicon](docs/art/qa-report.md#import-and-regression). Arena practice passed [Play Mode checks](docs/art/qa-report.md#local-practice). The [build scene list](client/Divine%20Eclipse/ProjectSettings/EditorBuildSettings.asset) opens Menu first and includes Sun Trial and Arena_MVP. |
+| [Unity client](docs/06-match-flow.md#playing-in-unity) | [Apple Silicon](art/evidence/ui/mac-check.json) and [Web](art/evidence/ui/web-check.json) players built with zero errors. [Menu, Sun Trial and Arena_MVP](client/Divine%20Eclipse/ProjectSettings/EditorBuildSettings.asset) opened during validation. [Browser controls](art/evidence/ui/browser/README.md) and [Mobile preset timings on Mac](art/evidence/ui/performance/README.md) checked. Physical device FPS remains unmeasured. [Build and run locally](docs/17-client-states-and-screens.md#build-the-players). |
 | [Champion art](docs/art/asset-manifest.md#champions) | [16 Humanoid prefabs, 16 portraits and 160 clips](docs/art/qa-report.md#character-budgets). All 16 have [individual faces and revised attacks](docs/art/qa-report.md#champion-identities), [animated shadows](docs/art/qa-report.md#contacts-and-shadows) and [secondary motion](docs/art/qa-report.md#secondary-motion-and-magic). The [competitive MVP](docs/09-mvp-scope.md) keeps its four champions. |
 | [Abilities](docs/art/asset-manifest.md#ability-previews-and-icons) | 64 standalone [effect previews](docs/art/qa-report.md#effect-budgets) and 64 icons |
 | [Local arena practice](docs/06-match-flow.md#local-arena-practice) | Play any champion with 11 or 3 AI. [All 64 actions](docs/art/qa-report.md#local-practice) tested with both groups. [36 special abilities](docs/04-pantheons-and-champions.md#provisional-abilities-for-local-practice) have provisional tuning. |
 | [Arena_MVP](docs/art/qa-report.md#arena) | 160 × 160 m with [Andean terraces](docs/art/qa-report.md#andean-ridge), [targeted lightning](docs/art/qa-report.md#olympus-storm), [regional terrain](docs/05-map-and-eclipse.md#terrain-and-trails), [12 camps and four bosses](docs/art/asset-manifest.md#jungle-encounters), [baked routes](docs/art/qa-report.md#navigation-and-sightlines) and a [shrinking eclipse](docs/05-map-and-eclipse.md#safe-zone) |
 | [Server and multiplayer](docs/08-architecture.md#current-implementation) | .NET 10 handles matchmaking, bots, 30 Hz combat and objectives. Unity sends commands and displays server snapshots over WebSocket. |
-| [Unity menu](docs/16-gameplay-script.md) | Server selection, sign-in, profile, queue, champion pick, payment and results. Cross-computer play and a full screen review remain pending. |
+| [Unity player journey](docs/17-client-states-and-screens.md) | [37 screens in four states at three aspect ratios](art/evidence/ui/gallery.json). [A first-time player](art/evidence/ui/proof/player-desktop.txt) completed training, played a match, reviewed a receipt and reopened the account. [Guided demos](docs/17-client-states-and-screens.md#guided-demos) isolate planned rules. |
+| [Training and story](docs/17-client-states-and-screens.md#first-match) | [37 narrated steps](art/evidence/ui/tutorial-capture.json), an [80-second Timeline film](art/renders/cinematic/intro-capture.json) and [licensed fonts and AI narration](docs/art/licenses.md). |
+| [Connection and recovery](docs/17-client-states-and-screens.md#match-recovery) | [15 mock checkpoints](art/evidence/ui/relaunch.txt) verified in a second Unity process. [Local API test](art/evidence/ui/live-api.txt) verified sign-in, socket rejoin and simulated settlement. Server restarts and play across computers remain open. |
 | [Treasury and armor](docs/07-economy.md#server-prototype) | Simulated wallet, ticket collection, armor purchases, loot, contract credits and settlement. Solana wallet signatures and transfers remain pending. |
 | [Landing page](docs/16-gameplay-script.md#landing-page) | React and Vite site with champion selection, an altar demo and simulated entry. |
 | [Interfaces and gaps](docs/13-system-map-and-endpoints.md#10-implementation-status) | HTTP and WebSocket routes exist. The [operator console](docs/14-screens-operator-console-and-fakes.md) remains a proposal. |
@@ -133,7 +137,9 @@ Open [the Unity project](client/Divine%20Eclipse) in Unity 6000.7.0f1. With Unit
 unity open "client/Divine Eclipse"
 ```
 
-Open [Arena_MVP](client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) and press **Play**. Choose a champion and select **Enter arena**. The [practice controls](docs/06-match-flow.md#playing-in-unity) support keyboard, mouse and touch.
+Open [Menu](client/Divine%20Eclipse/Assets/Scenes/Menu.unity) and press **Play**. Watch or skip the intro, accept the test-funds notice and use a development name. Complete [training](docs/17-client-states-and-screens.md#first-match), then open **Wallet** on Home to request test funds. Choose an armor stake, select **Play now with bots**, choose a champion and review the entry before paying.
+
+For free practice, select **Practice** on Home or open [Arena_MVP](client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) and press **Play**. Choose a champion and select **Enter arena**. The [practice controls](docs/06-match-flow.md#playing-in-unity) support keyboard, mouse and touch.
 
 - Move with **WASD** or the arrow keys. Hold **Space** for assisted basic attacks.
 - Hold **Q**, **E** or **R** to aim. Point at the ground and release. Explore and clear camps to [unlock abilities](docs/04-pantheons-and-champions.md).
@@ -156,7 +162,7 @@ cd server
 dotnet run --project src/Divine.Api --no-launch-profile
 ```
 
-Open [Menu](client/Divine%20Eclipse/Assets/Scenes/Menu.unity), press **Play** and connect to `http://localhost:5199` for a same-machine session. Sign in with a development name, request test funds and choose bots or other players. [Pick a champion and confirm payment](docs/15-api-guide-for-unity.md#4-from-queue-to-match) before the room times out.
+In [Menu](client/Divine%20Eclipse/Assets/Scenes/Menu.unity), open [Developer tools](docs/17-client-states-and-screens.md#switch-to-livebackend) with F8, enter `http://localhost:5199` for the local API and select **Live adapter**. Sign in with a development name, request test funds and choose bots or other players. [Pick a champion and confirm payment](docs/15-api-guide-for-unity.md#4-from-queue-to-match) before the room times out.
 
 ### 5. Preview the landing page
 
@@ -169,7 +175,7 @@ divine-eclipse/
 ├── README.md                      Project overview
 ├── AGENTS.md                      Working instructions
 ├── LICENSE                        MIT license for project code
-├── client/Divine Eclipse/         Menu, connected matches, practice and Sun Trial
+├── client/Divine Eclipse/         Player journey, mock and live matches, practice and Sun Trial
 ├── art/                          Blender scripts, editable sources, renders and measurements
 ├── server/                        Authoritative C# server, SQLite and tests
 ├── landing-gods/                  React and Vite landing page
@@ -177,6 +183,7 @@ divine-eclipse/
 └── docs/
     ├── README.md                  Documentation index
     ├── 01-… through 11-…          Numbered design sections in English
+    ├── 12-… through 17-…          Interfaces, API, gameplay and client screens
     ├── glossary.md                English and Spanish ability names
     ├── art/                      Asset inventory, art direction, production log and QA
     ├── decisions/                 Dated design decisions
@@ -198,6 +205,7 @@ divine-eclipse/
 | Read this | To understand |
 | --- | --- |
 | [Documentation index](docs/README.md) | Design, decisions, implementation and QA |
+| [Unity player journey](docs/17-client-states-and-screens.md) | First launch, training, bot matches, recovery, developer tools and screen evidence |
 | [API guide](docs/15-api-guide-for-unity.md) and [walkthrough](docs/16-gameplay-script.md) | Server setup, simulated payments and known gaps |
 | [Event rules](docs/reference/blitz-v11-rules.md) | Theme, stack requirement, awards, and submission |
 | [Story](docs/02-story.md) and [game mode](docs/03-game-mode.md) | The four realms and the full match format |
@@ -215,7 +223,7 @@ Project documentation is written in English. The English working copies reflect 
 
 Thanks to [MagicBlock](docs/reference/blitz-v11-rules.md) for Solana Blitz v11 and to the MagicBlock and Solana teams for the [infrastructure selected for the MVP](docs/08-architecture.md).
 
-**AI assistance** — OpenAI Codex assisted with translation, repository organization, contributor guidance, README presentation, Unity setup, training gameplay, Cloud integration, prototype testing, procedural art, Editor tools, [local gameplay and AI](docs/06-match-flow.md#local-arena-practice), interface design and [validation](docs/art/qa-report.md).
+**AI assistance** — OpenAI Codex assisted with translation, repository organization, contributor guidance, README presentation, Unity setup, training gameplay, Cloud integration, prototype testing, procedural art, Editor tools, [local gameplay and AI](docs/06-match-flow.md#local-arena-practice), [the Unity player journey](docs/17-client-states-and-screens.md), Timeline direction, local narration tooling, interface design and [validation](docs/art/qa-report.md). The [Credits and licenses](docs/art/licenses.md) identify the AI narrator and fonts.
 
 The [MVP](docs/07-economy.md#competitive-fairness) will use only Solana Devnet test USDC with no real monetary value. Project code is covered by the [MIT License](LICENSE).
 
