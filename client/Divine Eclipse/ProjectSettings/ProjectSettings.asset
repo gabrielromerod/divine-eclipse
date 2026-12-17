@@ -40,7 +40,9 @@ PlayerSettings:
     y: 0
     width: 1
     height: 1
-  m_SplashScreenLogos: []
+  m_SplashScreenLogos:
+  - logo: {fileID: 0}
+    duration: 2
   m_VirtualRealitySplashScreen: {fileID: 0}
   defaultScreenWidth: 1280
   defaultScreenHeight: 720
@@ -181,7 +183,7 @@ PlayerSettings:
   androidMaxAspectRatio: 2.4
   androidMinAspectRatio: 1
   applicationIdentifier:
-    Android: com.UnityTechnologies.URPBlank
+    Android: com.divineeclipse.game
     Standalone: com.Unity-Technologies.URP-Blank
     iPhone: com.Unity-Technologies.URP-Blank
   buildNumber:

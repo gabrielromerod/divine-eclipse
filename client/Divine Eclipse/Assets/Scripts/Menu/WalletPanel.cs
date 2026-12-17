@@ -27,13 +27,7 @@ namespace DivineEclipse.Menu
             usdc.clicked += () => Faucet("https://faucet.circle.com");
             var refresh = Ui.Action("Actualizar saldos", false);
             refresh.clicked += () => run(() => Show(balances));
-            var phrase = Ui.Quiet("");
-            var backup = Ui.Action("Mostrar frase de recuperación", false);
-            backup.clicked += () => phrase.text = phrase.text.Length == 0
-                ? "Guárdala en un lugar seguro y no la compartas:\n" + SolanaWallet.RecoveryPhrase : "";
             card.Add(copy); card.Add(sol); card.Add(usdc); card.Add(refresh);
-            // A phone app keeps its own recovery phrase; the game never has it.
-            if (!SolanaWallet.External) { card.Add(backup); card.Add(phrase); }
             run(() => Show(balances));
         }
 

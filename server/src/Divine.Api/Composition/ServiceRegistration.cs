@@ -43,6 +43,7 @@ namespace Divine.Api.Composition
 
             // The real application side.
             services.AddSingleton<IProfileStore, SqliteProfileStore>();
+            services.AddSingleton<IMatchHistory, SqliteMatchHistory>();
             services.AddSingleton<ISessionStore, SqliteSessionStore>();
             services.AddSingleton<AuthService>();
             services.AddSingleton(sp =>
@@ -55,13 +56,16 @@ namespace Divine.Api.Composition
                     sp.GetRequiredService<IProfileStore>(),
                     sp.GetRequiredService<IFaucet>(),
                     sp.GetRequiredService<IConfiguration>().GetValue<long>("BotFillSeconds"),
-                    Convert.ToInt32(db.Scalar("SELECT COALESCE(MAX(CAST(SUBSTR(match_id, 2) AS INTEGER)), 0) FROM ledger_events")));
+                    Convert.ToInt32(db.Scalar("SELECT COALESCE(MAX(CAST(SUBSTR(match_id, 2) AS INTEGER)), 0) FROM ledger_events")),
+                    sp.GetRequiredService<IMatchHistory>());
             });
 
             services.AddSingleton(_ => new CombatHub(ArenaData.Load()));
             services.AddHostedService<CombatLoop>();
 
             services.AddHostedService<TickService>();
+            services.AddSingleton<ILeaderboard, SqliteLeaderboard>();
+            services.AddHostedService<DemoSeedService>();
             return services;
         }
     }

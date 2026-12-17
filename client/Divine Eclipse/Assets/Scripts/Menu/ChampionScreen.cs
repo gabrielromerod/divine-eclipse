@@ -38,9 +38,9 @@ namespace DivineEclipse.Menu
             stage.Enter.clicked += () => Run(async () =>
             {
                 await Calls.Pick(matchId, selected);
-                Flow.Go(new PaymentScreen(matchId));
+                Flow.Go(new LoadoutScreen(matchId));
             });
-            stage.Keep.clicked += () => Flow.Go(new PaymentScreen(matchId));
+            stage.Keep.clicked += () => Flow.Go(new LoadoutScreen(matchId));
             Run(Follow);
         }
 
@@ -58,7 +58,7 @@ namespace DivineEclipse.Menu
             {
                 view = await Calls.Champions(matchId);
                 if (!Open) return;
-                if (!view.open || view.mine.locked) { Flow.Go(new PaymentScreen(matchId)); return; }
+                if (!view.open || view.mine.locked) { Flow.Go(new LoadoutScreen(matchId)); return; }
                 if (selected == null) { selected = view.mine.champion; stage.Show(selected); }
                 stage.Update(view.champions, selected);
                 await Awaitable.WaitForSecondsAsync(1f);

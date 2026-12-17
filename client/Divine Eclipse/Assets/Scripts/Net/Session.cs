@@ -12,6 +12,8 @@ namespace DivineEclipse.Net
         public static string Wallet { get; private set; }
         /// <summary>True when the player signed in with a real Solana wallet instead of the simulated one.</summary>
         public static bool RealWallet { get; private set; }
+        /// <summary>The match the player just left the arena from; the menu shows its result once.</summary>
+        public static string PendingResult;
         public static bool SignedIn => !string.IsNullOrEmpty(Api.Token);
         public static string LastWallet => PlayerPrefs.GetString(WalletKey, "");
 
@@ -32,7 +34,7 @@ namespace DivineEclipse.Net
         /// <summary>Signs in with the Solana wallet that is already unlocked: the server's challenge is signed with its key.</summary>
         public static async Awaitable LoginWithSolana()
         {
-            if (!Chain.SolanaWallet.Connected) throw new ApiException("UNAUTHORIZED", "Desbloquea tu billetera primero.");
+            if (!Chain.SolanaWallet.Connected) throw new ApiException("UNAUTHORIZED", "Conecta tu billetera primero.");
             string wallet = Chain.SolanaWallet.Address;
             Api.Token = null;
             var challenge = await Api.Post<ChallengeReply>("/auth/challenge", "{\"wallet\":\"" + wallet + "\"}");

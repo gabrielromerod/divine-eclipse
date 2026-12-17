@@ -18,6 +18,7 @@ namespace Divine.Core
         private readonly Func<string, ILedgerPort> _ledgerFor;
         private readonly IProfileStore _profiles;
         private readonly IFaucet? _faucet;
+        private readonly IMatchHistory? _history;
         private readonly long _botFillSeconds;
         private readonly MatchQueue _queue = new MatchQueue(RoomSize);
         private readonly Dictionary<string, MatchEntry> _matches = new Dictionary<string, MatchEntry>();
@@ -27,10 +28,11 @@ namespace Divine.Core
         private int _counter;
 
         public MatchDirector(IClock clock, ICustodyPort custody, Func<string, ILedgerPort> ledgerFor, IProfileStore profiles,
-            IFaucet? faucet = null, long botFillSeconds = 0, int matchesSoFar = 0)
+            IFaucet? faucet = null, long botFillSeconds = 0, int matchesSoFar = 0, IMatchHistory? history = null)
         {
             _counter = matchesSoFar; // ids continue after the matches an earlier run left in the ledger
             _faucet = faucet;
+            _history = history;
             _botFillSeconds = botFillSeconds;
             _clock = clock;
             _custody = custody;
@@ -127,6 +129,7 @@ namespace Divine.Core
                 string winner = entry.Match.FinalStandings[0];
                 _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);
             }
+            _history?.Record(MatchRecorder.Build(entry, _clock.NowSeconds));
             return result;
         }
 

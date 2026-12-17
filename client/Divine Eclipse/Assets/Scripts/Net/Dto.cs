@@ -17,6 +17,43 @@ namespace DivineEclipse.Net
 
     [Serializable] public sealed class ChampionsReply { public string state; public bool open; public MyChampion mine; public ChampionRow[] champions; }
 
+    [Serializable] public sealed class ArmorPieceRow { public string piece, id, name, lore; public long value; public int durability; }
+
+    [Serializable] public sealed class ItemOption { public string id, name, lore; public int tier; public long value, durability; }
+
+    [Serializable] public sealed class SlotRow { public string piece; public int chosen; public ItemOption[] options; }
+
+    [Serializable] public sealed class ArmorReply
+    {
+        public string pantheon, champion;
+        public long stake, cap, ticket;
+        public bool paid;
+        public ArmorPieceRow[] pieces;
+        public SlotRow[] slots;
+    }
+
+    [Serializable] public sealed class ResultRow { public int place; public string wallet, champion, pantheon; public long payout; }
+
+    [Serializable] public sealed class ResultReply { public string id, state; public long platformReserve; public ResultRow[] rows; }
+
+    [Serializable] public sealed class StatSeat { public string wallet, champion; public int place; public long payout; }
+
+    [Serializable] public sealed class StatMatch { public string id; public long pot, endedAt; public StatSeat mine; public StatSeat[] seats; }
+
+    [Serializable] public sealed class StatsReply { public int matches, wins, podiums, bestPlace; public long totalWon, totalStaked; public StatMatch[] recent; }
+
+    [Serializable] public sealed class LeaderRow { public int rank, wins, matches; public string name, country; public long totalWon; }
+
+    [Serializable] public sealed class CountryTop { public int rank, wins, players; public string country; }
+
+    [Serializable] public sealed class LeaderList { public LeaderRow[] rows; }
+
+    [Serializable] public sealed class CountryTopList { public CountryTop[] rows; }
+
+    [Serializable] public sealed class PlateRow { public string id, pantheon, name; public long price; }
+
+    [Serializable] public sealed class PlateList { public PlateRow[] rows; }
+
     [Serializable] public sealed class CountryRow { public string code, name; }
 
     [Serializable] public sealed class CountryList { public CountryRow[] rows; }

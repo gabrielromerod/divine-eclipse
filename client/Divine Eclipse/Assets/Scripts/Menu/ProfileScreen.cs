@@ -25,6 +25,7 @@ namespace DivineEclipse.Menu
             var nick = Ui.Input("Apodo", "");
             Card.Add(nick);
             var country = new UnityEngine.UIElements.DropdownField("País", new System.Collections.Generic.List<string> { "Cargando…" }, 0);
+            country.labelElement.style.color = Ui.Muted;
             Card.Add(country);
             var save = Ui.Action("Guardar cambios");
             save.clicked += () => Run(async () =>

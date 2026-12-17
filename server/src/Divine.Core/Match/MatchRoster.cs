@@ -9,6 +9,7 @@ namespace Divine.Core
         private readonly int _size;
         private readonly List<string> _players = new List<string>();
         private readonly Dictionary<string, long> _stakes = new Dictionary<string, long>();
+        private readonly Dictionary<string, long[]> _pieces = new Dictionary<string, long[]>();
         private readonly HashSet<string> _paid = new HashSet<string>();
 
         public MatchRoster(int size) { _size = size; }
@@ -23,6 +24,16 @@ namespace Divine.Core
         public bool HasPaid(string player) => _paid.Contains(player);
 
         public long StakeOf(string player) => _stakes[player];
+
+        /// <summary>The value on each slot: the chosen loadout, or the stake spread evenly when none was chosen.</summary>
+        public long[] PiecesOf(string player) =>
+            _pieces.TryGetValue(player, out long[]? chosen) ? chosen : ArmorCurve.PieceValues(_stakes[player]);
+
+        public void SetLoadout(string player, long[] pieces)
+        {
+            _pieces[player] = pieces;
+            _stakes[player] = pieces[0] + pieces[1] + pieces[2];
+        }
 
         public void Add(string player, long stake)
         {

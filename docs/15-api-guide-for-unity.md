@@ -101,7 +101,7 @@ Objectives need no button: walking over loot picks it up, entering a sanctuary s
 
 ## 6. Results
 
-`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends. With `Wallet=solana` the winnings of a real wallet are queued and then sent from the server's custody key; `GET /operator/transfers` (operator key) lists each transfer with its status `pending`, `sending` or `paid`, its signature and the last error. `GET /me` then shows it in `history`.
+`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends, plus `rows`: one line per place with `place`, `wallet`, `champion`, `pantheon` and `payout`. With `Wallet=solana` the winnings of a real wallet are queued and then sent from the server's custody key; `GET /operator/transfers` (operator key) lists each transfer with its status `pending`, `sending` or `paid`, its signature and the last error. `GET /me` then shows it in `history`.
 
 ## 7. Errors
 
@@ -110,3 +110,11 @@ Failures return `{"code":"...","message":"..."}` with a stable code (list in [§
 ## 8. Test the server without Unity
 
 `POST /operator/...` calls drive a match by hand with the `X-Operator-Key` header (the value in `.env`). Run `dotnet test` from `server/` to exercise the whole flow, including four players over HTTP and WebSocket.
+
+## Catalogs, armor screen, stats and logs
+
+- `GET /catalog/armor` lists the 12 armor pieces (three per pantheon: id, pantheon, piece, name, lore). `GET /catalog/plates` lists the 16 shop plates named by pantheon, with price. Both are public.
+- `GET /matches/{id}/armor` is the equipment screen of the caller: `pantheon`, `champion`, `stake`, `cap`, `paid`, `pieces` (what is worn) and `slots`: for Head, Torso and Legs, the `chosen` tier and four `options` (`tier`, `name`, `lore`, `value`, `durability`). `POST /matches/{id}/loadout` with `{"pieces":[head,torso,legs]}` chooses the item of each slot before paying; each value must be 0, 1, 3 or 5 USDC in base units, otherwise `BAD_LOADOUT`. After paying it answers `ALREADY_PAID`. See the [decision](decisions/2026-12-17-armor-items-per-slot.md). `GET /matches/{id}/shop` now also returns the caller's `pantheon` and themed item names.
+- `GET /me/stats` returns `matches`, `wins`, `podiums`, `totalWon`, `totalStaked`, `bestPlace` and the ten latest matches (`recent`, with every seat and payout). The data is kept in the database across restarts. See [database schema](20-database.md).
+- `GET /operator/logs?take=100&level=Warning&contains=payment&after=0` (operator key) returns the newest server log lines. Every answer carries `X-Request-Id`, and the same id tags the log lines of that call. Set `LokiUrl` in `server/.env` and start `server/ops/docker-compose.yml` to search logs in Grafana at http://localhost:3000.
+- `GET /rankings/players?take=10` and `GET /rankings/countries?take=10` (public) rank players by wins then USDC won, and countries by total wins. Only players with a nickname and at least one finished match appear.

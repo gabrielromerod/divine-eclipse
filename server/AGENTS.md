@@ -21,6 +21,8 @@ C# on .NET 10, built hexagonally. The HTTP API and WebSocket match loop run agai
 Run from `server/`.
 
 - `dotnet test` builds everything and runs all tests.
+- Logs: console, JSON files in `logs/`, `GET /operator/logs`, and Loki through `ops/docker-compose.yml` when `LokiUrl` is set. Add new lines with `ILogger`, and use `Tag()` to shorten wallets.
+- Keep every file under 150 lines and one concern per class. Schema tables live in modules (`Schema*.cs`).
 - `dotnet build` builds without running tests.
 - `dotnet run --project src/Divine.Api` starts the API. It keeps data in `divine.db`. See the [setup guide](../docs/15-api-guide-for-unity.md#1-start-the-server) for `.env`, including `OperatorKey`, the host and port.
 

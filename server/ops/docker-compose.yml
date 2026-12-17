@@ -1,0 +1,24 @@
+# Local log search for the game server: Loki stores the lines, Grafana shows them.
+# Start: docker compose -f server/ops/docker-compose.yml up -d
+# Then set LokiUrl=http://localhost:3100 in server/.env, restart the server and open http://localhost:3000
+services:
+  loki:
+    image: grafana/loki:3.4.2
+    command: -config.file=/etc/loki/config.yml
+    ports: ["3100:3100"]
+    volumes:
+      - ./loki-config.yml:/etc/loki/config.yml:ro
+      - loki-data:/loki
+  grafana:
+    image: grafana/grafana:11.5.2
+    ports: ["3000:3000"]
+    environment:
+      # Local development only: no login screen.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    volumes:
+      - ./grafana/datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml:ro
+    depends_on: [loki]
+volumes:
+  loki-data:

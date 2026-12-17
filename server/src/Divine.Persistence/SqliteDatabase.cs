@@ -19,6 +19,7 @@ namespace Divine.Persistence
             _connection = new SqliteConnection(connectionString);
             _connection.Open();
             Execute(Schema.CreateAll);
+            CatalogSeeder.Seed(this);
         }
 
         public int Execute(string sql, params (string name, object? value)[] args)

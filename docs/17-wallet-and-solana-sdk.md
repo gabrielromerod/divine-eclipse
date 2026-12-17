@@ -5,8 +5,9 @@ How a player signs in with a real Solana wallet on Devnet, which screen comes ne
 ## Who holds what
 
 - The server holds only public addresses and verifies signatures. It never sees a private key.
-- The player's wallet signs. The in-game wallet used for tests keeps its key on the player's computer, encrypted with a local password and stored in Unity's player preferences. It is not as safe as Phantom or Solflare, so it is for Devnet test coins only. Phone wallet apps connect through the "Conectar con Phantom" button, which is the intended way for real players (see Limits).
-- Losing the password and the 12-word recovery phrase loses the wallet.
+- The player's wallet app (Phantom or any Solana wallet) holds the key and signs. The game never creates, stores or restores a wallet: it receives only the public address through the "Conectar con Phantom" button and asks the app to approve each signature and payment (see Limits).
+- Players fund that wallet in their own app, for example by buying USDC in Phantom. The game and the server never handle that money. On Devnet the funds come from the free faucets.
+- An in-game wallet used earlier for tests was removed on 2026-12-17 because the team wants wallet apps to hold all keys.
 
 ## The flow
 
@@ -16,11 +17,10 @@ The server decides the mode. `GET /config` returns `walletMode`: `simulated` (te
 | --- | --- | --- |
 | 1 | `ServerScreen` | The player types the server address. The game reads `/config`. |
 | 2a | `LoginScreen` | `walletMode` is `simulated`: type a wallet name, no password. |
-| 2b | `WalletScreen` | `walletMode` is `solana`. With a saved wallet: password, "Desbloquear y entrar". On a new computer: create a wallet (password twice) or restore one from its 12 words. "Usar otra billetera" asks twice before it removes the saved one. |
-| 3 | `RecoveryScreen` | Right after creating: shows the 12 words once, with copy. Continue only after "Ya la guardé". |
+| 2b | `WalletScreen` | `walletMode` is `solana`. On a phone: "Conectar con Phantom" opens the wallet app and waits up to 90 seconds. On a computer it only explains that Phantom needs a phone. |
 | 4 | `SolanaEntry` | The wallet signs the server's challenge and the server opens the session. |
 | 5 | `NicknameScreen` | First time with this wallet only: nickname and country. |
-| 6 | `HomeScreen` | Shows the wallet panel: address, SOL and USDC on Devnet, copy address, buttons that copy the address and open the test SOL and USDC faucets in the browser, show recovery phrase. |
+| 6 | `HomeScreen` | Shows the wallet panel: address, SOL and USDC on Devnet, copy address, buttons that copy the address and open the test SOL and USDC faucets in the browser. |
 | 7 | `PaymentScreen` | "Pagar" sends the USDC transfer to the treasury, waits for Devnet and confirms it with the server. |
 
 To test you need Devnet SOL (faucet.solana.com) and Devnet USDC (faucet.circle.com, Solana, Devnet). Devnet closed its in-game airdrop (the node answers "The RPC faucet is closed"), so the home screen opens the websites instead.

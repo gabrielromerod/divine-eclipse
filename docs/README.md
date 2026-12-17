@@ -1,6 +1,6 @@
 # Divine Eclipse documentation
 
-The [original Spanish design](source/Divine_Eclipse.es.md) is the historical baseline. Approved decisions supersede conflicting terms. Sections 1–11 translate the source and incorporate later decisions. Sections 12–14 describe the target interfaces. For the running prototype, start with the [API guide](15-api-guide-for-unity.md) and [gameplay walkthrough](16-gameplay-script.md). Wallet signatures and balances are simulated by default; the server can use real Devnet wallets ([§17](17-wallet-and-solana-sdk.md)). Devnet acceptance remains open.
+The [original Spanish design](source/Divine_Eclipse.es.md) is the historical baseline. Approved decisions supersede conflicting terms. Sections 1–11 translate the source and incorporate later decisions. Sections 12–14 describe the target interfaces. For the running prototype, start with the [API guide](15-api-guide-for-unity.md) and [gameplay walkthrough](16-gameplay-script.md). Wallet signatures and balances are simulated by default; the server can use real Devnet wallets ([§17](17-wallet-and-solana-sdk.md)); the [money flow](18-money-flow.md) maps every movement of USDC. The [solution architecture](19-solution-architecture.md) treats the game as a black box. The [armor items per slot](decisions/2026-12-17-armor-items-per-slot.md), the [database schema](20-database.md) and the [screens map](21-screens.md) complete the picture. Devnet acceptance remains open.
 
 | Read this | To understand |
 | --- | --- |
@@ -35,6 +35,8 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 [Champion selection](decisions/2026-12-16-champion-pick.md) covers locking a pick before payment, and the [16-champion pick](decisions/2026-12-17-sixteen-champion-pick.md) widens it (needs consensus). [Short preparation and armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) describes the implemented timing and budget changes pending consensus. The [server proposal](decisions/2026-12-16-fake-first-server.md) explains the simulated adapters.
 
 December 16, 2026 · [Wallet USDC and settlement](decisions/2026-12-16-wallet-usdc.md) updates the competitive economy. The planned hackathon build uses Devnet test USDC only. Practice and Sun Trial have no payment step. The Menu scene uses the simulated bank.
+
+December 17, 2026 · [Wallet apps only hold the keys](decisions/2026-12-17-wallet-app-only.md) removes the in-game wallet. Phantom or another wallet app signs in and approves payments. Proposed, needs team consensus.
 
 December 16, 2026 · [Arena expansion](decisions/2026-12-16-arena-expansion.md) · [Terrain and visibility](decisions/2026-12-16-regional-terrain.md) · [Jungle encounters](decisions/2026-12-16-jungle-encounters.md) · [Local practice](decisions/2026-12-16-arena-practice.md). These decisions update the English rules. The source preserves the original design.
 

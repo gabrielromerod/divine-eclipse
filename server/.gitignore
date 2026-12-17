@@ -10,3 +10,9 @@ TestResults/
 .env
 *.key.json
 payout-key*
+
+# Local tunnel token (never commit)
+tunnel.env
+
+# Server logs
+logs/

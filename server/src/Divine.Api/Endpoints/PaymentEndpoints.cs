@@ -1,3 +1,4 @@
+using Divine.Api.Logging;
 using Divine.Api.Http;
 using Divine.Api.Composition;
 using Divine.Core;
@@ -35,7 +36,7 @@ namespace Divine.Api.Endpoints
                 }));
 
             app.MapPost("/matches/{id}/payment-confirm", (string id, PaymentConfirmRequest body, HttpContext http,
-                AuthService auth, MatchDirector director, ChainGate gate, ChainPaymentLog log) =>
+                AuthService auth, MatchDirector director, ChainGate gate, ChainPaymentLog log, ILogger<ChainPaymentLog> logger) =>
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, wallet) =>
                 {
                     long amount = Usdc.Ticket + entry.Match.StakeOf(wallet);
@@ -43,6 +44,7 @@ namespace Divine.Api.Endpoints
                     else SimulatedPayment.Verify(SimulatedPayment.Reference(entry.Id, wallet, amount), body.Signature);
 
                     CollectStatus status = entry.Match.Pay(wallet);
+                    logger.LogInformation("Ticket from {Wallet} for match {Match}: {Amount} units, collect {Status}, match {State}", wallet.Tag(), entry.Id, amount, status, entry.Match.State);
                     // A wallet that was never funded is the same refusal: nothing was collected.
                     if (status == CollectStatus.InsufficientFunds || status == CollectStatus.UnknownWallet)
                         throw new InvalidOperationException("BALANCE_SHORT");
