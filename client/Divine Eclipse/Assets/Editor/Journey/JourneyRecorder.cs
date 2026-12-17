@@ -227,6 +227,7 @@ namespace DivineEclipse.Tools
             App.SignIn(kind.StartsWith("fight")||kind.StartsWith("tie")?"orion":"northstar").GetAwaiter().GetResult();
             if(!kind.StartsWith("training")&&kind!="tutorial")App.Account.tutorial=true;
             App.Profile("Northstar","PE","Zeus").GetAwaiter().GetResult();
+            if(kind.StartsWith("visuals-")){yield return OnlineVisualPass();yield break;}
             if(kind.StartsWith("fight")||kind.StartsWith("tie")){yield return FightPass();yield break;}
             if(kind.StartsWith("force")){yield return ScenarioPass();yield break;}
             if(kind.StartsWith("demo")||kind.StartsWith("pilot")){yield return DemoPass();yield break;}

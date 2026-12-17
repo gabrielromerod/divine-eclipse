@@ -100,6 +100,7 @@ namespace DivineEclipse.Experience
             }
             if(Flow.Busy)
             {
+                if(key==Page.SignIn||key==Page.Wallet||key==Page.Payment)WalletEclipse(key);
                 // Pointer, gamepad and keyboard submit share the same lock.
                 foreach(var field in page.Query<TextField>().ToList())field.SetEnabled(false);
                 foreach(var button in page.Query<Button>().ToList())button.SetEnabled(false);

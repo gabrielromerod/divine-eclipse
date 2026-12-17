@@ -13,3 +13,11 @@ The reduced tutorial strips out all roads and most landmarks. The atlas now phot
 Use **Divine Eclipse → Journey → Photograph training atlas** from Menu whenever terrain or landmark geometry changes. The checked-in 1,024 px texture sits under Assets/Resources/Journey. The Egyptian river is west of the sanctuary, the pond lies to the east and the stream runs between the southern terraces. Reviewed captions against those positions. The map is visible from step six onward through all four region exercises.
 
 Unity 6000.7.0f1 Play Mode completed all 37 lessons using JourneyRecorder’s training-phone, training-tablet and training-desktop tasks. Its text layout audit reported zero rows at all three sizes. The [map evidence](../../art/evidence/online/visuals/map/) contains each view and the course logs. These are Play Mode render targets. Physical device captures are pending.
+
+## Lobby and wallet
+
+The online draft uses the existing combat catalog, unlock checks and four KitRows actions for each preview. The full safe area holds Back, the roster, invocation art, the champion’s pantheon, the funding clock, actions, lock and skip. Noticed pre-existing cropped invocation artwork on Raijin and other tall champions. Reframe with the hand batch before the final review.
+
+The connecting, signing and confirming stages come from the optional JourneySurface.WalletStage delegate. Without an explicit operation the overlay uses the current flow message and never advances by elapsed time. The rotating halo and particles are decorative. The release owner wires the delegate to the transport.
+
+[Play Mode evidence](../../art/evidence/online/visuals/screens/) uses JourneyRecorder.Start with visuals-phone, visuals-tablet and visuals-desktop. The disposable local fixture inspected all sixteen champions, checked four localized abilities per champion, opened and declined the Back prompt, kept the assignment, injected all three operation names, removed them to verify fallback text, then checked that the declined-payment state removes the overlay. All three runs passed the text layout audit. These captures exercise presentation only. They establish no wallet, network or phone result.

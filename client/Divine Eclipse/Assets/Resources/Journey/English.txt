@@ -1327,3 +1327,9 @@ draft.inspect	Compare abilities
 atlas.altar	Altar
 atlas.shrine	Sanctuary
 atlas.road	Trail
+eclipse.connecting	Connecting to Phantom
+eclipse.signing	Waiting for your signature
+eclipse.confirming	Confirming on Solana Devnet
+eclipse.signIn	Signing in
+eclipse.review	Review the request in your wallet before you approve it.
+eclipse.wait	Keep this screen open while we check your wallet.

@@ -23,7 +23,7 @@ namespace DivineEclipse.Experience
             "Ares" or "Susanoo" or "Neith" or "Supay"=>"Assassin",
             "Athena" or "Amaterasu" or "Anubis" or "Pachamama"=>"Support",
             _=>"Mage"}));
-        static Color RealmColor(int id)=>id switch{
+        public static Color RealmColor(int id)=>id switch{
             0=>new Color32(141,198,252,255),1=>new Color32(255,152,181,255),
             2=>new Color32(142,229,185,255),3=>new Color32(244,186,104,255),
             _=>new Color32(255,217,148,255)};
@@ -86,70 +86,44 @@ namespace DivineEclipse.Experience
         }
         void DraftPage()
         {
-            var body=Sheet(OfferCancel);
-            var head=Box(body,"row between break");
-            LabelAt(head,T("draft.explain"),"small quiet");
-            FundingClock(head);
+            Picture(sky,Art.Image("Firmament"),"fill cover");
+            Box(sky,"fill").style.backgroundColor=new Color(.028f,.031f,.109f,.48f);
+            page.pickingMode=PickingMode.Position;
+            back=OfferCancel;
             var options=App.Match.Draft;
-            Status(body);
-            if(options?.champions==null||options.champions.Length==0)
+            if(options?.champions==null||options.champions.Length==0||options.mine==null)
             {
-                if(Flow.Busy)Pulse(body);
+                var empty=Box(Box(page,"fill middle"),"card tray");
+                Status(empty);
+                if(Flow.Busy)Pulse(empty);
                 else
                 {
-                    LabelAt(body,T("draft.empty"),"small copy");
-                    Btn(body,"go.retry",()=>_=App.OpenDraft(),"primary");
+                    LabelAt(empty,T("draft.empty"),"small copy");
+                    Btn(empty,"go.retry",()=>_=App.OpenDraft(),"primary");
+                    Btn(empty,"go.back",back,"outline");
                 }
                 return;
             }
-            if(options.champions.Length==16)
+            ChampionStage stage=null;
+            void Inspect(string id)
             {
-                // Use the server team's practice catalog for the expanded roster.
-                // The four-card layout below still serves small rooms and previews.
-                var link=CatalogLink.Load();
-                var frame=Box(body,"grow");
-                var selected=options.mine.champion;
-                ChampionStage stage=null;
-                void Inspect(string hero)
-                {
-                    selected=hero;
-                    stage.Show(hero);
-                    stage.Update(options.champions,hero);
-                }
-                stage=new ChampionStage(link.selectionLayout,link.catalog,Inspect);
-                frame.Add(stage.View);
-                Inspect(selected);
-                stage.Enter.clicked+=()=>_=App.Choose(selected);
-                stage.Keep.clicked+=()=>_=App.Choose(null);
-                stage.Enter.SetEnabled(!options.mine.locked&&options.open);
-                stage.Keep.text=options.mine.locked?T("go.next"):T("draft.keep",HeroName(options.mine.champion));
-                stage.View.SetEnabled(!Flow.Busy);
-                return;
+                var item=options.champions.First(choice=>choice.champion==id);
+                bool taken=!string.IsNullOrEmpty(item.takenBy)&&item.takenBy!=App.Account.wallet;
+                stage.Show(id);
+                stage.Update(options.champions,id);
+                stage.Enter.SetEnabled(!taken&&!options.mine.locked&&options.open);
             }
-            var picks=Box(body,"row grow");
-            foreach(var hero in options.champions)
+            stage=new ChampionStage(this,page,options.champions,OfferCancel,Inspect,id=>_=App.Choose(id));
+            FundingClock(stage.Header);
+            Inspect(options.mine.champion);
+            stage.Keep.text=options.mine.locked?T("go.next"):T("draft.keep",HeroName(options.mine.champion));
+            stage.View.SetEnabled(!Flow.Busy);
+            if(Flow.State==PanelState.Error||Flow.Busy)
             {
-                string id=hero.champion;
-                bool reserved=!string.IsNullOrEmpty(hero.takenBy)&&hero.takenBy!=App.Account.wallet;
-                bool locked=options.mine?.locked==true;
-                bool mine=hero.mine||options.mine?.champion==id;
-                var choice=ButtonAt(picks,"choose-"+id,"",()=>_=App.Choose(id),"half draft"+(mine?" picked":""));
-                choice.SetEnabled(!Flow.Busy&&!reserved&&!locked&&options.open);
-                int realm=Realm(id);
-                choice.style.borderTopColor=RealmColor(realm);
-                var mark=BrandSeal(choice,realm,48);
-                LabelAt(choice,Pantheon(hero.pantheon),"strong small break").style.color=RealmColor(realm);
-                var art=Picture(choice,Art.Image("Invocation_"+id),"draft-god fit");
-                if(reserved)art.style.unityBackgroundImageTintColor=new Color(.43f,.45f,.53f);
-                LabelAt(choice,HeroName(id),"display h3");
-                LabelAt(choice,Job(id),"quiet small break");
-                LabelAt(choice,reserved?T("draft.taken",Ellipsis(hero.takenBy,6)):
-                    mine?T(locked?"draft.locked":"draft.mine"):T("draft.pick"),"small gold strong");
+                var message=Box(page,"draft-feedback");
+                Status(message);
+                if(Flow.Busy)LabelAt(message,T("draft.locking"),"small gold");
             }
-            var foot=Box(body,"row between space");
-            LabelAt(foot,T("draft.shared",App.Rules.fundingSeconds),"small");
-            ButtonAt(foot,"draft-skip",T(options.mine.locked?"go.next":"draft.keep",HeroName(options.mine.champion)),
-                ()=>_=App.Choose(null),"primary compact").SetEnabled(!Flow.Busy);
         }
         void PaymentPage()
         {
