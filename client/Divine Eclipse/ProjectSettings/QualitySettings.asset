@@ -58,9 +58,7 @@ QualitySettings:
     terrainBillboardStart: 50
     terrainFadeLength: 5
     terrainMaxTrees: 50
-    excludedTargetPlatforms:
-    - Standalone
-    - WebGL
+    excludedTargetPlatforms: []
   - serializedVersion: 5
     name: Desktop
     pixelLightCount: 2
@@ -114,10 +112,7 @@ QualitySettings:
     terrainFadeLength: 5
     terrainMaxTrees: 50
     excludedTargetPlatforms:
-    - Android
-    - iPhone
     - tvOS
-    - WebGL
     - Nintendo Switch
     - Nintendo Switch 2
   - serializedVersion: 5
@@ -173,7 +168,6 @@ QualitySettings:
     terrainFadeLength: 5
     terrainMaxTrees: 50
     excludedTargetPlatforms:
-    - Android
     - AndroidXR
     - GameCoreScarlett
     - GameCoreXboxOne
@@ -185,10 +179,8 @@ QualitySettings:
     - PS5
     - Server
     - Stadia
-    - Standalone
     - Windows Store Apps
     - XboxOne
-    - iPhone
     - tvOS
   m_TextureMipmapLimitGroupNames: []
   m_PerPlatformDefaultQuality:

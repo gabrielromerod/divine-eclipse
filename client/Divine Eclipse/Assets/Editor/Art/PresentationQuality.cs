@@ -13,6 +13,9 @@ namespace DivineEclipse.Art
 {
     public static partial class ArtPipeline
     {
+        // These builds offer all presets in Settings. Unity needs each renderer
+        // at build time to keep its lighting shader variants.
+        static readonly string[] PlayerTargets = { "Standalone", "WebGL", "Android", "iPhone" };
         static string PipelinePath(string name)=>"Assets/Settings/"+name+"_RPAsset.asset";
         static SerializedObject QualityMap()=>new SerializedObject(
             AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/QualitySettings.asset").Single());
@@ -79,9 +82,12 @@ namespace DivineEclipse.Art
                 level.FindPropertyRelative("skinWeights").intValue=(int)SkinWeights.TwoBones;
                 level.FindPropertyRelative("shadowDistance").floatValue=pipeline.shadowDistance;
                 level.FindPropertyRelative("shadowCascades").intValue=high?2:1;
-                if(i==1)continue;
                 var exclusions=level.FindPropertyRelative("excludedTargetPlatforms");
-                var exclude=i==2?targets.Where(t=>t!="WebGL").ToArray():new[]{"Standalone","WebGL"};
+                string[] exclude;
+                if (i == 2) exclude = targets.Except(PlayerTargets).ToArray();
+                else exclude = Enumerable.Range(0, exclusions.arraySize)
+                    .Select(j => exclusions.GetArrayElementAtIndex(j).stringValue)
+                    .Except(PlayerTargets).ToArray();
                 exclusions.arraySize=exclude.Length;
                 for(int j=0;j<exclude.Length;j++)exclusions.GetArrayElementAtIndex(j).stringValue=exclude[j];
             }
@@ -92,8 +98,30 @@ namespace DivineEclipse.Art
             return InspectPresets();
         }
 
+        public static void ValidatePlayerPresets()
+        {
+            var entries=QualityMap().FindProperty("m_QualitySettings");
+            var required=new HashSet<string> { "Mobile", "Web", "Desktop" };
+            for(int i=0;i<entries.arraySize;i++)
+            {
+                var entry=entries.GetArrayElementAtIndex(i);
+                var tier=entry.FindPropertyRelative("name").stringValue;
+                if(!required.Remove(tier))continue;
+                var asset=entry.FindPropertyRelative("customRenderPipeline").objectReferenceValue;
+                Require(asset && AssetDatabase.GetAssetPath(asset)==PipelinePath(tier),"Wrong URP preset "+tier);
+                var exclusions=entry.FindPropertyRelative("excludedTargetPlatforms");
+                for(int j=0;j<exclusions.arraySize;j++)
+                {
+                    var target=exclusions.GetArrayElementAtIndex(j).stringValue;
+                    Require(!PlayerTargets.Contains(target),target+" would strip the "+tier+" renderer");
+                }
+            }
+            Require(required.Count==0,"Missing one or more selectable quality presets");
+        }
+
         public static string InspectPresets()
         {
+            ValidatePlayerPresets();
             var settings=QualityMap();
             var entries=settings.FindProperty("m_QualitySettings");
             var platforms=settings.FindProperty("m_PerPlatformDefaultQuality");

@@ -14,7 +14,6 @@ namespace DivineEclipse.Experience
     [CreateAssetMenu(menuName="Divine Eclipse/Game settings")]
     public sealed class GameSettings : ScriptableObject
     {
-        public UnityEngine.Rendering.RenderPipelineAsset[] pipelines;
         public Adapter backend;
         public string address="http://localhost:5199";
         [Min(0)] public int delayMilliseconds=325;
