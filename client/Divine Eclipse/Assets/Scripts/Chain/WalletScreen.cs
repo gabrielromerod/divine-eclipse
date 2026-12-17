@@ -9,7 +9,7 @@ namespace DivineEclipse.Experience
         {
             var body=Card("devnet.lead",()=>App.Go(Page.Title));
             LabelAt(body,T("devnet.today"),"copy break");
-            LabelAt(body,T("signin.safe"),"small quiet copy break");
+            LabelAt(body,T("devnet.safe"),"small quiet copy break");
             if(!SolanaWallet.Available)
                 LabelAt(body,Describe("PHONE_REQUIRED"),"copy warning");
             else
