@@ -7,7 +7,7 @@ namespace DivineEclipse.Experience
     public sealed partial class PlayerJourney
     {
         string trackedRoom;
-        bool retrying,sawSudden,watching,gettingEnd;
+        bool retrying,sawSudden,watching,gettingEnd,notifiedWait;
         long disconnectedAt;
         float retryIn,suddenVisible,resultPoll;
         public bool Watching=>watching;
@@ -28,7 +28,7 @@ namespace DivineEclipse.Experience
         void ResetEnd()
         {
             trackedRoom=Match.Id;
-            watching=sawSudden=TimeoutExit=Dropped=retrying=gettingEnd=false;
+            notifiedWait=watching=sawSudden=TimeoutExit=Dropped=retrying=gettingEnd=false;
             disconnectedAt=Forfeit=AtFall=gear=ArmorAtExit=0;
             FallPlace=held=0;retryIn=suddenVisible=resultPoll=0;
         }
@@ -46,7 +46,20 @@ namespace DivineEclipse.Experience
                 }
                 return;
             }
-            if(!InMatch||processing)return;
+            if(processing)return;
+            // A match awaiting a host result may have no more gameplay
+            // snapshots. Never wait for one before showing the pending view.
+            if(WaitingOnHost&&Match.Result==null)
+            {
+                if(Flow.Here==Page.SuddenDeath||Flow.Here==Page.Loading||Flow.Here==Page.Reconnecting)
+                    Flow.Go(Page.Match);
+                if(Flow.Here==Page.Match&&!notifiedWait)
+                {
+                    notifiedWait=true;
+                    Flow.Show(); // Close any forge, proposal or leave dialog.
+                }
+            }
+            if(!InMatch)return;
             if(Match.Terminal||WaitingOnHost)
             {
                 if(Match.Result!=null){FinishRoute();return;}
@@ -174,11 +187,11 @@ namespace DivineEclipse.Experience
         }
         async Task ReadEnd()
         {
-            int gen=Generation;gettingEnd=true;
+            int gen=Generation;string key=Match.Id;gettingEnd=true;
             try
             {
-                var r=await host.Result(Match.Id);
-                if(gen==Generation&&InMatch){Selected=r;FinishRoute();}
+                var r=await host.Result(key);
+                if(gen==Generation&&Match.Id==key&&InMatch){Selected=r;FinishRoute();}
             }
             catch(Exception e)
             {

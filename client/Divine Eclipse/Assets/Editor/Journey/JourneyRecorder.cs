@@ -203,7 +203,7 @@ namespace DivineEclipse.Tools
         }
         void Submit(string id)
         {
-            var button=UI.Root.Q<Button>(id);
+            var button=(UI.Modal?UI.Root.Q("curtain"):UI.Root).Q<Button>(id);
             Expect(button!=null&&button.enabledInHierarchy,"Missing control "+id);
             button.Focus();
             using var e=NavigationSubmitEvent.GetPooled();
@@ -213,6 +213,7 @@ namespace DivineEclipse.Tools
         {
             yield return null;
             Log($"initialized {width}x{height} at {fps}");
+            if(kind.StartsWith("insets")){yield return InsetsPass();yield break;}
             if(kind.StartsWith("player")){yield return PlayerPass();yield break;}
             if(kind.StartsWith("trial")){yield return TrialPass();yield break;}
             if(kind.StartsWith("control")){yield return ControlPass();yield break;}

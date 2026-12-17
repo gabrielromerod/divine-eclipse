@@ -32,7 +32,7 @@ namespace DivineEclipse.Experience
             Detach();
             await Match(id);
             if(Current.Terminal){await Result(id);return;}
-            if(Current.Phase==Phase.Funding)return;
+            if(Current.Phase==Phase.Funding||Current.Phase==Phase.Ending||Current.Phase==Phase.Settling)return;
             Current.Snapshot=null;
             var channel=socket=new MatchSocket();
             try

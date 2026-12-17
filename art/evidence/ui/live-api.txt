@@ -12,27 +12,32 @@ Selected Live from debug menu. Config, countries, shop loaded.
 fx 6 Touch 0.390
 fx 6 Touch 0.390
 fx 6 Touch 0.390
-fx 9 Touch 0.390
-fx 9 Touch 0.390
+fx 15 Touch 0.390
+fx 15 Touch 0.390
 Challenge, dev verification, profile and tutorial gate confirmed.
-fx 10 Rise 0.520
+fx 17 Rise 0.520
 Development faucet delivered 20000000 test USDC base units
-fx 18 Rise 0.520
-fx 1037 Touch 0.390
-fx 1040 Touch 0.390
+fx 26 Rise 0.520
+fx 1177 Touch 0.390
+fx 1180 Touch 0.390
 Queue, cancel, bot fill, pick and payment confirmed. Match m1
-Paid champion moved 2.07 m on authoritative snapshots. Seq 7
+Paid champion moved 2.13 m on authoritative snapshots. Seq 7
 stream rejoined at 7
 received combat
 received sudden
+fx 2564 Touch 0.390
+fx 2567 Touch 0.390
+fx 2567 Rise 0.520
+fx 2573 Touch 0.390
+Reopened pending result after leaving the arena. No active controls, premature result or abandonment.
 waiting on operator
-fx 3863 Rise 0.520
-fx 3863 Touch 0.390
+fx 4311 Rise 0.520
+fx 4311 Touch 0.390
 Settlement 6130001 credited once. Balance 21130000 test USDC base units.
-fx 3871 Rise 0.520
-fx 3878 Rise 0.520
-fx 3879 Rise 0.520
+fx 4316 Rise 0.520
+fx 4321 Rise 0.520
+fx 4322 Rise 0.520
 Receipt detail, activity de-duplication, stats and rankings returned.
-fx 3881 Rise 0.520
+fx 4324 Rise 0.520
 Signed out and returned to an isolated mock with no session token.
 PASS
