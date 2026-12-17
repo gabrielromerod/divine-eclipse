@@ -28,7 +28,8 @@ namespace DivineEclipse.Experience
         public bool Replay {get;private set;}
         public bool Live=>Mode==Adapter.Live;
         public int Generation {get;private set;}
-        bool disposed,processing;
+        bool disposed,processing,firstFilm;
+        string restoring;
         IGameBackend host;
         public PlayerJourney(IGameBackend adapter){Attach(adapter);}
         void Attach(IGameBackend service)
@@ -39,6 +40,7 @@ namespace DivineEclipse.Experience
         {
             Generation++;processing=refreshing=false;host.Changed-=Refresh;host.Error-=OnError;
             host.Dispose();Selected=null;Consent=false;
+            restoring=null;firstFilm=false;
         }
         public void Switch(IGameBackend service)
         {
@@ -65,8 +67,21 @@ namespace DivineEclipse.Experience
                 return e.Message.Split(':')[0];
             return "UNKNOWN";
         }
+        public void Interrupt(string code)
+        {
+            // Freeze the failed screen and invalidate its outstanding callbacks.
+            // Retry reloads configuration and asks the same account for its room.
+            Flow.Go(Page.Error,PanelState.Error,code);
+        }
         public void Error(string code)
         {
+            if(code=="UNAUTHORIZED"&&Live)
+            {
+                host.SignOut();ResetRecords();Consent=false;Selected=null;
+                restoring=null;firstFilm=false;
+                Flow.Go(Page.Error,PanelState.Error,code);
+                return;
+            }
             var target=code switch{
                 "MAINTENANCE"=>Page.Maintenance,"UPDATE_REQUIRED"=>Page.Update,
                 "NO_CONNECTION" or "TIMEOUT"=>Page.Offline,
@@ -97,18 +112,29 @@ namespace DivineEclipse.Experience
         public Task Boot(bool playIntro,string restoreWallet=null)
         {
             if(processing)return Task.CompletedTask;
+            firstFilm=playIntro;
+            restoring=Live?null:restoreWallet;
             Flow.Go(Page.Boot,PanelState.Loading);
-            bool resume=!Live&&!string.IsNullOrEmpty(restoreWallet);
+            bool resume=!string.IsNullOrEmpty(restoring);
+            bool refresh=Consent&&Account!=null;
             return Run(async h=>{
                 await h.Config();
-                if(resume)await Authenticate(h,restoreWallet);
+                if(refresh)await h.Me();
+                else if(resume)await Authenticate(h,restoring);
             },()=>{
-                Consent=resume;
-                if(resume)AfterLogin();
+                restoring=null;firstFilm=false;
+                Consent=refresh||resume;
+                if(Consent)AfterLogin();
                 else Flow.Go(playIntro?Page.Intro:Page.Title);
             });
         }
-        public void Play()=>Flow.Go(Account!=null?Page.Home:Consent?Page.SignIn:Page.Notice);
+        public Task RetryBoot()=>Boot(firstFilm,restoring);
+        public void Play()
+        {
+            if(!Consent){Flow.Go(Page.Notice);return;}
+            if(Account==null)Flow.Go(Page.SignIn);
+            else AfterLogin();
+        }
         public void Accept(){Consent=true;Flow.Go(Page.SignIn);}
         public void IntroDone()=>Flow.Go(Flow.From==Page.Settings?Page.Settings:Page.Title);
         static async Task Authenticate(IGameBackend h,string wallet)
@@ -138,7 +164,7 @@ namespace DivineEclipse.Experience
         public void SignOut()
         {
             if(processing)return;
-            Generation++;refreshing=false;Stake=0;LastCharge=null;Intent=null;host.SignOut();ResetRecords();Selected=null;Consent=false;
+            restoring=null;firstFilm=false;Generation++;refreshing=false;Stake=0;LastCharge=null;Intent=null;host.SignOut();ResetRecords();Selected=null;Consent=false;
             Flow.Go(Page.Boot);Flow.Go(Page.Title);
         }
         public Task Home()=>Run(async h=>{await h.Me();},()=>Flow.Go(Page.Home));
@@ -157,7 +183,7 @@ namespace DivineEclipse.Experience
         }
         public void Tick(float seconds)
         {
-            if(disposed)return;
+            if(disposed||Flow.Here==Page.Error||Flow.Here==Page.Offline)return;
             host.Step(seconds);
             FundingTick(seconds);
             Monitor();

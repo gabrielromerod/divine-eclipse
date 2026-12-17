@@ -67,7 +67,6 @@ namespace DivineEclipse.Experience
             User.tutorial=PlayerPrefs.GetInt(LocalKey+".tutorial")==1;
             User.lesson=PlayerPrefs.GetInt(LocalKey+".lesson");
             User.avatar=PlayerPrefs.GetString(LocalKey+".avatar");
-            await Me();
         }
         public async Task<Account> Me()
         {

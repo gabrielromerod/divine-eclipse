@@ -50,7 +50,8 @@ namespace DivineEclipse.Experience
         public string Id;
         public Phase Phase { get; private set; }
         public long EndsAt, Earnings, Armor, StartedAt;
-        public int Sequence;
+        public int Sequence, ExitPlace;
+        public long? Preserved;
         public long[] Pieces=new long[3];
         public bool Disconnected,Eliminated,Abandoned;
         public PlayerRow[] Roster=Array.Empty<PlayerRow>();

@@ -39,7 +39,7 @@ namespace DivineEclipse.Experience
             User.serial++;
             User.run=new RunJournal{id="m"+User.serial,seed=User.serial,created=scheduled??Now,
                 revision=data.revision,before=User.balance,stake=User.queueStake};
-            run=new MatchRun(data,User.wallet,User.run,Rules);
+            run=MatchRun.Start(data,User.wallet,User.run,Rules);
             User.queued=false;User.openMatchId=run.Entry.Id;
             Current=new MatchModel{Id=run.Entry.Id};
             ResetClocks();
