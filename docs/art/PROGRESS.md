@@ -18,6 +18,18 @@ External operations for this pass include Git ref checks and local commits, Unit
 - Added the app page graph and guarded coordinator. Local Kokoro 0.9.4 synthesized a 4.15 s English test with the approved af_heart voice from f3ff3571 and no speech service.
 - Reviewed the Unity 6000.7 runtime panel and USS property documentation. Fetching only the unmodified Cinzel and Lato fonts and their SIL OFL notices for the client.
 - Seven Edit Mode tests pass, including both adapters' contract, every directed page pair and every match phase pair. See art/evidence/ui/flow.jsonl.
+- Generating original key art with Blender from the four existing champion rigs and a layered procedural sky. See art/blender/scripts/journey_art.py.
+- Four transparent Cycles renders and sky layers generated in Assets/Journey/Graphics. Added the English table, catalog generator, UI shell and exact six-decimal test USDC display.
+- Built the launch, notice, development identity, 16-portrait profile, Home, settings and credits screens using UI Toolkit. Testing the interactive route in Play Mode next.
+- License sources and project notices are in docs/art/licenses.md and the Unity catalog. Corrected two Color32 UI style conversions. The first UI test invocation reported the previous compilation failure, so checking the current console and worker status before retrying.
+- The Create UI test helper opened a Save As dialog for the dedicated editor's untitled scene. Main-thread sample at Temp/EditorMain.txt. Stop only the test process for this worktree and reopen with Menu loaded. The separate Arena_MVP editor belongs to the user.
+- Reopened the isolated Unity editor with a clean Assets/Scenes/Menu.unity and rebuilt Journey/Art. The temporary editor sample was cleared on launch, the dialog diagnosis is recorded above.
+- Play Mode launch and simulated clicks passed once. All six ScreenCapture buffers were uniformly cyan on Metal, so those images are rejected. Testing a dedicated UI Toolkit render target with pixel inspection.
+- Simulated pointer journey from Title through Home passed with six visible 1280 × 720 render-target captures. Increased title contrast, refined the eclipse artwork, tightened the tablet portrait grid and disabled optional cloud startup for offline sessions.
+- Home now resolves the player's chosen champion. Rendering the 12 remaining transparent figures from existing rigs for on-demand loading, without duplicating any character models.
+- Replaced the superseded Spanish menu screens with the English journey on MenuController. Kept its scene GUID, Net clients and MatchHandoff. All 16 original models now have high-resolution key art.
+- The second title check found a narrow uncovered strip below the gradient. Corrected the lower edge and expanded the test fixture to actual 960, 1280 and 1560 × 720 targets with a uniform-image check.
+- Play Mode passed at 960 × 720, 1280 × 720 and 1560 × 720 after the title correction. Eighteen usable captures in art/evidence/ui/{tablet,desktop,phone}. Sign-in and portrait selection use simulated input. The fixture sets completion to inspect Home separately from training.
 
 ## Presentation polish · 2026-12-16
 

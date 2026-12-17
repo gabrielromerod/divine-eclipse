@@ -28,6 +28,12 @@ public static class PlayerAuthentication
     static async void SignInAtStartup()
     {
         var pending = signedIn;
+        var game=Resources.Load<DivineEclipse.Experience.GameSettings>("Journey/GameSettings");
+        if(game && game.backend==DivineEclipse.Experience.Adapter.Mock)
+        {
+            pending.TrySetResult(false);
+            return;
+        }
         pending.TrySetResult(await SignInAsync());
     }
 

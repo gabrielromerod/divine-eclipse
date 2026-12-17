@@ -1,0 +1,304 @@
+game	DIVINE ECLIPSE
+subtitle	WAR OF THE PANTHEONS
+game.brand	DIVINE   /   ECLIPSE
+world	THE ECLIPSE SANCTUARY
+mode.mock	LOCAL SIMULATION
+mode.live	DEV SERVER
+mode.demo	GUIDED DEMO
+money.note	Devnet test USDC  ·  No real value
+money.amount	{0} test USDC
+money.short	{0} test
+money.delta	{0}{1} test USDC
+money.unknown	Unavailable
+title.action	Play
+title.begin	Enter the arena
+title.hint	Four pantheons. One eclipse.
+title.footer	SOLANA BLITZ  ·  MAGICBLOCK
+go.back	Back
+go.home	Home
+go.settings	Settings
+go.credits	Credits
+go.play	Play
+go.retry	Try again
+go.next	Continue
+go.resume	Resume
+go.leave	Leave
+go.cancel	Cancel
+go.close	Close
+go.done	Done
+go.ok	Understood
+go.confirm	Confirm
+go.signout	Sign out
+go.end	Return to title
+go.wallet	Wallet
+go.practice	Practice
+go.tutorial	Tutorial
+go.history	History
+go.profile	Profile
+go.rankings	Rankings
+go.codex	How to Play
+go.activity	Transactions
+go.match	Find a match
+go.replay	Replay intro
+go.retrain	Replay tutorial
+go.skip	Skip
+go.watch	Watch
+go.edit	Edit profile
+go.start	Start
+go.prev	Previous
+state.loading	Loading…
+state.empty	No entries yet
+state.error	Something went wrong
+state.ready	Ready
+state.wait	Please wait
+state.saved	Saved
+screen.Boot	Opening the sanctuary
+screen.Offline	Connection lost
+screen.Error	The game needs a moment
+screen.Maintenance	Under maintenance
+screen.Update	Update required
+screen.Notice	Before you enter
+screen.SignIn	Link your identity
+screen.Setup	Choose your identity
+screen.Home	The sanctuary
+screen.Wallet	Wallet
+screen.Stake	Armor stake
+screen.Queue	Matchmaking
+screen.Draft	Choose a champion
+screen.Payment	Confirm your entry
+screen.Loading	The eclipse gathers
+screen.Reconnecting	Reconnecting
+screen.Abandoned	Match abandoned
+screen.Eliminated	Fallen in battle
+screen.SuddenDeath	Sudden death
+screen.Victory	Victory
+screen.Defeat	Defeat
+screen.Results	Match results
+screen.Settlement	Settlement
+screen.Cancelled	Match cancelled
+screen.History	Match history
+screen.Detail	Match details
+screen.Activity	Transactions
+screen.Profile	Profile
+screen.Rankings	Pantheon rankings
+screen.Codex	How to Play
+screen.Settings	Settings
+screen.Credits	Credits
+screen.Tutorial	Training grounds
+screen.Intro	The first eclipse
+screen.Title	Divine Eclipse
+screen.Practice	Practice
+screen.Match	Arena
+error.UNKNOWN	We couldn’t finish that action. Try again.
+error.NO_CONNECTION	Check your connection and the server address, then try again.
+error.UNAUTHORIZED	Your session expired. Sign in again.
+error.BAD_SIGNATURE	The wallet signature was rejected. Sign in again.
+error.CHALLENGE_EXPIRED	This challenge expired. Request another by signing in again.
+error.BALANCE_SHORT	Your balance is too low. Get test USDC or reduce your armor stake.
+error.INSUFFICIENT_FUNDS	You need more test USDC.
+error.ALREADY_IN_MATCH	Finish or resume your current match first.
+error.FAUCET_NOT_NEEDED	Your balance is already at the faucet limit.
+error.FAUCET_FAILED	The test faucet is unavailable. Try again later.
+error.STAKE_OUT_OF_RANGE	Enter an amount within the displayed stake range.
+error.RATE_LIMITED	Too many attempts. Please wait a minute.
+error.CHAMPION_TAKEN	A rival locked that champion first. Pick another.
+error.ALREADY_PICKED	Your champion is already locked.
+error.WRONG_STATE	The match has moved on. Refresh your status to continue.
+error.PAYMENT_REJECTED	Your signature was declined. You have not been charged.
+error.PAYMENT_EXPIRED	The funding deadline passed. Check the refund below.
+error.QUEUE_TIMEOUT	No match was found. Join the queue again.
+error.BAD_REQUEST	Check the information you entered and try again.
+error.BAD_NICKNAME	Use 2 to 20 characters for your nickname.
+error.BAD_COUNTRY	Choose a country from the list.
+error.TUTORIAL_REQUIRED	Finish training before joining a match.
+error.OFFLINE	Check your network connection and try again.
+error.MAINTENANCE	The server is being updated. Please try again shortly.
+error.UPDATE_REQUIRED	Install the current version of Divine Eclipse to continue.
+error.NOT_SETTLED	Settlement is taking longer than expected. Check again shortly.
+error.SETTLEMENT_FAILED	We couldn’t verify settlement. Retry the status check. This will never repeat the payment.
+error.TIMEOUT	This request took too long. Check your connection.
+error.PAYMENT_NOT_FOUND	This payment reference is no longer active.
+error.PAYMENT_MISMATCH	The signature does not match your payment reference.
+error.RULES_MISMATCH	The current game rules require a client update.
+error.NO_FILE	This content could not be loaded. Check your installation.
+error.SAVE_VERSION	This match belongs to a different rules version. Your save has been preserved.
+error.SAVE_DAMAGED	This account could not be restored safely. Both local copies have been preserved.
+error.REPLAY_DIVERGED	The restored match did not match the saved ledger. No additional payment was made.
+error.RESUME_EXPIRED	This session can no longer be resumed. Check the result before starting another match.
+error.CAP_REACHED	The purchase would exceed the armor cap.
+error.NOT_AT_SHOP	Stand near a village or regional sanctuary to buy armor.
+error.NOT_ENDED	The result is still pending.
+error.NOT_FOUND	This match is no longer available.
+error.BAD_ADDRESS	Enter a valid HTTP or HTTPS game server address.
+error.UNSUPPORTED	This feature is unavailable on this server.
+error.HTTP_ERROR	The server could not finish the request.
+error.BAD_RESPONSE	The server sent an unreadable response. Reconnect to refresh the match.
+error.SEQUENCE_GAP	A ledger entry was missed. Reconnect to recover it.
+error.NOT_QUEUED	You are no longer waiting in the queue.
+error.CONTRACT_EXPIRED	That contract has expired.
+error.CONTRACT_NOT_ACTIVE	This contract has closed.
+error.FORBIDDEN	This account cannot join the selected match.
+error.CODE	{0}  ·  {1}
+notice.kicker	TEST FUNDS ONLY
+notice.lead	Play with simulated funds. Nothing here can be cashed out.
+notice.today	All balances in this build use simulated Devnet test USDC with no real value. This build cannot access a real wallet.
+notice.future	FUTURE WALLET DESIGN
+notice.risk	A future version would draw the ticket and armor stake from your own wallet. Rewards would be paid once after settlement. You could gain money or lose your entire entry.
+notice.action	I understand
+signin.kicker	DEVELOPMENT WALLET
+signin.wallet	Wallet name
+signin.hint	Choose a name to create or resume a test wallet on this device.
+signin.server	Sign in to the development server with a test identity.
+signin.safe	Use a nickname. Never enter a private key or recovery phrase.
+signin.go	Sign in
+signin.sdk	Connect wallet
+signin.future	Wallet connection is planned. This build accepts development identities only.
+signin.prompt	3–64 characters
+setup.name	Nickname
+setup.country	Country
+setup.avatar	Champion portrait
+setup.start	Enter training
+setup.save	Save profile
+setup.prompt	2–20 characters
+setup.kicker	YOUR CHAMPION
+home.wins	{0} wins
+home.welcome	Welcome, {0}
+home.active	Match {0} is open
+home.result	Match {0} has ended
+home.queue	Searching for opponents
+home.view	View results
+home.kicker	BATTLE ROYALE   /   FOUR CHAMPIONS
+home.tag	Earn from objectives. Guard your stake.
+home.risk	{0} ticket  ·  Optional armor stake
+home.guide	Where rewards come from
+home.free	Practice is free
+home.end	Confirmed
+home.guest	Guest
+home.scene	Choose your path
+intro.skip	Skip intro
+intro.wait	Skip in {0}
+common.units	{0} / {1}
+common.pair	{0}  ·  {1}
+common.num	{0}
+common.arrow	›
+common.left	‹
+common.time	{0:00}:{1:00}
+common.percentage	{0}%
+common.on	On
+common.off	Off
+common.ok	OK
+common.match	Match {0}
+common.name	{0}   /   {1}
+common.today	CURRENT BUILD
+common.future	FUTURE DESIGN
+common.progress	{0} of {1}
+common.dot	•
+country.PE	Peru
+country.AR	Argentina
+country.BO	Bolivia
+country.BR	Brazil
+country.CL	Chile
+country.CO	Colombia
+country.CR	Costa Rica
+country.CU	Cuba
+country.EC	Ecuador
+country.SV	El Salvador
+country.ES	Spain
+country.US	United States
+country.GT	Guatemala
+country.HN	Honduras
+country.MX	Mexico
+country.NI	Nicaragua
+country.PA	Panama
+country.PY	Paraguay
+country.DO	Dominican Republic
+country.UY	Uruguay
+country.VE	Venezuela
+country.OT	Other
+hero.Zeus	Zeus
+hero.Ra	Ra
+hero.Amaterasu	Amaterasu
+hero.Inti	Inti
+hero.Poseidon	Poseidon
+hero.Ares	Ares
+hero.Athena	Athena
+hero.Horus	Horus
+hero.Neith	Neith
+hero.Anubis	Anubis
+hero.Raijin	Raijin
+hero.Susanoo	Susanoo
+hero.Tsukuyomi	Tsukuyomi
+hero.Viracocha	Viracocha
+hero.Supay	Supay
+hero.Pachamama	Pachamama
+realm.Greek	Greek
+realm.Egyptian	Egyptian
+realm.Japanese	Japanese
+realm.Inca	Inca
+role.Mage	Mage
+role.Support	Support
+role.Assassin	Assassin
+role.Tank	Tank
+settings.sound	Audio
+settings.music	Music
+settings.sfx	Effects
+settings.voice	Narrator
+settings.subtitles	Subtitles
+settings.quality	Graphics
+settings.fps	Frame rate
+settings.Mobile	Mobile
+settings.Desktop	Desktop
+settings.Web	Web
+settings.frame	{0} FPS
+settings.replay	Replays
+settings.profile	Player
+settings.exit	Sign out of this device?
+settings.safe	Signing out keeps your saved profile and history. Use the same wallet name to sign in again.
+credits.team	Development team
+credits.people	Renzo Josimar Felix Aponte\nChristian Maxim Ricardo Frisancho Mayorga\nGabriel Eduardo Romero Diez\nJuan Aquino Espinoza
+credits.tech	Built with Unity for Solana Blitz v11. Original models and art from Divine Eclipse.
+credits.voices	AI-generated English narration with Kokoro and the Heart voice, rendered locally.
+credits.licenses	Open licenses
+credits.fonts	Cinzel and Lato are distributed under the SIL Open Font License 1.1.
+credits.font1	Cinzel license
+credits.font2	Lato license
+credits.voice	Kokoro  ·  Apache 2.0
+credits.game	Divine Eclipse code  ·  MIT
+credits.ai	OpenAI Codex assisted with the interface, gameplay simulation, artwork, narration pipeline and testing.
+debug.title	Developer tools
+debug.mode	Backend
+debug.switch	Restart on {0}
+debug.noSwitch	A request, queue or match is open. Finish it before switching.
+debug.server	Development server address
+debug.mock	Mock
+debug.live	Live adapter
+debug.normal	Back to normal
+debug.demo	Guided demo
+debug.scenarios	Simulation controls
+debug.safe	Forced scenarios run in a separate test account. Return to the title to leave the sandbox.
+debug.session	Test session
+debug.start	Start scenario
+debug.return	End test session
+debug.restart	Return to mock
+debug.Normal	Normal play
+debug.Unreachable	Server unreachable
+debug.UpdateRequired	Update required
+debug.Maintenance	Maintenance
+debug.BadSignature	Invalid signature
+debug.ExpiredChallenge	Expired challenge
+debug.FaucetFailure	Faucet failure
+debug.NeedsSol	SOL required
+debug.QueueTimeout	Queue timeout
+debug.ChampionTaken	Champion taken
+debug.PaymentRejected	Payment declined
+debug.PaymentExpired	Payment expired
+debug.Disconnect	Disconnect
+debug.Reconnected	Reconnect
+debug.ResumeExpired	Window expired
+debug.Abandonment	Leave match
+debug.Cancelled	Verified cancellation
+debug.Duplicate	Replay ledger event
+debug.SettlementDelayed	Delayed settlement
+debug.SettlementFailed	Failed settlement
+debug.sessionNote	Demonstration only  ·  Separate test wallet
+debug.dismiss	End demo
