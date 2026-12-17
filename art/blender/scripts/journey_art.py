@@ -64,7 +64,10 @@ def sky():
 def champion(name,angle,action,frame):
     folder=dest if name in MVP else UA/'Resources/Journey/Champions'
     dst=folder/('Invocation_'+name+'.png')
-    if dst.exists() and '--redraw' not in sys.argv:return
+    if '--figures' in sys.argv:
+        ids=sys.argv[sys.argv.index('--figures')+1:]
+        if ids and name not in ids:return
+    elif dst.exists() and '--redraw' not in sys.argv:return
     sc=init()
     with bpy.data.libraries.load(str(SRC/(name+'.blend')),link=False) as (src,items):
         items.objects=[x for x in src.objects if x in ('Armature',f'DE_{name}_Regalia')]
@@ -76,6 +79,20 @@ def champion(name,angle,action,frame):
     sc.frame_set(frame)
     camera=studio(sc)
     aim(camera,angle,-5,2.46,1.31)
+    # A single height used to crop boots, crowns, the taiko ring and
+    # long staves. Fit the actual posed vertices, keeping the body centred.
+    body=bpy.data.objects[f'DE_{name}_Regalia']
+    mesh=body.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    xyz=np.empty(3*len(mesh.vertices),dtype='float32')
+    mesh.vertices.foreach_get('co',xyz)
+    axes=np.asarray(camera.rotation_euler.to_matrix())[:,:2]
+    projected=xyz.reshape((-1,3))@axes
+    high=projected.max(0);low=projected.min(0)
+    centre=(low+high)*.5
+    centre[0]*=.3
+    radius=np.max(np.maximum(high-centre,centre-low))
+    camera.data.ortho_scale=2.08*radius
+    camera.location=V(axes@centre)+6*(camera.rotation_euler.to_matrix()@Z)
     for o in sc.objects:
         if o.type=='LIGHT':
             if o.name.startswith('Rim'):o.data.energy*=2.5

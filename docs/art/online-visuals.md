@@ -21,3 +21,11 @@ The online draft uses the existing combat catalog, unlock checks and four KitRow
 The connecting, signing and confirming stages come from the optional JourneySurface.WalletStage delegate. Without an explicit operation the overlay uses the current flow message and never advances by elapsed time. The rotating halo and particles are decorative. The release owner wires the delegate to the transport.
 
 [Play Mode evidence](../../art/evidence/online/visuals/screens/) uses JourneyRecorder.Start with visuals-phone, visuals-tablet and visuals-desktop. The disposable local fixture inspected all sixteen champions, checked four localized abilities per champion, opened and declined the Back prompt, kept the assignment, injected all three operation names, removed them to verify fallback text, then checked that the declined-payment state removes the overlay. All three runs passed the text layout audit. These captures exercise presentation only. They establish no wallet, network or phone result.
+
+## Hand calibration
+
+Check Horus and Raijin in the installed Blender in background mode, using the shared skeleton. Sample both palms on all idle and run keys and inspect the skinned geometry before writing a source or an FBX. Then re-import the affected clips through Unity, review the motion and regenerate the key art and both films.
+
+Measured both hands at every authored key on the shipping Humanoid. Horus’s old run reached 0.9999 in the upward direction. Its revised run stayed at or above 0.8026 inward, with no more than 3.26° of wrist bend. Raijin’s run stayed at or above 0.9703 inward, with no more than 3.21° of bend. The four clips passed the existing Blender triangle-intersection check. Both avatars had 22 mapped bones.
+
+While calibrating, the constant axes of the new idle poses vanished in FBX. A Blender readback reproduced the straightened elbow. Requiring all bones on the champion rig to retain their constant channels restored the original angle. Readback and the Unity checks agreed. See [all original clips](../../art/evidence/online/visuals/hands/before/measured.csv) and [calibration](../../art/evidence/online/visuals/hands/calibration/measured.csv). A dot product of one means the palm points directly inward or directly up, respectively. A small vertical component reflects movement of the arm.
