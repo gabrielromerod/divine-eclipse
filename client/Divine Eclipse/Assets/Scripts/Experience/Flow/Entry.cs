@@ -126,7 +126,7 @@ namespace DivineEclipse.Experience
                 }
                 if(!InRoom&&!Match.Terminal){Flow.Show();return;}
                 if(Match.Terminal){ToResult();return;}
-                if(Match.Abandoned){Flow.Go(Page.Abandoned);return;}
+                if(Match.Abandoned){ExplainExit();return;}
                 if(Match.Playing||Match.Phase>=Phase.Ending){Flow.Go(Page.Loading);return;}
                 Flow.Go(Paid?Page.Payment:Match.Draft!=null?Page.Draft:Page.Queue);
             });

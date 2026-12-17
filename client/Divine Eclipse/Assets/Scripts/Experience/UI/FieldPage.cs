@@ -125,7 +125,7 @@ namespace DivineEclipse.Experience
             if(App.Match.Phase==Phase.SuddenDeath)LabelAt(box,T("ending.tie"),"small copy gold break");
             Btn(box,"go.resume",()=>CloseModal(),"primary");
             if(App.Match.Eliminated)Btn(box,"go.home",()=>App.Go(Page.Home));
-            else Btn(box,"hud.abandon",()=>Ask(T("hud.abandonQuestion"),T("hud.risk",Show(App.Match.Earnings),
+            else Btn(box,"hud.abandon",()=>Ask(T("hud.abandonQuestion"),T("hud.risk",Show(App.Match.Earnings+App.Match.Armor-App.ProtectedStake),
                 Show(Math.Min(App.Match.Armor,App.Mine?.stake??0))),T("hud.abandon"),()=>LeaveBattle?.Invoke()),"outline");
         }
         void Earnings()

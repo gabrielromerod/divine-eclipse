@@ -205,3 +205,14 @@
 .hud-plate { height: 52px; }
 .toast.field-toast { top: 25%; max-width: 42%; }
 .field-toast .toast-label { -unity-text-align: middle-center; padding: 8px 12px; }
+.sudden { position: absolute; top: 9%; width: 54%; align-self: center; }
+.verdict { width: 47%; max-width: 520px; flex-grow: 1; justify-content: center; padding-left: 20px; }
+.ending-title { font-size: 86px; color: var(--gold); margin: 12px 0; }
+.compact-screen .ending-title { font-size: 66px; }
+.result-panels > .card { margin: 0 6px; height: 100%; padding: 17px 20px; }
+.result-panels .metric { min-height: 33px; }
+.place-row { padding: 5px; border-bottom-color: var(--line); border-bottom-width: 1px; flex-shrink: 0; }
+.place-row .unity-label { margin-top: 0; margin-bottom: 0; padding: 0; }
+.result-icon { width: 54px; height: 54px; margin: 5px; border-radius: 6px; }
+.local-rank { background-color: rgba(112,60,74,.6); }
+.compact-screen .result-icon { width: 42px; height: 42px; }

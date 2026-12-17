@@ -96,12 +96,13 @@ namespace DivineEclipse.Experience
             if(!CanAct)return;
             int visit=Flow.Visit;
             string id=Match.Id;
+            gear=ProtectedStake;held=Match.World?.carrying??0;
             processing=true;
             try
             {
                 host.Input(default);
                 await host.Leave(id);
-                if(!disposed&&Flow.Visit==visit&&Match.Abandoned)Flow.Go(Page.Abandoned);
+                if(!disposed&&Flow.Visit==visit&&Match.Abandoned)ExplainExit();
             }
             catch(Exception e){if(!disposed&&Flow.Visit==visit)Alert?.Invoke(Code(e));}
             finally{processing=false;}

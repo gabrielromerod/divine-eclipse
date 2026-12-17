@@ -76,7 +76,7 @@ namespace DivineEclipse.Menu
                 if(!quitting&&!shuttingDown)
                 {
                     App.Controls.Input(default);
-                    App.Controls.Detach();
+                    App.Controls.Detach();App.FieldReady=false;
                 }
                 ClearBattle();
             }
@@ -111,7 +111,7 @@ namespace DivineEclipse.Menu
             }
             if(ticket!=revision||view!=ArenaView)yield break;
             view.lens.enabled=true;view.hud.Root.style.display=DisplayStyle.Flex;
-            attached=true;placing=false;
+            attached=true;placing=false;App.FieldReady=true;
             foreach(var prop in view.gameObject.scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Transform>(true)))
                 if(prop.name=="DE_Eclipse_StartingCache")prop.gameObject.SetActive(false);
             view.hud.Root.Q("pause").style.display=DisplayStyle.None;

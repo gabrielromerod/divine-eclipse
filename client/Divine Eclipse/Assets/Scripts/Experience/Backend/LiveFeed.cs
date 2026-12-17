@@ -21,6 +21,8 @@ namespace DivineEclipse.Experience
         }
         void ApplyRoom(MatchReply info)
         {
+            if(info?.players==null||!info.players.Any(p=>p.wallet==User.wallet))
+                throw new InvalidOperationException("BAD_RESPONSE");
             Current.Roster=info.players;Current.EndsAt=info.phaseEndsAt;
             Current.Transition(Enum.Parse<Phase>(info.state),true);
             if(Current.Playing&&info.players.Any(p=>p.wallet==User.wallet&&!p.alive))Current.Eliminated=true;
@@ -31,6 +33,7 @@ namespace DivineEclipse.Experience
             await Match(id);
             if(Current.Terminal){await Result(id);return;}
             if(Current.Phase==Phase.Funding)return;
+            Current.Snapshot=null;
             var channel=socket=new MatchSocket();
             try
             {

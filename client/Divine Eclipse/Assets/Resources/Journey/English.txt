@@ -612,7 +612,7 @@ hud.unpaused	The match keeps running while this panel is open.
 hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Aim with Q, E and R or drag a skill. On a controller use the left stick, X, the bumpers and Y.
 hud.abandon	Abandon match
 hud.abandonQuestion	Leave your champion behind?
-hud.risk	You forfeit {0} in match earnings and drop carried loot. Other eligible players share the forfeiture. Up to {1} of intact armor can return. Your ticket stays spent.
+hud.risk	Eligible players share {0} in earnings and excess armor. Carried loot drops. Up to {1} of intact armor can return. Your ticket stays spent.
 hud.purse	Match ledger
 hud.unsettled	Provisional earnings
 hud.gear	Current armor value
@@ -699,3 +699,61 @@ hud.posted	{0}   ·   {1}
 hud.rivalRelic	A rival captured the center relic.
 hud.unlock	Lv {0}
 hud.restored	Reconnected. The match continued while you were away.
+rejoin.kicker	CONNECTION INTERRUPTED
+rejoin.try	Reconnect now
+rejoin.home	Check from Home
+rejoin.wait	Recovering the match   ·   {0}
+rejoin.left	Resume window   ·   {0}
+rejoin.risk	Guided scenario. Missing the window forfeits earnings and drops carried loot. Intact armor can return up to your stake.
+rejoin.safe	The arena keeps moving. Try to reconnect before the window ends. Losing a connection alone does not count as leaving this prototype.
+rejoin.expired	The recovery window ended. Check again or return Home. Only an explicit exit counts as abandonment here.
+fallen.kicker	COMBAT ELIMINATION
+fallen.pending	Placement pending
+fallen.safe	You keep your {0} in provisional earnings. Final prizes and armor are calculated at settlement.
+fallen.spectate	Watch the survivors or leave spectator view. Either choice preserves your earnings.
+fallen.exit	Leave spectator view
+abandon.kicker	FORFEITURE
+abandon.timeout	The guided reconnect window expired.
+abandon.exit	Your champion left the match.
+abandon.rules	Eligible players share your earnings and any armor above your original stake. You lose the ticket. Intact armor can return up to your stake.
+abandon.wait	The return is part of one final settlement. Check Home or match history after the battle.
+ending.rank	Place {0} of {1}
+ending.ascend	DIVINE ASCENSION
+ending.return	THE ECLIPSE PASSES
+ending.crown	{0} holds the sanctuary. Your pantheon takes the field.
+ending.loss	{0} returns to the realm. What you secured in battle still counts.
+ending.paid	{0} provisional payout
+ending.places	View results
+ending.order	STANDINGS   /   PRIZES
+ending.account	YOUR PROVISIONAL TOTAL
+ending.number	#{0}
+ending.noPlace	Unplaced
+ending.self	You
+ending.continue	Return to battle
+ending.provisional	The match ledger stays provisional here. Check settlement for the final wallet credit.
+ending.prize	Placement prize
+ending.gear	Armor returned
+ending.other	Other credits
+ending.credit	Payout
+ending.debit	Ticket and stake
+ending.net	Wallet change
+ending.none	Standings are unavailable for this match.
+ending.settle	Check settlement
+cancel.kicker	ENTRY REVERSED
+cancel.wait	We’re waiting for a cancellation receipt.
+cancel.failure	The simulated server reported a verified failure. Cancellation rules apply. There is no abandonment penalty.
+cancel.expired	Funding expired before all entries were confirmed.
+cancel.early	The entry was cancelled before payment.
+cancel.host	The host cancelled this match. Only confirmed refund entries appear below.
+cancel.paid	The prototype returns the ticket and stake together on cancellation.
+cancel.free	No charge was collected from your wallet.
+settle.kicker	ONE MATCH   /   ONE SETTLEMENT
+settle.pending	Checking the payout and wallet credit…
+settle.delayed	Still pending
+settle.failed	Couldn’t verify the receipt
+settle.retry	Check again without paying again. Your result stays in history.
+settle.complete	Settlement confirmed
+settle.amount	{0} returned to your test balance.
+settle.bank	This build records a simulated wallet transfer. No real funds moved. An explorer link will be available when a chain receipt exists.
+settle.link	Transaction link unavailable
+settle.empty	No settlement receipt is available yet.

@@ -138,7 +138,11 @@ namespace DivineEclipse.Experience
             if(Current.Terminal||Current.Eliminated||Current.Abandoned)return;
             if(Current.Phase!=Phase.Funding&&!Current.Playing)throw new InvalidOperationException("WRONG_STATE");
             await Gate(Calls.Leave(id));
-            if(r.state!="Funding")Current.Abandoned=true;
+            if(r.state!="Funding")
+            {
+                Current.Abandoned=true;
+                await Ledger(id,Current.Sequence);
+            }
             await Match(id);
         }
         public async Task<MatchReply> Match(string id)

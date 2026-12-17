@@ -146,6 +146,7 @@ namespace DivineEclipse.Experience
         {
             if((page==Page.Stake||page==Page.Queue||page==Page.Draft||page==Page.Payment)&&NeedsTutorial)
                 throw new InvalidOperationException("TUTORIAL_REQUIRED");
+            if(page==Page.Settlement){_=Settle();return;}
             if(page==Page.Wallet){_=OpenWallet();return;}
             if(page==Page.Stake){OpenStake();return;}
             Flow.Go(page);
@@ -156,6 +157,7 @@ namespace DivineEclipse.Experience
             host.Step(seconds);
             FundingTick(seconds);
             Monitor();
+            EndTick(seconds);
         }
     }
 }

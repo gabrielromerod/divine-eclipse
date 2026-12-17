@@ -57,6 +57,7 @@ namespace DivineEclipse.Experience
             var amounts=((JObject)obj["payouts"]).Properties().ToDictionary(p=>p.Name,p=>(long)p.Value);
             var r=View(id).Receipt(standings,amounts,(string)obj["state"],0);
             var me=roster.FirstOrDefault(w=>w.wallet==User.wallet);
+            r.heroes=standings.Select(w=>roster.FirstOrDefault(x=>x.wallet==w)?.champion).ToArray();
             r.pantheon=me?.pantheon;r.champion=me?.champion;
             r.winnerPantheon=roster.FirstOrDefault(w=>w.wallet==standings.FirstOrDefault())?.pantheon;
             if(Current.Id==id)

@@ -29,7 +29,7 @@ namespace DivineEclipse.Experience
     [Serializable] public sealed class Receipt
     {
         public string id,state,champion,pantheon,winnerPantheon,reason,transaction;
-        public string[] standings=Array.Empty<string>();
+        public string[] standings=Array.Empty<string>(),heroes=Array.Empty<string>();
         public long[] prizes=Array.Empty<long>(),payouts=Array.Empty<long>();
         public int place;
         public long time,price,stake,payout,returned,share,prize,refund,forfeit,other;
