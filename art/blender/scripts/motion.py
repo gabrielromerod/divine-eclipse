@@ -383,14 +383,16 @@ def pose(g,name,t):
     from gestures import finish
     finish(g,name,t,offset,D)
     return offset,D,errors
-def animate(rig,g):
+def animate(rig,g,replace=None):
     sc=bpy.context.scene
     ad=rig.animation_data_create()
     rest={b.name:b.matrix_local.to_quaternion() for b in rig.data.bones}
     clips={};report={}
     for name,count in CLIPS.items():
         label=f'DE_{g}_Anim_{name}'
-        act=bpy.data.actions.new(label);act.use_fake_user=True
+        if replace and name not in replace:continue
+        act=bpy.data.actions[label] if replace else bpy.data.actions.new(label)
+        act.use_fake_user=True
         ad.action=act
         prior={};metrics=[];keypoints=[];turns=[];last=None
         contact=[];positions=[];rebound=[];oldFrame=None
@@ -431,13 +433,15 @@ def animate(rig,g):
                 if not parent:
                     bone.location=rest[key].inverted()@offset
                     bone.keyframe_insert('location',frame=i+1,group=key)
-            bpy.context.view_layer.update()
+            if replace:sc.frame_set(i+1)
+            else:bpy.context.view_layer.update()
             keypoints.append({k:tuple(rig.pose.bones[k].head) for k in BONES})
         clips[name]=act
         ad.action=None
-        tr=ad.nla_tracks.new();tr.name=label
-        strip=tr.strips.new(label,1,act);strip.name=label
-        tr.mute=True
+        if not replace:
+            tr=ad.nla_tracks.new();tr.name=label
+            strip=tr.strips.new(label,1,act);strip.name=label
+            tr.mute=True
         delta=lambda a,b:(V(a)-V(b)).length
         loop=max(delta(keypoints[0][k],keypoints[-1][k]) for k in BONES)
         slide=0.
