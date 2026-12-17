@@ -9,6 +9,7 @@ import {resolve,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {setTimeout as delay} from 'node:timers/promises';
 import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
 
 const lab=resolve('tools/MatchLab/bin/Debug/net10.0/Divine.MatchLab.dll');
 const dir=mkdtempSync(join(tmpdir(),'divine-local-'));
@@ -92,7 +93,22 @@ async function finish({id,level,clients,money,i}){
     assert.equal((await c.api('/me')).balance,me.balance);
     await c.close();
   }
-  const report={mode:'simulated',anchor:'local',id,level,clients:clients.map(c=>c.report()),pot,ledger,
+  const db=new DatabaseSync(join(dir,'lab.db'),{readOnly:true});
+  const proof=await p.api(p.url+'/proof');
+  assert.equal(proof.status,'local');assert.ok(!proof.anchored&&!proof.ledgerUrl);
+  const {snapshot}=db.prepare('select snapshot from room_snapshots where id=?').get(id);
+  const saved=JSON.parse(snapshot);
+  const entryValues=saved.Roster.map((w,i)=>{
+    const stake=saved.Pieces[i].reduce((a,b)=>a+b,0);
+    const row=ledger.find(e=>e.eventId===id+':join:'+w);
+    assert.equal(row.entries.reduce((a,e)=>a+e.amount,0),2000000+stake);
+    return {wallet:w,stake};
+  });
+  const totals=db.prepare("select count(*) n,sum(payout) paid from match_players where match_id=?").get(id);
+  assert.equal(totals.n,4);assert.equal(totals.paid+result.platformReserve,pot);
+  assert.equal(db.prepare('select count(*) n from ledger_witness where match_id=?').get(id).n,ledger.length);
+  db.close();
+  const report={mode:'simulated',anchor:'local',id,level,clients:clients.map(c=>c.report()),pot,entryValues,ledger,
     allAccounts:[...balances],result};
   writeFileSync(join(out,id+'.json'),JSON.stringify(report,null,2)+'\n');
   console.log(id,'settled',ledger.length,'events, zero residue, errors',clients.flatMap(c=>c.errors));

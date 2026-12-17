@@ -43,6 +43,14 @@ namespace Divine.Persistence
             if(snapshot.Payouts!=null && saved.Values.Any(b=>b!=0))throw new InvalidDataException("POT_OPEN");
             for(int i=0;i<4;i++)if(snapshot.Paid.Contains(snapshot.Roster[i]))
                 paid[i]=Usdc.Ticket+snapshot.Pieces[i].Sum();
+            for(int i=0;i<4;i++)
+            {
+                var p=snapshot.Roster[i];
+                var original=events.SingleOrDefault(e=>e.EventId==record.Match+":join:"+p);
+                var late=events.SingleOrDefault(e=>e.EventId==record.Match+":refund:"+p);
+                if((original??late)?.Entries.Where(e=>e.From==Accounts.External).Sum(e=>e.Amount) is long receipt
+                    ? receipt!=paid[i] : paid[i]!=0)throw new InvalidDataException("ENTRY_PRICE_"+i);
+            }
             if(snapshot.State==MatchState.Cancelled) {due=paid.ToArray();reserve=0;}
             if(snapshot.Payouts!=null && (snapshot.Reserve!=reserve||due.Sum()+reserve!=paid.Sum()||
                 snapshot.Roster.Where((p,i)=>snapshot.Payouts.GetValueOrDefault(p)!=due[i]).Any()))
