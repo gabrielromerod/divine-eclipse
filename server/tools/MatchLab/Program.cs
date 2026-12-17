@@ -7,14 +7,15 @@ using Divine.Fakes;
 using Divine.MatchLab;
 
 // Disposable process, compiled separately. No .env discovery, operator routes or environment-based service overrides.
-if (args.Length != 3 || args[0] != "local" || !int.TryParse(args[1],out int port) || port < 1024 || port > 65535 ||
+var lab=FundedLab.Parse(args);
+if (!int.TryParse(args[1],out int port) || port < 1024 || port > 65535 ||
     !Path.IsPathRooted(args[2])) throw new ArgumentException("Expected local <port> <absolute database path>.");
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName="MatchLab", Args=[] });
 builder.Configuration.Sources.Clear();
 builder.Configuration.AddInMemoryCollection(new Dictionary<string,string?>
 {
     ["Database"]=new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder { DataSource=args[2] }.ToString(),
-    ["Ledger"]="local", ["Wallet"]="simulated", ["BotFillSeconds"]="6", ["ZeroBotStakes"]="true",
+    ["Ledger"]=lab==null?"local":"magicblock", ["Wallet"]=lab==null?"simulated":"solana", ["BotFillSeconds"]=lab==null?"6":"0", ["ZeroBotStakes"]="true",
     ["SeedDemo"]="false", ["Clock"]="manual", ["OperatorFixtures"]="false"
 });
 builder.WebHost.UseUrls("http://127.0.0.1:"+port);
@@ -25,8 +26,13 @@ foreach (var s in builder.Services.Where(s => s.ServiceType == typeof(IHostedSer
     builder.Services.Remove(s);
 builder.Services.AddSingleton<IClock>(new ManualClock(DateTimeOffset.UtcNow.ToUnixTimeSeconds()));
 builder.Services.AddHostedService<FastClock>();
+if(lab!=null){
+    builder.Services.AddSingleton(lab);
+    builder.Services.AddHostedService<LabEvidence>();
+}
 var app = builder.Build();
 app.UseMiddleware<ErrorMiddleware>();
+if(lab?.Bots!=true){
 app.MapAuth();
 app.MapPublic();
 app.MapPlayer();
@@ -39,4 +45,5 @@ app.MapPayments();
 app.MapProofs();
 app.MapPlay();
 app.MapRealtime();
+}
 await app.RunAsync();

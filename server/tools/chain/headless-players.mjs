@@ -1,0 +1,80 @@
+// Four independent clients. They sign only this lab's quote. The serialized worker is the only broadcaster.
+import assert from 'node:assert/strict';
+import {Keypair} from '@solana/web3.js';
+import {createPrivateKey,sign} from 'node:crypto';
+import {readFileSync,lstatSync} from 'node:fs';
+import bs58 from 'bs58';
+import {Player,until} from '../online/network.mjs';
+import {decide} from '../online/headless.mjs';
+import {program,treasury,mint,addresses} from './layout.mjs';
+import {verify} from './transactions.mjs';
+
+export function headlessIdentities(){
+  return Array.from({length:4},(_,i)=>{
+    const path=new URL('../../secrets/headless'+(i+1)+'.key.json',import.meta.url);
+    const info=lstatSync(path);
+    if(!lstatSync(new URL('../../secrets/',import.meta.url)).isDirectory()||!info.isFile()||(info.mode&0o077)!==0)throw Error('SIGNER_PERMISSIONS');
+    return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(path,'utf8'))));
+  });
+}
+function signChallenge(key,challenge){
+  const prefix=Buffer.from('302e020100300506032b657004220420','hex');
+  const privateKey=createPrivateKey({key:Buffer.concat([prefix,key.secretKey.slice(0,32)]),format:'der',type:'pkcs8'});
+  return bs58.encode(sign(null,Buffer.from(challenge,'utf8'),privateKey));
+}
+async function ticket(player,key,room){
+  const intent=await until(async()=>{
+    const q=await player.api(player.url+'/payment-intent',{});
+    assert.equal(q.amount,2_000_000);assert.equal(q.stake,0);
+    if(['failed','expired'].includes(q.chain.state))throw Error('NONRETRYABLE_QUOTE');
+    return q.chain.state==='offered'?q.chain:null;
+  },'No payment quote',46);
+  const q={op:'deposit',id:intent.matchKey,mode:'solana',players:room.players.map(p=>p.wallet),
+    amount:2_000_000,seat:player.me,until:intent.until};
+  assert.equal(intent.cluster,'devnet');
+  assert.equal(intent.treasury,treasury.toString());
+  assert.equal(intent.program,program.toString());
+  assert.equal(intent.mint,mint.toString());
+  assert.equal(intent.seat,player.me);assert.equal(intent.room,addresses(q).room.toString());
+  assert.ok(intent.until>=Date.now()/1000 && intent.until<Date.now()/1000+62);
+  const tx=verify(q,intent.wire,true);
+  assert.equal(tx.feePayer.toString(),key.publicKey.toString());
+  tx.partialSign(key);
+  const signedTransaction=tx.serialize().toString('base64');
+  verify(q,signedTransaction);
+  const receipt=await player.api(player.url+'/payment-confirm',{signedTransaction});
+  assert.equal(receipt.signature,bs58.encode(tx.signature));
+  return receipt.signature;
+}
+
+export async function players(base,level,keys) {
+  const cfg=await (await fetch(base+'/config',{redirect:'error'})).json();
+  assert.equal(cfg.cluster,'devnet');assert.equal(cfg.ledger,'magicblock');
+  assert.equal(cfg.treasury,treasury.toString());assert.equal(cfg.program,program.toString());
+  const users=keys.map(k=>new Player(base,k.publicKey.toString(),'solana',level));
+  try{
+    for(const [i,p] of users.entries())await p.login(c=>signChallenge(keys[i],c));
+    for(const p of users)await p.queue(0);
+    const rooms=await Promise.all(users.map(p=>p.room()));
+    assert.ok(rooms.every(r=>r.id===rooms[0].id&&r.players.every(w=>!w.bot)));
+    const tickets=await Promise.all(users.map(async(p,i)=>{
+      const list=await p.api(p.url+'/champions');
+      const wanted=list.champions.filter(c=>c.pantheonMine)[i];
+      await p.api(p.url+'/pick',{champion:wanted.champion});
+      await p.api(p.url+'/loadout',{pieces:[0,0,0]});
+      return ticket(p,keys[i],rooms[i]);
+    }));
+    assert.equal(new Set(tickets).size,4);
+    const p=users[0];
+    await until(async()=> (await p.api(p.url)).state==='Preparation','Payment timeout',64);
+    for(const user of users)await user.resume(decide);
+    await until(()=>p.steps>900,'No 30 Hz combat',70);
+    await p.close();await new Promise(resolve=>setTimeout(resolve,2000));await p.resume(decide);
+    await until(()=>users.every(c=>!!c.result),'No settlement',1350);
+    const ledger=await p.api(p.url+'/ledger');
+    await until(()=>users.every(u=>u.events.size===ledger.length),'Incomplete ledger replay');
+    for(const u of users)for(const e of ledger)assert.equal(u.events.get(e.seq),e.eventId);
+    assert.equal(p.joins,2);
+    return {tickets,clients:users.map(u=>u.report())};
+  }finally{for(const p of users)await p.close();}
+}
