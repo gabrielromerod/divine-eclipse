@@ -38,6 +38,7 @@ namespace DivineEclipse.Art
                 AssetDatabase.CreateAsset(config,LightingFile);
             }
             config.bakedGI=true;
+            config.mixedBakeMode=MixedLightingMode.Shadowmask;
             config.directionalityMode=LightmapsMode.NonDirectional;
             config.lightmapper=LightingSettings.Lightmapper.ProgressiveGPU;
             config.lightmapResolution=5;
@@ -138,9 +139,17 @@ namespace DivineEclipse.Art
             sun.color=Color.white;
             sun.intensity=1.45f;
             sun.transform.rotation=Quaternion.Euler(33,26,0);
-            sun.shadows=LightShadows.Hard;
-            sun.shadowStrength=.73f;
-            sun.lightmapBakeType=LightmapBakeType.Realtime;
+            sun.shadows=LightShadows.Soft;
+            var options=sun.GetUniversalAdditionalLightData();
+            options.usePipelineSettings=false;
+            sun.shadowBias=.19f;
+            sun.shadowNormalBias=.32f;
+            sun.shadowNearPlane=.15f;
+            // Keep the drum ring and spear visible at a 9.2–11.7 m ortho
+            // size. The budget pipelines already use hard shadows.
+            options.softShadowQuality=SoftShadowQuality.Low;
+            sun.shadowStrength=.95f;
+            sun.lightmapBakeType=LightmapBakeType.Mixed;
             Record("Arena · Corona skybox","Assigned",SkyFile);
         }
 
@@ -288,6 +297,14 @@ namespace DivineEclipse.Art
             Corona();
             BakeSettings();
             var mapped=PaintSurfaces(s);
+            foreach(var r in InScene<MeshRenderer>(s))
+            {
+                if(!GameObjectUtility.AllStaticEditorFlagsSet(r.gameObject,StaticEditorFlags.ContributeGI))continue;
+                Require(r.GetComponent<MeshFilter>().sharedMesh.HasVertexAttribute(VertexAttribute.TexCoord1),
+                    "Missing lightmap UVs "+r.name);
+                r.shadowCastingMode=ShadowCastingMode.On;
+                if(PrefabUtility.IsPartOfPrefabInstance(r))PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+            }
             Lamps(root);
             int probes=ProbeGrid(root);
             Require(probes>400 && mapped>200,"lightmap receivers and probe positions");
@@ -315,6 +332,16 @@ namespace DivineEclipse.Art
             var data=AssetDatabase.GetAssetPath(Lightmapping.lightingDataAsset);
             var n=LightmapSettings.lightmaps.Length;
             Require(n>0 && File.Exists(data),"saved lighting data");
+            Require(LightmapSettings.lightmaps.Any(m=>m.shadowMask),"no baked sun mask");
+            // The baked mask already contains each static shadow. Keep dynamic
+            // geometry in the real-time caster pass, including animated trees.
+            foreach(var r in InScene<MeshRenderer>(s))
+            {
+                if(!GameObjectUtility.AllStaticEditorFlagsSet(r.gameObject,StaticEditorFlags.ContributeGI))continue;
+                r.shadowCastingMode=ShadowCastingMode.Off;
+                if(PrefabUtility.IsPartOfPrefabInstance(r))PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+            }
+            EditorSceneManager.MarkSceneDirty(s);
             AssetDatabase.SaveAssets();
             Require(EditorSceneManager.SaveScene(s),"save after lighting");
             Record("Arena · Lighting","Baked",data);

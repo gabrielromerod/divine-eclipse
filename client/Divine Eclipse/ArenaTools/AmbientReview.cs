@@ -19,7 +19,7 @@ public static class AmbientReview
         var world=Object.FindAnyObjectByType<ArenaWorld>();
         var frame=new GameObject("Ambient frame",typeof(Camera));
         var subject=new GameObject("Sample",typeof(MeshFilter),typeof(MeshRenderer));
-        var rows=new List<string>{"region,mode,instances,sample,canvasWidth,canvasHeight,pixelsChanged,pass"};
+        var rows=new List<string>{"region,mode,instances,sample,canvasWidth,canvasHeight,pixelsChanged,casts,motionMin,motionMax,pass"};
         var failures=0;
         try
         {
@@ -49,7 +49,25 @@ public static class AmbientReview
                     var q=Quaternion.Euler(37,-35,0);
                     float margin=name=="Flight"?5.7f:name=="Cloud"?2f:name=="Koi"?1.1f:.4f;
                     camera.orthographicSize=part.bounds.extents.magnitude+margin;
-                    frame.transform.SetPositionAndRotation(part.bounds.center+q*Vector3.back*185,q);
+                    var center=part.bounds.center;
+                    bool flex=name=="Grass" || name=="Wings" || name=="Orbit" || name=="Blossom";
+                    byte lo=0,hi=0;
+                    if(flex || name=="Cinder")
+                    {
+                        center=part.transform.TransformPoint(mesh.sharedMesh.vertices[0]);
+                        camera.orthographicSize=name=="Grass"?3.4f:2.5f;
+                    }
+                    if(flex)
+                    {
+                        var colors=mesh.sharedMesh.colors32;
+                        lo=colors.Min(c=>name=="Grass"?c.a:c.r);
+                        hi=colors.Max(c=>name=="Grass"?c.a:c.r);
+                    }
+                    if(name=="Flight")camera.orthographicSize=5.5f;
+                    bool solid=name!="Water" && name!="Smoke" && name!="Cloud" && name!="Cinder";
+                    bool casts=group.All(r=>r.shadowCastingMode!=UnityEngine.Rendering.ShadowCastingMode.Off);
+                    bool visible=name!="Flight" || group.All(r=>r.localBounds.extents.x>=5.6f);
+                    frame.transform.SetPositionAndRotation(center+q*Vector3.back*185,q);
                     var sheet=new Texture2D(w*2,h,TextureFormat.RGB24,false);
                     try
                     {
@@ -64,8 +82,17 @@ public static class AmbientReview
                         int changed=0;
                         for(int j=0;j<a.Length;j++)
                             if(Math.Abs(a[j].r-b[j].r)+Math.Abs(a[j].g-b[j].g)+Math.Abs(a[j].b-b[j].b)>12)changed++;
-                        if(changed==0)failures++;
-                        rows.Add($"{region},{name},{group.Count()},{part.name},{w},{h},{changed},{changed>0}");
+                        // Grass uses absolute blade height. Short sedge never
+                        // reaches the 0.809 m full-travel height of the reeds.
+                        bool anchors=!flex || group.All(r=>
+                        {
+                            var weights=r.GetComponent<MeshFilter>().sharedMesh.colors32;
+                            return name=="Grass"?weights.Any(c=>c.a==0) && weights.Any(c=>c.a>0):
+                                weights.Any(c=>c.r==0) && weights.Any(c=>c.r==255);
+                        });
+                        bool pass=changed>0 && visible && (!solid || casts) && anchors;
+                        if(!pass)failures++;
+                        rows.Add($"{region},{name},{group.Count()},{part.name},{w},{h},{changed},{casts},{lo},{hi},{pass}");
                         sheet.SetPixels32(0,0,w,h,a);sheet.SetPixels32(w,0,w,h,b);sheet.Apply();
                         var path=ArtPipeline.Output($"art/renders/Practice/Ambient/{region}{name}.png");
                         File.WriteAllBytes(path,sheet.EncodeToPNG());
@@ -74,7 +101,7 @@ public static class AmbientReview
                 }
             }
             File.WriteAllLines(ArtPipeline.Output(ArtPipeline.ProofFolder+"Ambient.csv"),rows);
-            return $"{rows.Count-1} material groups, {failures} stationary";
+            return $"{rows.Count-1} material groups, {failures} failed motion, shadow or culling checks";
         }
         finally
         {

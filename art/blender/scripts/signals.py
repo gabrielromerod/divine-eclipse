@@ -100,7 +100,7 @@ def generate(g):
             shape=SHAPES[key][i]
             distance={'Support':7,'Mage':8,'Tank':2.5,'Assassin':2.5}[role] if i==0 else {'Line':12,'Area':3,'Ultimate':5,'Guard':1.05}[shape]
             spec[key,slot]=dict(god=key,realm=realm,role=role,slot=slot,ability=NAMES[key,slot],shape=shape,
-                meters=distance,warning=([.19,.38,.45,.64][i]),accent=PALS[realm][2],light=PALS[realm][3],
+                meters=distance,warning=([.19,.38,.45,.64][i]),accent=PALS[realm][2],light='FFE18E' if key=='Inti' else PALS[realm][3],
                 preview='Shape and timing are provisional. '+('Decorative aura only.' if shape=='Guard' else 'Size uses the class or type table.'))
             d,e=glyph(key,slot,field(128))
             mask(UNITY/'VFX'/realm/key/f'DE_{key}_{slot}_Seal.png',np.maximum(narrow(d,.055),narrow(e,.046)*.75))

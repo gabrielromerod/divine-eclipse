@@ -29,6 +29,7 @@ def atlas(g,realm,p,extra=None):
         if k in ('skin','ivory','hair','lips'):lightness=.86+.16*y+.028*np.sin(8*pi*x)
         tint=lightness[:,:,None]*base
         if k in ('trim','trim2'):
+            if g=='Inti':light='FFE18E'
             u=(x*8)%1; v=(y-.5)*2; f=np.abs(v)
             if realm=='Greek':
                 line=(np.abs(v-.4*np.sign(u-.5))<.115)|((abs(u-.5)<.058)&(f<.46))|((abs(u-.5)>.444)&(f<.5))
@@ -36,6 +37,14 @@ def atlas(g,realm,p,extra=None):
                 line=((abs(u-.5)<.14+.17*y)&(f<.63))|(np.abs(np.hypot((u-.5)*1.5,v)-.61)<.068)
             elif realm=='Japanese':
                 line=(np.abs(np.sqrt(((u-.5)*1.45)**2+(v+.44)**2)-.66)<.104)|(np.abs(np.sqrt(((u-.5)*1.45)**2+(v+.44)**2)-.36)<.074)
+            elif realm=='Inca':
+                # Alternate cropped diamonds and divided squares as woven cells.
+                u=(x*4)%1
+                odd=np.floor(x*4)%2==1
+                horizontal=np.abs(u-.5)*2
+                line=np.where(odd,abs(horizontal+f-.61)<.12,
+                    (abs(np.maximum(horizontal,f)-.51)<.11)|((horizontal<.09)&(f<.45)))
+                line|=(horizontal>.86)|((horizontal+f)<.21)
             else:
                 d=np.floor(np.abs(u-.5)*6)
                 line=(abs(f-.19*(3-d))<.12)|(f+abs(u-.5)*1.8<.25)
@@ -193,13 +202,13 @@ def init():
     sc.render.fps=30
     sc.unit_settings.system='METRIC'
     return sc
-def fbx(objects,p,animate=False):
+def fbx(objects,p,animate=False,rigged=False):
     bpy.ops.object.select_all(action='DESELECT')
     for obj in objects:obj.select_set(True)
     bpy.context.view_layer.objects.active=objects[0]
     temp=path(TMP/p.name)
     bpy.ops.export_scene.fbx(filepath=str(temp),use_selection=True,object_types={'MESH','ARMATURE'},
-        axis_forward='-Z',axis_up='Y',bake_space_transform=not animate,apply_unit_scale=True,apply_scale_options='FBX_SCALE_UNITS',
+        axis_forward='-Z',axis_up='Y',bake_space_transform=not (animate or rigged),apply_unit_scale=True,apply_scale_options='FBX_SCALE_UNITS',
         add_leaf_bones=False,mesh_smooth_type='OFF',use_triangles=True,path_mode='STRIP',
         bake_anim=animate,bake_anim_use_all_actions=False,bake_anim_use_nla_strips=animate,
         bake_anim_use_all_bones=False,bake_anim_simplify_factor=.12,bake_anim_force_startend_keying=True)

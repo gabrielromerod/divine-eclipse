@@ -26,6 +26,7 @@ namespace DivineEclipse.Art
             hud.catalog=AssetDatabase.LoadAssetAtPath<PracticeCatalog>(CatalogPath)??PrepareCatalog();
             var view=Get<PracticeView>();
             view.hud=hud;view.world=world;
+            view.floorTiles=ContactTiles(world);
             view.templeRoof=InScene<MeshRenderer>(scene).SingleOrDefault(r=>r.name=="DE_Greek_Acropolis");
             view.lens=InScene<Camera>(scene).Single(c=>c.CompareTag("MainCamera"));
             var events=InScene<EnvironmentalEventVisual>(scene);

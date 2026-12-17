@@ -42,6 +42,21 @@ namespace DivineEclipse.Art
             public List<View> views=new List<View>();
         }
 
+        // Select a named rendering profile for repeatable batch measurements.
+        // Old snapshots have only Mobile (also WebGL) and PC.
+        public static string Profile => Environment.GetEnvironmentVariable("DE_PROFILE") ?? "Mobile";
+        public static string PipelineName => Profile+"_RPAsset";
+        public static void SelectProfile()
+        {
+            int index=Array.IndexOf(QualitySettings.names,Profile);
+            if(index>=0) QualitySettings.SetQualityLevel(index,true);
+            if(GraphicsSettings.currentRenderPipeline.name!=PipelineName)
+            {
+                var asset=AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>("Assets/Settings/"+PipelineName+".asset");
+                ArtPipeline.Require(asset!=null,"Missing profile "+PipelineName);
+                QualitySettings.renderPipeline=asset;
+            }
+        }
         const string Evidence="art/evidence/Practice/EditorFrames.json";
         bool practice;
         static string state="Idle";
@@ -94,7 +109,7 @@ namespace DivineEclipse.Art
         void Begin()
         {
             previousTier=QualitySettings.GetQualityLevel();
-            QualitySettings.SetQualityLevel(Array.IndexOf(QualitySettings.names,"Mobile"),true);
+            SelectProfile();
             scene=EditorSceneManager.OpenScene(ArtPipeline.ArenaPath);
             practice=scene.GetRootGameObjects().Any(root=>root.name=="DE_Eclipse_Practice");
             cam=Camera.main;
@@ -114,7 +129,7 @@ namespace DivineEclipse.Art
                 "Start the graphics-enabled batch Editor with -force-gfx-mt for local Frame Debugger access");
             report.configuredRenderScale=((UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset)
                 GraphicsSettings.currentRenderPipeline).renderScale;
-            ArtPipeline.Require(report.quality=="Mobile" && report.pipeline=="Mobile_RPAsset","Mobile profile");
+            ArtPipeline.Require(report.pipeline==PipelineName,"Expected "+PipelineName);
             foreach(var key in counters)
             {
                 var rec=ProfilerRecorder.StartNew(ProfilerCategory.Render,key,64);

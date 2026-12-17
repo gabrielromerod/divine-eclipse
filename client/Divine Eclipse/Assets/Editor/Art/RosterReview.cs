@@ -39,6 +39,11 @@ namespace DivineEclipse.Art
                     .Select(n=>new Keyframe(n/30f,100*Ramp(.49f*f,.789f*f,n)*(1-Ramp(f-1,f+.364f,n)))).ToArray();
                 var binding=EditorCurveBinding.FloatCurve("DE_Neith_Regalia",typeof(SkinnedMeshRenderer),"blendShape.Draw");
                 AnimationUtility.SetEditorCurve(clip,binding,new AnimationCurve(keys));
+                var nock=Enumerable.Range(0,keys.Length)
+                    .Select(n=>new Keyframe(n/30f,100*Ramp(.176f*f,.393f*f,n)*(1-Ramp(f-1,f,n)))).ToArray();
+                AnimationUtility.SetEditorCurve(clip,
+                    EditorCurveBinding.FloatCurve("DE_Neith_Regalia",typeof(SkinnedMeshRenderer),"blendShape.Nock"),
+                    new AnimationCurve(nock));
             }
             AnimationUtility.SetAnimationEvents(clip, new [] { new AnimationEvent {
                 time=entry.release[i]/30f,
@@ -64,6 +69,7 @@ namespace DivineEclipse.Art
         {
             public string champion;
             public bool playMode;
+            public int consoleErrors;
             public List<CastResult> items = new List<CastResult>();
         }
 
@@ -80,6 +86,15 @@ namespace DivineEclipse.Art
             {
                 var obj=Object.Instantiate(Load<GameObject>(Prefab(god)));
                 var graph=PlayableGraph.Create("Release check "+god);
+                var report=new ReleaseReport {champion=god,playMode=Application.isPlaying};
+                string firstError=null;
+                void Observe(string message,string stack,LogType kind)
+                {
+                    if(kind!=LogType.Error && kind!=LogType.Exception && kind!=LogType.Assert)return;
+                    report.consoleErrors++;
+                    firstError ??= message;
+                }
+                Application.logMessageReceived+=Observe;
                 try
                 {
                     var actor=obj.GetComponent<ChampionReleaseVisual>();
@@ -89,7 +104,6 @@ namespace DivineEclipse.Art
                     var ctl=animator.runtimeAnimatorController;
                     var entry=Entry(god);
                     var fx=Abilities(god).OrderBy(e=>e.Index).ToArray();
-                    var report=new ReleaseReport {champion=god,playMode=Application.isPlaying};
                     Require(actor && entry.release.Length==4, god+" bindings");
                     var output=AnimationPlayableOutput.Create(graph,"Body",animator);
                     var player=AnimatorControllerPlayable.Create(graph,ctl);
@@ -121,6 +135,7 @@ namespace DivineEclipse.Art
                         report.items.Add(new CastResult{move=Casts[i],effect=fx[i].ID,releaseFrame=frame,
                             time=evt.time,systems=systems.Length,fired=actor.ReleaseCount-before});
                     }
+                    Require(report.consoleErrors==0,god+" preview callback failed: "+firstError);
                     string path=$"art/evidence/{god}-releases.json";
                     File.WriteAllText(Output(path),JsonUtility.ToJson(report,true)+"\n");
                     Record(god+" · Release events","Fired all four",path);
@@ -128,6 +143,7 @@ namespace DivineEclipse.Art
                 }
                 finally
                 {
+                    Application.logMessageReceived-=Observe;
                     graph.Destroy();
                     if(Application.isPlaying) Object.Destroy(obj); else Object.DestroyImmediate(obj);
                 }

@@ -1,5 +1,6 @@
 """Arena kit at one meter per unit. Export each local pivot before arranging the source gallery."""
 from form import *
+import andes
 import random
 from motion import rot
 BASE=UNITY/'Environment/Arena'
@@ -8,6 +9,15 @@ ENTRIES=[]
 ONLY=set()
 STATIC_EXPORT=False
 COMPOSITES={}
+
+def stone_mask():
+    # Nonmetallic finish, alpha one. URP multiplies the alpha by the
+    # material's original smoothness when sharing the mapped Lit variant.
+    pixels=np.zeros((4,4,4),dtype=np.uint8)
+    pixels[:,:,3]=255
+    path=BASE/'Textures'/'DE_Eclipse_StoneFinish.png'
+    png(path,pixels)
+    mark(path.stem,'Linear finish',path)
 
 def patina_mask():
     # Reuse the exact 4 x 4 UV islands in form.py. PNG red is metallic, alpha is smoothness.
@@ -48,7 +58,7 @@ TILES={
     'Greek':('687F9B','AFBDD2','F8F2DC','A0B870','496F66'),
     'Japanese':('684959','966465','FFDDD6','E74768','426659'),
     'Egyptian':('B87548','D9A066','FFE5AC','B2B75B','50856A'),
-    'Inca':('394F59','6E8B86','EED1AC','DDAB58','658956')}
+    'Inca':('AA7848','5B5549','D3C39F','9A9688','668143')}
 def noise(rng,n=1024):
     t=np.zeros((n,n),dtype='float32')
     for d,w in [(8,.44),(25,.29),(62,.185),(141,.125),(512,.079)]:
@@ -174,13 +184,16 @@ def pillar(m,realm,x,y,scale=1,h=3.1,block=True):
         m.disc(h*.686+.49,.86*r,.28,'trim',10,1.44*r,x,y)
         m.disc(h*.686+.766,1.44*r,h*.314-.749,'gold',10,None,x,y)
     else:
-        m.slab(x,y,0,2.78*r,2.78*r,.41,'ink')
-        for j in range(4):
-            s=2.39*r-j*r*.134
-            m.slab(x,y,.404+(h-.41)*j/4,s,s,(h-.41)/4,'hair' if j%2 else 'cloth',.089)
-        m.slab(x,y,h-.16,r*2.53,r*2.53,.206,'gold')
+        andes.ashlar(m,(x,y),2.32*r,2.32*r,0,h,seed=abs(int(x*117)))
+        for s in (-1,1):
+            andes.panel(m,V((x,y+s*r*1.16,0)),s*Y,1.61*r,h*.56,h*.29,'trim',.032,1)
 def wall(realm,mats):
     m=Kit()
+    if realm=='Inca':
+        andes.ashlar(m,(0,0),10,.97,-.21,1.57,ends=False)
+        m.block(0,.785,0,10,1.57,.97)
+        m.export(realm,'Wall',mats)
+        return
     m.slab(0,0,0,10,.95,.39,'leather' if realm=='Egyptian' else 'ink',.07)
     for i in range(5):
         x=i*2-4
@@ -220,21 +233,45 @@ def lintel(m,realm,y,h,half,deep):
             for j in range(3):
                 m.slab(0,y+s*deep*.525,h+.36-j*.144,w-.46-j*.91,.11,.097,'gold' if j!=1 else 'cloth')
     else:
-        for j in range(3):m.slab(0,y,h+j*.37,w+1.61-j*.888,deep-j*.153,.39,'hair' if j!=1 else 'cloth')
+        # A single battered lintel between inclined shoulders.
+        for side in (-1,1):
+            a=side*(half-.5)
+            b=side*(half-1.21)
+            m.panel([(a,y-deep*.4,h-1.92),(b,y-deep*.4,h),
+                     (side*(half+.14),y-deep*.4,h)],'skin',None,deep*.8,Y)
+        andes.ashlar(m,(0,y),w+1.18,deep,h-.06,h+.754,seed=53)
+        for s in (-1,1):
+            # Recesses across the top of the portal face the approach.
+            for x in (-1.84,0,1.84):
+                andes.portal(m,(x,y+s*deep*.5),s*Y,.63,h+.091,.422)
+        # The woven band ties the middle five stones and drapes over the outer edges.
         for j in range(-2,3):
-            m.slab(j*.591,y,h+1.09,.573,deep*.43,.884-.285*abs(j),'gold' if j%2==0 else 'gem')
+            x=j*.62
+            q=[(x-.31,y-deep*.5),(x+.31,y-deep*.5),(x+.31,y+deep*.5),(x-.31,y+deep*.5)]
+            m.relief(q,h+.79,'cloth' if j%2 else 'trim')
+            m.relief([(u*.998,y+(v-y)*.79) for u,v in q],h+.804,'trim' if j%2 else 'trim2')
 def gate(realm,mats):
     m=Kit()
     for s in (-1,1):pillar(m,realm,s*2.88,0,.98,3.884)
     lintel(m,realm,0,3.94,2.88,1.08)
     m.block(0,4.25,0,7.64,1.41,1)
     m.export(realm,'Gate',mats)
+def andean_floor(m,r):
+    # Keep the medium-grey stone inlay flush with the physical deck at 169 mm.
+    count=32 if r>4 else 20
+    m.disc(.005,r,.155,'hair',count,r-.12)
+    andes.paving(m,(0,0),2*(r-.12),2*(r-.12),.169,85,count)
+    m.edge(r-.28,.175,.073,'gold',count)
+    m.traversal='Low'
+
 def sanctuary(realm,mats):
-    m=Kit();dais(m,5.56,'shrine')
+    m=Kit()
+    if realm=='Inca':andean_floor(m,5.56)
+    else:dais(m,5.56,'shrine')
     for s in (-1,1):
         for y in (-2.16,2.16):pillar(m,realm,s*3.16,y,1.42,4.87)
         lintel(m,realm,s*2.16,4.91,3.16,1.45)
-        m.slab(s*3.16,0,4.895,1.19,5.24,.33,'ink')
+        if realm!='Inca':m.slab(s*3.16,0,4.895,1.19,5.24,.33,'ink')
         m.block(0,5.43,s*2.16,8.52,1.98,1.56)
     if realm=='Japanese':
         # Open center, curved eaves above the paired torii.
@@ -266,19 +303,23 @@ def sanctuary(realm,mats):
                     v=V((cos(k*pi/4),sin(k*pi/4),0))
                     m.sweep([V((x,y,.862))+.541*v,V((x,y,4.134))+.448*v],[.057,.043],'ivory',None,5,False)
     elif realm=='Inca':
+        # Keep the open court visible from overhead. Cloth ties join the two portals.
         for s in (-1,1):
-            m.slab(3.16*s,0,5.221,1.174,4.544,.285,'cloth')
-            for j in range(-2,3):
-                m.slab(3.16*s,.841*j,5.483,1.147,.801,.281 if j%2 else .552,'hair')
-                m.slab(3.16*s,.841*j,5.742 if j%2 else 6.014,.97,.689,.078,'gold')
-            for j in range(4):
-                m.slab(0,2.16*s,6.201+.41*j,5.616-j*1.339,1.397,.416,
-                    'cloth' if j%2 else 'ink')
-                m.slab(0,2.16*s,6.551+.41*j,5.63-j*1.339,1.412,.075,'gold')
+            andes.ashlar(m,(s*3.16,0),1.22,3.04,4.81,5.456)
             for j in (-1,1):
-                x=3.16*j;y=2.16*s+s*.74
-                m.slab(x,y,2.832,.756,.065,1.941,'trim')
-                m.slab(x,y,2.664,.804,.08,.164,'gold')
+                x=3.16*j;y=2.16*s+s*.68
+                # Weave a broad oxide-red banner with square inlays on both approaches.
+                andes.panel(m,V((x,y,0)),s*Y,1.06,1.61,3.27,'cloth',.084,1)
+                for row in range(4):
+                    andes.panel(m,V((x,y,0)),s*Y,.966,1.78+row*.774,.331,'trim',.095,1)
+                for col in range(6):
+                    a=V((x+col*.18-.45,y+s*.081,1.65))
+                    m.bar(a,a-Z*(.27+.081*(col%2)),.046,'gold',None,4,.018,False)
+            # A sheltered, tapered opening cut along either side of the court.
+            for j in (-1,1):
+                x=s*3.16
+                m.panel([(x-.51,1.59*j,2.32),(x-.51,1.16*j,4.83),
+                         (x-.51,1.82*j,4.83)],'ivory',None,1.02,X)
     else:
         for s in (-1,1):
             y=2.16*s
@@ -291,11 +332,14 @@ def sanctuary(realm,mats):
                        'gold' if j%2 else 'cloth',None,rot(0,-a*25,0),.059)
                 for j in range(4):
                     m.disc(.668+.356*j,.595-.016*j,.152,'cloth' if j%2 else 'gold',10,None,x,y)
-    m.edge(2.1,.17,.149,'gold')
-    radial(m,1.487,.177,'light',8,.179,.425)
+    if realm!='Inca':
+        m.edge(2.1,.17,.149,'gold')
+        radial(m,1.487,.177,'light',8,.179,.425)
     m.export(realm,'Sanctuary',mats)
 def altar(realm,mats):
-    m=Kit();dais(m,3.52,'altar')
+    m=Kit()
+    if realm=='Inca':andean_floor(m,3.52)
+    else:dais(m,3.52,'altar')
     for s in (-1,1):
         pillar(m,realm,s*2.208,-1.453,.94,2.951)
         x=s*2.208;y=-1.453
@@ -349,23 +393,45 @@ def pathwork(realm,mats):
         m.slab(s*2.317,0,.106,.028,9.959,.007,'copper',0)
     m.traversal='Low'
     m.export(realm,'Way',mats)
+def thunderhead(m):
+    # A high, broken cloud shelf. Leave a window between the two banks to see
+    # the hazard beneath them from the fixed isometric camera.
+    rng=random.Random(1989)
+    for j,(x,y,h,w,d) in enumerate([
+        (-1.69,-.32,4.96,1.78,1.41),(.64,-1.42,5.25,1.97,1.25),(-.14,-.71,5.81,1.45,1.49),
+        (-2.61,.6,5.27,1.19,1.04),(1.88,-.77,4.84,1.25,1.18),(-.37,1.05,4.69,1.6,.86),
+        (2.84,.095,5.04,.91,.83),(-1.83,1.79,4.65,1.12,.65),(.05,-2.61,5.01,.91,.72)]):
+        m.orb((x,y,h),(w,d,.48+.37*rng.random()),'hair',None,8,4,rot(j*5,0,31*j),True)
+    m.orb((0,-.38,5.28),(3.55,1.72,.98),'ink',None,12,5,rot(2,-6,10),True)
+    for j in range(14):
+        t=TAU*j/14
+        r=rng.uniform(.43,.93)
+        m.orb((cos(t)*2.37,sin(t)*1.74-.19,5.26+.38*sin(5*t)),(r*1.42,r,1.08*r),
+              'hair',None,7,4,rot(0,0,14*j),True)
+    # Tapered gusts lift in broken arcs above the windward stones.
+    for j in range(7):
+        for i in range(9):
+            t=(i/9)*.77+j*TAU/7
+            def gust(a,side):
+                span=.002+.066*sin(pi*a/9)
+                u=t+(a-i)*.77/9
+                r=4.025-.24*sin(2*u+j)-.31*(a/9)
+                return m.vertex((r*cos(u),r*sin(u),.51+.33*(j%3)+.136*a+side*span+.22*sin(u*5)),None)
+            m.face([gust(i,-1),gust(i+1,-1),gust(i+1,1),gust(i,1)],'ivory')
+
 def zone(realm,mats):
     m=Kit();k={'Greek':'Lightning','Japanese':'Fog','Egyptian':'Sandstorm','Inca':'Landslide'}[realm]
     if k=='Landslide':
         for i in range(5):
             m.orb((i*1.171-2.32,0,.428),(.921,1.017,1.247-.147*(i%3)),'copper' if i%2 else 'hair',None,7,4,rot(i*17,i*14,42),False)
         m.block(0,.92,0,6.32,1.84,1.94)
+    elif k=='Lightning':
+        thunderhead(m)
     else:
         m.edge(4.15,.027,.107,'cloth',36)
         m.edge(4.04,.035,.071,'gem',36)
         radial(m,3.73,.045,'gold',12,.147,.249)
-        if k=='Lightning':
-            for i in range(4):
-                pts=[(.312,2.864),(-.703,.747),(.032,.928),(-.215,.449),(.844,1.597),(.057,1.413)]
-                t=i*pi*.5
-                m.relief([(x*cos(t)-y*sin(t),y*cos(t)+x*sin(t)) for x,y in pts],.047,'light')
-            m.disc(.013,.433,.075,'gold',8)
-        elif k=='Fog':
+        if k=='Fog':
             for s in (-1,1):
                 x=s*3.917
                 m.slab(x,0,0,.749,.749,.481,'ink')
@@ -464,6 +530,8 @@ def generate(task='kit',selected=()):
     global STATIC_EXPORT
     init();ENTRIES.clear();ONLY.clear();COMPOSITES.clear()
     STATIC_EXPORT=task=='patina'
+    stone_mask()
+    if task=='finish':return
     mask=patina_mask()
     if task=='update':
         assert selected,'choose the modified module IDs or kinds'

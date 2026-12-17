@@ -1,5 +1,6 @@
 """Original character geometry. All dimensions in meters, facing -Y in Blender."""
 from motion import *
+from fittings import hand,pendant
 from roster import regalia_extra,head_extra,wardrobe,expression
 WOMEN={'Amaterasu','Athena','Neith','Pachamama'}
 def body(m,g):
@@ -24,6 +25,7 @@ def body(m,g):
     m.stack([(.974,.254,.162),(1.026,.24,.158),(1.089,.222,.145)],['ink','cloth'],h,18)
     for s,l in SIDES:
         a=l+'UpperLeg';b=l+'LowerLeg';f=l+'Foot';t=l+'Toes'
+        strip='Strip'+l[0]
         x=s*.142
         m.stack([(.49,.076,.082,-.032,x,b),(.56,.083,.093,-.044,x,duo(b,a,.55)),
             (.647,.093,.096,-.035,x,a),(.782,.114,.124,-.005,x,a),(.936,.12,.136,0,x,a),
@@ -38,14 +40,17 @@ def body(m,g):
         # Pointed front panels and brass tabs break the hem into long planes.
         def tab(width,y,drop,k):
             offset=s*.021 if female else 0
+            first=len(m.v)
             m.panel([(x+offset-width,y+.032,1.022),(x+offset+width,y+.032,1.022),
                      (x+.88*width,y,length+.037),(x,y-.009,length-drop),
                      (x-.88*width,y,length+.037)],k,a,.012)
+            for j in range(first,len(m.v)):
+                if m.v[j][2]<.96:m.w[j]=strip
         tab(.095 if female else .088,-.199,.058,'gold')
         tab(.084 if female else .077,-.204,.042,'ink' if big else 'ivory' if female else 'cloth')
         m.panel([(x,-.199,.934),(x+.033,-.204,.861),(x,-.218,length+.032),
-                 (x-.033,-.204,.861)],'cloth' if female else 'edge',a,.01)
-        m.orb((x,-.21,.864),(.019,.013,.037),'gem',a,6,3,smooth=False)
+                 (x-.033,-.204,.861)],'cloth' if female else 'edge',strip,.01)
+        m.orb((x,-.21,.864),(.019,.013,.037),'gem',strip,6,3,smooth=False)
         m.stack([(.087,.059,.066,.001,x,f),(.169,.062,.073,.004,x,b),
           (.238,.068,.066,.004,x,b),(.38,.084,.099,-.004,x,b),(.469,.081,.088,-.023,x,b),
           (.53,.078,.082,-.037,x,b),(.584,.075,.08,-.041,x,duo(b,a,.48))],
@@ -72,25 +77,20 @@ def body(m,g):
               ['edge','gold','ink','trim','gold'],10,False)
         m.orb((s*.807,-.093,1.64),(.066,.021,.041),'gold',b,6,3,smooth=False)
         m.orb((s*.807,-.109,1.64),(.035,.013,.025),'gem',b,6,3,smooth=False)
-        # Closed casting hand, four knuckle arcs and an opposed thumb.
-        arm([(.934,.047,.047,b),(.981,.056,.067,f),(1.042,.062,.078,f),(1.095,.05,.069,f)],'skin',9)
-        for j in range(4):
-            z=1.64+(j-1.5)*.033
-            m.sweep([(s*1.043,-.007,z),(s*(1.11-.007*abs(j-2)),-.028,z),(s*1.091,-.061,z),(s*1.062,-.072,z)],
-                    [.022,.022,.019,.013],'skin',f,6,True,Z)
-        m.sweep([(s*.986,-.03,1.688),(s*1.008,-.076,1.68),(s*1.055,-.087,1.658)],
-                [.031,.029,.02],'skin',f,7)
+        hand(m,g,s,l)
+        pendant(m,s,l,g)
     # Cloth falls down the back from the yoke. The deep fold is cut on the centerline.
     for s in (-1,1):
-        centers=[(.16,.262,.835),(.16,.261,.862),(.158,.252,.935),(.136,.171,1.32),(.119,.166,1.566),(.112,.119,1.664)]
+        cape='Cape'+('L' if s>0 else 'R')
+        centers=[(.16,.321,.835),(.16,.315,.862),(.158,.292,.935),(.136,.189,1.32),(.119,.166,1.566),(.112,.119,1.664)]
         rings=[]
         for j,(x,y,z) in enumerate(centers):
-            bone=[h,h,h,c,u,u][j]
+            bone=[cape,cape,cape,c,u,u][j]
             rings.append(((s*x,y,z),X*[.164,.165,.164,.148,.13,.108][j],Y*.045,bone))
         m.loft(rings,['edge','trim','ink' if big else 'cloth','ink','gold'],10,False)
         # An embroidered spine on the mantle.
-        m.sweep([(s*.078,.301,.932),(s*.098,.218,1.321),(s*.084,.217,1.551)],
-                [.011,.008,.014],'gold',u,6,True,X,[h,c,u])
+        m.sweep([(s*.078,.337,.932),(s*.098,.218,1.321),(s*.084,.217,1.551)],
+                [.011,.008,.014],'gold',u,6,True,X,[cape,c,u])
         m.panel([(s*.095,.237,1.48),(s*.151,.239,1.415),(s*.096,.241,1.31),(s*.045,.238,1.414)],
                 'gold',c,.014,-Y)
     if big:zeus_body(m)
@@ -117,7 +117,7 @@ def zeus_body(m):
     for s in (1,-1):
         for k,scale,y in [('gold',1.,-.077),('light',.64,-.094)]:
             pts=[(-1.047+x*s*scale,y,1.64+z*s) for x,z in
-                [(-.033,.052),(.03,.054),(.115,.22),(.01,.194),(.088,.513),(-.121,.131),(-.017,.153)]]
+                [(-.033,.104),(.03,.104),(.134,.282),(.013,.21),(.088,.646),(-.121,.173),(-.017,.177)]]
             m.panel(pts,k,'Sign',.034 if k=='gold' else .012)
     m.bar((-1.045,-.049,1.537),(-1.045,-.049,1.743),.033,'gold','Sign')
     for z in (1.536,1.744):m.hoop((-1.045,-.049,z),.042,.013,'edge','Sign',12,5,Z)
@@ -125,29 +125,13 @@ def face(m,g):
     if g=='Ra':return falcon(m)
     if g=='Horus':return falcon(m,True)
     if g=='Anubis':return head_extra(m,g)
-    w='Head';female=g in WOMEN;mask=g=='Inti';skin='gold' if mask else 'skin'
-    m.stack([(1.781,.049,.05,-.084),(1.812,.088,.092,-.048),(1.873,.124,.12,-.029),
-             (1.935,.139,.143,-.017),(1.987,.135,.139,-.014),(2.051,.12,.13,-.006),
-             (2.099,.097,.106,-.007),(2.127,.044,.053,-.016)],skin,w,16,not mask)
-    for s in (-1,1):
-        x=s*.057
-        m.orb((s*.136,-.01,1.897),(.027,.031,.049),skin,w,8,4)
-        # Almond lids. The socket, iris and brow follow the head's curvature.
-        R=rot(0,s*-6,s*22)
-        m.orb((x,-.148,1.938),(.043,.009,.015),'black',w,10,4,R)
-        m.orb((x,-.151,1.937),(.038,.01,.0105),'ivory' if not mask else 'light',w,10,4,R)
-        m.orb((s*.053,-.16,1.937),(.013,.006,.011),'black' if female else 'ink' if not mask else 'black',w,8,5,R)
-        m.orb((s*.053,-.164,1.938),(.007,.004,.008),'gold' if female else 'light',w,8,4,R)
-        m.orb((s*.052-.003,-.168,1.942),.0027,'ivory',w,5,3)
-        m.sweep([(s*.017,-.164,1.972 if female else 1.96),(x,-.157,1.974),(s*.091,-.14,1.978),(s*.119,-.109,1.968)],
-             [.007 if female else .013,.01 if female else .019,.008 if female else .016,.002],
-             'black' if female else 'copper' if mask else 'hair',w,6,True,Z)
-    tip=-.183 if female else -.206
-    m.stack([(1.872,.016,.016,-.158),(1.886,.028,.025,tip+.024),(1.913,.018,.019,-.16),(1.963,.012,.015,-.151)],skin,w,7,False)
-    m.sweep([(-.043,-.138,1.847),(-.015,-.153,1.852),(0,-.156,1.85),(.015,-.153,1.852),(.043,-.138,1.847)],
-          [.003,.007,.006,.007,.003],'copper' if mask else 'lips',w,6)
-    m.orb((0,-.148,1.84),(.034,.009,.006),'copper' if mask else 'lips',w,8,3)
-    m.orb((0,.026,2.001),(.154,.161,.154),'hair',w,14,8)
+    if g=='Raijin':
+        from faces import thunder
+        thunder(m)
+        return head_extra(m,g)
+    if g=='Supay':return head_extra(m,g)
+    from faces import human
+    human(m,g)
     if g=='Zeus':zeus_head(m)
     elif g in MVP:headdress(m,g)
     else:head_extra(m,g)
@@ -230,6 +214,7 @@ def ra_body(m):
     m.orb((x,-.051,1.413),(.046,.046,.087),'gem',w,7,4,smooth=False)
 def falcon(m,king=False):
     w='Head'
+    first=len(m.v)
     m.stack([(1.77,.079,.089,-.02),(1.823,.136,.126,-.028),(1.945,.156,.15,-.031),
              (2.024,.147,.132,-.022),(2.087,.092,.096),(2.108,.062,.079)],'ivory' if king else 'ink',w,16)
     # The hooked bill, dark cutting edge, eyebrow rims, tear marks and neck stripes.
@@ -250,7 +235,7 @@ def falcon(m,king=False):
         m.orb((s*.09,-.163,1.954),(.063,.026,.039),'gold',w,12,5,R)
         m.orb((s*.088,-.181,1.954),(.049,.021,.028),'black',w,10,5,R)
         m.orb((s*.081,-.202,1.952),(.029,.017,.019),'light',w,10,5,R)
-        m.orb((s*.077,-.216,1.953),(.009,.007,.016),'black',w,7,4,R)
+        m.orb((s*.077,-.216,1.953),(.014 if king else .009,.01,.018 if king else .016),'black',w,9,4,R)
         m.sweep([(s*.014,-.179,1.972),(s*.085,-.169,1.992),(s*.156,-.091,2.025),
                  (s*.195,.038,2.052)],[.018,.029,.029,.006],'gold',w,8,True,Z)
     for s in (-1,1):
@@ -260,7 +245,22 @@ def falcon(m,king=False):
                 [.05,.041,.038,.018],'ink' if j!=1 else 'gold',w,8)
     m.stack([(2.035,.148,.138,-.009),(2.058,.147,.139,-.01),(2.099,.115,.114,-.009),
              (2.124,.092,.094,-.005)],['gold','trim','edge'],w,16)
-    if king:return head_extra(m,'Horus')
+    if king:
+        # Horus has a wider brow and longer, more angular bill than Ra.
+        for j in range(first,len(m.v)):
+            x,y,z=m.v[j]
+            brow=soft((z-1.86)/.12)
+            m.v[j]=(x*(1+.115*brow),y-.088*soft((-y-.20)/.088),
+                    z-.037*soft((-y-.23)/.048)+.02*brow)
+        for s in (-1,1):
+            m.sweep([(s*.031,-.177,1.988),(s*.127,-.152,2.043),(s*.205,-.04,2.103),
+                     (s*.222,.077,2.129)],[.021,.029,.024,.001],'ink',w,7)
+            for j in range(3):
+                x=.106+j*.018
+                m.sweep([(s*x,-.156+j*.017,1.936),(s*(x+.025),-.11+j*.019,1.86-j*.014),
+                         (s*(x+.058),-.072+j*.019,1.798-j*.019)],
+                        [.017,.021,.001],'ink' if j!=1 else 'gold',w,6,False)
+        return head_extra(m,'Horus')
     # Solar disc in a double rim. A raised central crest leans forward.
     m.orb((0,.005,2.283),(.204,.037,.204),'gem',w,28,7)
     m.hoop((0,0,2.283),.211,.022,'gold',w,32,8)

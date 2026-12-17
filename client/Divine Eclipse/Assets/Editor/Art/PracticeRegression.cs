@@ -28,7 +28,7 @@ namespace DivineEclipse.Art
         {
             ArtPipeline.Require(Application.isBatchMode && !Application.isPlaying,"Use the batch Editor");
             var before=EditorBuildSettings.scenes.Where(s=>s.enabled).Select(s=>s.path).ToArray();
-            ArtPipeline.Require(before.SequenceEqual(new[]{ArtPipeline.TrialPath}),"unexpected default scene list");
+            ArtPipeline.Require(before.SequenceEqual(new[]{"Assets/Scenes/Menu.unity",ArtPipeline.TrialPath,ArtPipeline.ArenaPath}),"unexpected default scene list");
             string app="Build/Practice"+label+"/Divine Eclipse.app";
             ArtPipeline.Require(!Directory.Exists(app),"Preserve the previous build at "+app);
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions {

@@ -36,6 +36,9 @@ def geometry_check(sc,obj,rig,clips):
             for a1,a2 in pairs:
                 if a1 in faces and a2 in faces:
                     hit=tree(a1).overlap(tree(a2))
+                    if hit and a1+'-'+a2 not in overlap:
+                        print('CONTACT',n,i+1,a1,a2,*[tuple(round(v,3) for v in obj.data.vertices[faces[b][hit[0][idx]][0]].co)
+                                                     for idx,b in enumerate((a1,a2))],tuple(tuple(round(q,2) for q in verts[x]) for x in faces[a1][hit[0][0]]))
                     if hit and i==CLIPS[n]:
                         print('JOIN',a1,a2, [tuple(round(v,3) for v in obj.data.vertices[idx].co) for idx in faces[a1][hit[0][0]]])
                     if hit:overlap.setdefault(a1+'-'+a2,[]).append(i+1)
@@ -46,6 +49,12 @@ def geometry_check(sc,obj,rig,clips):
 def intersections():
     pairs=[('Sign',k) for k in ('Body','Head','RightUpperArm','RightLowerArm','LeftHand','RightUpperLeg','RightLowerLeg')]
     pairs+=[(l+b,k) for l in ['Right','Left'] for b in ('Hand','LowerArm') for k in ('Head','Body',l+'UpperLeg',l+'LowerLeg','Cape')]
+    for label,short in (('Right','R'),('Left','L')):
+        sign='Sign' if short=='R' else 'LeftSign'
+        pairs.append((sign,'Grip'+short))
+        if label=='Left':
+            pairs+=[(sign,k) for k in ('Body','Head','LeftUpperArm','LeftLowerArm','LeftUpperLeg','LeftLowerLeg','RightHand','GripR','Sign')]
+        pairs+=[('Grip'+short,k) for k in ('Head','Body',label+'UpperLeg',label+'LowerLeg','CapeR','CapeL')]
     pairs+=[('LeftUpperLeg','RightUpperLeg'),('LeftLowerLeg','RightLowerLeg'),('LeftHand','RightHand')]
     return pairs
 

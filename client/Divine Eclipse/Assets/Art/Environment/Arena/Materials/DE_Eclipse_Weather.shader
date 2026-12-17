@@ -25,20 +25,53 @@ Shader "Divine Eclipse/Weather"
             float _Review;
             half _Style;
             CBUFFER_END
+            float _DE_ReferenceTime;
+            float4 _DE_StormObserver;
+            float SceneryTime()
+            {
+                if(_DE_ReferenceTime>0)return _DE_ReferenceTime;
+                return _DE_StormObserver.w>0?_DE_StormObserver.w-1:_Time.y;
+            }
             struct Vary
             {
                 float4 positionCS : SV_POSITION;
                 float3 local : TEXCOORD0;
                 float2 uv : TEXCOORD1;
+                half3 normalWS : TEXCOORD3;
+                half transmission : TEXCOORD4;
                 float phase : TEXCOORD2;
             };
-            Vary vert(float3 p:POSITION,float2 uv:TEXCOORD0)
+            Vary vert(float3 p:POSITION,float2 uv:TEXCOORD0,float3 n:NORMAL)
             {
                 Vary o;
                 o.local = p;
+                o.normalWS = TransformObjectToWorldNormal(n);
                 o.uv = uv;
-                o.phase = (_Review<0 ? _Time.y : _Review) * _Rate;
-                if (_Style>=3)
+                o.transmission=1;
+                o.phase = (_Review<0 ? SceneryTime() : _Review) * _Rate;
+                if ((_Style>1.5 && _Style<2.5) || _Style>5.5)
+                {
+                    float clock = _Review<0?SceneryTime():_Review;
+                    if (p.y<3)
+                    {
+                        float s,c;
+                        sincos(clock*1.69,s,c);
+                        p.xz = float2(c*p.x-s*p.z,s*p.x+c*p.z);
+                        p.y+=.13*sin(clock*4.17+o.local.z*.81);
+                    }
+                    else
+                    {
+                        p.xz+=.12*float2(sin(p.z*.86+clock*.95),cos(p.x*1.2+clock*.57));
+                        p.y+=.15*sin(clock*1.32+p.x*.91);
+                        if(_DE_StormObserver.w>0)
+                        {
+                            float3 delta=TransformObjectToWorld(p)-_DE_StormObserver.xyz;
+                            float d=length(mul((float3x3)UNITY_MATRIX_V,delta).xy);
+                            o.transmission=.034+.966*smoothstep(1.7,3.2,d);
+                        }
+                    }
+                }
+                else if (_Style>=3)
                 {
                     // A soft moving edge above the ground. All landmarks stay fixed.
                     p.xz += .105*p.y*float2(sin(4*p.z+53*o.phase),cos(3*p.x+47*o.phase));
@@ -71,13 +104,37 @@ Shader "Divine Eclipse/Weather"
                     return half4(lerp(half3(.10,.39,2.15),half3(2,2.35,2.47),hot),
                         saturate(1.6*falloff+hot)*shimmer);
                 }
-                if (_Style<2.5)
+                if (_Style<2.5 || _Style>5.5)
                 {
-                    half corona = exp2(-55*abs(r-.94));
-                    half spark = exp2(-4*r);
-                    half light = max(corona,.83*spark)+.085*(.5+.5*sin(39*r-15*t));
-                    return half4(lerp(half3(.026,.051,.57),half3(.53,1.49,2.1),saturate(light*2)),
-                        saturate(.19+light)*(1-smoothstep(.94,1.,r)));
+                    float clock = _Review<0?SceneryTime():_Review;
+                    half charge=.5+.5*sin(25.13*t);
+                    if(i.local.y<3)
+                    {
+                        // Tapered strands circle just above the burnt stones.
+                        half gust=saturate(.38+.29*sin(6*clock-5*i.local.y+2*p.y));
+                        return half4(_Style>6.5?half3(1.55,.73,.23):half3(.52,.78,1.24),gust);
+                    }
+                    float2 drift=p*.146+float2(.071*clock,-.035*clock);
+                    half mist=SAMPLE_TEXTURE2D(_Pattern,sampler_Pattern,drift).r;
+                    half curl=SAMPLE_TEXTURE2D(_Pattern,sampler_Pattern,drift*2.7+mist*.15-clock*.14).g;
+                    half height=saturate((i.local.y-4.26)*.47);
+                    half light=saturate(height*.86+mist*.25+.18*curl);
+                    half facing=saturate(dot(normalize(i.normalWS),half3(-.45,.77,-.42)));
+                    half bright=smoothstep(.51,1.09,light*.58+.48*facing+.11*curl);
+                    half3 bank=lerp(half3(.012,.017,.056),half3(.184,.22,.34),bright);
+                    half edge=smoothstep(.71,.99,height)*(.54+.46*mist);
+                    bank+=half3(.22,.31,.47)*edge;
+                    half opacity=saturate(.50+.26*mist-.12*curl);
+                    half streak=saturate(1-abs(i.local.y-4.94-.14*sin(5*p.x+2*curl)-.074*sin(13*p.x))*36);
+                    half glimmer=pow(saturate(.43+.56*cos(2.4*clock-2.1*p.x+curl)),6);
+                    bank+=half3(.48,.846,1.3)*glimmer*(streak+.08);
+                    if(_Style>6.5)
+                        return half4(lerp(half3(.26,.036,.029),half3(1.56,.76,.21),
+                            saturate(.31*light+charge*curl*1.86)),(.29+.38*charge)*i.transmission);
+                    if(_Style<2.5)
+                        return half4(lerp(half3(.09,.18,.87),half3(1.63,2.2,2.55),
+                            saturate(.66*light+charge)),(.35+.54*charge)*i.transmission);
+                    return half4(bank,opacity*i.transmission);
                 }
                 float y = i.local.y;
                 half fine = step(1.5,i.uv.y);

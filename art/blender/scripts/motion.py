@@ -20,7 +20,17 @@ for s,l in SIDES:
     define(l+'UpperArm',(s*.302,0,1.64),(s*.655,0,1.64),l+'Shoulder')
     define(l+'LowerArm',(s*.655,0,1.64),(s*.956,0,1.64),l+'UpperArm')
     define(l+'Hand',(s*.956,0,1.64),(s*1.122,0,1.64),l+'LowerArm')
-define('Sign',(-1.045,-.045,1.64),(-1.045,-.045,1.83),'RightHand')
+    # These accessories do not participate in Humanoid retargeting.
+    tag=l[0]
+    socket='Sign' if s<0 else 'LeftSign'
+    pivot=(s*1.045,-.049,1.64)
+    define(socket,pivot,(s*1.045,-.049,1.83),l+'Hand')
+    define('Grip'+tag,pivot,(s*1.115,-.049,1.64),socket)
+    define('Cape'+tag,(s*.14,.195,1.295),(s*.14,.315,.861),'Hips')
+    define('Cord'+tag,(s*.23,.261,1.067),(s*.26,.39,.65),'Cape'+tag)
+    define('Lock'+tag,(s*.112,.153,1.97),(s*.106,.27,1.631),'Head')
+    define('Strip'+tag,(s*.142,-.166,.99),(s*.142,-.201,.767),l+'UpperLeg')
+define('Thread',(-1.045,.108,1.64),(-1.045,.184,1.64),'Sign')
 def armature(g):
     data=bpy.data.armatures.new('Divine Humanoid')
     rig=bpy.data.objects.new('Armature',data)
@@ -43,15 +53,42 @@ def soft(v):
     return t*t*(3-2*t)
 def env(t,a,b,c,d):return soft((t-a)/(b-a))*(1-soft((t-c)/(d-c)))
 def step_motion(phase,velocity):
-    # 4 frame plant over a 0.60 s stride. Hermite takeoff and landing maintain speed.
-    c=4/18; distance=velocity*.6
-    if phase<=c:return distance*(phase-c*.5),0.,0.
+    # Four frames of flat contact. Preserve the ground velocity through
+    # toe-off and pre-contact using a Hermite ease with endpoint derivatives.
+    c=4/18; travel=velocity*.6
+    if phase<=c:return travel*(phase-c*.5),0.,0.
     u=(phase-c)/(1-c)
-    h=soft(u)
-    y=distance*(phase-c*.5-h) - .106*sin(2*pi*u)*sin(pi*u)**.72
-    toe=48*sin(pi*u)**2*(1.36-u)
-    z=.25*sin(pi*u)**1.40*(1.53-u)+.092*sin(pi*u)**.62
+    y=travel*(phase-c*.5-soft(u))-.105*sin(TAU*u)*sin(pi*u)
+    arch=sin(pi*u)**1.24
+    toe=arch*(57-39*u)-12*env(u,.57,.8,.85,.997)
+    z=arch*(.428-.291*u)+.087*sin(pi*u)+.051*env(u,.022,.126,.31,.58)
+    if velocity>5.5:z+=.022*env(u,0,.065,.926,1.)
     return y,z,toe
+
+def stride(g,t,arm):
+    a=t*TAU
+    role=ROSTER[g][1]
+    pace={'Tank':.89,'Assassin':1.058}.get(role,1.)
+    # Shoulders and pelvis counter-rotate. The weight crosses the planted
+    # heel before the opposite foot begins to brake.
+    upper=cos(a-.61)
+    offset=V((.031*upper,0,-.114+.035*cos(2*a+1.89)-.016*(pace-1)*13))
+    lean=13*pace+1.94*sin(2*a-.74)
+    tilt=3.15*cos(a-.24)
+    yaw=15.4*upper
+    for i in range(2):
+        phase=a+i*pi
+        angle=-43*pace*cos(phase+.305)
+        bend=73-13*sin(phase-.34)
+        wide=26 if role=='Tank' else 17
+        if g in ('Pachamama','Supay'):wide+=10
+        arm[i]=[wide+3.1*sin(phase-.14),angle-8,wide+3+3.65*cos(phase),angle+bend]
+        if i==1 and g in ('Poseidon','Viracocha','Athena','Anubis','Neith','Pachamama'):
+            arm[i]=[23,7+16*sin(phase+.3),28,54+17*sin(phase-.26)]
+        if i==0 and g in ('Athena','Viracocha','Supay'):
+            arm[i]=[34,14+19*sin(phase+.3),29,56+19*sin(phase-.31)]
+    return offset,lean,tilt,yaw
+
 def pose(g,name,t):
     # All angles are world-space anatomical deltas from the T-pose, in degrees.
     a=TAU*t
@@ -65,15 +102,7 @@ def pose(g,name,t):
     feet=[(0,0,0)]*2
     death=0.
     if name=='Run':
-        offset=V((.017*cos(a),0,-.111-.039*cos(2*a-1.64)))
-        lean=13+1.6*sin(a*2); yaw=11*cos(a-.87);tilt=3.8*sin(a)
-        look=0;pitch=3
-        for i in range(2):
-            p=(t+.5*i)%1
-            feet[i]=step_motion(p,speed(g))
-            # Arms oppose the forward knee. The wrist follows one beat behind the elbow.
-            swing=-47*cos(TAU*p+.25)
-            arm[i]=[18,swing-5,24,swing+61-8*sin(TAU*p)]
+        feet=[step_motion((t+.5*i)%1,speed(g)) for i in range(2)]
     elif name=='Channel':
         lean=6+2*bob;yaw=0;pitch=13+4*bob;look=0
         offset=V((0,-.027,-.108+.014*cos(a)))
@@ -87,7 +116,8 @@ def pose(g,name,t):
         death=soft((t-.16)/.65)
         fall=env(t,.0,.24,.26,.70)
         lean=-94*death+19*fall;pitch=-85*death+25*fall;tilt*=1-death;yaw*=1-death
-        offset=V((.02*fall,.095*fall+.28*death,-.044-.19*fall-(.639 if g=="Amaterasu" else .672)*death+.03*env(t,.79,.84,.86,.97)))
+        drop=.414 if g=='Raijin' else .639 if g=='Amaterasu' else .672
+        offset=V((.02*fall,.095*fall+.28*death,-.044-.19*fall-drop*death+.03*env(t,.79,.84,.86,.97)))
         look=0
         for i,r in enumerate(arm):
             r[:]=[26+33*death,3+58*death-30*fall,30+23*death,32+44*death+17*fall]
@@ -133,24 +163,17 @@ def pose(g,name,t):
     if add:
         tank=role=='Tank'
         quick=role=='Assassin'
-        if name in ('Run','Idle','Channel','HitReact','Victory'):
+        if name in ('Idle','Channel','HitReact','Victory'):
             for j,side in enumerate(arm):
                 side[0]+=8 if tank else (-2 if quick else 3)
                 side[2]+=4 if tank else 0
-                if name=='Run':
-                    side[1]*=.84 if tank else 1.05 if quick else 1
-                    side[3]*=.9 if tank else 1.04 if quick else 1
-                    if j==1 and g in ('Poseidon','Athena','Viracocha','Anubis'):
-                        side[1]=side[1]*.41+7
-                        side[3]=side[3]*.36+19
-            if name=='Run':
-                lean+=5 if quick else -3 if tank else 0
-                if quick:offset.z-=.031
             if name=='Idle':
                 if g=='Poseidon':
                     arm[1]=[49,4+4*bob,48,51+2*bob]
                 lean+=5 if quick else -1 if tank else 0
                 if tank:offset.z-=.015
+        if g=='Raijin' and name in ('HitReact','Death'):
+            for r in arm:r[2]+=14;r[0]+=9
         if name=='H2' and g=='Horus':
             arc=env(t,.19,.396,.73,.94)
             arm[1][0]+=31*arc;arm[1][2]+=29*arc
@@ -287,8 +310,32 @@ def pose(g,name,t):
             else:
                 arm[1][0]+=8
                 arm[1][2]+=7
+    if name=='BasicAttack' and g in ('Susanoo','Supay'):
+        # A longer windup gives the wrist time to roll through the cut.
+        u=releases(g)[name]/CLIPS[name]
+        prepare=env(t,.0,.158,.171,u)
+        strike=env(t,.161,u,u+.074,.963)
+        yaw=-7-31*prepare+39*strike
+        arm[1][:]=[38+27*prepare+7*strike,-15*prepare+66*strike,
+                   29+12*prepare-74*strike,35+9*prepare+52*strike]
+    if g=='Raijin' and name in releases(g):
+        u=releases(g)[name]/CLIPS[name]
+        # A small bow drives both beats. Keep the drum faces visible at the
+        # moment of contact instead of presenting the rack edge-on.
+        swing=env(t,0,u*.49,u*.56,u)
+        strike=env(t,u*.52,u,u+.053,.934)
+        yaw=-6-15*swing+4*strike
+        lean=2-9*swing+12*strike
+        tilt=2*swing-3*strike
+    if name=='Run':
+        offset,lean,tilt,yaw=stride(g,t,arm)
+        pitch=2.7+1.04*sin(a*2-.46);look=-1.85*cos(a-.66)
+    if g=='Athena' and name=='BasicAttack':
+        strike=env(t,.21,.44,.50,.9)
+        yaw=12-37*strike
+        lean=2+19*strike
     D={}
-    D['Hips']=rot(-death*90,-tilt*.27,-yaw*.26)
+    D['Hips']=rot(-death*90,-tilt*.47,-yaw*(.59 if name=='Run' else .26))
     # Positive X rotation turns the torso forward (-Y).
     for bone,v in (('Spine',.35),('Chest',.71),('UpperChest',1)):
         D[bone]=rot(lean*v-death*90*(1-v),tilt*v,yaw*v)
@@ -301,7 +348,7 @@ def pose(g,name,t):
         hip=BONES['Hips'][0]+offset+D['Hips']@(h0-BONES['Hips'][0])
         fy,fz,fp=feet[i]
         fp=fp if name!='Death' else -fp
-        end=f0+V((s*(.026+.102*death),fy,fz))
+        end=f0+V((s*((-.032 if name=='Run' else .026)+.102*death),fy,fz))
         reach=(end-hip);axis=unit(reach)
         length=(h0-k0).length
         dist=min(reach.length,2*length-.0001)
@@ -320,7 +367,7 @@ def pose(g,name,t):
             return rot(0,0,yaw*.43)@rot(-c)@rot(0,s*(90-b))
         D[l+'UpperArm']=swing(spread,angle)
         D[l+'LowerArm']=swing(spread2,angle2)
-        D[l+'Hand']=swing(spread2,angle2-6)
+        D[l+'Hand']=swing(spread2,angle2-6+(8.6*sin(a+i*pi-.84) if name=='Run' else 0))
     grip=57 if name in ('Run','Death','Victory','HitReact') else 21
     D['Sign']=D['RightHand']@rot(grip+5*sin(a)-(grip+1)*death,0,0)
     if add:
@@ -329,6 +376,12 @@ def pose(g,name,t):
             u=releases(g)[name]/CLIPS[name]
             lift=env(t,.006,u*.55,u+.152,.98)
             D['Sign']=rot(0,-24,-24).slerp(rot(-3,-7,-37),lift)
+    for tag in ('L','R'):
+        D['Cape'+tag]=D['Hips']@rot(-17*death)
+        D['Cord'+tag]=D['Cape'+tag]@rot(-5*death)
+        D['Lock'+tag]=D['Head']@rot(-13*death)
+    from gestures import finish
+    finish(g,name,t,offset,D)
     return offset,D,errors
 def animate(rig,g):
     sc=bpy.context.scene
@@ -340,18 +393,35 @@ def animate(rig,g):
         act=bpy.data.actions.new(label);act.use_fake_user=True
         ad.action=act
         prior={};metrics=[];keypoints=[];turns=[];last=None
+        contact=[];positions=[];rebound=[];oldFrame=None
         for i in range(count+1):
             t=i/count
             offset,D,err=pose(g,name,t)
             if g=='Neith':
                 f=releases(g).get(name,0)
                 rig['draw']=env(i,.49*f,.789*f,f-1,f+.364) if name in ('BasicAttack','H2') else 0.
-                rig.keyframe_insert(data_path='["draw"]',frame=i+1)
+                rig['nock']=env(i,.176*f,.393*f,f-1,f) if name in ('BasicAttack','H2') else 0.
+                for prop in ('draw','nock'):
+                    rig[prop]=float(rig[prop])
+                    rig.keyframe_insert(data_path='["'+prop+'"]',frame=i+1)
             metrics.append(err)
+            if g=='Raijin' and name in releases(g) and abs(i-releases(g)[name])<=1:
+                from gestures import origin
+                axis=D['UpperChest']
+                for s,l in SIDES:
+                    grip='Sign' if s<0 else 'LeftSign'
+                    tip=origin(grip,offset,D)+D[grip]@(Z*.482)
+                    p=origin('UpperChest',offset,D)+axis@(V((s*.696,.152,1.871))-BONES['UpperChest'][0])
+                    contact.append(dict(frame=i,hand=l,clearanceMm=round(1000*((tip-p).length-.043),3)))
+            if oldFrame:
+                rebound.extend((math.degrees(q.rotation_difference(oldFrame[k]).angle),i,k) for k,q in D.items()
+                               if k in ('RightHand','LeftHand','GripR','GripL','Sign','LeftSign'))
+            oldFrame=D
             now=D['Sign']
             if last is not None:turns.append(min((now.rotation_difference(last)).angle*180/pi,360-(now.rotation_difference(last)).angle*180/pi))
             last=now
             for key,(head,tail,parent) in BONES.items():
+                if key not in D:continue
                 bone=rig.pose.bones[key]
                 q=rest[key].inverted()@((D[parent].inverted()@D[key]) if parent else D[key])@rest[key]
                 if key in prior and q.dot(prior[key])<0:q.negate()
@@ -379,7 +449,10 @@ def animate(rig,g):
              loopJointGapMm=round(loop*1000,4) if name in LOOPS else None,
              stanceSlideMm=round(slide*1000,4) if name=='Run' else None,
              reachOverflowMm=round(max(max(e) for e in metrics)*1000,3))
-        if g not in MVP:
+        if contact:report[name]['drumContact']=contact
+        peak=max((min(v,360-v),j,k) for v,j,k in rebound)
+        report[name]['maxSocketTurn']=[round(peak[0],2),peak[1],peak[2]]
+        if turns:
             report[name]['maxSignRotationDeg']=round(max(turns),3)
             report[name]['peakTurnFrame']=turns.index(max(turns))+2
         print(label,report[name],flush=True)

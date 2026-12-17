@@ -14,7 +14,7 @@ KINDS={
     'Oni':(1,True,'B43D46','272847','76BCD2'),
     'Condor':(2,False,'52457D','202336','F4E0C2'),
     'Puma':(2,False,'E69D4E','90424B','FFF0C5'),
-    'Amaru':(2,True,'368882','303867','EEA942'),
+    'Amaru':(2,True,'3A695B','383733','EBB843'),
     'Scarab':(3,False,'24B7AE','122B57','FFE269'),
     'Sphinx':(3,True,'CE8752','133153','FCD788')}
 HOME=UNITY/'Environment/Guardians'
@@ -111,7 +111,9 @@ def bird(m):
 def scarab(m):
     m.joint('Body',(0,0,.51),'Root')
     m.joint('Head',(0,-.47,.48))
-    m.oval((0,.1,.552),(.603,.735,.418),'hair')
+    # Keep the top at 0.97 m and clear the riser between the front and
+    # middle claws. The abdomen sits inside the same articulated shell.
+    m.oval((0,.1,.58),(.603,.735,.39),'hair')
     for s in (-1,1):
         cover=m.joint('Wing'+str(s),(.06*s,-.21,.81))
         m.oval((.267*s,.13,.735),(.324,.65,.241),'skin',cover,rot(0,17*s,0),10,5)
@@ -292,46 +294,65 @@ def cat(m):
 
 def amaru(m):
     m.joint('Body',(0,0,1.36),'Root')
-    # Articulated rising coil, ruff, feathered fins, swept crest and whiskers.
+    # River coil. Each tessellated course is seated tangent to the spine.
     pts=[]
     for j in range(19):
         t=j/18;a=t*TAU*1.11+.68
-        pts.append(V(((1.36-.21*t)*sin(a),(.96+.13*t)*cos(a)+.21,.31+.68*t*t)))
+        pts.append(V(((1.36-.21*t)*sin(a),(.96+.13*t)*cos(a)+.21,
+                      .176+.315*min(1,t*1.41)+.58*t**4)))
     pts.extend([V((.494,.19,1.17)),V((0,.36,1.62)),V((0,.18,2.09)),V((0,-.35,2.5))])
-    for j in range(len(pts)-1):
-        a,b=pts[j],pts[j+1];t=j/(len(pts)-1)
-        width=.134+min(1,t*1.74)*.315
+    for j,(a,b) in enumerate(zip(pts,pts[1:])):
+        width=.134+min(1,j/12)*.315
         bone='Body' if j>=18 else 'Root'
         m.rod(a,b,width,width+.016,'skin',bone,11)
         m.oval(a,(width*1.04,)*3,'skin',bone,n=10,t=5)
-        if j%2==0:m.ring(a,width,.037,'gold',bone,b-a)
-        m.rod(a+Z*width*.74,a+Z*(width+.31)+unit(a-b)*.13,.102,.007,'cloth',bone,6)
+        forward=unit(b-a)
+        u=unit(forward.cross(Z if abs(forward.z)<.89 else Y))
+        v=unit(forward.cross(u))
+        if j in (1,6,11,16,20):m.ring(a,width*1.03,.032,'gold',bone,b-a)
+        for i in range(10):
+            w=TAU*(i+.5*(j%2))/10
+            n=cos(w)*u+sin(w)*v
+            tangent=unit(forward.cross(n))*width*.31
+            ctr=a.lerp(b,.45)+n*(width+.048)
+            along=forward*(a-b).length*.54
+            k='gold' if (2*i+j)%7<2 else ('hair','skin','shadow')[(i+j)%3]
+            m.panel([ctr+along*.87,ctr+along*.56+tangent,ctr-along*.4+tangent,
+                     ctr-along*1.23,ctr-along*.4-tangent,ctr+along*.56-tangent],
+                    k,bone,.071,-n)
     m.joint('Head',(0,-.35,2.475))
     b='Head'
-    m.oval((0,-.596,2.657),(.566,.584,.462),'skin',b)
-    m.oval((0,-1.096,2.544),(.392,.476,.277),'hair',b)
-    m.oval((0,-1.067,2.254),(.369,.434,.108),'gold',b)
-    m.oval((0,-1.107,2.348),(.338,.386,.072),'ink',b)
+    m.oval((0,-.606,2.641),(.615,.554,.534),'skin',b)
+    m.oval((0,-1.051,2.372),(.383,.346,.175),'gold',b)
+    m.oval((0,-1.077,2.421),(.362,.369,.114),'ink',b)
     for s in (-1,1):
-        m.oval((.379*s,-.982,2.737),(.141,.101,.112),'light',b)
-        m.oval((.382*s,-1.075,2.752),(.026,.024,.08),'ink',b,n=7,t=4)
-        m.rod((.276*s,-1.102,2.821),(.553*s,-.604,3.029),.104,.166,'gold',b)
-        m.rod((.262*s,-1.363,2.469),(.294*s,-1.38,2.149),.099,.009,'ivory',b)
-        m.sweep([(.274*s,-.576,2.941),(.639*s,-.31,3.314),(.754*s,.032,3.476)],[.146,.109,.01],'ivory',b,9)
-        m.sweep([(.218*s,-1.476,2.624),(.673*s,-1.377,2.56),(1.036*s,-.951,2.282),(1.42*s,-.907,2.423)],[.051,.038,.028,.006],'gold',b,7)
-        for j in range(7):
-            t=j*.391-.83
-            a=V((.396*s,-.369,2.65))
-            d=V((s*cos(t)*.857,.527,sin(t)*.861))
-            m.rod(a,a+d,.164,.016,'cloth' if j%2 else 'gold',b,7)
-    m.diamond((0,-1.055,2.921),.177,.247,'gold',b)
-    wings(m,(.292,.19,1.965),1.589,'cloth','gold',10)
+        # Paired rounded ears, wide cheek arches, split muzzle and short fangs.
+        m.oval((.458*s,-.504,3.023),(.197,.13,.217),'gold',b,rot(0,24*s,0))
+        m.oval((.458*s,-.601,3.022),(.123,.062,.151),'hair',b)
+        m.oval((.436*s,-.817,2.591),(.199,.217,.261),'hair',b)
+        m.oval((.31*s,-1.025,2.781),(.176,.083,.109),'ink',b,rot(0,-17*s,0))
+        m.oval((.304*s,-1.088,2.781),(.116,.047,.072),'light',b,rot(0,-17*s,0))
+        m.oval((.297*s,-1.131,2.781),(.023,.016,.057),'ink',b,n=7,t=4)
+        m.rod((.205*s,-1.112,2.856),(.534*s,-.712,2.97),.083,.137,'gold',b)
+        m.oval((.175*s,-1.157,2.575),(.235,.236,.182),'ivory',b)
+        m.rod((.252*s,-1.287,2.496),(.23*s,-1.319,2.222),.069,.015,'ivory',b)
+        for j in range(3):
+            m.diamond((s*(.469+.049*j),-1.006+j*.039,2.587-j*.071),.046,.074,'gold',b)
+            m.oval((s*(.125+.061*j),-1.39,2.584-j*.027),.019,'hair',b,n=6,t=3)
+    m.oval((0,-1.312,2.657),(.166,.136,.096),'ink',b)
+    m.diamond((0,-1.087,2.941),.159,.211,'gold',b)
+    m.diamond((0,-1.102,2.941),.083,.132,'cloth',b)
 
 MODELS={'Harpy':bird,'Condor':bird,'Kappa':biped,'Oni':biped,'Cyclops':biped,'Scarab':scarab,'Sphinx':cat,'Puma':cat,'Amaru':amaru}
 
 def create_shape(name):
     m=Beast(name)
     MODELS[name](m)
+    # Rest the actual shell, paws, claws or coil on the FBX origin. Retain
+    # the shape and relative joint placements, including the flight rigs.
+    low=min(v[2] for v in m.v)
+    m.v=[tuple(V(v)-Z*low) for v in m.v]
+    m.bones={k:(p-Z*low if parent else p,parent) for k,(p,parent) in m.bones.items()}
     tri=sum(len(f)-2 for f in m.f)
     print('TRIANGLES',name,tri,flush=True)
     return m,tri
@@ -384,7 +405,13 @@ def key_pose(m,clip,t):
         offset.z+=fall*(.76 if m.boss else .405)
     return pose,offset
 
-def animate_beast(m,rig):
+def bounds_at_frame(obj):
+    mesh=obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    coords=np.empty(3*len(mesh.vertices),dtype=np.float32)
+    mesh.vertices.foreach_get('co',coords)
+    return float(coords[2::3].min())
+
+def animate_beast(m,rig,obj):
     ad=rig.animation_data_create()
     basis={b.name:b.matrix_local.to_quaternion() for b in rig.data.bones}
     actions={};take=[]
@@ -394,18 +421,40 @@ def animate_beast(m,rig):
         label=f'DE_{m.name}_Anim_{name}'
         act=bpy.data.actions.new(label);act.use_fake_user=True
         ad.action=act
-        start={};delta=0;feedback=0
+        start={};delta=0;feedback=0;clearance=[]
         for j in range(n+1):
             pose,offset=key_pose(m,name,j/n)
+            # The perch carries the weight. Let the body breathe, keep all
+            # planted limbs still, and allow wing, tail and head animation.
+            if name=='Idle':offset=V((0,0,0))
+            if m.name=='Amaru':
+                # The serpent rears above the same supporting coil.
+                body=offset.copy();offset=V((0,0,0))
+            else:body=V((0,0,0))
             for k in m.bones:
                 b=rig.pose.bones[k]
                 b.rotation_mode='QUATERNION'
+                local=V((0,0,0))
+                if k=='Root':local=offset
+                if k=='Body':local=body
+                if k.startswith('Foot') and name=='Idle':
+                    rel=m.bones[k][0]-m.bones['Body'][0]
+                    pose[k]=pose['Body'].inverted()
+                    local=pose[k]@rel-rel
                 b.rotation_quaternion=basis[k].inverted()@pose[k]@basis[k]
                 b.keyframe_insert('rotation_quaternion',frame=j+1,group=k)
-                if k=='Root':
-                    b.location=basis[k].inverted()@offset
+                if k.startswith('Foot') or k in ('Root','Body'):
+                    b.location=basis[k].inverted()@local
                     b.keyframe_insert('location',frame=j+1,group=k)
             bpy.context.view_layer.update()
+            # Evaluate all posed vertices. A tip or curled claw can be lower
+            # than the anatomical ankle. Preserve the intentional boss leap.
+            air=.54*env(j/n,0,.51,.55,.67) if name=='Special' and m.name!='Amaru' else 0.
+            b=rig.pose.bones['Root']
+            b.location+=basis['Root'].inverted()@(Z*(air-bounds_at_frame(obj)))
+            b.keyframe_insert('location',frame=j+1,group='Root')
+            bpy.context.view_layer.update()
+            clearance.append(1000*(bounds_at_frame(obj)-air))
             for b in rig.pose.bones:
                 if j==0:start[b.name]=b.tail.copy()
                 d=(start[b.name]-b.tail).length
@@ -416,7 +465,11 @@ def animate_beast(m,rig):
         tr=ad.nla_tracks.new();tr.name=label;strip=tr.strips.new(label,1,act)
         strip.name=label;strip.extrapolation='NOTHING';tr.mute=True
         actions[name]=act
-        take.append(dict(clip=name,frames=n+1,seconds=round(n/30,5),travel=round(feedback,6),endpoint=round(delta,7)))
+        residual=max(abs(v) for v in clearance)
+        print('CONTACT',m.name,name,'max residual mm',round(residual,6),flush=True)
+        assert residual<.005,(m.name,name,residual)
+        take.append(dict(clip=name,frames=n+1,seconds=round(n/30,5),travel=round(feedback,6),
+                         endpoint=round(delta,7),supportErrorMm=round(residual,6)))
     return actions,take
 
 def produce(name):
@@ -431,7 +484,7 @@ def produce(name):
     rig=m.rig()
     m.mi=[0]*len(m.f)
     obj=m.object('DE_'+name+'_Mantle',[mats[0]],rig)
-    actions,clips=animate_beast(m,rig)
+    actions,clips=animate_beast(m,rig,obj)
     for tr in rig.animation_data.nla_tracks:tr.mute=False
     sc.frame_set(0)
     for b in rig.pose.bones:b.matrix_basis=Matrix.Identity(4)
