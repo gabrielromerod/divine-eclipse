@@ -16,23 +16,20 @@ namespace DivineEclipse.Menu
         {
             var layer=gameObject.AddComponent<Volume>();
             layer.isGlobal=true;layer.priority=150;
-            treatment=ScriptableObject.CreateInstance<VolumeProfile>();
-            layer.sharedProfile=treatment;
-            color=treatment.Add<ColorAdjustments>();
-            color.contrast.Override(14);color.saturation.Override(-9);
-            falloff=treatment.Add<Vignette>();
-            falloff.intensity.Override(.365f);
-            falloff.smoothness.Override(.48f);
-            falloff.color.Override(new Color(.038f,.014f,.10f));
-            var bloom=treatment.Add<Bloom>();
-            bloom.threshold.Override(.85f);bloom.intensity.Override(.29f);
-            bloom.scatter.Override(.61f);
-            if(MotionQuality.Detailed)
+            // A serialized volume lets URP preserve exactly the effects the
+            // film needs. Animate a private copy, never the shared asset.
+            layer.sharedProfile=Resources.Load<VolumeProfile>("Journey/PrologueLens");
+            treatment=layer.profile;
+            treatment.TryGet(out color);
+            treatment.TryGet(out falloff);
+            treatment.TryGet(out focus);
+            if(!MotionQuality.Detailed)
             {
-                focus=treatment.Add<DepthOfField>();
-                focus.mode.Override(DepthOfFieldMode.Gaussian);
-                focus.gaussianMaxRadius.Override(1.48f);
-                focus.highQualitySampling.Override(true);
+                focus.active=false;
+                focus=null;
+            }
+            else
+            {
                 var extra=lens.GetUniversalAdditionalCameraData();
                 extra.requiresDepthTexture=true;
                 extra.antialiasing=AntialiasingMode.FastApproximateAntialiasing;

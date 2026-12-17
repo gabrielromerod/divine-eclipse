@@ -27,6 +27,13 @@ def inspect(project, log, platform):
         r"Failed to import|Unhandled Exception|[\w.]+Exception:).*$", data, re.M | re.I)
     if failures or requested - imported:
         raise RuntimeError((failures[:5], sorted(requested - imported)))
+    # A successful player build can still have stripped all variants of a
+    # runtime effect. An incremental build may reuse a shader without a log.
+    programs = {shader: int(count) for shader, count in re.findall(
+        r"Serialized binary data for shader Hidden/Universal Render Pipeline/"
+        r"(Bloom|GaussianDepthOfField|UberPost) in [^\n]+\n\s+\w+ \(total internal programs: (\d+)", data)}
+    if any(count == 0 for count in programs.values()):
+        raise RuntimeError(f"Prologue post-processing shader was stripped: {programs}")
     checks = {
         "successfulExit": "Application will exit with return code 0" in data,
         "buildMethodCompleted": f"Journey build passed {platform}" in data,
@@ -42,7 +49,7 @@ def inspect(project, log, platform):
                 rebuiltLibrary="Rebuilding Library because the asset database could not be found!" in data,
                 uniqueProjectImports=len(requested), matchedImports=len(requested & imported),
                 importOrCompilerErrors=len(failures), buildWarnings=build["warnings"],
-                checks=checks, cloudTokenUnavailable="Access token is unavailable" in data,
+                prologueShaderPrograms=programs, checks=checks, cloudTokenUnavailable="Access token is unavailable" in data,
                 servicesUnlinked="To use Unity's dashboard services" in data,
                 nativeSymbolsSkipped="Native symbols will not be uploaded" in data)
 

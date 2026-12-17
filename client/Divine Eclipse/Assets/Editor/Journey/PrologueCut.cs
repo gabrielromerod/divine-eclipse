@@ -4,18 +4,68 @@ using DivineEclipse.Menu;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Timeline;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 namespace DivineEclipse.Tools
 {
-    // Rebuilds only the generated prologue Timeline. Clip durations follow
+    // Rebuilds the prologue lens and Timeline. Clip durations follow
     // the imported takes. Camera cuts land on beats in the original score.
     public static class PrologueCut
     {
         public const string Path="Assets/Resources/Journey/TheFirstEclipse.playable";
+        const string Profile="Assets/Resources/Journey/PrologueLens.asset";
+        public static void AssembleLens()
+        {
+            var treatment=AssetDatabase.LoadAssetAtPath<VolumeProfile>(Profile);
+            if(!treatment)
+            {
+                treatment=ScriptableObject.CreateInstance<VolumeProfile>();
+                AssetDatabase.CreateAsset(treatment,Profile);
+            }
+            else
+            {
+                foreach(var item in treatment.components)UnityEngine.Object.DestroyImmediate(item,true);
+                treatment.components.Clear();
+            }
+            var color=treatment.Add<ColorAdjustments>();
+            color.contrast.Override(14);color.saturation.Override(-9);
+            var falloff=treatment.Add<Vignette>();
+            falloff.intensity.Override(.365f);
+            falloff.smoothness.Override(.48f);
+            falloff.color.Override(new Color(.038f,.014f,.10f));
+            var bloom=treatment.Add<Bloom>();
+            bloom.threshold.Override(.85f);bloom.intensity.Override(.29f);
+            bloom.scatter.Override(.61f);
+            var focus=treatment.Add<DepthOfField>();
+            focus.mode.Override(DepthOfFieldMode.Gaussian);
+            focus.gaussianMaxRadius.Override(1.48f);
+            focus.highQualitySampling.Override(true);
+            foreach(var effect in treatment.components)
+            {
+                effect.name=effect.GetType().Name;
+                effect.hideFlags=HideFlags.HideInHierarchy|HideFlags.HideInInspector;
+                AssetDatabase.AddObjectToAsset(effect,treatment);
+                EditorUtility.SetDirty(effect);
+            }
+            EditorUtility.SetDirty(treatment);
+            AssetDatabase.SaveAssets();
+        }
+        public static void ValidateLens()
+        {
+            var lens=AssetDatabase.LoadAssetAtPath<VolumeProfile>(Profile);
+            if(!lens || !lens.Has<Bloom>() || !lens.Has<ColorAdjustments>() || !lens.Has<Vignette>()
+                || !lens.TryGet<DepthOfField>(out var focus) || focus.mode.value!=DepthOfFieldMode.Gaussian)
+                throw new InvalidOperationException("Rebuild the prologue lens with PrologueCut.AssembleLens()");
+            if(!focus.IsActive())
+                throw new InvalidOperationException("Build with a graphics device so URP retains Gaussian depth of field.");
+        }
+
         [MenuItem("Divine Eclipse/Journey/Assemble prologue")]
         public static void Assemble()
         {
             AssetDatabase.Refresh();
+            AssembleLens();
             var asset=AssetDatabase.LoadAssetAtPath<TimelineAsset>(Path);
             if(!asset)
             {
