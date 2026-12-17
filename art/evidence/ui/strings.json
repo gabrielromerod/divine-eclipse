@@ -1,20 +1,22 @@
 {
   "table": "client/Divine Eclipse/Assets/Resources/Journey/English.txt",
-  "entries": 1245,
+  "entries": 1246,
   "files": {
-    ".cs": 116,
+    ".cs": 117,
+    ".html": 1,
     ".prefab": 263,
     ".txt": 1,
     ".unity": 4,
     ".uxml": 2
   },
-  "checkedKeys": 509,
+  "checkedKeys": 510,
   "missing": [],
   "spanishHits": [],
   "rawPlayerCopy": [],
   "terms": "(?i)[áéíóúñ¡¿]|\\b(?:pedir|prueba|dinero|firma|saldo|partida|armadura|jugadores?|bot[ií]n|ganado|ganaste|volver|servidor|contrato|armaduras|tienda|fase|conexi[oó]n|cobraste|campe[oó]n|santuario|cofres|altares|rival(es)? cercanos)\\b",
   "abilities": 64,
   "spokenLines": 53,
+  "checkedRecordings": 53,
   "issues": [],
-  "scope": "Runtime C# string literals, UXML, serialized text fields and English table. Checks direct text assignments, literal keys and menu control constructors. Structured identifiers, player data, timestamps, numeric formats and original license texts are data. Computed labels also need Play Mode review."
+  "scope": "Runtime C# string literals, UXML, serialized text fields, Web host, English table, WAV digests and exported captions. Checks direct text assignments, literal keys and menu control constructors. Structured identifiers, player data, timestamps, numeric formats and original license texts are data. Computed labels also need Play Mode review."
 }

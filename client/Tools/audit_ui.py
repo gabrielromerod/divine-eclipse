@@ -1,4 +1,5 @@
 """Audit Unity player text and confirm that training and film cues can be localized."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -27,6 +28,7 @@ def audit():
     literal_key=r'\b(?:Words\.)?T\(\s*"([A-Za-z0-9_.-]+)"\s*[,)]|\bBtn\(\s*\w+\s*,\s*"([A-Za-z0-9_.-]+)"\s*,'
     keys=set()
     files=[p for ext in ('*.cs','*.uxml','*.unity','*.prefab') for p in assets.rglob(ext) if runtime(p)]
+    files.extend(assets.glob('WebGLTemplates/Eclipse/*.html'))
     files.append(table)
     spanish=[]
     hardcoded=[]
@@ -34,6 +36,14 @@ def audit():
         label=path.relative_to(assets)
         for i,line in enumerate(path.read_text(errors='replace').splitlines(),1):
             if path.suffix in ('.unity','.prefab') and not re.search(r'(?:m_Text|m_text|m_Title|m_Label|m_Tooltip|m_Placeholder|m_Description):',line):
+                continue
+            if path.suffix=='.html':
+                keys.update(re.findall(r'@@([A-Za-z0-9_.-]+)@@',line))
+                # Player-visible HTML text must be substituted from the table.
+                stripped=re.sub(r'@@[A-Za-z0-9_.-]+@@','',line)
+                if re.search(r'(?:>|(?:aria-label|title)=\x22)[^\x22<>]*[a-zA-Z][^\x22<>]*(?:<|\x22)',stripped):
+                    if re.search(r'<(?:title|h1|button|canvas|progress|p)\b',line):
+                        hardcoded.append(f'{label}:{i}')
                 continue
             if path.suffix=='.cs':
                 # Exclude source comments. Only quoted copy can appear in a player.
@@ -72,11 +82,29 @@ def audit():
     recordings={'voice.'+'.'.join(p.relative_to(audio).with_suffix('').parts) for p in audio.glob('*/*.wav')}
     if spoken!=recordings:issues.append('Audio mismatch '+str(sorted(spoken^recordings)))
     keys.update(recordings)
+    # Confirm that committed speech takes and exported captions still correspond
+    # to the selected lines, even when a translation changes under an old key.
+    proof=root/'art/evidence/ui'
+    checked_takes=0
+    for voice,folder,name in [('training',proof,'tutorial'),('intro',root/'art/renders/cinematic','intro')]:
+        takes=json.loads((proof/('voice-'+voice+'.json')).read_text())
+        subtitles=(folder/(name+'.vtt')).read_text().strip().split('\n\n')[1:]
+        captions=[row.partition('\n')[2] for row in subtitles]
+        expected=[words.get(take['table']) for take in takes.values()]
+        if captions!=expected:issues.append('Caption or order mismatch '+name)
+        for key,take in takes.items():
+            file=audio/voice/(key+'.wav')
+            if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest()!=take['sha256']:
+                issues.append('Recording changed '+key)
+            else:checked_takes+=1
+        if set(take['table'] for take in takes.values())!={k for k in spoken if k.startswith('voice.'+voice+'.')}:
+            issues.append('Missing or unknown take in '+name)
+
     missing=sorted(keys-words.keys())
     report=dict(table=str(table.relative_to(root)),entries=len(words),files={s:sum(p.suffix==s for p in files)for s in sorted({p.suffix for p in files})},
                 checkedKeys=len(keys),missing=missing,spanishHits=spanish,rawPlayerCopy=hardcoded,terms=terms,
-                abilities=len(abilities),spokenLines=len(spoken),issues=issues,
-                scope='Runtime C# string literals, UXML, serialized text fields and English table. Checks direct text assignments, literal keys and menu control constructors. Structured identifiers, player data, timestamps, numeric formats and original license texts are data. Computed labels also need Play Mode review.')
+                abilities=len(abilities),spokenLines=len(spoken),checkedRecordings=checked_takes,issues=issues,
+                scope='Runtime C# string literals, UXML, serialized text fields, Web host, English table, WAV digests and exported captions. Checks direct text assignments, literal keys and menu control constructors. Structured identifiers, player data, timestamps, numeric formats and original license texts are data. Computed labels also need Play Mode review.')
     print(json.dumps(report,indent=2,ensure_ascii=False))
     if missing or spanish or hardcoded or issues:raise SystemExit(1)
     return report

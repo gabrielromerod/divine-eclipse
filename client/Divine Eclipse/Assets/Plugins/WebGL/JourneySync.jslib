@@ -1,5 +1,7 @@
 mergeInto(LibraryManager.library, {
     JourneySync: function () {
+        // The Eclipse template already persists writes through Unity's IDBFS mount.
+        if (Module["autoSyncPersistentDataPath"]) return;
         if (Module.deSyncActive) { Module.deSyncPending = true; return; }
         function sync() {
             Module.deSyncActive = true;

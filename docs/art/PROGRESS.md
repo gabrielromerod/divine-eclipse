@@ -137,6 +137,8 @@ External operations for this pass include Git ref checks and local commits, Unit
 - Follow-up audit found a presentation issue when a player with earnings abandoned. The wallet was correct but a receipt could display the deduction twice. The statement now reconstructs the pre-forfeit subtotal from existing transfers. Added regression cases with and without an earlier share. Reopening only this branch’s QA Editor for the changed runtime and tests.
 - 77/77 Edit Mode tests and 4/4 Play Mode UI tests passed. Extending RecoveryProof.cs to open the saved abandoned room’s itemized receipt in the real History UI, then checking all three sizes. Chromium confirmed the Web intro, all 16 playback starts and the three canvas dimensions.
 - Restored an abandoned match at each size and opened its settled statement from History. In test USDC, 0.50 credited and forfeited, 3.00 returned, 5.00 paid and a wallet change of −2.00. No layout flags in the three captures. See art/evidence/ui/*/Detail-forfeited.jpg and proof/relaunch-*.txt. Gallery now has 440 views per size.
+- The three responsive Web layouts and the compact 844 × 390 notice passed visual review. Checking the final players with the revised itemized receipt and test checkpoints. Close only the clean dedicated QA Editor. Use cached builds and keep the earlier products separate.
+- Responsive Web player and browser audio checks passed. See Assets/WebGLTemplates/Eclipse, Scripts/Menu/WebAudio.cs and client/Tools/preview_web.py. Final rebuild includes the revised receipt and expanded audit.
 
 ## Presentation polish · 2026-12-16
 

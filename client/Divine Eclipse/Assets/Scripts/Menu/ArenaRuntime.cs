@@ -214,6 +214,9 @@ namespace DivineEclipse.Menu
             }
             ScreenUI.Lesson=null;ScreenUI.ArenaReady=false;
             ScreenUI.LoadPortion=0;ScreenUI.Placed=ScreenUI.FieldTotal=0;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            CancelWebVoice();
+#endif
             lastLine=-1;if(Narrator){Narrator.Stop();Narrator.clip=null;}
             ResetScene();
             ArenaView=null;
@@ -227,6 +230,15 @@ namespace DivineEclipse.Menu
             if(!clip)throw new InvalidOperationException("MISSING_VOICE");
             LineTime=0;
             Narrator.Stop();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            Narrator.clip=null;
+            StartCoroutine(StartWebVoice(path,clip,++speechGeneration));
+#else
+            PlayLine(path,clip);
+#endif
+        }
+        void PlayLine(string path,AudioClip clip)
+        {
             Narrator.clip=clip;Narrator.volume=Options.voice;
             Narrator.Play();Narrated?.Invoke(path,clip);
         }
@@ -246,7 +258,7 @@ namespace DivineEclipse.Menu
             Course.Hint+=ScreenUI.Alert;
             Course.Finished+=SaveTraining;
             ScreenUI.RepeatLine=()=>Speak("training/"+Course.Key);
-            ScreenUI.Spoken=()=>Narrator.clip?LineTime/Narrator.clip.length:1;
+            ScreenUI.Spoken=()=>Narrator.clip?LineTime/Mathf.Max(.001f,Narrator.clip.length):0;
             ScreenUI.TargetPoint=()=>{
                 ArenaFooting.At(Course.Target,out var world);
                 return view.lens.WorldToViewportPoint(world+Vector3.up*.65f);
@@ -291,7 +303,7 @@ namespace DivineEclipse.Menu
                 if(suspended){Narrator.Pause();if(ArenaView)ArenaView.ClearHeld();}
                 else Narrator.UnPause();
             }
-            if(inArena&&arenaOwner==revision&&Course!=null&&!suspended)
+            if(inArena&&arenaOwner==revision&&Course!=null&&!suspended&&Narrator.clip)
             {
                 if(Time.captureFramerate>0||!Narrator.isPlaying)LineTime+=dt;
                 else LineTime=Narrator.time;

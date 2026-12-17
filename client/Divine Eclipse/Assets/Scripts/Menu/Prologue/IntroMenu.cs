@@ -32,11 +32,20 @@ namespace DivineEclipse.Menu
             ScreenUI.FilmTime=0;
             ScreenUI.FilmBlack=1;
             ScreenUI.Redraw();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            foreach(var track in reel.GetOutputTracks())
+            foreach(var slot in track.GetClips())
+                if(slot.asset is PrologueClip cue && cue.kind==CueKind.Voice)WarmClip(cue.recording);
+            if(music.clip.loadState!=AudioDataLoadState.Loaded)return;
+#endif
             music.Stop();music.time=0;music.Play();
         }
         partial void StepIntro(float dt)
         {
             if(!Prologue)return;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if(waitingForLine)return;
+#endif
             if(ScreenUI.Modal)
             {
                 if(!wasStopped){wasStopped=true;music.Pause();fx.Pause();}
