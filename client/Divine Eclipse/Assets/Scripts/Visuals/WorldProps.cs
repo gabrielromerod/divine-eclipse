@@ -10,9 +10,8 @@ namespace DivineEclipse.Visuals
     {
         sealed class Prop { public MarkerKind kind; public GameObject root; public Transform spin; public bool tilt; }
 
-        static readonly Color Cyan = new Color32(70, 210, 255, 255), Pink = new Color32(255, 140, 200, 255);
-        static readonly Color Gold = new Color32(255, 214, 64, 255), Green = new Color32(110, 240, 150, 255),
-            Purple = new Color32(190, 120, 255, 255), Orange = new Color32(255, 160, 60, 255), Red = new Color32(255, 80, 80, 255);
+        static readonly Color Gold = MapPalette.Gold, Green = MapPalette.Green, Pink = MapPalette.Pink,
+            Purple = MapPalette.Purple, Orange = MapPalette.Orange, Red = MapPalette.Red;
 
         readonly Transform parent;
         readonly List<Prop> props = new List<Prop>();

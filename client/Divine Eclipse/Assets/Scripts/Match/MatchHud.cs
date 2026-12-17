@@ -87,6 +87,23 @@ namespace DivineEclipse.Match
 
         public void Goal(string text) => goal.text = text;
 
+        VisualElement lost;
+
+        /// <summary>The server stopped answering: say so and offer the way back instead of freezing.</summary>
+        public void Lost(Action leave)
+        {
+            if (lost != null || ending != null) return;
+            lost = Ui.Card();
+            lost.style.position = Position.Absolute;
+            lost.style.top = 120; lost.style.left = Length.Percent(50); lost.style.translate = new Translate(Length.Percent(-50), 0);
+            lost.Add(Ui.Title("Se perdió la conexión"));
+            lost.Add(Ui.Body("El servidor dejó de responder. La partida no se puede continuar desde aquí."));
+            var back = Ui.Action("Volver al menú");
+            back.clicked += () => leave();
+            lost.Add(back);
+            root.parent.Add(lost);
+        }
+
         public void End(string wallet, string[] standings, long payout, Action leave)
         {
             ending = Ui.Card();

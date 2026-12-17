@@ -77,16 +77,16 @@ namespace DivineEclipse.Arena.UI
                 var at=Point(m.at);
                 switch(m.kind)
                 {
-                    case MarkerKind.Sanctuary:Circle(p,at,m.radius*scale,new Color32(120,235,150,255),1.4f);break;
-                    case MarkerKind.Altar:Circle(p,at,3,new Color32(190,120,255,255));Circle(p,at,m.radius*scale,new Color32(190,120,255,255),1.2f);break;
-                    case MarkerKind.Loot:Circle(p,at,m.mine?5.2f:4.2f,m.mine?Color.white:Color.black);Circle(p,at,m.mine?3.6f:3f,new Color32(255,221,64,255));break;
+                    case MarkerKind.Sanctuary:Circle(p,at,m.radius*scale,MapPalette.Green,1.4f);break;
+                    case MarkerKind.Altar:Circle(p,at,3,MapPalette.Purple);Circle(p,at,m.radius*scale,MapPalette.Purple,1.2f);break;
+                    case MarkerKind.Loot:Circle(p,at,m.mine?5.2f:4.2f,m.mine?Color.white:Color.black);Circle(p,at,m.mine?3.6f:3f,MapPalette.Gold);break;
                     case MarkerKind.Cache:
                         // Armor cache: a gold diamond, so every free reward on the map reads as gold.
                         p.BeginPath();p.MoveTo(at+Vector2.up*5);p.LineTo(at+Vector2.right*5);p.LineTo(at+Vector2.down*5);p.LineTo(at+Vector2.left*5);p.ClosePath();
-                        p.fillColor=new Color32(255,214,64,255);p.Fill();p.strokeColor=Color.white;p.lineWidth=1.2f;p.Stroke();break;
-                    case MarkerKind.Shop:Circle(p,at,4.2f,Color.white);Circle(p,at,3,new Color32(255,140,200,255));break;
-                    case MarkerKind.LostRelic:Circle(p,at,3,new Color32(255,160,60,255));break;
-                    case MarkerKind.Relic:Circle(p,at,4.5f,new Color32(255,90,90,255));Circle(p,at,6.5f,new Color32(255,90,90,255),1.4f);break;
+                        p.fillColor=MapPalette.Gold;p.Fill();p.strokeColor=Color.white;p.lineWidth=1.2f;p.Stroke();break;
+                    case MarkerKind.Shop:Circle(p,at,4.2f,Color.white);Circle(p,at,3,MapPalette.Pink);break;
+                    case MarkerKind.LostRelic:Circle(p,at,3,MapPalette.Orange);break;
+                    case MarkerKind.Relic:Circle(p,at,4.5f,MapPalette.Red);Circle(p,at,6.5f,MapPalette.Red,1.4f);break;
                 }
             }
             foreach(var u in game.Units)
@@ -94,7 +94,7 @@ namespace DivineEclipse.Arena.UI
                 if(u.Hero||u.Kind==Camp.Minor&&r<100)continue;
                 // Static landmarks do not disclose unseen kills or target positions.
                 Circle(p,Point(u.Home.point),u.Kind==Camp.Boss?3.5f:2,
-                    u.Kind==Camp.Boss?Gold:u.Kind==Camp.Buff?Color.cyan:Color.white);
+                    MapPalette.Creature);
             }
             for(int i=game.Population-1;i>=0;i--)
             {
@@ -103,7 +103,7 @@ namespace DivineEclipse.Arena.UI
                 var at=Point(u.position);
                 float size=i==0?4.4f:2.65f;
                 Circle(p,at,size+1,Color.black);
-                Circle(p,at,size,i==0?Color.white:game.Ally(game.Player,u)?Color.cyan:new Color(1,.36f,.27f));
+                Circle(p,at,size,i==0?Color.white:game.Ally(game.Player,u)?MapPalette.Ally:MapPalette.Red);
             }
         }
     }
