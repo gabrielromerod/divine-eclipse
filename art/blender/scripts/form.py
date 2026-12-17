@@ -202,13 +202,13 @@ def init():
     sc.render.fps=30
     sc.unit_settings.system='METRIC'
     return sc
-def fbx(objects,p,animate=False):
+def fbx(objects,p,animate=False,rigged=False):
     bpy.ops.object.select_all(action='DESELECT')
     for obj in objects:obj.select_set(True)
     bpy.context.view_layer.objects.active=objects[0]
     temp=path(TMP/p.name)
     bpy.ops.export_scene.fbx(filepath=str(temp),use_selection=True,object_types={'MESH','ARMATURE'},
-        axis_forward='-Z',axis_up='Y',bake_space_transform=not animate,apply_unit_scale=True,apply_scale_options='FBX_SCALE_UNITS',
+        axis_forward='-Z',axis_up='Y',bake_space_transform=not (animate or rigged),apply_unit_scale=True,apply_scale_options='FBX_SCALE_UNITS',
         add_leaf_bones=False,mesh_smooth_type='OFF',use_triangles=True,path_mode='STRIP',
         bake_anim=animate,bake_anim_use_all_actions=False,bake_anim_use_nla_strips=animate,
         bake_anim_use_all_bones=False,bake_anim_simplify_factor=.12,bake_anim_force_startend_keying=True)

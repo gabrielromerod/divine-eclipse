@@ -45,7 +45,7 @@ Shader "Divine Eclipse/Living landscape"
             float breeze = sin(p.x*.87 + p.z*.96 + 2*t) + .48*sin(3.4*t + p.z*2.01);
             if (_Flow == 1) p.xz += float2(.063,.028)*breeze*saturate((v.pos.y-1.1)*.6);
             if (_Flow == 2) p.xz += float2(.048,.031)*breeze;
-            if (_Flow == 3) p.xz += float2(.09,.21)*sin(4*t+v.pos.y*5+p.x)*saturate(1.48-v.pos.y);
+            // Banners use shared skinned folds in this pass and the caster pass.
             if (_Flow == 4)
             {
                 float phase = t*.63 + p.y*.31;

@@ -63,6 +63,11 @@ External operations for this pass include consulting public sources, checking th
 - The [Mobile peak shadow test](../../art/renders/Presentation/Shadows/Raijin.png) measured 29,111 changed pixels from idle to Raijin’s strike. All 16 champion renders completed. The first creature lookup used a state name instead of the imported clip name. Correct the observer and include all nine creatures.
 - All 25 skinned meshes darkened the ground and changed the outline between poses. The initial fixed crop clips part of the Sphinx wing and the extended trident. Fit the review camera to projected vertices for both poses. Keep the isometric pitch, range and actual arena floor.
 - The final crop follows each skinned mesh and its projected outline. All 25 [Mobile casting comparisons](../../art/evidence/Presentation/Shadows.csv) pass before the bake. [Peak attacks](../../art/renders/Presentation/Shadows/) now include the extended wing and trident. Next measure accessory motion after retargeting.
+- The first spring build compiles with lifecycle warnings about the quality cache. Clear it at the Play boundary. Skin [regional textiles](../../art/blender/scripts/scenery.py) to three articulated sections with fixed suspension loops. Keep both pole and fabric transforms intact.
+- The imported [three-link cloth and accessory solver](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PennantWind.cs) compile without errors or warnings. Check the twelve banner placements on the assembled arena and run the lower and higher frequency spring sweeps.
+- The static scenery importer kept the three transforms but stripped skinning from the first [pennant](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Pennant.fbx). Assembly stopped before saving. Give only this cloth the Generic rig setting and verify it before reassembling.
+- Both profiles passed all [64 motion sweeps](../../art/evidence/Presentation/Springs.csv) with zero hand or foot drift. Foreground roofs obscure two close views. Move the inspection lens closer, keeping its angle. Track one indexed hem vertex throughout each sample to avoid swapping cloth corners.
+- Recaptured [accessory sequences](../../art/renders/Presentation/Springs/) with clear sightlines. All 12 [pole attachments](../../art/evidence/Presentation/Pennants.csv) stayed in contact. Every indexed hem moved at least 348 mm. [Solver measurements](../../art/evidence/Presentation/Springs.csv) show 24 or 60 steps per second, four or eight simulated cloth joints and one extra for Neith. The hands and feet were unchanged.
 
 ## Arena practice · 2026-12-16
 
@@ -1448,7 +1453,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_Outcrop · Model | 60 triangles | [DE_Inca_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Outcrop.fbx) |
 | DE_Inca_Hearth · Model | 144 triangles | [DE_Inca_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Hearth.fbx) |
 | DE_Inca_Swallow · Model | 48 triangles | [DE_Inca_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Swallow.fbx) |
-| DE_Inca_Pennant · Model | 48 triangles | [DE_Inca_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Pennant.fbx) |
+| DE_Inca_Pennant · Model | 100 triangles | [DE_Inca_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Pennant.fbx) |
 | DE_Inca_Standard · Model | 108 triangles | [DE_Inca_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Standard.fbx) |
 | DE_Inca_AylluHouse · Model | 5076 triangles | [DE_Inca_AylluHouse.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AylluHouse.fbx) |
 | DE_Inca_Kallanka · Model | 3780 triangles | [DE_Inca_Kallanka.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Kallanka.fbx) |
@@ -1470,7 +1475,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_Outcrop · Prefab | Rock, 60 triangles | [DE_Inca_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Outcrop.prefab) |
 | DE_Inca_Hearth · Prefab | Smoke, 144 triangles | [DE_Inca_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Hearth.prefab) |
 | DE_Inca_Swallow · Prefab | Flight, 48 triangles | [DE_Inca_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Swallow.prefab) |
-| DE_Inca_Pennant · Prefab | Banner, 48 triangles | [DE_Inca_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Pennant.prefab) |
+| DE_Inca_Pennant · Prefab | 3 cloth joints, 100 triangles | [DE_Inca_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Pennant.prefab) |
 | DE_Inca_Standard · Prefab | Stone, 108 triangles | [DE_Inca_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Standard.prefab) |
 | DE_Inca_AylluHouse · Prefab | Stone, 5076 triangles | [DE_Inca_AylluHouse.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AylluHouse.prefab) |
 | DE_Inca_Kallanka · Prefab | Stone, 3780 triangles | [DE_Inca_Kallanka.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Kallanka.prefab) |
@@ -1501,7 +1506,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Greek_Outcrop · Model | 60 triangles | [DE_Greek_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Outcrop.fbx) |
 | DE_Greek_Hearth · Model | 144 triangles | [DE_Greek_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Hearth.fbx) |
 | DE_Greek_Swallow · Model | 48 triangles | [DE_Greek_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Swallow.fbx) |
-| DE_Greek_Pennant · Model | 22 triangles | [DE_Greek_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Pennant.fbx) |
+| DE_Greek_Pennant · Model | 74 triangles | [DE_Greek_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Pennant.fbx) |
 | DE_Greek_Standard · Model | 108 triangles | [DE_Greek_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Standard.fbx) |
 | DE_Greek_Acropolis · Model | 1056 triangles | [DE_Greek_Acropolis.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Acropolis.fbx) |
 | DE_Greek_WhiteHouse · Model | 1156 triangles | [DE_Greek_WhiteHouse.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_WhiteHouse.fbx) |
@@ -1521,7 +1526,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Greek_Outcrop · Prefab | Rock, 60 triangles | [DE_Greek_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Outcrop.prefab) |
 | DE_Greek_Hearth · Prefab | Smoke, 144 triangles | [DE_Greek_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Hearth.prefab) |
 | DE_Greek_Swallow · Prefab | Flight, 48 triangles | [DE_Greek_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Swallow.prefab) |
-| DE_Greek_Pennant · Prefab | Banner, 22 triangles | [DE_Greek_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Pennant.prefab) |
+| DE_Greek_Pennant · Prefab | 3 cloth joints, 74 triangles | [DE_Greek_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Pennant.prefab) |
 | DE_Greek_Standard · Prefab | Stone, 108 triangles | [DE_Greek_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Standard.prefab) |
 | DE_Greek_Peristyle · Prefab | Stone, 5088 triangles | [DE_Greek_Peristyle.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Peristyle.prefab) |
 | DE_Greek_Acropolis · Prefab | Stone, 1056 triangles | [DE_Greek_Acropolis.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Acropolis.prefab) |
@@ -1541,7 +1546,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Japanese_Outcrop · Model | 60 triangles | [DE_Japanese_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Outcrop.fbx) |
 | DE_Japanese_Hearth · Model | 144 triangles | [DE_Japanese_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Hearth.fbx) |
 | DE_Japanese_Swallow · Model | 48 triangles | [DE_Japanese_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Swallow.fbx) |
-| DE_Japanese_Pennant · Model | 22 triangles | [DE_Japanese_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Pennant.fbx) |
+| DE_Japanese_Pennant · Model | 74 triangles | [DE_Japanese_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Pennant.fbx) |
 | DE_Japanese_Standard · Model | 108 triangles | [DE_Japanese_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Standard.fbx) |
 | DE_Japanese_Tenshu · Model | 12150 triangles | [DE_Japanese_Tenshu.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Tenshu.fbx) |
 | DE_Japanese_Machiya · Model | 2916 triangles | [DE_Japanese_Machiya.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Machiya.fbx) |
@@ -1569,7 +1574,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Japanese_Outcrop · Prefab | Rock, 60 triangles | [DE_Japanese_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Outcrop.prefab) |
 | DE_Japanese_Hearth · Prefab | Smoke, 144 triangles | [DE_Japanese_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Hearth.prefab) |
 | DE_Japanese_Swallow · Prefab | Flight, 48 triangles | [DE_Japanese_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Swallow.prefab) |
-| DE_Japanese_Pennant · Prefab | Banner, 22 triangles | [DE_Japanese_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Pennant.prefab) |
+| DE_Japanese_Pennant · Prefab | 3 cloth joints, 74 triangles | [DE_Japanese_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Pennant.prefab) |
 | DE_Japanese_Standard · Prefab | Stone, 108 triangles | [DE_Japanese_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Standard.prefab) |
 | DE_Japanese_Tenshu · Prefab | Stone, 12150 triangles | [DE_Japanese_Tenshu.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Tenshu.prefab) |
 | DE_Japanese_Machiya · Prefab | Stone, 2916 triangles | [DE_Japanese_Machiya.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Machiya.prefab) |
@@ -1597,7 +1602,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Egyptian_Outcrop · Model | 60 triangles | [DE_Egyptian_Outcrop.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Outcrop.fbx) |
 | DE_Egyptian_Hearth · Model | 144 triangles | [DE_Egyptian_Hearth.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Hearth.fbx) |
 | DE_Egyptian_Swallow · Model | 48 triangles | [DE_Egyptian_Swallow.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Swallow.fbx) |
-| DE_Egyptian_Pennant · Model | 22 triangles | [DE_Egyptian_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Pennant.fbx) |
+| DE_Egyptian_Pennant · Model | 74 triangles | [DE_Egyptian_Pennant.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Pennant.fbx) |
 | DE_Egyptian_Standard · Model | 108 triangles | [DE_Egyptian_Standard.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_Standard.fbx) |
 | DE_Egyptian_PylonCourt · Model | 1960 triangles | [DE_Egyptian_PylonCourt.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_PylonCourt.fbx) |
 | DE_Egyptian_SolarObelisk · Model | 368 triangles | [DE_Egyptian_SolarObelisk.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_SolarObelisk.fbx) |
@@ -1626,7 +1631,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Egyptian_Outcrop · Prefab | Rock, 60 triangles | [DE_Egyptian_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Outcrop.prefab) |
 | DE_Egyptian_Hearth · Prefab | Smoke, 144 triangles | [DE_Egyptian_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Hearth.prefab) |
 | DE_Egyptian_Swallow · Prefab | Flight, 48 triangles | [DE_Egyptian_Swallow.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Swallow.prefab) |
-| DE_Egyptian_Pennant · Prefab | Banner, 22 triangles | [DE_Egyptian_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Pennant.prefab) |
+| DE_Egyptian_Pennant · Prefab | 3 cloth joints, 74 triangles | [DE_Egyptian_Pennant.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Pennant.prefab) |
 | DE_Egyptian_Standard · Prefab | Stone, 108 triangles | [DE_Egyptian_Standard.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Standard.prefab) |
 | DE_Egyptian_PylonCourt · Prefab | Stone, 1960 triangles | [DE_Egyptian_PylonCourt.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_PylonCourt.prefab) |
 | DE_Egyptian_SolarObelisk · Prefab | Stone, 368 triangles | [DE_Egyptian_SolarObelisk.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_SolarObelisk.prefab) |
@@ -1954,3 +1959,4 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Contact | (160.00, 7.82, 160.00) / 8005 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Contact.txt](../../art/evidence/Practice/Contact.txt) |
 | Practice · Solids | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Solids.txt](../../art/evidence/Practice/Solids.txt) |
 | Practice · Flags | (160.00, 7.82, 160.00) / 7815 nav triangles / 143 sites / 1704 paths / 152 direct trails / 1 flags | [Flags.txt](../../art/evidence/Practice/Flags.txt) |
+| Practice · Ties | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Ties.txt](../../art/evidence/Practice/Ties.txt) |

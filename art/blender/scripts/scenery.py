@@ -54,6 +54,34 @@ def flag(m,w,h,k='trim'):
         m.face([m.vertex(pt,None) for pt in [(-w/2,a,z),(w/2,a,z),(w/2,b,z+h*.2),(-w/2,b,z+h*.2)]],
                k if j in (0,4) else 'cloth',[(0,0),(1,0),(1,1),(0,1)])
     m.panel([(0,.08,h*.28),(.27*w,.08,h*.5),(0,.08,h*.72),(-.27*w,.08,h*.5)],'gold',None,.01)
+def pennant_rig(m,name):
+    # The crossbar is 20 cm above the woven panel. Two sewn loops remain
+    # fixed while three overlapping bands flex down the warp.
+    top=1.45
+    for x in (-.387,.387):
+        m.sweep([(x,0,top-.028),(x,-.07,top+.149),(x,-.11,top+.207)],
+                [.024,.021,.021],'gold',None,5)
+    data=bpy.data.armatures.new(name+' loom')
+    rig=bpy.data.objects.new('Loom',data)
+    bpy.context.collection.objects.link(rig)
+    bpy.context.view_layer.objects.active=rig
+    rig.select_set(True)
+    bpy.ops.object.mode_set(mode='EDIT')
+    for j in range(3):
+        bone=data.edit_bones.new('Weft'+str(j))
+        bone.head=Z*top*(1-j/3)
+        bone.tail=Z*top*(1-(j+1)/3)
+        if j:bone.parent=data.edit_bones['Weft'+str(j-1)]
+        bone.align_roll(Y)
+    bpy.ops.object.mode_set(mode='OBJECT')
+    for i,(_,_,z) in enumerate(m.v):
+        phase=max(0,min(2,3*(top-z)/top-.5))
+        j=int(phase)
+        a=phase-j
+        key='Weft'+str(j)
+        m.w[i]={key:1-a,'Weft'+str(j+1):a} if a>.001 else key
+    return rig
+
 def plant(m,g,p,count=10,l=.65,w=.088):
     for j in range(count):
         t=j*2.4+g.random()*.31
@@ -93,11 +121,13 @@ class Region:
         name=self.prefix+k
         old=json.loads((UA/'Editor/Art/ArenaKit.json').read_text())
         assert name not in {item['id'] for item in old['parts']},name
+        rig=pennant_rig(m,name) if k=="Pennant" else None
         m.mi=[0]*len(m.f)
-        ob=m.object(name,[self.mat])
+        ob=m.object(name,[self.mat],rig)
         file=ROOT_ASSETS/'Models'/(name+'.fbx')
-        if not self.only or k in self.only or not file.exists():fbx([ob],file)
-        ob.location=(len(self.assets)%6*17,len(self.assets)//6*20,0)
+        if not self.only or k in self.only or not file.exists():
+            fbx([rig,ob] if rig else [ob],file,rigged=bool(rig))
+        (rig or ob).location=(len(self.assets)%6*17,len(self.assets)//6*20,0)
         tri=len(ob.data.loop_triangles)
         mark(name+' · Model',str(tri)+' triangles',file)
         self.assets[k]=dict(id=name,style=style,boxes=m.boxes,triangles=tri)

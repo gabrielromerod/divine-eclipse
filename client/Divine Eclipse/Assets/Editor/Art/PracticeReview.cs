@@ -109,11 +109,12 @@ namespace DivineEclipse.Art
             var cost=new List<string>{"region,activeRenderers,activeTriangles,totalTriangles,colliders"};
             foreach(Transform root in world.transform)
             {
-                var geometry=root.GetComponentsInChildren<MeshFilter>(true);
-                var active=geometry.Where(m=>m.gameObject.activeInHierarchy && m.GetComponent<Renderer>().enabled).ToArray();
-                int Count(MeshFilter filter)
+                var geometry=root.GetComponentsInChildren<Renderer>(true)
+                    .Where(r=>r is SkinnedMeshRenderer || r is MeshRenderer && r.GetComponent<MeshFilter>()).ToArray();
+                var active=geometry.Where(m=>m.gameObject.activeInHierarchy && m.enabled).ToArray();
+                int Count(Renderer r)
                 {
-                    var mesh=filter.sharedMesh;
+                    var mesh=r is SkinnedMeshRenderer skin?skin.sharedMesh:r.GetComponent<MeshFilter>().sharedMesh;
                     return Enumerable.Range(0,mesh.subMeshCount).Sum(i=>(int)mesh.GetIndexCount(i)/3);
                 }
                 string region=root.name.Split(' ').Last();
