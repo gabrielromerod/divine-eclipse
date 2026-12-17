@@ -286,6 +286,51 @@ def profile_pair(tier, old):
         yield "Practice", location, left, right
 
 
+def event_counts(directory, tier):
+    # The Play Mode tier name may be filtered to Standalone. The active URP
+    # asset must correspond to the requested pipeline in both independent runs.
+    events = rows(directory + "/" + tier + "Events")
+    stream = rows(directory + "/" + tier + "Crowd")
+    frames = {(r["location"],r["sample"]): r for r in stream}
+    assert len(events) == 10 and len(frames) == 600
+    keys = set(product(("Spawn","Greek","Japanese","Inca","Egyptian"), ("30","78")))
+    for r in events:
+        pair = r["location"],r["sample"]
+        keys.remove(pair)
+        frame = frames[pair]
+        assert r["pipeline"] == frame["pipeline"] == tier + "_RPAsset"
+        assert all(r[key] == frame[key] for key in ("seconds", "starts", "damageEvents")), (tier,r,frame)
+        if r["location"] != "Spawn":
+            assert int(r["actors"]) == int(frame["activeModels"]) == 13
+        counts = dict(field.split("=") for field in r["otherEvents"].split())
+        assert r["debuggerSRP"] == counts["SRPBatch"] == r["profilerSRP"], (tier,r)
+        assert int(counts["SRPBatch"]) > 0
+        # The grouped particle events marked DynamicGeometry in the debugger
+        # are not the Dynamic Batches Count profiler statistic.
+        for event, column in (("DynamicBatch","debuggerDynamic"),("StaticBatch","staticBatches"),
+                              ("InstancedMesh","instanced"),("HybridBatch","hybrid")):
+            assert r[column] == counts.get(event, "0")
+        yield dict(tier=tier, view=r["location"], sample=r["sample"], seconds=r["seconds"],
+                   actors=r["actors"], starts=r["starts"], damage=r["damageEvents"],
+                   uninterruptedSRP=frame["srpFlushes"], replaySRP=r["profilerSRP"], debuggerSRP=r["debuggerSRP"],
+                   uninterruptedDynamic=frame["dynamicBatches"], replayDynamic=r["profilerDynamic"],
+                   dynamicGeometry=counts.get("DynamicGeometry","0"),instancedMesh=r["instanced"])
+    assert not keys
+
+
+def replays():
+    records=[]
+    for directory, profiles in (("Before",("Mobile","PC")),("After",PRESETS)):
+        for tier in profiles:
+            records.extend(dict(build=directory,**event) for event in event_counts(directory,tier))
+    assert len(records)==50
+    with (PROOF / "CameraEvents.csv").open("w",newline="") as f:
+        writer=csv.DictWriter(f,records[0],lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(records)
+    print(len(records), "populated Frame Debugger views checked independently of the continuous counters.")
+
+
 def compare():
     results = []
     for tier, reference in PRESETS.items():
@@ -311,5 +356,5 @@ def compare():
 
 
 if __name__ == "__main__":
-    for step in sys.argv[1:] or ["scope", "motion", "compare"]:
-        {"scope": scope, "motion": motion, "compare": compare}[step]()
+    for step in sys.argv[1:] or ["scope", "motion", "compare", "replays"]:
+        {"scope": scope, "motion": motion, "compare": compare, "replays": replays}[step]()
