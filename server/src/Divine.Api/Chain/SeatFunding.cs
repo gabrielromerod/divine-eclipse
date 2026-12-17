@@ -4,7 +4,7 @@ using Divine.Persistence;
 namespace Divine.Api.Chain
 {
     public sealed class SeatFunding(MatchDirector director,ChainPaymentLog payments,ChainJobs jobs,
-        ProofStore store,JobPump pump,IRollup bridge,RefundReview refunds)
+        ProofStore store,JobPump pump,IRollup bridge,RefundReview refunds,Composition.BotFunds funds)
     {
         public static string Ticket(int seat)=>"deposit:"+seat;
 
@@ -58,6 +58,8 @@ namespace Divine.Api.Chain
                 if(job?.State=="offered"){
                     jobs.Update(job,job with {State="expired",Changed=f.Time,Wire=""});return true;
                 }
+                // A reserve failure cannot interrupt already signed receipts or strand a partially paid room.
+                if(f.Room.Paid.Length==0 && !funds.CanStart(f.Id)) throw new IOException("TREASURY_RESERVE");
                 var request=f.For("deposit") with {Amount=quote.Amount,Seat=i,
                     Until=f.Time+remaining,Bot=f.Room.Bots.Contains(quote.Wallet)};
                 await pump.Prepare(f,Ticket(i),request,stop);

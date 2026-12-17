@@ -75,6 +75,14 @@ namespace Divine.Persistence
             return room.CheckpointEvents;
         }
 
+        // Unconfirmed, delayed and held rooms continue to encumber the treasury.
+        public long Custody()=>Convert.ToInt64(db.Scalar(@"SELECT COALESCE(SUM(p.amount),0) FROM chain_payments p
+            JOIN chain_rooms r ON p.match_id=r.id WHERE r.mode='solana' AND r.status NOT IN ('confirmed','unfunded')"));
+
+        public long EarlierRooms(string? id)=>Convert.ToInt64(db.Scalar(@"SELECT COUNT(*) FROM chain_rooms r
+            WHERE r.status NOT IN ('confirmed','unfunded') AND
+            ($i='' OR r.rowid < (SELECT rowid FROM chain_rooms WHERE id=$i))",("$i",id??"")));
+
         public T Atomic<T>(Func<T> f)=>db.InTransaction(f);
     }
 }

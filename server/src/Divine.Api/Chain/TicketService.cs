@@ -5,7 +5,7 @@ using Divine.Api.Http;
 
 namespace Divine.Api.Chain
 {
-    public sealed class TicketService(ProofStore proofs,ChainJobs jobs)
+    public sealed class TicketService(ProofStore proofs,ChainJobs jobs,Composition.BotFunds funds)
     {
         public object Intent(MatchEntry e,string wallet)
         {
@@ -13,10 +13,12 @@ namespace Divine.Api.Chain
             if(p.Status=="held"||p.CancelRequested||e.Match.Now>=e.Match.PhaseEndsAt)
                 throw new InvalidOperationException("PAYMENT_EXPIRED");
             int seat=e.Match.Roster.ToList().IndexOf(wallet);
+            var job=jobs.All(e.Id).SingleOrDefault(j=>j.Id==SeatFunding.Ticket(seat));
+            if(e.Match.Paid.Count==0 && job==null && !funds.CanStart(e.Id))
+                throw new InvalidOperationException("TREASURY_RESERVE");
             long amount=Usdc.Ticket+e.Match.StakeOf(wallet);
             ArmorTiers.Validate(e.Match.PiecesOf(wallet));
             proofs.Quote(e.Id,seat,wallet,amount);
-            var job=jobs.All(e.Id).SingleOrDefault(j=>j.Id==SeatFunding.Ticket(seat));
             string state=e.Match.Paid.Contains(wallet)?"confirmed":job?.State??"preparing";
             return new {
                 treasury=DevnetBridge.Authority,mint=Composition.ChainSetup.DevnetUsdc,cluster="devnet",
