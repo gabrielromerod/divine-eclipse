@@ -3,10 +3,10 @@ using UnityEngine;
 namespace DivineEclipse.Net
 {
     /// <summary>
-    /// The signed-in player. With the simulated wallet the signature is a development string; the
-    /// real wallet will replace only <see cref="Sign"/>.
+    /// The signed-in player. Only simulated identities are saved as development names.
     /// </summary>
-    public static class Session
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public static partial class Session
     {
         const string WalletKey = "divine.wallet";
         public static string Wallet { get; private set; }
@@ -20,35 +20,28 @@ namespace DivineEclipse.Net
         public static async Awaitable Login(string wallet)
         {
             wallet = wallet.Trim().ToLowerInvariant();
-            if (wallet.Length < 3) throw new ApiException("BAD_REQUEST", "El nombre necesita al menos 3 letras.");
+            if (wallet.Length < 3) throw new ApiException("BAD_REQUEST", "BAD_REQUEST");
             Api.Token = null;
             RealWallet = false;
             var challenge = await Api.Post<ChallengeReply>("/auth/challenge", "{\"wallet\":\"" + wallet + "\"}");
             string json = "{\"wallet\":\"" + wallet + "\",\"challenge\":\"" + challenge.challenge +
                           "\",\"signature\":\"" + Sign(wallet, challenge.challenge) + "\"}";
-            Api.Token = (await Api.Post<TokenReply>("/auth/verify", json)).token;
-            Wallet = wallet;
-            PlayerPrefs.SetString(WalletKey, wallet);
+            Accept(wallet,(await Api.Post<TokenReply>("/auth/verify", json)).token);
         }
 
-        /// <summary>Signs in with the Solana wallet that is already unlocked: the server's challenge is signed with its key.</summary>
-        public static async Awaitable LoginWithSolana()
+        internal static void Accept(string wallet,string token,bool external=false)
         {
-            if (!Chain.SolanaWallet.Connected) throw new ApiException("UNAUTHORIZED", "Conecta tu billetera primero.");
-            string wallet = Chain.SolanaWallet.Address;
-            Api.Token = null;
-            var challenge = await Api.Post<ChallengeReply>("/auth/challenge", "{\"wallet\":\"" + wallet + "\"}");
-            string signature = await Chain.SolanaWallet.Sign(challenge.challenge);
-            string json = "{\"wallet\":\"" + wallet + "\",\"challenge\":\"" + challenge.challenge + "\",\"signature\":\"" + signature + "\"}";
-            Api.Token = (await Api.Post<TokenReply>("/auth/verify", json)).token;
+            Api.Token = token;
             Wallet = wallet;
-            RealWallet = true;
+            RealWallet = external;
+            if(!external)PlayerPrefs.SetString(WalletKey, wallet);
         }
 
         public static void Logout()
         {
             Api.Token = null;
             Wallet = null;
+            PendingResult = null;
             if (RealWallet) Chain.SolanaWallet.Disconnect();
             RealWallet = false;
         }

@@ -1,0 +1,92 @@
+using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Divine.Core;
+using DivineEclipse.Net;
+using Newtonsoft.Json.Linq;
+
+namespace DivineEclipse.Experience
+{
+    public sealed partial class LiveBackend
+    {
+        readonly Dictionary<string,LedgerView> statements=new Dictionary<string,LedgerView>();
+        LedgerView View(string id)
+        {
+            if(!statements.TryGetValue(id,out var view))
+                statements[id]=view=new LedgerView(User.wallet,id,Rules.rulesVersion);
+            return view;
+        }
+        // ASP.NET serializes HTTP DTOs in camel case. The socket uses
+        // JsonSerializer directly, so nested transfers keep CLR member names.
+        static LedgerEntry Transfer(JToken token)
+        {
+            if(token is not JObject row)throw new InvalidOperationException("BAD_RESPONSE");
+            string from=(string)(row["from"]??row["From"]),to=(string)(row["to"]??row["To"]);
+            var amount=row["amount"]??row["Amount"];
+            if(string.IsNullOrEmpty(from)||string.IsNullOrEmpty(to)||amount?.Type!=JTokenType.Integer)
+                throw new InvalidOperationException("BAD_RESPONSE");
+            return new LedgerEntry(from,to,(long)amount);
+        }
+        void AddEntry(string id,JToken row,bool realtime)
+        {
+            var v=View(id);
+            var entries=row["entries"].Select(Transfer).ToArray();
+            if(!v.Apply((int)row["seq"],(string)row["eventId"],(string)row[realtime?"kind":"type"],entries,realtime?Now:0))return;
+            if(id==Current.Id)Current.Sequence=v.Seq;
+            for(int i=v.Rows.Count-1;i>=0&&v.Rows[i].seq==v.Seq;i--)User.Record(v.Rows[i]);
+        }
+        static string Route(string id,string path)=>"/matches/"+Uri.EscapeDataString(id)+"/"+path;
+        public async Task<List<Activity>> Ledger(string id,int after)
+        {
+            if(string.IsNullOrEmpty(id))
+            {
+                var ids=User.history.Select(h=>h.id).ToList();
+                ids.Reverse();
+                if(!string.IsNullOrEmpty(User.openMatchId))ids.Add(User.openMatchId);
+                foreach(var key in ids.Distinct())await Ledger(key,after);
+                return User.activity;
+            }
+            var v=View(id);
+            var raw=await Gate(Api.Get<string>(Route(id,"ledger?after="+v.Seq)));
+            foreach(var row in JArray.Parse(raw))AddEntry(id,row,false);
+            return v.Rows.Where(r=>r.seq>after).ToList();
+        }
+        public async Task<List<Receipt>> History()
+        {
+            var user=await Me();
+            if(Rules.plates!=null)user.totals=await Gate(Calls.Stats());
+            return user.history;
+        }
+        public Task<Receipt> Result(string id)=>Outcome(id,"result");
+        public Task<Receipt> Settlement(string id)=>Outcome(id,"settlement");
+        async Task<Receipt> Outcome(string id,string path)
+        {
+            var obj=JObject.Parse(await Gate(Api.Get<string>(Route(id,path))));
+            var room=await Gate(Calls.Match(id));
+            await Ledger(id,0);
+            var result=RecordResult(id,obj,room.players);
+            if(path=="settlement")await Me();return result;
+        }
+        Receipt RecordResult(string id,JToken obj,PlayerRow[] roster)
+        {
+            string[] standings=obj["standings"].Values<string>().ToArray();
+            var amounts=((JObject)obj["payouts"]).Properties().ToDictionary(p=>p.Name,p=>(long)p.Value);
+            var r=View(id).Receipt(standings,amounts,(string)obj["state"],0);
+            var me=roster.FirstOrDefault(w=>w.wallet==User.wallet);
+            r.heroes=standings.Select(w=>roster.FirstOrDefault(x=>x.wallet==w)?.champion).ToArray();
+            r.pantheon=me?.pantheon;r.champion=me?.champion;
+            r.winnerPantheon=roster.FirstOrDefault(w=>w.wallet==standings.FirstOrDefault())?.pantheon;
+            if(Current.Id==id)
+            {
+                if(Current.Abandoned)r.reason="ABANDONED";
+                Current.Result=r;
+                Current.Transition(Enum.Parse<Phase>(r.state),true);
+                User.openMatchId=null;
+            }
+            var i=User.history.FindIndex(h=>h.id==id);
+            if(i<0)User.history.Insert(0,r);else User.history[i]=r;
+            return r;
+        }
+    }
+}

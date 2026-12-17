@@ -1,0 +1,184 @@
+#practice {
+    --ink: #11172a;
+    --plate: rgba(13, 21, 43, 0.96);
+    --edge: #596788;
+    --ivory: #f8f5ed;
+    --muted: #d2dcf2;
+    --accent: #ffd684;
+    --active: #fee5af;
+    --hp: #13705f;
+    --xp: #ffc45a;
+    --danger: #fc7966;
+    --size: 18px;
+    --small: 16px;
+    --radius: 8px;
+    font-size: var(--size);
+    color: var(--ivory);
+}
+#practice Label, #practice Button {
+    margin: 0;
+    padding: 0;
+    color: var(--ivory);
+    -unity-text-align: middle-left;
+    flex-shrink: 0;
+}
+#practice Button {
+    background-image: none;
+    background-color: var(--plate);
+    border-width: 1px;
+    border-color: var(--edge);
+    border-radius: var(--radius);
+    -unity-text-align: middle-center;
+    transition-property: background-color, border-color;
+    transition-duration: .12s;
+}
+#practice Button:hover, #practice Button:focus { border-color: var(--ivory); background-color: #304464; }
+#practice Button:active { background-color: #47516a; }
+#practice, #practice .cover { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+#practice.hidden, #practice .hidden { display: none; }
+#practice .row { flex-direction: row; align-items: center; }
+#practice .split { justify-content: space-between; }
+#practice .center { -unity-text-align: middle-center; }
+#practice .accent, #practice .kicker { color: var(--accent); -unity-font-style: bold; }
+#practice .kicker { letter-spacing: 2px; font-size: 16px; }
+#practice .title { -unity-font-style: bold; font-size: 36px; }
+#practice .bold { -unity-font-style: bold; }
+#practice .grow, #practice .spacer { flex-grow: 1; }
+#practice .small { font-size: var(--small); color: var(--muted); }
+#sky {
+    background-color: var(--ink);
+    background-image: url("../../../Art/UI/DE_Eclipse_Chart.png");
+    background-size: cover;
+    background-position: center;
+}
+#selection {
+    position: absolute;
+    left: 50%; top: 50%; translate: -50% -50%;
+    width: 1280px; height: 720px;
+    padding: 18px 46px;
+}
+.heading { height: 87px; border-bottom-width: 1px; border-color: var(--edge); }
+#seal { width: 54px; height: 54px; margin-right: 18px; }
+#practice .ai-label { color: var(--muted); margin-right: 15px; }
+#practice .count { width: 62px; height: 44px; margin-left: 6px; font-size: 20px; -unity-font-style: bold; }
+#practice .selected { border-color: var(--accent); color: var(--accent); background-color: #423c37; }
+.selection-body { height: 551px; }
+#grid { width: 599px; height: 507px; justify-content: space-between; }
+.column { align-items: center; height: 100%; width: 140px; justify-content: space-between; }
+#practice .realm { font-size: var(--small); letter-spacing: 2px; -unity-font-style: bold; }
+#practice .card { transition-property: border-color; transition-duration: 0.12s; width: 140px; height: 112px; overflow: hidden; justify-content: flex-end; align-items: center; }
+#practice .card:hover .face { scale: 1.06 1.06; }
+#practice .card:hover .card-name { color: var(--accent); }
+#practice .card.selected { border-width: 3px; border-color: var(--accent); }
+#practice .face { transition-property: scale; transition-duration: 0.13s; width: 140px; height: 140px; position: absolute; top: -22px; }
+/* The name occupies the lower 28 px. Raise the eyeline on tall headpieces
+   while retaining the full, square portrait in the detail panel. */
+#practice #pick-Raijin .face, #practice #pick-Viracocha .face { top: -37px; }
+#practice #pick-Horus .face, #practice #pick-Neith .face, #practice #pick-Anubis .face,
+#practice #pick-Ra .face, #practice #pick-Pachamama .face, #practice #pick-Tsukuyomi .face,
+#practice #pick-Susanoo .face { top: -32px; }
+#practice .card-name { width: 144px; height: 28px; -unity-text-align: middle-center; font-size: 17px; background-color: rgba(10,15,31,0.97); }
+#practice .card.selected .card-name, #practice .card.selected:hover .card-name { background-color: var(--accent); color: var(--ink); -unity-font-style: bold; }
+#details { width: 534px; height: 507px; justify-content: space-between; }
+.identity { height: 164px; }
+#portrait { height: 164px; width: 164px; border-width: 1px; border-color: var(--edge); border-radius: 12px; }
+.bio { margin-left: 24px; }
+#practice #champion { font-size: 46px; margin-bottom: 8px; }
+#practice .realm-0 { color: #aee0ff; }
+#practice .realm-1 { color: #ffa9ad; }
+#practice .realm-2 { color: #ffdb81; }
+#practice .realm-3 { color: #84f4e5; }
+#practice .stats { color: var(--muted); height: 24px; }
+#kit { height: 252px; justify-content: space-between; }
+.action { height: 62px; border-top-width: 1px; border-color: var(--edge); }
+.glyph { width: 46px; height: 46px; margin-right: 13px; }
+#practice .key { width: 65px; -unity-text-align: middle-center; background-color: var(--plate); padding: 5px; border-color: var(--edge); border-width: 1px; border-radius: 6px; color: var(--accent); font-size: var(--small); -unity-font-style: bold; }
+#practice .primary, #practice Button.primary:focus { background-color: var(--accent); color: var(--ink); border-color: var(--accent); height: 57px; -unity-font-style: bold; font-size: 21px; }
+#practice Button.primary:hover { background-color: var(--active); }
+#practice Button.primary:active { background-color: #daa65b; }
+.help { height: 46px; justify-content: space-between; border-top-width: 1px; border-color: var(--edge); }
+#practice .help Label { color: var(--muted); font-size: 16px; }
+.hud { background-color: var(--plate); border-color: var(--edge); border-width: 1px; border-radius: var(--radius); }
+#player { position: absolute; left: 18px; top: 16px; width: 310px; padding: 8px; }
+#avatar { width: 72px; height: 72px; border-radius: 6px; }
+.meters { margin-left: 11px; width: 207px; }
+.track { background-color: #080d1c; height: 22px; border-radius: 3px; margin: 4px 0px 0px 0px; overflow: hidden; }
+.fill { height: 100%; background-color: var(--hp); }
+#practice #hp-text { font-size: 16px; }
+.xp { height: 5px; margin-bottom: 3px; }
+#xp { background-color: var(--xp); }
+#labels { position: absolute; left: 18px; top: 110px; align-items: flex-start; }
+#practice .badge { background-color: var(--plate); font-size: 16px; padding: 6px 12px; margin: 3px 0px; border-radius: 6px; }
+#practice #effects { white-space: normal; max-width: 315px; color: var(--accent); }
+#phasebox { position: absolute; top: 16px; align-items: center; left: 50%; translate: -50% 0; }
+.clock { padding: 7px 17px; height: 49px; }
+#practice #time { font-size: 25px; margin-right: 13px; }
+#practice #skip { width: 166px; height: 42px; margin-top: 5px; margin-bottom: 4px; border-color: var(--accent); color: var(--accent); }
+#practice #warning, #practice .alert { color: #ffebe3; background-color: #862d36; }
+#practice #toast { color: var(--accent); }
+#practice .cool { text-shadow: 0 1px 1px #050819; }
+#practice #pause { position: absolute; top: 16px; right: 185px; width: 78px; height: 42px; }
+#practice #map { position: absolute; right: 17px; top: 16px; width: 156px; height: 156px; border-radius: 80px; }
+#practice #map.expanded { width: 404px; height: 404px; border-radius: 204px; }
+#stick {
+    width: 132px; height: 132px; border-width: 2px; border-radius: 70px;
+    background-color: rgba(15, 21, 41, 0.78); border-color: rgba(248, 245, 237, .63);
+    position: absolute; left: 44px; bottom: 44px; align-items: center; justify-content: center;
+}
+#nub { width: 61px; height: 61px; border-radius: 32px; border-width: 2px; border-color: var(--accent); background-color: rgba(19,28,49,.85); }
+#hotbar { position: absolute; right: 32px; bottom: 31px; align-items: flex-end; }
+#practice .cast {
+    width: 84px; height: 84px; background-color: var(--ink);
+    margin-left: 12px; border-radius: 15px; border-width: 2px; border-color: var(--accent);
+}
+#practice .basic { width: 101px; height: 101px; }
+#practice .cast:hover, #practice .aiming { border-color: var(--ivory); }
+#practice .cast.dim { border-color: var(--edge); }
+#practice .cool { background-color: rgba(10,14,30,0.96); font-size: 24px; -unity-font-style: bold; border-radius: 12px; }
+#practice .locked { font-size: 17px; background-color: rgba(6,10,26,0.97); color: var(--active); }
+#practice .shortcut {
+    position: absolute; top: -13px; left: 50%; translate: -50% 0; min-width: 28px;
+    padding: 2px 7px; -unity-text-align: middle-center;
+    background-color: var(--ink); border-color: var(--edge); border-width: 1px; border-radius: 5px;
+    font-size: var(--small); color: var(--accent); -unity-font-style: bold;
+}
+#practice #aim-info { position: absolute; right: 34px; bottom: 151px; }
+#modal { align-items: center; justify-content: center; background-color: rgba(8,11,25,.66); }
+.dialog { padding: 30px 36px; align-items: center; width: 432px; background-color: var(--ink); border-width: 1px; border-color: var(--edge); border-radius: 12px; }
+#practice #outcome { margin-top: 6px; }
+#practice #totals { margin: 9px 0 20px 0; color: var(--muted); }
+#practice .dialog Button { width: 100%; height: 50px; margin-top: 8px; }
+
+#hp.critical { background-color: #bb3444; }
+#practice .compact #player { scale: 0.83 0.83; transform-origin: top left; }
+#practice .compact #labels { top: 93px; }
+#practice .compact #hotbar { scale: 0.85 0.85; transform-origin: bottom right; }
+#practice .compact #phasebox { scale: 0.9 0.9; transform-origin: center top; }
+#practice .compact #map { scale: 0.82 0.82; transform-origin: top right; }
+#practice .compact #pause { right: 154px; }
+
+#practice .map-name {
+    display: none; position: absolute; font-size: var(--small); -unity-font-style: bold;
+    color: var(--ivory); letter-spacing: 1px; text-shadow: 0 1px 2px #030718;
+}
+#practice .expanded .map-name { display: flex; }
+.nw { left: 14%; top: 18%; }
+.ne { right: 13%; top: 18%; }
+.sw { left: 15%; bottom: 18%; }
+.se { right: 13%; bottom: 18%; }
+#practice .legend { top: 101%; right: 0; width: 410px; white-space: normal; -unity-text-align: middle-center; background-color: var(--plate); padding: 6px 12px; border-radius: var(--radius); letter-spacing: 0; }
+#practice #map.expanded { right: 30px; }
+#practice .card-name { -unity-font-style: bold; }
+#practice .cast.dim { opacity: 0.94; }
+#practice .cast.aiming { scale: 1.07 1.07; }
+#practice .action .small { font-size: 17px; }
+#practice .heading .title { letter-spacing: 0; }
+#practice .help Label { font-size: 17px; }
+#practice .help .touch { color: var(--active); }
+
+#practice .tag {
+    position: absolute; left: 0; top: 0; width: 84px; align-items: flex-start;
+    background-color: rgba(7, 13, 30, 0.90); border-radius: 4px; overflow: hidden;
+}
+#practice .tag Label { align-self: center; font-size: 13px; height: 17px; -unity-font-style: bold; }
+#practice .tag VisualElement { height: 4px; }

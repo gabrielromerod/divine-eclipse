@@ -1,0 +1,100 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="Practice.uss" />
+  <ui:VisualElement name="practice" class="cover hidden" picking-mode="Ignore">
+    <ui:VisualElement name="sky" class="cover" picking-mode="Ignore" />
+    <ui:VisualElement name="safe" class="cover" picking-mode="Ignore">
+      <ui:VisualElement name="selection">
+        <ui:VisualElement class="row heading">
+          <ui:VisualElement name="seal" picking-mode="Ignore" />
+          <ui:VisualElement class="grow">
+            <ui:Label name="practice-heading" class="kicker"/>
+            <ui:Label name="practice-select" class="title"/>
+          </ui:VisualElement>
+          <ui:Label name="practice-ai" class="ai-label"/>
+          <ui:VisualElement class="row switch">
+            <ui:Button name="few" class="count"/>
+            <ui:Button name="many" class="count"/>
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="row selection-body">
+          <ui:VisualElement name="grid" class="row"/>
+          <ui:VisualElement class="spacer"/>
+          <ui:VisualElement name="details">
+            <ui:VisualElement class="row identity">
+              <ui:VisualElement name="portrait"/>
+              <ui:VisualElement class="bio">
+                <ui:Label name="role" class="kicker"/>
+                <ui:Label name="champion" class="title"/>
+                <ui:Label name="stats" class="stats"/>
+                <ui:Label name="range" class="stats"/>
+              </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="kit"/>
+            <ui:Button name="enter" class="primary"/>
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="row help">
+          <ui:Label name="practice-keyboard"/>
+          <ui:Label class="touch" name="practice-drag"/>
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement name="game" class="cover hidden" picking-mode="Ignore">
+        <ui:VisualElement name="tags" class="cover" picking-mode="Ignore"/>
+        <ui:VisualElement name="player" class="hud row">
+          <ui:VisualElement name="avatar"/>
+          <ui:VisualElement class="meters">
+            <ui:VisualElement class="row split">
+              <ui:Label name="player-name" class="bold"/>
+              <ui:Label name="level" class="accent"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="health" class="track">
+              <ui:VisualElement name="hp" class="fill"/>
+              <ui:Label name="hp-text" class="cover center bold"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="track xp">
+              <ui:VisualElement name="xp" class="fill"/>
+            </ui:VisualElement>
+            <ui:Label name="xp-text" class="small"/>
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="labels" picking-mode="Ignore">
+          <ui:Label name="location" class="badge"/>
+          <ui:Label name="effects" class="badge"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="phasebox" picking-mode="Ignore">
+          <ui:VisualElement class="row hud clock">
+            <ui:Label name="time" class="bold"/>
+            <ui:Label name="phase" class="accent"/>
+          </ui:VisualElement>
+          <ui:Button name="skip"/>
+          <ui:Label name="warning" class="badge hidden" picking-mode="Ignore"/>
+          <ui:Label name="toast" class="badge hidden" picking-mode="Ignore"/>
+        </ui:VisualElement>
+        <ui:Button name="pause"/>
+        <ui:Button name="map">
+          <ui:VisualElement name="radar" class="cover" picking-mode="Ignore"/>
+          <ui:Label class="map-name nw" name="practice-west" picking-mode="Ignore"/>
+          <ui:Label class="map-name ne" name="practice-north" picking-mode="Ignore"/>
+          <ui:Label class="map-name sw" name="practice-south" picking-mode="Ignore"/>
+          <ui:Label class="map-name se" name="practice-east" picking-mode="Ignore"/>
+          <ui:Label class="map-name legend" name="practice-legend" picking-mode="Ignore"/>
+        </ui:Button>
+        <ui:VisualElement name="stick">
+          <ui:VisualElement name="nub" picking-mode="Ignore"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="hotbar" class="row" picking-mode="Ignore"/>
+        <ui:Label name="aim-info" class="badge hidden" picking-mode="Ignore"/>
+      </ui:VisualElement>
+      <ui:VisualElement name="modal" class="cover hidden">
+        <ui:VisualElement class="dialog">
+          <ui:Label name="recap" class="kicker"/>
+          <ui:Label name="outcome" class="title"/>
+          <ui:Label name="totals"/>
+          <ui:Button name="resume" class="primary"/>
+          <ui:Button name="restart"/>
+          <ui:Button name="choose"/>
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

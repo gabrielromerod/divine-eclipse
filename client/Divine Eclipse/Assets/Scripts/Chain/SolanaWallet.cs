@@ -30,15 +30,15 @@ namespace DivineEclipse.Chain
         public static async Awaitable ConnectPhoneApp()
         {
             if (!PhoneAppsAvailable)
-                throw new Exception("Phantom se conecta desde el celular (Android o iOS).");
+                throw new InvalidOperationException("PHONE_REQUIRED");
             WalletHost.Ensure();
             Debug.Log("[Wallet] asking the wallet app to connect");
             var login = Web3.Instance.LoginWalletAdapter();
             if (await Task.WhenAny(login, Task.Delay(ConnectSeconds * 1000)) != login)
-                throw new Exception("Phantom no respondió. Ábrela, activa Devnet y vuelve a intentarlo.");
-            if (login.IsFaulted) { Debug.LogError("[Wallet] connect failed: " + login.Exception); throw new Exception("No se pudo abrir la billetera: " + login.Exception?.GetBaseException().Message); }
+                throw new InvalidOperationException("WALLET_TIMEOUT");
+            if (login.IsFaulted) throw new InvalidOperationException("WALLET_CONNECT", login.Exception);
             if (login.Result == null)
-                throw new Exception("No se pudo conectar con tu billetera. Abre Phantom, ponla en modo Devnet y vuelve a intentarlo.");
+                throw new InvalidOperationException("WALLET_CONNECT");
             Debug.Log("[Wallet] connected " + login.Result.PublicKey.Key);
         }
 

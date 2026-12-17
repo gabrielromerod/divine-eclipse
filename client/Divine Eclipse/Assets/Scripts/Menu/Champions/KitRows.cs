@@ -6,7 +6,6 @@ namespace DivineEclipse.Menu
     /// <summary>The four action rows of the arena's details panel: icon, name, numbers and key.</summary>
     public sealed class KitRows
     {
-        static readonly string[] Keys = { "Espacio", "Q", "E", "R" };
         readonly VisualElement[] icons = new VisualElement[4];
         readonly Label[] names = new Label[4], notes = new Label[4];
 
@@ -21,7 +20,7 @@ namespace DivineEclipse.Menu
                 names[slot] = new Label(); names[slot].AddToClassList("bold");
                 notes[slot] = new Label(); notes[slot].AddToClassList("small");
                 info.Add(names[slot]); info.Add(notes[slot]);
-                var key = new Label(Keys[slot]); key.AddToClassList("key");
+                var key = new Label(Words.T("input."+slot)); key.AddToClassList("key");
                 row.Add(icons[slot]); row.Add(info); row.Add(key);
                 kit.Add(row);
             }
@@ -32,7 +31,7 @@ namespace DivineEclipse.Menu
             for (int i = 0; i < 4; i++)
             {
                 icons[i].style.backgroundImage = art.icons[i];
-                names[i].text = kit.actions[i].name;
+                names[i].text = Words.T("ability."+kit.id+"."+i);
                 notes[i].text = KitText.Action(kit.actions[i], i, stats);
             }
         }

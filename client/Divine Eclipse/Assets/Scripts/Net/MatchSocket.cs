@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.IO;
 using System.Net.WebSockets;
 using System.Text;
 using System.Threading;
@@ -12,21 +13,24 @@ namespace DivineEclipse.Net
     /// The WebSocket of one match. Reading happens on a background task and every message waits in
     /// a queue, so the game thread picks them up in its own Update and never blocks.
     /// </summary>
+    #if !UNITY_WEBGL || UNITY_EDITOR
     public sealed class MatchSocket : IDisposable
     {
+        readonly SemaphoreSlim writing = new SemaphoreSlim(1,1);
         readonly ClientWebSocket socket = new ClientWebSocket();
         readonly ConcurrentQueue<string> inbox = new ConcurrentQueue<string>();
         readonly CancellationTokenSource stop = new CancellationTokenSource();
         public string Failure { get; private set; }
         public int Received { get; private set; }
         public string State => socket.State.ToString();
-        public bool Connected => socket.State == WebSocketState.Open;
+        int retiring;
+        public bool Connected => Volatile.Read(ref retiring)==0 && socket.State == WebSocketState.Open;
 
-        public async Task Open(string matchId, string token)
+        public async Task Open(string matchId, string token, int lastSeq=0)
         {
             await socket.ConnectAsync(new Uri(ServerAddress.Socket(matchId)), stop.Token);
             _ = Listen();
-            Send("{\"type\":\"Resume\",\"token\":\"" + token + "\",\"lastSeq\":0}");
+            Send("{\"type\":\"Resume\",\"token\":\"" + token + "\",\"lastSeq\":"+lastSeq+"}");
         }
 
         public bool TryRead(out string message) => inbox.TryDequeue(out message);
@@ -34,35 +38,63 @@ namespace DivineEclipse.Net
         public async void Send(string json)
         {
             if (!Connected) return;
-            try { await socket.SendAsync(Encoding.UTF8.GetBytes(json), WebSocketMessageType.Text, true, stop.Token); }
+            try
+            {
+                await writing.WaitAsync(stop.Token);
+                try { if (Connected) await socket.SendAsync(Encoding.UTF8.GetBytes(json), WebSocketMessageType.Text, true, stop.Token); }
+                finally { writing.Release(); }
+            }
             catch (Exception error) { Failure = error.Message; }
         }
 
         async Task Listen()
         {
             var buffer = new byte[64 * 1024];
-            var text = new StringBuilder();
+            using var text = new MemoryStream();
             try
             {
                 while (!stop.IsCancellationRequested && socket.State == WebSocketState.Open)
                 {
                     var read = await socket.ReceiveAsync(new ArraySegment<byte>(buffer), stop.Token);
                     if (read.MessageType == WebSocketMessageType.Close) break;
-                    text.Append(Encoding.UTF8.GetString(buffer, 0, read.Count));
+                    text.Write(buffer, 0, read.Count);
                     if (!read.EndOfMessage) continue;
                     Received++;
-                    inbox.Enqueue(text.ToString());
-                    text.Clear();
+                    inbox.Enqueue(Encoding.UTF8.GetString(text.GetBuffer(),0,(int)text.Length));
+                    text.SetLength(0);
                 }
             }
-            catch (Exception error) when (!(error is OperationCanceledException)) { Failure = error.Message; }
-            if (Failure == null && !stop.IsCancellationRequested) Failure = "Se cerró la conexión con el servidor.";
+            catch (OperationCanceledException) when (stop.IsCancellationRequested) { }
+            catch (Exception error) { Failure = error.Message; }
+            if (Failure == null && Volatile.Read(ref retiring)==0) Failure = "NO_CONNECTION";
         }
 
         public void Dispose()
         {
-            stop.Cancel();
-            try { socket.Dispose(); } catch (Exception) { }
+            if (Interlocked.Exchange(ref retiring,1)==0) _ = Retire();
+        }
+
+        async Task Retire()
+        {
+            // Serialize the close frame with gameplay writes and bound teardown on a lost link.
+            stop.CancelAfter(1000);
+            try
+            {
+                await writing.WaitAsync(stop.Token).ConfigureAwait(false);
+                try
+                {
+                    if (socket.State == WebSocketState.Open || socket.State == WebSocketState.CloseReceived)
+                        await socket.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, "", stop.Token).ConfigureAwait(false);
+                }
+                finally { writing.Release(); }
+            }
+            catch (Exception error) when (error is WebSocketException || error is OperationCanceledException || error is InvalidOperationException) { }
+            finally
+            {
+                stop.Cancel();
+                socket.Dispose();
+            }
         }
     }
+#endif
 }
