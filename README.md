@@ -91,7 +91,7 @@ flowchart LR
 | [Game server](docs/08-architecture.md#multiplayer-synchronization) | Validate movement, combat, and objectives with an initial authoritative simulation rate of 30 Hz. |
 | [Anchor programs](docs/08-architecture.md#planned-components) | Handle test USDC, pot custody, rules, and final settlement on Solana Devnet in Rust. |
 | [Ephemeral Rollups](docs/08-architecture.md#planned-components) | Track delegated state, contract progress, balances, and rewards. |
-| [Solana Unity SDK](docs/08-architecture.md#planned-components) | Link player wallets and request ticket payments. |
+| [Solana Unity SDK](docs/17-wallet-and-solana-sdk.md#wallet-initialization) | Connect a phone wallet and request Devnet test USDC payments. |
 
 ## Project status
 
@@ -115,7 +115,7 @@ Open [Menu](docs/17-client-states-and-screens.md#first-match) to play a four-sea
 | [Unity player journey](docs/17-client-states-and-screens.md) | [37 screens in four states at three aspect ratios](art/evidence/ui/gallery.json). [A first-time player](art/evidence/ui/proof/player-desktop.txt) completed training, played a match, reviewed a receipt and reopened the account. [Guided demos](docs/17-client-states-and-screens.md#guided-demos) isolate planned rules. |
 | [Training and story](docs/17-client-states-and-screens.md#first-match) | [37 narrated steps](art/evidence/ui/tutorial-capture.json), an [80-second Timeline film](art/renders/cinematic/intro-capture.json) and [licensed fonts and AI narration](docs/art/licenses.md). |
 | [Connection and recovery](docs/17-client-states-and-screens.md#match-recovery) | [15 mock checkpoints](art/evidence/ui/relaunch.txt) verified in a second Unity process. [Local API test](art/evidence/ui/live-api.txt) verified sign-in, socket rejoin and simulated settlement. Server restarts and play across computers remain open. |
-| [Server menu](docs/17-wallet-and-solana-sdk.md) | Server selection, simulated and Devnet sign-in, [champion selection and armor loadouts](docs/21-screens.md). Phone wallet verification and cross-computer play remain pending. |
+| [Server menu](docs/17-wallet-and-solana-sdk.md) | The client supports simulated sign-in and [champion selection and armor loadouts](docs/21-screens.md). Unity now configures the [Devnet wallet adapter](docs/17-wallet-and-solana-sdk.md#wallet-initialization) when a phone connects. [Phantom verification](docs/17-wallet-and-solana-sdk.md#check-a-phone-connection) and cross-computer play remain pending. |
 | [Treasury and armor](docs/07-economy.md#server-prototype) | Simulated wallet, ticket collection, armor purchases, loot, contract credits and settlement. The optional [Devnet wallet path](docs/17-wallet-and-solana-sdk.md) still needs device testing. Every movement is mapped in the [money flow](docs/18-money-flow.md). Match history, player totals and the champion, armor and plate catalogs are stored in SQLite ([schema](docs/20-database.md)); the armor screen shows each pantheon's themed set ([screens](docs/21-screens.md)). Logs go to the console, files and Loki. |
 | [Landing page](docs/16-gameplay-script.md#landing-page) | React and Vite site with champion selection, an altar demo and simulated entry. |
 | [Interfaces and gaps](docs/13-system-map-and-endpoints.md#10-implementation-status) | HTTP and WebSocket routes exist. The [operator console](docs/14-screens-operator-console-and-fakes.md) remains a proposal. |

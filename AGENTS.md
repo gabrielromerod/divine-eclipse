@@ -1,14 +1,14 @@
 # Repository working instructions
 
 Divine Eclipse is a planned mobile 3D battle royale for Solana Blitz v11.  
-The current [four-player server](docs/15-api-guide-for-unity.md) uses simulated signatures and SQLite balances. The planned MVP will use test USDC and a delegated match ledger on MagicBlock.<br>
+The current [four-player server](docs/15-api-guide-for-unity.md) uses simulated signatures and SQLite balances by default. The optional [phone wallet flow](docs/17-wallet-and-solana-sdk.md) uses Devnet test tokens. The planned MVP will use test USDC and a delegated match ledger on MagicBlock.<br>
 Start with the [documentation index](docs/README.md) and [MVP checklist](docs/09-mvp-scope.md).
 
 ## Component map
 
 | Path | Responsibility |
 | --- | --- |
-| `client/` | Unity C# menu, connected matches, arena practice and Sun Trial in `client/Divine Eclipse/`. Solana Unity SDK integration is planned. |
+| `client/` | Unity C# menu, connected matches, arena practice and Sun Trial in `client/Divine Eclipse/`. The embedded Solana Unity SDK uses [runtime wallet options](docs/17-wallet-and-solana-sdk.md#wallet-initialization). Phone verification is pending. |
 | `server/` | Authoritative game server in C# on .NET 10. The money core, matchmaking, login and HTTP API exist, with a SQLite simulated wallet. Run `dotnet test` from `server/`. See [server instructions](server/AGENTS.md). |
 | `programs/` | Planned Rust/Anchor programs and tests for custody, delegation, and settlement |
 | `landing-gods/` | React and Vite landing page. Its wallet modal only simulates entry. |

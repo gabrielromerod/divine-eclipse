@@ -20,6 +20,22 @@ Menu defaults to offline simulation. To use [Live](17-client-states-and-screens.
 | 4 | Home → Wallet | Read the balance and copy the address. In Solana mode, the [SOL](https://faucet.solana.com) and [USDC](https://faucet.circle.com) faucet buttons copy the public address and open the corresponding site. Select Solana Devnet there. |
 | 5 | Payment | Review ticket and armor. In Solana mode the wallet approves a test USDC transfer to the configured Devnet treasury. The client reuses the signature for confirmation retries. |
 
+## Wallet initialization
+
+On Android and iOS, [`SolanaWallet.ConnectPhoneApp()`](../client/Divine%20Eclipse/Assets/Scripts/Chain/SolanaWallet.cs) calls [`WalletHost.Ensure()`](../client/Divine%20Eclipse/Assets/Scripts/Chain/WalletHost.cs) before `LoginWalletAdapter()`. It reuses an existing `Web3.Instance`. When none exists, it creates a `Solana Web3` object that survives scene changes and selects `RpcCluster.DevNet`.
+
+The new host sets `solanaWalletAdapterOptions` in code. It supplies the mobile app name `Divine Eclipse` and initializes the WebGL and Phantom options. This prevents a missing Inspector configuration from leaving the options null during login. The phone check still applies to WebGL and desktop builds.
+
+## Check a phone connection
+
+Use a phone build with Phantom set to Devnet and a reachable [Solana-mode server](15-api-guide-for-unity.md#signing-in-with-a-real-solana-wallet). Choose **Connect with Phantom**, approve the connection and sign the challenge. Confirm the public address shown in Wallet matches the selected account. Repeat after signing out. Verify ticket approval separately with test USDC.
+
+| Connection error | What to check |
+| --- | --- |
+| `PHONE_REQUIRED` | Use Android or iOS for Phantom. In the Editor, choose offline simulation or a simulated server. |
+| `WALLET_TIMEOUT` | The wallet did not respond within 90 seconds. Open Phantom on Devnet and retry. |
+| `WALLET_CONNECT` | The adapter failed or returned no account. Check the selected account and approve the connection when prompted. |
+
 ## The SDK in the project
 
 The Solana Unity SDK by MagicBlock is installed as an embedded package at `client/Divine Eclipse/Packages/com.solana.unity_sdk`, pinned to a commit. It is not added through the Package Manager because the released SDK does not compile on Unity 6000.7: it embeds UniTask with an editor-only task tracker that uses TreeView classes Unity removed. The install script deletes that folder, which only affects a debugging window.

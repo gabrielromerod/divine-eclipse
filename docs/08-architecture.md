@@ -6,11 +6,15 @@ Source: design doc §8 · [Spanish original](source/Divine_Eclipse.es.md)
 
 ## Current implementation
 
-The Unity [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) defaults to an offline four-player simulation. The [shared backend interface](17-client-states-and-screens.md#screen-to-backend-map) also supports the [.NET 10 API](../server/src/Divine.Api/Program.cs) through LiveBackend. HTTP handles login, matchmaking, champion selection and simulated payment. The [connected client](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/LiveFeed.cs) sends commands over WebSocket and mirrors server snapshots in Arena_MVP. The [combat server](../server/src/Divine.Combat) runs the fight at 30 Hz. [World rules](../server/src/Divine.Combat/World/WorldRules.cs) check objective positions once per second.
+The Unity [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) defaults to an offline four-player simulation. The [shared backend interface](17-client-states-and-screens.md#screen-to-backend-map) also supports the [.NET 10 API](../server/src/Divine.Api/Program.cs) through LiveBackend. HTTP handles login, matchmaking, champion selection and payment confirmation. The server simulates wallets by default. With `Wallet=solana`, the [Unity wallet adapter](17-wallet-and-solana-sdk.md#wallet-initialization) asks a phone wallet to sign the challenge and Devnet payment. The [interim treasury](decisions/2026-12-17-interim-devnet-treasury.md) receives test USDC. The [connected client](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/LiveFeed.cs) sends commands over WebSocket and mirrors server snapshots in Arena_MVP. The [combat server](../server/src/Divine.Combat) runs the fight at 30 Hz. [World rules](../server/src/Divine.Combat/World/WorldRules.cs) check objective positions once per second.
 
 [SQLite adapters](../server/src/Divine.Persistence) store profiles, sessions, simulated funds and ledger records. Active fights remain in memory. A stored ledger alone cannot restore a match after a restart. See the [API guide](15-api-guide-for-unity.md) and [remaining checks](16-gameplay-script.md#what-is-not-built-or-not-checked).
 
 Opening Arena_MVP directly starts [local practice](06-match-flow.md#local-arena-practice). It has no stake or payouts. The [landing page](16-gameplay-script.md#landing-page) has a separate entry demo.
+
+### Unity build settings
+
+The [dedicated-server content settings](../client/Divine%20Eclipse/ProjectSettings/Packages/com.unity.dedicated-server/ContentSelectionSettings.asset) enable safety checks. Automatic stripping of rendering, UI and audio components is disabled, and the custom component list is empty. The [authoritative match server](../server/AGENTS.md) still runs on .NET 10.
 
 ## Planned components
 

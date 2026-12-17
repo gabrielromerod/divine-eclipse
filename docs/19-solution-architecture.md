@@ -26,6 +26,7 @@ Rules for every implementation: the client never awards money, each event has a 
 
 | Layer | Class | One job | State |
 | --- | --- | --- | --- |
+| Client | [`WalletHost`](17-wallet-and-solana-sdk.md#wallet-initialization) | Reuse the SDK instance or create a persistent Devnet host with wallet options | Implemented in Unity |
 | Client | `SolanaWallet` | Connect the wallet app and ask it to sign | Built. Phantom untested |
 | Client | `TicketPayment` | Build the USDC transfer the wallet signs | Built, never run for real |
 | Client | `Session` | Sign in and keep the token | Built |

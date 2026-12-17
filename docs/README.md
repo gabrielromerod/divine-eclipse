@@ -24,7 +24,7 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 | [§17 · Unity player journey](17-client-states-and-screens.md) | First launch, all 37 screens, offline recovery, demos and the Live adapter checklist |
 | [Screen gallery](../art/evidence/ui/index.html) · [Training](../art/evidence/ui/tutorial.mp4) · [Opening film](../art/renders/cinematic/intro.mp4) | Compare the three layouts, watch the narrated course and review the in-engine film |
 | [Client licenses](art/licenses.md) | Font licenses, offline narrator and production tools |
-| [§17 · Wallet screens and the Solana SDK](17-wallet-and-solana-sdk.md) | Real-wallet sign-in flow, who holds which key, and how the SDK is installed |
+| [§17 · Wallet screens and the Solana SDK](17-wallet-and-solana-sdk.md) | Devnet sign-in, key ownership, [adapter initialization](17-wallet-and-solana-sdk.md#wallet-initialization) and [phone troubleshooting](17-wallet-and-solana-sdk.md#check-a-phone-connection) |
 | [Ability and economy glossary](glossary.md) | USDC terms and original Spanish ability names |
 | [Arena controls](06-match-flow.md#playing-in-unity) · [Movement audit](art/movement-audit.md) · [Practice tests](art/qa-report.md#local-practice) | How to explore the 160 m arena, fight camps and rivals, and reproduce traversal checks |
 | [Art direction](art/style-guide.md) · [Manifest](art/asset-manifest.md) | Pantheon palettes, original sources, Unity paths and per-asset budgets |
