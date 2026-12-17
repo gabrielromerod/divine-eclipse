@@ -45,6 +45,13 @@ External operations for this pass include Git ref checks and local commits, Unit
 - 15 Edit Mode tests passed. Verified exact quotes including one micro-unit, waiting-room restart, shared deadline, declined and expired payments, locked picks, cancel and retry with a single debit. See art/evidence/ui/entry.jsonl.
 - All three pre-match click paths reached a paid room. Tablet review found a control below its card and an invisible wallet activity action. Constraining the scroll regions and checking all primary buttons against the viewport.
 - The second 4:3, 16:9 and 19.5:9 click pass reached confirmed payment with the controls visible. See art/evidence/ui/payment-controls.txt and */Stake-ready.jpg.
+- Staged the arena gallery with the existing game prefabs and terrain. The first pass exposed an obstructed guardian and buff camp. Reframing and adding live loot and relic markers. See Assets/Editor/Journey/GuideArt.cs.
+- Catalog rebuilt with 25 arena views. Loading now waits on actual Unity asset progress and mock simulation or live snapshot readiness. Starting the first Mobile-preset loading measurement in the editor.
+- Standalone Play Mode stripped the Mobile and Web quality names. The first benchmark stopped without results. Settings now include explicit references to all three project render assets, following FrameReview. The benchmark checks the applied pipeline by name.
+- Cold Mobile_RPAsset on M5 Pro recorded 13 frames with a 1,239.82 ms scene load spike and 494.28 ms at handoff. Baseline in art/evidence/ui/performance/baseline.csv. Preloading during stake selection and spreading actor construction across frames. Recording both intervals.
+- First staged handoff took 236.0 ms for 20 actors. Found a destroyed camera reference on Editor shutdown. Guarded teardown and disabled world rendering behind the opaque loading art.
+- The 4:3 loading capture now shows the real assembly counter beside the sigils and Zeus. Repeating the Mobile-preset benchmark after suppressing the hidden camera and retaining the three width captures.
+- 2026-12-17 · Paid-room handoff passes at all three widths. On Mobile_RPAsset in the M5 Pro editor, warm handoff averaged 5.19 ms per frame, p95 29.79 ms, max 37.22 ms over 21 uncapped frames. Preload max 100.70 ms. Cold and warm runs are distinct. No physical-device FPS measured. See art/evidence/ui/performance/.
 
 ## Presentation polish · 2026-12-16
 

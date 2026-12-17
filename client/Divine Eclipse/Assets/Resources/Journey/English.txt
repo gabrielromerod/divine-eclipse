@@ -571,3 +571,19 @@ pay.wallet	From your test wallet   ·   {0}
 pay.risk	Only test funds are used here. In the planned mainnet version, a ticket and any broken armor could be lost. Leaving a paid match forfeits earnings.
 pay.simulate	Pay {0}
 pay.others	Waiting for the other payments. If funding expires, the cancelled room returns your entry.
+load.chosen	YOUR CHAMPION
+load.rivals	RIVALS
+load.identity	{0}   ·   {1}
+load.assets	ENTERING THE ECLIPSE
+load.wait	CONNECTING TO THE MATCH
+load.attach	PREPARING THE FIELD
+load.waiting	Arena ready   ·   Waiting for match
+load.ready	Arena ready   ·   Match ready
+load.percent	Arena assets   ·   {0}%
+tip.0	Carry each {0} bounty to a green sanctuary. Falling or abandoning first drops it.
+tip.1	An active purple altar pays {0} on contact, then every {1} seconds while held.
+tip.2	Preparation lasts {0}. While its health floor holds, no champion can fall below 1 HP.
+tip.3	Camps and bosses grant XP or temporary powers. They never pay test USDC.
+tip.4	Losing a fight preserves secured earnings. Leaving while alive forfeits them, with no ticket refund.
+tip.5	Hold the center alone for {0} seconds to claim a funded Final Eclipse relic.
+load.actors	Champions and creatures   ·   {0} / {1}

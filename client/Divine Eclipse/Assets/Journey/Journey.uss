@@ -169,3 +169,10 @@
 .wallet-columns .field { margin-bottom: 6px; }
 .wallet-columns .button.primary { min-height: 53px; }
 .compact-screen .wallet-columns > .card { padding: 12px 17px; }
+
+.loading-info { position: absolute; top: 10%; left: 4.2%; background-color: rgba(7,10,27,.81); padding: 16px 26px; border-left-width: 2px; border-left-color: var(--gold); border-bottom-right-radius: 25px;}
+.reveal { position: absolute; right: 0; width: 46%; height: 85%; top: 0; }
+.load-edge {position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 5%; background-color: rgba(6,8,26,.95); }
+.load-edge .track {margin-top: 9px;}
+.load-edge .micro {margin-top: 6px;}
+.compact-screen .loading-info { padding: 16px; }

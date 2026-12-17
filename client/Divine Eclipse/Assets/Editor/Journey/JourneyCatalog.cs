@@ -22,7 +22,10 @@ namespace DivineEclipse.Tools
         public static void Build()
         {
             AssetDatabase.Refresh();
-            Load<GameSettings>("GameSettings");
+            var settings=Load<GameSettings>("GameSettings");
+            settings.pipelines=new[]{"Mobile","Web","Desktop"}.Select(id=>
+                AssetDatabase.LoadAssetAtPath<UnityEngine.Rendering.RenderPipelineAsset>("Assets/Settings/"+id+"_RPAsset.asset")).ToArray();
+            EditorUtility.SetDirty(settings);
             var art=Load<JourneyAssets>("Art");
             art.shell=Source<VisualTreeAsset>("Shell.uxml");
             art.styles=Source<StyleSheet>("Journey.uss");

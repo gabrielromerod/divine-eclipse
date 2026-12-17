@@ -183,9 +183,14 @@ namespace DivineEclipse.Visuals
                 return;
             }
             if(plate?.parent!=parent)Tag(parent);
-            var point=RuntimePanelUtils.CameraTransformWorldToPanel(parent.panel,
-                Body.position+Vector3.up*height,cam);
-            Vector2 p=parent.WorldToLocal(point);
+            var world=Body.position+Vector3.up*height;
+            Vector2 p;
+            if(cam.targetTexture)
+            {
+                var q=cam.WorldToViewportPoint(world);
+                p=new Vector2(q.x*parent.contentRect.width,(1-q.y)*parent.contentRect.height);
+            }
+            else p=parent.WorldToLocal(RuntimePanelUtils.CameraTransformWorldToPanel(parent.panel,world,cam));
             bool onScreen=p.x>=42 && p.x<parent.contentRect.width-42 && p.y>24 && p.y<parent.contentRect.height-18;
             plate.style.display=onScreen?DisplayStyle.Flex:DisplayStyle.None;
             if(!onScreen)return;

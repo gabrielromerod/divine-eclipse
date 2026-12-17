@@ -1,0 +1,14 @@
+frame,elapsedMs,frameMs,assetProgress,streamReady,arenaReady
+0,1239.822,1239.822,0.0000,True,False
+1,1331.222,91.400,0.9000,True,False
+2,1372.777,41.555,0.9000,True,False
+3,1391.983,19.205,0.9000,True,False
+4,1412.767,20.785,0.9000,True,False
+5,1427.053,14.285,0.9000,True,False
+6,1449.511,22.459,0.9000,True,False
+7,1471.628,22.117,0.9000,True,False
+8,1481.408,9.781,0.9000,True,False
+9,1490.794,9.386,0.9000,True,False
+10,1514.538,23.744,0.9000,True,False
+11,1518.426,3.888,0.9000,True,False
+12,2012.709,494.283,1.0000,True,True

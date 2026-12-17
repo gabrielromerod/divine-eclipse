@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5964d94d3220441e4923eba73cc1bf92, type: 3}
   m_Name: GameSettings
   m_EditorClassIdentifier: DivineEclipse.Experience::DivineEclipse.Experience.GameSettings
+  pipelines:
+  - {fileID: 11400000, guid: 5e6cbd92db86f4b18aec3ed561671858, type: 2}
+  - {fileID: 11400000, guid: f9dc3ee8234674dfa94c21fc78659f48, type: 2}
+  - {fileID: 11400000, guid: 4b83569d67af61e458304325a23e5dfd, type: 2}
   backend: 0
   address: http://localhost:5199
   delayMilliseconds: 325

@@ -22,6 +22,14 @@ namespace DivineEclipse.Experience
         {
             int qualityIndex=Array.IndexOf(QualitySettings.names,quality);
             if(qualityIndex>=0&&qualityIndex!=QualitySettings.GetQualityLevel())QualitySettings.SetQualityLevel(qualityIndex);
+            // Standalone and WebGL can strip the other named quality levels.
+            // Match the same URP asset that the existing art review applies.
+            var config=Resources.Load<GameSettings>("Journey/GameSettings");
+            if(config&&config.pipelines!=null)
+            {
+                var set=Array.Find(config.pipelines,item=>item&&item.name==quality+"_RPAsset");
+                if(set&&QualitySettings.renderPipeline!=set)QualitySettings.renderPipeline=set;
+            }
             QualitySettings.vSyncCount=0;
             Application.targetFrameRate=fps==30?30:60;
         }
