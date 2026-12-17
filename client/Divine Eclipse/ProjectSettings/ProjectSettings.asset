@@ -185,7 +185,7 @@ PlayerSettings:
   applicationIdentifier:
     Android: com.divineeclipse.game
     Standalone: com.Unity-Technologies.URP-Blank
-    iPhone: com.Unity-Technologies.URP-Blank
+    iPhone: com.divineeclipse.game
   buildNumber:
     Standalone: 0
     VisionOS: 0
@@ -254,7 +254,8 @@ PlayerSettings:
   iOSLaunchScreenCustomStoryboardPath: 
   iOSLaunchScreeniPadCustomStoryboardPath: 
   iOSDeviceRequirements: []
-  iOSURLSchemes: []
+  iOSURLSchemes:
+  - divineeclipse
   macOSURLSchemes: []
   iOSBackgroundModes: 0
   iOSMetalForceHardShadows: 0

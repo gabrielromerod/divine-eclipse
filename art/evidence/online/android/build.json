@@ -1,0 +1,31 @@
+{
+  "engine": "6000.7.0f1",
+  "platform": "Android",
+  "artifact": "Build/DivineEclipse.apk",
+  "result": "Succeeded",
+  "sha256": "a797783e5bd529cd449f87455fac803bf47a0ad2372e374aa9ee48713b1feb12",
+  "scenes": [
+    "Assets/Scenes/Menu.unity",
+    "Assets/Scenes/SunTrial.unity",
+    "Assets/Scenes/Arena_MVP.unity"
+  ],
+  "errors": 0,
+  "warnings": 8,
+  "seconds": 132.98273899999998,
+  "mockDefault": true,
+  "unityReportBytes": 1806941576,
+  "apkBytes": 183979361,
+  "signatureVerified": true,
+  "package": "com.divineeclipse.game",
+  "architecture": "arm64-v8a",
+  "scripting": "IL2CPP",
+  "walletQuery": "app.phantom",
+  "cleartextHosts": [
+    "127.0.0.1",
+    "localhost"
+  ],
+  "backupAllowed": false,
+  "deviceTested": false,
+  "minApi": 26,
+  "targetApi": 36
+}

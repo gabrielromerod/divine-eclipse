@@ -122,7 +122,7 @@ Open [Menu](docs/17-client-states-and-screens.md#first-match) to play a four-sea
 | [Interfaces and gaps](docs/13-system-map-and-endpoints.md#10-implementation-status) | HTTP and WebSocket routes exist. The [operator console](docs/14-screens-operator-console-and-fakes.md) remains a proposal. |
 | [Anchor programs](programs/README.md) | [Local SBF tests](docs/22-diagnosis.md#program-verification) cover deposits, atomic settlement and replay rejection. Devnet deployment pending. |
 | [MagicBlock integration](docs/22-diagnosis.md#program-verification) | [Worker and outage tests pass locally](docs/22-diagnosis.md#verified-worker). [Test harness checks](art/evidence/online/lab.md) passed offline. Live commits and undelegation remain unverified. |
-| [Android/iOS builds](docs/09-mvp-scope.md) | [Original Android build compiled](art/evidence/online/baseline/android.txt). Device, release APK and iOS validation pending. [Mobile, Web and Desktop profiles](docs/art/qa-report.md#editor-rendering) measured in the Mac Editor. Device and browser FPS are unmeasured. |
+| [Android/iOS builds](docs/09-mvp-scope.md) | [Android ARM64 build and APK verification](docs/22-diagnosis.md#android-release-build) passed. Device and iOS validation pending. [Mobile, Web and Desktop profiles](docs/art/qa-report.md#editor-rendering) measured in the Mac Editor. Device and browser FPS are unmeasured. |
 | [Playtesting](docs/11-open-items.md#playtesting-and-release) | [Local simulation checks](docs/art/qa-report.md#local-practice) completed. Balance and competitive acceptance tests pending. |
 
 ## Get started

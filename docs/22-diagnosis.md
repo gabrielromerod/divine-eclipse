@@ -21,6 +21,12 @@ The server passed 168 tests with two NU1903 advisories for System.Text.Json 11.0
 
 The [toolchain inventory](references/sdk-versions.md) covers installed versions and integration sources. Android, iOS, WebGL and macOS modules are present on this Apple Silicon Mac with Xcode 27.3. The USB tree includes a Huawei MNA-LX9, but ADB lists no authorized device. No iPhone was listed. The initial Android build uses a disposable copy of the baseline. No Phantom account has been inspected or used.
 
+## Android release build
+
+The [release APK](../art/evidence/online/android/build.json) was built in a byte-checked [project copy](../art/evidence/online/android/inputs.json) with Unity 6000.7.0f1. Menu, SunTrial and Arena_MVP are enabled in that order. [Package inspection](../client/Tools/inspect_android.py) checks the actual ARM64 IL2CPP library, signature, manifest and network resource using SDK Build Tools 36.0.0. The [plaintext scan](../art/evidence/online/android/scan.txt) looks for recognizable private key formats. Neither check can verify an approval, a frame rate or a phone connection.
+
+Build with `DivineEclipse.Tools.JourneyBuild.Android` in Android batch mode. Keep the build and local logs outside version control. Verify the APK checksum before installation. Set up `adb reverse tcp:5199 tcp:5199` for the private development API and use `http://127.0.0.1:5199` in **Play online**. Only the specified loopback hosts allow HTTP. Remote servers require HTTPS and WSS. See the [transport decision](decisions/2026-12-17-online-transport.md).
+
 ## Rule checks
 
 [173 .NET tests](../art/evidence/online/rules.txt) passed after the initial fixes. [OnlineRuleTests](../server/tests/Divine.Tests/OnlineRuleTests.cs) exercise 450 active steps per altar payment, interruptions and contests, split expiry, alliance completion at an altar, sanctuary delivery, simultaneous deaths and shared prizes. [ForfeitTests](../server/tests/Divine.Tests/ForfeitTests.cs) cover the final abandonment. Combat and money tests use local adapters. They do not prove a token transfer.
@@ -84,7 +90,7 @@ In a [four-seat combat run](../art/evidence/online/complete-restart.json), one o
 
 ## Unity online client
 
-[209 server tests](../art/evidence/online/menu/server-tests.txt) and [84 Unity Edit Mode tests](../art/evidence/online/menu/edit-tests.jsonl) passed. The [Menu run](../art/evidence/online/unity-network.txt) exercised [online mode](../art/evidence/online/menu/Modes.jpg), [per-slot stake](../art/evidence/online/menu/Loadout.jpg), [draft](../art/evidence/online/menu/Draft.jpg), [payment](../art/evidence/online/menu/Payment.jpg), [movement](../art/evidence/online/menu/Playing.jpg), reconnect, [result](../art/evidence/online/menu/Results.jpg) and [settlement](../art/evidence/online/menu/Settlement.jpg). A disposable server advanced the test clock. The player moved 2.08 m over WebSocket, the server paid 5.80 simulated test USDC once, and all 16 accounts closed at zero. No operator chose the finish.
+[209 server tests](../art/evidence/online/menu/server-tests.txt) and [84 Unity Edit Mode tests](../art/evidence/online/menu/edit-tests.jsonl) passed. [The repeat run](../art/evidence/online/menu/transport-tests.jsonl) passed 96 tests with the added origin checks. The [Menu run](../art/evidence/online/unity-network.txt) exercised [online mode](../art/evidence/online/menu/Modes.jpg), [per-slot stake](../art/evidence/online/menu/Loadout.jpg), [draft](../art/evidence/online/menu/Draft.jpg), [payment](../art/evidence/online/menu/Payment.jpg), [movement](../art/evidence/online/menu/Playing.jpg), reconnect, [result](../art/evidence/online/menu/Results.jpg) and [settlement](../art/evidence/online/menu/Settlement.jpg). A disposable server advanced the test clock. The player moved 2.25 m over WebSocket, the server paid 5.80 simulated test USDC once, and all 16 accounts closed at zero. No operator chose the finish.
 
 The [wallet tests](../client/Divine%20Eclipse/Assets/Scripts/Experience/Tests/OnlineWalletTests.cs) use an expired synthetic deposit to exercise the SDK serializer, reject altered message fields, check both signature formats and restrict receipt URLs. The [wallet flow](17-wallet-and-solana-sdk.md) still needs Phantom, device and chain evidence.
 
@@ -92,7 +98,7 @@ The [wallet tests](../client/Divine%20Eclipse/Assets/Scripts/Experience/Tests/On
 
 [Six host tests and LiteSVM](../art/evidence/online/ledger-program.txt) passed against the [Anchor program](../programs/README.md). The in-memory test executes the SBF binary and SPL token transfers. Duplicate payment and settlement attempts fail. A wrong fourth destination rolls back the other transfers. Simulated attestation leaves all test token balances unchanged. Rust and JavaScript agree on both mode-specific journal hashes. The test supplies signer flags, a stand-in for the Magic executable check and a returned-journal fixture. It does not execute a real MagicBlock commit.
 
-At the last predeployment check the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. Recalculate rent before deployment. No deployment, funded seats or live ER receipts yet.
+At the last predeployment check the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. The next rent query returned 1,057,678,675 lamports for 410,621 bytes of program data with no extra allocation. Recalculate before any deployment. No deployment, funded seats or live ER receipts yet.
 
 ## Verified worker
 
@@ -109,3 +115,4 @@ Check chain state before each retry. Only a confirmed signature proves transfer.
 | `fund-treasury-sol-001` | Request 2 Devnet SOL from the official Solana faucet for treasury fees. Address `C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9`. | CLI returned no signature. Rechecked at zero lamports. |
 | `fund-treasury-usdc-001` | Request 20 test USDC from Circle for the same treasury after checking existing funds. | [Finalized in slot 534183695](https://explorer.solana.com/tx/2skx12hEvyT1waNr3HWYHHfqni4vCdSSwEdtUpgqqTZMM7mR2HAJfcCYgX3tmvH8xFdyP51HnDzzNKVSeqjNYnkK?cluster=devnet). Verified 20,000,000 units. |
 | `fund-treasury-sol-002` | One smaller official CLI request for 1 test SOL after verifying zero balance and only the Circle receipt. | CLI failed without a signature. Chain still reports zero lamports. Further requests paused. |
+| `fund-treasury-sol-003` | Request 2 test SOL through the [Foundation faucet](https://faucet.solana.com/) for the same treasury. | Awaiting a human request. The [public Devnet RPC](https://solana.com/developers/docs/references/clusters) has closed CLI airdrops. The faucet directs AI agents away from its form. No further CLI requests. |

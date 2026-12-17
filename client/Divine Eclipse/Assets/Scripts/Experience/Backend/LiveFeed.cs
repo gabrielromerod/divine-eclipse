@@ -12,6 +12,7 @@ namespace DivineEclipse.Experience
     public sealed partial class LiveBackend
     {
         MatchSocket socket;
+        double lastFrameAt;
         float moveAt,attackAt;
         long lastEvent;
         GroundPoint lastMove;
@@ -38,11 +39,13 @@ namespace DivineEclipse.Experience
             if(Current.Phase==Phase.Funding||Current.Phase==Phase.Ending||Current.Phase==Phase.Settling)return;
             Current.Snapshot=null;
             var channel=socket=new MatchSocket();
+            lastFrameAt=Time.realtimeSinceStartupAsDouble;
             try
             {
                 await channel.Open(id,Api.Token,Math.Min(View(id).Seq,lastSeq));
                 if(channel!=socket)throw new OperationCanceledException();
-                Current.Disconnected=false;
+                // A connected transport alone cannot renew a lease. Wait for Welcome.
+                lastFrameAt=Time.realtimeSinceStartupAsDouble;
             }
             catch(Exception) when(channel==socket)
             {
@@ -58,8 +61,14 @@ namespace DivineEclipse.Experience
             if(socket==null)return;
             try
             {
-                while(socket!=null&&socket.TryRead(out string raw))Handle(raw);
-                if(socket?.Failure!=null&&!Current.Terminal)Lost("NO_CONNECTION");
+                while(socket!=null&&socket.TryRead(out string raw))
+                {
+                    lastFrameAt=Time.realtimeSinceStartupAsDouble;
+                    Handle(raw);
+                }
+                // A half-open TCP connection can outlive a lost radio link.
+                if(socket!=null&&!Current.Terminal&&(socket.Failure!=null||
+                    socket.Connected&&Time.realtimeSinceStartupAsDouble-lastFrameAt>10))Lost("NO_CONNECTION");
             }
             catch(Exception e)
             {

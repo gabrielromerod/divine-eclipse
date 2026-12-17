@@ -36,7 +36,7 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 
 ## Decision records
 
-The December 17 online release decisions cover [game rules](decisions/2026-12-17-online-rules.md), [admission and treasury](decisions/2026-12-17-online-modes.md), [client payment checks](decisions/2026-12-17-online-client.md), [restart behavior](decisions/2026-12-17-online-recovery.md), [entry stake recovery](decisions/2026-12-17-entry-armor.md) and [rollup holds](decisions/2026-12-17-online-ledger.md). They supersede the corresponding proposals.
+The December 17 online release decisions cover [game rules](decisions/2026-12-17-online-rules.md), [admission and treasury](decisions/2026-12-17-online-modes.md), [client payment checks](decisions/2026-12-17-online-client.md), [transport](decisions/2026-12-17-online-transport.md), [restart behavior](decisions/2026-12-17-online-recovery.md), [entry stake recovery](decisions/2026-12-17-entry-armor.md) and [rollup holds](decisions/2026-12-17-online-ledger.md). They supersede the corresponding proposals.
 
 [Unity player journey](decisions/2026-12-16-unity-player-journey.md) defines the offline match, automatic local completion, saved progress, live adapter and separate demonstrations.
 

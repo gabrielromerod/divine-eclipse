@@ -27,9 +27,6 @@ namespace DivineEclipse.Experience
         public LiveBackend(string host)
         {
             address=ServerAddress.Normalize(host);
-            if(!Uri.TryCreate(address,UriKind.Absolute,out var u)||(u.Scheme!="https"&&u.Scheme!="http")||
-                (u.Scheme!="https"&&!u.IsLoopback)||u.AbsolutePath!="/"||!string.IsNullOrEmpty(u.UserInfo)||!string.IsNullOrEmpty(u.Query)||!string.IsNullOrEmpty(u.Fragment))
-                throw new ArgumentException("BAD_ADDRESS");
             Session.Logout();
             ServerAddress.Http=address;
         }
