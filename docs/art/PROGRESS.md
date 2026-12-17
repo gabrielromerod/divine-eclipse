@@ -77,6 +77,12 @@ External operations for this pass include consulting public sources, checking th
 - Unity reimported the [cloud mesh](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Lightning.fbx) and compiled the storm observer cleanly. Check off-road samples, shelter, 1 HP protection, the separate scheduled strike and generated audio. Use clock snapshots and the saved practice settings.
 - The [practice simulation](../../art/evidence/Presentation/Storm.txt) measured 1.9999% in one second, clear shelter on an actual charged trail, 1 HP during preparation and 8% at 90 s. Checked [bolt placement](../../art/renders/Presentation/Storm/Strike.png) and generated PCM. The existing arena camera had no AudioListener. Add exactly one and include it in the runtime check.
 - One [arena camera listener](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaAssembly.cs) is saved. The clean compilation includes a scene validation for it. Keep [thunder PCM](../../art/evidence/Presentation/Thunder.wav) local to practice. Next verify moving shadows, vegetation, water and life in the other regions without altering their placements.
+- Checked the saved [ambient inventory](../../art/evidence/Practice/Ambient.csv) before enhancing it. The old grass shader displaced roots and tips equally. Add a per-vertex flexibility channel, moving wing and petal groups, and preserve all original regional transforms and collider records.
+- The placement comparison caught a reused variable in the bank generator that would have omitted three fords. Keep the original river start, mark only rock vertices and regenerate before letting Unity assemble the scene.
+- The [layout comparison](../../art/evidence/Presentation/AmbientLayout.csv) now matches all 707 prior transforms and every collision definition. Added five nonblocking flight groups. Give the neutral orreries their own ring animation without moving the bases.
+- The 30-group [animation check](../../client/Divine%20Eclipse/ArenaTools/AmbientReview.cs) found no visible ember pulse and reloaded wing bounds only 0.8 m wide for a 4.44 m flight arc. Mask the atlas inlay directly and reapply [shader travel bounds](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/SceneryBounds.cs) on load. Rebuild the affected prefabs and test the saved geometry.
+- The ember shot, new shadows and bounds now pass. The first anchor test expected reeds and short sedge to have identical tip travel, even though [sedge](../../art/blender/scripts/villages.py) grows to 0.63 m and full flex starts at 0.809 m. Check for pinned roots and moving tips on every mesh and retain the recorded peak.
+- All [30 material groups](../../art/evidence/Practice/Ambient.csv) passed paired frames, displacement bounds, root and caster checks. [Life02](../../art/evidence/Practice/Life02.txt) still reaches 1,704 routes and 153 direct trails. All 798 solids, 1,008 openings and 45 rules passed. The saved scene is staged for the shadowmask bake and display binding.
 
 ## Arena practice · 2026-12-16
 
@@ -1479,7 +1485,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_Ichu1 · Model | 912 triangles | [DE_Inca_Ichu1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu1.fbx) |
 | DE_Inca_Ichu2 · Model | 2812 triangles | [DE_Inca_Ichu2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu2.fbx) |
 | DE_Inca_Ichu3 · Model | 912 triangles | [DE_Inca_Ichu3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Ichu3.fbx) |
-| Inca · Scenery | 147 placements | [DE_Inca_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Inca_Scenery.json) |
+| Inca · Scenery | 148 placements | [DE_Inca_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Inca_Scenery.json) |
 | DE_Inca_Countryside · Master | Generated | [DE_Inca_Countryside.blend](../../art/blender/source/DE_Inca_Countryside.blend) |
 | DE_Inca_Outcrop · Prefab | Rock, 60 triangles | [DE_Inca_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Outcrop.prefab) |
 | DE_Inca_Hearth · Prefab | Smoke, 144 triangles | [DE_Inca_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Hearth.prefab) |
@@ -1529,7 +1535,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Greek_Thyme1 · Model | 1460 triangles | [DE_Greek_Thyme1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme1.fbx) |
 | DE_Greek_Thyme2 · Model | 1460 triangles | [DE_Greek_Thyme2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme2.fbx) |
 | DE_Greek_Thyme3 · Model | 1460 triangles | [DE_Greek_Thyme3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme3.fbx) |
-| Greek · Scenery | 183 placements | [DE_Greek_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Greek_Scenery.json) |
+| Greek · Scenery | 184 placements | [DE_Greek_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Greek_Scenery.json) |
 | DE_Greek_Countryside · Master | Generated | [DE_Greek_Countryside.blend](../../art/blender/source/DE_Greek_Countryside.blend) |
 | DE_Greek_Peristyle · Model | 5088 triangles | [DE_Greek_Peristyle.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Peristyle.fbx) |
 | DE_Greek_Outcrop · Prefab | Rock, 60 triangles | [DE_Greek_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Outcrop.prefab) |
@@ -1577,7 +1583,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Japanese_Sedge1 · Model | 1440 triangles | [DE_Japanese_Sedge1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge1.fbx) |
 | DE_Japanese_Sedge2 · Model | 1440 triangles | [DE_Japanese_Sedge2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge2.fbx) |
 | DE_Japanese_Sedge3 · Model | 1440 triangles | [DE_Japanese_Sedge3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Sedge3.fbx) |
-| Japanese · Scenery | 223 placements | [DE_Japanese_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Japanese_Scenery.json) |
+| Japanese · Scenery | 224 placements | [DE_Japanese_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Japanese_Scenery.json) |
 | DE_Japanese_Countryside · Master | Generated | [DE_Japanese_Countryside.blend](../../art/blender/source/DE_Japanese_Countryside.blend) |
 | DE_Japanese_Madake · Model | 248 triangles | [DE_Japanese_Madake.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_Madake.fbx) |
 | DE_Japanese_Outcrop · Prefab | Rock, 60 triangles | [DE_Japanese_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_Outcrop.prefab) |
@@ -1630,12 +1636,12 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Egyptian_OasisGrass1 · Model | 1344 triangles | [DE_Egyptian_OasisGrass1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass1.fbx) |
 | DE_Egyptian_OasisGrass2 · Model | 1344 triangles | [DE_Egyptian_OasisGrass2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass2.fbx) |
 | DE_Egyptian_OasisGrass3 · Model | 1344 triangles | [DE_Egyptian_OasisGrass3.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_OasisGrass3.fbx) |
-| Egyptian · Scenery | 149 placements | [DE_Egyptian_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Egyptian_Scenery.json) |
+| Egyptian · Scenery | 150 placements | [DE_Egyptian_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Egyptian_Scenery.json) |
 | DE_Egyptian_Countryside · Master | Generated | [DE_Egyptian_Countryside.blend](../../art/blender/source/DE_Egyptian_Countryside.blend) |
 | DE_Eclipse_Countryside · Texture | 1024 px | [DE_Eclipse_Countryside.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_Countryside.png) |
 | DE_Eclipse_Armillary · Model | 824 triangles | [DE_Eclipse_Armillary.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Armillary.fbx) |
 | DE_Eclipse_Meridian · Model | 48 triangles | [DE_Eclipse_Meridian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Meridian.fbx) |
-| Eclipse · Scenery | 5 placements | [DE_Eclipse_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Eclipse_Scenery.json) |
+| Eclipse · Scenery | 6 placements | [DE_Eclipse_Scenery.json](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Eclipse_Scenery.json) |
 | DE_Eclipse_Countryside · Master | Generated | [DE_Eclipse_Countryside.blend](../../art/blender/source/DE_Eclipse_Countryside.blend) |
 | DE_Egyptian_Outcrop · Prefab | Rock, 60 triangles | [DE_Egyptian_Outcrop.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Outcrop.prefab) |
 | DE_Egyptian_Hearth · Prefab | Smoke, 144 triangles | [DE_Egyptian_Hearth.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_Hearth.prefab) |
@@ -1659,7 +1665,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Egyptian_OasisGrass1 · Prefab | Grass, 1344 triangles | [DE_Egyptian_OasisGrass1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass1.prefab) |
 | DE_Egyptian_OasisGrass2 · Prefab | Grass, 1344 triangles | [DE_Egyptian_OasisGrass2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass2.prefab) |
 | DE_Egyptian_OasisGrass3 · Prefab | Grass, 1344 triangles | [DE_Egyptian_OasisGrass3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_OasisGrass3.prefab) |
-| DE_Eclipse_Armillary · Prefab | Pulse, 824 triangles | [DE_Eclipse_Armillary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Armillary.prefab) |
+| DE_Eclipse_Armillary · Prefab | Orrery, 824 triangles | [DE_Eclipse_Armillary.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Armillary.prefab) |
 | DE_Eclipse_Meridian · Prefab | Pulse, 48 triangles | [DE_Eclipse_Meridian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_Meridian.prefab) |
 | Practice · Dressed | (160.00, 4.66, 160.00) / 8504 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Dressed.txt](../../art/evidence/Practice/Dressed.txt) |
 | Practice · DressingAudit | 762 solids, 1031 passages, 3 narrow pairs for inspection, 3 failures | [DressingAudit.txt](../../art/evidence/Practice/DressingAudit.txt) |
@@ -1971,3 +1977,15 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Ties | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Ties.txt](../../art/evidence/Practice/Ties.txt) |
 | Arena · DE_Greek_StormShelf | Created | [DE_Greek_StormShelf.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_StormShelf.mat) |
 | Practice · StormShelf | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [StormShelf.txt](../../art/evidence/Practice/StormShelf.txt) |
+| DE_Greek_MeadowWings · Model | 504 triangles | [DE_Greek_MeadowWings.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_MeadowWings.fbx) |
+| DE_Egyptian_RiverWings · Model | 777 triangles | [DE_Egyptian_RiverWings.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Egyptian_RiverWings.fbx) |
+| DE_Japanese_CherryDrift · Model | 1116 triangles | [DE_Japanese_CherryDrift.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_CherryDrift.fbx) |
+| DE_Inca_ForestWings · Model | 588 triangles | [DE_Inca_ForestWings.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_ForestWings.fbx) |
+| DE_Eclipse_VesperWings · Model | 140 triangles | [DE_Eclipse_VesperWings.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_VesperWings.fbx) |
+| DE_Greek_MeadowWings · Prefab | Wings, 504 triangles | [DE_Greek_MeadowWings.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_MeadowWings.prefab) |
+| DE_Japanese_CherryDrift · Prefab | Blossom, 1116 triangles | [DE_Japanese_CherryDrift.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_CherryDrift.prefab) |
+| DE_Inca_ForestWings · Prefab | Wings, 588 triangles | [DE_Inca_ForestWings.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_ForestWings.prefab) |
+| DE_Egyptian_RiverWings · Prefab | Wings, 777 triangles | [DE_Egyptian_RiverWings.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Egyptian_RiverWings.prefab) |
+| DE_Eclipse_VesperWings · Prefab | Orbit, 140 triangles | [DE_Eclipse_VesperWings.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_VesperWings.prefab) |
+| Practice · Life01 | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Life01.txt](../../art/evidence/Practice/Life01.txt) |
+| Practice · Life02 | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Life02.txt](../../art/evidence/Practice/Life02.txt) |

@@ -249,6 +249,12 @@
       "style": "Grass",
       "boxes": [],
       "triangles": 1460
+    },
+    {
+      "id": "DE_Greek_MeadowWings",
+      "style": "Wings",
+      "boxes": [],
+      "triangles": 504
     }
   ],
   "spots": [
@@ -1710,6 +1716,14 @@
     },
     {
       "id": "DE_Greek_Thyme3",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 0,
+      "size": 1
+    },
+    {
+      "id": "DE_Greek_MeadowWings",
       "x": 0,
       "y": 0.0,
       "z": 0,

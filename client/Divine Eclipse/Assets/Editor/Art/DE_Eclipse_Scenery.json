@@ -20,7 +20,7 @@
     },
     {
       "id": "DE_Eclipse_Armillary",
-      "style": "Pulse",
+      "style": "Orrery",
       "boxes": [
         {
           "x": 0,
@@ -38,6 +38,12 @@
       "style": "Pulse",
       "boxes": [],
       "triangles": 48
+    },
+    {
+      "id": "DE_Eclipse_VesperWings",
+      "style": "Orbit",
+      "boxes": [],
+      "triangles": 140
     }
   ],
   "spots": [
@@ -75,6 +81,14 @@
     },
     {
       "id": "DE_Eclipse_Meridian",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "yaw": 360,
+      "size": 1
+    },
+    {
+      "id": "DE_Eclipse_VesperWings",
       "x": 0,
       "y": 0,
       "z": 0,

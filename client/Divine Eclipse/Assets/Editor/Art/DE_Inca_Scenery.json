@@ -558,6 +558,12 @@
         }
       ],
       "triangles": 2704
+    },
+    {
+      "id": "DE_Inca_ForestWings",
+      "style": "Wings",
+      "boxes": [],
+      "triangles": 588
     }
   ],
   "spots": [
@@ -1734,6 +1740,14 @@
       "x": -40,
       "y": 0.0,
       "z": -79.5,
+      "yaw": 180,
+      "size": 1
+    },
+    {
+      "id": "DE_Inca_ForestWings",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
       "yaw": 180,
       "size": 1
     }

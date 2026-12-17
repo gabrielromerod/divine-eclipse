@@ -124,8 +124,19 @@ class Region:
         rig=pennant_rig(m,name) if k=="Pennant" else None
         m.mi=[0]*len(m.f)
         ob=m.object(name,[self.mat],rig)
+        if style=='Grass' or hasattr(m,'gust'):
+            # Alpha remains linear on the FBX round trip. Roots follow the
+            # local ground, including the stepped southern elevation profile.
+            flex=ob.data.color_attributes.new(name='Gust',type='FLOAT_COLOR',domain='POINT')
+            if style=='Grass':
+                fixed=getattr(m,'fixed',set())
+                values=[(1,1,1,0 if j in fixed else ease(.122,.809,z-height(self.i,-x,-y)))
+                        for j,(x,y,z) in enumerate(m.v)]
+            else:values=m.gust
+            assert len(values)==len(m.v)
+            flex.data.foreach_set('color',np.array(values,dtype=np.float32).ravel())
         file=ROOT_ASSETS/'Models'/(name+'.fbx')
-        if not self.only or k in self.only or not file.exists():
+        if not self.only or k in self.only or style in (self.only or ()) or not file.exists():
             fbx([rig,ob] if rig else [ob],file,rigged=bool(rig))
         (rig or ob).location=(len(self.assets)%6*17,len(self.assets)//6*20,0)
         tri=len(ob.data.loop_triangles)
@@ -247,7 +258,10 @@ def water(reg,kind,sample,start,stop):
             if reg.road(a,z)<.05:continue
             p=V((-a,-z,height(reg.i,a,z)))
             if rng.random()<.53:
+                rock_start=len(bank.v)
                 rock(bank,p,rng.uniform(.21,.54),.29,.18,j,5)
+                if not hasattr(bank,'fixed'):bank.fixed=set()
+                bank.fixed.update(range(rock_start,len(bank.v)))
             else:plant(bank,rng,p,7,.74,.112)
     # Stepping stones trace each actual crossing, leaving open water between trails.
     used=[]
@@ -438,6 +452,48 @@ def inca(reg):
     for sign in (-1,1):
         reg.put('Incline',40*sign,79.5,0 if sign>0 else 180,dy=-height(2,40*sign,79.5))
 
+def airborne(reg):
+    """One atlas mesh per region. Every group travels around an existing plant or orrery."""
+    g=random.Random(19373+reg.i)
+    key=['LaurelTree','Sakura','TreeFern','DatePalm','Armillary'][reg.i]
+    sites=[spot for spot in reg.spots if spot['id']==reg.prefix+key]
+    if not sites:return
+    m=Kit()
+    m.gust=[]
+    for j,spot in enumerate(sites):
+        if reg.i!=4 and j%2!=0:continue
+        x,z=local(reg.i,spot['x'],spot['z'])
+        for i in range(9 if reg.i==1 else 5 if reg.i==4 else 3):
+            phase=g.random()
+            a=(i*2.4+j)*1.521
+            wide=g.uniform(.83,1.99) if reg.i!=4 else .62
+            h=2.82 if reg.i==1 else 2.78 if reg.i==4 else g.uniform(.81,1.74)
+            p=V((-x+cos(a)*wide,-z+sin(a)*wide,spot['y']+h))
+            length=g.uniform(.068,.116) if reg.i==1 else g.uniform(.1,.174)
+            u=V((cos(a),sin(a),0))*length
+            v=Z.cross(u)
+            def facet(vertices,k,weights):
+                m.face([m.vertex(q,None) for q in vertices],k)
+                m.gust.extend((w,0,0,phase) for w in weights)
+            if reg.i==1:
+                # Two folded, notched blossom lobes.
+                for s in (-1,1):
+                    facet([p-u*.73,p+v*s*.49+Z*.031,p+u*.72+v*.21*s,p+u*.46],
+                          'copper' if i%4 else 'ivory',[0,1,1,0])
+            else:
+                # Short forewings over a narrow tapered abdomen.
+                tones=['edge',None,'copper','light','ivory']
+                for s in (-1,1):
+                    facet([p-v*.27,p+u*s*.74-v*.55+Z*.021,p+u*s+v*.31+Z*.039,p+v*.24],
+                          tones[reg.i],[0,1,1,0])
+                    facet([p,p+u*s*.61+v*.36+Z*.032,p+u*s*.41+v*.61+Z*.024],
+                          'gold' if reg.i in (0,2,4) else 'gem',[0,1,1])
+                facet([p-u*.11-v*.38,p+v*.95,p+u*.11-v*.38],'gold',[0,0,0])
+    name=['MeadowWings','CherryDrift','ForestWings','RiverWings','VesperWings'][reg.i]
+    style='Blossom' if reg.i==1 else 'Orbit' if reg.i==4 else 'Wings'
+    reg.asset(name,m,style)
+    reg.put(name,0,0)
+
 if __name__=='__main__':
     from villages import greek, japanese, egyptian, eclipse
     args=sys.argv[sys.argv.index('--')+1:]
@@ -445,4 +501,5 @@ if __name__=='__main__':
     for realm in args[:split]:
         init();reg=Region(REALMS.index(realm),set(args[split+1:]))
         globals()[realm.lower()](reg)
+        airborne(reg)
         reg.save()

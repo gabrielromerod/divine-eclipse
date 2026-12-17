@@ -41,7 +41,7 @@ namespace DivineEclipse.Art
             string file="Assets/Editor/Art/DE_"+region+"_Scenery.json";
             return File.Exists(file)?JsonUtility.FromJson<Scenery>(File.ReadAllText(file)):null;
         }
-        static readonly string[] MotionModes={"Horizon","Leaves","Grass","Banner","Flight","Smoke","Water","Cloud","Koi","Pulse","Cinder"};
+        static readonly string[] MotionModes={"Horizon","Leaves","Grass","Banner","Flight","Smoke","Water","Cloud","Koi","Pulse","Cinder","Blossom","Wings","Orbit","Orrery"};
         static Material LandscapeSurface(string region,string style)
         {
             int motion=Array.IndexOf(MotionModes,style);
@@ -111,8 +111,16 @@ namespace DivineEclipse.Art
                 ren.sharedMaterial=material;
                 ren.lightProbeUsage=LightProbeUsage.BlendProbes;
                 ren.reflectionProbeUsage=ReflectionProbeUsage.Off;
-                if(!architecture && part.style!="Leaves" && part.style!="Rock")
+                if(part.style=="Grass" || part.style=="Wings" || part.style=="Blossom" || part.style=="Orbit")
+                    Require(mesh.HasVertexAttribute(VertexAttribute.Color),part.id+" missing motion data");
+                if(part.style=="Flight" || part.style=="Grass" || part.style=="Wings" || part.style=="Blossom" || part.style=="Orbit")
+                    ren.shadowCastingMode=ShadowCastingMode.TwoSided;
+                else if(!architecture && part.style!="Leaves" && part.style!="Koi" && part.style!="Pulse" && part.style!="Orrery")
                     ren.shadowCastingMode=ShadowCastingMode.Off;
+                // Expand culling bounds for procedural wing beats and lateral flight.
+                float sway=part.style switch {"Flight"=>5.6f,"Cloud"=>2.4f,"Koi"=>1.2f,"Smoke"=>1f,
+                    "Wings" or "Orbit" or "Blossom"=>3.1f, _=>0};
+                if(sway>0)obj.AddComponent<SceneryBounds>().travel=sway;
                 if(architecture)GameObjectUtility.SetStaticEditorFlags(obj,StaticEditorFlags.ContributeGI|StaticEditorFlags.BatchingStatic);
                 if(convex)
                 {
