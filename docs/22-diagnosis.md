@@ -19,7 +19,20 @@ The server passed 168 tests with two NU1903 advisories for System.Text.Json 11.0
 
 ## Environment
 
-The [toolchain inventory](references/sdk-versions.md) covers installed versions and integration sources. Android, iOS, WebGL and macOS modules are present on this Apple Silicon Mac with Xcode 27.3. The USB tree includes a Huawei MNA-LX9, but ADB lists no authorized device. No iPhone was listed. The initial Android build uses a disposable copy of the baseline. No Phantom account has been inspected or used.
+The [toolchain inventory](references/sdk-versions.md) covers installed versions and integration sources. Android, iOS, WebGL and macOS modules are present on this Apple Silicon Mac with Xcode 27.3. The USB tree includes a Huawei MNA-LX9, but ADB lists no authorized device. No iPhone was listed. The initial Android build uses a disposable copy of the baseline. The initial inventory inspected no wallet. Later sign-in used only the [isolated browser](#phantom-browser-sign-in).
+
+## Player builds
+
+All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `ac5f8823a5c3bd4befe5ea22a646495281c49133a468e1fa6d5cbd1cf99ef9ab`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
+
+| Platform | Unity errors / warnings | Release verification |
+| --- | --- | --- |
+| Android ARM64 | 0 / 8 | [APK signature, SDK and package](../art/evidence/online/android/build.json) · [1,369 entries](../art/evidence/online/android/scan.txt) |
+| WebGL | 0 / 6 | [WebAssembly artifact](../art/evidence/online/web/check.json) · [11 entries including Brotli](../art/evidence/online/web/scan.txt) |
+| macOS | 0 / 3 | [Native player](../art/evidence/online/mac/check.json) · [248 entries](../art/evidence/online/mac/scan.txt) |
+| iPhone | 0 / 45 | [Unity export](../art/evidence/online/iphone/build.json) · [Xcode device build](../art/evidence/online/iphone/check.json) · [47 entries](../art/evidence/online/iphone/scan.txt) |
+
+Xcode 27.3 compiled the Unity framework and player in Release for generic ARM64 iOS, minimum iOS 16.0. The [product check](../client/Tools/inspect_iphone.py) confirms the registered `divineeclipse` callback, bundle ID and transport settings. Signing and provisioning were disabled. Xcode reported device-discovery and simulator plug-in warnings. No signed iPhone installation, wallet callback or iPhone prompt has been verified.
 
 ## Android release build
 

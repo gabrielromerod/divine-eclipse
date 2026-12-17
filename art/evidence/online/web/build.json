@@ -3,15 +3,15 @@
     "platform": "WebGL",
     "artifact": "Build/JourneyWeb",
     "result": "Succeeded",
-    "sha256": "d039944ae5ce06c6801cff60d25903973c58b3b4f2c477975f08de775c557efa",
+    "sha256": "8862ad6086fbe51fa54724a3a5e468ee7d098ceeef9a368e654596ea54325d86",
     "scenes": [
         "Assets/Scenes/Menu.unity",
         "Assets/Scenes/SunTrial.unity",
         "Assets/Scenes/Arena_MVP.unity"
     ],
     "errors": 0,
-    "warnings": 44,
-    "bytes": 90296102,
-    "seconds": 323.179535,
+    "warnings": 6,
+    "bytes": 90296255,
+    "seconds": 379.45518699999997,
     "mockDefault": true
 }
