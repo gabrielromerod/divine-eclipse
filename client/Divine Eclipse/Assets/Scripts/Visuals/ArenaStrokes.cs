@@ -42,6 +42,65 @@ namespace DivineEclipse.Visuals
             var start=Add(p,a);Add(q,a);Add(r,b);Add(s,b);
             Tri(start,start+1,start+2);Tri(start,start+2,start+3);
         }
+        public Vector3 View { get; set; }=Quaternion.Euler(40,-45,0)*Vector3.forward;
+        public static Color Opacity(Color c,float alpha)
+        {
+            c.a*=Mathf.Clamp01(alpha);
+            return c;
+        }
+        public Vector3 Across(Vector3 axis)
+        {
+            var n=Vector3.Cross(axis,View);
+            return n.sqrMagnitude>.0000001f?n.normalized:Vector3.right;
+        }
+        public void Beam(Vector3 a,Vector3 b,float start,float end,Color c,Color d)
+        {
+            var n=Across(b-a)*.5f;
+            Quad(a-n*start,a+n*start,b+n*end,b-n*end,c,d);
+        }
+        public void Core(Vector3 a,Vector3 b,float size,Color tint,float fade)
+        {
+            var halo=Opacity(tint,fade*.34f);
+            Beam(a,b,size*2.7f,size*1.96f,halo,halo);
+            Beam(a,b,size,size*.53f,Opacity(tint,fade),Opacity(Color.white,fade));
+        }
+        // Deterministic bends, with the endpoints on the supplied sockets.
+        public void Fork(Vector3 a,Vector3 b,float width,float scatter,float phase,Color tint,float fade,int steps)
+        {
+            var previous=a;
+            var side=Across(b-a);
+            var other=Vector3.Cross(side,(b-a).normalized);
+            for(int j=1;j<=steps;j++)
+            {
+                float t=j/(float)steps;
+                float k=phase+j*15.17f;
+                Vector3 p=j==steps?b:Vector3.Lerp(a,b,t)+scatter*(
+                    side*(Mathf.Sin(k)+.42f*Mathf.Cos(k*2.11f))+other*.63f*Mathf.Cos(k*1.73f));
+                Core(previous,p,width*(1.07f-t*.33f),tint,fade);
+                previous=p;
+            }
+        }
+        public void Flash(Vector3 p,Color tint,float size,float strength)
+        {
+            var right=Across(Vector3.up);
+            var up=Vector3.Cross(right,View);
+            for(int i=0;i<4;i++)
+            {
+                var line=(i%2==0?up:right)*(i<2?1:-1);
+                Beam(p,p+line*size,size*.39f,0,Opacity(tint,.54f*strength),Opacity(tint,0));
+                Beam(p,p+line*size*.73f,size*.17f,0,Opacity(Color.white,strength),Opacity(tint,.24f*strength));
+            }
+        }
+        public void Sparks(Vector3 p,Color c,float t,float size,int count)
+        {
+            for(int i=0;i<count;i++)
+            {
+                float angle=i*2.4f;
+                var dir=new Vector3(Mathf.Cos(angle),.8f+.5f*Mathf.Sin(i*3.5f),Mathf.Sin(angle));
+                Vector3 point=p+size*(dir*(t+.07f)-Vector3.up*t*t*.74f);
+                Beam(point,point+dir*(.14f*size*(1-t)),.036f,0,Opacity(Color.white,1-t),Opacity(c,.94f*(1-t)));
+            }
+        }
         public void Contact(PoseFooting fit)
         {
             for(int k=0;k<fit.ActivePads;k++)

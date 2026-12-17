@@ -256,13 +256,15 @@ namespace DivineEclipse.Visuals
                 hud.Show(Session);
             }
         }
-        bool pendingPose;
+        bool pendingPose,showAttack;
         void LateUpdate()
         {
             if(!pendingPose || actors==null)return;
             pendingPose=false;
             strokes.Begin();
-            foreach(var actor in actors)actor.FitPose(strokes);
+            strokes.View=lens.transform.forward;
+            foreach(var actor in actors)actor.FitPose(strokes,(float)Session.Clock.Now);
+            marks.Draw(Session,selectedSlot,aim,showAttack,strokes,actors);
             strokes.Finish();
         }
         void Present(float dt,bool snap,bool attacking=false)
@@ -299,7 +301,7 @@ namespace DivineEclipse.Visuals
                 }
                 foreach(var actor in actors)actor.DrawTag(Session,lens,tags,tagPositions);
             }
-            marks.Draw(Session,selectedSlot,aim,attacking);
+            showAttack=attacking;
             nextHud-=dt;
             if(nextHud<=0){hud.Refresh();nextHud=.08f;}
         }
