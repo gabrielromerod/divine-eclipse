@@ -1,6 +1,6 @@
 # 16 · Gameplay script and what works today
 
-How one match is meant to play from opening the game to the result, with the real state of each step. "Verified" means it ran against the live server; "not seen" means the code exists and compiles but nobody has looked at it in a window.
+Start with the [server setup](15-api-guide-for-unity.md#1-start-the-server). The table preserves the team’s reported checks. “Verified” refers to the indicated server, API or client test. “Not seen” means the screen still needs visual review. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are implemented pending team agreement.
 
 | # | Step | What the player does | State |
 | --- | --- | --- | --- |
@@ -10,8 +10,8 @@ How one match is meant to play from opening the game to the result, with the rea
 | 4 | Stake and queue | Chooses 0 to 15 USDC, joins with other people or with bots | Verified, 4 humans and 1 human with bots |
 | 5 | Champion pick | Picks one of four champions; locked ones are unavailable | Verified, 4 players |
 | 6 | Payment | Pays 2 USDC plus the stake within 60 s; unpaid rooms cancel and refund | Verified |
-| 7 | Preparation, 2:00 down to 0 | Runs to an armor cache (0.50 USDC of armor, first to arrive), picks up bounty loot, buys armor at a village or sanctuary. Alliances: no damage between players | Caches and the shop check verified with 4 players. Visuals not seen |
-| 8 | Bounty waves | Two gold drops appear every minute from minute 1 to minute 4, announced on screen and shown in gold on the minimap | Server verified by tests and compiled in the client; screen not seen |
+| 7 | Preparation, 2:00 down to 0 | Runs to an armor cache (0.50 USDC of armor, first to arrive), picks up bounty loot, buys armor at a village or sanctuary. No eliminations. Paid armor starts absorbing hits in combat | Caches and the shop check verified with 4 players. Visuals not seen |
+| 8 | Bounty waves | Two gold-colored simulated USDC pickups appear every minute from minute 1 to minute 4, announced on screen and shown in gold on the minimap | Server verified by tests and compiled in the client; screen not seen |
 | 9 | Fight | The clock counts down to the end. Movement, basic attack and abilities Q, E, R. Armor absorbs damage; broken armor pays the attacker live | Verified live with 4 players: a hit from one player took the target's armor durability from 315 to 240 while its health stayed full, as the armor rule says |
 | 10 | Eclipse | The safe zone shrinks from minute 5 and hurts outside it | Server verified |
 | 11 | Altars, contracts, relic | Stand on an altar for ticks, reach the orange point, hold the center alone for 20 s at minute 12 | Verified by tests |
@@ -24,6 +24,12 @@ How one match is meant to play from opening the game to the result, with the rea
 - **Pink:** village shop.
 - **Purple:** altar. **Orange:** lost relic. **Red ring:** relic in the center.
 - **Red dot:** a rival champion in sight. **Cyan dot:** an ally.
+
+## Landing page
+
+[Landing page v1](../landing-gods/src/App.jsx) is a separate React and Vite site. It includes a champion selector, regional gallery, match timeline, [altar demo](../landing-gods/src/components/AltarDemo.jsx), treasury and armor explanations, FAQ and team information. The [wallet modal](../landing-gods/src/components/WalletModal.jsx) simulates a wallet choice, ticket and optional stake in browser state. It cannot fund a match or transfer USDC.
+
+From `landing-gods/`, run `npm ci` with the committed lockfile. The [package scripts](../landing-gods/package.json) provide `npm run dev` for development, `npm run build` for production output and `npm run preview` to inspect that build locally.
 
 ## What is not built or not checked
 

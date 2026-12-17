@@ -2,7 +2,7 @@
 
 This section defines the services, ports and messages that connect the Unity client, the game server, the delegated ledger and the Solana programs.
 
-Status: proposed design for team review · Not implemented · Extends [§8 · Architecture](08-architecture.md)
+The target interfaces remain under review. For the implemented subset see [server status](13-system-map-and-endpoints.md#10-implementation-status) and [client calls](15-api-guide-for-unity.md). This proposal extends [§8 · Architecture](08-architecture.md)
 
 ## What we build and what we reuse
 
@@ -68,7 +68,7 @@ flowchart LR
 | `Wallets` | Out | Prove that a player owns a wallet | Signature check | Fixed test wallets |
 | `Clock`, `Random`, `EventLog` | Out | Time, seeded randomness, audit trail | System | Controlled |
 
-Payoff: the existing local arena practice is already a driver with fake money. The same rules run with the in-memory ledger for fast economy tests and with the real adapters for Devnet. The core tests need no blockchain.
+Payoff: local arena practice exercises combat without payments. The server uses [SQLite adapters](../server/src/Divine.Persistence) for the simulated economy. Devnet adapters remain planned. The core tests need no blockchain.
 
 ## Services and who talks to whom
 

@@ -14,8 +14,8 @@ Source: design doc §3 · [Spanish original](source/Divine_Eclipse.es.md)
 | Characters (full game) | 16 characters, 4 per pantheon |
 | Assignment | Random, balanced across pantheons, with a mix of classes and no duplicate characters |
 | Duration | 15 minutes, with up to 60 additional seconds for a tiebreaker |
-| Preparation | 2 minutes in temporary pantheon alliances (a countdown from 2:00 to the fight) |
-| Combat | 10 minutes of free-for-all combat |
+| Preparation | The [two-minute countdown](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) is implemented and awaits team consensus. |
+| Combat | The [server prototype](06-match-flow.md) allows up to 13 minutes of combat, starting at minute 2. The previous five-minute preparation allowed ten. |
 | Controls | Touch movement, assisted basic attacks, and manually aimed abilities |
 | Respawning | None during combat |
 | Modes | Free training and competitive play with a fixed [2.00 USDC wallet ticket](07-economy.md) (Devnet test USDC only for the hackathon) |

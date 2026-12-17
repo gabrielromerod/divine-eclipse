@@ -1,6 +1,6 @@
 # Divine Eclipse documentation
 
-The [original Spanish design](source/Divine_Eclipse.es.md) is the historical baseline. Approved decisions supersede conflicting terms. Each numbered file is an English working copy of one source section. The [dated decisions](#decision-records) record later changes to the design. [Arena practice](06-match-flow.md#playing-in-unity) and [Sun Trial](11-open-items.md#training-prototype) run locally. The competitive match and four-player acceptance tests are pending.
+The [original Spanish design](source/Divine_Eclipse.es.md) is the historical baseline. Approved decisions supersede conflicting terms. Sections 1–11 translate the source and incorporate later decisions. Sections 12–14 describe the target interfaces. For the running prototype, start with the [API guide](15-api-guide-for-unity.md) and [gameplay walkthrough](16-gameplay-script.md). Wallet signatures and balances are simulated. Devnet acceptance remains open.
 
 | Read this | To understand |
 | --- | --- |
@@ -15,12 +15,12 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 | [§8 · Architecture](08-architecture.md) | Server authority, live rollup credits and single wallet settlement |
 | [§9 · MVP scope](09-mvp-scope.md) | The four-player build and its acceptance checklist |
 | [§10 · Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) | Abandonment, cancellation, and refund calculations |
+| [§11 · Open items](11-open-items.md) | Pending implementation, playtesting, and unresolved questions |
 | [§12 · Interface contracts](12-interface-contracts.md) | Proposed hexagonal design, services, messages and program instructions |
 | [§13 · System map and endpoints](13-system-map-and-endpoints.md) | Every system, endpoint, message, instruction, error and known gap |
 | [§14 · Screens, operator console and fakes](14-screens-operator-console-and-fakes.md) | Player screens, test console, replaceable services and the swap plan |
-| [§16 · Gameplay script and status](16-gameplay-script.md) | One match step by step with what works today and what is missing |
 | [§15 · API guide for the Unity team](15-api-guide-for-unity.md) | How to start the server, sign in, queue, pick a champion, pay, play over the socket and read results, with examples |
-| [§11 · Open items](11-open-items.md) | Pending implementation, playtesting, and unresolved questions |
+| [§16 · Gameplay script and status](16-gameplay-script.md) | One match step by step with what works today and what is missing |
 | [Ability and economy glossary](glossary.md) | USDC terms and original Spanish ability names |
 | [Arena controls](06-match-flow.md#playing-in-unity) · [Movement audit](art/movement-audit.md) · [Practice tests](art/qa-report.md#local-practice) | How to explore the 160 m arena, fight camps and rivals, and reproduce traversal checks |
 | [Art direction](art/style-guide.md) · [Manifest](art/asset-manifest.md) | Pantheon palettes, original sources, Unity paths and per-asset budgets |
@@ -31,7 +31,9 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 
 ## Decision records
 
-December 16, 2026 · [Wallet USDC and settlement](decisions/2026-12-16-wallet-usdc.md) updates the competitive economy. The planned hackathon build uses Devnet test USDC only. Neither local scene handles payments.
+[Champion selection](decisions/2026-12-16-champion-pick.md) covers locking a pick before payment. [Short preparation and armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) describes the implemented timing and budget changes pending consensus. The [server proposal](decisions/2026-12-16-fake-first-server.md) explains the simulated adapters.
+
+December 16, 2026 · [Wallet USDC and settlement](decisions/2026-12-16-wallet-usdc.md) updates the competitive economy. The planned hackathon build uses Devnet test USDC only. Practice and Sun Trial have no payment step. The Menu scene uses the simulated bank.
 
 December 16, 2026 · [Arena expansion](decisions/2026-12-16-arena-expansion.md) · [Terrain and visibility](decisions/2026-12-16-regional-terrain.md) · [Jungle encounters](decisions/2026-12-16-jungle-encounters.md) · [Local practice](decisions/2026-12-16-arena-practice.md). These decisions update the English rules. The source preserves the original design.
 
@@ -39,7 +41,7 @@ December 16, 2026 · [Arena expansion](decisions/2026-12-16-arena-expansion.md) 
 
 [Full roster art and detailed arena](decisions/2026-12-16-full-roster-art.md) extends visual production to the remaining 12 champions.
 
-[Fake-first server](decisions/2026-12-16-fake-first-server.md) is proposed. It builds the server on fakes before any Solana service.
+[Fake-first server](decisions/2026-12-16-fake-first-server.md) remains a proposal. The [implementation](08-architecture.md#current-implementation) uses a real combat server with simulated signatures and balances.
 
 [Paid armor and live transfers](decisions/2026-12-16-paid-armor.md) lets players stake armor and win USDC by breaking rivals’ armor. It supersedes the earlier fairness rule on buying power.
 

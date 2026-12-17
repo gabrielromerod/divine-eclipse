@@ -2,7 +2,7 @@
 
 This section lists every system the competitive match needs, the endpoints and messages that connect them, and what the design does not yet say.
 
-Status: proposed for team review · Design only · Builds on [§12 · Interface contracts](12-interface-contracts.md)
+The catalog describes the target design. See [implementation status](#10-implementation-status) for the current subset and [the API guide](15-api-guide-for-unity.md) for example requests. This design builds on [§12 · Interface contracts](12-interface-contracts.md)
 
 Rules checked: [§3](03-game-mode.md), [§4](04-pantheons-and-champions.md), [§5](05-map-and-eclipse.md), [§6](06-match-flow.md), [§7](07-economy.md), [§8](08-architecture.md), [§9](09-mvp-scope.md), [§10](10-reconnection-and-failures.md), the [paid armor decision](decisions/2026-12-16-paid-armor.md) and the [wallet decision](decisions/2026-12-16-wallet-usdc.md).
 
@@ -220,15 +220,15 @@ The ports in [§12](12-interface-contracts.md) cover sections 4 to 6 above. The 
 
 ## 10. Implementation status
 
-Built in `server/` and covered by tests. Money and the wallet are simulated in SQLite. Everything else runs for real.
+The [.NET 10 server](../server/src/Divine.Api/Program.cs) uses simulated signatures, wallet custody and ledger balances. The [combat simulation](../server/src/Divine.Combat/Match/MatchCombat.cs) is authoritative. The [test project](../server/tests/Divine.Tests) covers API and game rules. Devnet acceptance, restart recovery and cross-computer validation remain open.
 
-**HTTP (section 4).** Every endpoint is built. Extra routes: `POST /matches/{id}/armor/buy`, `GET /matches/{id}/contracts`, `POST .../contracts/{cid}/accept`, `POST .../contracts/{cid}/coop/propose` and `/coop/respond`, `GET /matches/{id}/loot`, `/relic` and `/checkpoints`. `GET /me` includes the match history. Payment uses a reference from `payment-intent` that `payment-confirm` must sign (`PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH`). Login challenges are limited to 10 per wallet per minute (`RATE_LIMITED`) and expire (`CHALLENGE_EXPIRED`).
+**HTTP (section 4).** The [client guide](15-api-guide-for-unity.md) covers login, profile, queue, champion picks, payments, shop and results. Additional routes include `POST /matches/{id}/armor/buy`, `GET /matches/{id}/contracts`, `POST .../contracts/{cid}/accept`, `POST .../contracts/{cid}/coop/propose` and `/coop/respond`, `GET /matches/{id}/loot`, `/relic` and `/checkpoints`. `GET /me` includes the match history. Payment uses a reference from `payment-intent` that `payment-confirm` must sign (`PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH`). Login challenges are limited to 10 per wallet per minute (`RATE_LIMITED`) and expire (`CHALLENGE_EXPIRED`).
 
 **Ledger instructions (section 6).** All are built as idempotent core rules: `join_match`, `refund_before_start`, `start_match`, `reserve_contract`, `release_reserve`, `credit_altar_tick`, `credit_contract`, `lock_coop_split`, `secure_loot`, `drop_loot`, `fund_relic`, `credit_relic`, `buy_armor`, `break_armor`, `eliminate_player`, `forfeit`, `checkpoint`, `end_match`, `settle_match` and `cancel_match`. `lock_coop_split` and `drop_loot` change state only, because they move no money. The checkpoint stores a snapshot. The MagicBlock adapter will commit it to Solana.
 
-**Operator stand-ins.** Under `/operator/matches/{id}/...` the operator issues contracts, sends altar ticks and completions, moves loot and captures the relic. They call the same rules the game server will call once it can verify positions.
+**Objectives.** [World rules](../server/src/Divine.Combat/World/WorldRules.cs) check positions once per second for caches, loot, sanctuaries, altars and relics. Operator routes can also drive test scenarios. Player screens for accepting contracts and negotiating Divine Alliance splits remain pending.
 
-**Realtime (section 5).** `/ws/matches/{id}` supports `Resume`, `Ack`, `Leave`, `ForgeStart`, `ForgeCancel`, `ContractAccept`, `CoopPropose` and `CoopRespond`. The server pushes `Welcome`, `LedgerEvent`, `BalanceChanged`, `PhaseChanged`, contract, coop, loot and relic updates, and `MatchEnded`. `Input`, `Attack`, `Ability` and `Interact` answer `NOT_IMPLEMENTED`, and so does `Snapshot`, `Hit`, `ArmorBroken`, `PlayerEliminated`, zone and regional events. They need the combat simulation.
+**Realtime.** Connect to `/ws/matches/{id}` with `Resume`. The server sends `Welcome` and [snapshots at 10 Hz](15-api-guide-for-unity.md#5-playing-over-the-websocket). The [message handler](../server/src/Divine.Api/Realtime/ClientMessages.cs) accepts `Input`, `Attack`, `Ability`, `Ack`, `Leave`, `ForgeStart`, `ForgeCancel`, `ContractAccept`, `CoopPropose` and `CoopRespond`. Generic `Interact` still returns `NOT_IMPLEMENTED`. Position checks handle automatic pickups. The 30 Hz simulation and the snapshot stream use different rates.
 
 **Defaults chosen where the rules were silent.** Contracts issue every 90 seconds from the match start until minute 12, cycling Altar, Lost Relic and Alliance, all public. The relic funds itself at minute 12 from the unreserved contract and loot money, and an uncaptured fund is shared equally at the end. A contract must be accepted before its reward can pay. Buying armor spreads equally across the three pieces.
 

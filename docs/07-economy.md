@@ -4,9 +4,17 @@ This section traces each ticket through the match budget, player rewards, and th
 
 Source: design doc §7 · [Spanish original](source/Divine_Eclipse.es.md)
 
+## Server prototype
+
+The [current server](08-architecture.md#current-implementation) accounts for simulated USDC in integer base units. Four tickets fund 8.00 USDC. Optional armor stakes are separate from the ticket split. The wallet and settlement sections below describe the target on-chain design.
+
+- Each of [four starting caches](../server/src/Divine.Core/Objectives/CacheBook.cs) converts 0.50 USDC of contract funds directly into armor for the first eligible arrival. Four claims consume up to 2.00 of the 4.00 USDC contract allocation. No cash reward is credited. [Team approval of this funding rule is pending](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md).
+- [Bounty waves](../server/src/Divine.Combat/World/WorldRules.cs) release two 0.10 USDC pickups at each of minutes 1, 2, 3 and 4. The total remains 0.80 USDC. Reach a sanctuary to secure carried loot.
+- At a village or sanctuary, [the shop](../server/src/Divine.Core/Economy/Shop.cs) sells light, reinforced, heavy and divine plates for 0.25, 0.50, 1.00 and 2.00 USDC of earnings respectively. Purchases spread across head, torso and legs. The server rejects remote purchases with `NOT_AT_SHOP`.
+
 ## Ticket and shared pot
 
-Under the [approved wallet design](decisions/2026-12-16-wallet-usdc.md), each player links their own Solana wallet through the Solana Unity SDK and pays **2.00 USDC**. The program holds the pooled tickets on Solana. The hackathon build will use Devnet test USDC only. Mainnet with real funds is a future target. This economy is planned.
+Under the [approved wallet design](decisions/2026-12-16-wallet-usdc.md), each player links their own Solana wallet through the Solana Unity SDK and pays **2.00 USDC**. The program holds the pooled tickets on Solana. The hackathon build will use Devnet test USDC only. Mainnet with real funds is a future target. Program custody and wallet settlement are planned.
 
 The [delegated ledger](08-architecture.md) credits validated rewards immediately and shows the changing match balance live. Secured earnings survive combat elimination but are forfeited on abandonment. Only settlement moves earnings to the wallet. Players may use settled USDC for future tickets.
 
@@ -117,8 +125,8 @@ The [paid armor decision](decisions/2026-12-16-paid-armor.md) is approved. It do
 - A player may stake 0.00 to 15.00 USDC as armor before the match. The cap on paid armor is 20.00 USDC. The stake sits in a separate armor account.
 - Durability is `100 + floor(200 × s ÷ (s + 6,000,000))`, with `s` in base units. Returns shrink as the stake grows. 3.00 USDC gives 166 and 15.00 gives 242.
 - Armor has three pieces. When a paid piece breaks, 70% of its value goes to the attackers in proportion to damage, 20% to the Divine Ascension fund and 10% to the operating reserve. No limit applies to how much one attacker can collect from the same victim.
-- Attackers can spend credited balance on armor at a sanctuary. The 4-second purchase is interrupted by damage.
-- Before the fight starts at minute 2, hits wear only free crafted plating, so no USDC moves between players.
+- The approved design specifies a four-second sanctuary purchase interrupted by damage. The [prototype shop](#server-prototype) accepts purchases at villages and sanctuaries. The [current socket handler](../server/src/Divine.Api/Realtime/ClientMessages.cs) handles the request immediately.
+- The design calls for free crafted plating during preparation. The current server activates paid armor absorption at combat start. No armor break transfers occur during preparation.
 - Unbroken armor returns to its owner at settlement. A player who abandons also takes back the intact armor, capped at the original stake. Armor already broken is gone, and armor value above the stake joins the forfeit. Each armor account closes at exactly zero.
 
 For example, a 5.00 USDC piece splits into 3,500,000 / 1,000,000 / 500,000 base units.

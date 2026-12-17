@@ -1,6 +1,6 @@
 # Server
 
-C# on .NET 10, built hexagonally. Only the money and the wallet are simulated. Everything else is real and works end to end. Read the [fake-first decision](../docs/decisions/2026-12-16-fake-first-server.md), [interface contracts](../docs/12-interface-contracts.md) and [system map](../docs/13-system-map-and-endpoints.md) before editing. Preserve the [root rules](../AGENTS.md).
+C# on .NET 10, built hexagonally. The HTTP API and WebSocket match loop run against authoritative combat. Development signatures and SQLite balances simulate wallet operations. Check the [current coverage and gaps](../docs/16-gameplay-script.md) before claiming end-to-end support. Read the [fake-first decision](../docs/decisions/2026-12-16-fake-first-server.md), [interface contracts](../docs/12-interface-contracts.md) and [system map](../docs/13-system-map-and-endpoints.md) before editing. Preserve the [root rules](../AGENTS.md).
 
 | Project | Responsibility |
 | --- | --- |
@@ -21,7 +21,7 @@ Run from `server/`.
 
 - `dotnet test` builds everything and runs all tests.
 - `dotnet build` builds without running tests.
-- `dotnet run --project src/Divine.Api` starts the API. It keeps data in `divine.db`. The operator key comes from `OperatorKey` in `appsettings.json`.
+- `dotnet run --project src/Divine.Api` starts the API. It keeps data in `divine.db`. See the [setup guide](../docs/15-api-guide-for-unity.md#1-start-the-server) for `.env`, including `OperatorKey`, the host and port.
 
 ## Rules
 

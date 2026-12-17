@@ -4,6 +4,14 @@ This section defines which components validate play, record rewards, and settle 
 
 Source: design doc §8 · [Spanish original](source/Divine_Eclipse.es.md)
 
+## Current implementation
+
+The Unity [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) connects to the [.NET 10 API](../server/src/Divine.Api/Program.cs). HTTP handles login, matchmaking, champion selection and simulated payment. The [match client](../client/Divine%20Eclipse/Assets/Scripts/Match/MatchLink.cs) sends commands over WebSocket and mirrors server snapshots in Arena_MVP. The [combat server](../server/src/Divine.Combat) runs the fight at 30 Hz. [World rules](../server/src/Divine.Combat/World/WorldRules.cs) check objective positions once per second.
+
+[SQLite adapters](../server/src/Divine.Persistence) store profiles, sessions, simulated funds and ledger records. Active fights remain in memory. A stored ledger alone cannot restore a match after a restart. See the [API guide](15-api-guide-for-unity.md) and [remaining checks](16-gameplay-script.md#what-is-not-built-or-not-checked).
+
+Opening Arena_MVP directly starts [local practice](06-match-flow.md#local-arena-practice). It has no stake or payouts. The [landing page](16-gameplay-script.md#landing-page) has a separate entry demo.
+
 ## Planned components
 
 | Component | Responsibility |

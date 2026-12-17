@@ -2,11 +2,11 @@
 
 This section defines every player screen, a small operator console for testing, and the plan to swap fake services for real ones.
 
-Status: proposed for team review · Design only · Resolves [G16, G23, G24 and G28](13-system-map-and-endpoints.md#8-gaps-the-rules-do-not-yet-cover)
+The screen catalog is a proposal. The [Unity menu](../client/Divine%20Eclipse/Assets/Scripts/Menu) and [match HUD](../client/Divine%20Eclipse/Assets/Scripts/Match/MatchHud.cs) implement part of this flow. The operator API exists and the console UI remains planned. See [current coverage](16-gameplay-script.md). This proposal addresses [G16, G23, G24 and G28](13-system-map-and-endpoints.md#8-gaps-the-rules-do-not-yet-cover)
 
 ## Can fakes replace the real providers?
 
-Yes, that is the point of the [hexagonal design](12-interface-contracts.md). The game core only knows ports. Today a fake adapter answers each port. Later the real adapter answers it, and the core does not change.
+Yes, that is the point of the [hexagonal design](12-interface-contracts.md). The game core only knows ports. The [current server](08-architecture.md#current-implementation) uses SQLite for profiles, sessions, the ledger and simulated balances. The replacement table below describes the original proposal. Later the real adapter answers it, and the core does not change.
 
 The swap is safe only if the fake behaves like the real thing. Each fake must reproduce these real behaviors:
 
@@ -15,7 +15,7 @@ The swap is safe only if the fake behaves like the real thing. Each fake must re
 - Ordering. Events can arrive late or repeated.
 - Limits. Balances cannot go below zero and caps hold.
 
-Every port has one **contract test suite**. It runs against the fake and, later, against the real adapter. A real adapter is accepted only when it passes the same suite.
+The design calls for one **contract test suite** per port. It runs against the fake and, later, against the real adapter. A real adapter is accepted only when it passes the same suite.
 
 What fakes cannot prove: real confirmation times, real network fees, MagicBlock commit behavior and wallet app quirks on phones. Test those when each real service arrives.
 
@@ -45,7 +45,7 @@ What fakes cannot prove: real confirmation times, real network fees, MagicBlock 
 
 ## Operator console
 
-A small web page for the team only. It runs in test builds and never ships to players. It signs in with an operator key and never uses a player wallet.
+The proposed web page is for the team only. It would run in test builds and would never ship to players. It signs in with an operator key and never uses a player wallet.
 
 | Screen | What the operator does |
 | --- | --- |

@@ -4,10 +4,12 @@ This section follows a competitive match from ticket payment through the final s
 
 Source: design doc §6 · [Spanish original](source/Divine_Eclipse.es.md)
 
+The timeline reflects the [current server](16-gameplay-script.md). The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) still require consensus. The original preparation lasted five minutes.
+
 ```mermaid
 flowchart TD
     A["Entry and assignment"] --> P["Preparation · minutes 0–2"]
-    P --> C["Free-for-all · minutes 5–15"]
+    P --> C["Free-for-all · minutes 2–15"]
     C -->|At minute 12| F["The Final Eclipse<br/>Relic appears during combat"]
     C -->|One survivor| R["Record standings and settle"]
     F -->|One survivor| R
@@ -26,15 +28,17 @@ flowchart TD
 
 ## 1. Entry and assignment
 
-Each participant pays [2.00 USDC](07-economy.md) from their own linked wallet into program custody on Solana. The hackathon build will use Devnet test USDC only. Champions are assigned at random. Under the [paid armor decision](decisions/2026-12-16-paid-armor.md), a player may also stake 0.00 to 15.00 USDC as armor.
+The [four-player room](decisions/2026-12-16-champion-pick.md) assigns each participant a random champion. Keep it or lock an available champion before paying. A pick swaps unlocked assignments. All four tickets must clear within the [60-second funding window](15-api-guide-for-unity.md#4-from-queue-to-match).
+
+Each participant pays a simulated [2.00 USDC ticket](07-economy.md) plus an optional armor stake of 0.00–15.00 USDC. The planned Devnet version will take test USDC from linked wallets into program custody.
 
 ## 2. Preparation · minutes 0–2
 
-Champions explore, gather resources, equip items, take contracts, and cooperate within their pantheons. They cannot damage or steal from teammates. Rival pantheons can attack each other. No one can be eliminated during preparation. Damage from champions, mobs, bosses, regional events and terrain cannot reduce a champion below 1 HP. Champions can fight [neutral encounters](04-pantheons-and-champions.md#jungle-encounters) in either phase. Under the paid armor decision, they also craft free plating from materials. Hits wear only that plating, so no USDC moves between players.
+Champions explore, gather resources, equip items, take contracts, and cooperate within their pantheons. They cannot damage or steal from teammates. Rival pantheons can attack each other. No one can be eliminated during preparation. Damage from champions, mobs, bosses, regional events and terrain cannot reduce a champion below 1 HP. Champions can fight [neutral encounters](04-pantheons-and-champions.md#jungle-encounters) in either phase. The server offers [four caches and armor shops](07-economy.md#server-prototype). Paid armor absorbs damage only in combat. The [original free-plating design](decisions/2026-12-16-paid-armor.md) is separate from the current cache mechanic.
 
-## 3. Combat · minutes 5–15
+## 3. Combat · minutes 2–15
 
-Mandatory alliances dissolve and the free-for-all begins. The safe zone shrinks. Contracts compatible with the current match state continue. Under the [paid armor decision](07-economy.md#paid-armor), a broken paid armor piece pays 70% of its value to the attackers at once. They can spend it at a sanctuary. Elimination breaks all remaining pieces together.
+Mandatory alliances dissolve and the free-for-all begins. The [safe zone](05-map-and-eclipse.md#safe-zone) begins shrinking at minute 5. Contracts compatible with the current match state continue. Under the [paid armor decision](07-economy.md#paid-armor), a broken paid armor piece pays 70% of its value to the attackers at once. They can spend it at a sanctuary. Elimination breaks all remaining pieces together.
 
 ## 4. The Final Eclipse · minute 12
 

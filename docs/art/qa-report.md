@@ -1,5 +1,7 @@
 # Art QA report
 
+**Scope of the measurements.** These captures and player tests cover the presentation branch before the server merge. Its 05:00 combat skip and single-scene build list are historical. The [merged client](../../client/Divine%20Eclipse/ProjectSettings/EditorBuildSettings.asset) opens Menu first and the [current clock](../06-match-flow.md) uses two minutes of preparation. The merged import check passed for 16 avatars, 160 clips, 48 releases, 64 effects, 64 icons and 74 kit modules. The recorded performance figures cover local practice only.
+
 [Champions](#character-budgets) · [Motion](#motion-review) · [Releases](#extended-roster) · [Arena](#arena) · [Practice](#local-practice) · [Lighting](#lighting) · [Event previews](#event-previews) · [Rendering](#editor-rendering) · [Particles](#effect-budgets) · [Regression](#import-and-regression) · [Limits](#open-issues-and-limits)
 
 Recorded December 16, 2026 on Apple Silicon with Blender 5.2.2 LTS, Unity 6000.7.0f1 and URP 17.7.0. The profile comparison covers Mobile, Web and Desktop in the Mac Editor. [Presentation checklist](#presentation-checklist) · [Andean ridge](#andean-ridge) · [Contacts and shadows](#contacts-and-shadows) · [Storm](#olympus-storm). [Pipeline](pipeline.md) · [asset paths](asset-manifest.md) · [production log](PROGRESS.md).

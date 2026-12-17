@@ -4,6 +4,10 @@ This section defines the planned hackathon build and the evidence required to ac
 
 Source: design doc §9 · [Spanish original](source/Divine_Eclipse.es.md)
 
+## Prototype coverage
+
+The [connected prototype](16-gameplay-script.md) supports four seats, bot fill, champion picks, server-authoritative combat and simulated accounting. The [sixteen-character practice roster](06-match-flow.md#local-arena-practice) is separate. Prototype tests do not establish Devnet custody, rollup settlement or mobile acceptance. The checklist below retains the full acceptance requirements.
+
 ## Planned scope
 
 - 4 simultaneous players and 4 characters, one per pantheon — Zeus, Ra, Amaterasu, and Inti.

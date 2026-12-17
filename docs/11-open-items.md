@@ -4,7 +4,13 @@ This section tracks implementation, balance, integration, and validation work th
 
 Source: design doc §11 · [Spanish original](source/Divine_Eclipse.es.md)
 
-The functional decisions and initial parameters from rounds 1 through 8 are incorporated. The competitive MVP design is defined. Its implementation and verification remain pending. Local prototypes are tracked separately below.
+The [server prototype](16-gameplay-script.md) implements a four-seat match with a simulated wallet. The [MVP acceptance checklist](09-mvp-scope.md#mvp-acceptance-criteria) remains open.
+
+## Server follow-up
+
+- Obtain team consensus on the [two-minute preparation and contract-funded armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md). Keep the eclipse start at minute 5.
+- Check the full menu and results flow on two computers. Verify reconnect, resume and restart recovery against [the failure rules](10-reconnection-and-failures.md).
+- Add player controls for contract acceptance and cooperative splits. Validate the operator console separately from its API.
 
 ## Arena practice · December 16, 2026
 
@@ -18,14 +24,14 @@ The functional decisions and initial parameters from rounds 1 through 8 are inco
 
 The following tasks concern the competitive game. [Local practice](06-match-flow.md#local-arena-practice) keeps combat, exploration and progression in memory. Contract, loot and sanctuary objects have no settlement behavior.
 
-- Implement the approved XP and level values, stats, controls, animations, hitboxes, and abilities. Define specific effect durations and per-ability exceptions. Balance the other 12 characters when expanding the roster.
-- Implement the arena, altars, sanctuaries, obstacles, regional events, and shrinking safe zone. Validate their interactions and patterns.
-- Implement the six contract types, finalize outstanding conditions, and verify issuance, expiry, reservations, cooperative splits, loot, and capture of The Final Eclipse.
-- Implement USDC in integer base units, the largest-remainder method, and a stable, verifiable rule for equal remainders.
+- Compare the four server champions with the approved stats, abilities, XP and hitboxes. Balance the other twelve separately for full-game play.
+- Test regional events, path closures and safe-zone transitions with networked players.
+- Verify all six contract types against the implemented subset, including issuance, reservations, expiry, splits and relic funding.
+- Reuse the server’s integer accounting and rounding tests when validating the Devnet adapters.
 
 ## Security and integration
 
-- Implement the 30 Hz authoritative server, prediction, interpolation, disconnection handling, abandonment, and failure recovery.
+- Validate the [30 Hz authoritative fight](../server/src/Divine.Combat/Match/MatchCombat.cs) under latency and packet loss. Check prediction, interpolation, abandonment and recovery.
 - Implement the [wallet decision](decisions/2026-12-16-wallet-usdc.md). Verify SDK ticket payments, custody, live ledger credits, altar ticks, forfeits, 30-second checkpoints and one Devnet wallet settlement after undelegation.
 - Test cancellations, retries, idempotency, and USDC conservation. Validate protections against objective manipulation, duplicate payments, and collusion, including coordinated abandonment.
 - Build and test on Android and iOS.
@@ -63,7 +69,7 @@ Editor checks covered movement, pickup, delivery, pause, timeout, restart, and C
 
 ## Art integration questions
 
-- Starting resources appear around the central zone in [§5](05-map-and-eclipse.md). Their contents, number and interactions remain undefined. The neutral starting cache is a visual placeholder with no rewards.
+- The [server caches](07-economy.md#server-prototype) have armor values. Local practice keeps the props visual only. Their funding is still under review.
 - Neith’s Divine Arrow uses a bow animation at the [Assassin basic range of 2.5 m](04-pantheons-and-champions.md#base-stats-by-class). No exception to the range is approved. Review individual shapes and durations in playtesting.
 - The Guardian display object is for the [Guardian contract](07-economy.md#divine-contracts). Objective selection and verification remain open. Additional champion art does not expand [MVP eligibility](09-mvp-scope.md).
 

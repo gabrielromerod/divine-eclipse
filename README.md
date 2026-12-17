@@ -11,12 +11,12 @@
 [![Chain](https://img.shields.io/badge/Chain-Solana_Devnet-423A83?style=flat-square)](docs/08-architecture.md)
 [![MagicBlock](https://img.shields.io/badge/MagicBlock-Ephemeral_Rollups-982C46?style=flat-square)](docs/08-architecture.md)
 [![Engine](https://img.shields.io/badge/Engine-Unity-423A83?style=flat-square)](docs/08-architecture.md)
-[![Status](https://img.shields.io/badge/Status-Arena_practice-916310?style=flat-square)](#project-status)
+[![Status](https://img.shields.io/badge/Status-Server_prototype-916310?style=flat-square)](#project-status)
 [![License](https://img.shields.io/badge/Code_license-MIT-982C46?style=flat-square)](LICENSE)
 
 **In this [mobile battle royale](docs/01-concept.md), entry tickets fund the rewards players can secure while the fight is still underway.**
 
-In the [planned four-player MVP](docs/09-mvp-scope.md), Zeus, Ra, Amaterasu, and Inti share one isometric arena. Combat elimination preserves [secured USDC earnings](docs/07-economy.md). [Abandonment](docs/10-reconnection-and-failures.md) forfeits them.
+In the [four-player prototype](docs/16-gameplay-script.md) and [planned MVP](docs/09-mvp-scope.md), Zeus, Ra, Amaterasu, and Inti share one isometric arena. Combat elimination preserves [secured USDC earnings](docs/07-economy.md). [Abandonment](docs/10-reconnection-and-failures.md) forfeits them.
 
 [Play locally in Unity](#2-play-the-arena) with any of the [16 champions](docs/06-match-flow.md#local-arena-practice) and up to 11 AI opponents.
 
@@ -32,25 +32,25 @@ In the [planned four-player MVP](docs/09-mvp-scope.md), Zeus, Ra, Amaterasu, and
 
 | Theme requirement | How Divine Eclipse meets it |
 | --- | --- |
-| **Ownership** | Players [pay from their own Solana wallets](docs/07-economy.md#ticket-and-shared-pot) and can reuse settled USDC for a later entry. |
-| **Game mechanics** | Players can [negotiate a cooperative split](docs/07-economy.md#divine-contracts) before taking an objective. Everyone must agree before the contract starts. |
+| **Ownership** | The design lets players [pay from their own Solana wallets](docs/07-economy.md#ticket-and-shared-pot) and can reuse settled USDC for a later entry. |
+| **Game mechanics** | The design lets players [negotiate a cooperative split](docs/07-economy.md#divine-contracts) before taking an objective. Everyone must agree before the contract starts. |
 | **MagicBlock stack** | The planned [delegated ledger](docs/08-architecture.md) records contract progress and rewards for verifiable settlement on Solana Devnet. |
 
-**[Devnet test USDC in the hackathon build](docs/07-economy.md#competitive-fairness) has no monetary value. Players can stake it as [armor](docs/07-economy.md#paid-armor), with diminishing returns.**
+**The [current server](docs/08-architecture.md#current-implementation) simulates balances in SQLite. The planned [Devnet build](docs/07-economy.md#competitive-fairness) uses test USDC only. Neither carries real monetary value.**
 
 ## How a match plays
 
-The [match rules](docs/06-match-flow.md) cover five stages. The Final Eclipse takes place during combat.
+The [server prototype](docs/16-gameplay-script.md) uses the following timeline. The team still needs to approve the [shorter preparation and cache funding](docs/decisions/2026-12-16-armor-caches-shop-and-short-preparation.md).
 
-1. **Entry and assignment.** Four competitive tickets form the [MVP pot](docs/07-economy.md#ticket-and-shared-pot). Each player draws a champion at random.
-2. **Preparation, minutes 0–5.** Explore, equip items, and take contracts without eliminations. With [one champion per pantheon](docs/09-mvp-scope.md#full-game-and-mvp-preparation), players may take voluntary contracts across pantheons.
-3. **Combat, minutes 5–15.** Mandatory alliances end. The [safe zone shrinks](docs/05-map-and-eclipse.md#safe-zone) as the free-for-all begins. Under the [paid armor decision](docs/decisions/2026-12-16-paid-armor.md), breaking an enemy’s armor pays you live.
+1. **Entry and selection.** Keep the draw or [lock a champion](docs/decisions/2026-12-16-champion-pick.md) before paying. Each player pays a simulated 2.00 USDC ticket plus an optional armor stake.
+2. **Preparation, minutes 0–2.** Explore, race for [armor caches](docs/07-economy.md#server-prototype) and collect loot. Nobody can be eliminated.
+3. **Combat, minutes 2–15.** Armor absorbs damage and breaking it pays attackers. The [safe zone](docs/05-map-and-eclipse.md#safe-zone) starts shrinking at minute 5.
 4. **The Final Eclipse, minute 12.** A [relic](docs/07-economy.md#the-final-eclipse-and-pot-closure) appears inside the safe zone. Capture it for 20 consecutive seconds. Enemy damage resets progress.
 5. **Result.** The last survivor wins. If several survive to minute 15, they face up to 60 seconds of sudden death. [Tiebreakers](docs/06-match-flow.md#5-result) determine remaining places, with exact ties sharing prizes.
 
 ## The Divine Treasury
 
-In the [Divine Treasury System](docs/07-economy.md), four wallet payments of 2.00 test USDC fund an 8.00 USDC pot held by the program on Solana.
+Four tickets of 2.00 USDC fund the [8.00 USDC pot](docs/07-economy.md). Armor stakes are separate. The server simulates custody in SQLite. Solana program custody is planned.
 
 | MVP destination | Share | Test amount |
 | --- | ---: | ---: |
@@ -95,24 +95,25 @@ flowchart LR
 
 ## Project status
 
-**Local arena practice · December 16, 2026**
+**Four-player server prototype · Local practice · Landing page v1**
 
-[Arena practice](docs/06-match-flow.md#playing-in-unity) and [Sun Trial](docs/11-open-items.md#training-prototype) run in Unity. The [competitive match](docs/09-mvp-scope.md) and [treasury](docs/08-architecture.md) are planned.
+Start in [Menu](docs/15-api-guide-for-unity.md) for a server match or open [Arena_MVP](#2-play-the-arena) directly for offline practice. The [gameplay walkthrough](docs/16-gameplay-script.md) distinguishes tested behavior from screens awaiting review.
 
 [![The 160 m arena at the eclipse, from the isometric camera](art/renders/Practice/Map/Isometric.png)](docs/art/qa-report.md#arena)
 
 | Area | Current state |
 | --- | --- |
 | [Game design](docs/README.md) | Complete and documented |
-| [Unity client](docs/06-match-flow.md#playing-in-unity) | Both scenes [imported and built for Apple Silicon](docs/art/qa-report.md#import-and-regression). Arena practice passed [Play Mode checks](docs/art/qa-report.md#local-practice). The [build scene list](client/Divine%20Eclipse/ProjectSettings/EditorBuildSettings.asset) opens Menu first and includes Sun Trial and Arena_MVP. |
+| [Unity client](docs/06-match-flow.md#playing-in-unity) | Arena practice and Sun Trial [imported and built for Apple Silicon](docs/art/qa-report.md#import-and-regression). Arena practice passed [Play Mode checks](docs/art/qa-report.md#local-practice). The [build scene list](client/Divine%20Eclipse/ProjectSettings/EditorBuildSettings.asset) opens Menu first and includes Sun Trial and Arena_MVP. |
 | [Champion art](docs/art/asset-manifest.md#champions) | [16 Humanoid prefabs, 16 portraits and 160 clips](docs/art/qa-report.md#character-budgets). All 16 have [individual faces and revised attacks](docs/art/qa-report.md#champion-identities), [animated shadows](docs/art/qa-report.md#contacts-and-shadows) and [secondary motion](docs/art/qa-report.md#secondary-motion-and-magic). The [competitive MVP](docs/09-mvp-scope.md) keeps its four champions. |
 | [Abilities](docs/art/asset-manifest.md#ability-previews-and-icons) | 64 standalone [effect previews](docs/art/qa-report.md#effect-budgets) and 64 icons |
 | [Local arena practice](docs/06-match-flow.md#local-arena-practice) | Play any champion with 11 or 3 AI. [All 64 actions](docs/art/qa-report.md#local-practice) tested with both groups. [36 special abilities](docs/04-pantheons-and-champions.md#provisional-abilities-for-local-practice) have provisional tuning. |
 | [Arena_MVP](docs/art/qa-report.md#arena) | 160 × 160 m with [Andean terraces](docs/art/qa-report.md#andean-ridge), [targeted lightning](docs/art/qa-report.md#olympus-storm), [regional terrain](docs/05-map-and-eclipse.md#terrain-and-trails), [12 camps and four bosses](docs/art/asset-manifest.md#jungle-encounters), [baked routes](docs/art/qa-report.md#navigation-and-sightlines) and a [shrinking eclipse](docs/05-map-and-eclipse.md#safe-zone) |
-| [Wallet and USDC economy](docs/decisions/2026-12-16-wallet-usdc.md) | Design approved. Payments, live balances, forfeits and settlement are not implemented yet. |
-| [Paid armor](docs/decisions/2026-12-16-paid-armor.md) | Design approved. Stake armor, break it for live USDC transfers, with diminishing returns. Not implemented yet. |
-| [Interface contracts](docs/12-interface-contracts.md) , [system map](docs/13-system-map-and-endpoints.md) and [screens and fakes](docs/14-screens-operator-console-and-fakes.md) | Proposed hexagonal design, 26 systems, endpoints, 24 screens, an operator console and the plan to swap fakes for real services. For team review. |
-| [Game server](server/AGENTS.md) | Built in C# with only the money simulated. The [money core](server/src/Divine.Core/Economy/MatchEconomy.cs), the [match lifecycle](server/src/Divine.Core/Match/Match.cs), matchmaking, wallet login, contracts, altar, cooperative splits, loot, relic, armor purchases, the HTTP API and the WebSocket channel run for real, with the ledger and the wallet bank simulated in SQLite. The server also runs the authoritative fight at 30 steps a second, using the client's own arena rules, with armor absorbing damage and paying attackers when it breaks, bots filling empty seats and a `.env` file for host and port so other computers join the same server. 100 tests pass, including 200 random matches that close at zero and full matches played over HTTP and WebSocket. The Unity client has a network layer (`Assets/Scripts/Net`) and a menu (`Assets/Scripts/Menu`, scene `Menu`) with server address, login, home, stake, queue, payment and roster screens, checked against the live server. The arena scene also plays a server match: the client mirrors the server's snapshots, sends movement, attacks and abilities, and shows earnings, armor and the result (verified by moving a champion through the real arena scene against a live server). Walking over loot picks it up, entering a sanctuary secures it, standing on an altar earns ticks and holding the center alone captures the relic, with all of them on the minimap (loot, altars, sanctuaries and relics are also drawn in the 3D world as spinning gold, rings and beams, and a ring at each champion's feet shows its intact armor pieces). The menu also has a profile screen with totals, recent matches and the pantheon ranking. The preparation is a 2:00 countdown, four armor caches near the center give 0.50 USDC of armor to the first player to arrive, armor is bought at villages and sanctuaries (`GET /shop`), bounty loot appears in gold waves every minute, and sign-up takes a nickname and a country ([decision](docs/decisions/2026-12-16-armor-caches-shop-and-short-preparation.md); [gameplay script](docs/16-gameplay-script.md)). Players pick their champion before paying (decision [champion pick](docs/decisions/2026-12-16-champion-pick.md)), and the [API guide for the Unity team](docs/15-api-guide-for-unity.md) explains every call. The Divine Alliance contract and the forge location rules are still operator-only, and match recovery after a restart and the operator console screens are not built yet. See the [implementation status](docs/13-system-map-and-endpoints.md#10-implementation-status). |
+| [Server and multiplayer](docs/08-architecture.md#current-implementation) | .NET 10 handles matchmaking, bots, 30 Hz combat and objectives. Unity sends commands and displays server snapshots over WebSocket. |
+| [Unity menu](docs/16-gameplay-script.md) | Server selection, sign-in, profile, queue, champion pick, payment and results. Cross-computer play and a full screen review remain pending. |
+| [Treasury and armor](docs/07-economy.md#server-prototype) | Simulated wallet, ticket collection, armor purchases, loot, contract credits and settlement. Solana wallet signatures and transfers remain pending. |
+| [Landing page](docs/16-gameplay-script.md#landing-page) | React and Vite site with champion selection, an altar demo and simulated entry. |
+| [Interfaces and gaps](docs/13-system-map-and-endpoints.md#10-implementation-status) | HTTP and WebSocket routes exist. The [operator console](docs/14-screens-operator-console-and-fakes.md) remains a proposal. |
 | [Anchor programs](docs/08-architecture.md) | Not implemented yet |
 | [MagicBlock integration](docs/11-open-items.md#security-and-integration) | Not implemented yet |
 | [Android/iOS builds](docs/09-mvp-scope.md) | Not implemented yet. [Mobile, Web and Desktop profiles](docs/art/qa-report.md#editor-rendering) measured in the Mac Editor. Device and browser FPS are unmeasured. |
@@ -144,7 +145,22 @@ Open [Arena_MVP](client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) and pres
 
 Open [SunTrial](client/Divine%20Eclipse/Assets/Scenes/SunTrial.unity) in the Project window and press **Play**, then **Begin trial**. Click or tap the golden relic and then the turquoise gate. You can also move with WASD or the arrow keys. Use Escape to pause or resume.
 
-Read the [training notes](docs/11-open-items.md#training-prototype) for the time limit, Cloud services, and test coverage. The [server and programs](docs/08-architecture.md) are still planned.
+Read the [training notes](docs/11-open-items.md#training-prototype) for the time limit, Cloud services, and test coverage.
+
+### 4. Play a server match
+
+Follow the [API guide](docs/15-api-guide-for-unity.md#1-start-the-server) to configure the .NET 10 server. From the repository root run
+
+```sh
+cd server
+dotnet run --project src/Divine.Api --no-launch-profile
+```
+
+Open [Menu](client/Divine%20Eclipse/Assets/Scenes/Menu.unity), press **Play** and connect to `http://localhost:5199` for a same-machine session. Sign in with a development name, request test funds and choose bots or other players. [Pick a champion and confirm payment](docs/15-api-guide-for-unity.md#4-from-queue-to-match) before the room times out.
+
+### 5. Preview the landing page
+
+From the repository root run `cd landing-gods`, then `npm ci` and `npm run dev`. Open the URL printed by Vite. The [entry demo](docs/16-gameplay-script.md#landing-page) runs independently of the match server.
 
 ## Repository map
 
@@ -153,9 +169,10 @@ divine-eclipse/
 ├── README.md                      Project overview
 ├── AGENTS.md                      Working instructions
 ├── LICENSE                        MIT license for project code
-├── client/Divine Eclipse/         Unity arena practice, Editor tools and Sun Trial
+├── client/Divine Eclipse/         Menu, connected matches, practice and Sun Trial
 ├── art/                          Blender scripts, editable sources, renders and measurements
-├── server/                        Authoritative game server · planned
+├── server/                        Authoritative C# server, SQLite and tests
+├── landing-gods/                  React and Vite landing page
 ├── programs/                      Anchor programs and tests · planned
 └── docs/
     ├── README.md                  Documentation index
@@ -180,7 +197,8 @@ divine-eclipse/
 
 | Read this | To understand |
 | --- | --- |
-| [Documentation index](docs/README.md) | All 11 design sections and their sources |
+| [Documentation index](docs/README.md) | Design, decisions, implementation and QA |
+| [API guide](docs/15-api-guide-for-unity.md) and [walkthrough](docs/16-gameplay-script.md) | Server setup, simulated payments and known gaps |
 | [Event rules](docs/reference/blitz-v11-rules.md) | Theme, stack requirement, awards, and submission |
 | [Story](docs/02-story.md) and [game mode](docs/03-game-mode.md) | The four realms and the full match format |
 | [Champions](docs/04-pantheons-and-champions.md) and [glossary](docs/glossary.md) | Class stats, ability parameters, and original names |

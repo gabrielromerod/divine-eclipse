@@ -1,6 +1,6 @@
 # Unity client
 
-Work from `client/Divine Eclipse/` with Unity Editor 6000.7.0f1. The [training scene](Divine%20Eclipse/Assets/Scenes/SunTrial.unity) uses Universal 3D, the Input System, and UI Toolkit.
+Work from `client/Divine Eclipse/` with Unity Editor 6000.7.0f1. Start in [Menu](Divine%20Eclipse/Assets/Scenes/Menu.unity) for a [server match](../docs/15-api-guide-for-unity.md). Open [Arena_MVP](Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) directly for local practice. The [training scene](Divine%20Eclipse/Assets/Scenes/SunTrial.unity) uses Universal 3D, the Input System, and UI Toolkit.
 
 - Run `unity open "$PWD"` and `unity status --until-ready --timeout 300` from the Unity project folder.
 - Check `unity command console status` before and after changes. In Play Mode verify start, movement, relic pickup, delivery, pause, timeout, and retry.

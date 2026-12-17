@@ -4,6 +4,8 @@ This section defines player recovery, abandonment, and how to return USDC after 
 
 Source: design doc §10 · [Spanish original](source/Divine_Eclipse.es.md)
 
+**Implementation boundary.** This is the recovery and settlement specification. The [prototype](16-gameplay-script.md#what-is-not-built-or-not-checked) supports explicit leave and simulated accounting. A WebSocket `Resume` handshake does not prove recovery after a dropped connection or a server restart. On-chain refunds and settlement remain planned.
+
 ## Disconnections
 
 - A player has 60 seconds to reconnect.

@@ -1,15 +1,15 @@
 # 15 · API guide for the Unity team
 
-How to use the game server from the client. The full catalog is in [§13](13-system-map-and-endpoints.md); this page is the practical path from "server off" to "match played". The Unity client in `client/Divine Eclipse/Assets/Scripts/Net` already implements every call below, so copy from it.
+Use this guide for the current prototype. The [HTTP client](../client/Divine%20Eclipse/Assets/Scripts/Net) and [match bridge](../client/Divine%20Eclipse/Assets/Scripts/Match) implement the Unity flow. The [target catalog](13-system-map-and-endpoints.md) also describes future integrations.
 
 ## 1. Start the server
 
 1. Install the .NET 10 SDK.
-2. Copy `server/.env.example` to `server/.env`. It sets `DIVINE_HOST`, `DIVINE_PORT` (5199), `OperatorKey` and `BotFillSeconds`.
+2. If `server/.env` does not exist, copy [the example](../server/.env.example) there. For same-machine tests set `DIVINE_HOST=127.0.0.1`. It sets `DIVINE_HOST`, `DIVINE_PORT` (5199), `OperatorKey` and `BotFillSeconds`.
 3. From `server/` run `dotnet run --project src/Divine.Api --no-launch-profile`.
-4. Other computers on the same network use `http://<server IP>:5199`. Open the port in the firewall if they cannot connect.
+4. For a same-machine test use `http://localhost:5199`. For a trusted LAN, bind to the server’s LAN address and enter `http://<server IP>:5199` on the other computer. Cross-computer play still needs verification.
 
-In Unity, the **Menu** scene asks for this address on its first screen. Money is simulated in SQLite; everything else is real.
+Open [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) and press **Play**. Enter the server address and sign in. On first use, set a nickname and country. Select **Pedir 20 USDC de prueba** for simulated funds and **Jugar ahora con bots** for a bot match. The prototype uses development signatures and a SQLite bank.
 
 ## 2. Sign in
 
@@ -51,7 +51,7 @@ POST /matches/m7/leave                                  leave before or during t
 - A room holds four. With `fillBots:true` the server fills empty seats at once; otherwise it waits, and after `BotFillSeconds` it starts with bots anyway.
 - Poll `GET /matches/{id}` once a second while the state is `Open` or `Funding`. It becomes `Preparation` when all four paid, or `Cancelled` after 60 s with refunds.
 - Pick **before** paying: the match starts the moment the last player pays and picking closes then.
-- Match states: `Open → Funding → Preparation (5 min) → Combat → SuddenDeath → Ending → Settled`, or `Cancelled`.
+- Match states: `Open → Funding → Preparation (2 min) → Combat → SuddenDeath → Ending → Settled`, or `Cancelled`.
 
 ## 5. Playing over the WebSocket
 
