@@ -273,9 +273,9 @@ debug.server	Development server address
 debug.mock	Mock
 debug.live	Live adapter
 debug.normal	Back to normal
-debug.demo	Guided demo
+debug.demo	Guided demo  ·  Choose a chapter
 debug.scenarios	Simulation controls
-debug.safe	Forced scenarios run in a separate test account. Return to the title to leave the sandbox.
+debug.safe	Scenarios use a separate test wallet. End the test session to return to normal play.
 debug.session	Test session
 debug.start	Start scenario
 debug.return	End test session
@@ -612,7 +612,7 @@ hud.unpaused	The match keeps running while this panel is open.
 hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Aim with Q, E and R or drag a skill. On a controller use the left stick, X, the bumpers and Y.
 hud.abandon	Abandon match
 hud.abandonQuestion	Leave your champion behind?
-hud.risk	Eligible players share {0} in earnings and excess armor. Carried loot drops. Up to {1} of intact armor can return. Your ticket stays spent.
+hud.risk	Eligible players share {0} in earnings and excess armor. You drop {3} carried pickups. Up to {1} of intact armor can return. Your {2} ticket stays spent.
 hud.purse	Match ledger
 hud.unsettled	Provisional earnings
 hud.gear	Current armor value
@@ -880,3 +880,76 @@ topic.refund	Cancellation
 codex.refund	When the prototype cancels a funded room, it returns the ticket and stake. Unfunded players have no debit to reverse. A verified failure and a voluntary exit have different outcomes.
 topic.window	Planned reconnect rule
 codex.window	The current prototype accepts an explicit exit. A dropped connection alone does not forfeit earnings. The guided scenario shows what happens under the planned {0} s deadline if a player fails to reconnect.
+guide.traveler	Traveler
+preview.AltarOfFaith	Hold an altar for {0} seconds per tick.
+preview.LostRelic	Bring the orange relic to a green sanctuary.
+preview.Guardian	Approach the shrine and strike its attacker.
+preview.Explorer	Reach the Olympus altar on the north road.
+preview.ChampionHunt	Eliminate the nearby rival in combat.
+preview.split	Both partners must agree before the timer ends. Stand together on the Olympus altar to complete the demonstration.
+demo.title	Guided demo
+demo.scope	Explore planned rules with test USDC. Take control at any time. Choosing a chapter starts a fresh example and leaves your own wallet and history untouched.
+demo.heading	{0:00}   {1}
+demo.status	{0}   /   {1:00}   {2}
+demo.auto	AUTO
+demo.manual	MANUAL
+demo.note	Guided preview  ·  Test USDC only
+demo.fast	Reconnect window shown at 5× speed
+demo.jump	Chapters
+demo.take	Take control
+demo.play	Autoplay
+demo.begin	Start from the wallet
+demo.next	Next chapter
+demo.restart	Restart
+demo.Wallet	Wallet to arena
+demo.Altar	Altar of Faith
+demo.Delivery	Lost Relic
+demo.Alliance	Divine Alliance
+demo.Explorer	Explorer
+demo.Guardian	Guardian
+demo.ChampionHunt	Champion Hunt
+demo.Loot	Secure loot
+demo.Forge	At the forge
+demo.Break	Armor break
+demo.Warning	Regional warning
+demo.Eclipse	Eclipse damage
+demo.Relic	The Final Eclipse
+demo.Forfeit	Voluntary exit
+demo.Expiry	Missed reconnect
+demo.Drop	Combat defeat
+demo.SuddenDeath	Sudden death
+demo.Victory	Last one standing
+demo.Settlement	Settlement retry
+demo.Rankings	Pantheon standings
+demo.tip.Wallet	Earn your first altar tick.
+demo.tip.Altar	Accept the contract. Stand inside the circle.
+demo.tip.Delivery	Pick up the orange relic.
+demo.tip.Alliance	Confirm a split before the timer runs out.
+demo.tip.Explorer	Visit the Olympus altar.
+demo.tip.Guardian	Defend the sanctuary. Hit the intruder.
+demo.tip.ChampionHunt	Take down your marked rival.
+demo.tip.Loot	Collect the loose loot.
+demo.tip.Forge	Stay still to finish forging. Damage interrupts.
+demo.tip.Break	Break the rival’s armor to earn a credit.
+demo.tip.Warning	Watch the region before the event begins.
+demo.tip.Eclipse	Move inside the shrinking safe zone.
+demo.tip.Relic	Hold the center. Damage resets your hold.
+demo.tip.Forfeit	Leaving costs earnings and excess armor.
+demo.tip.Expiry	A missed return can cost your earnings.
+demo.tip.Drop	Defeat drops carried loot. Credits stay yours.
+demo.tip.SuddenDeath	Watch the final clock and tie-break.
+demo.tip.Victory	Defeat the last rival.
+demo.tip.Settlement	Watch a delayed transfer recover.
+demo.tip.Rankings	See a win count for your pantheon.
+demo.tip.Holding	Keep holding the altar.
+demo.hold	One tick every {0}s   ·   Paid ticks  {1}
+demo.tip.Return	Bring it to the green sanctuary.
+demo.tip.Together	Split agreed. Stand together at the altar.
+demo.tip.Again	Interrupted. Try again and stay still.
+demo.tip.Reset	Hit taken. The capture starts again.
+demo.tip.Safe	Watch the zone and your health.
+demo.tip.Equipped	Armor added. Check the three pieces.
+demo.tip.Shared	Both partners received their agreed shares.
+demo.tip.Credited	Open your balance to inspect the credit.
+demo.tip.Expired	Contract expired. Restart to try again.
+pay.delegating	All four tickets are in. Preparing the delegated match ledger…

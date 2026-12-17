@@ -17,7 +17,7 @@ namespace DivineEclipse.Experience
         void ResetClocks()
         {
             lastEvent=ActivityIndex=nextSave=0;lastAttack=-100;lastFrame=-1;lastMove=default;
-            proposed.Clear();
+            proposed.Clear();Stage=null;
         }
         int TargetTick()
         {
@@ -45,7 +45,7 @@ namespace DivineEclipse.Experience
             if(!run.Journal.paid&&Now<run.Game.PhaseEndsAt)return;
             var target=TargetTick();
             if(run.Journal.paid&&target<=run.Journal.tick)return;
-            run.AdvanceTo(Now,target);
+            PrepareFrame(target);
             if(run.Finished){Finish();return;}
             if(Current.Disconnected)return;
             if(target>=lastFrame+3||run.Statement.Seq!=Current.Sequence)
@@ -64,7 +64,7 @@ namespace DivineEclipse.Experience
             var who=User.wallet;
             var model=Current;
             lastFrame=run.Journal.tick;
-            model.Transition(Enum.Parse<Phase>(game.State.ToString()),true);
+            model.Transition(EffectivePhase(Enum.Parse<Phase>(game.State.ToString())),true);
             model.EndsAt=game.PhaseEndsAt;
             model.StartedAt=run.Journal.paidAt;
             model.Roster=Players();
@@ -91,6 +91,7 @@ namespace DivineEclipse.Experience
                 agreed=c.Agreed.ToArray(),lockedSplit=c.LockedSplit,proposal=c.Proposal,
                 proposalUntil=proposed.TryGetValue(c.Id,out var start)?start+Rules.negotiationSeconds:0
             }).ToList();
+            ExtendWorld(model);
             foreach(var e in run.Fight.Since(lastEvent))
             {
                 model.Notice(new EventRow{n=e.N,kind=e.Kind,slot=e.Slot,unit=e.Unit,other=e.Other,amount=e.Amount,x=e.X,z=e.Z});
@@ -166,7 +167,11 @@ namespace DivineEclipse.Experience
         public void Ability(int slot,GroundPoint aim,bool assist)=>Send(new Order{kind="Ability",slot=slot,point=aim,flag=assist});
         public void ForgeStart(string purchaseId,long amount)=>Send(new Order{kind="ForgeStart",id=purchaseId,amount=amount});
         public void ForgeCancel(){Error?.Invoke("UNSUPPORTED");}
-        public void ContractAccept(string contractId)=>Send(new Order{kind="ContractAccept",id=contractId});
+        public void ContractAccept(string contractId)
+        {
+            if(Stage?.job!=null&&Stage.job.id==contractId){Stage.AcceptJob();Sync();return;}
+            Send(new Order{kind="ContractAccept",id=contractId});
+        }
         public void CoopPropose(string id,Dictionary<string,int> shares)=>Send(new Order{
             kind="CoopPropose",id=id,keys=shares.Keys.ToArray(),shares=shares.Values.ToArray()});
         public void CoopRespond(string id,bool agree)=>Send(new Order{kind="CoopRespond",id=id,flag=agree});
@@ -180,7 +185,11 @@ namespace DivineEclipse.Experience
                 {
                     run.Journal.reason="SERVER_FAILURE";run.Game.Cancel();Finish();return;
                 }
-                if(scenario==Scenario.Disconnect||scenario==Scenario.ResumeExpired)Current.Disconnected=true;
+                if(scenario==Scenario.Disconnect||scenario==Scenario.ResumeExpired)
+                {
+                    if(!Current.Disconnected&&Current.Playing&&!Current.Eliminated)Input(default);
+                    Current.Disconnected=true;
+                }
                 if(scenario==Scenario.Reconnected||scenario==Scenario.Normal){Current.Disconnected=false;Sync();}
                 if(scenario==Scenario.Abandonment)Send(new Order{kind="Leave"});
                 if(scenario==Scenario.Duplicate&&run.Ledger.Events.Count>0)

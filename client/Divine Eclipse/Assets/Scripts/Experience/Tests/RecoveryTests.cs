@@ -32,14 +32,16 @@ namespace DivineEclipse.Experience.Tests
         [TearDown]public void After()=>app.Dispose();
         void Advance(int seconds=0){ms+=seconds*1000;app.Tick(seconds);}
         void PageIs(Page p)=>Assert.That(app.Flow.Here,Is.EqualTo(p),app.Flow.Message);
-        [Test] public void OrdinaryDisconnectNeverImpliesForfeit()
+        [TestCase(59)][TestCase(60)][TestCase(61)][TestCase(65)]
+        public void OrdinaryDisconnectNeverImpliesForfeit(int gap)
         {
             string id=app.Match.Id;int seq=app.Match.Sequence;
             app.Force(Scenario.Disconnect);Advance();PageIs(Page.Reconnecting);
             Assert.That(app.ResumeLeft,Is.EqualTo(app.Rules.reconnectSeconds));
-            Advance(app.Rules.reconnectSeconds+1);PageIs(Page.Reconnecting);
+            Advance(gap);PageIs(Page.Reconnecting);
             Assert.That(app.Match.Abandoned,Is.False);
-            Assert.That(app.Flow.Message,Is.EqualTo("RESUME_EXPIRED"));
+            Assert.That(app.ResumeLeft,Is.EqualTo(Math.Max(0,app.Rules.reconnectSeconds-gap)));
+            Assert.That(app.Flow.Message=="RESUME_EXPIRED",Is.EqualTo(gap>=app.Rules.reconnectSeconds));
             Done(app.RetryConnection());Advance();PageIs(Page.Match);
             Assert.That(app.Match.Id,Is.EqualTo(id));
             Assert.That(app.Match.Sequence,Is.GreaterThanOrEqualTo(seq));
@@ -81,7 +83,8 @@ namespace DivineEclipse.Experience.Tests
             Assert.That(app.Selected.forfeit,Is.Zero);
             app.Results();PageIs(Page.Results);
         }
-        [Test] public void SpectatorExitDoesNotBecomeAnAbandonment()
+        [TestCase(false)][TestCase(true)]
+        public void SpectatorExitDoesNotBecomeAnAbandonment(bool disconnected)
         {
             var g=app.Match.Simulation;
             var boss=g.Units.First(u=>u.Kind==Camp.Boss);
@@ -93,7 +96,14 @@ namespace DivineEclipse.Experience.Tests
             }
             app.Controls.Input(default);
             Advance(app.Rules.preparationSeconds-20);
-            for(int i=0;i<90&&app.Flow.Here==Page.Match;i++)Advance(1);
+            if(disconnected)
+            {
+                app.Force(Scenario.Disconnect);Advance();
+                for(int i=0;i<59&&g.Player.Alive;i++)Advance(1);
+                Assert.That(!g.Player.Alive);
+                Done(app.RetryConnection());Advance();Advance();
+            }
+            else for(int i=0;i<90&&app.Flow.Here==Page.Match;i++)Advance(1);
             PageIs(Page.Eliminated);Assert.That(app.FallPlace,Is.InRange(2,4));
             app.Watch();PageIs(Page.Match);Assert.That(app.CanAct,Is.False);
             Done(app.Abandon());app.Go(Page.Home);Advance(1000);

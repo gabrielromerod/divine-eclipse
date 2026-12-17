@@ -19,7 +19,9 @@ namespace DivineEclipse.Experience
         public event Action Changed;
         public event Action<string> Error;
         public Scenario Scenario {get; private set;}
-        public long Now=>clock()/1000;
+        // A chapter jump advances the same clock used by deadlines,
+        // contract expiry and the displayed phase timer.
+        public long Now=>clock()/1000+(Stage?.StartTick??0)/MatchCombat.StepsPerSecond;
         readonly Func<long> clock;
         readonly IJournalStore store;
         readonly int delay;

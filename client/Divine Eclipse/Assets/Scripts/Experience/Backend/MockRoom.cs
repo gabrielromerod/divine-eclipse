@@ -100,13 +100,21 @@ namespace DivineEclipse.Experience
                 run.Journal.reason="PAYMENT_EXPIRED";run.Game.Cancel();Finish();
                 throw new InvalidOperationException("PAYMENT_EXPIRED");
             }
-            run.Journal.startedMs=clock();run.Pay(Now);Sync();Save();
+            run.Journal.startedMs=clock();run.Pay(Now);BeginChapter();Sync();Save();
             return new PayReply{payment="Collected",state="Preparation"};
         }
         public async Task Leave(string id)
         {
             await Wait();Check(id);
             if(!run.Journal.paid){run.Journal.reason="CANCELLED";run.Game.Cancel();Finish();return;}
+            // A disconnect can leave the client one snapshot behind the fight.
+            // Resolve a combat loss before applying any explicit leave.
+            if(!run.Game.Alive.Contains(User.wallet))
+            {
+                Current.Disconnected=false;
+                Sync();
+                return;
+            }
             if(Current.Eliminated||Current.Abandoned)return;
             run.Post(new Order{kind="Leave"});Sync();Save();
         }

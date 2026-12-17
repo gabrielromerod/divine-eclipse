@@ -233,3 +233,9 @@
 .compact-screen .chapter-tabs { margin-right: 6px; }
 .compact-screen .chapter-tabs .button { padding-left: 12px; padding-right: 4px; }
 .compact-screen .book-leaf .body { font-size: 19px; }
+.demo-dock {position: absolute; left: 4%; right: 4%; bottom: 1px; height: 60px; padding: 0 12px; background-color: var(--shade); border-top-width: 1px; border-top-color: var(--line);}
+.demo-dock.field-dock {left: 22%; right: 22%; bottom: 132px; height: 76px; border-radius: 8px;}
+.compact-screen .demo-dock.field-dock {left: 15%; right: 15%;}
+.demo-dock .button {padding-left: 11px; padding-right: 11px;}
+.button.demo-choice {width: 48%; -unity-text-align: middle-left;}
+.hud-relic.guiding { bottom: 215px; }

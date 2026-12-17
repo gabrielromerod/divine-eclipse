@@ -33,6 +33,7 @@ namespace DivineEclipse.Experience
             QualitySettings.vSyncCount=0;
             Application.targetFrameRate=fps==30?30:60;
         }
-        public void Save(){PlayerPrefs.SetString(Key,JsonUtility.ToJson(this));PlayerPrefs.Save();}
+        [NonSerialized] public bool temporary;
+        public void Save(){if(temporary)return;PlayerPrefs.SetString(Key,JsonUtility.ToJson(this));PlayerPrefs.Save();}
     }
 }

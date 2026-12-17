@@ -34,10 +34,13 @@ namespace DivineEclipse.Experience
             if(Guided&&Rules.forgeSeconds>0)
             {
                 ForgeDue=Now+Rules.forgeSeconds;forgePrice=price;
+                forgeStart=Preview?.Tick??0;
                 return;
             }
             Purchase(price);
         }
+        int forgeStart;
+        internal PreviewStage Preview=>(host as MockBackend)?.Stage;
         string request;
         long forgePrice,pendingPrice;
         int atSeq;
@@ -58,8 +61,8 @@ namespace DivineEclipse.Experience
         void Channel()
         {
             if(!Forging)return;
-            if(!CanAct||Match.World?.atShop!=true){Interrupt();return;}
-            if(Now<ForgeDue)return;
+            if(!CanAct||Match.World?.atShop!=true||Preview?.DamageStamp>forgeStart){Interrupt();return;}
+            if(Preview!=null?Preview.Tick-forgeStart<Rules.forgeSeconds*Divine.Combat.MatchCombat.StepsPerSecond:Now<ForgeDue)return;
             ForgeDue=0;
             string reason=ForgeError(forgePrice);
             if(reason==null)Purchase(forgePrice);

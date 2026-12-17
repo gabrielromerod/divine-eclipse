@@ -126,7 +126,7 @@ namespace DivineEclipse.Experience
             Btn(box,"go.resume",()=>CloseModal(),"primary");
             if(App.Match.Eliminated)Btn(box,"go.home",()=>App.Go(Page.Home));
             else Btn(box,"hud.abandon",()=>Ask(T("hud.abandonQuestion"),T("hud.risk",Show(App.Match.Earnings+App.Match.Armor-App.ProtectedStake),
-                Show(Math.Min(App.Match.Armor,App.Mine?.stake??0))),T("hud.abandon"),()=>LeaveBattle?.Invoke()),"outline");
+                Show(App.ProtectedStake),Show(App.Rules.ticket),App.Match.World?.carrying??0),T("hud.abandon"),()=>LeaveBattle?.Invoke()),"outline");
         }
         void Earnings()
         {

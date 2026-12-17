@@ -135,7 +135,7 @@ namespace DivineEclipse.Experience
             var quote=Scroll(panel);
             var top=Box(quote,"row between break");
             LabelAt(top,T(paid?"pay.confirmed":"pay.heading"),"kicker");
-            if(!App.Match.Playing)FundingClock(top);
+            if(!paid&&App.Match.Phase==Phase.Funding)FundingClock(top);
             Pair(quote,"stake.ticket",Show(App.Rules.ticket));
             Pair(quote,"train.stake",Show(App.Mine?.stake??App.Stake));
             Box(quote,"line");
@@ -153,7 +153,7 @@ namespace DivineEclipse.Experience
                     Btn(quote,"pay.enter",App.EnterArena,"primary");
                 else
                 {
-                    LabelAt(quote,T("pay.others"),"small copy quiet");
+                    LabelAt(quote,T(App.Match.Phase==Phase.Delegating?"pay.delegating":"pay.others"),"small copy quiet");
                     Pulse(quote);
                     Btn(quote,"go.home",()=>App.Go(Page.Home),"outline space");
                 }

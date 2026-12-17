@@ -63,6 +63,7 @@ namespace DivineEclipse.Menu
         partial void StepRuntime(float dt);
         partial void ResetRuntime();
         partial void DisposeRuntime();
+        partial void MovePresenter(float dt);
         partial void DemoTools(VisualElement target);
         partial void DebugSession(Scenario value);
         public void StartSession(IGameBackend adapter,bool sandbox,bool skipBoot=false)
@@ -97,7 +98,7 @@ namespace DivineEclipse.Menu
             }
             if(Keyboard.current?.f8Key.wasPressedThisFrame==true||
                 Gamepad.current?.selectButton.wasPressedThisFrame==true)Developer();
-            try{App.Tick(dt);StepRuntime(dt);ScreenUI.Tick(dt);}
+            try{MovePresenter(dt);App.Tick(dt);StepRuntime(dt);ScreenUI.Tick(dt);}
             catch(Exception ex)
             {
                 Debug.LogException(ex);

@@ -115,6 +115,17 @@ namespace DivineEclipse.Menu
             foreach(var prop in view.gameObject.scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<Transform>(true)))
                 if(prop.name=="DE_Eclipse_StartingCache")prop.gameObject.SetActive(false);
             view.hud.Root.Q("pause").style.display=DisplayStyle.None;
+            // The practice clock is replaced by the server timer. Keep its
+            // weather, safe-zone and status updates in the left-hand stack.
+            var alerts=view.hud.Root.Q("labels");
+            foreach(string name in new[]{"warning","toast"})
+            {
+                var item=view.hud.Root.Q(name);
+                alerts.Add(item);
+                item.style.whiteSpace=WhiteSpace.Normal;
+                item.style.maxWidth=275;
+            }
+            if(Presenter?.Guided==true)Presenter.RouteThrough(new UnitySurface());
             foreach(string key in new[]{"phasebox","map","skip"})view.hud.Root.Q(key).style.display=DisplayStyle.None;
             void Reflow()
             {
