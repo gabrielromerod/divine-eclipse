@@ -65,6 +65,28 @@ namespace DivineEclipse.Experience.PlayTests
             Click("portrait-Ra");
             yield return Capture("Setup","setup.start","portrait-Ra");
             Click("setup.start");Assert.That(app.Flow.Here,Is.EqualTo(Page.Tutorial));
+            // A player can answer again before the four-second error message times out.
+            var data=JsonUtility.FromJson<Divine.Combat.ArenaData>(
+                Resources.Load<TextAsset>("Journey/Simulation").text);
+            var exercise=new TrainingCourse(app.Rules,data.Map,new Divine.Combat.FlatSurface(80),
+                data.Tuning,data.Climate,data.Progression,1);
+            surface.Lesson=exercise;
+            exercise.Hint+=surface.Alert;
+            exercise.Changed+=surface.Redraw;
+            surface.Redraw();
+            simulate.FrameUpdate();
+            Click("alternative");
+            var feedback=rootVisualElement.Q("toast");
+            Assert.That(exercise.Satisfied,Is.False);
+            Assert.That(feedback.childCount,Is.EqualTo(1));
+            Click("answer");
+            Assert.That(exercise.Satisfied,Is.True);
+            Assert.That(feedback.childCount,Is.Zero,"A corrected answer still asks the player to retry");
+            exercise.Next();
+            Assert.That(feedback.childCount,Is.Zero,"Feedback from a previous step is still visible");
+            exercise.Changed-=surface.Redraw;
+            exercise.Hint-=surface.Alert;
+            surface.Lesson=null;
             app.CompleteTutorial().GetAwaiter().GetResult();
             Assert.That(app.Account.avatar,Is.EqualTo("Ra"));
             yield return Capture("Home","go.play","balance");

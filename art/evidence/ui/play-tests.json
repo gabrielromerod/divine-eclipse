@@ -10,28 +10,28 @@
     {
       "fullName": "DivineEclipse.Arena.Tests.ArenaHudStates.ArenaPractice",
       "status": "Passed",
-      "duration": 0.5923158,
+      "duration": 0.3694136,
       "message": null,
       "stackTrace": null
     },
     {
       "fullName": "DivineEclipse.Experience.PlayTests.JourneyHudStates.Desktop",
       "status": "Passed",
-      "duration": 1.4974939,
+      "duration": 0.7868376,
       "message": null,
       "stackTrace": null
     },
     {
       "fullName": "DivineEclipse.Experience.PlayTests.JourneyHudStates.Phone",
       "status": "Passed",
-      "duration": 0.8964166,
+      "duration": 0.5377462,
       "message": null,
       "stackTrace": null
     },
     {
       "fullName": "DivineEclipse.Experience.PlayTests.JourneyHudStates.Tablet",
       "status": "Passed",
-      "duration": 0.8112445,
+      "duration": 0.3697085,
       "message": null,
       "stackTrace": null
     }

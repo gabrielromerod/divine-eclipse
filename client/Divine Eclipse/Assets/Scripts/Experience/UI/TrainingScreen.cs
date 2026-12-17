@@ -72,6 +72,8 @@ namespace DivineEclipse.Experience
             var actions=Box(rail,"row");
             if(step.Satisfied)
             {
+                // The last mistake may have occurred just before the successful action.
+                toast.Clear();
                 LabelAt(actions,T("train.ok"),"strong money");
                 if(key=="secure")LabelAt(actions,T("train.secured",Show(step.Rules.drop)),"gap money small");
             }
