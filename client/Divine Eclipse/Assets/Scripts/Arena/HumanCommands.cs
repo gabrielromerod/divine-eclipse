@@ -40,6 +40,12 @@ namespace DivineEclipse.Arena
             return c;
         }
 
+        // Called by verified match objectives. The mirror receives the resulting XP in snapshots.
+        public void ObjectiveXp(int unit,string id,int amount)
+        {
+            if(Versus && unit>=0 && unit<Population && Units[unit].Alive)Grant(Units[unit],id,amount);
+        }
+
         // Where a human unit wants to walk. It repeats every step until changed.
         public void Steer(int unit,GroundPoint move)
         {

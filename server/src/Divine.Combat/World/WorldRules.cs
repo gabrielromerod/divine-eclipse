@@ -59,7 +59,6 @@ namespace Divine.Combat
                 Attempt(() => LostRelic(i, unit));
             }
             Alliance();
-            Attempt(Relic);
         }
 
         // A refusal means the rules said no right now (not funded, expired, already paid): try again later.
@@ -84,6 +83,7 @@ namespace Divine.Combat
                 else if (drop.State == LootState.Carried && drop.Carrier == wallet && InSanctuary(unit.position))
                 {
                     _match.Objectives.Secure(drop.Id, wallet);
+                    _game.ObjectiveXp(index,"loot:" + drop.Id,_game.Awards.secureLoot);
                     _announce("LootSecured", index, drop.Value, unit.position);
                 }
             }
@@ -105,13 +105,30 @@ namespace Divine.Combat
         private IEnumerable<Contract> Active(ContractKind kind) =>
             _match.Objectives.Contracts.Where(c => c.Kind == kind && c.State == ContractState.Active).ToList();
 
-        private void Relic()
+        private int _relicFrames, _holder = -1;
+        public void Hit(int victim)
+        {
+            if (victim != _holder) return;
+            _relicFrames = 0;
+            _holder = -1;
+            _match.Objectives.InterruptRelic();
+        }
+
+        private void Relic(int frames)
         {
             if (_match.Objectives.RelicState != RelicState.Funded || Map.Relic == null) return;
             var near = Enumerable.Range(0, _wallets.Count)
                 .Where(i => _game.Units[i].Alive && _match.Alive.Contains(_wallets[i])
                             && _game.Units[i].position.Distance(Map.Relic.Point) <= RelicReach).ToList();
-            if (near.Count != 1) { _match.Objectives.InterruptRelic(); return; }
+            if (near.Count != 1) { Hit(_holder); return; }
+            if (near[0] != _holder)
+            {
+                Hit(_holder);
+                _holder = near[0];
+            }
+            _relicFrames += frames;
+            if (_relicFrames < MatchCombat.StepsPerSecond) return;
+            _relicFrames -= MatchCombat.StepsPerSecond;
             _match.Objectives.CaptureRelic(_wallets[near[0]], 1);
             _announce(_match.Objectives.RelicState == RelicState.Captured ? "RelicCaptured" : "RelicProgress",
                 near[0], _match.Objectives.RelicProgress, Map.Relic.Point);

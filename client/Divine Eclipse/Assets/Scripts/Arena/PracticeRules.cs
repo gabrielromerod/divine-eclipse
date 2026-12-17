@@ -20,6 +20,7 @@ namespace DivineEclipse.Arena
         public int[] thresholds={0,100,250,450,700};
         public float levelBonus=.1f;
         public int discovery=40, elimination=100, minor=20, firstBuff=30, boss=120;
+        public int contract=120, secureLoot=30;
         public float buffReduction=.15f, buffSeconds=60, respawn=90, blessingSeconds=90;
         public float strength=.10f, healing=.10f, vitality=.10f, resistance=.10f;
     }

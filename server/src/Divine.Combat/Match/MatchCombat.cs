@@ -47,6 +47,7 @@ namespace Divine.Combat
             Game.Clock.AllowOvertime(MatchTiming.SuddenDeathSeconds);
             Game.OnNotice += Receive;
             _world = new WorldRules(new WorldMap(data.Map), match, Game, wallets, Announce);
+            _shield.OnArmorDamage = _world.Hit;
         }
 
         partial void BeforeStep();
@@ -73,6 +74,8 @@ namespace Divine.Combat
             if (_match.State == MatchState.Ending && _match.Alive.Count > 1) SettleTie();
             if (_match.State != MatchState.Combat && _match.State != MatchState.SuddenDeath &&
                 _match.State != MatchState.Preparation) return false;
+            if (_match.State == MatchState.Preparation && Game.Clock.Ticks + 1 >= MatchTiming.PreparationSeconds * StepsPerSecond)
+                return false;
             if (_match.Elapsed >= MatchTiming.PreparationSeconds && !Game.Clock.Combat) Game.Skip();
             return true;
         }

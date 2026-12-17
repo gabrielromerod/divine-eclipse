@@ -31,6 +31,11 @@ namespace Divine.Api.Composition
                 if (room.StakeReasons.ContainsKey(bot)) continue;
                 int draw = BitConverter.ToInt32(SHA256.HashData(Encoding.UTF8.GetBytes(room.Id + "/" + bot)), 0);
                 long balance = room.Mode == "simulated" ? long.MaxValue : funds.Balance(bot);
+                if (!room.Picks.IsLocked(bot))
+                {
+                    var options = ChampionDraw.Roster.Where(c => c.Pantheon == room.Draws[bot].Pantheon).ToArray();
+                    room.Picks.Pick(bot,options[(draw & int.MaxValue) / 17 % options.Length].Champion);
+                }
                 var decision = BotStake.Choose(_tiers, room.Difficulty, max, test, draw, balance, budget, Usdc.Ticket * MatchDirector.RoomSize);
                 budget -= decision.amount;
                 room.StakeReasons[bot] = decision.reason;

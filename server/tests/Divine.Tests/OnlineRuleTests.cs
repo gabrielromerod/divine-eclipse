@@ -38,6 +38,7 @@ namespace Divine.Tests
             for (int i = 0; i < 150; i++) _fight.World.Step();
             Assert.Equal(400_000, altar.Paid);
             Assert.Equal(8, altar.TicksPaid);
+            Assert.True(player.Xp.Experience >= 120);
         }
 
         [Fact]
@@ -59,6 +60,8 @@ namespace Divine.Tests
             _fight.Game.Units[2].position = _fight.Game.Units[0].position;
             _fight.World.Step();
             _fight.World.Step();
+            Assert.Equal(120,_fight.Game.Units[0].Xp.Experience);
+            Assert.Equal(120,_fight.Game.Units[2].Xp.Experience);
             Assert.Equal(480_000, Game.Economy.Balance(Accounts.Earnings("zeus")));
             Assert.Equal(320_000, Game.Economy.Balance(Accounts.Earnings("ra")));
         }
