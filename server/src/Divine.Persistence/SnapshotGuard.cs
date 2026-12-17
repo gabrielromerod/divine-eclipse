@@ -32,13 +32,14 @@ namespace Divine.Persistence
             {
                 string id=(string)row[0]!;
                 var primary=ReadOne(id,row,1,row[5] as string);
-                if(primary!=null){yield return (primary,(long)row[2]!);continue;}
+                var entry=ReadOne(id,row,6,row[8] as string);
+                if(primary!=null){yield return (EntryPrices(primary,entry),(long)row[2]!);continue;}
                 var backup=ReadOne(id,row,3,row[5] as string);
                 if(backup!=null){
                     Restore(db,backup,(string)row[3]!, (long)row[4]!,"CHECKSUM_REPAIRED");
-                    yield return (backup,(long)row[4]!);continue;
+                    yield return (EntryPrices(backup,entry),(long)row[4]!);continue;
                 }
-                var manifest=ReadOne(id,row,6,row[8] as string);
+                var manifest=entry;
                 if(manifest!=null){
                     Restore(db,manifest,(string)row[6]!, (long)row[7]!,"ENTRY_MANIFEST");
                     // Force verified cancellation before any new simulation. A closed room only restores its result.
@@ -50,6 +51,14 @@ namespace Divine.Persistence
                 db.Execute("INSERT INTO chain_alerts(match_id,created,detail) VALUES($i,unixepoch(),'MISSING_FINANCIAL_EVIDENCE')",
                     ("$i",id));
             }
+        }
+
+        // Early snapshots shared the live armor array. Recover the paid slots from the independent entry manifest.
+        private static RoomSnapshot EntryPrices(RoomSnapshot state,RoomSnapshot? paid)
+        {
+            if(paid==null||state.Paid.Length!=4||state.Created!=paid.Created||state.Mode!=paid.Mode||
+                !state.Roster.SequenceEqual(paid.Roster)||!state.Paid.SequenceEqual(paid.Paid))return state;
+            return state with {Pieces=paid.Pieces};
         }
 
         private static void Restore(SqliteDatabase db,RoomSnapshot r,string json,long saved,string why) =>

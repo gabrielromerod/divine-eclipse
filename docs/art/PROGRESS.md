@@ -55,6 +55,10 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - All 200 tests passed through operator release and late receipt settlement. Add checksummed restart copies, independent paid-entry manifests and one-time witness migration for pre-release ledgers. Verify both corrupted-copy cases and Rust/JS/.NET digest vectors.
 - 206 tests passed, including corrupted-copy recovery and matching hashes across three languages. Run the full combat process crash with two players, one already disconnected. Finish through settlement without operator control. Evidence target art/evidence/online/complete-restart.json.
 - 206 tests passed, ledger schema version 5 integrity OK, Unity generation 6 clean. See art/evidence/online/settlement-tests.txt. The isolated crash-through-settlement run is in progress. No Devnet deployment or device connection yet.
+- Start acceptance slots A01–A08 on the isolated local-ledger host at 10× logical speed, with one to four WebSocket players plus bots. Verify every final sequence, balance, payout, player history and ID before counting the runs. Keep receipts separate from Devnet and phone slots.
+- All 8 local matches closed at zero but a separate forced restart stopped at step 3653. Both bot cache rewards overwrote entry slot arrays, producing BAD_LOADOUT. Preserve the independent entry manifest, isolate armor arrays, verify original deposits and repeat after repair.
+- 207 tests passed. Reopen the failed database copy, then run a fresh two-client SIGKILL test on the repaired service. Re-run the local matrix with checks for preserved entry values after armor purchases, loot caches and breaks.
+- 207 server tests and Unity generation 7 passed. Recovered the failed copy with both players and the original paid values. A01–A08 completed across three difficulties. All accounts closed at zero. See art/evidence/online/automated/ and docs/22-diagnosis.md. Two real-time settlement probes still running.
 
 ## Unity player journey · 2026-12-16
 

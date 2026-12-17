@@ -333,7 +333,7 @@ using System.Collections.Generic;
             if (!_state.Post($"join:{player}", "join", entries)) return;
             _state.Players.Add(player);
             _state.Stake[player] = stake;
-            _state.Pieces[player] = pieces ?? ArmorCurve.PieceValues(stake);
+            _state.Pieces[player] = pieces == null ? ArmorCurve.PieceValues(stake) : (long[])pieces.Clone();
         }
 
         /// <summary>Divide the pot 50/10/30/10 into contracts, loot, Ascension and reserve.</summary>
@@ -1353,11 +1353,11 @@ using System.Collections.Generic;
 
         /// <summary>The value on each slot: the chosen loadout, or the stake spread evenly when none was chosen.</summary>
         public long[] PiecesOf(string player) =>
-            _pieces.TryGetValue(player, out long[]? chosen) ? chosen : ArmorCurve.PieceValues(_stakes[player]);
+            _pieces.TryGetValue(player, out long[]? chosen) ? (long[])chosen.Clone() : ArmorCurve.PieceValues(_stakes[player]);
 
         public void SetLoadout(string player, long[] pieces)
         {
-            _pieces[player] = pieces;
+            _pieces[player] = (long[])pieces.Clone();
             _stakes[player] = pieces[0] + pieces[1] + pieces[2];
         }
 

@@ -59,6 +59,23 @@ The [accelerated four-role fixture](../server/tests/Divine.Tests/BotTests.cs) us
 
 Two independent HTTP and WebSocket players and two server bots [finished a local match](../art/evidence/online/two-client-pilot.json) without an operator. One player disconnected and resumed. The match recorded 61 unique events, zero rejected orders and zero residual balance in each account. The HTTP receipt was final before one socket received the last two events. The [network suite](../server/tools/online/simulated.mjs) now waits for every socket’s final sequence before closing. This accelerated [test host](../server/tools/MatchLab/Program.cs) never signs or transfers tokens. The pilot is separate from the acceptance matrix.
 
+## Four-seat network acceptance
+
+Eight of the fourteen automated slots ran through HTTP, WebSocket and SQLite on the [isolated host](../server/tools/MatchLab/Program.cs) using the [simulated runner](../server/tools/online/simulated.mjs). Each simulated match ran at 10× wall speed with 30 simulation steps per match second. The first client disconnected and rejoined in A01, A04 and A07. Four seats finished, every client received the last event, each event ID was unique and every account closed at zero. A05 tested 4,000,000 extra units in paid armor. All amounts below are base units. No Devnet or phone run counts toward this table.
+
+| Run | Network clients + bots | Difficulty | Events | Collected | Paid | Reserve |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| [A01](../art/evidence/online/automated/A01.json) | 2 + 2 | Normal | 55 | 8,000,000 | 6,899,997 | 1,100,003 |
+| [A02](../art/evidence/online/automated/A02.json) | 1 + 3 | Easy | 52 | 8,000,000 | 6,899,997 | 1,100,003 |
+| [A03](../art/evidence/online/automated/A03.json) | 3 + 1 | Hard | 55 | 8,000,000 | 6,974,997 | 1,025,003 |
+| [A04](../art/evidence/online/automated/A04.json) | 4 + 0 | Normal | 56 | 8,000,000 | 7,049,997 | 950,003 |
+| [A05](../art/evidence/online/automated/A05.json) | 2 + 2 | Easy | 38 | 12,000,000 | 10,599,996 | 1,400,004 |
+| [A06](../art/evidence/online/automated/A06.json) | 1 + 3 | Hard | 38 | 8,000,000 | 6,999,996 | 1,000,004 |
+| [A07](../art/evidence/online/automated/A07.json) | 3 + 1 | Normal | 45 | 8,000,000 | 6,999,996 | 1,000,004 |
+| [A08](../art/evidence/online/automated/A08.json) | 4 + 0 | Easy | 39 | 8,000,000 | 6,999,996 | 1,000,004 |
+
+An independent forced restart caught a shared-array bug after cache awards. The [entry armor fix](decisions/2026-12-17-entry-armor.md) and [test](../server/tests/Divine.Tests/LoadoutSnapshotTests.cs) preceded all eight runs above. 207 tests passed. Unity compiled the matching snapshot with zero errors.
+
 ## Program verification
 
 [Six host tests and LiteSVM](../art/evidence/online/ledger-program.txt) passed against the [Anchor program](../programs/README.md). The in-memory test executes the SBF binary and SPL token transfers. Duplicate payment and settlement attempts fail. A wrong fourth destination rolls back the other transfers. Simulated attestation leaves all test token balances unchanged. Rust and JavaScript agree on both mode-specific journal hashes. The test supplies signer flags, a stand-in for the Magic executable check and a returned-journal fixture. It does not execute a real MagicBlock commit.
