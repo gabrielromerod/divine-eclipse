@@ -1,12 +1,17 @@
 {
   "engine": "6000.7.0f1",
   "target": "StandaloneOSX",
-  "sha256": "ad2187ad8bac628722dc9eabc4380e6142abd983fbf5556dbc14e6fa4644d518",
+  "sha256": "00da3a573f330447c62058bb146626c4d01c74a66fcf270c5eea5d9ac0847d03",
   "rebuiltLibrary": false,
-  "uniqueProjectImports": 2,
-  "matchedImports": 2,
+  "uniqueProjectImports": 4,
+  "matchedImports": 4,
   "importOrCompilerErrors": 0,
   "buildWarnings": 3,
+  "prologueShaderPrograms": {
+    "GaussianDepthOfField": 12,
+    "Bloom": 16,
+    "UberPost": 145
+  },
   "checks": {
     "successfulExit": true,
     "buildMethodCompleted": true,
