@@ -77,7 +77,7 @@
           <ui:Label class="map-name ne" text="OLYMPUS" picking-mode="Ignore"/>
           <ui:Label class="map-name sw" text="ANDES" picking-mode="Ignore"/>
           <ui:Label class="map-name se" text="SHRINES" picking-mode="Ignore"/>
-          <ui:Label class="map-name legend" text="Boss (gold)     Buff (cyan)     Camp (white)" picking-mode="Ignore"/>
+          <ui:Label class="map-name legend" text="Dorado: botín y cofres · Rosa: tienda · Verde: santuario · Morado: altar · Rojo: rival · Gris: criaturas" picking-mode="Ignore"/>
         </ui:Button>
         <ui:VisualElement name="stick">
           <ui:VisualElement name="nub" picking-mode="Ignore"/>

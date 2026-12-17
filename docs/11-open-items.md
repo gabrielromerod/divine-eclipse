@@ -81,6 +81,7 @@ These notes flag ambiguities in the source. They do not change the design.
 - **Relic funding.** [§6](06-match-flow.md) and [§7](07-economy.md#the-final-eclipse-and-pot-closure) protect active contract reserves at minute 12. Does carried but unsecured loot count as available, and can later expirations increase the relic reward?
 - **Reserved USDC.** [§7](07-economy.md#divine-contracts) reserves the full reward at issue. [§8](08-architecture.md) couples credit with a budget reduction. How should the ledger represent both steps so the same amount is deducted only once?
 - **Settlement boundary.** [§8](08-architecture.md) schedules settlement at match end. [§10](10-reconnection-and-failures.md) preserves amounts already settled on cancellation. At what exact point does a credit become final if settlement is interrupted?
+- **Token custody on MagicBlock.** [Research](decisions/2026-12-17-magicblock-token-research.md) finds the Ephemeral SPL Token program and hosted API usable on Devnet with the same test USDC mint. Should the team reverse "Ephemeral SPL Token remains out of scope", and does the vault have to belong to our own program?
 
 ---
 

@@ -39,7 +39,7 @@ namespace DivineEclipse.Match
                 try { Handle(raw); }
                 catch (Exception error) { Debug.LogException(error); }
             }
-            if (socket.Failure != null) hud.Say(socket.Failure);
+            if (socket.Failure != null) { hud.Say(socket.Failure); hud.Lost(Quit); }
             SyncClock();
             mirror.Smooth(dt);
             hud.Money(earnings, armor, pieces);

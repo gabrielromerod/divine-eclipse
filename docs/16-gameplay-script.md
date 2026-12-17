@@ -17,13 +17,25 @@ Start with the [server setup](15-api-guide-for-unity.md#1-start-the-server). The
 | 11 | Altars, contracts, relic | Stand on an altar for ticks, reach the orange point, hold the center alone for 20 s at minute 12 | Verified by tests |
 | 12 | End | Standings, payout and match history | Verified through the API |
 
-## Map colors
+## What each thing does, and its one color
 
-- **Gold:** money or armor for the taking (loot drops and armor caches).
-- **Green circle:** sanctuary, where carried loot is secured and armor can be bought.
-- **Pink:** village shop.
-- **Purple:** altar. **Orange:** lost relic. **Red ring:** relic in the center.
-- **Red dot:** a rival champion in sight. **Cyan dot:** an ally.
+The same color is used on the minimap and in the 3D world.
+
+| Color | Thing | What it does |
+| --- | --- | --- |
+| Gold (circle) | Bounty loot | Two drops appear every minute from minute 1 to minute 4. Walk over one to carry it, then enter a sanctuary to secure 0.10 USDC. If you are eliminated while carrying, it returns to the map |
+| Gold (diamond) | Armor cache | Four near the center. The first player to arrive gets 0.50 USDC of armor, even with no stake. It is armor, not earnings |
+| Green | Sanctuary | Secures carried loot. Also a shop |
+| Pink | Village | A shop, in each region |
+| Purple | Altar | While an Altar of Faith contract is open, standing on it earns 0.05 USDC every 5 s, up to 8 times |
+| Orange | Lost relic point | Reaching it completes the Lost Relic contract |
+| Red (big ring) | Central relic | Appears at minute 12. Hold it alone for 20 s to win the relic fund |
+| Red (dot) | Rival champion in sight | Can be attacked. Its armor breaks into your earnings |
+| Cyan (dot) | Allied champion | Pantheon teammate, harmless during preparation |
+| White (dot) | You | |
+| Gray | Creatures | Camps, buffs and bosses, who give XP and never USDC |
+
+Shops sell armor plates paid from earnings only: light 0.25, reinforced 0.50, heavy 1.00 and divine 2.00 USDC.
 
 ## Landing page
 
