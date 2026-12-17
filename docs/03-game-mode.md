@@ -14,7 +14,7 @@ Source: design doc §3 · [Spanish original](source/Divine_Eclipse.es.md)
 | Characters (full game) | 16 characters, 4 per pantheon |
 | Assignment | Random, balanced across pantheons, with a mix of classes and no duplicate characters |
 | Duration | 15 minutes, with up to 60 additional seconds for a tiebreaker |
-| Preparation | 5 minutes in temporary pantheon alliances |
+| Preparation | 2 minutes in temporary pantheon alliances (a countdown from 2:00 to the fight) |
 | Combat | 10 minutes of free-for-all combat |
 | Controls | Touch movement, assisted basic attacks, and manually aimed abilities |
 | Respawning | None during combat |

@@ -17,6 +17,8 @@ namespace Divine.Api.Http
 
         private static async Task Write(HttpContext context, Exception error)
         {
+            // A WebSocket that fails after the upgrade has no HTTP response left to write.
+            if (context.Response.HasStarted) { Console.Error.WriteLine("Realtime failure: " + error); return; }
             (int status, string code) = Classify(error);
             context.Response.StatusCode = status;
             await context.Response.WriteAsJsonAsync(new { code, message = error.Message });

@@ -17,6 +17,8 @@ namespace Divine.Core
         private readonly ICustodyPort _custody;
         private readonly Func<string, ILedgerPort> _ledgerFor;
         private readonly IProfileStore _profiles;
+        private readonly IFaucet? _faucet;
+        private readonly long _botFillSeconds;
         private readonly MatchQueue _queue = new MatchQueue(RoomSize);
         private readonly Dictionary<string, MatchEntry> _matches = new Dictionary<string, MatchEntry>();
         private readonly Dictionary<string, string> _openMatchOf = new Dictionary<string, string>();
@@ -24,8 +26,12 @@ namespace Divine.Core
         private readonly object _gate = new object();
         private int _counter;
 
-        public MatchDirector(IClock clock, ICustodyPort custody, Func<string, ILedgerPort> ledgerFor, IProfileStore profiles)
+        public MatchDirector(IClock clock, ICustodyPort custody, Func<string, ILedgerPort> ledgerFor, IProfileStore profiles,
+            IFaucet? faucet = null, long botFillSeconds = 0, int matchesSoFar = 0)
         {
+            _counter = matchesSoFar; // ids continue after the matches an earlier run left in the ledger
+            _faucet = faucet;
+            _botFillSeconds = botFillSeconds;
             _clock = clock;
             _custody = custody;
             _ledgerFor = ledgerFor;
@@ -49,12 +55,13 @@ namespace Divine.Core
             _matches.TryGetValue(id, out MatchEntry? entry) ? entry : throw new InvalidOperationException("NOT_FOUND");
 
         /// <summary>Join the queue. When four are waiting, a match opens and goes to funding.</summary>
-        public MatchEntry? Enqueue(string wallet, long stake)
+        public MatchEntry? Enqueue(string wallet, long stake, bool withBots = false)
         {
             if (stake < 0 || stake > Usdc.MaxEntryStake) throw new ArgumentOutOfRangeException(nameof(stake));
             if (IsQueued(wallet) || OpenMatchOf(wallet) != null) throw new InvalidOperationException("ALREADY_IN_MATCH");
 
-            var room = _queue.Add(wallet, stake);
+            if (withBots) return Create(new List<KeyValuePair<string, long>> { new KeyValuePair<string, long>(wallet, stake) });
+            var room = _queue.Add(wallet, stake, _clock.NowSeconds);
             return room == null ? null : Create(room);
         }
 
@@ -67,6 +74,8 @@ namespace Divine.Core
         private MatchEntry Create(List<KeyValuePair<string, long>> room)
         {
             string id = "m" + (++_counter);
+            var bots = BotRoster.Names(id, RoomSize - room.Count);
+            foreach (string bot in bots) room.Add(new KeyValuePair<string, long>(bot, room[0].Value));
             ILedgerPort ledger = _ledgerFor(id);
             var match = new Match(id, RoomSize, _clock, _custody, ledger);
             foreach (var player in room) match.Join(player.Key, player.Value);
@@ -75,12 +84,14 @@ namespace Divine.Core
             var entry = new MatchEntry(id, match, ledger, draws);
             _matches[id] = entry;
             foreach (var player in room) _openMatchOf[player.Key] = id;
+            PayForBots(match, bots, room[0].Value);
             return entry;
         }
 
         /// <summary>Advance every match on the clock and settle the ones that have a clear winner.</summary>
         public void Tick()
         {
+            FillStaleRoom();
             foreach (MatchEntry entry in _matches.Values.ToList())
             {
                 entry.Match.Tick();
@@ -88,11 +99,30 @@ namespace Divine.Core
             }
         }
 
+        private void PayForBots(Match match, List<string> bots, long stake)
+        {
+            if (bots.Count == 0) return;
+            if (_faucet == null) throw new InvalidOperationException("BOTS_UNAVAILABLE");
+            foreach (string bot in bots)
+            {
+                _faucet.Grant(bot, Usdc.Ticket + stake, "bot ticket");
+                match.Pay(bot);
+            }
+        }
+
+        /// <summary>Players who waited too long start anyway, with bots in the empty seats.</summary>
+        private void FillStaleRoom()
+        {
+            if (_botFillSeconds <= 0 || _faucet == null) return;
+            var room = _queue.TakeIfWaitedLongerThan(_botFillSeconds, _clock.NowSeconds);
+            if (room != null) Create(room);
+        }
+
         /// <summary>Settle a finished match and record the win. Safe to repeat.</summary>
         public Settlement Complete(MatchEntry entry)
         {
             Settlement result = entry.Match.Finish();
-            if (_recorded.Add(entry.Id) && entry.Match.FinalStandings.Count > 0)
+            if (_recorded.Add(entry.Id) && entry.Match.FinalStandings.Count > 0 && !BotRoster.IsBot(entry.Match.FinalStandings[0]))
             {
                 string winner = entry.Match.FinalStandings[0];
                 _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);

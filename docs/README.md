@@ -18,6 +18,8 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 | [§12 · Interface contracts](12-interface-contracts.md) | Proposed hexagonal design, services, messages and program instructions |
 | [§13 · System map and endpoints](13-system-map-and-endpoints.md) | Every system, endpoint, message, instruction, error and known gap |
 | [§14 · Screens, operator console and fakes](14-screens-operator-console-and-fakes.md) | Player screens, test console, replaceable services and the swap plan |
+| [§16 · Gameplay script and status](16-gameplay-script.md) | One match step by step with what works today and what is missing |
+| [§15 · API guide for the Unity team](15-api-guide-for-unity.md) | How to start the server, sign in, queue, pick a champion, pay, play over the socket and read results, with examples |
 | [§11 · Open items](11-open-items.md) | Pending implementation, playtesting, and unresolved questions |
 | [Ability and economy glossary](glossary.md) | USDC terms and original Spanish ability names |
 | [Arena controls](06-match-flow.md#playing-in-unity) · [Movement audit](art/movement-audit.md) · [Practice tests](art/qa-report.md#local-practice) | How to explore the 160 m arena, fight camps and rivals, and reproduce traversal checks |

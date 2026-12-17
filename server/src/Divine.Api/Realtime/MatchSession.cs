@@ -1,6 +1,7 @@
 using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
+using Divine.Combat;
 using Divine.Core;
 
 namespace Divine.Api.Realtime
@@ -15,13 +16,16 @@ namespace Divine.Api.Realtime
         private readonly WebSocket _socket;
         private readonly MatchDirector _director;
         private readonly AuthService _auth;
+        private readonly CombatHub _hub;
+        private long _lastEvent;
         private readonly string _matchId;
         private readonly SemaphoreSlim _sendLock = new SemaphoreSlim(1, 1);
         private ServerFeed? _feed;
         private string? _wallet;
 
-        public MatchSession(WebSocket socket, MatchDirector director, AuthService auth, string matchId)
+        public MatchSession(WebSocket socket, MatchDirector director, AuthService auth, CombatHub hub, string matchId)
         {
+            _hub = hub;
             _socket = socket;
             _director = director;
             _auth = auth;
@@ -82,24 +86,45 @@ namespace Divine.Api.Realtime
         private async Task Apply(string type, JsonElement message)
         {
             if (_wallet == null) throw new InvalidOperationException("UNAUTHORIZED");
-            object reply = _director.Run(() => ClientMessages.Handle(type, message, _director.Get(_matchId), _wallet));
-            await Send(reply);
+            object? reply = _director.Run(() => ClientMessages.Handle(type, message, _director.Get(_matchId), _wallet, _hub));
+            if (reply != null) await Send(reply);
         }
 
         private async Task Pump(CancellationToken stop)
         {
-            using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(500));
+            using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(100));
+            int round = 0;
             try
             {
                 while (await timer.WaitForNextTickAsync(stop) && _socket.State == WebSocketState.Open)
                 {
                     if (_feed == null) continue;
-                    var news = _director.Run(() => _feed.Poll(_director.Get(_matchId)));
-                    foreach (object message in news) await Send(message);
+                    try
+                    {
+                        object? frame = _director.Run(Frame);
+                        if (frame != null) await Send(frame);
+                        if (++round % 5 != 0) continue;
+                        var news = _director.Run(() => _feed.Poll(_director.Get(_matchId)));
+                        foreach (object message in news) await Send(message);
+                    }
+                    catch (Exception error) when (error is not OperationCanceledException && error is not WebSocketException)
+                    {
+                        // One bad frame must not silence the player's connection.
+                        Console.Error.WriteLine("Realtime frame failed: " + error);
+                    }
                 }
             }
             catch (OperationCanceledException) { }
             catch (WebSocketException) { }
+        }
+
+        private object? Frame()
+        {
+            MatchCombat? fight = _hub.Of(_matchId);
+            if (fight == null || _wallet == null) return null;
+            object frame = CombatFrame.For(fight, _director.Get(_matchId).Match, _wallet, _lastEvent);
+            _lastEvent = fight.Events.Count == 0 ? _lastEvent : fight.Events[^1].N;
+            return frame;
         }
 
         private async Task Send(object message)

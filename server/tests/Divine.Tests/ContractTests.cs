@@ -22,6 +22,8 @@ namespace Divine.Tests
         {
             var rig = new MatchRig();
             rig.ToCombat();
+            rig.Clock.Advance(180); // three issue slots: 90 s, 180 s and 270 s after the start
+            rig.Match.Tick();
             Objectives objectives = rig.Match.Objectives;
 
             Assert.Equal(3, objectives.Contracts.Count);

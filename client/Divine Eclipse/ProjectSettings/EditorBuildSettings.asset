@@ -6,7 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Menu.unity
+    guid: e1beb3b951754084589f7a6cedf5dc15
+  - enabled: 1
     path: Assets/Scenes/SunTrial.unity
     guid: c5b0f4d7a338f4c8288d6ab0581cb32b
+  - enabled: 1
+    path: Assets/Scenes/Arena_MVP.unity
+    guid: ea068a79f9528411cb8f558f43d8533d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

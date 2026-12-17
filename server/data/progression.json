@@ -1,0 +1,23 @@
+{
+ "thresholds": [
+  0,
+  100,
+  250,
+  450,
+  700
+ ],
+ "levelBonus": 0.1,
+ "discovery": 40,
+ "elimination": 100,
+ "minor": 20,
+ "firstBuff": 30,
+ "boss": 120,
+ "buffReduction": 0.15,
+ "buffSeconds": 60,
+ "respawn": 90,
+ "blessingSeconds": 90,
+ "strength": 0.1,
+ "healing": 0.1,
+ "vitality": 0.1,
+ "resistance": 0.1
+}

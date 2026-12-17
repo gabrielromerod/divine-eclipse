@@ -6,6 +6,8 @@ namespace Divine.Api.Endpoints
     /// <summary>The signed-in player: profile and the matchmaking queue.</summary>
     public static class PlayerEndpoints
     {
+        private const long FaucetAmount = 20 * Usdc.PerUsdc;
+
         public static void MapPlayer(this IEndpointRouteBuilder app)
         {
             app.MapGet("/me", (HttpContext http, AuthService auth, MatchDirector director,
@@ -16,6 +18,8 @@ namespace Divine.Api.Endpoints
                 {
                     wallet,
                     balance = custody.WalletBalance(wallet),
+                    name = profiles.Info(wallet).Name,
+                    country = profiles.Info(wallet).Country,
                     wins = profiles.Wins(wallet),
                     queued = director.IsQueued(wallet),
                     openMatchId = director.OpenMatchOf(wallet),
@@ -23,12 +27,31 @@ namespace Divine.Api.Endpoints
                 }));
             });
 
+            // Sign-up details: a nickname of 2 to 20 characters and a country from the public list.
+            app.MapPut("/me/profile", (ProfileRequest request, HttpContext http, AuthService auth, IProfileStore profiles) =>
+            {
+                string wallet = http.Wallet(auth);
+                string name = (request.Name ?? "").Trim();
+                if (name.Length < 2 || name.Length > 20) throw new ArgumentException("name");
+                if (!Countries.Exists(request.Country ?? "")) throw new ArgumentException("country");
+                profiles.SetInfo(wallet, name, request.Country!);
+                return Results.Ok(new { name, country = request.Country });
+            });
+
+            // Test USDC for the signed-in player while the real wallet is not connected (rule G23).
+            app.MapPost("/me/faucet", (HttpContext http, AuthService auth, ICustodyPort custody, IFaucet faucet) =>
+            {
+                string wallet = http.Wallet(auth);
+                if (custody.WalletBalance(wallet) >= FaucetAmount) throw new InvalidOperationException("FAUCET_NOT_NEEDED");
+                return Results.Ok(new { balance = faucet.Grant(wallet, FaucetAmount, "player faucet") });
+            });
+
             app.MapPost("/queue", (QueueRequest request, HttpContext http, AuthService auth, MatchDirector director) =>
             {
                 string wallet = http.Wallet(auth);
                 return director.Run(() =>
                 {
-                    MatchEntry? entry = director.Enqueue(wallet, request.Stake);
+                    MatchEntry? entry = director.Enqueue(wallet, request.Stake, request.FillBots);
                     return entry == null
                         ? Results.Ok(new { status = "queued" })
                         : Results.Ok(new { status = "matched", matchId = entry.Id });

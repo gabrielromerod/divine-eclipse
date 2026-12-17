@@ -77,6 +77,7 @@ The existing Unity practice and Sun Trial scenes already cover part of combat an
 | 6 | Stake picker | Choose 0.00 to 15.00 with the durability preview and curve | `GET /stake-quote` | Out of range, insufficient funds |
 | 7 | Matchmaking | Wait for four players, cancel | `POST /queue`, `DELETE /queue` | Timeout, already in a match |
 | 8 | Payment | Sign ticket and stake, show 60 s countdown | `payment-intent`, `payment-confirm` | Rejected, expired, mismatch |
+| 8b | Champion pick | Four champions, one per pantheon, locked champions greyed out, skip keeps the assigned one. Comes before payment. | `GET /matches/{id}/champions`, `POST /matches/{id}/pick` | Taken, already picked, match started |
 | 9 | Champion reveal | Show assigned champion and rivals | Realtime `Welcome` | None |
 | 10 | Match HUD | Health, armor pieces, abilities, minimap, live balance, phase clock | `Snapshot`, `BalanceChanged` | Lag, low frames |
 | 11 | Forge | Buy armor, 4 s channel, shows new durability and cap | `ForgeStart`, `ForgeResult` | Balance short, cap reached, interrupted |

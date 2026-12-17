@@ -87,5 +87,23 @@ namespace Divine.Tests.Api
             var outOfRange = await rig.Anonymous().GetAsync("/stake-quote?amount=16000000");
             Assert.Equal(HttpStatusCode.BadRequest, outOfRange.StatusCode);
         }
+
+        [Fact]
+        public async Task SignUpDetailsAreSavedAndValidated()
+        {
+            using var rig = new ApiRig();
+            var player = await rig.Login("renzo");
+            var bad = await player.PutAsJsonAsync("/me/profile", new { name = "R", country = "PE" });
+            Assert.Equal(System.Net.HttpStatusCode.BadRequest, bad.StatusCode);
+            var badCountry = await player.PutAsJsonAsync("/me/profile", new { name = "Renzo", country = "XX" });
+            Assert.Equal(System.Net.HttpStatusCode.BadRequest, badCountry.StatusCode);
+
+            (await player.PutAsJsonAsync("/me/profile", new { name = "Renzo", country = "PE" })).EnsureSuccessStatusCode();
+            var me = await ApiRig.Json(await player.GetAsync("/me"));
+            Assert.Equal("Renzo", me.GetProperty("name").GetString());
+            Assert.Equal("PE", me.GetProperty("country").GetString());
+            var countries = await ApiRig.Json(await rig.Anonymous().GetAsync("/countries"));
+            Assert.True(countries.GetArrayLength() > 10);
+        }
     }
 }

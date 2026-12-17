@@ -15,6 +15,18 @@ namespace Divine.Persistence
         public int Wins(string wallet) =>
             Convert.ToInt32(_db.Scalar("SELECT wins FROM profiles WHERE wallet = $w", ("$w", wallet)) ?? 0);
 
+        public (string Name, string Country) Info(string wallet)
+        {
+            var row = _db.Query("SELECT name, country FROM profile_info WHERE wallet = $w", ("$w", wallet)).FirstOrDefault();
+            return row == null ? ("", "") : ((string)row[0]!, (string)row[1]!);
+        }
+
+        public void SetInfo(string wallet, string name, string country) =>
+            _db.Execute(
+                "INSERT INTO profile_info (wallet, name, country) VALUES ($w, $n, $c) " +
+                "ON CONFLICT (wallet) DO UPDATE SET name = $n, country = $c",
+                ("$w", wallet), ("$n", name), ("$c", country));
+
         public void RecordWin(string wallet, string pantheon) =>
             _db.InTransaction(() =>
             {

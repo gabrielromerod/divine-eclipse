@@ -5,6 +5,7 @@ C# on .NET 10, built hexagonally. Only the money and the wallet are simulated. E
 | Project | Responsibility |
 | --- | --- |
 | `src/Divine.Core` | Pure rules and ports. Targets `netstandard2.1` so Unity can reuse it. No network, files or Solana types. |
+| `src/Divine.Combat` | The authoritative fight. It compiles the client's engine-free arena files unchanged, loads numbers from `data/*.json` (export them with `python server/tools/export_combat_data.py` after changing the Unity asset), and connects damage to armor and eliminations to the money rules. |
 | `src/Divine.Persistence` | SQLite adapters for the ledger, the simulated wallet bank (custody and faucet), profiles and sessions. This is the simulated money side. |
 | `src/Divine.Fakes` | The manual test clock and the simulated wallet signature check (`dev:{wallet}:{message}`). |
 | `src/Divine.Api` | ASP.NET Core minimal API: login, queue, matches, payment, results, rankings, operator tools, and the one-second tick service. |
@@ -31,3 +32,7 @@ Run from `server/`.
 - Core code talks to the outside only through the ports in `Divine.Core/Ports`. Never reference an adapter from `Divine.Core`.
 - Only the wallet and money adapters are simulated. Swapping them for Solana and MagicBlock changes `Divine.Api/Composition/ServiceRegistration.cs` and nothing else. A real adapter is accepted only when it passes the same tests as the SQLite one.
 - Keep `Divine.Core` free of C# records, `init` setters and `Span`-only APIs that `netstandard2.1` or Unity cannot compile.
+
+## Running for several computers
+
+Copy `.env.example` to `.env`. `DIVINE_HOST=0.0.0.0` and `DIVINE_PORT` make the server reachable from other computers on the network. Players point their client at `http://<server computer address>:<port>`. `BotFillSeconds` fills empty seats with bots after that wait. A player can also send `fillBots: true` when joining the queue to start at once.

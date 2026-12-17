@@ -31,7 +31,7 @@ namespace Divine.Core
             Economy.BreakPiece(victim, piece, attackers);
         }
 
-        public void Eliminate(string victim, string eliminator)
+        public void Eliminate(string victim, string? eliminator)
         {
             Guard.Require(InCombat, "NOT_COMBAT");
             if (_standings.IsOut(victim)) return;

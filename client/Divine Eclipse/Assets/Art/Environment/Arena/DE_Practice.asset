@@ -1527,7 +1527,7 @@ MonoBehaviour:
     arrival: 0.36
   climate:
     ticksPerSecond: 30
-    preparation: 300
+    preparation: 120
     duration: 900
     minutes:
     - 5

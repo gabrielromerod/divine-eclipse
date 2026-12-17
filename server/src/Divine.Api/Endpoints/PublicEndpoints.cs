@@ -36,6 +36,11 @@ namespace Divine.Api.Endpoints
                 });
             });
 
+            app.MapGet("/countries", () => Results.Ok(Countries.All.Select(c => new { code = c.Key, name = c.Value })));
+
+            // What can be bought at a shop. Prices are integer USDC base units.
+            app.MapGet("/shop", () => Results.Ok(Shop.Items.Select(i => new { id = i.Id, name = i.Name, price = i.Price })));
+
             app.MapGet("/rankings/pantheons", (IProfileStore profiles) =>
                 Results.Ok(profiles.PantheonWins().Select(p => new { pantheon = p.Key, wins = p.Value })));
         }

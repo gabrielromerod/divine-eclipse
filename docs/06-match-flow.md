@@ -6,7 +6,7 @@ Source: design doc §6 · [Spanish original](source/Divine_Eclipse.es.md)
 
 ```mermaid
 flowchart TD
-    A["Entry and assignment"] --> P["Preparation · minutes 0–5"]
+    A["Entry and assignment"] --> P["Preparation · minutes 0–2"]
     P --> C["Free-for-all · minutes 5–15"]
     C -->|At minute 12| F["The Final Eclipse<br/>Relic appears during combat"]
     C -->|One survivor| R["Record standings and settle"]
@@ -28,7 +28,7 @@ flowchart TD
 
 Each participant pays [2.00 USDC](07-economy.md) from their own linked wallet into program custody on Solana. The hackathon build will use Devnet test USDC only. Champions are assigned at random. Under the [paid armor decision](decisions/2026-12-16-paid-armor.md), a player may also stake 0.00 to 15.00 USDC as armor.
 
-## 2. Preparation · minutes 0–5
+## 2. Preparation · minutes 0–2
 
 Champions explore, gather resources, equip items, take contracts, and cooperate within their pantheons. They cannot damage or steal from teammates. Rival pantheons can attack each other. No one can be eliminated during preparation. Damage from champions, mobs, bosses, regional events and terrain cannot reduce a champion below 1 HP. Champions can fight [neutral encounters](04-pantheons-and-champions.md#jungle-encounters) in either phase. Under the paid armor decision, they also craft free plating from materials. Hits wear only that plating, so no USDC moves between players.
 
@@ -54,7 +54,7 @@ An exact tie after all three criteria means the tied players share the position 
 
 The [practice decision](decisions/2026-12-16-arena-practice.md) lets a player choose any of the 16 champions alongside 11 AI champions by default, or three. Each pantheon has three champions or one. Everyone uses the same rules for movement, vision, XP, damage and cooldowns. Local XP lasts one session and cannot grant competitive rewards.
 
-The automatic clock switches to lethal combat at minute 5. **Skip to combat** advances the phase and Eclipse to 5:00. Positions, HP, XP, active effects, cooldowns and remaining camp timers carry over. Damage uses the phase when it lands. Defeat or the 15-minute limit offers a restart or a return to champion selection. Practice has no ticket, standings, settlement or sudden death. Loot, contract props, altars and relics are visual landmarks. They cannot award XP or USDC in practice.
+The automatic clock switches to lethal combat at minute 2. **Skip to combat** advances the phase to 2:00. Positions, HP, XP, active effects, cooldowns and remaining camp timers carry over. Damage uses the phase when it lands. Defeat or the 15-minute limit offers a restart or a return to champion selection. Practice has no ticket, standings, settlement or sudden death. Loot, contract props, altars and relics are visual landmarks. They cannot award XP or USDC in practice.
 
 ### Playing in Unity
 

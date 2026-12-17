@@ -1,4 +1,5 @@
 using Divine.Api.Infrastructure;
+using Divine.Combat;
 using Divine.Core;
 using Divine.Fakes;
 using Divine.Persistence;
@@ -36,8 +37,14 @@ namespace Divine.Api.Composition
                     sp.GetRequiredService<IClock>(),
                     sp.GetRequiredService<ICustodyPort>(),
                     matchId => new SqliteLedger(db, matchId),
-                    sp.GetRequiredService<IProfileStore>());
+                    sp.GetRequiredService<IProfileStore>(),
+                    sp.GetRequiredService<IFaucet>(),
+                    sp.GetRequiredService<IConfiguration>().GetValue<long>("BotFillSeconds"),
+                    Convert.ToInt32(db.Scalar("SELECT COALESCE(MAX(CAST(SUBSTR(match_id, 2) AS INTEGER)), 0) FROM ledger_events")));
             });
+
+            services.AddSingleton(_ => new CombatHub(ArenaData.Load()));
+            services.AddHostedService<CombatLoop>();
 
             services.AddHostedService<TickService>();
             return services;

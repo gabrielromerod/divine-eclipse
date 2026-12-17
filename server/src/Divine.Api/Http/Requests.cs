@@ -4,7 +4,9 @@ namespace Divine.Api.Http
 
     public sealed record VerifyRequest(string Wallet, string Challenge, string Signature);
 
-    public sealed record QueueRequest(long Stake);
+    public sealed record ProfileRequest(string Name, string Country);
+
+    public sealed record QueueRequest(long Stake, bool FillBots = false);
 
     public sealed record PaymentConfirmRequest(string? Signature);
 

@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Divine.Core\Divine.Core.csproj" />
+    <ProjectReference Include="..\Divine.Combat\Divine.Combat.csproj" />
     <ProjectReference Include="..\Divine.Fakes\Divine.Fakes.csproj" />
     <ProjectReference Include="..\Divine.Persistence\Divine.Persistence.csproj" />
   </ItemGroup>

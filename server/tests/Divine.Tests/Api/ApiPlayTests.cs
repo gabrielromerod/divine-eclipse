@@ -38,6 +38,10 @@ namespace Divine.Tests.Api
                 (await t.Drive($"contracts/{cid}/altar-tick", new { wallet = "zeus", tick })).EnsureSuccessStatusCode();
             Assert.Equal(200_000, await Earnings(t, "zeus"));
 
+            await t.Place("zeus", new DivineEclipse.Arena.GroundPoint(0, 30));
+            var away = await t.Play("zeus", "armor/buy", new { purchaseId = "b0", amount = 50_000 });
+            Assert.Equal("NOT_AT_SHOP", await Code(away));
+            await t.StandAtShop("zeus");
             var bought = await ApiRig.Json(await t.Play("zeus", "armor/buy", new { purchaseId = "b1", amount = 150_000 }));
             Assert.Equal(3_150_000, bought.GetProperty("armor").GetInt64());
             Assert.Equal(50_000, bought.GetProperty("earnings").GetInt64());
@@ -83,7 +87,7 @@ namespace Divine.Tests.Api
             var early = await t.Drive("relic/fund");
             Assert.Equal("WRONG_STATE", await Code(early));
 
-            await t.Rig.Advance(420);
+            await t.Rig.Advance(600);
             var relic = await ApiRig.Json(await t.Players["ra"].GetAsync($"/matches/{t.MatchId}/relic"));
             Assert.Equal("Funded", relic.GetProperty("state").GetString());
 

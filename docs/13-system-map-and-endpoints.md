@@ -15,8 +15,8 @@ One state machine drives every endpoint. Each state names who may act and what i
 | `Open` | Match created | None | `Funding`, `Cancelled` |
 | `Funding` | Roster full | Players sign ticket and stake payments | `Delegating`, `Cancelled` |
 | `Delegating` | All payments confirmed | Custody holds pot and stakes | `Preparation`, `Cancelled` |
-| `Preparation` | Ledger delegated, minutes 0–5 | Live ledger. No player-to-player transfers | `Combat`, `Cancelled` |
-| `Combat` | Minute 5 | Armor breaks pay attackers | `SuddenDeath`, `Ending` |
+| `Preparation` | Ledger delegated, minutes 0–2 | Live ledger. No player-to-player transfers | `Combat`, `Cancelled` |
+| `Combat` | Minute 2 | Armor breaks pay attackers | `SuddenDeath`, `Ending` |
 | `SuddenDeath` | Several survive at minute 15 | Same, up to 60 s | `Ending` |
 | `Ending` | Winner or tiebreak decided | Prizes computed, ledger frozen | `Settling` |
 | `Settling` | Undelegated | One settlement in flight | `Settled` |
@@ -32,12 +32,12 @@ Columns: **Owner** decides the outcome. **Money** says whether it touches USDC. 
 | # | System | Rules it carries | Owner | Money | Gaps |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Identity and wallet link | One wallet per player, signed proof | Match API | No | G17 |
-| 2 | Lobby, matchmaking, roster | 4 players in the MVP, random champions, no duplicates, no late joins | Match API | No | G15, G22 |
+| 2 | Lobby, matchmaking, roster | 4 players in the MVP, each picks one champion before paying (unpicked players keep a random one), no duplicates, no late joins | Match API | No | G15, G22 |
 | 3 | Entry payment | 2.00 USDC ticket plus optional stake 0–15 | Program on Devnet | Yes | G23, G24, G28 |
 | 4 | Match lifecycle | State machine above | Game server | Indirect | |
 | 5 | Movement and vision | Speeds by class, terrain slow, concealment, reveal for 2 s | Game server | No | G19 |
 | 6 | Combat | Basic attack range and damage, abilities with cooldowns, shields, slows, roots, blind, healing | Game server | No | G3, G4, G19 |
-| 7 | Preparation floor | No elimination, HP never below 1, no player-to-player money before minute 5 | Game server | No | |
+| 7 | Preparation floor | No elimination, HP never below 1, no player-to-player money before minute 2 | Game server | No | |
 | 8 | Progression | XP table, five levels, Ultimate at level 4, stat bonuses at 3 and 5 | Game server | No | |
 | 9 | Inventory and equipment | Three slots: attack, defense, utility | Game server | No | G1 |
 | 10 | Materials and crafting | Free plating up to 60 durability | Game server | No | G2 |
@@ -86,6 +86,10 @@ The client calls these. The caller must hold a session token unless noted.
 | `DELETE /queue` | Leave matchmaking | None | Confirmation | `NOT_QUEUED` |
 | `GET /stake-quote` | Preview a stake | Stake amount | Durability, piece values, cap | `STAKE_OUT_OF_RANGE` |
 | `GET /matches/{id}` | Match status | None | State, roster, deadlines | `NOT_FOUND`, `FORBIDDEN` |
+| `GET /matches/{id}/champions` | Champions on offer and who locked each | None | State, your champion and the four with `takenBy` | `FORBIDDEN` |
+| `POST /matches/{id}/pick` | Lock a champion while the match is open or being paid | `champion` name | Same view as above | `CHAMPION_TAKEN`, `ALREADY_PICKED`, `CHAMPION_NOT_FOUND`, `WRONG_STATE` |
+| `GET /matches/{id}/shop` | What is for sale and whether you can buy now | None | `atShop`, `earnings`, `armor`, items with `canBuy` and `why`, and shop `locations` | `FORBIDDEN` |
+| `POST /matches/{id}/armor/buy` | Buy armor at a village or sanctuary | `purchaseId`, `amount` | New armor and earnings | `NOT_AT_SHOP`, `BALANCE_SHORT`, `CAP_REACHED` |
 | `POST /matches/{id}/payment-intent` | Get the transaction to sign | Stake amount | Unsigned transaction for ticket and stake, deadline | `WRONG_STATE`, `STAKE_OUT_OF_RANGE` |
 | `POST /matches/{id}/payment-confirm` | Report a signed payment | Transaction signature | Confirmed or pending | `PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH` |
 | `POST /matches/{id}/leave` | Leave | None | Refund before start, abandonment after | `WRONG_STATE` |
@@ -172,6 +176,7 @@ Every split uses largest remainders in the stable roster order. Every account cl
 | `UNAUTHORIZED`, `FORBIDDEN` | No session or not allowed | Sign in again |
 | `RATE_LIMITED` | Too many calls | Back off |
 | `WRONG_STATE` | Action not allowed in this state | Refresh status |
+| `CHAMPION_TAKEN`, `ALREADY_PICKED` | Another player locked that champion, or you already locked yours | Show the other champions |
 | `STAKE_OUT_OF_RANGE` | Outside 0.00 to 15.00 | Pick another stake |
 | `BALANCE_SHORT`, `CAP_REACHED` | Cannot buy more armor | Show the limit |
 | `OUT_OF_RANGE`, `ON_COOLDOWN`, `LOCKED` | Combat rule refused the action | Ignore, show feedback |
