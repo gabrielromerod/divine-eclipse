@@ -1,0 +1,251 @@
+"""Check the presentation pass against the last main revision, using saved observations."""
+from collections import Counter
+import csv
+from itertools import product
+import json
+import sys
+
+from catalog import CHECK, CLIPS, OUT, ROOT, ROSTER, UA, UNITY, rel, speed, write_json
+from practice_verify import PROJECT, DEST, read, table, unity_metadata
+from verify import git, digest
+
+BASE = "e3036ee2"
+PROOF = CHECK / "Presentation"
+SHOTS = OUT / "Presentation"
+PRESETS = {"Mobile": "Mobile", "Web": "Mobile", "Desktop": "PC"}
+
+
+def rows(name):
+    with (PROOF / (name + ".csv")).open() as stream:
+        return list(csv.DictReader(stream))
+
+
+def before(file):
+    return json.loads(git("show", BASE + ":" + rel(file)))
+
+
+def compare_layout():
+    # Adding two junctions changes the exported ordinal suffixes. Compare the
+    # actual locations, geometry and endpoints, including multiplicities.
+    layout = UNITY / "Environment/Arena/DE_Eclipse_Layout.json"
+
+    def outside(data):
+        nodes = [(s["region"], s["kind"], s["point"]["x"], s["point"]["z"],
+                  s["y"], s["radius"]) for s in data["sites"]]
+        roads = [(nodes[r["start"]], nodes[r["end"]], r["width"]) for r in data["roads"]]
+        return (Counter(n for n in nodes if n[0] != 2),
+                Counter(r for r in roads if r[0][0] != 2 and r[1][0] != 2))
+
+    sites, roads = outside(read(layout))
+    assert (sites, roads) == outside(before(layout))
+    preserved = {}
+    for region in ("Greek", "Japanese", "Egyptian", "Eclipse"):
+        source = UA / "Editor/Art" / f"DE_{region}_Scenery.json"
+        spots = read(source)["spots"]
+        previous = before(source)["spots"]
+        for spot in previous:
+            spots.remove(spot)
+        assert len(spots) == 1 and spots[0]["id"].endswith(("Wings", "CherryDrift")), spots
+        preserved[region] = dict(unchanged=len(previous), addition=spots[0]["id"])
+    return dict(sites=sum(sites.values()), roads=sum(roads.values()), dressing=preserved)
+
+
+def scope():
+    revision = git("rev-parse", BASE)
+    git("merge-base", "--is-ancestor", revision, "HEAD")
+    groups = {
+        "programsAndServer": [ROOT / p for p in ("server", "programs", "backend")],
+        "site": [ROOT / p for p in ("web", "landing", "presentation", "site")],
+        "simulation": [UA / "Scripts/Arena", UNITY / "Environment/Arena/DE_Practice.asset",
+                       DEST / "Tuning.json", UA / "Editor/Art/Roster.json"],
+        "effectsAndIcons": [UNITY / "VFX", UNITY / "UI/AbilityIcons"],
+        "training": [UA / "Scenes/SunTrial.unity", UA / "Training", UA / "Settings/TrainingPanel.asset",
+                     PROJECT / "ProjectSettings/EditorBuildSettings.asset"],
+        "services": [UA / "PlayerAuthentication", UA / "Resources/Telemetry", PROJECT / "Packages"],
+        "design": [ROOT / "docs/source", ROOT / "docs/glossary.md", *sorted((ROOT / "docs").glob("0*.md")),
+                   ROOT / "docs/10-reconnection-and-failures.md"],
+    }
+    protected = {}
+    for category, paths in groups.items():
+        args = [rel(p) for p in paths]
+        changes = git("diff", "--name-only", revision, "--", *args)
+        assert not changes, changes
+        protected[category] = len(git("ls-tree", "-r", revision, "--", *args).splitlines())
+    # This also covers future teammate-owned directories not yet on main.
+    permitted = ("docs/art/", "docs/decisions/2026-12-16-presentation-polish.md",
+                 "docs/README.md", "docs/11-open-items.md", "README.md", "art/",
+                 rel(PROJECT / "ArenaTools") + "/", rel(PROJECT / "ProjectSettings/QualitySettings.asset"),
+                 *(rel(UA / p) + "/" for p in ["Art", "Editor/Art", "Scripts/Visuals", "Settings"]),
+                 rel(UA / "Scenes/Arena_MVP.unity"), rel(UA / "Scenes/Arena_MVP") + "/")
+    changes = git("diff", "--name-only", revision, "HEAD").splitlines()
+    outside = [p for p in changes if not p.startswith(permitted)]
+    assert not outside, outside
+    metadata = unity_metadata()
+    result = dict(base=revision, protected=protected, changedProtected=outside,
+                  uniqueGUIDs=len(metadata), missingMetadata=[], unchangedPackages=True,
+                  sunTrialSHA256=digest(UA / "Scenes/SunTrial.unity"),
+                  defaultScenesSHA256=digest(PROJECT / "ProjectSettings/EditorBuildSettings.asset"),
+                  tuningSHA256=digest(UNITY / "Environment/Arena/DE_Practice.asset"),
+                  otherRegions=compare_layout())
+    write_json(PROOF / "Scope.json", result)
+    print("Unchanged simulation, design and services.", len(metadata), "unique GUIDs.", result["otherRegions"])
+
+
+def max_abs(samples, field):
+    return max(abs(float(r[field])) for r in samples if r[field])
+
+
+def motion():
+    creatures = {g["id"] for g in table("Guardians")}
+    actors = set(ROSTER).union(creatures)
+    assert len(creatures) == 9 and len(actors) == 25
+    supports, rest, stairs = (rows(k) for k in ("Supports", "Rest", "Stairs"))
+    assert len(supports) == 25 and {s["actor"] for s in supports} == actors
+    assert len(rest) == 744 and len(stairs) == 1184
+    assert max_abs(rest, "gapMm") < .05
+    assert max_abs(stairs, "stanceGapMm") < .05 and max_abs(stairs, "staffGapMm") < .05
+    shadows = rows("Shadows")
+    assert {s["actor"] for s in shadows} == actors and len(shadows) == 25
+    for s in shadows:
+        assert s["castMode"] == "On" and min(int(s[k]) for k in
+            ("attackMaskPx", "idleMaskPx", "changedPx", "visibleDarkenedPx")) > 0
+        assert (SHOTS / "Shadows" / (s["actor"] + ".png")).is_file()
+    summaries = []
+    for profile in supports:
+        g = profile["actor"]
+        samples = [r for r in rest if r["actor"] == g]
+        assert Counter(r["location"] for r in samples) == {
+            key: 4 * (int(profile["supports"]) + int(profile["staffTips"])) for key in ("court", "step", "slope")}
+        attack = next(r for r in shadows if r["actor"] == g)
+        summary = dict(actor=g, supports=int(profile["supports"]), restSamples=len(samples),
+                       maxRestGapMm=max_abs(samples, "gapMm"), attackFrame=int(attack["frame"]),
+                       changedShadowPixels=int(attack["changedPx"]))
+        if g in ROSTER:
+            assert abs(speed(g) * .6 - float(profile["metresPerCycle"])) < 1e-5
+            walk = [r for r in stairs if r["actor"] == g]
+            assert Counter(r["clip"] for r in walk) == {"Run": 37, "BasicAttack": 37}
+            if g == "Anubis":
+                assert all(r["staffGapMm"] for r in walk if r["clip"] == "Run")
+            summary["maxPlantedGapMm"] = max_abs(walk, "stanceGapMm")
+            if int(profile["staffTips"]):
+                summary["maxWalkingTipGapMm"] = max_abs(walk, "staffGapMm")
+            # Independent intersection tests before and after Humanoid retargeting.
+            for suffix in ("-inspection", "-skin"):
+                clips = read(CHECK / (g + suffix + ".json"))
+                assert set(clips) == set(CLIPS) and not any(c["groups"] for c in clips.values()), g
+        summaries.append(summary)
+    springs = rows("Springs")
+    qualities = ("Budget", "Desktop")
+    assert len(springs) == 64 and {(r["actor"], r["quality"], r["clip"]) for r in springs} == set(
+        product(ROSTER, qualities, ("Run", "BasicAttack")))
+    for r in springs:
+        high = r["quality"] == "Desktop"
+        assert int(r["simulatedJoints"]) == (8 if high else 4) + (r["actor"] == "Neith")
+        assert int(r["integrations"]) == (60 if high else 24)
+        assert float(r["anchoredDriftMm"]) == float(r["restoredDriftMm"]) == 0
+        assert float(r["capeDeg"]) > 0
+    flags = rows("Pennants")
+    assert len(flags) == 24 and len({(s["x"],s["z"],s["quality"]) for s in flags}) == 24
+    assert all(float(s["maxHemTravelMm"]) > 0 and abs(float(s["maxSuspensionGapMm"])) < .05 for s in flags)
+    casts = rows("Releases")
+    assert len(casts) == 128 and {(r["champion"], r["preset"], int(r["slot"])) for r in casts} == set(
+        product(ROSTER, qualities, range(4)))
+    assert all(r["pass"] == "True" and int(r["leakedAfterReset"]) == 0 for r in casts)
+    assert max_abs(casts, "releaseOriginMm") < .05
+    assert max_abs(casts, "rightDrumErrorMm") < .5 and max_abs(casts, "leftDrumErrorMm") < .5
+    playback = (PROOF / "StormPlayback.txt").read_text().splitlines()
+    assert playback[-1] == "Finished with 0 failures" and sum(l.startswith("PASS ") for l in playback) == 9
+    visible = rows("ViewBounds")
+    assert len(visible) == 31 and sum(v["size"] == "11.2" for v in visible) == 30
+    assert all(int(v["changedPixels"]) == 0 for v in visible if v["size"] == "11.2")
+    assert all(int(v["changedPixels"]) == int(v["lodDiff"]) for v in visible)
+    write_json(PROOF / "Contacts.json", summaries)
+    print(len(rest), "rest contacts,", len(stairs), "moving poses,", len(shadows), "shadow comparisons,",
+          len(springs), "spring sequences,", len(flags), "flag sequences,", len(casts), "release trials.")
+
+
+def counters(samples, fixed):
+    # The Frame Debugger provides the independent count for the quiet cameras.
+    # There is no live debugger capture in the running battle. Keep its SRP
+    # flush proxy and actual dynamic counts separate even when reporting sums.
+    def values(key):
+        return [int(s[key]) for s in samples]
+
+    def summarize(prefix, seq):
+        return {prefix + "Mean": round(sum(seq) / len(seq), 3), prefix + "Peak": max(seq)}
+
+    assert all(v == 0 for k in ("instancedBatches", "staticBatches") for v in values(k))
+    srp, dynamic = values("srpFlushes"), values("dynamicBatches")
+    assert min(srp) > 0 and min(values("triangles")) > 0
+    if fixed:
+        assert max(dynamic) == 0
+    return {
+        **summarize("Triangles", values("triangles")),
+        **summarize("Draws", values("drawCalls" if fixed else "draws")),
+        **summarize("SRP", srp),
+        **summarize("Dynamic", dynamic),
+        **summarize("Batches", [a + b for a, b in zip(srp, dynamic)]),
+        **summarize("Shadows", values("shadowCasters")),
+    }
+
+
+def profile_pair(tier, old):
+    fixed = [read(PROOF / directory / (name + ".json")) for directory, name in
+             (("Before", old), ("After", tier))]
+    current = read(DEST / "Placements.json")
+    assert fixed[1]["activeTriangles"] == current["activeTriangles"]
+    assert fixed[0]["activeTriangles"] == before(DEST / "Placements.json")["activeTriangles"]
+    for key in ("engine", "gpu", "api", "scene", "threading", "configuredRenderScale", "practice"):
+        assert fixed[0][key] == fixed[1][key], (key, tier)
+    for sample, name in zip(fixed, (old, tier)):
+        assert sample["pipeline"] == name + "_RPAsset" and sample["srpBatcher"]
+        assert (sample["width"], sample["height"], sample["warmups"], sample["samples"]) == (1920,1080,8,16)
+        assert len(sample["views"]) == 11
+    for left, right in zip(*(s["views"] for s in fixed)):
+        assert left["name"] == right["name"] and left["orthoSize"] == right["orthoSize"]
+        for camera in (left, right):
+            assert camera["debuggerFrames"] == 1 and len(camera["frames"]) == 16
+            assert all(s["srpFlushes"] == camera["srpBatches"] for s in camera["frames"])
+        yield "Fixed", left["name"], left["frames"], right["frames"]
+    crowd = [rows("Before/" + old + "Crowd"), rows("After/" + tier + "Crowd")]
+    for group, name in zip(crowd, (old, tier)):
+        assert len(group) == 600 and all(r["pipeline"] == name + "_RPAsset" for r in group)
+    for location in ("Spawn", "Greek", "Japanese", "Inca", "Egyptian"):
+        left, right = [[r for r in sample if r["location"] == location] for sample in crowd]
+        for side in (left, right):
+            assert [int(r["sample"]) for r in side] == list(range(1, 121))
+            if location != "Spawn":
+                assert max(int(r["activeModels"]) for r in side) == 13
+                assert int(side[-1]["starts"]) > 0 and int(side[-1]["damageEvents"]) > 0
+        assert [s["seconds"] for s in left] == [s["seconds"] for s in right]
+        assert all(left[-1][k] == right[-1][k] for k in ("starts", "damageEvents"))
+        yield "Practice", location, left, right
+
+
+def compare():
+    results = []
+    for tier, reference in PRESETS.items():
+        for method, site, left, right in profile_pair(tier, reference):
+            baseline, actual = (counters(f, method == "Fixed") for f in (left, right))
+            # Never pool regions, presets, stress scenes or individual metrics.
+            regressed = [k for k in actual if k.startswith(("Batches", "Draws")) and actual[k] > baseline[k]]
+            result = dict(tier=tier, baseline=reference, method=method, view=site, samples=len(right),
+                          batchSource="FrameDebugger" if method == "Fixed" else "SRPFlush+Dynamic",
+                          budget="pass" if not regressed else "exceeded " + " ".join(regressed))
+            for key in actual:
+                result["before" + key] = baseline[key]
+                result["after" + key] = actual[key]
+            results.append(result)
+    assert len(results) == 48
+    with (PROOF / "Performance.csv").open("w", newline="") as f:
+        writer = csv.DictWriter(f, results[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(results)
+    excess = [(v["tier"], v["view"], v["budget"]) for v in results if v["budget"] != "pass"]
+    assert not excess, excess
+    print("48 comparisons passed across 3 renderers, 11 fixed cameras and 5 populated runs each.")
+
+
+if __name__ == "__main__":
+    for step in sys.argv[1:] or ["scope", "motion", "compare"]:
+        {"scope": scope, "motion": motion, "compare": compare}[step]()
