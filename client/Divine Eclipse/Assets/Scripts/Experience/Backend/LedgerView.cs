@@ -80,8 +80,7 @@ namespace DivineEclipse.Experience
             return new Receipt{id=id,state=state,time=now,complete=true,breakdown=Seq>0,
                 place=Array.IndexOf(standings,wallet)+1,standings=standings,price=Price,stake=Stake,
                 prize=Prize(wallet),prizes=standings.Select(Prize).ToArray(),payouts=standings.Select(Paid).ToArray(),
-                payout=payout,refund=refund,returned=Returned,share=Share,forfeit=Forfeit,
-                other=payout-refund-Returned-Prize(wallet)};
+                payout=payout,refund=refund,returned=Returned,share=Share,forfeit=Forfeit};
         }
     }
 }

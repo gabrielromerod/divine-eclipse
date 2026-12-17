@@ -48,6 +48,33 @@ namespace DivineEclipse.Experience.Tests
             Do(host.PaymentConfirm(id,intent.reference));
             Assert.That(host.User.balance,Is.EqualTo(16000000L));
         }
+        [TestCase(0L)]
+        [TestCase(150000L)]
+        public void AForfeitAppearsExactlyOnceInTheItemizedPayout(long previousShare)
+        {
+            var ledger=new LedgerView(Who,"m1","test");
+            string earnings=Divine.Core.Accounts.Earnings(Who);
+            string returned=Divine.Core.Accounts.Returned(Who);
+            const long protectedArmor=3000000L, forfeited=550000L;
+            void Entry(string id,string kind,params Divine.Core.LedgerEntry[] rows)=>
+                ledger.Apply(ledger.Seq+1,id,kind,rows,0);
+            Entry("m1:join:"+Who,"join",
+                new Divine.Core.LedgerEntry("external","pot",2000000L),
+                new Divine.Core.LedgerEntry("external",Divine.Core.Accounts.Armor(Who),protectedArmor));
+            Entry("contract","credit_contract",new Divine.Core.LedgerEntry("contracts",earnings,forfeited-previousShare));
+            if(previousShare!=0)Entry("earlier","forfeit",new Divine.Core.LedgerEntry("forfeit",earnings,previousShare));
+            Entry("quit","forfeit",
+                new Divine.Core.LedgerEntry(Divine.Core.Accounts.Armor(Who),returned,protectedArmor),
+                new Divine.Core.LedgerEntry(earnings,"forfeit",forfeited));
+            Entry("payout","settle_payout",new Divine.Core.LedgerEntry(returned,"external",protectedArmor));
+            var r=ledger.Receipt(Array.Empty<string>(),
+                new System.Collections.Generic.Dictionary<string,long>{{Who,protectedArmor}},"Settled",0);
+            Assert.That(r.forfeit,Is.EqualTo(forfeited));
+            Assert.That(r.share,Is.EqualTo(previousShare));
+            Assert.That(r.OtherActivity,Is.EqualTo(forfeited-previousShare));
+            Assert.That(r.prize+r.returned+r.share+r.OtherActivity-r.forfeit,Is.EqualTo(r.payout));
+            Assert.That(r.Net,Is.EqualTo(-2000000L));
+        }
         [Test] public void FullJourneyAndSettlementAreIdempotent()
         {
             IGameBackend backend=host;

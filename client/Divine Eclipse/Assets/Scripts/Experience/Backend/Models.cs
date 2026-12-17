@@ -32,7 +32,10 @@ namespace DivineEclipse.Experience
         public string[] standings=Array.Empty<string>(),heroes=Array.Empty<string>();
         public long[] prizes=Array.Empty<long>(),payouts=Array.Empty<long>();
         public int place;
-        public long time,price,stake,payout,returned,share,prize,refund,forfeit,other;
+        public long time,price,stake,payout,returned,share,prize,refund,forfeit;
+        // Payout is already net of any forfeit. When presenting the deduction
+        // on its own line, restore the pre-forfeit credits in the subtotal.
+        public long OtherActivity=>payout-refund-returned-prize-share+forfeit;
         public bool complete,breakdown;
         public long Net=>payout-price-stake;
     }

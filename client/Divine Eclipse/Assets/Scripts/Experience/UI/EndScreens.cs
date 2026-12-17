@@ -111,7 +111,7 @@ namespace DivineEclipse.Experience
             Pair(column,"ending.gear",MoneyIf(r.breakdown,r.returned));
             Pair(column,"event.forfeitShare",MoneyIf(r.breakdown,r.share));
             if(r.forfeit>0)Pair(column,"event.forfeit",Delta(-r.forfeit),"warning small");
-            Pair(column,"ending.other",MoneyIf(r.breakdown,r.other-r.share));
+            Pair(column,r.OtherActivity<0?"ending.spent":"ending.other",MoneyIf(r.breakdown,r.OtherActivity));
             Box(column,"line");
             Pair(column,"ending.credit",Show(r.payout),"money small");
             Pair(column,"ending.debit",MoneyIf(r.breakdown,r.price+r.stake));
