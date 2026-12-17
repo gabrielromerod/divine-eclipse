@@ -1,9 +1,9 @@
 {
   "date": "2026-12-16",
   "engine": "6000.7.0f1",
-  "revision": "e56bde593049c4519d31fa23fa75d0226111de94",
-  "playerSHA256": "63c475f6792643d1f0cff434c4d9af3b5c18cc242b4f65d7a9ce2c1af449736f",
-  "logSHA256": "fcd681643cb095e25e650d264f86aad1520e77ace9fb334c953555f586a99d2b",
+  "revision": "4a7f9495099cab736debf57926e6693af4d0f294",
+  "playerSHA256": "068d4b4ee74b0e5b7d1bf7f9727fd83fefd0969774ebfaf6261587969e63d870",
+  "logSHA256": "aa862db67de909d13a78b6ac62e0da1f6d245c150c7b08a9068b06f01bedbd58",
   "exitCode": 0,
   "exceptionsOrErrors": 0,
   "device": "Apple M5 Pro",
@@ -14,14 +14,14 @@
   "existingAnonymousSignIn": true,
   "method": "Observed with keyboard and pointer in the local windowed arm64 player. No device frame timing inferred.",
   "observed": [
-    "All 16 portraits appeared. With 11 AI selected, Raijin showed crossed drumsticks and taiko. Return entered the arena.",
-    "Ran to the Andes, cast Resonant Drum and saw the cooldown read 6.3 s. On the terraces the HUD showed High ground with 80 XP. Skip and Escape paused the clock at 05:00.",
-    "Changed to Athena and three AI. Her card showed Spear of Wisdom with 7 m range, 55 damage and one attack per second. Walked to Olympus, activated Aegis Shield and gained 40 XP on discovery.",
-    "Leaving the path changed the HUD from Trail to Storm damage. It returned to Trail on the road. Saw a lightning bolt connect with Athena off the road and her HP stop at 1 during preparation.",
-    "Skipped to combat inside the storm and saw defeat at 05:00. Restart returned Athena to the sanctuary at 00:00 with 1,050 HP, 0 XP and no storm. Quit the test build normally."
+    "All 16 portraits appeared with 11 AI selected. Raijin entered the arena, cast Resonant Drum and showed a 6.6 s cooldown at the sampled frame.",
+    "Climbed through the terraces and saw Andes / High ground at 80 XP. Skip to combat and Escape paused Raijin at 05:00.",
+    "Changed to Athena and three AI. Spear of Wisdom showed 7 m range, 55 damage and one attack per second. Reached Olympus with 40 XP and activated Aegis Shield on the trail.",
+    "Off the road the HUD changed to Storm damage. It returned to Trail on the road. On re-entry a bolt visibly connected to Athena at 886 HP. The same strike was visible at 1 HP during preparation at 01:08.",
+    "Skipping to combat while exposed at 1 HP produced defeat at 05:00. Restart restored the sanctuary at 00:00 with 1,050 HP, 0 XP and no storm. Quit the test build normally."
   ],
   "localCopy": {
-    "path": "client/Divine Eclipse/Build/PresentationPolish/Divine Eclipse.app",
+    "path": "client/Divine Eclipse/Build/PresentationGrounded/Divine Eclipse.app",
     "matchingEntries": 217,
     "signatureCheck": "codesign --verify --deep --strict",
     "exitCode": 0,

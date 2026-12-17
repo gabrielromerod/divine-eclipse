@@ -4,11 +4,11 @@
   "scene": "Assets/Scenes/Arena_MVP.unity",
   "app": "Build/PracticeArena/Divine Eclipse.app",
   "result": "Succeeded",
-  "executableSHA256": "63c475f6792643d1f0cff434c4d9af3b5c18cc242b4f65d7a9ce2c1af449736f",
+  "executableSHA256": "068d4b4ee74b0e5b7d1bf7f9727fd83fefd0969774ebfaf6261587969e63d870",
   "errors": 0,
   "warnings": 2,
-  "bytes": 261146195,
-  "seconds": 706.334336,
+  "bytes": 261146707,
+  "seconds": 336.749189,
   "unchangedSceneList": true,
   "packedScenes": [
     "Assets/Scenes/Arena_MVP.unity"
@@ -22,6 +22,6 @@
     "No Unity Cloud credentials for native symbol upload."
   ],
   "binary": "Mach-O 64-bit executable arm64",
-  "revision": "e56bde593049c4519d31fa23fa75d0226111de94",
-  "logSHA256": "1ddb7038be31b8c10d5728dfb5308f8e9df87887b336a63aa9641c501b60791b"
+  "revision": "4a7f9495099cab736debf57926e6693af4d0f294",
+  "logSHA256": "910e77787082b2ab4e0285a8ed20e59663ab0e1edf1776dc0cac51da58a888f1"
 }

@@ -2,7 +2,11 @@
 
 ## Presentation polish · 2026-12-16
 
-[Approved brief](https://chatgpt.com/space/page_e993cd6605488191b1ff6da093141163) · Local branch `art/presentation-polish` from `e3036ee`. Keep the two pre-existing user settings outside all commits. The earlier records below describe historical runs.
+[Approved brief](https://chatgpt.com/space/page_e993cd6605488191b1ff6da093141163) · Local branch `art/presentation-polish` from `origin/main` at `e3036ee2`. The two pre-existing user settings stay outside all commits.
+
+**Current results** · [Checklist and limits](qa-report.md#presentation-checklist) · [Terraces](qa-report.md#andean-ridge) · [Roster](qa-report.md#champion-identities) · [Rig contacts](qa-report.md#contacts-and-shadows) · [Camera comparisons](qa-report.md#editor-rendering) · [Builds](qa-report.md#import-and-regression)
+
+The [manifest](asset-manifest.md) and [checklist](#checklist) track the current assets. The chronological log below includes earlier failures and measurements taken before the fixes.
 
 The plan was to record references and the 160 m baseline, rebuild the south, calibrate Horus and Raijin, update the roster, verify contact and collisions, add motion and weather, polish ambient life, profile three presets, then verify import and Mac play.
 
@@ -152,6 +156,8 @@ External operations for this pass include consulting public sources, checking th
 - Local [signatures](../../art/evidence/Presentation/Signatures.json) passed on both builds and the 217-file local copy. All three 11-camera runs exited 0. The isolated profiler’s Package Manager again reported EPIPE after writing the measurements. Run the populated camera tests in the same snapshot with the separate measurement script.
 - The three fixed passes sampled 528 frames. The five populated scenarios produced 1,800 frames. Average and peak draw calls and batch counts pass all [48 comparisons](../../art/evidence/Presentation/Performance.csv). Replay samples 30 and 78 with Unity’s Frame Debugger for an independent batch comparison before starting the windowed player.
 - All [50 Frame Debugger replays](../../art/evidence/Presentation/CameraEvents.csv) matched the continuous SRP counts. The primary batch counter is unavailable, so the battle comparison uses per-frame SRP flushes plus dynamic batches. Geometry cost rose in 15 views. Run the new arm64 player at 1,280 × 720 in a separate window for input, terrain and restart checks, then quit only that test session.
+- In the 1,280 × 720 player, Raijin with 11 AI crossed into the Andes and reached high ground with 80 XP. Combat skip and pause showed 05:00. With three AI, Athena used Aegis Shield, left the trail and took storm damage, returned to the trail, then drew a visible bolt on re-entry. Check the health floor, defeat and restart before quitting.
+- The [standalone test](../../art/evidence/Practice/MacPlayer.json) confirmed a bolt at 1 HP during preparation, defeat at 05:00 after the skip, and a fresh 1,050 HP at 00:00 on restart. The test player exited 0 with no logged exceptions or errors and 15 Unity thread finalization notices. All 217 local entries match the build. The app is in the ignored `client/Divine Eclipse/Build/PresentationGrounded/Divine Eclipse.app` directory.
 
 ## Arena practice · 2026-12-16
 

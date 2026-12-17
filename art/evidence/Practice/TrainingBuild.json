@@ -4,11 +4,11 @@
   "scene": "Assets/Scenes/SunTrial.unity",
   "app": "Build/PracticeTraining/Divine Eclipse.app",
   "result": "Succeeded",
-  "executableSHA256": "cfc35614ad3a6211f451644609b942acbca422d110c9bc0517c5693f269c3c7b",
+  "executableSHA256": "9974d73e7c9eaf71acbd7b8e2b67e9bfa08cf0196ced2983a3e85c2dbe33c3e6",
   "errors": 0,
   "warnings": 2,
-  "bytes": 86738859,
-  "seconds": 106.501362,
+  "bytes": 86739371,
+  "seconds": 67.019188,
   "unchangedSceneList": true,
   "packedScenes": [
     "Assets/Scenes/SunTrial.unity"
@@ -22,6 +22,6 @@
     "No Unity Cloud credentials for native symbol upload."
   ],
   "binary": "Mach-O 64-bit executable arm64",
-  "revision": "e56bde593049c4519d31fa23fa75d0226111de94",
-  "logSHA256": "c10a171fb4ef43632589937035462febc77c5cd3ea201a2f5954b9fdc4f1d90f"
+  "revision": "4a7f9495099cab736debf57926e6693af4d0f294",
+  "logSHA256": "87f50a579fadc1af08aecf8a58824f82ec3dc4cbb60c6725beba67f71c60d205"
 }

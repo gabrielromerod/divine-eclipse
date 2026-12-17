@@ -7,24 +7,24 @@
       "validOnDisk": true,
       "satisfiesDesignatedRequirement": true,
       "exitCode": 0,
-      "executableSHA256": "cfc35614ad3a6211f451644609b942acbca422d110c9bc0517c5693f269c3c7b",
-      "revision": "e56bde593049c4519d31fa23fa75d0226111de94"
+      "executableSHA256": "9974d73e7c9eaf71acbd7b8e2b67e9bfa08cf0196ced2983a3e85c2dbe33c3e6",
+      "revision": "4a7f9495099cab736debf57926e6693af4d0f294"
     },
     {
       "label": "ArenaBuild",
       "validOnDisk": true,
       "satisfiesDesignatedRequirement": true,
       "exitCode": 0,
-      "executableSHA256": "63c475f6792643d1f0cff434c4d9af3b5c18cc242b4f65d7a9ce2c1af449736f",
-      "revision": "e56bde593049c4519d31fa23fa75d0226111de94"
+      "executableSHA256": "068d4b4ee74b0e5b7d1bf7f9727fd83fefd0969774ebfaf6261587969e63d870",
+      "revision": "4a7f9495099cab736debf57926e6693af4d0f294"
     },
     {
       "label": "LocalCopy",
       "validOnDisk": true,
       "satisfiesDesignatedRequirement": true,
       "exitCode": 0,
-      "executableSHA256": "63c475f6792643d1f0cff434c4d9af3b5c18cc242b4f65d7a9ce2c1af449736f",
-      "revision": "e56bde593049c4519d31fa23fa75d0226111de94"
+      "executableSHA256": "068d4b4ee74b0e5b7d1bf7f9727fd83fefd0969774ebfaf6261587969e63d870",
+      "revision": "4a7f9495099cab736debf57926e6693af4d0f294"
     }
   ]
 }
