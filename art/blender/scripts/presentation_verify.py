@@ -184,8 +184,51 @@ def surface_fit():
     print(last["contacts"], "grounded contacts,", last["maxM"], "m maximum. Renderer bindings preserved.")
 
 
+def creature_travel():
+    # Test the same mesh at both speeds when it appears in two camp types.
+    cfg = read(DEST / "Tuning.json")["combat"]
+    jobs = {(pack[key], kind) for pack in cfg["wildlife"]
+            for key, kind in (("first","Minor"),("second","Minor"),("buff","Buff"),("boss","Boss"))}
+    assert len(jobs) == 13
+    sites = {"court": (8,-11), "stairs": (9,-32.58), "incline": (6.15,-32.45)}
+    def check(source, odd=False):
+        cases = rows(source)
+        wanted = set(product(jobs, sites, (-1,1), range(int(odd), 85, 2)))
+        for case in cases:
+            role, direction, frame = case["camp"], int(case["direction"]), float(case["frame"])
+            wanted.remove(((case["actor"],role),case["surface"],direction,frame*2))
+            velocity = cfg[role.lower()]["speed"]
+            assert abs(float(case["speed"]) - velocity) < .0001
+            x,z = sites[case["surface"]]
+            assert abs(float(case["x"]) - x) < .0001
+            assert abs(float(case["z"]) - z - direction*velocity*(frame-21)/30) < .0001
+            assert float(case["lowestGapMm"]) <= float(case["lowestPadMm"])
+        assert not wanted
+        return cases
+
+    raw, tilted = (check("Before/" + stem) for stem in ("Travel", "TiltCorrection"))
+    revised, between = check("Travel"), check("HalfSteps", True)
+    def failures(items):
+        return [r for r in items if float(r["lowestGapMm"]) < -.5 or float(r["lowestPadMm"]) > .5]
+    assert len(failures(raw)) == 398
+    assert len(failures(tilted)) == 3 and {r["actor"] for r in failures(tilted)} == {"Scarab"}
+    assert not failures(revised + between)
+    summary = []
+    for actor, role in sorted(jobs):
+        def select(group):
+            return [r for r in group if (r["actor"],r["camp"]) == (actor,role)]
+        body = select(revised + between)
+        summary.append(dict(actor=actor, camp=role, speed=float(body[0]["speed"]), samples=len(body),
+                            baselineIssues=len(failures(select(raw))), correctedIssues=len(failures(body)),
+                            minVertexMm=min(float(r["lowestGapMm"]) for r in body),
+                            maxSupportMm=max_abs(body, "lowestPadMm")))
+    write_json(PROOF/"CreatureTravel.json", summary)
+    print(len(revised)+len(between), "moving creature poses,", len(jobs), "rig and role pairs.")
+
+
 def motion():
     terraces_and_keys()
+    creature_travel()
     creatures = {g["id"] for g in table("Guardians")}
     actors = set(ROSTER).union(creatures)
     assert len(creatures) == 9 and len(actors) == 25
