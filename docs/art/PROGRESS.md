@@ -22,6 +22,11 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - A real SIGKILL in preparation with one player already offline restored two WebSocket clients and six identical ledger events in art/evidence/online/process-restart.json. Start the real-time combat variant, with a private database and no remote services.
 - Four focused expiry and recovery tests passed, including a disconnected player across a 600-second outage and cancellation at 601 seconds. Unity recompile e25b093243b44388bf7a07e7d777b35a passed with zero errors. docs/20-database.md records versions 1 and 2.
 - 177 tests passed. Preparation and combat SIGKILL probes restored both test clients with one initially offline. See art/evidence/online/{process-restart,combat-restart}.json. Start an isolated simulated API at 127.0.0.1:5199 with random untracked operator credentials and schema v2.
+- Reviewed and integrated Humanoid calibration and hand fixes. All 2,944 palm samples across 32 clips passed in Unity. Measurements in art/evidence/online/visuals/hands/after/measured.csv. Android remains unverified. Local simulated host 5199 has an intact schema v2 and matching ticket and class timings.
+- Integrated both regenerated films. See docs/art/online-visuals.md, 37 lessons completed, 53 matched captions and 2,944 hand measurements. Android captures still pending.
+- Separated signed Devnet identities from simulated aliases, rooms and collection. Bot stakes now respect the final human cap and a reserve check. Schema 3 and API regression under test.
+- 177 pre-existing tests passed with mode separation. Added interleaved-room and signed challenge checks plus tests of bot stake probabilities and reserves. Restart now also clears stale movement input.
+- 180 tests passed, Unity recompile 80475d7ea0d542668ba6fa9d36107139 passed, API running on schema 3 with integrity ok. See art/evidence/online/modes.txt. Device still missing.
 
 ## Unity player journey · 2026-12-16
 

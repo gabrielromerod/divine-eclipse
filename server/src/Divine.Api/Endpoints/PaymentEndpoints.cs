@@ -20,7 +20,7 @@ namespace Divine.Api.Endpoints
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, wallet) =>
                 {
                     if (entry.Match.State != MatchState.Funding) throw new InvalidOperationException("WRONG_STATE");
-                    if (gate.Pays(wallet) && gate.Chain!.Treasury.Length == 0) throw new InvalidOperationException("TREASURY_NOT_SET");
+                    if (entry.Mode == "solana" && gate.Chain!.Treasury.Length == 0) throw new InvalidOperationException("TREASURY_NOT_SET");
                     long stake = entry.Match.StakeOf(wallet);
                     long amount = Usdc.Ticket + stake;
                     return Results.Ok(new
@@ -30,7 +30,7 @@ namespace Divine.Api.Endpoints
                         stake,
                         reference = SimulatedPayment.Reference(entry.Id, wallet, amount),
                         deadline = entry.Match.PhaseEndsAt,
-                        chain = gate.Pays(wallet)
+                        chain = entry.Mode == "solana"
                             ? new { treasury = gate.Chain!.Treasury, mint = gate.Chain.Mint, cluster = gate.Chain.Cluster } : null,
                     });
                 }));
@@ -40,7 +40,7 @@ namespace Divine.Api.Endpoints
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, wallet) =>
                 {
                     long amount = Usdc.Ticket + entry.Match.StakeOf(wallet);
-                    if (gate.Pays(wallet)) ConfirmOnChain(gate.Chain!, log, entry.Id, wallet, amount, body.Signature);
+                    if (entry.Mode == "solana") ConfirmOnChain(gate.Chain!, log, entry.Id, wallet, amount, body.Signature);
                     else SimulatedPayment.Verify(SimulatedPayment.Reference(entry.Id, wallet, amount), body.Signature);
 
                     CollectStatus status = entry.Match.Pay(wallet);
@@ -48,6 +48,7 @@ namespace Divine.Api.Endpoints
                     // A wallet that was never funded is the same refusal: nothing was collected.
                     if (status == CollectStatus.InsufficientFunds || status == CollectStatus.UnknownWallet)
                         throw new InvalidOperationException("BALANCE_SHORT");
+                    director.Seats?.OnHumanPayments(entry);
                     return Results.Ok(new { payment = status.ToString(), state = entry.Match.State.ToString() });
                 }));
         }

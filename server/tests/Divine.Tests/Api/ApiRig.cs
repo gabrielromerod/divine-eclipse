@@ -19,6 +19,9 @@ namespace Divine.Tests.Api
             _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
             {
                 builder.UseSetting("Clock", "manual");
+                builder.UseSetting("ZeroBotStakes", "true");
+                builder.UseSetting("Ledger", "local");
+                builder.UseSetting("PayoutKeyFile", "");
                 builder.UseSetting("OperatorFixtures", "true"); // existing tests move a lobby without four sockets
                 builder.UseSetting("Database", "Data Source=:memory:");
                 builder.UseSetting("OperatorKey", OperatorKey);

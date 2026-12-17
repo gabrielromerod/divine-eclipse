@@ -29,6 +29,8 @@ namespace Divine.Api.Recovery
 
         public void Attach(MatchEntry e)
         {
+            store.Bind(e);
+            foreach (var bot in e.StakeReasons.Keys) store.SaveBot(e, bot);
             if (e.Match.Result != null) { _closed.Add(e.Id); return; }
             e.Journal = (wallet, kind, args) =>
                 store.Append(e.Id, hub.Of(e.Id)?.Steps ?? 0, e.Match.Now, wallet, kind, args);

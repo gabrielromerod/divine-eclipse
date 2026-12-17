@@ -40,7 +40,7 @@ namespace Divine.Api.Realtime
                     _director.Run(() =>
                     {
                         var e = _director.Get(_matchId);
-                        if (e.Match.Live && e.Connections.Detach(w, _lease, e.Match.Now))
+                        if (e.Connections.Detach(w, _lease, e.Match.Now, e.Match.Live) && e.Match.Live)
                         {
                             _hub.Of(_matchId)?.Steer(w, default);
                             e.Record(w, "Stop", "");

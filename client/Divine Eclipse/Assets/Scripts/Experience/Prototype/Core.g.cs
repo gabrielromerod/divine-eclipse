@@ -62,7 +62,7 @@ using System.Linq;
 
     /// <summary>
     /// The four tiers every armor slot offers. The value of the chosen tier is what the player puts at risk on that
-    /// slot, so three slots at the top tier equal the 15 USDC cap. Proposed rule, pending team consensus.
+    /// slot, so three slots at the top tier equal the 15 USDC cap. Approved per-slot pricing.
     /// </summary>
     public static class ArmorTiers
     {
@@ -1583,11 +1583,11 @@ using System.Linq;
 
         public bool Owns(string wallet, long lease) => _leases.TryGetValue(wallet, out var latest) && latest == lease;
 
-        public bool Detach(string wallet, long lease, long now)
+        public bool Detach(string wallet, long lease, long now, bool startGrace = true)
         {
             if (!Owns(wallet, lease)) return false;
             _leases.Remove(wallet);
-            _deadlines[wallet] = now + Grace;
+            if (startGrace) _deadlines[wallet] = now + Grace;
             return true;
         }
 
@@ -1633,6 +1633,49 @@ using System.Collections.Generic;
             var names = new List<string>();
             for (int i = 1; i <= count; i++) names.Add($"{Prefix}{matchId}-{i}");
             return names;
+        }
+    }
+}
+#endregion
+
+#region src/Divine.Core/Matchmaking/BotStake.cs
+#nullable enable
+namespace Divine.Core
+{
+using System;
+using System.Collections.Generic;
+using System.Linq;
+    /// <summary>Choose a tier using a reproducible draw. A reserve check may only lower the stake.</summary>
+    public static class BotStake
+    {
+        public static (long amount, string reason) Choose(IReadOnlyList<long> prices, string difficulty, long humanMax,
+            bool automated, int roll, long wallet, long reserve, long nextMatch)
+        {
+            if (automated) return (0, "test-zero");
+            if (humanMax == 0) return (0, "humans-zero");
+            var allowed = prices.Where(p => p >= 0 && p <= humanMax && p <= Usdc.MaxEntryStake)
+                .Append(0L).Distinct().OrderBy(v => v).ToArray();
+            if (allowed.Length == 1) return (0, "human-cap");
+            int n = allowed.Length;
+            var weights = Enumerable.Range(0, n).Select(i =>
+                difficulty == "easy" ? (n - i) * (n - i) : difficulty == "hard" ? (i + 1) * (i + 1) : 1).ToArray();
+            int draw = (roll & int.MaxValue) % weights.Sum();
+            int k = 0;
+            while (draw >= weights[k]) draw -= weights[k++];
+            long picked = allowed[k];
+            if (picked > 0 && wallet < picked + 2 * Usdc.Ticket) return (0, "wallet-reserve");
+            if (picked > 0 && reserve < nextMatch + picked) return (0, "treasury-reserve");
+            return (picked, "weighted-" + difficulty);
+        }
+
+        // All choices are made of three actual per-slot prices.
+        public static long[] Pieces(long amount)
+        {
+            var tiers = ArmorTiers.Values;
+            foreach (var body in tiers.Reverse())
+                foreach (var head in tiers)
+                    if (tiers.Contains(amount - body - head)) return new[] { head, body, amount - body - head };
+            throw new InvalidOperationException("BAD_BOT_STAKE");
         }
     }
 }
@@ -1740,6 +1783,95 @@ using System.Linq;
 }
 #endregion
 
+#region src/Divine.Core/Matchmaking/MatchDirector.Queue.cs
+#nullable enable
+namespace Divine.Core
+{
+using System;
+using System.Collections.Generic;
+using System.Linq;
+    public sealed partial class MatchDirector
+    {
+        public IBotSeats? Seats { get; set; }
+
+        public MatchEntry? Enqueue(string wallet, long stake, bool withBots = false,
+            string mode = "simulated", string difficulty = "normal")
+        {
+            Guard.Require(mode == "simulated" || mode == "solana", "BAD_MODE");
+            Guard.Require(difficulty == "easy" || difficulty == "normal" || difficulty == "hard", "BAD_DIFFICULTY");
+            if (stake < 0 || stake > Usdc.MaxEntryStake) throw new ArgumentOutOfRangeException(nameof(stake));
+            if (IsQueued(wallet) || OpenMatchOf(wallet) != null) throw new InvalidOperationException("ALREADY_IN_MATCH");
+            if (withBots)
+                return Create(new List<KeyValuePair<string, long>> { new KeyValuePair<string, long>(wallet, stake) }, mode, difficulty);
+            string key = mode;
+            if (!_queues.TryGetValue(key, out var queue)) _queues[key] = queue = new MatchQueue(RoomSize);
+            string level = queue.Difficulty;
+            var room = queue.Add(wallet, stake, _clock.NowSeconds, difficulty);
+            return room == null ? null : Create(room, mode, level);
+        }
+
+        public void LeaveQueue(string wallet)
+        {
+            var queue = _queues.Values.FirstOrDefault(q => q.Contains(wallet));
+            if (queue == null) throw new InvalidOperationException("NOT_QUEUED");
+            queue.Remove(wallet);
+        }
+
+        private MatchEntry Create(List<KeyValuePair<string, long>> room, string mode, string difficulty)
+        {
+            string id = "m" + (_counter + 1);
+            int missing = RoomSize - room.Count;
+            var bots = mode == "simulated" ? BotRoster.Names(id, missing) : ChainSeats(missing);
+            if (bots.Count > 0 && mode == "simulated" && _faucet == null) throw new InvalidOperationException("BOTS_UNAVAILABLE");
+            foreach (string bot in bots) room.Add(new KeyValuePair<string, long>(bot, 0));
+            Guard.Require(room.Select(p => p.Key).Distinct().Count() == RoomSize, "BAD_ROSTER");
+            ILedgerPort ledger = _ledgerFor(id);
+            var match = new Match(id, RoomSize, _store == null ? _clock : new MatchTime(_clock.NowSeconds), _custody, ledger);
+            foreach (var player in room) match.Join(player.Key, player.Value);
+            var draws = ChampionDraw.For(room.Select(p => p.Key).ToList(), ++_counter * 7919);
+            var entry = new MatchEntry(id, match, ledger, draws, mode, bots, difficulty);
+            _matches[id] = entry;
+            _store?.Attach(entry);
+            foreach (var player in room) _openMatchOf[player.Key] = id;
+            if (Seats == null && mode == "simulated")
+            {
+                foreach (var bot in bots)
+                {
+                    _faucet!.Grant(bot, Usdc.Ticket, "offline bot ticket");
+                    match.Pay(bot);
+                }
+            }
+            return entry;
+        }
+
+        private List<string> ChainSeats(int count)
+        {
+            if (count == 0) return new List<string>();
+            var wallets = Seats?.Available(RoomSize) ?? new List<string>();
+            var free = wallets.Where(w => OpenMatchOf(w) == null && !IsQueued(w)).Take(count).ToList();
+            Guard.Require(free.Count == count, "BOTS_UNAVAILABLE");
+            return free;
+        }
+
+        private void FillStaleRoom()
+        {
+            if (_botFillSeconds <= 0 || _faucet == null) return;
+            foreach (var pair in _queues)
+            {
+                string level = pair.Value.Difficulty;
+                if (pair.Key == "solana" && pair.Value.Count > 0)
+                {
+                    try { ChainSeats(RoomSize - pair.Value.Count); }
+                    catch (InvalidOperationException e) when (e.Message == "BOTS_UNAVAILABLE") { continue; }
+                }
+                var room = pair.Value.TakeIfWaitedLongerThan(_botFillSeconds, _clock.NowSeconds);
+                if (room != null) Create(room, pair.Key, level);
+            }
+        }
+    }
+}
+#endregion
+
 #region src/Divine.Core/Matchmaking/MatchDirector.Storage.cs
 #nullable enable
 namespace Divine.Core
@@ -1798,7 +1930,7 @@ using System.Linq;
         private readonly IFaucet? _faucet;
         private readonly IMatchHistory? _history;
         private readonly long _botFillSeconds;
-        private readonly MatchQueue _queue = new MatchQueue(RoomSize);
+        private readonly Dictionary<string, MatchQueue> _queues = new Dictionary<string, MatchQueue>();
         private readonly Dictionary<string, MatchEntry> _matches = new Dictionary<string, MatchEntry>();
         private readonly Dictionary<string, string> _openMatchOf = new Dictionary<string, string>();
         private readonly HashSet<string> _recorded = new HashSet<string>();
@@ -1826,48 +1958,13 @@ using System.Linq;
 
         public IReadOnlyCollection<MatchEntry> Matches => _matches.Values.ToList();
 
-        public bool IsQueued(string wallet) => _queue.Contains(wallet);
+        public bool IsQueued(string wallet) => _queues.Values.Any(q => q.Contains(wallet));
 
         public string? OpenMatchOf(string wallet) =>
             _openMatchOf.TryGetValue(wallet, out string? id) && IsLive(_matches[id]) ? id : null;
 
         public MatchEntry Get(string id) =>
             _matches.TryGetValue(id, out MatchEntry? entry) ? entry : throw new InvalidOperationException("NOT_FOUND");
-
-        /// <summary>Join the queue. When four are waiting, a match opens and goes to funding.</summary>
-        public MatchEntry? Enqueue(string wallet, long stake, bool withBots = false)
-        {
-            if (stake < 0 || stake > Usdc.MaxEntryStake) throw new ArgumentOutOfRangeException(nameof(stake));
-            if (IsQueued(wallet) || OpenMatchOf(wallet) != null) throw new InvalidOperationException("ALREADY_IN_MATCH");
-
-            if (withBots) return Create(new List<KeyValuePair<string, long>> { new KeyValuePair<string, long>(wallet, stake) });
-            var room = _queue.Add(wallet, stake, _clock.NowSeconds);
-            return room == null ? null : Create(room);
-        }
-
-        public void LeaveQueue(string wallet)
-        {
-            if (!IsQueued(wallet)) throw new InvalidOperationException("NOT_QUEUED");
-            _queue.Remove(wallet);
-        }
-
-        private MatchEntry Create(List<KeyValuePair<string, long>> room)
-        {
-            string id = "m" + (++_counter);
-            var bots = BotRoster.Names(id, RoomSize - room.Count);
-            foreach (string bot in bots) room.Add(new KeyValuePair<string, long>(bot, room[0].Value));
-            ILedgerPort ledger = _ledgerFor(id);
-            var match = new Match(id, RoomSize, _store == null ? _clock : new MatchTime(_clock.NowSeconds), _custody, ledger);
-            foreach (var player in room) match.Join(player.Key, player.Value);
-
-            var draws = ChampionDraw.For(room.Select(p => p.Key).ToList(), _counter * 7919);
-            var entry = new MatchEntry(id, match, ledger, draws);
-            _matches[id] = entry;
-            _store?.Attach(entry);
-            foreach (var player in room) _openMatchOf[player.Key] = id;
-            PayForBots(match, bots, room[0].Value);
-            return entry;
-        }
 
         /// <summary>Advance every match on the clock and settle the ones that have a clear winner.</summary>
         public void Tick()
@@ -1879,25 +1976,6 @@ using System.Linq;
                 else entry.Match.Tick();
                 if (entry.Match.CanFinish) Complete(entry);
             }
-        }
-
-        private void PayForBots(Match match, List<string> bots, long stake)
-        {
-            if (bots.Count == 0) return;
-            if (_faucet == null) throw new InvalidOperationException("BOTS_UNAVAILABLE");
-            foreach (string bot in bots)
-            {
-                _faucet.Grant(bot, Usdc.Ticket + stake, "bot ticket");
-                match.Pay(bot);
-            }
-        }
-
-        /// <summary>Players who waited too long start anyway, with bots in the empty seats.</summary>
-        private void FillStaleRoom()
-        {
-            if (_botFillSeconds <= 0 || _faucet == null) return;
-            var room = _queue.TakeIfWaitedLongerThan(_botFillSeconds, _clock.NowSeconds);
-            if (room != null) Create(room);
         }
 
         /// <summary>Settle a finished match and record the win. Safe to repeat.</summary>
@@ -1927,6 +2005,8 @@ using System.Collections.Generic;
     {
         public string Id { get; }
         public string Mode { get; }
+        public string Difficulty { get; }
+        public Dictionary<string, string> StakeReasons { get; } = new Dictionary<string, string>();
         public IReadOnlyList<string> Bots { get; }
         public SeatConnections Connections { get; } = new SeatConnections();
         public System.Action<string,string,string>? Journal { get; set; }
@@ -1937,9 +2017,10 @@ using System.Collections.Generic;
         public IReadOnlyDictionary<string, Draw> Draws => Picks.Current;
 
         public MatchEntry(string id, Match match, ILedgerPort ledger, IReadOnlyDictionary<string, Draw> draws,
-            string mode = "simulated", IReadOnlyList<string>? bots = null)
+            string mode = "simulated", IReadOnlyList<string>? bots = null, string difficulty = "normal")
         {
             Mode = mode;
+            Difficulty = difficulty;
             Bots = bots ?? System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(match.Roster, BotRoster.IsBot));
             Id = id;
             Match = match;
@@ -1981,16 +2062,19 @@ using System.Linq;
             public string Wallet = "";
             public long Stake;
             public long Since;
+            public string Difficulty = "normal";
         }
 
         public MatchQueue(int roomSize) { _roomSize = roomSize; }
 
+        public string Difficulty => _waiting.Count == 0 ? "normal" : _waiting[0].Difficulty;
+        public int Count => _waiting.Count;
         public bool Contains(string wallet) => _waiting.Any(w => w.Wallet == wallet);
 
         /// <summary>Adds a player. Returns a full room when enough are waiting, otherwise null.</summary>
-        public List<KeyValuePair<string, long>>? Add(string wallet, long stake, long now)
+        public List<KeyValuePair<string, long>>? Add(string wallet, long stake, long now, string difficulty = "normal")
         {
-            _waiting.Add(new Waiter { Wallet = wallet, Stake = stake, Since = now });
+            _waiting.Add(new Waiter { Wallet = wallet, Stake = stake, Since = now, Difficulty = difficulty });
             if (_waiting.Count < _roomSize) return null;
             return Take(_roomSize);
         }
@@ -2758,6 +2842,19 @@ using System.Collections.Generic;
                 _economy.Record("relic:release", "release_relic", new[]
                     { new LedgerEntry(Accounts.Relic, Accounts.Contracts, left) });
         }
+    }
+}
+#endregion
+
+#region src/Divine.Core/Ports/IBotSeats.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Collections.Generic;
+    public interface IBotSeats
+    {
+        List<string> Available(int count);
+        void OnHumanPayments(MatchEntry room);
     }
 }
 #endregion

@@ -54,15 +54,14 @@ namespace Divine.Api.Realtime
         private async Task Resume(JsonElement message)
         {
             if (_wallet != null) throw new InvalidOperationException("ALREADY_CONNECTED");
-            string? wallet = _auth.Resolve(message.GetProperty("token").GetString() ?? "");
-            if (wallet == null) throw new InvalidOperationException("UNAUTHORIZED");
+            var user = _auth.Identity(message.GetProperty("token").GetString() ?? "") ?? throw new InvalidOperationException("UNAUTHORIZED");
+            string wallet = user.Wallet;
             int lastSeq = message.TryGetProperty("lastSeq", out JsonElement s) ? s.GetInt32() : 0;
 
             var replies = _director.Run(() =>
             {
                 MatchEntry entry = _director.Get(_matchId);
-                if (!entry.Match.Roster.Contains(wallet)) throw new InvalidOperationException("FORBIDDEN");
-                if (entry.Bots.Contains(wallet)) throw new InvalidOperationException("FORBIDDEN");
+                if (entry.Mode != user.Mode || entry.Bots.Contains(wallet) || !entry.Match.Roster.Contains(wallet)) throw new InvalidOperationException("FORBIDDEN");
                 if (entry.Match.HasAbandoned(wallet)) throw new InvalidOperationException("RESUME_EXPIRED");
                 _lease = entry.Connections.Attach(wallet, entry.Match.Now);
                 var feed = new ServerFeed(wallet, Math.Clamp(lastSeq, 0, entry.Ledger.Events.Count));

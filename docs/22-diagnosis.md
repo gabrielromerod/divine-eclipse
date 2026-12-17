@@ -33,6 +33,10 @@ The [toolchain inventory](references/sdk-versions.md) covers installed versions 
 
 The [combat restart](../art/evidence/online/combat-restart.json) reached Combat at normal speed. Both players returned after a forced process kill. Ten prior events matched, including four tickets. The first resumed frame had the same position for the observed seat. No payout was triggered by the restart. This is a recovery probe, separate from the completed-match suite.
 
+## Mode checks
+
+[180 server tests](../art/evidence/online/modes.txt) passed. [ModeTests](../server/tests/Divine.Tests/Api/ModeTests.cs) interleaves simulated aliases with signed Ed25519 challenges on one server, rejects wallet impersonation and cross-room access, and checks all three stake tiers, eligibility and weights. This test exercises no external payment. [Payment API tests](../server/tests/Divine.Tests/Api/ApiChainPaymentTests.cs) sign fresh challenges and use a substitute receipt reader. Without fresh reserve checks no Solana bot can be admitted. The service on loopback advertises simulated mode only.
+
 ## Devnet operations
 
 Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.

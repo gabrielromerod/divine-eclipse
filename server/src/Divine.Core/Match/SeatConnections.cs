@@ -21,11 +21,11 @@ namespace Divine.Core
 
         public bool Owns(string wallet, long lease) => _leases.TryGetValue(wallet, out var latest) && latest == lease;
 
-        public bool Detach(string wallet, long lease, long now)
+        public bool Detach(string wallet, long lease, long now, bool startGrace = true)
         {
             if (!Owns(wallet, lease)) return false;
             _leases.Remove(wallet);
-            _deadlines[wallet] = now + Grace;
+            if (startGrace) _deadlines[wallet] = now + Grace;
             return true;
         }
 

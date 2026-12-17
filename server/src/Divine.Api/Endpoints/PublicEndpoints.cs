@@ -5,17 +5,27 @@ namespace Divine.Api.Endpoints
     /// <summary>Rules and rankings anyone may read.</summary>
     public static class PublicEndpoints
     {
-        public const string RulesVersion = "2026-12-16";
+        public const string RulesVersion = "2026-12-17-online";
 
         public static void MapPublic(this IEndpointRouteBuilder app)
         {
             app.MapGet("/config", (Divine.Api.Composition.ChainGate gate) => Results.Ok(new
             {
                 // "solana" means players sign in and pay with a real Devnet wallet; "simulated" is the test bank.
-                walletMode = gate.Chain == null ? "simulated" : "solana",
+                walletMode = "simulated",
+                modes = gate.Chain == null ? new[] { "simulated" } : new[] { "simulated", "solana" },
+                treasury = gate.Chain?.Treasury, mint = gate.Chain?.Mint,
                 cluster = gate.Chain?.Cluster,
                 rulesVersion = RulesVersion,
                 ticket = Usdc.Ticket,
+                altarSeconds = ContractRules.AltarSeconds,
+                altarTick = ContractRules.AltarTick,
+                tickCap = ContractRules.AltarMaxTicks,
+                negotiationSeconds = ContractRules.SplitSeconds,
+                reconnectSeconds = SeatConnections.Grace,
+                maxLagMs = 200,
+                difficulties = new[] { "easy", "normal", "hard" },
+                armorTiers = ArmorTiers.Values,
                 maxEntryStake = Usdc.MaxEntryStake,
                 maxArmor = Usdc.MaxArmor,
                 curve = new { baseDurability = ArmorCurve.BaseDurability, maxGain = ArmorCurve.MaxGain, midpoint = ArmorCurve.Midpoint },

@@ -1,36 +1,42 @@
-using System;
+using System.Security.Cryptography;
+using System.Text;
 using Divine.Core;
 
 namespace Divine.Persistence
 {
-    /// <summary>Login challenges and sessions, kept across restarts.</summary>
-    public sealed class SqliteSessionStore : ISessionStore
+    public sealed class SqliteSessionStore(SqliteDatabase db) : ISessionStore
     {
-        private readonly SqliteDatabase _db;
-
-        public SqliteSessionStore(SqliteDatabase db) { _db = db; }
-
-        public void SaveChallenge(string challenge, string wallet, long expiresAt) =>
-            _db.Execute("INSERT INTO challenges (text, wallet, expires) VALUES ($t, $w, $e)",
-                ("$t", challenge), ("$w", wallet), ("$e", expiresAt));
+        public void SaveChallenge(string challenge, string wallet, long expiresAt, string mode) =>
+            db.Execute("INSERT INTO challenges(text,wallet,expires,mode) VALUES($t,$w,$e,$m)",
+                ("$t", challenge), ("$w", wallet), ("$e", expiresAt), ("$m", mode));
 
         public StoredChallenge? TakeChallenge(string challenge) =>
-            _db.InTransaction(() =>
+            db.InTransaction(() =>
             {
-                var rows = _db.Query("SELECT wallet, expires FROM challenges WHERE text = $t", ("$t", challenge));
+                var rows = db.Query("SELECT wallet,expires,mode FROM challenges WHERE text=$t", ("$t", challenge));
                 if (rows.Count == 0) return null;
-                _db.Execute("DELETE FROM challenges WHERE text = $t", ("$t", challenge));
-                return new StoredChallenge((string)rows[0][0]!, Convert.ToInt64(rows[0][1]));
+                db.Execute("DELETE FROM challenges WHERE text=$t", ("$t", challenge));
+                return new StoredChallenge((string)rows[0][0]!, (long)rows[0][1]!, (string)rows[0][2]!);
             });
 
-        public void SaveSession(string token, string wallet, long expiresAt) =>
-            _db.Execute("INSERT INTO sessions (token, wallet, expires) VALUES ($t, $w, $e)",
-                ("$t", token), ("$w", wallet), ("$e", expiresAt));
+        private static string Digest(string token) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
+
+        public void SaveSession(string token, string wallet, long expiresAt, string mode) => db.InTransaction(() =>
+        {
+            db.Execute("INSERT OR IGNORE INTO identity_modes(wallet,mode) VALUES($w,$m)", ("$w", wallet), ("$m", mode));
+            if (IsSolana(wallet) != (mode == "solana")) throw new InvalidOperationException("MODE_MISMATCH");
+            return db.Execute("INSERT INTO sessions(token,wallet,expires,mode) VALUES($t,$w,$e,$m)",
+                ("$t", Digest(token)), ("$w", wallet), ("$e", expiresAt), ("$m", mode));
+        });
+
+        public bool IsSolana(string wallet) =>
+            db.Scalar("SELECT mode FROM identity_modes WHERE wallet=$w", ("$w", wallet)) as string == "solana";
 
         public StoredSession? FindSession(string token)
         {
-            var rows = _db.Query("SELECT wallet, expires FROM sessions WHERE token = $t", ("$t", token));
-            return rows.Count == 0 ? null : new StoredSession((string)rows[0][0]!, Convert.ToInt64(rows[0][1]));
+            if (string.IsNullOrEmpty(token) || token.Length > 128) return null;
+            var rows = db.Query("SELECT wallet,expires,mode FROM sessions WHERE token=$t", ("$t", Digest(token)));
+            return rows.Count == 0 ? null : new StoredSession((string)rows[0][0]!, (long)rows[0][1]!, (string)rows[0][2]!);
         }
     }
 }

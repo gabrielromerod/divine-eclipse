@@ -10,7 +10,5 @@ namespace Divine.Api.Composition
 
         /// <summary>Sends winnings and refunds. Null when no custody key is configured: they are then only queued.</summary>
         public IChainPayouts? Payouts { get; }
-
-        public bool Pays(string wallet) => Chain != null && Divine.Solana.SolanaSignatureVerifier.IsAddress(wallet);
     }
 }

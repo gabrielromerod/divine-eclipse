@@ -15,6 +15,27 @@ namespace Divine.Persistence
                 yield return (JsonSerializer.Deserialize<RoomSnapshot>((string)row[0]!)!, (long)row[1]!);
         }
 
+        public void Bind(MatchEntry e)
+        {
+            db.Execute("INSERT OR IGNORE INTO room_modes(id,mode,difficulty) VALUES($id,$m,$d)",
+                ("$id", e.Id), ("$m", e.Mode), ("$d", e.Difficulty));
+            if (Mode(e.Id) != e.Mode || Difficulty(e.Id) != e.Difficulty) throw new InvalidOperationException("MODE_MISMATCH");
+        }
+
+        public void SaveBot(MatchEntry e, string bot) =>
+            db.Execute(@"INSERT INTO bot_seats VALUES($id,$w,$d,$a,$r) ON CONFLICT(match_id,wallet)
+                DO UPDATE SET stake=excluded.stake, reason=excluded.reason WHERE bot_seats.reason!=excluded.reason",
+                ("$id", e.Id), ("$w", bot), ("$d", e.Difficulty), ("$a", e.Match.StakeOf(bot)), ("$r", e.StakeReasons[bot]));
+
+        public string Mode(string id) =>
+            db.Scalar("SELECT mode FROM room_modes WHERE id=$i", ("$i", id)) as string ?? throw new InvalidOperationException("UNKNOWN_MODE");
+        public string Difficulty(string id) =>
+            db.Scalar("SELECT difficulty FROM room_modes WHERE id=$i", ("$i", id)) as string ?? "normal";
+
+        public Dictionary<string,string> Stakes(string id) =>
+            db.Query("SELECT wallet,reason FROM bot_seats WHERE match_id=$i", ("$i", id))
+                .ToDictionary(r => (string)r[0]!, r => (string)r[1]!);
+
         public void Save(RoomSnapshot state, long actual, string? recovery = null)
         {
             db.Execute(@"INSERT INTO room_snapshots(id,state,mode,snapshot,saved_at,recovery) VALUES($i,$s,$m,$j,$t,$r)

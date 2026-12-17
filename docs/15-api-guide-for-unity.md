@@ -13,7 +13,7 @@ Open [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) and press **Pla
 
 ## 2. Sign in
 
-Every call after sign-in sends `Authorization: Bearer <token>`. Wallet names are lower-case, 3 letters or more.
+Every call after sign-in sends `Authorization: Bearer <token>`. Send `mode` on challenge, verification and queue requests. `/config.modes` lists the choices. A session cannot switch modes. Simulated aliases use letters, digits, periods, underscores or hyphens and cannot be a Solana address or start with `bot-`.
 
 ```text
 POST /auth/challenge   {"wallet":"renzo"}                       -> {"challenge":"..."}
@@ -25,15 +25,15 @@ The `dev:` signature is the stand-in for a real wallet signature. For a server i
 
 ### Signing in with a real Solana wallet
 
-Start the server with the setting `Wallet=solana` (in `server/.env` or as an environment variable). The server then refuses the `dev:` signature and checks real ones:
+Start the server with the setting `Wallet=solana` (in `server/.env` or as an environment variable). This adds a second queue to the same endpoint. For `mode: "solana"` the server accepts only signed Devnet challenges.
 
 - `wallet` is the wallet's public key in base58 (32 bytes, 43 or 44 characters).
 - `challenge` is the exact text the server returned. Sign its UTF-8 bytes with the wallet's message signing (`signMessage` in the Solana Unity SDK), with no prefix and no added characters.
 - `signature` is the 64-byte ed25519 result in base58.
 
-When `Wallet=solana` the payment intent also returns `chain` with the treasury, the mint and the cluster. Send a USDC transfer of `amount` from the player's wallet to that treasury, wait for Devnet to confirm it, then call `payment-confirm` with the transaction signature (base58) instead of `sim:...`. The server answers `PAYMENT_NOT_FOUND` (404) while the node does not show it yet, so retry after a couple of seconds, and `PAYMENT_MISMATCH` (409) when the amount, payer or signature is wrong or already used. `/me` then shows the wallet's on-chain USDC balance and `/me/faucet` answers `USE_DEVNET_FAUCET`.
+In a Solana room the payment intent also returns `chain` with the treasury, the mint and the cluster. Send a USDC transfer of `amount` from the player's wallet to that treasury, wait for Devnet to confirm it, then call `payment-confirm` with the transaction signature (base58) instead of `sim:...`. The server answers `PAYMENT_NOT_FOUND` (404) while the node does not show it yet, so retry after a couple of seconds, and `PAYMENT_MISMATCH` (409) when the amount, payer or signature is wrong or already used. `/me` then shows the wallet's on-chain USDC balance and `/me/faucet` answers `USE_DEVNET_FAUCET`.
 
-The challenge lasts 5 minutes, works once and is tied to that wallet. Wrong keys, changed text and malformed values all return `401`. The simulated wallet names such as `renzo` only work while `Wallet` is not `solana`.
+The challenge lasts 5 minutes, works once and is tied to that wallet. Wrong keys, changed text and malformed values all return `401`. A simulated name such as `renzo` stays in the simulated economy even when Devnet is available.
 
 ## 3. Player and menu calls
 
@@ -50,7 +50,7 @@ All amounts are integer USDC base units: **1 USDC = 1,000,000**.
 ## 4. From queue to match
 
 ```text
-POST /queue   {"stake":3000000,"fillBots":false}     -> {"status":"queued"} or {"status":"matched","matchId":"m7"}
+POST /queue   {"stake":3000000,"fillBots":false,"mode":"simulated","difficulty":"normal"}     -> {"status":"queued"} or {"status":"matched","matchId":"m7"}
 DELETE /queue                                           leave the queue
 GET  /matches/m7                                        state and the four players (paid or not)
 GET  /matches/m7/champions                              the 16 champions, who locked each pantheon, yours
@@ -60,7 +60,7 @@ POST /matches/m7/payment-confirm {"signature":"sim:<reference>"}   -> {"payment"
 POST /matches/m7/leave                                  leave before or during the match
 ```
 
-- A room holds four. With `fillBots:true` the server fills empty seats at once; otherwise it waits, and after `BotFillSeconds` it starts with bots anyway.
+- A room holds four. Players on different platforms can share a queue for the same mode. The first waiting player selects the bot difficulty (`easy`, `normal` or `hard`). The roster includes the bot flag and each bot’s `stakeReason`. A funded room cannot substitute simulated tickets. If there are too few eligible wallets, immediate fill returns `BOTS_UNAVAILABLE`. With `fillBots:true` the server fills empty seats at once; otherwise it waits, and after `BotFillSeconds` it starts with bots anyway.
 - Poll `GET /matches/{id}` once a second while the state is `Open` or `Funding`. It becomes `Preparation` when all four paid, or `Cancelled` after 60 s with refunds.
 - Pick **before** paying: the match starts the moment the last player pays and picking closes then.
 - Match states: `Open → Funding → Preparation (2 min) → Combat → SuddenDeath → Ending → Settled`, or `Cancelled`.
