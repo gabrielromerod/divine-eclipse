@@ -33,7 +33,8 @@ namespace DivineEclipse.Experience
         public float Distance=>Game.Player.position.Distance(Target);
         public float GoalRadius {get;private set;}
         public int RequiredSlot=>Key switch{"basic"=>0,"one"=>1,"two"=>2,"ultimate"=>3,"minor"=>0,_=>-1};
-        public float Holding {get;private set;}
+        int altarFrames;
+        public float Holding => altarFrames * Game.Clock.Step;
         public event Action Changed;
         public event Action<int> Progress;
         public event Action<string> Hint;
@@ -85,7 +86,7 @@ namespace DivineEclipse.Experience
         }
         void Begin(bool restoring=false)
         {
-            Satisfied=advancing=false;Mistakes=0;timeSinceAttempt=accrued=settled=Holding=0;move=default;
+            Satisfied=advancing=false;Mistakes=0;timeSinceAttempt=accrued=settled=altarFrames=0;move=default;
             var me=Game.Player;
             Game.Steer(0,default);
             Ticks=Index>Array.IndexOf(Steps,"altar")?2:0;
@@ -215,11 +216,15 @@ namespace DivineEclipse.Experience
                     case "altar":
                         if(Distance<=GoalRadius)
                         {
-                            if(Ticks==0){Ticks=1;Changed?.Invoke();}
-                            Holding+=Game.Clock.Step;
-                            if(Holding>=Rules.altarSeconds){Ticks=2;Complete();}
+                            timeSinceAttempt=0;
+                            if(++altarFrames>=(int)Math.Round(Rules.altarSeconds/Game.Clock.Step))
+                            {
+                                altarFrames=0;
+                                Ticks++;
+                                Changed?.Invoke();
+                                if(Ticks==2)Complete();
+                            }
                         }
-                        else Holding=0;
                         break;
                     case "exit":if(me.position.Length>Game.Clock.Radius+.08f)Complete();break;
                     case "return":if(me.position.Length<Game.Clock.Radius-1)Complete();break;
