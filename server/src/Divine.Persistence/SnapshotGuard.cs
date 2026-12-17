@@ -23,6 +23,15 @@ namespace Divine.Persistence
                 ("$i",s.Id),("$j",data),("$t",time),("$d",Digest(s.Id,data,time)),("$c",s.Paid.Length==4));
         }
 
+        internal static RoomSnapshot ForProof(SqliteDatabase db,string id)
+        {
+            var row=db.Query(@"SELECT s.id,s.snapshot,s.saved_at,b.checksum
+                FROM room_snapshots s JOIN room_backup b ON s.id=b.id
+                WHERE s.id=$i AND s.snapshot=b.snapshot AND s.saved_at=b.saved_at",("$i",id)).SingleOrDefault();
+            return row!=null && row[3] is string digest && ReadOne(id,row,1,digest) is RoomSnapshot result
+                ? result : throw new InvalidDataException("SNAPSHOT_MISMATCH");
+        }
+
         public static IEnumerable<(RoomSnapshot Snapshot,long Saved)> Read(SqliteDatabase db)
         {
             var rows=db.Query(@"SELECT s.id,s.snapshot,s.saved_at,b.snapshot,b.saved_at,b.checksum,

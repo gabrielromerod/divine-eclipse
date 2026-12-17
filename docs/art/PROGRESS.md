@@ -94,6 +94,12 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Audit found a balanced but misdirected cancellation could pass the program. Add a regression with uneven stakes, two paying seats exchanging one base unit and a one-unit reserve before hardening the program. See docs/decisions/2026-12-17-online-reconciliation.md.
 - The new Rust test failed on the one-unit seat swap. Require exact per-seat refunds with no reserve. Rebuild the pinned program and replay with synthetic SPL accounts, including a missing seat and duplicate refund.
 - Seven Rust tests and both LiteSVM modes passed. A partially funded room returned each deposit exactly once. The 410,880-byte binary needs 1,058,461,475 lamports for program data at exact size. Treasury has zero lamports and 20 test USDC. No new transaction. Evidence in art/evidence/online/ledger-program.txt.
+- Browser cleared the region quiz and first attacks. Add focused server regressions for checkpoint omissions, lost confirmation status, invalid returned indices, stale or changed payment jobs and mismatched transfer rows. No chain broadcasts.
+- Public WSS resumed and settled with 5,907 snapshots, 54 unique events and zero residue, art/evidence/online/web/https-wss.json. Of 21 new adverse cases, 20 initially failed. Compare attempts and ordered journal evidence with immutable snapshot metadata before touching the queue, then run the focused tests.
+- All 41 focused .NET tests passed after the server guard changes. Validate the actual JavaScript loader identity, journal receipts and wallet deltas with byte fixtures against the exact rebuilt binary. No network submission.
+- An artificial wallet used random hash bytes, which are not always valid SPL owners. Generate deterministic in-memory public keys for that test. Leave token owner checks intact and repeat all bridge assertions.
+- All 230 server tests and four Node receipt tests passed. The packaged WebGL player finished all 37 lessons. Check for open rooms before restarting our simulated-only listener on 5199 and verifying the same profile. No tokens or signed requests in this run.
+- WebGL 37/37 training exit and profile survived the server restart. Current service and gateway report a 2,000,000 ticket, 120 s preparation, 15 s altar and simulated mode. SQLite v5 quick_check ok. 230 server tests, four JavaScript checks, wire checks and eight captured journals passed. See art/evidence/online/receipt-checks.txt and art/evidence/online/web/.
 
 ## Unity player journey · 2026-12-16
 

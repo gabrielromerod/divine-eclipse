@@ -36,10 +36,6 @@ namespace Divine.Api.Chain
         {
             var p=f.Record;
             var pending=f.Jobs.FirstOrDefault(j=>j.InFlight);
-            if(pending!=null && pending.Kind!="settle"){
-                await pump.Reconcile(f,pending,pending.Kind!="deposit"||!f.Ended,stop);
-                return;
-            }
             if(f.Ended&&f.Room.Paid.Length==0&&f.Job("open")==null)
             {proofs.Save(p with {Status="unfunded"});return;}
             var net=await chain.Request(new("inspect",f.For("open")),stop);
@@ -47,9 +43,19 @@ namespace Divine.Api.Chain
                 proofs.Save(p with {Room=net.Table,Ledger=net.Ledger});
                 return;
             }
-            if(net.Room==null){await pump.Prepare(f,"open",f.For("open"),stop);return;}
             if(net.Table!=p.Room||net.Ledger!=p.Ledger)throw new InvalidDataException("PDA_MISMATCH");
             f.Verify(net.Committed); f.Verify(net.Active);
+            if(pending!=null && pending.Kind!="settle"){
+                await pump.Reconcile(f,pending,net,stop);
+                return;
+            }
+            if(net.Room==null){
+                if(pending!=null||f.Job("open")?.State=="complete")throw new IOException("ROOM_UNAVAILABLE");
+                await pump.Prepare(f,"open",f.For("open"),stop);return;
+            }
+            if(!f.Funded && net.Room.Received.Any(x=>x!=0))throw new InvalidDataException("SIMULATED_DEPOSIT");
+            if(pending!=null && net.Committed is not {Owned:true,Sealed:true})
+                throw new InvalidDataException("UNVERIFIED_RETURN");
             if(f.Funded&&p.CancelRequested&&!net.Room.Closed&&f.Room.State!=MatchState.Cancelled)
             {refunds.Cancel(f);return;}
             if(f.Funded&&await funding.Step(f,net.Room,stop))return;
@@ -58,13 +64,12 @@ namespace Divine.Api.Chain
             {
                 if(!f.Ended||f.Job("return") is not {State:"complete",BaseSignature.Length:>0})
                     throw new InvalidDataException("UNVERIFIED_RETURN");
+                ProofPlan.RequireHistory(f,final.Index,final.Sequence);
                 f.VerifyQueue(transfers);
-                if(pending!=null){await pump.Reconcile(f,pending,!net.Room.Closed,stop);return;}
+                if(pending!=null){await pump.Reconcile(f,pending,net,stop);return;}
                 if(!net.Room.Closed)
                 {
-                    var q=f.For("settle") with {Sequence=final.Sequence,Root=final.Root,
-                        Amounts=f.Book.Outgoing,Reserve=f.Book.Reserve,Cancelled=f.Room.State==MatchState.Cancelled};
-                    await pump.Prepare(f,"settle",q,stop);return;
+                    await pump.Prepare(f,"settle",ProofPlan.Settlement(f),stop);return;
                 }
                 Confirm(f,net.Room,final);
                 return;
@@ -78,6 +83,7 @@ namespace Divine.Api.Chain
         private async Task Append(ProofFrame f,JournalView j,CancellationToken stop)
         {
             if(j.Index>f.Points.Length)throw new InvalidDataException("CHECKPOINT_INDEX");
+            ProofPlan.RequireHistory(f,j.Index,j.Sequence);
             bool due=j.Index<f.Points.Length;
             int limit=due?f.Points[j.Index]:f.Book.Rows.Length;
             if(limit<j.Sequence||limit>f.Book.Rows.Length)throw new InvalidDataException("CHECKPOINT_SEQUENCE");
@@ -102,6 +108,7 @@ namespace Divine.Api.Chain
                 throw new InvalidDataException("SETTLEMENT_MISMATCH");
             director.Run(()=>
             {
+                f.VerifyQueue(transfers);
                 proofs.Save(f.Record with {Status="confirmed",Sequence=journal.Sequence,Root=journal.Root,
                     Reason="",Failures=0,FirstFailure=null});
                 if(f.Funded){

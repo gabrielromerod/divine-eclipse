@@ -1,0 +1,76 @@
+{
+  "id": "m1",
+  "since": "2026-12-17T22:24:50.464Z",
+  "until": "2026-12-17T22:35:04.795Z",
+  "mode": "simulated",
+  "anchor": "local",
+  "httpsWss": {
+    "seat": 1,
+    "frames": 5907,
+    "resumes": 2,
+    "steps": 17858,
+    "orders": 5259,
+    "errors": [],
+    "observedLedgerEvents": 54
+  },
+  "loopback": {
+    "seat": 0,
+    "frames": 5954,
+    "resumes": 1,
+    "steps": 17858,
+    "orders": 6595,
+    "errors": [],
+    "observedLedgerEvents": 54
+  },
+  "pot": 8000000,
+  "accountsClosed": 15,
+  "events": 54,
+  "settlement": {
+    "id": "m1",
+    "state": "Settled",
+    "mode": "simulated",
+    "standings": [
+      "bot-m1-2",
+      "qa-6b7e70b0-6",
+      "qa-6dff9829-d",
+      "bot-m1-1"
+    ],
+    "payouts": {
+      "qa-6b7e70b0-6": 1614999,
+      "qa-6dff9829-d": 1965000,
+      "bot-m1-1": 805000,
+      "bot-m1-2": 2414996
+    },
+    "rows": [
+      {
+        "place": 1,
+        "wallet": "bot-m1-2",
+        "champion": "Pachamama",
+        "pantheon": "Inca",
+        "payout": 2414996
+      },
+      {
+        "place": 2,
+        "wallet": "qa-6b7e70b0-6",
+        "champion": "Amaterasu",
+        "pantheon": "Japanese",
+        "payout": 1614999
+      },
+      {
+        "place": 3,
+        "wallet": "qa-6dff9829-d",
+        "champion": "Ra",
+        "pantheon": "Egyptian",
+        "payout": 1965000
+      },
+      {
+        "place": 4,
+        "wallet": "bot-m1-1",
+        "champion": "Poseidon",
+        "pantheon": "Greek",
+        "payout": 805000
+      }
+    ],
+    "platformReserve": 1200005
+  }
+}

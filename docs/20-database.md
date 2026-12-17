@@ -19,7 +19,7 @@ erDiagram
 | Group | Table | What it holds |
 | --- | --- | --- |
 | Release | `schema_versions` | Applied migration numbers and timestamps |
-| Recovery | `room_snapshots` | One room's immutable mode, picks, slot prices, payment order, clock, saved step, grace periods, closure and recovery reason |
+| Recovery | `room_snapshots` | One room's immutable mode, picks, slot prices, payment order, clock, saved step, grace periods, checkpoint times and event counts, closure and recovery reason |
 | Recovery | `room_actions` | Accepted actions by room, step, logical second and insertion sequence. No authentication payloads |
 | Login | `challenges`, `sessions` | One-use sign-in texts and open sessions with expiry |
 | Players | `profile_info` | Nickname and country |
@@ -35,8 +35,8 @@ erDiagram
 | Proof | `chain_rooms` | Random 32-byte room key, mode, public account addresses, status, retry deadline, reason, proof root, cancellation request and optimistic version |
 | Proof | `chain_quotes` | Fixed amount, wallet and seat. The first quote locks the selected armor. |
 | Proof | `chain_jobs` | Purpose, immutable operation ID, request, pending signed bytes, height, state and signatures. Restrict access like the rest of the database. |
-| Proof | `chain_attempts` | Every signature, validity height, operation, outcome and timestamps. Each attempt remains available after retries. |
-| Proof | `chain_checkpoints` | Room, index, elapsed time and event count at the 30-second boundary |
+| Proof | `chain_attempts` | Every signature, validity height, operation, outcome and timestamps. Each attempt remains available after retries. A confirmed base commit has a separate `:base` receipt bound to the scheduled operation. |
+| Proof | `chain_checkpoints` | Room, index, elapsed time and event count at the 30-second boundary. Compare with the checksummed room before sending. |
 | Proof | `chain_alerts` | Held reasons and operator review decisions with server timestamps |
 | Money | `grants` | Test coins given by the operator or the faucet |
 | History | `matches` | Finished matches: state, pot, reserve, end time |

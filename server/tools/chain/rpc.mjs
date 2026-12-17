@@ -1,5 +1,6 @@
 import {Connection,Transaction} from '@solana/web3.js';
-import {GetCommitmentSignature} from '@magicblock-labs/ephemeral-rollups-sdk';
+import {checkProgram,programData} from './program-identity.mjs';
+import {tokenDeltas} from './evidence.mjs';
 import {AccountLayout, TOKEN_PROGRAM_ID} from '@solana/spl-token';
 import {addresses,ata,check,baseUrl,erUrl,genesis,program,mint,validator,treasury,delegation} from './layout.mjs';
 import {canonical,bots} from './transactions.mjs';
@@ -14,8 +15,7 @@ export async function guard(needEr=false,executable=true){
   if(Date.now()-last>20000){
     check(await base.getGenesisHash()===genesis,'WRONG_CLUSTER');
     if(executable){
-      const info=await base.getAccountInfo(program,'confirmed');
-      check(info?.executable,'PROGRAM_UNAVAILABLE');
+      checkProgram(await base.getMultipleAccountsInfo([program,programData],'confirmed'));
       last=Date.now();
     }
   }
@@ -68,11 +68,6 @@ export async function receipt(c,signature,height){
   if(value.confirmationStatus!=='finalized'&&value.confirmationStatus!=='confirmed')return 'pending';
   return value.err?'failed':'confirmed';
 }
-export async function baseCommit(signature){
-  const landed=await GetCommitmentSignature(signature,rollup);
-  const status=await receipt(base,landed,0);
-  return {status,landed};
-}
 
 // Only accept the double-signed program instruction for this exact match and seat.
 export async function findDeposit(q){
@@ -87,8 +82,11 @@ export async function findDeposit(q){
     if(!ix?.programId.equals(program)||ix.data.length!==25)continue;
     const until=Number(ix.data.readBigInt64LE(17));
     const expected=canonical({...q,until},tx.recentBlockhash);
-    if(tx.serializeMessage().equals(expected.serializeMessage())&&tx.verifySignatures())
+    if(tx.serializeMessage().equals(expected.serializeMessage())&&tx.verifySignatures()){
+      check(info.transaction.signatures[0]===row.signature);
+      tokenDeltas(q,info);
       return {signature:row.signature};
+    }
   }
   return {signature:''};
 }

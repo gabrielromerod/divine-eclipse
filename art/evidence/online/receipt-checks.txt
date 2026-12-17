@@ -1,0 +1,20 @@
+2026-12-17 · Offline regression with local transaction and ledger fixtures
+New negative tests against the original worker
+Failed!  - Failed:    20, Passed:     1, Skipped:     0, Total:    21, Duration: 1 s - Divine.Tests.dll (net10.0)
+Revised focused chain tests
+Passed!  - Failed:     0, Passed:    41, Skipped:     0, Total:    41, Duration: 1 s - Divine.Tests.dll (net10.0)
+Full server suite
+Passed!  - Failed:     0, Passed:   230, Skipped:     0, Total:   230, Duration: 9 s - Divine.Tests.dll (net10.0)
+✔ deployed loader, program, authority and reviewed SBF bytes must all match (2.016583ms)
+✔ individual wallet amounts and treasury debit must match the instruction (239.755459ms)
+✔ only a verified DLP full-state commit can replace missing ER transaction history (11.034083ms)
+✔ an ordered append verifies independently from its previous root (1.674792ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 769.877333
+8 captured journals checked. Altered values and duplicate IDs detected. Four malformed lab invocations refused.

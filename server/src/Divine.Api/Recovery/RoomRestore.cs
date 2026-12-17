@@ -60,7 +60,11 @@ namespace Divine.Api.Recovery
                             match.Cancel();
                             history.Record(MatchRecorder.Build(entry, current));
                         }
-                        store.Save(RoomSnapshot.From(entry, hub.Of(saved.Id)?.Steps ?? 0), current, outcome);
+                        var restored=RoomSnapshot.From(entry,hub.Of(saved.Id)?.Steps??0);
+                        // A verified failure can cancel before the action stream is replayed.
+                        if(match.State==MatchState.Cancelled)
+                            restored=restored with {CheckpointTimes=saved.CheckpointTimes,CheckpointEvents=saved.CheckpointEvents};
+                        store.Save(restored,current,outcome);
                     }
                     director.Restore(entry);
                     return true;

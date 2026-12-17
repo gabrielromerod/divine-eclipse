@@ -49,7 +49,8 @@ namespace Divine.Api.Chain
                 if(line==null||line.Length>32000)throw new IOException("BRIDGE_REPLY");
                 var reply=JsonSerializer.Deserialize<RollupReply>(line,Json)??throw new IOException("BRIDGE_REPLY");
                 if(reply.Error.Length==0)return reply;
-                if(reply.Error is "PROOF_MISMATCH" or "BAD_LAYOUT" or "WRONG_CLUSTER" or "WRONG_VALIDATOR" or
+                if(reply.Error is "PROGRAM_MISMATCH" or "TRANSACTION_MISMATCH" or "TOKEN_MISMATCH" or "COMMIT_MISMATCH" or
+                    "PROOF_MISMATCH" or "BAD_LAYOUT" or "WRONG_CLUSTER" or "WRONG_VALIDATOR" or
                     "INVALID_WIRE" or "INVALID_SIGNATURE" or "MESSAGE_MISMATCH" or "TREASURY_MISMATCH" or "INCOMPLETE_ACCOUNTS")
                     throw new InvalidDataException(reply.Error);
                 throw new IOException(reply.Error);

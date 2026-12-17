@@ -53,9 +53,27 @@ namespace Divine.Persistence
             db.Execute("INSERT OR IGNORE INTO chain_checkpoints VALUES($i,$n,$e,$q)",("$i",id),
                 ("$n",point.Index),("$e",point.Elapsed),("$q",point.Events));
 
-        public int[] Checkpoints(string id) => db.Query(
-            "SELECT events FROM chain_checkpoints WHERE match_id=$i ORDER BY number",("$i",id))
-            .Select(r=>(int)(long)r[0]!).ToArray();
+        public RoomSnapshot Snapshot(string id)=>SnapshotGuard.ForProof(db,id);
+
+        public int[] Checkpoints(RoomSnapshot room,int total)
+        {
+            var rows=db.Query("SELECT number,elapsed,events FROM chain_checkpoints WHERE match_id=$i ORDER BY number",("$i",room.Id));
+            if(room.CheckpointEvents==null || room.CheckpointTimes==null ||
+                rows.Count!=room.CheckpointEvents.Length || rows.Count!=room.CheckpointTimes.Length)
+                throw new InvalidDataException("CHECKPOINT_COUNT");
+            int previous=0;
+            for(int i=0;i<rows.Count;i++)
+            {
+                var row=rows[i];
+                if(!Equals(row[0],(long)i+1)||!Equals(row[1],room.CheckpointTimes[i])||
+                    !Equals(row[2],(long)room.CheckpointEvents[i])||
+                    room.CheckpointTimes[i]/CheckpointLog.EverySeconds!=i+1 ||
+                    room.CheckpointEvents[i]<previous||room.CheckpointEvents[i]>total)
+                    throw new InvalidDataException("CHECKPOINT_CHANGED_"+(i+1));
+                previous=room.CheckpointEvents[i];
+            }
+            return room.CheckpointEvents;
+        }
 
         public T Atomic<T>(Func<T> f)=>db.InTransaction(f);
     }

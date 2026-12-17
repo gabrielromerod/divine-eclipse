@@ -38,8 +38,10 @@ namespace Divine.Api.Chain
 
         private void Save(MatchEntry e,long time)
         {
-            long steps=Convert.ToInt64(db.Scalar("SELECT json_extract(snapshot,'$.Steps') FROM room_snapshots WHERE id=$i",("$i",e.Id)));
-            rooms.Save(RoomSnapshot.From(e,steps),time,"VERIFIED_REFUND");
+            var prior=new ProofStore(db).Snapshot(e.Id);
+            var state=RoomSnapshot.From(e,prior.Steps) with
+                {CheckpointEvents=prior.CheckpointEvents,CheckpointTimes=prior.CheckpointTimes};
+            rooms.Save(state,time,"VERIFIED_REFUND");
             db.Execute("UPDATE matches SET state='Cancelled',pot=$p,reserve=0 WHERE id=$i",
                 ("$p",e.Match.Result!.Payouts.Values.Sum()),("$i",e.Id));
             foreach(var p in e.Match.Result.Payouts)
