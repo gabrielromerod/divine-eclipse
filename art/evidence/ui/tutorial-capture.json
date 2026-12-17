@@ -1,5 +1,5 @@
 {
-  "duration": 398.7083333333333,
+  "duration": 399.75,
   "narration": 37,
   "streams": [
     {
@@ -9,8 +9,8 @@
       "width": 1280,
       "height": 720,
       "r_frame_rate": "24/1",
-      "duration": "398.708333",
-      "nb_frames": "9569"
+      "duration": "399.750000",
+      "nb_frames": "9594"
     },
     {
       "index": 1,
@@ -19,10 +19,10 @@
       "sample_rate": "48000",
       "channels": 2,
       "r_frame_rate": "0/0",
-      "duration": "398.708333",
-      "nb_frames": "18691"
+      "duration": "399.750000",
+      "nb_frames": "18740"
     }
   ],
-  "bytes": 41177879,
+  "bytes": 41256708,
   "source": "Unity Editor, scripted inputs in the Menu scene. Voice, score and effects mixed at logged frames."
 }

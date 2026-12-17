@@ -7,7 +7,7 @@ Use this guide for the current prototype. The [Live adapter](17-client-states-an
 1. Install the .NET 10 SDK.
 2. If `server/.env` does not exist, copy [the example](../server/.env.example) there. For same-machine tests set `DIVINE_HOST=127.0.0.1`. It sets `DIVINE_HOST`, `DIVINE_PORT` (5199), `OperatorKey` and `BotFillSeconds`.
 3. From `server/` run `dotnet run --project src/Divine.Api --no-launch-profile`.
-4. For a same-machine test use `http://localhost:5199`. For a trusted LAN, bind to the server’s LAN address and enter `http://<server IP>:5199` on the other computer. Cross-computer play still needs verification.
+4. Use `http://127.0.0.1:5199` on the same computer or through Android USB port reversal. Use HTTPS and WSS on other machines. Keep operator endpoints private.
 
 Open [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) and press **Play**. At the title screen press F8 or tap **LOCAL SIMULATION** five times. Enter the server address in Developer tools, select **Live adapter**, then sign in. On first use set a nickname, country and portrait and complete training. In Wallet select **Get 20.00 test USDC**, choose a stake, then **Play now with bots** for a bot match. The default server uses development signatures and a SQLite bank.
 
@@ -25,13 +25,13 @@ The `dev:` signature is the stand-in for a real wallet signature. For a server i
 
 ### Signing in with a real Solana wallet
 
-Start the server with the setting `Wallet=solana` (in `server/.env` or as an environment variable). This adds a second queue to the same endpoint. For `mode: "solana"` the server accepts only signed Devnet challenges.
+Start the server with the setting `Wallet=solana` and `Ledger=magicblock` after the [Devnet setup](../programs/README.md). This adds a second queue to the same endpoint. For `mode: "solana"` the server accepts only signed Devnet challenges.
 
 - `wallet` is the wallet's public key in base58 (32 bytes, 43 or 44 characters).
 - `challenge` is the exact text the server returned. Sign its UTF-8 bytes with the wallet's message signing (`signMessage` in the Solana Unity SDK), with no prefix and no added characters.
 - `signature` is the 64-byte ed25519 result in base58.
 
-In a Solana room the payment intent also returns `chain` with the treasury, the mint and the cluster. Send a USDC transfer of `amount` from the player's wallet to that treasury, wait for Devnet to confirm it, then call `payment-confirm` with the transaction signature (base58) instead of `sim:...`. The server answers `PAYMENT_NOT_FOUND` (404) while the node does not show it yet, so retry after a couple of seconds, and `PAYMENT_MISMATCH` (409) when the amount, payer or signature is wrong or already used. `/me` then shows the wallet's on-chain USDC balance and `/me/faucet` answers `USE_DEVNET_FAUCET`.
+In a Solana room check the `chain` fields against `GET /config`. Wait for an `offered` intent. [Validate](../client/Divine%20Eclipse/Assets/Scripts/Chain/TicketPayment.cs) the payer, treasury, mint, program, seat, token accounts, amount, expiry, match and server signature before asking Phantom to sign that deposit. Submit the base58 player signature to `payment-confirm`. The server reconstructs and broadcasts the transaction. Do not send a second transfer. Repeat confirmation with the same signature after a 202 `Pending` response. Only 200 `Collected` counts. A stale offer can return `PAYMENT_EXPIRED` and a changed signature can return `PAYMENT_MISMATCH`. Use the [official Devnet faucets](17-wallet-and-solana-sdk.md#the-flow) for test funds.
 
 The challenge lasts 5 minutes, works once and is tied to that wallet. Wrong keys, changed text and malformed values all return `401`. A simulated name such as `renzo` stays in the simulated economy even when Devnet is available.
 
@@ -50,7 +50,7 @@ All amounts are integer USDC base units: **1 USDC = 1,000,000**.
 ## 4. From queue to match
 
 ```text
-POST /queue   {"stake":3000000,"fillBots":false,"mode":"simulated","difficulty":"normal"}     -> {"status":"queued"} or {"status":"matched","matchId":"m7"}
+POST /queue   {"stake":3000000,"pieces":[3000000,0,0],"fillBots":false,"mode":"simulated","difficulty":"normal"}     -> {"status":"queued"} or {"status":"matched","matchId":"m7"}
 DELETE /queue                                           leave the queue
 GET  /matches/m7                                        state and the four players (paid or not)
 GET  /matches/m7/champions                              the 16 champions, who locked each pantheon, yours
@@ -60,6 +60,7 @@ POST /matches/m7/payment-confirm {"signature":"sim:<reference>"}   -> {"payment"
 POST /matches/m7/leave                                  leave before or during the match
 ```
 
+- Optional `pieces` selects the head, torso and leg tiers from `GET /config`. Supply three integer prices. Their sum must equal `stake` or the server rejects the request with `BAD_LOADOUT`.
 - A room holds four. Players on different platforms can share a queue for the same mode. The first waiting player selects the bot difficulty (`easy`, `normal` or `hard`). The roster includes the bot flag and each bot’s `stakeReason`. A funded room cannot substitute simulated tickets. If there are too few eligible wallets, immediate fill returns `BOTS_UNAVAILABLE`. With `fillBots:true` the server fills empty seats at once; otherwise it waits, and after `BotFillSeconds` it starts with bots anyway.
 - Poll `GET /matches/{id}` once a second while the state is `Open` or `Funding`. It becomes `Preparation` when all four paid, or `Cancelled` after 60 s with refunds.
 - Pick **before** paying: the match starts the moment the last player pays and picking closes then.
@@ -105,7 +106,7 @@ Use the last `Snapshot.step` as `tick` on attack and ability messages. Aim track
 
 A replacement `Resume` acquires a new socket lease. Wait for `Welcome` before showing a successful return. Reuse the prior event sequence. `RESUME_EXPIRED` means the 60-second window elapsed or the player already abandoned. Server downtime freezes deadlines. Use `match.now` with `phaseEndsAt` for a restored room. [Recovery](10-reconnection-and-failures.md) explains cancellation after more than ten minutes.
 
-`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends, plus `rows`: one line per place with `place`, `wallet`, `champion`, `pantheon` and `payout`. With `Wallet=solana` the winnings of a real wallet are queued and then sent from the server's custody key; `GET /operator/transfers` (operator key) lists each transfer with its status `pending`, `sending` or `paid`, its signature and the last error. `GET /me` then shows it in `history`.
+`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends, plus `rows`: one line per place with `place`, `wallet`, `champion`, `pantheon` and `payout`. Read `GET /matches/{id}/proof` for anchoring, pending amount, delay reason, ticket, settlement and payout evidence. A placement or a local balance alone cannot prove payment. [Recovery rules](10-reconnection-and-failures.md#settlement-delays) apply to delayed and held rooms. `GET /me` includes history.
 
 While the server awaits a result, `NOT_ENDED` means keep waiting. The player checks `GET /matches/{id}/settlement` after the result and re-reads the wallet. See the [simulated loopback test](../art/evidence/ui/live-api.txt).
 

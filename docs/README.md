@@ -36,15 +36,15 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 
 ## Decision records
 
-The December 17 online release decisions cover [game rules](decisions/2026-12-17-online-rules.md), [admission and treasury](decisions/2026-12-17-online-modes.md), [restart behavior](decisions/2026-12-17-online-recovery.md), [entry stake recovery](decisions/2026-12-17-entry-armor.md) and [rollup holds](decisions/2026-12-17-online-ledger.md). They supersede the corresponding proposals.
+The December 17 online release decisions cover [game rules](decisions/2026-12-17-online-rules.md), [admission and treasury](decisions/2026-12-17-online-modes.md), [client payment checks](decisions/2026-12-17-online-client.md), [restart behavior](decisions/2026-12-17-online-recovery.md), [entry stake recovery](decisions/2026-12-17-entry-armor.md) and [rollup holds](decisions/2026-12-17-online-ledger.md). They supersede the corresponding proposals.
 
 [Unity player journey](decisions/2026-12-16-unity-player-journey.md) defines the offline match, automatic local completion, saved progress, live adapter and separate demonstrations.
 
-[Champion selection](decisions/2026-12-16-champion-pick.md) covers locking a pick before payment, and the [16-champion pick](decisions/2026-12-17-sixteen-champion-pick.md) widens it (needs consensus). [Short preparation and armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) describes the implemented timing and budget changes pending consensus. The [server proposal](decisions/2026-12-16-fake-first-server.md) explains the simulated adapters.
+[Champion selection](decisions/2026-12-16-champion-pick.md) covers locking a pick before payment, and the [16-champion pick](decisions/2026-12-17-sixteen-champion-pick.md) widens it to all 16 under the [approved rules](decisions/2026-12-17-online-rules.md). [Short preparation and armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) records the origin of the approved timing and budget changes. The [server proposal](decisions/2026-12-16-fake-first-server.md) explains the simulated adapters.
 
 December 16, 2026 · [Wallet USDC and settlement](decisions/2026-12-16-wallet-usdc.md) updates the competitive economy. The planned hackathon build uses Devnet test USDC only. Practice and Sun Trial have no payment step. The Menu scene starts offline. The server uses a simulated bank by default.
 
-December 17, 2026 · [Wallet apps only hold the keys](decisions/2026-12-17-wallet-app-only.md) removes the in-game wallet. Phantom or another wallet app signs in and approves payments. Proposed, needs team consensus.
+December 17, 2026 · [Wallet apps only hold the keys](decisions/2026-12-17-wallet-app-only.md) removes the in-game wallet. Phantom signs the challenge and the Devnet entry. See the [current flow](17-wallet-and-solana-sdk.md).
 
 December 16, 2026 · [Arena expansion](decisions/2026-12-16-arena-expansion.md) · [Terrain and visibility](decisions/2026-12-16-regional-terrain.md) · [Jungle encounters](decisions/2026-12-16-jungle-encounters.md) · [Local practice](decisions/2026-12-16-arena-practice.md). These decisions update the English rules. The source preserves the original design.
 

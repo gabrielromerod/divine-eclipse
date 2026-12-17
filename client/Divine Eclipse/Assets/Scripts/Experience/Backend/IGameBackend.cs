@@ -34,7 +34,7 @@ namespace DivineEclipse.Experience
     }
     public interface IMatchmaking
     {
-        Task<QueueReply> Queue(long stake,bool fillBots);
+        Task<QueueReply> Queue(long stake,bool fillBots,long[] pieces=null);
         Task LeaveQueue();
         Task<MatchReply> Match(string id);
         Task<ChampionsReply> Champions(string id);
@@ -64,6 +64,7 @@ namespace DivineEclipse.Experience
     {
         Task<Receipt> Result(string id);
         Task<Receipt> Settlement(string id);
+        Task Proof(Receipt receipt);
         Task<List<Activity>> Ledger(string id,int after);
         Task<List<Receipt>> History();
         Task<PantheonRow[]> Rankings();

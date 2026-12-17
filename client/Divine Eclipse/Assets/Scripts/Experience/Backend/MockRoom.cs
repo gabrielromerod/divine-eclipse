@@ -9,7 +9,7 @@ namespace DivineEclipse.Experience
 {
     public sealed partial class MockBackend
     {
-        public async Task<QueueReply> Queue(long stake,bool fillBots)
+        public async Task<QueueReply> Queue(long stake,bool fillBots,long[] pieces=null)
         {
             await Wait();
             Require(User!=null&&User.tutorial,"TUTORIAL_REQUIRED");

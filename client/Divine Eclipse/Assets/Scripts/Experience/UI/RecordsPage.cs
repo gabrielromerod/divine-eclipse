@@ -91,6 +91,7 @@ namespace DivineEclipse.Experience
                 Pair(body,"event.stake",MoneyIf(r.breakdown,r.stake));
             }
             SummaryMoney(body,r);
+            Evidence(body,r);
             var buttons=Box(c,"row");
             Btn(buttons,"go.activity",()=>App.Go(Page.Activity),"outline half");
             Btn(buttons,"ending.settle",()=>_=App.Settle(),"primary half");

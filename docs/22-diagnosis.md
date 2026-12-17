@@ -78,6 +78,16 @@ An independent forced restart caught a shared-array bug after cache awards. The 
 
 The [Devnet lab safeguards](../art/evidence/online/lab.md) passed offline. A09–A12 reserve four runs for separately authenticated clients with a forced reconnect. A13–A14 reserve two for four server-funded test bots. The standalone executable checks a fresh database, a loopback address and a test-only environment. Its bot seed has no route or reference in the demo server. These slots have no network results yet.
 
+## Combat recovery through settlement
+
+In a [four-seat combat run](../art/evidence/online/complete-restart.json), one of the two network clients disconnected before SIGKILL. The first recovered frame was step 3,659 after the last observed step 3,651. Both clients resumed. The original 13 entries and four tickets were preserved. Automatic settlement closed all 15 accounts, with 56 distinct events and one payout event. The separate [armor regression run](../art/evidence/online/recovered-armor.json) restored step 3,663 after observing 3,653 and settled 50 events. These are simulated fault tests, outside the 20 scheduled matches.
+
+## Unity online client
+
+[209 server tests](../art/evidence/online/menu/server-tests.txt) and [84 Unity Edit Mode tests](../art/evidence/online/menu/edit-tests.jsonl) passed. The [Menu run](../art/evidence/online/unity-network.txt) exercised [online mode](../art/evidence/online/menu/Modes.jpg), [per-slot stake](../art/evidence/online/menu/Loadout.jpg), [draft](../art/evidence/online/menu/Draft.jpg), [payment](../art/evidence/online/menu/Payment.jpg), [movement](../art/evidence/online/menu/Playing.jpg), reconnect, [result](../art/evidence/online/menu/Results.jpg) and [settlement](../art/evidence/online/menu/Settlement.jpg). A disposable server advanced the test clock. The player moved 2.08 m over WebSocket, the server paid 5.80 simulated test USDC once, and all 16 accounts closed at zero. No operator chose the finish.
+
+The [wallet tests](../client/Divine%20Eclipse/Assets/Scripts/Experience/Tests/OnlineWalletTests.cs) use an expired synthetic deposit to exercise the SDK serializer, reject altered message fields, check both signature formats and restrict receipt URLs. The [wallet flow](17-wallet-and-solana-sdk.md) still needs Phantom, device and chain evidence.
+
 ## Program verification
 
 [Six host tests and LiteSVM](../art/evidence/online/ledger-program.txt) passed against the [Anchor program](../programs/README.md). The in-memory test executes the SBF binary and SPL token transfers. Duplicate payment and settlement attempts fail. A wrong fourth destination rolls back the other transfers. Simulated attestation leaves all test token balances unchanged. Rust and JavaScript agree on both mode-specific journal hashes. The test supplies signer flags, a stand-in for the Magic executable check and a returned-journal fixture. It does not execute a real MagicBlock commit.

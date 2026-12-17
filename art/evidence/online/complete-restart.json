@@ -1,0 +1,77 @@
+{
+  "mode": "simulated",
+  "room": "m1",
+  "seats": 4,
+  "networkClients": 2,
+  "offlineBeforeCrash": 1,
+  "termination": "SIGKILL",
+  "prior": {
+    "tick": 3651,
+    "x": 4.83,
+    "z": 60.38
+  },
+  "first": {
+    "tick": 3659,
+    "x": 4.75,
+    "z": 60.39
+  },
+  "phase": "Combat",
+  "ledgerPrefix": 13,
+  "tickets": 4,
+  "duplicates": 0,
+  "clientBalance": 18000000,
+  "restoredClients": 2,
+  "completion": {
+    "receipt": {
+      "id": "m1",
+      "state": "Settled",
+      "standings": [
+        "bot-m1-2",
+        "probe-one",
+        "probe-two",
+        "bot-m1-1"
+      ],
+      "payouts": {
+        "probe-one": 3075000,
+        "probe-two": 844999,
+        "bot-m1-1": 380000,
+        "bot-m1-2": 2474997
+      },
+      "rows": [
+        {
+          "place": 1,
+          "wallet": "bot-m1-2",
+          "champion": "Pachamama",
+          "pantheon": "Inca",
+          "payout": 2474997
+        },
+        {
+          "place": 2,
+          "wallet": "probe-one",
+          "champion": "Amaterasu",
+          "pantheon": "Japanese",
+          "payout": 3075000
+        },
+        {
+          "place": 3,
+          "wallet": "probe-two",
+          "champion": "Ra",
+          "pantheon": "Egyptian",
+          "payout": 844999
+        },
+        {
+          "place": 4,
+          "wallet": "bot-m1-1",
+          "champion": "Poseidon",
+          "pantheon": "Greek",
+          "payout": 380000
+        }
+      ],
+      "platformReserve": 1225004
+    },
+    "events": 56,
+    "zeroAccounts": 15,
+    "payoutEvents": 1,
+    "duplicateIds": 0
+  }
+}

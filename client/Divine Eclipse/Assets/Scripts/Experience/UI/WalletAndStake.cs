@@ -104,6 +104,7 @@ namespace DivineEclipse.Experience
         void StakePage()
         {
             var r=App.Rules;
+            if(App.Live){OnlineStake();return;}
             var body=Sheet(()=>{if(!Flow.Busy)App.Go(Page.Home);});
             var row=Box(body,"row grow wallet-columns");
             var left=Box(row,"card gap half");left.style.maxHeight=Length.Percent(100);

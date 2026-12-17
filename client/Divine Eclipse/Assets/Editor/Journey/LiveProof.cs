@@ -47,14 +47,18 @@ namespace DivineEclipse.Tools
             }
             restorePreferences+=PlayerPrefs.Save;
             host.Options.introSeen=true;
-            host.SendMessage("Developer");
+            host.StartSession(new MockBackend(new TempWallet(),()=>wall,0),false,true);
+            yield return Await(App.Boot(false),"local title");
+            Submit("online.join");
             yield return Frames(3);
-            UI.Root.Q<TextField>("server").value=address;
-            Submit("mode-Live");
+            UI.Root.Q<TextField>("online.address").value=address;
+            Submit("online.connect");
             yield return WaitFor(()=>App.Live&&!App.Flow.Busy,"live backend",4000);
             ExpectPage(Page.Title);
-            Log("Selected Live from debug menu. Config, countries, shop loaded.");
-            Submit("title.action");Submit("notice.action");
+            Log("Selected Play online from title. Config, countries, shop loaded.");
+            yield return Shot("Title");
+            Submit("online.play");yield return Shot("Modes");
+            Submit("online.simulated");Submit("notice.action");
             UI.Root.Q<TextField>("signin.wallet").value=id;
             Submit("signin.go");yield return WaitFor(()=>!App.Locked,"authorization");
             ExpectPage(Page.Setup);
@@ -74,13 +78,14 @@ namespace DivineEclipse.Tools
             yield return Await(App.Grant(),"faucet");
             Expect(App.Account.balance==App.Rules.faucet,"faucet amount");
             Log("Development faucet delivered "+App.Account.balance+" test USDC base units");
-            appStake();
+            appStake();yield return Shot("Loadout");
             yield return Await(App.Join(false),"search");
             Expect(App.Account.queued,"queue state");
             yield return Await(App.CancelSearch(),"cancel search");ExpectPage(Page.Home);
             appStake();yield return Await(App.Join(true),"bot fill");
             yield return WaitFor(()=>App.Flow.Here==Page.Draft&&!App.Locked,"draft");
             Expect(App.Match.Roster.Length==App.Rules.roomSize&&App.Match.Draft.champions.Length==16,"roster");
+            yield return Shot("Draft");
             Submit("choose-Inti");Submit("draft-confirm");yield return WaitFor(()=>!App.Locked,"pick");
             ExpectPage(Page.Payment);
             Expect(App.Champion=="Inti","pick result");
@@ -88,6 +93,7 @@ namespace DivineEclipse.Tools
             Submit("Head-tier-2");Submit("Torso-tier-1");Submit("Legs-tier-0");Submit("gear.play");
             yield return WaitFor(()=>!App.Locked&&App.Equipment==null,"set loadout");
             Expect(App.Due==App.Rules.ticket+4000000,"loadout total");
+            yield return Shot("Payment");
             Submit("pay-authorize");
             yield return WaitFor(()=>!App.Locked,"charge",4000);
             Expect(App.Paid&&App.Account.balance==App.Rules.faucet-App.Rules.ticket-4000000,"charge "+App.Flow.Message);
@@ -103,6 +109,7 @@ namespace DivineEclipse.Tools
             yield return Frames(10);
             Log("Paid champion moved "+View.Session.Player.position.Distance(start).ToString("F2")+" m on authoritative snapshots. Seq "+App.Match.Sequence);
             Expect(App.Account.activity.Count(e=>e.type=="ticket")==1,"ticket");
+            yield return Shot("Playing");
             int cursor=App.Match.Sequence;
             App.Controls.Detach();App.Match.Disconnected=true;
             yield return WaitFor(()=>App.Flow.Here==Page.Reconnecting,"loss");
@@ -114,27 +121,14 @@ namespace DivineEclipse.Tools
             Log("received combat");
             yield return WaitFor(()=>App.Match.Phase==Phase.SuddenDeath,"sudden");
             Log("received sudden");
-            yield return WaitFor(()=>App.WaitingOnHost,"ending");
-            Expect(App.Match.Result==null,"early client result");
-            bool ShowingWait()=>UI.Root.Query<Label>().ToList().Any(l=>l.text==Words.T("hud.operator"));
-            yield return WaitFor(()=>App.Flow.Here==Page.Match&&ShowingWait(),"host result banner");
-            yield return Frames(5);
-            Expect(!App.CanAct,"still taking inputs after combat");
-            Submit("hud.options");yield return Frames(3);
-            Expect(UI.Root.Q<Button>("hud.abandon")==null,"offered abandonment after combat");
-            Submit("go.home");yield return Frames(6);
-            ExpectPage(Page.Home);
-            string match=App.Match.Id;
-            Submit("go.resume");
-            yield return WaitFor(()=>App.Flow.Here==Page.Match&&ShowingWait(),"return to host result");
-            Expect(App.Match.Id==match&&App.WaitingOnHost&&App.Match.Result==null,"changed room on return");
-            Log("Reopened pending result after leaving the arena. No active controls, premature result or abandonment.");
-            Log("waiting on operator");
+            // No operator finish. Let the server resolve the surviving seats.
             yield return WaitFor(()=>App.Flow.Here==Page.Victory||App.Flow.Here==Page.Defeat,"server result",8000);
             Submit("ending.places");ExpectPage(Page.Results);
-            long amount=App.Selected.payout;
+            yield return WaitFor(()=>App.Selected.proof!=null,"read ledger proof");
+            Expect(App.Selected.proof.status=="local"&&!App.Selected.proof.anchored,"local proof");
+            yield return Shot("Results");long amount=App.Selected.payout;
             yield return Await(App.Settle(),"settlement");
-            ExpectPage(Page.Settlement);
+            ExpectPage(Page.Settlement);yield return Shot("Settlement");
             var wallet=App.Account;
             Expect(wallet.balance==App.Rules.faucet+App.Selected.Net,"settlement reconciliation");
             Expect(wallet.activity.Count(e=>e.type=="ticket")==1&&wallet.activity.Count(e=>e.type=="settlement")==1,"duplicate credit");
@@ -159,7 +153,11 @@ namespace DivineEclipse.Tools
             host.StartSession(new MockBackend(new TempWallet(),()=>wall,0),true,true);
             Expect(!App.Live&&App.Account==null,"adapter isolation");
             Log("Signed out and returned to an isolated mock with no session token.");
-            void appStake(){App.OpenStake();App.PreviewStake(3000001);}
+            void appStake()
+            {
+                App.OpenStake();Submit("tier-0-1000000");Submit("tier-2-3000000");Submit("online.hard");
+                Expect(App.Stake==4000000&&App.Rules.difficulty=="hard","queue preferences");
+            }
         }
     }
 }

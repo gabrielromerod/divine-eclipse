@@ -7,252 +7,252 @@ fx 178 Touch 0.390
 fx 178 Chime 0.260
 solved welcome 7.42 at 0.0,12.4
 at 240 welcome 10.00 over 9.6 modal False dt 0.04166667
-cue 241 training/funds 11.325
+cue 241 training/funds 12.350
 lesson funds path 0 start 0.00
 still 265 funds
-fx 452 Touch 0.390
-fx 452 Chime 0.260
-solved funds 8.75 at 0.0,12.4
-at 240 funds 10.00 over 11.325 modal False dt 0.04166667
-cue 524 training/future 8.975
+fx 471 Touch 0.390
+fx 471 Chime 0.260
+solved funds 9.54 at 0.0,12.4
+at 240 funds 10.00 over 12.35 modal False dt 0.04166667
+cue 549 training/future 8.975
 lesson future path 0 start 0.00
-still 548 future
-fx 691 Touch 0.390
-fx 691 Chime 0.260
+still 573 future
+fx 716 Touch 0.390
+fx 716 Chime 0.260
 solved future 6.92 at 0.0,12.4
-cue 751 training/pot 10.875
+cue 776 training/pot 10.875
 lesson pot path 0 start 0.00
-still 775 pot
-fx 953 Touch 0.390
-fx 953 Chime 0.260
+still 800 pot
+fx 978 Touch 0.390
+fx 978 Chime 0.260
 solved pot 8.37 at 0.0,12.4
 at 240 pot 10.00 over 10.875 modal False dt 0.04166667
-cue 1023 training/stake 10.675
+cue 1048 training/stake 10.675
 lesson stake path 0 start 0.00
-still 1047 stake
-fx 1222 Touch 0.390
-fx 1222 Chime 0.260
+still 1072 stake
+fx 1247 Touch 0.390
+fx 1247 Chime 0.260
 solved stake 8.25 at 0.0,12.4
 at 240 stake 10.00 over 10.675 modal False dt 0.04166667
-cue 1290 training/map 9.125
+cue 1315 training/map 9.125
 lesson map path 0 start 0.00
-still 1314 map
-fx 1460 Touch 0.390
-fx 1460 Chime 0.260
+still 1339 map
+fx 1485 Touch 0.390
+fx 1485 Chime 0.260
 solved map 7.04 at 0.0,12.4
-cue 1520 training/olympus 8.925
+cue 1545 training/olympus 8.925
 lesson olympus path 0 start 0.00
-still 1544 olympus
-fx 1686 Touch 0.390
-fx 1686 Chime 0.260
+still 1569 olympus
+fx 1711 Touch 0.390
+fx 1711 Chime 0.260
 solved olympus 6.87 at 0.0,12.4
-cue 1746 training/desert 9.550
+cue 1771 training/desert 9.550
 lesson desert path 0 start 0.00
-still 1770 desert
-fx 1924 Touch 0.390
-fx 1924 Chime 0.260
+still 1795 desert
+fx 1949 Touch 0.390
+fx 1949 Chime 0.260
 solved desert 7.37 at 0.0,12.4
-cue 1986 training/shrines 9.425
+cue 2011 training/shrines 9.425
 lesson shrines path 0 start 0.00
-still 2010 shrines
-fx 2162 Touch 0.390
-fx 2162 Chime 0.260
+still 2035 shrines
+fx 2187 Touch 0.390
+fx 2187 Chime 0.260
 solved shrines 7.29 at 0.0,12.4
-cue 2223 training/andes 10.000
+cue 2248 training/andes 10.000
 lesson andes path 0 start 0.00
-still 2247 andes
-fx 2409 Touch 0.390
-fx 2409 Chime 0.260
+still 2272 andes
+fx 2434 Touch 0.390
+fx 2434 Chime 0.260
 solved andes 7.71 at 0.0,12.4
 at 240 andes 10.00 over 10 modal False dt 0.04166667
-cue 2474 training/move 8.375
+cue 2499 training/move 8.375
 lesson move path 1 start 3.15
-still 2498 move
-fx 2524 Chime 0.260
+still 2523 move
+fx 2549 Chime 0.260
 solved move 2.08 at 0.0,14.1
-still 2618 move-action
-cue 2686 training/cache 8.200
+still 2643 move-action
+cue 2711 training/cache 8.200
 lesson cache path 0 start 1.65
-still 2710 cache
-fx 2839 Touch 0.390
-fx 2839 Chime 0.260
+still 2735 cache
+fx 2864 Touch 0.390
+fx 2864 Chime 0.260
 solved cache 6.33 at 0.0,14.1
-cue 2894 training/basic 8.850
+cue 2919 training/basic 8.850
 lesson basic path 1 start 6.50
-still 2918 basic
-fx 2957 Cast 0.273
-fx 2963 Chime 0.260
+still 2943 basic
+fx 2982 Cast 0.273
+fx 2988 Chime 0.260
 solved basic 2.88 at 0.0,14.1
-still 3038 basic-action
-cue 3118 training/one 8.150
+still 3063 basic-action
+cue 3143 training/one 8.150
 lesson one path 1 start 6.50
-still 3142 one
-fx 3212 Chime 0.260
-fx 3212 Cast 0.488
+still 3167 one
+fx 3237 Chime 0.260
+fx 3237 Cast 0.488
 solved one 3.92 at 0.0,14.1
-still 3262 one-action
-cue 3325 training/two 8.700
+still 3287 one-action
+cue 3350 training/two 8.700
 lesson two path 1 start 6.50
-still 3349 two
-fx 3424 Chime 0.260
-fx 3424 Cast 0.488
+still 3374 two
+fx 3449 Chime 0.260
+fx 3449 Cast 0.488
 solved two 4.13 at 0.0,14.1
-still 3469 two-action
-cue 3545 training/ultimate 10.325
+still 3494 two-action
+cue 3570 training/ultimate 10.325
 lesson ultimate path 1 start 6.50
-still 3569 ultimate
-fx 3654 Chime 0.260
-fx 3654 Cast 0.488
+still 3594 ultimate
+fx 3679 Chime 0.260
+fx 3679 Cast 0.488
 solved ultimate 4.54 at 0.0,14.1
-still 3689 ultimate-action
+still 3714 ultimate-action
 at 240 ultimate 10.00 over 10.325 modal False dt 0.04166667
-cue 3804 training/floor 8.875
+cue 3829 training/floor 8.875
 lesson floor path 1 start 4.89
-still 3828 floor
-fx 3839 Chime 0.260
+still 3853 floor
+fx 3864 Chime 0.260
 solved floor 1.46 at 0.0,15.6
-still 3948 floor-action
-cue 4028 training/minor 10.025
+still 3973 floor-action
+cue 4053 training/minor 10.025
 lesson minor path 1 start 1.92
-fx 4040 Impact 0.260
-still 4052 minor
-fx 4080 Impact 0.260
-fx 4091 Cast 0.273
-fx 4115 Cast 0.273
-fx 4119 Impact 0.260
-fx 4139 Cast 0.273
-fx 4158 Impact 0.260
-fx 4163 Cast 0.273
-fx 4164 Chime 0.260
+fx 4065 Impact 0.260
+still 4077 minor
+fx 4105 Impact 0.260
+fx 4116 Cast 0.273
+fx 4140 Cast 0.273
+fx 4144 Impact 0.260
+fx 4164 Cast 0.273
+fx 4183 Impact 0.260
+fx 4188 Cast 0.273
+fx 4189 Chime 0.260
 solved minor 5.67 at 0.0,15.6
-still 4172 minor-action
+still 4197 minor-action
 at 240 minor 10.00 over 10.025 modal False dt 0.04166667
-cue 4280 training/boss 9.025
+cue 4305 training/boss 9.025
 lesson boss path 0 start 3.15
-still 4304 boss
-fx 4448 Touch 0.390
-fx 4448 Chime 0.260
+still 4329 boss
+fx 4473 Touch 0.390
+fx 4473 Chime 0.260
 solved boss 6.96 at 0.0,15.6
-cue 4508 training/accept 8.575
+cue 4533 training/accept 8.575
 lesson accept path 0 start 15.45
-still 4532 accept
-fx 4668 Touch 0.390
-fx 4668 Chime 0.260
+still 4557 accept
+fx 4693 Touch 0.390
+fx 4693 Chime 0.260
 solved accept 6.62 at 0.0,15.6
-cue 4725 training/altar 12.550
+cue 4750 training/altar 12.550
 lesson altar path 3 start 15.45
-still 4749 altar
-still 4869 altar-action
+still 4774 altar
+still 4894 altar-action
 at 240 altar 10.00 over 12.55 modal False dt 0.04166667
 at 480 altar 20.00 over 12.55 modal False dt 0.04166667
 at 720 altar 30.00 over 12.55 modal False dt 0.04166667
-fx 5545 Chime 0.260
+fx 5570 Chime 0.260
 solved altar 34.17 at -0.2,30.3
-cue 5546 training/ledger 9.800
+cue 5571 training/ledger 9.800
 lesson ledger path 0 start 17.86
-still 5570 ledger
-fx 5729 Touch 0.390
-fx 5729 Chime 0.260
+still 5595 ledger
+fx 5754 Touch 0.390
+fx 5754 Chime 0.260
 solved ledger 7.58 at -0.2,30.3
 at 240 ledger 10.00 over 9.8 modal False dt 0.04166667
-cue 5792 training/pickup 9.075
+cue 5817 training/pickup 9.075
 lesson pickup path 1 start 7.74
-still 5816 pickup
-fx 5863 Chime 0.260
+still 5841 pickup
+fx 5888 Chime 0.260
 solved pickup 2.96 at 0.0,36.7
-still 5936 pickup-action
-cue 6021 training/secure 8.650
+still 5961 pickup-action
+cue 6046 training/secure 8.650
 lesson secure path 1 start 22.35
-still 6045 secure
-fx 6142 Chime 0.260
+still 6070 secure
+fx 6167 Chime 0.260
 solved secure 5.04 at -0.8,54.6
-still 6165 secure-action
-cue 6240 training/lost 9.500
+still 6190 secure-action
+cue 6265 training/lost 9.500
 lesson lost path 0 start 42.23
-still 6264 lost
-fx 6417 Touch 0.390
-fx 6417 Chime 0.260
+still 6289 lost
+fx 6442 Touch 0.390
+fx 6442 Chime 0.260
 solved lost 7.33 at -0.8,54.6
-cue 6479 training/alliance 11.800
+cue 6504 training/alliance 11.800
 lesson alliance path 0 start 42.23
-still 6503 alliance
-fx 6699 Touch 0.390
-fx 6699 Chime 0.260
+still 6528 alliance
+fx 6724 Touch 0.390
+fx 6724 Chime 0.260
 solved alliance 9.12 at -0.8,54.6
 at 240 alliance 10.00 over 11.8 modal False dt 0.04166667
-cue 6773 training/trade 9.450
+cue 6798 training/trade 9.450
 lesson trade path 0 start 4.38
-still 6797 trade
-fx 6949 Touch 0.390
-fx 6949 Chime 0.260
+still 6822 trade
+fx 6974 Touch 0.390
+fx 6974 Chime 0.260
 solved trade 7.29 at -0.8,54.6
-cue 7011 training/forge 10.000
+cue 7036 training/forge 10.000
 lesson forge path 0 start 4.38
-still 7035 forge
-fx 7197 Touch 0.390
-fx 7197 Chime 0.260
+still 7060 forge
+fx 7222 Touch 0.390
+fx 7222 Chime 0.260
 solved forge 7.71 at -0.8,54.6
 at 240 forge 10.00 over 10 modal False dt 0.04166667
-cue 7262 training/combat 8.700
+cue 7287 training/combat 8.700
 lesson combat path 0 start 0.00
-still 7286 combat
-fx 7424 Touch 0.390
-fx 7424 Chime 0.260
+still 7311 combat
+fx 7449 Touch 0.390
+fx 7449 Chime 0.260
 solved combat 6.71 at 0.0,12.4
-cue 7482 training/exit 9.550
+cue 7507 training/exit 9.550
 lesson exit path 1 start 5.10
-still 7506 exit
-fx 7542 Chime 0.260
+still 7531 exit
+fx 7567 Chime 0.260
 solved exit 2.50 at 0.0,16.3
-still 7626 exit-action
-cue 7722 training/return 8.325
+still 7651 exit-action
+cue 7747 training/return 8.325
 lesson return path 1 start 3.85
-still 7746 return
-fx 7770 Chime 0.260
+still 7771 return
+fx 7795 Chime 0.260
 solved return 2.00 at 0.0,15.0
-still 7866 return-action
-cue 7933 training/relic 10.850
+still 7891 return-action
+cue 7958 training/relic 10.850
 lesson relic path 0 start 2.57
-still 7957 relic
-fx 8135 Touch 0.390
-fx 8135 Chime 0.260
+still 7982 relic
+fx 8160 Touch 0.390
+fx 8160 Chime 0.260
 solved relic 8.37 at 0.0,15.0
 at 240 relic 10.00 over 10.85 modal False dt 0.04166667
-cue 8205 training/prizes 10.775
+cue 8230 training/prizes 10.775
 lesson prizes path 0 start 2.57
-still 8229 prizes
-fx 8406 Touch 0.390
-fx 8406 Chime 0.260
+still 8254 prizes
+fx 8431 Touch 0.390
+fx 8431 Chime 0.260
 solved prizes 8.33 at 0.0,15.0
 at 240 prizes 10.00 over 10.775 modal False dt 0.04166667
-cue 8475 training/leave 11.175
+cue 8500 training/leave 11.175
 lesson leave path 0 start 2.57
-still 8499 leave
-fx 8683 Touch 0.390
-fx 8683 Chime 0.260
+still 8524 leave
+fx 8708 Touch 0.390
+fx 8708 Chime 0.260
 solved leave 8.62 at 0.0,15.0
 at 240 leave 10.00 over 11.175 modal False dt 0.04166667
-cue 8754 training/disconnect 13.300
+cue 8779 training/disconnect 13.300
 lesson disconnect path 0 start 2.57
-still 8778 disconnect
+still 8803 disconnect
 at 240 disconnect 10.00 over 13.3 modal False dt 0.04166667
-fx 9001 Touch 0.390
-fx 9001 Chime 0.260
+fx 9026 Touch 0.390
+fx 9026 Chime 0.260
 solved disconnect 10.25 at 0.0,15.0
-cue 9084 training/settle 9.775
+cue 9109 training/settle 9.775
 lesson settle path 0 start 2.57
-still 9108 settle
-fx 9266 Touch 0.390
-fx 9266 Chime 0.260
+still 9133 settle
+fx 9291 Touch 0.390
+fx 9291 Chime 0.260
 solved settle 7.54 at 0.0,15.0
 at 240 settle 10.00 over 9.775 modal False dt 0.04166667
-cue 9330 training/finish 9.450
+cue 9355 training/finish 9.450
 lesson finish path 0 start 2.57
-still 9354 finish
-fx 9506 Touch 0.390
-fx 9506 Chime 0.260
+still 9379 finish
+fx 9531 Touch 0.390
+fx 9531 Chime 0.260
 solved finish 7.29 at 0.0,15.0
-fx 9568 Rise 0.520
-still 9569 finished
-ffmpeg 0 frames 9569 at 24 fps
+fx 9593 Rise 0.520
+still 9594 finished
+ffmpeg 0 frames 9594 at 24 fps
 PASS

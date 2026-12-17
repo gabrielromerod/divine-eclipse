@@ -48,6 +48,11 @@ namespace DivineEclipse.Menu
 #endif
         {
             Settings=GameSettings.Load();
+            Settings.address=PlayerPrefs.GetString("divine.server",Settings.address);
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if(Uri.TryCreate(Application.absoluteURL,UriKind.Absolute,out var site)&&site.Scheme=="https")
+                Settings.address=site.GetLeftPart(UriPartial.Authority);
+#endif
             Options=Preferences.Read();Options.Apply();
             document=GetComponent<UIDocument>();
             panel=Instantiate(document.panelSettings);
@@ -88,7 +93,20 @@ namespace DivineEclipse.Menu
             }
             Sandbox=sandbox;
             App=new PlayerJourney(adapter);
-            ScreenUI=new JourneySurface(document.rootVisualElement,App,JourneyAssets.Load()){Prefs=Options};
+            ScreenUI=new JourneySurface(document.rootVisualElement,App,JourneyAssets.Load()){Prefs=Options,WalletStage=()=>(adapter as LiveBackend)?.WalletStage};
+            ScreenUI.SwitchServer=(server,online)=>{
+                if(Sandbox||!App.CanSwitch)return;
+                try
+                {
+                    var next=online?Adapter.Live:Adapter.Mock;
+                    Settings.address=server;
+                    var backend=Create(next);
+                    Settings.backend=next;
+                    StartSession(backend,false);
+                }
+                catch(Exception e){ScreenUI.Alert(PlayerJourney.Code(e));}
+            };
+            ScreenUI.ServerAddress=Settings.address;
             ScreenUI.Opened+=Opened;ScreenUI.DebugRequested+=Developer;
             BindRuntime();
             if(!skipBoot)_=App.Boot(!Options.introSeen&&!sandbox,sandbox?null:Options.remembered);

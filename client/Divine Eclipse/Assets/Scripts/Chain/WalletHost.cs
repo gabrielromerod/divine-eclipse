@@ -1,28 +1,44 @@
+using System;
+using System.Threading.Tasks;
 using Solana.Unity.SDK;
 using UnityEngine;
 
 namespace DivineEclipse.Chain
 {
-    /// <summary>
-    /// Creates the one SDK object the Solana wallet needs, pointed at Devnet, and keeps it between scenes.
-    /// The SDK normally gets its wallet options from the editor; here they are set in code, or the login fails
-    /// with a null reference.
-    /// </summary>
     static class WalletHost
     {
-        public static void Ensure()
+        // Android sessions live in memory only. A cold launch needs a new wallet connection.
+        sealed class MemoryCache : IMwaAuthCache
         {
-            if (Web3.Instance != null) return;
-            var host = new GameObject("Solana Web3");
-            Object.DontDestroyOnLoad(host);
-            var web3 = host.AddComponent<Web3>();
-            web3.rpcCluster = RpcCluster.DevNet;
-            web3.solanaWalletAdapterOptions = new SolanaWalletAdapterOptions
+            string token;
+            public Task<string> Get()=>Task.FromResult(token);
+            public Task Set(string value){if(!string.IsNullOrEmpty(value))token=value;return Task.CompletedTask;}
+            public Task Clear(){token=null;return Task.CompletedTask;}
+        }
+        const string Site="https://github.com/gabrielromerod/divine-eclipse";
+        public static SolanaWalletAdapter Create()
+        {
+            if(Web3.Instance==null)
             {
-                solanaMobileWalletAdapterOptions = new SolanaMobileWalletAdapterOptions { name = "Divine Eclipse" },
-                solanaWalletAdapterWebGLOptions = new SolanaWalletAdapterWebGLOptions(),
-                phantomWalletOptions = new PhantomWalletOptions(),
+                var host=new GameObject("Solana Web3");
+                UnityEngine.Object.DontDestroyOnLoad(host);
+                host.AddComponent<Web3>();
+            }
+            var web3=Web3.Instance;
+            web3.rpcCluster=RpcCluster.DevNet;
+            web3.autoConnectOnStartup=false;
+            var options=web3.solanaWalletAdapterOptions=new SolanaWalletAdapterOptions
+            {
+                solanaMobileWalletAdapterOptions=new SolanaMobileWalletAdapterOptions
+                    { name="Divine Eclipse",identityUri=Site,iconUri="/favicon.ico",keepConnectionAlive=false },
+                solanaWalletAdapterWebGLOptions=new SolanaWalletAdapterWebGLOptions(),
+                phantomWalletOptions=new PhantomWalletOptions
+                {
+                    DeeplinkUrlScheme="divineeclipse",AppMetaDataUrl=Site,
+                    SessionEncryptionPassword=Guid.NewGuid().ToString("N")+Guid.NewGuid().ToString("N")
+                }
             };
+            return new SolanaWalletAdapter(options,RpcCluster.DevNet,authCache:new MemoryCache());
         }
     }
 }

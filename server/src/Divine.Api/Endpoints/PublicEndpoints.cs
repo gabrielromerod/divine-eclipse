@@ -33,6 +33,7 @@ namespace Divine.Api.Endpoints
                 maxArmor = Usdc.MaxArmor,
                 curve = new { baseDurability = ArmorCurve.BaseDurability, maxGain = ArmorCurve.MaxGain, midpoint = ArmorCurve.Midpoint },
                 roomSize = MatchDirector.RoomSize,
+                botFillSeconds = config.GetValue<int>("BotFillSeconds"),
                 fundingSeconds = MatchTiming.FundingSeconds,
                 preparationSeconds = MatchTiming.PreparationSeconds,
                 combatEndSeconds = MatchTiming.CombatEndSeconds,

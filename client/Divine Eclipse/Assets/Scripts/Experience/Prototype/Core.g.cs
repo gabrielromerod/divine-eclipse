@@ -1820,18 +1820,19 @@ using System.Linq;
         public IBotSeats? Seats { get; set; }
 
         public MatchEntry? Enqueue(string wallet, long stake, bool withBots = false,
-            string mode = "simulated", string difficulty = "normal")
+            string mode = "simulated", string difficulty = "normal", long[]? pieces = null)
         {
             Guard.Require(mode == "simulated" || mode == "solana", "BAD_MODE");
             Guard.Require(difficulty == "easy" || difficulty == "normal" || difficulty == "hard", "BAD_DIFFICULTY");
             if (stake < 0 || stake > Usdc.MaxEntryStake) throw new ArgumentOutOfRangeException(nameof(stake));
             if (IsQueued(wallet) || OpenMatchOf(wallet) != null) throw new InvalidOperationException("ALREADY_IN_MATCH");
+            var chosen = new QueueSeat(wallet,stake,pieces);
             if (withBots)
-                return Create(new List<KeyValuePair<string, long>> { new KeyValuePair<string, long>(wallet, stake) }, mode, difficulty);
+                return Create(new List<QueueSeat> { chosen }, mode, difficulty);
             string key = mode;
             if (!_queues.TryGetValue(key, out var queue)) _queues[key] = queue = new MatchQueue(RoomSize);
             string level = queue.Difficulty;
-            var room = queue.Add(wallet, stake, _clock.NowSeconds, difficulty);
+            var room = queue.Add(chosen, _clock.NowSeconds, difficulty);
             return room == null ? null : Create(room, mode, level);
         }
 
@@ -1842,22 +1843,23 @@ using System.Linq;
             queue.Remove(wallet);
         }
 
-        private MatchEntry Create(List<KeyValuePair<string, long>> room, string mode, string difficulty)
+        private MatchEntry Create(List<QueueSeat> room, string mode, string difficulty)
         {
             string id = "m" + (_counter + 1);
             int missing = RoomSize - room.Count;
             var bots = mode == "simulated" ? BotRoster.Names(id, missing) : ChainSeats(missing);
             if (bots.Count > 0 && mode == "simulated" && _faucet == null) throw new InvalidOperationException("BOTS_UNAVAILABLE");
-            foreach (string bot in bots) room.Add(new KeyValuePair<string, long>(bot, 0));
-            Guard.Require(room.Select(p => p.Key).Distinct().Count() == RoomSize, "BAD_ROSTER");
+            foreach (string bot in bots) room.Add(new QueueSeat(bot, 0));
+            Guard.Require(room.Select(p => p.Wallet).Distinct().Count() == RoomSize, "BAD_ROSTER");
             ILedgerPort ledger = _ledgerFor(id);
             var match = new Match(id, RoomSize, _store == null ? _clock : new MatchTime(_clock.NowSeconds), _custody, ledger);
-            foreach (var player in room) match.Join(player.Key, player.Value);
-            var draws = ChampionDraw.For(room.Select(p => p.Key).ToList(), ++_counter * 7919);
+            foreach (var player in room) match.Join(player.Wallet, player.Stake);
+            foreach (var player in room) if (player.Pieces != null) match.SetLoadout(player.Wallet, player.Pieces);
+            var draws = ChampionDraw.For(room.Select(p => p.Wallet).ToList(), ++_counter * 7919);
             var entry = new MatchEntry(id, match, ledger, draws, mode, bots, difficulty);
             _matches[id] = entry;
             _store?.Attach(entry);
-            foreach (var player in room) _openMatchOf[player.Key] = id;
+            foreach (var player in room) _openMatchOf[player.Wallet] = id;
             if (Seats == null && mode == "simulated")
             {
                 foreach (var bot in bots)
@@ -2086,8 +2088,7 @@ using System.Linq;
 
         private sealed class Waiter
         {
-            public string Wallet = "";
-            public long Stake;
+            public QueueSeat Seat = null!;
             public long Since;
             public string Difficulty = "normal";
         }
@@ -2096,33 +2097,56 @@ using System.Linq;
 
         public string Difficulty => _waiting.Count == 0 ? "normal" : _waiting[0].Difficulty;
         public int Count => _waiting.Count;
-        public bool Contains(string wallet) => _waiting.Any(w => w.Wallet == wallet);
+        public bool Contains(string wallet) => _waiting.Any(w => w.Seat.Wallet == wallet);
 
         /// <summary>Adds a player. Returns a full room when enough are waiting, otherwise null.</summary>
-        public List<KeyValuePair<string, long>>? Add(string wallet, long stake, long now, string difficulty = "normal")
+        public List<QueueSeat>? Add(QueueSeat seat, long now, string difficulty = "normal")
         {
-            _waiting.Add(new Waiter { Wallet = wallet, Stake = stake, Since = now, Difficulty = difficulty });
+            _waiting.Add(new Waiter { Seat = seat, Since = now, Difficulty = difficulty });
             if (_waiting.Count < _roomSize) return null;
             return Take(_roomSize);
         }
 
         public void Remove(string wallet)
         {
-            if (_waiting.RemoveAll(w => w.Wallet == wallet) == 0) throw new InvalidOperationException("NOT_QUEUED");
+            if (_waiting.RemoveAll(w => w.Seat.Wallet == wallet) == 0) throw new InvalidOperationException("NOT_QUEUED");
         }
 
         /// <summary>Everyone waiting once the longest wait reaches the limit, else nothing.</summary>
-        public List<KeyValuePair<string, long>>? TakeIfWaitedLongerThan(long seconds, long now)
+        public List<QueueSeat>? TakeIfWaitedLongerThan(long seconds, long now)
         {
             if (_waiting.Count == 0 || now - _waiting[0].Since < seconds) return null;
             return Take(_waiting.Count);
         }
 
-        private List<KeyValuePair<string, long>> Take(int count)
+        private List<QueueSeat> Take(int count)
         {
-            var room = _waiting.Take(count).Select(w => new KeyValuePair<string, long>(w.Wallet, w.Stake)).ToList();
+            var room = _waiting.Take(count).Select(w => w.Seat).ToList();
             _waiting.RemoveRange(0, count);
             return room;
+        }
+    }
+}
+#endregion
+
+#region src/Divine.Core/Matchmaking/QueueSeat.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Linq;
+    internal sealed class QueueSeat
+    {
+        public string Wallet {get;}
+        public long Stake {get;}
+        public long[]? Pieces {get;}
+
+        public QueueSeat(string wallet,long stake,long[]? pieces=null)
+        {
+            Wallet=wallet;Stake=stake;
+            if(pieces==null)return;
+            ArmorTiers.Validate(pieces);
+            Guard.Require(pieces.Sum()==stake,"BAD_LOADOUT");
+            Pieces=(long[])pieces.Clone();
         }
     }
 }

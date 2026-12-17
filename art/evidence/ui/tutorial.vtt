@@ -3,110 +3,110 @@ WEBVTT
 00:00:00.000 --> 00:00:09.600
 The eclipse is gathering over four realms. Here, you command Zeus. You can train at no cost, while we follow a reward from your first objective to your wallet.
 
-00:00:10.042 --> 00:00:21.367
-This build uses simulated Devnet test USDC. It has no real value. You cannot deposit, withdraw, or earn real money here. Choose the test wallet to continue.
+00:00:10.042 --> 00:00:22.392
+In training, the wallet is simulated. Online, you can choose simulation or sign with Phantom on Solana Devnet. All test funds have no real value. Choose the training wallet to continue.
 
-00:00:21.833 --> 00:00:30.808
+00:00:22.875 --> 00:00:31.850
 The proposed mainnet game would take a ticket and optional armor stake from your own wallet. If you earn nothing and your armor breaks, you could lose both.
 
-00:00:31.292 --> 00:00:42.167
+00:00:32.333 --> 00:00:43.208
 Imagine four players paying their tickets. Half the pot funds contracts, a tenth funds loot, and thirty percent funds prizes. The remaining tenth is the platform reserve.
 
-00:00:42.625 --> 00:00:53.300
+00:00:43.667 --> 00:00:54.342
 A stake buys protection. Three pieces absorb damage, with diminishing returns as you spend more. Intact value can come back at settlement. Preview the stake shown here.
 
-00:00:53.750 --> 00:01:02.875
+00:00:54.792 --> 00:01:03.917
 Read the arena before you move. Select the map to see the four regions around the Eclipse Sanctuary. Your starting point is just north of the center.
 
-00:01:03.333 --> 00:01:12.258
+00:01:04.375 --> 00:01:13.300
 Olympus rises in the north. Marked storm clouds can strike you off the trail. Watch the lightning warning and take the road. Find Olympus on the map.
 
-00:01:12.750 --> 00:01:22.300
+00:01:13.792 --> 00:01:23.342
 The river cuts through the Egyptian desert to the west. Sand slows you away from roads. Reeds can hide a champion from enemy targeting. Find the desert.
 
-00:01:22.750 --> 00:01:32.175
+00:01:23.792 --> 00:01:33.217
 East of the sanctuary, bamboo and tall grass conceal you between Japanese shrines. Attacking reveals you for two seconds. Select the eastern region.
 
-00:01:32.625 --> 00:01:42.625
+00:01:33.667 --> 00:01:43.667
 The Inca roads lead south through the Andes. High terraces extend your sight. If a passage collapses, use the alternate route. Select the mountains to return.
 
-00:01:43.083 --> 00:01:51.458
+00:01:44.125 --> 00:01:52.500
 Move with the left stick, arrow keys, or W A S D. Follow the gold diamond. Reach it to claim a training cache near the center.
 
-00:01:51.917 --> 00:02:00.117
+00:01:52.958 --> 00:02:01.158
 A cache gives armor to the first player who reaches it. The armor can protect you now, but the pickup itself puts no money in your wallet.
 
-00:02:00.583 --> 00:02:09.433
+00:02:01.625 --> 00:02:10.475
 A rival has appeared. Come within range and tap the basic attack, or hold Space. Watch your champion turn, release the bolt and recover.
 
-00:02:09.917 --> 00:02:18.067
+00:02:10.958 --> 00:02:19.108
 Now aim at the rival and press Q, or drag and release your first skill. Each ability has its own cooldown. There is no mana cost.
 
-00:02:18.542 --> 00:02:27.242
+00:02:19.583 --> 00:02:28.283
 Press E or use your second skill. We unlocked every ability for training. In a match, you need level two for this one. Watch the cooldown.
 
-00:02:27.708 --> 00:02:38.033
+00:02:28.750 --> 00:02:39.075
 Your Ultimate becomes available at level four. Use R or the largest skill button. Aim inside the highlighted area. The longer recovery makes timing important.
 
-00:02:38.500 --> 00:02:47.375
+00:02:39.542 --> 00:02:48.417
 During preparation, even a lethal hit leaves one health. Approach the creature with your training health reduced. Let it hit you once to see the protection.
 
-00:02:47.833 --> 00:02:57.858
+00:02:48.875 --> 00:02:58.900
 Your health is restored. Defeat the camp with your basic attack. Creatures grant experience and some grant temporary powers. They never pay test USDC.
 
-00:02:58.333 --> 00:03:07.358
+00:02:59.375 --> 00:03:08.400
 A buff camp shortens cooldowns. A regional boss grants a blessing and experience. A rival can take that reward with the final hit. Who gets it?
 
-00:03:07.833 --> 00:03:16.408
+00:03:08.875 --> 00:03:17.450
 Open contracts have a shared budget and an expiry time. Accept Altar of Faith. Follow the purple ring to earn a series of small credits.
 
-00:03:16.875 --> 00:03:29.425
+00:03:17.917 --> 00:03:30.467
 Stand inside the purple circle. Every fifteen seconds of control earns five cents in test USDC. Hold for two credits. Stepping away pauses the timer. Your paid ticks stay credited.
 
-00:03:51.083 --> 00:04:00.883
+00:03:52.125 --> 00:04:01.925
 Open the activity log. Each altar credit has a unique event identifier. Repeating a message cannot pay it twice. These funds are still inside the match.
 
-00:04:01.333 --> 00:04:10.408
+00:04:02.375 --> 00:04:11.450
 Loot arrives in waves. Follow the gold circle to pick up a bounty. Carrying a bounty leaves it at risk. Watch the carrying indicator as you approach.
 
-00:04:10.875 --> 00:04:19.525
+00:04:11.917 --> 00:04:20.567
 Deliver the bounty to the green sanctuary to secure it. If you fall or leave before delivery, the bounty drops and someone else can pick it up.
 
-00:04:20.000 --> 00:04:29.500
+00:04:21.042 --> 00:04:30.542
 The orange marker is the Lost Relic. Carry it to a sanctuary to complete the contract. The center relic is different. Select the orange objective.
 
-00:04:29.958 --> 00:04:41.758
+00:04:31.000 --> 00:04:42.800
 An alliance can divide a contract. Players propose shares in ten percent steps and must agree before the offer expires. Stand together at the same altar to finish. Pick a valid split.
 
-00:04:42.208 --> 00:04:51.658
+00:04:43.250 --> 00:04:52.700
 The forge spends provisional earnings on replacement armor, reducing the amount you take home. Set aside some training credit. Choose a plate you can afford.
 
-00:04:52.125 --> 00:05:02.125
+00:04:53.167 --> 00:05:03.167
 Stand by the regional sanctuary to buy your plate. A village also works. In this prototype, purchases complete immediately. No new money enters the pot.
 
-00:05:02.583 --> 00:05:11.283
+00:05:03.625 --> 00:05:12.325
 Enter combat. The health floor is gone and rival champions can eliminate you. Breaking their armor can credit you with a share of its value.
 
-00:05:11.750 --> 00:05:21.300
+00:05:12.792 --> 00:05:22.342
 The eclipse closes in stages. The boundary here is reduced for training. Walk beyond the ring until the danger warning appears. Stay ready to turn back.
 
-00:05:21.750 --> 00:05:30.075
+00:05:22.792 --> 00:05:31.117
 Outside the safe zone, damage rises as the eclipse tightens. Move toward the center. Getting caught outside in combat can end your match.
 
-00:05:30.542 --> 00:05:41.392
+00:05:31.583 --> 00:05:42.433
 In the Final Eclipse, hold the center alone for the time shown. Another champion inside contests the capture. Its fund comes from remaining contract and loot resources.
 
-00:05:41.875 --> 00:05:52.650
+00:05:42.917 --> 00:05:53.692
 Finish among the top three to earn a placement prize. Eligible players may also share unclaimed funds and forfeits. Compare those credits with the original cost of entry.
 
-00:05:53.125 --> 00:06:04.300
+00:05:54.167 --> 00:06:05.342
 Combat elimination preserves your earnings. Abandoning forfeits them to eligible players. Your ticket stays spent. Only intact armor up to your original stake can return.
 
-00:06:04.750 --> 00:06:18.050
+00:06:05.792 --> 00:06:19.092
 If your connection drops, return within sixty seconds. Missing the deadline counts as leaving. Server downtime pauses that clock. A verified cancellation before settlement refunds your ticket and armor stake.
 
-00:06:18.500 --> 00:06:28.275
+00:06:19.542 --> 00:06:29.317
 One settlement returns the payout to your test wallet. Subtract your ticket and stake to see what you gained or lost. A positive payout can still mean a loss.
 
-00:06:28.750 --> 00:06:38.200
+00:06:29.792 --> 00:06:39.242
 Your training balance stays here. On the home screen, open your wallet for test funds, or play a free practice round. Return to this lesson whenever you like.

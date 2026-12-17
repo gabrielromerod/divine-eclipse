@@ -3,7 +3,7 @@ subtitle	WAR OF THE PANTHEONS
 game.brand	DIVINE   /   ECLIPSE
 world	THE ECLIPSE SANCTUARY
 mode.mock	LOCAL SIMULATION
-mode.live	DEV SERVER
+mode.live	ONLINE   ·   SIMULATED
 mode.demo	GUIDED DEMO
 money.note	Devnet test USDC  ·  No real value
 money.amount	{0} test USDC
@@ -129,7 +129,7 @@ error.CAP_REACHED	The purchase would exceed the armor cap.
 error.NOT_AT_SHOP	Stand near a village or regional sanctuary to buy armor.
 error.NOT_ENDED	The result is still pending.
 error.NOT_FOUND	This match is no longer available.
-error.BAD_ADDRESS	Enter a valid HTTP or HTTPS game server address.
+error.BAD_ADDRESS	Enter an HTTPS server address or use HTTP on localhost.
 error.UNSUPPORTED	This feature is unavailable on this server.
 error.HTTP_ERROR	The server could not finish the request.
 error.BAD_RESPONSE	The server sent an unreadable response. Reconnect to refresh the match.
@@ -141,9 +141,9 @@ error.FORBIDDEN	This account cannot join the selected match.
 error.CODE	{0}  ·  {1}
 notice.kicker	TEST FUNDS ONLY
 notice.lead	Play with simulated funds. Nothing here can be cashed out.
-notice.today	All balances in this build use simulated Devnet test USDC with no real value. This mode never connects to a wallet app.
-notice.future	FUTURE WALLET DESIGN
-notice.risk	A future version would draw the ticket and armor stake from your own wallet. Rewards would be paid once after settlement. You could gain money or lose your entire entry.
+notice.today	In this queue, the server tracks test USDC in a simulated wallet. Nothing has real value and no tokens move between wallets.
+notice.future	ENTRY AND RISK
+notice.risk	Your ticket funds the pot. Broken armor is at risk. Leaving forfeits earnings. In a future real-money version, you could lose your entire entry.
 notice.action	I understand
 signin.kicker	DEVELOPMENT WALLET
 signin.wallet	Wallet name
@@ -152,7 +152,7 @@ signin.server	Sign in to the development server with a test identity.
 signin.safe	Use a nickname. Never enter a private key or recovery phrase.
 signin.go	Sign in
 signin.sdk	Connect wallet
-signin.future	This mode uses development identities. Connecting a wallet requires a Devnet server and a phone with a wallet app.
+signin.future	Choose Play online to find a Devnet server. Phantom needs a supported mobile device or browser.
 signin.prompt	3–64 characters
 setup.name	Nickname
 setup.country	Country
@@ -306,7 +306,7 @@ step.welcome	Enter the training grounds
 voice.training.welcome	The eclipse is gathering over four realms. Here, you command Zeus. You can train at no cost, while we follow a reward from your first objective to your wallet.
 do.welcome	Begin
 step.funds	Which funds can you use today?
-voice.training.funds	This build uses simulated Devnet test USDC. It has no real value. You cannot deposit, withdraw, or earn real money here. Choose the test wallet to continue.
+voice.training.funds	In training, the wallet is simulated. Online, you can choose simulation or sign with Phantom on Solana Devnet. All test funds have no real value. Choose the training wallet to continue.
 do.funds	Devnet test USDC
 wrong.funds	Real funds
 step.future	What could you lose in a future match?
@@ -498,7 +498,7 @@ wallet.sol	Preview only. A connected wallet would need test SOL for network fees
 wallet.received	Added {0} to your test wallet.
 wallet.limit	The faucet becomes available below {0}.
 wallet.grant	Get {0}
-wallet.risk	This build uses simulated funds. In a future mainnet match, entry and armor would come from your own wallet. A loss could cost both.
+wallet.risk	Simulated funds stay in this queue. In a future mainnet match, a loss could cost both your ticket and your armor stake.
 wallet.recent	Recent activity
 wallet.none	No entries yet. Request test funds to add your first transaction.
 wallet.begin	Choose an armor stake
@@ -742,7 +742,7 @@ ending.none	Standings are unavailable for this match.
 ending.settle	Check settlement
 cancel.kicker	ENTRY REVERSED
 cancel.wait	We’re waiting for a cancellation receipt.
-cancel.failure	The simulated server reported a verified failure. Cancellation rules apply. There is no abandonment penalty.
+cancel.failure	The server reported a verified failure. Cancellation rules apply. There is no abandonment penalty.
 cancel.expired	Funding expired before all entries were confirmed.
 cancel.early	The entry was cancelled before payment.
 cancel.host	The host cancelled this match. Only confirmed refund entries appear below.
@@ -755,7 +755,7 @@ settle.failed	Couldn’t verify the receipt
 settle.retry	Check again without paying again. Your result stays in history.
 settle.complete	Settlement confirmed
 settle.amount	{0} returned to your test balance.
-settle.bank	This build records a simulated wallet transfer. No real funds moved. An explorer link will be available when a chain receipt exists.
+settle.bank	The server credited your simulated balance. You can review the entries in Transactions.
 settle.link	Transaction link unavailable
 settle.empty	No settlement receipt is available yet.
 log.all	ALL ACTIVITY
@@ -807,7 +807,7 @@ bookpage.5	Camps and bosses
 bookpage.6	Armor
 bookpage.7	Leaving a match
 topic.wallet	What a ticket buys
-codex.wallet	Each of {1} players pays {0} to enter. Together those tickets fund a {2} pot. Your armor stake stays separate. This build simulates the wallet with Devnet test USDC. You cannot withdraw it.
+codex.wallet	Each of {1} players pays {0} to enter, funding a {2} pot. Armor stakes are separate. Simulated play uses a test balance. Phantom matches use test USDC on Solana Devnet. Neither has real value.
 topic.pot	Follow the pot
 codex.pot	Tickets set aside {0} for contracts, {1} for loot, {2} for final prizes and {3} for the platform reserve. Players share a limited pool. One credit cannot be paid twice.
 topic.credits	Where earnings come from
@@ -1245,7 +1245,7 @@ status.Cancelled	REFUND STATUS
 hud.operator	Awaiting the host’s final result
 hud.waitResult	The battle has ended. You can wait here or check your match from Home. Returning Home after battle doesn’t forfeit your earnings.
 error.TREASURY_NOT_SET	The server has no Devnet treasury address. Contact the operator.
-error.PHONE_REQUIRED	Connecting Phantom requires the Android or iOS build. On desktop, use a simulated server or the offline mode.
+error.PHONE_REQUIRED	Use Phantom on Android, iPhone or in a supported browser. The desktop app uses simulated play.
 error.WALLET_CONNECT	Open your wallet, select Solana Devnet and approve the connection.
 error.WALLET_TIMEOUT	Your wallet did not respond. Open it on Devnet and try again.
 error.USE_DEVNET_FAUCET	Request test USDC from the Circle faucet on Solana Devnet.
@@ -1253,13 +1253,13 @@ error.BAD_LOADOUT	Choose one available tier for each armor slot.
 devnet.lead	Solana Devnet wallet
 devnet.today	Use test USDC only. Switch your wallet to Solana Devnet. Your keys stay in the wallet app, where you approve sign-in and payment. These test tokens have no real value.
 devnet.connect	Connect with Phantom
-devnet.balance	{0:0.####} test SOL available for fees
+devnet.balance	{0:0.#########} test SOL available for fees
 devnet.faucet	The faucet buttons copy your public address. Paste it into the site and select Solana Devnet. You need test SOL and test USDC.
 devnet.sol	Get test SOL
 devnet.copy	Copy wallet address
 devnet.usdc	Get test USDC
 devnet.refresh	Refresh balances
-devnet.settlement	This is the server result. Check your Devnet wallet separately for a confirmed transfer of test USDC.
+devnet.settlement	Review the confirmed transaction in the Solana Devnet explorer. This build uses test USDC only.
 draft.assigned	Keep assignment
 draft.heading	DIVINE ECLIPSE    /    MATCH
 draft.pantheons	One champion per pantheon. Choosing another pantheon swaps assignments until a rival locks it.
@@ -1333,3 +1333,55 @@ eclipse.confirming	Confirming on Solana Devnet
 eclipse.signIn	Signing in
 eclipse.review	Review the request in your wallet before you approve it.
 eclipse.wait	Keep this screen open while we check your wallet.
+online.heading	Online play
+online.join	Play online
+online.play	Play on this server
+online.address	Game server
+online.connectInfo	Join the same server as your friends. You can play with a simulated balance or use Phantom on supported devices.
+online.secure	Use an HTTPS address. A local server can use HTTP on localhost or 127.0.0.1.
+online.connect	Connect to server
+online.offline	Switch to local practice
+online.mode	CHOOSE A QUEUE
+online.simulated	Simulated
+online.solana	Phantom · Devnet
+online.disabled	This server offers simulated play only. No wallet is required.
+online.desktop	The desktop app uses the simulated queue. Phantom is available in supported browsers and mobile builds.
+online.loadout	ARMOR   /   CHOOSE A PRICE PER PIECE
+online.armorInfo	Prices are in test USDC. Keep any piece at zero to enter without it. You can still change your gear before requesting payment.
+online.bots	BOT DIFFICULTY
+online.botRule	The first player in the queue sets bot difficulty. A full human room needs no bots.
+online.easy	Easy
+online.normal	Normal
+online.hard	Hard
+online.authorize	Sign for {0} in Phantom
+online.rejoin	Reconnect before time runs out to keep your earnings. The server pauses this clock during an outage.
+online.rejoinWait	Checking your place with the server. A server outage never counts as abandonment.
+proof.ticket	Ticket   ·   {0}   ↗
+proof.payout	Payout   ·   {0}   ↗
+proof.settlement	Settlement   ·   {0}   ↗
+proof.rollup	MagicBlock ledger   ·   {0}   ↗
+proof.copy	Copy
+proof.copied	Public signature copied.
+proof.simulated	Simulated match. No test USDC moved between wallets.
+proof.local	NOT ANCHORED
+proof.checking	Checking the MagicBlock record…
+proof.pending	Settlement delayed   ·   {0} pending
+proof.wait	Waiting for the match ledger and the Devnet transaction to be verified.
+proof.held	An operator is reviewing the ledger. Your payout is on hold until the records agree.
+proof.delayed	Verification is taking longer than expected. The server will check again automatically.
+proof.reason	Verification status   /   {0}
+proof.atomic	One transaction paid the whole room. The payout and settlement links share its signature.
+eclipse.preparing	Checking your Devnet ticket
+eclipse.verifying	Verifying the signed challenge
+error.QUOTE_LOCKED	The requested payment already includes your armor. Your loadout is locked.
+error.SOL_NEEDED	You need test SOL for the transaction fee. Open Wallet to get test SOL.
+error.DEVNET_UNAVAILABLE	Could not verify your balance on Solana Devnet. Reconnect and try again.
+error.WALLET_BUSY	Complete the open request in Phantom before starting another.
+error.BOTS_UNAVAILABLE	No funded test bots are available. Wait for other players or choose the simulated queue.
+error.MODE_MISMATCH	The account and the room use different queues. Sign out and select the correct queue.
+error.MODE_UNAVAILABLE	That queue is unavailable on this server.
+error.WALLET_MODE	Use a nickname in the simulated queue. Connect through Phantom for Devnet.
+error.PAYMENT_PENDING	We are still checking your payment. Retry to check the same signature.
+error.SESSION_REPLACED	This account opened the match on another device.
+online.risk	Approve only the listed amount in Phantom on Solana Devnet. The first request locks your armor selection. Leaving after play begins forfeits match earnings.
+error.BAD_WALLET	Use a valid nickname in the simulated queue or connect Phantom for Devnet.

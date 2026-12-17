@@ -6,7 +6,7 @@ namespace Divine.Api.Http
 
     public sealed record ProfileRequest(string Name, string Country);
 
-    public sealed record QueueRequest(long Stake, bool FillBots = false, string? Mode = null, string Difficulty = "normal");
+    public sealed record QueueRequest(long Stake, bool FillBots = false, string? Mode = null, string Difficulty = "normal", long[]? Pieces = null);
 
     public sealed record PaymentConfirmRequest(string? Signature,string? SignedTransaction=null);
 

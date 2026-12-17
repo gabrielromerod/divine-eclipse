@@ -66,14 +66,19 @@ namespace DivineEclipse.Experience
             var room=await Gate(Calls.Match(id));
             await Ledger(id,0);
             var result=RecordResult(id,obj,room.players);
-            if(path=="settlement")await Me();return result;
+            await Proof(result);
+            if(path=="settlement"&&result.complete)await Me();
+            return result;
         }
         Receipt RecordResult(string id,JToken obj,PlayerRow[] roster)
         {
             string[] standings=obj["standings"].Values<string>().ToArray();
             var amounts=((JObject)obj["payouts"]).Properties().ToDictionary(p=>p.Name,p=>(long)p.Value);
             var r=View(id).Receipt(standings,amounts,(string)obj["state"],0);
+            r.mode=PaymentMode;
+            r.complete=!Rules.devnetWallet;
             var me=roster.FirstOrDefault(w=>w.wallet==User.wallet);
+            if(me?.abandoned==true)r.reason="ABANDONED";
             r.heroes=standings.Select(w=>roster.FirstOrDefault(x=>x.wallet==w)?.champion).ToArray();
             r.pantheon=me?.pantheon;r.champion=me?.champion;
             r.winnerPantheon=roster.FirstOrDefault(w=>w.wallet==standings.FirstOrDefault())?.pantheon;

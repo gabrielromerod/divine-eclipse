@@ -50,8 +50,12 @@ namespace DivineEclipse.Net
 
         public static Awaitable<QuoteReply> Quote(long stake) => Api.Get<QuoteReply>("/stake-quote?amount=" + stake);
 
-        public static Awaitable<QueueReply> Queue(long stake, bool fillBots) =>
-            Api.Post<QueueReply>("/queue", "{\"stake\":" + stake + ",\"fillBots\":" + (fillBots ? "true" : "false") + "}");
+        public static Awaitable<QueueReply> Queue(long stake,bool fillBots,string mode="simulated",string difficulty="normal",long[] pieces=null) =>
+            Api.Post<QueueReply>("/queue",new JObject{["stake"]=stake,["fillBots"]=fillBots,
+                ["mode"]=mode,["difficulty"]=difficulty,["pieces"]=pieces==null?null:JArray.FromObject(pieces)}.ToString());
+
+        public static Awaitable<ProofReply> Proof(string id) =>
+            Api.Get<ProofReply>("/matches/"+System.Uri.EscapeDataString(id)+"/proof");
 
         public static Awaitable<QueueReply> LeaveQueue() => Api.Delete<QueueReply>("/queue");
 

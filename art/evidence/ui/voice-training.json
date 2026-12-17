@@ -12,14 +12,14 @@
     "file": "client/Divine Eclipse/Assets/Resources/Journey/Audio/training/welcome.wav"
   },
   "funds": {
-    "request": "7edb60144910e15d73b57d7ae84f5355fe66ea5e2dffd0e083cbc08291033e52",
-    "sha256": "ee6c3395f89e685b9c5f3df0d01f8f104b1f4ffacf4aa5991568e7054b728136",
+    "request": "ec0e121fccd4aa2f6f538948448cdb8e2d39a2b864ae7735281eaf0d6f208280",
+    "sha256": "dec1775b716488fe7d9285b04f077a91966aee82aead945f6df55174a80797ed",
     "voice": "af_heart",
     "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
     "speed": 1.065,
-    "seconds": 11.325,
-    "lufs": -18.34,
-    "truePeak": -2.03,
+    "seconds": 12.35,
+    "lufs": -18.06,
+    "truePeak": -2.0,
     "table": "voice.training.funds",
     "file": "client/Divine Eclipse/Assets/Resources/Journey/Audio/training/funds.wav"
   },

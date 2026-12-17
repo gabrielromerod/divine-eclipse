@@ -21,9 +21,11 @@ namespace DivineEclipse.Experience
         }
         void ApplyRoom(MatchReply info)
         {
-            if(info?.players==null||!info.players.Any(p=>p.wallet==User.wallet))
+            if(info?.players==null||info.mode!=PaymentMode||info.players.Length!=Rules.roomSize||!info.players.Any(p=>p.wallet==User.wallet))
                 throw new InvalidOperationException("BAD_RESPONSE");
+            clockOffset=info.now-DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             Current.Roster=info.players;Current.EndsAt=info.phaseEndsAt;
+            Current.Abandoned=info.players.Any(p=>p.wallet==User.wallet&&p.abandoned);
             Current.Transition(Enum.Parse<Phase>(info.state),true);
             if(Current.Playing&&info.players.Any(p=>p.wallet==User.wallet&&!p.alive))Current.Eliminated=true;
         }
@@ -32,6 +34,7 @@ namespace DivineEclipse.Experience
             Detach();
             await Match(id);
             if(Current.Terminal){await Result(id);return;}
+            if(Current.Abandoned){await Ledger(id,Current.Sequence);return;}
             if(Current.Phase==Phase.Funding||Current.Phase==Phase.Ending||Current.Phase==Phase.Settling)return;
             Current.Snapshot=null;
             var channel=socket=new MatchSocket();
@@ -101,7 +104,9 @@ namespace DivineEclipse.Experience
                 case "MatchEnded":
                     RecordResult(Current.Id,j["result"],Current.Roster);
                     User.pendingResult=Current.Id;Detach();break;
-                case "Error":Error?.Invoke(message.code);return;
+                case "Error":
+                    if(message.code is "RESUME_EXPIRED" or "SESSION_REPLACED"){Lost(message.code);return;}
+                    Error?.Invoke(message.code);return;
                 case "ForgeResult":Current.Notice(new EventRow{kind="Forge"+(string)j["status"]});break;
                 default:
                     if(j["contract"] is JObject contract)

@@ -155,6 +155,8 @@ namespace DivineEclipse.Experience
             }
             else if(paid)
             {
+                if(App.DevnetWallet&&App.Match.TicketSignature!=null)
+                    TransactionButton(quote,"proof.ticket",App.Match.TicketSignature);
                 if(App.Match.Playing)
                     Btn(quote,"pay.enter",App.EnterArena,"primary");
                 else
@@ -166,9 +168,9 @@ namespace DivineEclipse.Experience
             }
             else
             {
-                if(!App.Guided)Btn(quote,"gear.equip",()=>_=App.OpenEquipment(),"compact outline");
-                LabelAt(quote,T("pay.risk"),"small copy quiet break");
-                var pay=ButtonAt(quote,"pay-authorize",T("pay.simulate",Show(App.Due)),()=>_=App.Pay(),"primary");
+                if(!App.Guided&&(!App.DevnetWallet||App.Intent==null))Btn(quote,"gear.equip",()=>_=App.OpenEquipment(),"compact outline");
+                LabelAt(quote,T(App.DevnetWallet?"online.risk":"pay.risk"),"small copy quiet break");
+                var pay=ButtonAt(quote,"pay-authorize",T(App.DevnetWallet?"online.authorize":"pay.simulate",Show(App.Due)),()=>_=App.Pay(),"primary");
                 Btn(quote,"pay.cancel",OfferCancel,"outline");
                 RegisterTick(t=>pay.SetEnabled(App.SecondsLeft>0));
             }

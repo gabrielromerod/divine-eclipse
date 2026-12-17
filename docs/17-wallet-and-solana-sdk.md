@@ -5,12 +5,12 @@ How a player signs in with a real Solana wallet on Devnet, which screen comes ne
 ## Who holds what
 
 - The player's wallet app holds the player's private key and asks for approval. Unity uses the public address and signed responses. Never enter a private key or recovery phrase in the game.
-- The server verifies the player's signature. Only the optional server payout service needs its own custody key. See [server ownership](../server/AGENTS.md).
+- The server signs the proposed deposit, verifies the returning player signature and submits the transaction. The server holds the Devnet treasury key outside Unity. The [program](../programs/README.md) controls custody for each funded match.
 - Use test SOL and test USDC on Solana Devnet only. Neither token has monetary value. The [wallet app decision](decisions/2026-12-17-wallet-app-only.md) removed the earlier in-game test wallet.
 
 ## The flow
 
-Menu defaults to offline simulation. To use [Live](17-client-states-and-screens.md#switch-to-livebackend), press F8 or tap the mode label five times, enter the server address and select **Live adapter**. The server advertises `walletMode` in `GET /config`.
+Menu starts offline. Choose **Play online**, enter the API base address and choose **Connect to server**. The client reads `modes`, `ledger`, `cluster`, `mint`, `program` and `treasury` from `GET /config`. It enables funded entry only for the trusted Devnet deployment on a supported platform.
 
 | Step | Screen | What happens |
 | --- | --- | --- |
@@ -18,13 +18,12 @@ Menu defaults to offline simulation. To use [Live](17-client-states-and-screens.
 | 2 | Wallet approval | The wallet signs the challenge. The server verifies it and opens the session. |
 | 3 | Profile | Choose a nickname, country and portrait. Complete the tutorial before queueing. |
 | 4 | Home → Wallet | Read the balance and copy the address. In Solana mode, the [SOL](https://faucet.solana.com) and [USDC](https://faucet.circle.com) faucet buttons copy the public address and open the corresponding site. Select Solana Devnet there. |
-| 5 | Payment | Review ticket and armor. In Solana mode the wallet approves a test USDC transfer to the configured Devnet treasury. The client reuses the signature for confirmation retries. |
+| 5 | Payment | Review ticket and armor. The [deposit checker](../client/Divine%20Eclipse/Assets/Scripts/Chain/TicketPayment.cs) verifies the complete two-signer message before approval. Unity submits only the player's signature and reuses it for retries. |
+| 6 | Results and settlement | Show the ledger status. The same atomic transfer can prove settlement and payout. Link to receipts only when available. Show the pending amount and reason for delays and holds. |
 
 ## Wallet initialization
 
-On Android and iOS, [`SolanaWallet.ConnectPhoneApp()`](../client/Divine%20Eclipse/Assets/Scripts/Chain/SolanaWallet.cs) calls [`WalletHost.Ensure()`](../client/Divine%20Eclipse/Assets/Scripts/Chain/WalletHost.cs) before `LoginWalletAdapter()`. It reuses an existing `Web3.Instance`. When none exists, it creates a `Solana Web3` object that survives scene changes and selects `RpcCluster.DevNet`.
-
-The new host sets `solanaWalletAdapterOptions` in code. It supplies the mobile app name `Divine Eclipse` and initializes the WebGL and Phantom options. This prevents a missing Inspector configuration from leaving the options null during login. The phone check still applies to WebGL and desktop builds.
+On Android and iOS, [SolanaWallet](../client/Divine%20Eclipse/Assets/Scripts/Chain/SolanaWallet.cs) uses [WalletHost.Create](../client/Divine%20Eclipse/Assets/Scripts/Chain/WalletHost.cs) to initialize the adapter on Devnet. The SDK host survives scene changes. Android uses an in-memory Mobile Wallet Adapter authorization cache. The iOS deep-link scheme is `divineeclipse`. The app verifies the exact challenge and detached or message-prefixed signature against the chosen account. It checks the Devnet genesis before reading token balances. A cold launch requires a fresh wallet connection.
 
 ## Check a phone connection
 
@@ -46,6 +45,5 @@ The Solana Unity SDK by MagicBlock is installed as an embedded package at `clien
 
 ## Limits
 
-- With `PayoutKeyFile` configured, the server can send queued Devnet payouts. Operators track transfers separately. A match result alone does not confirm a wallet transfer.
-- The [interim treasury](decisions/2026-12-17-interim-devnet-treasury.md) stands in for planned program custody.
-- **Phone verification is pending.** Phantom uses Android Mobile Wallet Adapter or iOS deep links. The Editor explains the phone requirement. The [local integration test](../art/evidence/ui/live-api.txt) uses simulated signatures and balances. Web3Auth sign-in is not connected.
+- [Anchored payouts](10-reconnection-and-failures.md#settlement-delays) require a verified journal and a closed pot. The [original treasury proposal](decisions/2026-12-17-interim-devnet-treasury.md) predates the [deposit decision](decisions/2026-12-17-online-client.md).
+- **Phantom verification is pending.** The [Unity run](22-diagnosis.md#unity-online-client) uses simulated balances and offline signature tests. Native desktop uses simulated mode.

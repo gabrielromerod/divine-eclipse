@@ -18,16 +18,17 @@ namespace DivineEclipse.Experience
         public MatchModel Current {get;private set;}=new MatchModel();
         public event Action Changed;
         public event Action<string> Error;
-        public long Now=>DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        long clockOffset;
+        public long Now=>DateTimeOffset.UtcNow.ToUnixTimeSeconds()+clockOffset;
         int generation;
         bool disposed;
         readonly string address;
-        string LocalKey=>JournalStore.Hash(address+"/"+User.wallet);
+        string LocalKey=>JournalStore.Hash(address+"/"+(Rules.devnetWallet?"solana/":"")+User.wallet);
         public LiveBackend(string host)
         {
             address=ServerAddress.Normalize(host);
             if(!Uri.TryCreate(address,UriKind.Absolute,out var u)||(u.Scheme!="https"&&u.Scheme!="http")||
-                !string.IsNullOrEmpty(u.UserInfo)||!string.IsNullOrEmpty(u.Query)||!string.IsNullOrEmpty(u.Fragment))
+                (u.Scheme!="https"&&!u.IsLoopback)||u.AbsolutePath!="/"||!string.IsNullOrEmpty(u.UserInfo)||!string.IsNullOrEmpty(u.Query)||!string.IsNullOrEmpty(u.Fragment))
                 throw new ArgumentException("BAD_ADDRESS");
             Session.Logout();
             ServerAddress.Http=address;
@@ -46,9 +47,19 @@ namespace DivineEclipse.Experience
             var r=RuleSet.Read();
             // /config currently publishes timing, price, armor and curve. Keep
             // informational entries for absent catalog fields in one local file.
-            r.devnetWallet=c.walletMode=="solana";
-            if(r.devnetWallet&&!IsDevnet(c.cluster)||!r.devnetWallet&&!string.IsNullOrEmpty(c.walletMode)&&c.walletMode!="simulated")
+            if(c.modes==null||!c.modes.Contains("simulated")||c.roomSize!=4||
+               !new[]{"local","magicblock"}.Contains(c.ledger)||c.altarSeconds!=15||c.altarTick!=50000||
+               c.difficulties==null||!c.difficulties.SequenceEqual(new[]{"easy","normal","hard"})||
+               c.armorTiers==null||!c.armorTiers.SequenceEqual(new long[]{0,1000000,3000000,5000000}))
                 throw new InvalidOperationException("RULES_MISMATCH");
+            r.anchors=c.ledger=="magicblock";
+            r.devnetAvailable=c.modes.Contains("solana")&&Chain.TicketPayment.Trusted(c)&&Chain.SolanaWallet.Available;
+            r.devnetWallet=Rules?.devnetWallet==true;
+            if(r.devnetWallet&&!r.devnetAvailable)throw new InvalidOperationException("RULES_MISMATCH");
+            r.difficulty=Rules?.difficulty??"normal";r.armorTiers=c.armorTiers;
+            r.negotiationSeconds=c.negotiationSeconds;r.reconnectSeconds=c.reconnectSeconds;
+            r.altarSeconds=c.altarSeconds;r.tickCap=c.tickCap;r.botFillSeconds=c.botFillSeconds;
+            config=c;
             r.rulesVersion=c.rulesVersion;r.roomSize=c.roomSize;r.ticket=c.ticket;
             r.maxEntryStake=c.maxEntryStake;r.maxArmor=c.maxArmor;r.fundingSeconds=c.fundingSeconds;
             r.preparationSeconds=c.preparationSeconds;r.combatEndSeconds=c.combatEndSeconds;
@@ -60,10 +71,10 @@ namespace DivineEclipse.Experience
             return Rules=r;
         }
         public Task<ChallengeReply> Challenge(string wallet)=>Gate(Api.Post<ChallengeReply>("/auth/challenge",
-            new JObject{["wallet"]=wallet}.ToString()));
+            new JObject{["wallet"]=wallet,["mode"]=PaymentMode}.ToString()));
         public async Task Verify(string wallet,string challenge,string signature)
         {
-            var body=new JObject{["wallet"]=wallet,["challenge"]=challenge,["signature"]=signature};
+            var body=new JObject{["wallet"]=wallet,["challenge"]=challenge,["signature"]=signature,["mode"]=PaymentMode};
             var reply=await Gate(Api.Post<TokenReply>("/auth/verify",body.ToString()));
             if(string.IsNullOrEmpty(reply?.token))throw new ApiException("BAD_SIGNATURE",null);
             User=new Account{wallet=wallet};
@@ -75,19 +86,21 @@ namespace DivineEclipse.Experience
         public async Task<Account> Me()
         {
             var row=await Gate(Calls.Me());
-            if(row.wallet!=User.wallet)throw new ApiException("UNAUTHORIZED",null);
+            if(row.wallet!=User.wallet||row.mode!=PaymentMode)throw new ApiException("UNAUTHORIZED",null);
             User.name=row.name;User.country=row.country;User.balance=row.balance;User.wins=row.wins;
             if(Rules.devnetWallet)
             {
                 RequireAccount();
-                User.balance=await Gate(Chain.ChainBalances.Usdc());
-                User.testSol=await Gate(Chain.ChainBalances.Sol());
+                var money=await Gate(Chain.ChainBalances.ReadWallet(User.wallet,config.mint));
+                RequireAccount();
+                User.balance=money.balance;
+                User.testSol=money.lamports/1000000000d;
             }
             User.queued=row.queued;User.openMatchId=row.openMatchId;
             if(!row.queued)User.queuedAt=0;else if(User.queuedAt==0)User.queuedAt=Now;
             foreach(var item in row.history??Array.Empty<HistoryRow>())
                 if(!User.history.Any(h=>h.id==item.id))
-                    User.history.Insert(0,new Receipt{id=item.id,state=item.state,place=item.place,payout=item.payout,complete=true});
+                    User.history.Insert(0,new Receipt{id=item.id,state=item.state,place=item.place,payout=item.payout,mode=item.mode,complete=item.mode=="simulated"});
             return User;
         }
         public async Task SaveProfile(string name,string country,string avatar)
@@ -149,10 +162,10 @@ namespace DivineEclipse.Experience
             intent=null;
             await Match(id);await Me();return r;
         }
-        public async Task<QueueReply> Queue(long stake,bool fillBots)
+        public async Task<QueueReply> Queue(long stake,bool fillBots,long[] pieces=null)
         {
             if(User==null||!User.tutorial)throw new InvalidOperationException("TUTORIAL_REQUIRED");
-            var r=await Gate(Calls.Queue(stake,fillBots));
+            var r=await Gate(Calls.Queue(stake,fillBots,PaymentMode,Rules.difficulty,pieces));
             User.queued=r.status=="queued";User.queuedAt=Now;User.queueStake=stake;
             User.openMatchId=r.matchId;
             StartRoom(r.matchId);
@@ -194,7 +207,8 @@ namespace DivineEclipse.Experience
         }
         public void SignOut()
         {
-            generation++;Detach();Session.Logout();intent=null;pendingSignature=pendingKey=null;
+            generation++;Detach();Session.Logout();intent=null;intentId=null;WalletStage=null;clockOffset=0;
+            if(Rules!=null)Rules.devnetWallet=false;
             User=null;statements.Clear();Current=new MatchModel();
         }
         public void Dispose(){if(!disposed){SignOut();disposed=true;}}

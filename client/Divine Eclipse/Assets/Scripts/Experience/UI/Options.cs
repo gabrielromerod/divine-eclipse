@@ -18,10 +18,10 @@ namespace DivineEclipse.Experience
         {
             var panel=Sheet(()=>App.Go(App.Account==null?Page.Title:Page.Home));
             var scroll=Scroll(panel);
-            if(App.Live)
+            if(!App.Guided)
             {
-                LabelAt(scroll,T("server.current",Net.ServerAddress.Http),"small quiet copy");
-                Btn(scroll,"server.switch",()=>DebugRequested?.Invoke(),"outline compact").SetEnabled(App.CanSwitch);
+                if(App.Live)LabelAt(scroll,T("server.current",Net.ServerAddress.Http),"small quiet copy");
+                Btn(scroll,App.Live?"server.switch":"online.join",Servers,"outline compact").SetEnabled(App.CanSwitch);
             }
             var row=Box(scroll,"row");
             var audio=Box(row,"card half gap");

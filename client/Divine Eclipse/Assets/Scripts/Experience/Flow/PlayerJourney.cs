@@ -201,6 +201,7 @@ namespace DivineEclipse.Experience
             FundingTick(seconds);
             Monitor();
             EndTick(seconds);
+            ProofTick(seconds);
         }
     }
 }
