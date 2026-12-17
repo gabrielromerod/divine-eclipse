@@ -33,6 +33,16 @@ namespace DivineEclipse.Art
                 Save(next,file);
             }
             AssetDatabase.SaveAssets();
+            var fileName=Prefab(god);
+            if(Load<GameObject>(fileName).GetComponent<DivineEclipse.Visuals.PoseFooting>().staffs.Length==0)return;
+            var instance=Object.Instantiate(Load<GameObject>(fileName));
+            try
+            {
+                instance.name=Path.GetFileNameWithoutExtension(fileName);
+                FitSupport(instance,god,true);
+                Require(PrefabUtility.SaveAsPrefabAsset(instance,fileName),fileName);
+            }
+            finally { Object.DestroyImmediate(instance); }
         }
 
         public static string ReviewTravel(string names="",bool import=false,string label="current")
@@ -47,6 +57,7 @@ namespace DivineEclipse.Art
                 SceneManager.SetActiveScene(arena);
                 Physics.SyncTransforms();
                 var lines=new List<string>{"champion,clip,frames,humanBones,minInward,maxUp,maxWristBendDeg,peakPlantGapMm,peakPoleGapMm"};
+                var checks=new List<string>{"champion,frame,bone,bend,residualMm,poleGapMm,surface"};
                 using var review=new Review();
                 foreach(var id in group)
                 {
@@ -100,7 +111,15 @@ namespace DivineEclipse.Art
                                 if(!run||f%18<9)foot=Math.Max(foot,Mathf.Abs(pose.Gap("LeftFoot",out _)));
                                 if(!run||f%18>=9)foot=Math.Max(foot,Mathf.Abs(pose.Gap("RightFoot",out _)));
                             }
-                            if(pose.fit.staffs.Length>0)pole=Math.Max(pole,Mathf.Abs(pose.Gap("Sign",out _)));
+                            foreach(var staff in pose.fit.staffs)
+                            {
+                                var gap=pose.Gap(staff.bone.name,out var surface);
+                                int side=staff.bone.name=="Sign"?1:0;
+                                var dir=bones[wrist[side]].position-bones[arm[side]].position;
+                                float angle=Vector3.Angle(dir,bones[grip[side]].TransformDirection(axis[side]));
+                                pole=Math.Max(pole,Mathf.Abs(gap));
+                                if(run)checks.Add(FormattableString.Invariant($"{id},{f},{staff.bone.name},{angle:F2},{pose.fit.ArmResidual*1000:F4},{gap:F5},{surface}"));
+                            }
                             if(!run?f==0:f==0||f==4||f==9||f==13)
                             {
                                 float yaw=photo==0?0:photo==1?27:photo==2?86:photo==3?-30:-86;
@@ -117,6 +136,7 @@ namespace DivineEclipse.Art
                     Object.DestroyImmediate(sheet);
                 }
                 File.WriteAllLines(Output(HandFolder+label+"/measured.csv"),lines);
+                File.WriteAllLines(Output(HandFolder+label+"/staffs.csv"),checks);
                 return $"Checked {group.Length} avatars and {lines.Count-1} travel clips";
             }
             finally

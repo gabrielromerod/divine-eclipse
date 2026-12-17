@@ -103,7 +103,9 @@ namespace DivineEclipse.Art
                     var samples=low[k];
                     float from=samples.Min(v=>v.y);
                     var rim=new List<Vector3>();
-                    foreach(var q in samples.Where(v=>v.y<from+(arm?.043f:hero?.065f:.325f)).OrderBy(v=>v.y))
+                    // A sloping pole can reach the next tread above its tip.
+                    // Include the ferrule and lower shaft in the contact set.
+                    foreach(var q in samples.Where(v=>v.y<from+(arm?.23f:hero?.065f:.325f)).OrderBy(v=>v.y))
                     {
                         var local=bone.InverseTransformPoint(q);
                         if(!rim.Any(w=>(local-w).sqrMagnitude<.000001f))rim.Add(local);

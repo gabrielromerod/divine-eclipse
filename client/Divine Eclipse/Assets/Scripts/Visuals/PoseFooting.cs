@@ -143,8 +143,9 @@ namespace DivineEclipse.Visuals
             return Mathf.Clamp(pad.lift-gap,-.48f,.52f);
         }
         static void Solve(Support pad,Vector3 goal,Quaternion rotation)
+            =>Solve(pad.upper,pad.lower,pad.end,goal,rotation);
+        static void Solve(Transform a,Transform b,Transform c,Vector3 goal,Quaternion rotation)
         {
-            var a=pad.upper;var b=pad.lower;var c=pad.end;
             Vector3 ab=b.position-a.position,bc=c.position-b.position,ac=goal-a.position;
             var axis=ac.normalized;
             if(axis.sqrMagnitude<.5f)return;
@@ -242,7 +243,21 @@ namespace DivineEclipse.Visuals
             Remember(shoulder);SaveChain(staff);
             float length=(staff.upper.position-staff.lower.position).magnitude+
                          (staff.lower.position-staff.end.position).magnitude;
-            // Let the clavicle follow the staff on descent, without stretching a bone.
+            // On stairs the ferrule may already be on a different tread.
+            // Carry the height difference through the clavicle before
+            // solving the elbow, preserving the authored forearm plane.
+            if(moving && Mathf.Abs(dy)>.001f)
+            {
+                var elbow=staff.lower.position+Vector3.up*dy;
+                var prior=shoulder.rotation;
+                Solve(shoulder,staff.upper,staff.lower,elbow,staff.lower.rotation);
+                // At a high riser let the arm take over before the clavicle
+                // would roll the pauldron into the chest.
+                shoulder.rotation=Quaternion.RotateTowards(prior,shoulder.rotation,42);
+                var arm=staff.lower.position-staff.upper.position;
+                var reach=elbow-staff.upper.position;
+                staff.upper.rotation=Quaternion.FromToRotation(arm,reach)*staff.upper.rotation;
+            }
             if((goal-staff.upper.position).magnitude>length-.002f)
             {
                 var delta=Quaternion.FromToRotation(staff.upper.position-shoulder.position,goal-shoulder.position);
