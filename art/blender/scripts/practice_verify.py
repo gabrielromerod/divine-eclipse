@@ -381,7 +381,8 @@ def player():
     if "localCopy" in smoke:
         copy = smoke["localCopy"]
         candidate = ROOT / copy["path"]
-        assert candidate in (PROJECT / build["app"], PROJECT / "Build/PresentationPolish/Divine Eclipse.app")
+        assert candidate in (PROJECT / build["app"], PROJECT / "Build/PresentationPolish/Divine Eclipse.app",
+                             PROJECT / "Build/PresentationGrounded/Divine Eclipse.app")
         assert copy["exitCode"] == 0
         original = CLEAN / rel(PROJECT / build["app"])
         if original.is_dir() and candidate.is_dir():
@@ -470,6 +471,7 @@ def builds():
 
 
 if __name__=="__main__":
+    from presentation_verify import scope as presentation_scope
     for key in sys.argv[1:] or ["gameplay","scope","docs"]:
-        {"gameplay":gameplay,"scope":scope,"import":clean_import,"builds":builds,
+        {"gameplay":gameplay,"scope":presentation_scope,"legacy-scope":scope,"import":clean_import,"builds":builds,
          "frames":frames,"populated":populated,"player":player,"docs":documents}[key]()
