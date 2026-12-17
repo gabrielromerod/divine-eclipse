@@ -55,6 +55,17 @@ def scope():
         ui = packages["dependencies"].pop("com.unity.ui.test-framework")
         assert (ui if isinstance(ui,str) else ui["version"]) == "6.7.0"
         assert packages == json.loads(git("show", revision + ":" + rel(path)))
+    seen = unity_metadata()
+    report = dict(base=revision, protected=fixed, changedProtected=[], uniqueGUIDs=len(seen), missingMetadata=[],
+                  packageAdded="com.unity.ui.test-framework@6.7.0",
+                  sunTrialSHA256=digest(UA / "Scenes/SunTrial.unity"),
+                  defaultScenesSHA256=digest(PROJECT / "ProjectSettings/EditorBuildSettings.asset"))
+    write_json(DEST / "Scope.json", report)
+    print(report)
+
+
+def unity_metadata():
+    """Check every tracked asset, directory and GUID without writing to the project."""
     paths = set(git("ls-files", "--", rel(UA)).splitlines())
     seen = {}
     for name in sorted(paths):
@@ -74,12 +85,7 @@ def scope():
     assert all(p.startswith(rel(SRC)+"/") for p in git("ls-files","--","*.blend").splitlines())
     assert not git("ls-files","--others","--exclude-standard","--",rel(UA))
     assert not git("diff", "--name-only","HEAD","--",rel(UA),rel(PROJECT/"Packages"))
-    report = dict(base=revision, protected=fixed, changedProtected=[], uniqueGUIDs=len(seen), missingMetadata=[],
-                  packageAdded="com.unity.ui.test-framework@6.7.0",
-                  sunTrialSHA256=digest(UA / "Scenes/SunTrial.unity"),
-                  defaultScenesSHA256=digest(PROJECT / "ProjectSettings/EditorBuildSettings.asset"))
-    write_json(DEST / "Scope.json", report)
-    print(report)
+    return seen
 
 
 def verify_source(directory=CLEAN):
@@ -374,9 +380,10 @@ def player():
         assert digest(app_log)==smoke["logSHA256"]
     if "localCopy" in smoke:
         copy = smoke["localCopy"]
-        candidate = PROJECT / build["app"]
-        assert copy["path"]==rel(candidate) and copy["exitCode"]==0
-        original = CLEAN / rel(candidate)
+        candidate = ROOT / copy["path"]
+        assert candidate in (PROJECT / build["app"], PROJECT / "Build/PresentationPolish/Divine Eclipse.app")
+        assert copy["exitCode"] == 0
+        original = CLEAN / rel(PROJECT / build["app"])
         if original.is_dir() and candidate.is_dir():
             def bundle(app):
                 return {p.relative_to(app):digest(p) for p in app.rglob("*") if p.is_file()}

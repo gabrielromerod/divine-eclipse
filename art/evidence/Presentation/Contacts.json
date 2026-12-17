@@ -1,0 +1,222 @@
+[
+  {
+    "actor": "Zeus",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.002742,
+    "attackFrame": 12,
+    "changedShadowPixels": 21313,
+    "maxPlantedGapMm": 0.00668
+  },
+  {
+    "actor": "Poseidon",
+    "supports": 2,
+    "restSamples": 36,
+    "maxRestGapMm": 0.004649,
+    "attackFrame": 16,
+    "changedShadowPixels": 19657,
+    "maxPlantedGapMm": 0.00566,
+    "maxWalkingTipGapMm": 0.00381
+  },
+  {
+    "actor": "Ares",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.002623,
+    "attackFrame": 12,
+    "changedShadowPixels": 26142,
+    "maxPlantedGapMm": 0.00739
+  },
+  {
+    "actor": "Athena",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.00298,
+    "attackFrame": 12,
+    "changedShadowPixels": 25493,
+    "maxPlantedGapMm": 0.0062
+  },
+  {
+    "actor": "Ra",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.002742,
+    "attackFrame": 12,
+    "changedShadowPixels": 18937,
+    "maxPlantedGapMm": 0.00668
+  },
+  {
+    "actor": "Horus",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.002146,
+    "attackFrame": 16,
+    "changedShadowPixels": 27634,
+    "maxPlantedGapMm": 0.0056
+  },
+  {
+    "actor": "Neith",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.002027,
+    "attackFrame": 12,
+    "changedShadowPixels": 16200,
+    "maxPlantedGapMm": 0.00691
+  },
+  {
+    "actor": "Anubis",
+    "supports": 2,
+    "restSamples": 36,
+    "maxRestGapMm": 0.002861,
+    "attackFrame": 12,
+    "changedShadowPixels": 19372,
+    "maxPlantedGapMm": 0.00644,
+    "maxWalkingTipGapMm": 0.00203
+  },
+  {
+    "actor": "Tsukuyomi",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.003338,
+    "attackFrame": 12,
+    "changedShadowPixels": 20204,
+    "maxPlantedGapMm": 0.0062
+  },
+  {
+    "actor": "Raijin",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.002146,
+    "attackFrame": 16,
+    "changedShadowPixels": 26573,
+    "maxPlantedGapMm": 0.0056
+  },
+  {
+    "actor": "Susanoo",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.002742,
+    "attackFrame": 12,
+    "changedShadowPixels": 22170,
+    "maxPlantedGapMm": 0.00739
+  },
+  {
+    "actor": "Amaterasu",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.002503,
+    "attackFrame": 12,
+    "changedShadowPixels": 19635,
+    "maxPlantedGapMm": 0.0062
+  },
+  {
+    "actor": "Inti",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.002503,
+    "attackFrame": 12,
+    "changedShadowPixels": 19853,
+    "maxPlantedGapMm": 0.0062
+  },
+  {
+    "actor": "Viracocha",
+    "supports": 2,
+    "restSamples": 48,
+    "maxRestGapMm": 0.002384,
+    "attackFrame": 16,
+    "changedShadowPixels": 24805,
+    "maxPlantedGapMm": 0.00551,
+    "maxWalkingTipGapMm": 0.00286
+  },
+  {
+    "actor": "Supay",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.005245,
+    "attackFrame": 12,
+    "changedShadowPixels": 30989,
+    "maxPlantedGapMm": 0.00715
+  },
+  {
+    "actor": "Pachamama",
+    "supports": 2,
+    "restSamples": 36,
+    "maxRestGapMm": 0.002861,
+    "attackFrame": 12,
+    "changedShadowPixels": 19472,
+    "maxPlantedGapMm": 0.00572,
+    "maxWalkingTipGapMm": 0.0025
+  },
+  {
+    "actor": "Harpy",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.000358,
+    "attackFrame": 10,
+    "changedShadowPixels": 27904
+  },
+  {
+    "actor": "Cyclops",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.000477,
+    "attackFrame": 10,
+    "changedShadowPixels": 25961
+  },
+  {
+    "actor": "Kappa",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.000238,
+    "attackFrame": 10,
+    "changedShadowPixels": 19978
+  },
+  {
+    "actor": "Oni",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.001788,
+    "attackFrame": 10,
+    "changedShadowPixels": 20742
+  },
+  {
+    "actor": "Condor",
+    "supports": 2,
+    "restSamples": 24,
+    "maxRestGapMm": 0.000358,
+    "attackFrame": 10,
+    "changedShadowPixels": 28239
+  },
+  {
+    "actor": "Puma",
+    "supports": 4,
+    "restSamples": 48,
+    "maxRestGapMm": 0.003934,
+    "attackFrame": 10,
+    "changedShadowPixels": 26690
+  },
+  {
+    "actor": "Amaru",
+    "supports": 1,
+    "restSamples": 12,
+    "maxRestGapMm": 0.000119,
+    "attackFrame": 10,
+    "changedShadowPixels": 6075
+  },
+  {
+    "actor": "Scarab",
+    "supports": 6,
+    "restSamples": 72,
+    "maxRestGapMm": 0.001013,
+    "attackFrame": 10,
+    "changedShadowPixels": 46545
+  },
+  {
+    "actor": "Sphinx",
+    "supports": 4,
+    "restSamples": 48,
+    "maxRestGapMm": 0.003695,
+    "attackFrame": 10,
+    "changedShadowPixels": 29631
+  }
+]

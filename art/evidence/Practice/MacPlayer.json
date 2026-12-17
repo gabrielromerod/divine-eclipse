@@ -1,31 +1,27 @@
 {
   "date": "2026-12-16",
   "engine": "6000.7.0f1",
-  "revision": "dc39500e4145770e3aafd293d49d553ab99f9d3e",
-  "playerSHA256": "cb633722a935d20b11d42e16b5115d27c95c7f51b73fb46dfd1b6091fda1d000",
-  "logSHA256": "7bb5ef485875ed07b200860b818a09a92d02f31683b66e1feb24df07afcb3348",
+  "revision": "12a408d325aa4fa5a7ee3271778ed35c8b5afe7f",
+  "playerSHA256": "5a2746cc621297f047cf74e2fb524d96a988868e2c1a421fd9e7f51d31bf7128",
+  "logSHA256": "2616a0916484df7551a73cb9c202b5d1d9552f09aa1a4331f36eb66fc5e28787",
   "exitCode": 0,
   "exceptionsOrErrors": 0,
   "device": "Apple M5 Pro",
   "surfaces": [
-    "1280x720",
-    "3024x1662",
     "1280x720"
   ],
   "shutdownNotices": 15,
   "existingAnonymousSignIn": true,
-  "method": "Visual observations from the windowed arm64 player, using real keyboard and pointer input. No frame timing or performance inference.",
+  "method": "Observed with keyboard and pointer in the local windowed arm64 player. No device frame timing inferred.",
   "observed": [
-    "The roster displayed 16 champions with Zeus and 11 AI selected. Return started practice.",
-    "Zeus started at 950 HP and zero XP. Moving up reached Olympus. At 00:08, Q had 6.6 s left, HP was 725 and discovery gave 40 XP.",
-    "Escape paused Zeus at 00:15. Change champion returned to the roster.",
-    "Selected Pachamama and 3 AI. The panel showed 1,050 HP, 5.5 m/s and 7 m basic range. Enter arena started a fresh run.",
-    "Moving down reached the Andes with 40 XP. Moving left reached high ground. Skip to combat showed 05:00 and 113 m, and the expanded map showed camp, buff and boss locations.",
-    "The pause panel at 05:03 kept the 40 XP. Restart returned Pachamama to the sanctuary at 00:00 with 1,050 HP and zero XP.",
-    "Quit the standalone player normally."
+    "Roster opened with 16 champions and 11 rivals. Selected Raijin and pressed Return.",
+    "Moved through the shrines and into the Andes. Resonant Drum showed 6.5 seconds remaining and discovery granted 80 XP across both regions.",
+    "Climbing the stone stairs showed Andes / High ground. Skipped and paused at 05:00 with 80 XP.",
+    "Selected Athena and three rivals. Entered Olympus, gained 40 XP, and exchanged attacks with Supay. Escape and restart returned to 00:00 at 1,050 HP and zero XP.",
+    "Quit the standalone player normally. The first review found a hammer on the basic icon and low framing on some roster cards."
   ],
   "localCopy": {
-    "path": "client/Divine Eclipse/Build/PracticeArena/Divine Eclipse.app",
+    "path": "client/Divine Eclipse/Build/PresentationPolish/Divine Eclipse.app",
     "matchingEntries": 217,
     "signatureCheck": "codesign --verify --deep --strict",
     "exitCode": 0,

@@ -1,0 +1,41 @@
+{
+  "base": "e3036ee2764c7d1e4c6125cd916cf28804e3a1e9",
+  "protected": {
+    "programsAndServer": 14,
+    "site": 0,
+    "simulation": 45,
+    "effectsAndIcons": 682,
+    "training": 9,
+    "services": 8,
+    "design": 12
+  },
+  "changedProtected": [],
+  "uniqueGUIDs": 1498,
+  "missingMetadata": [],
+  "unchangedPackages": true,
+  "sunTrialSHA256": "53f19e487a7322cbcb1034821b290f54fd3552cd5992f83cef5936520a2cbf90",
+  "defaultScenesSHA256": "b04afd14d0fba389bcfb20f498580ee72bb8296c88b01ecc18fbdd8e0a2713ab",
+  "tuningSHA256": "8775027dcda09b530ad350ad75981f3255bab4e1ca6844985c9f5f577e242b5d",
+  "otherRegions": {
+    "sites": 116,
+    "roads": 108,
+    "dressing": {
+      "Greek": {
+        "unchanged": 183,
+        "addition": "DE_Greek_MeadowWings"
+      },
+      "Japanese": {
+        "unchanged": 223,
+        "addition": "DE_Japanese_CherryDrift"
+      },
+      "Egyptian": {
+        "unchanged": 149,
+        "addition": "DE_Egyptian_RiverWings"
+      },
+      "Eclipse": {
+        "unchanged": 5,
+        "addition": "DE_Eclipse_VesperWings"
+      }
+    }
+  }
+}
