@@ -221,6 +221,7 @@ namespace DivineEclipse.Art
             key.shadows=LightShadows.Soft;key.shadowStrength=.789f;
             key.shadowBias=.04f;key.shadowNormalBias=.28f;RenderSettings.sun=key;
             var cam=new GameObject("Isometric camera").AddComponent<Camera>();
+            cam.gameObject.AddComponent<AudioListener>();
             cam.tag="MainCamera";cam.orthographic=true;cam.orthographicSize=11.2f;
             cam.clearFlags=CameraClearFlags.SolidColor;cam.backgroundColor=new Color(.043f,.061f,.126f);
             cam.transform.SetPositionAndRotation(Iso*Vector3.back*29.56f,Iso);

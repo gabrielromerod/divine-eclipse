@@ -41,7 +41,7 @@ namespace DivineEclipse.Art
             string file="Assets/Editor/Art/DE_"+region+"_Scenery.json";
             return File.Exists(file)?JsonUtility.FromJson<Scenery>(File.ReadAllText(file)):null;
         }
-        static readonly string[] MotionModes={"Horizon","Leaves","Grass","Banner","Flight","Smoke","Water","Cloud","Koi","Pulse"};
+        static readonly string[] MotionModes={"Horizon","Leaves","Grass","Banner","Flight","Smoke","Water","Cloud","Koi","Pulse","Cinder"};
         static Material LandscapeSurface(string region,string style)
         {
             int motion=Array.IndexOf(MotionModes,style);

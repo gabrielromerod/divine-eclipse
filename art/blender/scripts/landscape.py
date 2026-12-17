@@ -115,7 +115,7 @@ def ground(i,graph,fn):
         if site['region']!=i:continue
         a,b=graph.xy(i,n)
         k=site['kind']
-        if k not in ('Minor','Buff','Boss','Lightning','Cover','Sanctuary','Altar','Pass'):continue
+        if k not in ('Minor','Buff','Boss','Cover','Sanctuary','Altar','Pass'):continue
         r=site['radius']; d=np.hypot(x-a,z-b)
         if i==2 and k in ('Boss','Buff','Minor','Pass','Altar','Sanctuary'):
             # Simple earth courts without decorative rings or ground glyphs.
@@ -124,8 +124,6 @@ def ground(i,graph,fn):
             continue
         if k=='Cover':
             out=tint(out,rgb('337465') if i==1 else rgb('789645'),(r+.21-d+mid*.15)*1.1)
-        elif k=='Lightning':
-            out=tint(out,rgb('475569'),(r+.24-d)*.65)
         else:
             out=tint(out,mortar,(r+.31-d)*.62)
             floor=tint(soil,stone,.55+brush*.39)

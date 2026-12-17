@@ -105,6 +105,11 @@ Shader "Divine Eclipse/Living landscape"
                     lit = lerp(lit,half3(.222,.245,.443),rim*.33);
                 }
                 if (_Flow==9) lit = c*(1.33+.34*sin(t*2.6+i.ws.z*.15));
+                if (_Flow==10)
+                {
+                    half glint = smoothstep(.13,.54,c.r-c.g)*(.48+.26*sin(t*2.6+i.ws.z*1.5));
+                    lit=lit*.37+half3(.75,.145,.026)*glint;
+                }
                 return half4(lit,1);
             }
             ENDHLSL

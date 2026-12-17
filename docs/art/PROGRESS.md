@@ -72,6 +72,11 @@ External operations for this pass include consulting public sources, checking th
 - The effects and [shared contour mesh](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/ArenaStrokes.cs) compile cleanly. Correct the camera argument to the new motion check. Use the real release values and shot speed from the saved practice configuration.
 - The first [128 release samples](../../art/evidence/Presentation/Releases.csv) passed both tiers. Peak Raijin error 0.2384 mm. The south arch intruded in the preview of two descending strikes. Use an open west court for the capture, and check that a cancelled or hidden cast cannot produce a projectile.
 - The west-court [release views](../../art/renders/Presentation/Releases/) now show both sky impacts. Repeated [128 checks](../../art/evidence/Presentation/Releases.csv) with cancellation and state clearing. None produced an early or retained shot. [Anubis’s full stride](../../art/renders/Presentation/Supports/) keeps the staff on the surface. No effect adds particle emitters.
+- Replaced three sources of the old Olympus floor treatment. Generate [overhead thunderheads](../../art/blender/scripts/arena.py), embedded windward stones and an unmarked terrain texture. Keep the four existing 4.15 m zones and all navigation contacts.
+- The first Olympus [cloud test](../../art/evidence/Practice/StormShelf.txt) retains all routes. The banks looked disconnected in the unbaked isometric view. Increase the overlapping billows and contrast, vary gust height and taper the wind strands before shooting the strike.
+- Unity reimported the [cloud mesh](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Lightning.fbx) and compiled the storm observer cleanly. Check off-road samples, shelter, 1 HP protection, the separate scheduled strike and generated audio. Use clock snapshots and the saved practice settings.
+- The [practice simulation](../../art/evidence/Presentation/Storm.txt) measured 1.9999% in one second, clear shelter on an actual charged trail, 1 HP during preparation and 8% at 90 s. Checked [bolt placement](../../art/renders/Presentation/Storm/Strike.png) and generated PCM. The existing arena camera had no AudioListener. Add exactly one and include it in the runtime check.
+- One [arena camera listener](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaAssembly.cs) is saved. The clean compilation includes a scene validation for it. Keep [thunder PCM](../../art/evidence/Presentation/Thunder.wav) local to practice. Next verify moving shadows, vegetation, water and life in the other regions without altering their placements.
 
 ## Arena practice · 2026-12-16
 
@@ -1519,7 +1524,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Greek_LaurelTree · Model | 288 triangles | [DE_Greek_LaurelTree.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_LaurelTree.fbx) |
 | DE_Greek_MarbleCliffs · Model | 696 triangles | [DE_Greek_MarbleCliffs.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_MarbleCliffs.fbx) |
 | DE_Greek_CloudBank · Model | 364 triangles | [DE_Greek_CloudBank.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_CloudBank.fbx) |
-| DE_Greek_StormMark · Model | 383 triangles | [DE_Greek_StormMark.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_StormMark.fbx) |
+| DE_Greek_StormMark · Model | 4632 triangles | [DE_Greek_StormMark.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_StormMark.fbx) |
 | DE_Greek_Thyme0 · Model | 1460 triangles | [DE_Greek_Thyme0.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme0.fbx) |
 | DE_Greek_Thyme1 · Model | 1460 triangles | [DE_Greek_Thyme1.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme1.fbx) |
 | DE_Greek_Thyme2 · Model | 1460 triangles | [DE_Greek_Thyme2.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Greek_Thyme2.fbx) |
@@ -1540,7 +1545,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Greek_LaurelTree · Prefab | Leaves, 288 triangles | [DE_Greek_LaurelTree.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_LaurelTree.prefab) |
 | DE_Greek_MarbleCliffs · Prefab | Horizon, 696 triangles | [DE_Greek_MarbleCliffs.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_MarbleCliffs.prefab) |
 | DE_Greek_CloudBank · Prefab | Cloud, 364 triangles | [DE_Greek_CloudBank.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_CloudBank.prefab) |
-| DE_Greek_StormMark · Prefab | Pulse, 383 triangles | [DE_Greek_StormMark.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_StormMark.prefab) |
+| DE_Greek_StormMark · Prefab | Cinder, 4632 triangles | [DE_Greek_StormMark.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_StormMark.prefab) |
 | DE_Greek_Thyme0 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme0.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme0.prefab) |
 | DE_Greek_Thyme1 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme1.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme1.prefab) |
 | DE_Greek_Thyme2 · Prefab | Grass, 1460 triangles | [DE_Greek_Thyme2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Greek_Thyme2.prefab) |
@@ -1964,3 +1969,5 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Solids | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Solids.txt](../../art/evidence/Practice/Solids.txt) |
 | Practice · Flags | (160.00, 7.82, 160.00) / 7815 nav triangles / 143 sites / 1704 paths / 152 direct trails / 1 flags | [Flags.txt](../../art/evidence/Practice/Flags.txt) |
 | Practice · Ties | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Ties.txt](../../art/evidence/Practice/Ties.txt) |
+| Arena · DE_Greek_StormShelf | Created | [DE_Greek_StormShelf.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_StormShelf.mat) |
+| Practice · StormShelf | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [StormShelf.txt](../../art/evidence/Practice/StormShelf.txt) |

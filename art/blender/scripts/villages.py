@@ -95,23 +95,24 @@ def greek(reg):
     m=Kit()
     for x,z,r,k in reg.key:
         if k!='Lightning':continue
-        def point(u,v):return m.vertex((-(x+u),-(z+v),height(0,x+u,z+v)+.11),None)
-        for j in range(60):
-            t=j*TAU/60
-            if reg.road(x+r*cos(t),z+r*sin(t))<-.06:continue
-            rr=r-(.23 if j%5==0 else .085)
-            b=t+TAU/60
-            m.face([point(d*cos(a),d*sin(a)) for d,a in [(rr,t),(r,t),(r,b),(rr,b)]],'light')
-        # Lightning sigil and four radial charges are visible before the event.
-        for j in range(5):
-            t=j*TAU/4
-            u,v=(0,0) if j==4 else (cos(t)*3.23,sin(t)*3.23)
-            sc=1.05 if j==4 else .32
-            if reg.road(x+u,z+v)<0:continue
-            for pts in [[(-.1,1.63),(-.83,-.19),(.25,-.19),(.71,1.64)],
-                        [(-.41,.28),(.86,.28),(-.5,-1.75)]]:
-                m.face([point(u+a*sc,v+b*sc) for a,b in pts],'gold')
-    reg.asset('StormMark',m,'Pulse');reg.put('StormMark',0,0)
+        # The catalog keeps its original identifier. These are scorched chips
+        # embedded in the turf, below step height and clear of the safe roads.
+        ash=random.Random(1920+int(x*31+z*87))
+        for j in range(14):
+            angle=(j+ash.uniform(-.21,.21))*TAU/14
+            for n in range(3):
+                t=angle+.072*n
+                scale=ash.uniform(.113,.223)*(1.4-.27*n)
+                radius=r-scale*.45-ash.uniform(.02,.31)
+                a=x+radius*cos(t)
+                b=z+radius*sin(t)
+                if reg.road(a,b)<scale+.037:continue
+                h=height(0,a,b)-.038
+                m.orb((-a,-b,h),(scale*1.27,scale*.91,scale*.58),
+                    'ink' if n!=1 else 'hair',None,5,3,rot(0,11,67-j*26),False)
+                if n==0:
+                    m.bar((-a-scale*.51,-b,h+scale*.52),(-a,-b+.037,h+scale*.582),.022,'copper',None,4,.008,False)
+    reg.asset('StormMark',m,'Cinder');reg.put('StormMark',0,0)
     reg.wildlife([(-34,55),(7,64),(41,61)])
     quilt(reg,'Thyme',lambda m,g,p:plant(m,g,p,5,g.uniform(.31,.82),.12),73)
 

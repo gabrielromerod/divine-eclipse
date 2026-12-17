@@ -86,6 +86,21 @@ namespace DivineEclipse.Art
             for(int j=0;j<objects.Length;j++)list.GetArrayElementAtIndex(j).objectReferenceValue=objects[j];
         }
 
+        static Mesh Thunderhead()=>Load<GameObject>(EnvironmentRoot+"/Models/DE_Greek_Lightning.fbx")
+            .GetComponentInChildren<MeshFilter>().sharedMesh;
+
+        public static void ImportThunderhead()=>ImportModules(module=>module.kind=="Lightning");
+
+        static void StormShelves(Transform parent)
+        {
+            var cloud=Thunderhead();
+            Require(cloud.bounds.min.y>.24f,"No storm geometry on the floor");
+            var material=Ink("Greek_StormShelf","Weather",Pattern("Eclipse_Wind",true),6);
+            var points=parent.GetComponentsInChildren<Transform>().Where(t=>t.name=="DE_Greek_Lightning").ToArray();
+            Require(points.Length==4,"four storm shelves");
+            foreach(var t in points)Field(t,cloud,material,t.position,Vector3.one,0);
+        }
+
         static void AtmosphereEvent(Scene scene,Transform root,int i,Mesh floor,Mesh bell,Mesh fork,Texture2D wind)
         {
             var realm=Compass[i];
@@ -93,7 +108,7 @@ namespace DivineEclipse.Art
             var display=Group(name+"Visual",root).gameObject.AddComponent<EnvironmentalEventVisual>();
             var warning=Group("Warning",display.transform);
             var active=Group("Playing",display.transform);
-            var caution=Ink(realm+"_Caution","Weather",Pattern(realm+"_Caution"));
+            var caution=i==0?Ink("Greek_Caution","Weather",wind,7):Ink(realm+"_Caution","Weather",Pattern(realm+"_Caution"));
             var zones=InScene<Transform>(scene).Where(t=>t.name==name).ToArray();
             Require(zones.Length==(i==2?2:4),"environmental markers for "+realm);
             var closures=new List<GameObject>();
@@ -124,14 +139,17 @@ namespace DivineEclipse.Art
                     Field(active,floor,ground,pt+Vector3.up*.688f,new Vector3(4,1,2.94f),angle);
                     continue;
                 }
-                Field(warning,floor,caution,pt+Vector3.up*.114f,new Vector3(4.35f,1,4.35f),-45);
                 if(i==0)
                 {
-                    Field(active,floor,ground,pt+Vector3.up*.114f,new Vector3(4.35f,1,4.35f),-45);
-                    Field(active,fork,effect,pt+Vector3.up*.128f,new Vector3(1,1-j*.045f,1),j*59);
+                    Field(warning,Thunderhead(),caution,pt,Vector3.one,0);
+                    Field(active,Thunderhead(),ground,pt,Vector3.one,0);
+                    // In-cloud fork during the regional event. The practice view
+                    // draws a separate discharge to every exposed visible actor.
+                    Field(active,fork,effect,pt+Vector3.up*3.71f,new Vector3(.76f,.315f,.76f),j*59);
                 }
                 else
                 {
+                    Field(warning,floor,caution,pt+Vector3.up*.114f,new Vector3(4.35f,1,4.35f),-45);
                     float height=i==1?2.82f:5.15f;
                     Field(active,bell,effect,pt,new Vector3(4.34f,height,4.22f),-45+j*7);
                     if(i==1)Field(active,floor,ground,pt+Vector3.up*1.27f,new Vector3(4.16f,1,4.16f),-45);
