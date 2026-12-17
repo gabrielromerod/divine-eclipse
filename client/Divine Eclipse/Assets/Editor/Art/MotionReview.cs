@@ -68,7 +68,7 @@ namespace DivineEclipse.Art
                         springs.Advance(1/30f,f==0,full);
                         if(beat==0)
                         {
-                            motion.Release(f/30f,slot,target,flight);
+                            motion.ConfirmRelease(f/30f,slot,target,flight);
                             springs.Release(slot);
                             if(motion.rightDrum.joint)
                             {

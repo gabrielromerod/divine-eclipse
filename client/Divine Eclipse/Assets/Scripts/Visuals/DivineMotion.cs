@@ -43,7 +43,9 @@ namespace DivineEclipse.Visuals
             drawing=true;confirmed=false;fixOrigin=false;
             count=first=0;
         }
-        public void Release(float now,int slot,Vector3 target,bool flight)
+        // Unity dispatches the preview AnimationEvent named Release to every
+        // component on the Animator. Only ChampionReleaseVisual receives that name.
+        public void ConfirmRelease(float now,int slot,Vector3 target,bool flight)
         {
             if(!drawing || slot!=action)Charge(now,0,slot);
             released=now;confirmed=true;fixOrigin=true;

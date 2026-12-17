@@ -97,7 +97,7 @@ namespace DivineEclipse.Visuals
                     if(n.kind==Signal.Release)
                     {
                         springs.Release(n.slot);
-                        motion.Release((float)now,n.slot,point+Vector3.up*.73f,unit.Kit.actions[n.slot].shape==Shape.Bolt);
+                        motion.ConfirmRelease((float)now,n.slot,point+Vector3.up*.73f,unit.Kit.actions[n.slot].shape==Shape.Bolt);
                     }
                     else motion.Impact((float)now,point+Vector3.up*.76f);
                 }
