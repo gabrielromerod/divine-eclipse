@@ -78,7 +78,7 @@ namespace DivineEclipse.Tools
             width=task.StartsWith("intro")?1920:task.EndsWith("phone")?1560:task.EndsWith("tablet")?960:1280;
             height=width==1920?1080:720;
             fps=movie?24:10;
-            if(task!="loading")Time.captureFramerate=fps;
+            if(task!="loading"&&!task.StartsWith("relaunch"))Time.captureFramerate=fps;
             Application.runInBackground=true;
             QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
             Application.logMessageReceived+=Message;
@@ -210,6 +210,7 @@ namespace DivineEclipse.Tools
         {
             yield return null;
             Log($"initialized {width}x{height} at {fps}");
+            if(kind.StartsWith("relaunch")){yield return RecoveryPass();yield break;}
             if(kind.StartsWith("scout")){yield return SelectLocations();yield break;}
             if(kind.StartsWith("cinema")||kind.StartsWith("cut")||kind=="intro")
             {yield return FilmPass();yield break;}

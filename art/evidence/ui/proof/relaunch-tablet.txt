@@ -1,0 +1,18 @@
+Starting
+initialized 960x720 at 10
+fx 12 Rise 0.520
+fighting auth + reconstruction 157 frames 1442.08 ms. p95 35.04, max 57.93 ms.
+still 16 Home-fighting
+fx 16 Touch 0.390
+still 52 Match-restored
+fx 52 Rise 0.520
+pre-settlement auth + reconstruction 191 frames 1701.69 ms. p95 35.25, max 67.64 ms.
+still 56 Home-pre-settlement
+fx 56 Touch 0.390
+still 67 Results-restored
+fx 67 Rise 0.520
+foregone auth + reconstruction 21 frames 162.68 ms. p95 34.71, max 42.10 ms.
+still 71 Home-foregone
+fx 71 Touch 0.390
+still 80 Abandoned-restored
+PASS

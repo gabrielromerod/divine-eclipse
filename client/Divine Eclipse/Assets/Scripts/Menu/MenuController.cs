@@ -102,8 +102,7 @@ namespace DivineEclipse.Menu
             catch(Exception ex)
             {
                 Debug.LogException(ex);
-                App.Error(PlayerJourney.Code(ex));
-                enabled=false;
+                App.Interrupt(PlayerJourney.Code(ex));
             }
         }
         void Developer()
