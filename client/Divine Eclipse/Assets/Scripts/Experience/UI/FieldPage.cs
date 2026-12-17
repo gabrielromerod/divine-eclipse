@@ -25,12 +25,17 @@ namespace DivineEclipse.Experience
             {
                 var card=Card("screen.Match",()=>App.Go(Page.Home));
                 if(Flow.Busy)Pulse(card);
+                else if(App.WaitingOnHost)
+                {
+                    LabelAt(card,T("hud.operator"),"h2 gold copy break");
+                    LabelAt(card,T("hud.waitResult"),"body copy break");
+                }
                 else if(Flow.State!=PanelState.Error)LabelAt(card,T("hud.wait"),"body copy");
                 Btn(card,"go.home",()=>App.Go(Page.Home));return;
             }
             back=MatchMenu;
             var armor=Box(page,"hud-armor row","pieces");
-            void SizeArmor()=>armor.EnableInClassList("trimmed",Root.resolvedStyle.width<1050);
+            void SizeArmor()=>armor.EnableInClassList("trimmed",safe.resolvedStyle.width<1050);
             SizeArmor();
             var values=new Label[3];
             for(int i=0;i<3;i++)

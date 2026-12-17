@@ -9,7 +9,7 @@ namespace DivineEclipse.Experience
             (Live?Match.Snapshot?.you!=null:Match.Simulation!=null);
         public async Task Connect()
         {
-            if(Flow.Here!=Page.Loading||Match.Terminal||Match.Abandoned||Match.Disconnected)return;
+            if(Flow.Here!=Page.Loading||Match.Terminal||WaitingOnHost||Match.Abandoned||Match.Disconnected)return;
             int gen=Generation,visit=Flow.Visit;
             var service=host;
             try{await service.Resume(Match.Id,Match.Sequence);}

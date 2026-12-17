@@ -120,15 +120,24 @@ namespace DivineEclipse.Arena.UI
             menu.Q(className:"heading").Add(selection);
             modal.Q(className:"dialog").Add(new Button(leave){name="exit-practice",text=T("practice.back"),focusable=false});
         }
+        Rect lastSafeArea;
+        void LateUpdate()
+        {
+            if(safe!=null&&Screen.safeArea!=lastSafeArea)Layout();
+        }
         void Layout()
         {
-            Rect r=Screen.safeArea;
+            lastSafeArea=Screen.safeArea;
+            Fit(lastSafeArea,Screen.width,Screen.height);
+        }
+        public void Fit(Rect r,int width,int height)
+        {
             var size=Root.contentRect.size;
-            if(Screen.width<=0 || Screen.height<=0 || r.width==0)return;
-            safe.style.left=size.x*r.xMin/Screen.width;
-            safe.style.right=size.x*(1-r.xMax/Screen.width);
-            safe.style.top=size.y*(1-r.yMax/Screen.height);
-            safe.style.bottom=size.y*r.yMin/Screen.height;
+            if(width<=0||height<=0||r.width<=0||r.height<=0)return;
+            safe.style.left=size.x*r.xMin/width;
+            safe.style.right=size.x*(1-r.xMax/width);
+            safe.style.top=size.y*(1-r.yMax/height);
+            safe.style.bottom=size.y*r.yMin/height;
         }
         void MakeRoster()
         {

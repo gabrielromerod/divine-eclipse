@@ -30,7 +30,8 @@ namespace DivineEclipse.Experience
         Action back,close;
         Action<float> modalTick;
         public string Wallet,Nickname,Country="PE",Avatar="Zeus";
-        public bool Wide=>Root.resolvedStyle.width>1270;
+        Rect margins;
+        public bool Wide=>safe.resolvedStyle.width>1270;
         public float Age=>age;
         public JourneySurface(VisualElement parent,PlayerJourney app,JourneyAssets art)
         {
@@ -55,15 +56,25 @@ namespace DivineEclipse.Experience
         }
         public void Register(Page key,Action render)=>painters[key]=render;
         public void RegisterTick(Action<float> f)=>ticks.Add(f);
-        public void Fit()
+        public void Fit()=>Fit(Screen.safeArea,Screen.width,Screen.height);
+        public void Fit(Rect r,int width,int height)
         {
             var w=Root.resolvedStyle.width;var h=Root.resolvedStyle.height;
-            if(float.IsNaN(w)||w<1||float.IsNaN(h)||h<1)return;
-            var r=Screen.safeArea;
-            float x=w/Math.Max(1,Screen.width),y=h/Math.Max(1,Screen.height);
-            safe.style.left=r.xMin*x;safe.style.right=w-r.xMax*x;
-            safe.style.bottom=r.yMin*y;safe.style.top=h-r.yMax*y;
-            Root.EnableInClassList("compact-screen",w/h<1.62f);
+            if(!(w>0&&h>0&&width>0&&height>0&&r.width>0&&r.height>0))return;
+            float x=w/width,y=h/height;
+            margins=new Rect(r.xMin*x,h-r.yMax*y,r.width*x,r.height*y);
+            ApplyInsets(safe);
+            ApplyInsets(toast.parent);
+            if(Modal)ApplyInsets(curtain.Q("dialog-safe"));
+            Root.EnableInClassList("compact-screen",margins.width/margins.height<1.62f||margins.width<1050);
+        }
+        void ApplyInsets(VisualElement target)
+        {
+            if(target==null||margins.width<=0)return;
+            target.style.left=margins.xMin;
+            target.style.right=Math.Max(0,Root.resolvedStyle.width-margins.xMax);
+            target.style.top=margins.yMin;
+            target.style.bottom=Math.Max(0,Root.resolvedStyle.height-margins.yMax);
         }
         public void Tick(float dt)
         {
@@ -136,7 +147,8 @@ namespace DivineEclipse.Experience
         {
             modalTick=null;curtain.Clear();toast.RemoveFromClassList("field-toast");toast.Clear();curtain.pickingMode=PickingMode.Position;
             page.SetEnabled(false);close=lockOpen?null:dismiss??(()=>CloseModal());
-            var mask=Box(curtain,"fill veil middle");
+            var mask=Box(Box(curtain,"fill veil"),"fill middle","dialog-safe");
+            ApplyInsets(mask);
             var box=Box(mask,"card popup");
             var top=Box(box,"row between break steady");
             LabelAt(top,title,"display h2 gold grow");
