@@ -1,3 +1,4 @@
+using Divine.Api.Chain;
 using Divine.Api.Infrastructure;
 using Divine.Api.Recovery;
 using Divine.Combat;
@@ -25,8 +26,18 @@ namespace Divine.Api.Composition
             services.AddSingleton<SqliteCustody>();
             services.AddSingleton<ChainPaymentLog>();
             services.AddSingleton<ChainTransferLog>();
+            services.AddSingleton<ProofStore>();
+            services.AddSingleton<ChainJobs>();
             // Wallet=solana: real wallets pay on Devnet and the server confirms each payment on-chain.
             services.AddSingleton(sp => ChainSetup.Build(sp.GetRequiredService<IConfiguration>()));
+            services.AddSingleton<IRollup,DevnetBridge>();
+            services.AddSingleton<TicketService>();
+            services.AddSingleton<JobPump>();
+            services.AddSingleton<RefundReview>();
+            services.AddSingleton<SeatFunding>();
+            services.AddSingleton<ProofPolicy>();
+            services.AddSingleton<ProofView>();
+            services.AddSingleton<RollupRunner>();
             services.AddHostedService<PayoutWorker>();
             services.AddSingleton<ICustodyPort>(sp =>
             {

@@ -1,4 +1,5 @@
 // Disposable simulated-only host. Never starts a test that can sign a token payment.
+import { decide } from './online/headless.mjs';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtempSync,writeFileSync } from 'node:fs';
@@ -44,11 +45,15 @@ async function login(wallet){
 }
 function play(id,token,dx){
   const ws=new WebSocket('ws://'+api+'/ws/matches/'+id);
-  const state={ws,frames:[]};
+  const state={ws,frames:[],post:m=>{if(ws.readyState===1)ws.send(JSON.stringify(m));}};
   ws.onopen=()=>ws.send(JSON.stringify({type:'Resume',lastSeq:0,token}));
   ws.onmessage=e=>{
     const m=JSON.parse(e.data);
+    if(m.type==='Welcome')state.state=m.match.state;
+    if(m.type==='PhaseChanged')state.state=m.state;
     if(m.type==='Snapshot'){
+      if(process.argv.includes('--finish')&&m.units[m.you.unit].alive && state.frames.length>=10)
+        decide(state,m);
       const u=m.units[m.you.unit];
       state.frames.push({tick:m.step,x:u.x,z:u.z});
       if(state.frames.length===1)ws.send(JSON.stringify({type:'Input',mx:dx,mz:0}));
@@ -101,10 +106,32 @@ try{
   assert.equal(after.filter(e=>e.type==='join').length,4);
   assert.equal(new Set(after.map(e=>e.eventId)).size,after.length);
   assert.equal((await call('/me',null,tokens[0])).balance,18000000);
+  let completion=null;
+  if(process.argv.includes('--finish')){
+    const end=Date.now()+1020000;
+    while((await get('')).state!=='Settled'){
+      if(Date.now()>end)throw Error('unsuccessful finish');
+      await wait(1200);
+    }
+    const receipt=await get('/settlement'),ledger=await get('/ledger');
+    const balances=new Map();
+    for(const row of ledger)for(const t of row.entries){
+      balances.set(t.from,(balances.get(t.from)||0)-t.amount);
+      balances.set(t.to,(balances.get(t.to)||0)+t.amount);
+    }
+    assert.equal(new Set(ledger.map(e=>e.eventId)).size,ledger.length);
+    assert.equal(ledger.filter(e=>e.type==='join').length,4);
+    assert.equal(ledger.filter(e=>e.type==='settle_payout').length,1);
+    assert.ok([...balances.values()].every(v=>v===0));
+    assert.equal(Object.values(receipt.payouts).reduce((a,b)=>a+b)+receipt.platformReserve,8000000);
+    assert.equal((await call('/me',null,tokens[0])).balance,18000000+receipt.payouts['probe-one']);
+    assert.deepEqual((await get('/settlement')).payouts,receipt.payouts);
+    completion={receipt,events:ledger.length,zeroAccounts:balances.size,payoutEvents:1,duplicateIds:0};
+  }
   for (const c of back)c.ws.close();
   console.log(JSON.stringify({mode:'simulated',room:id,seats:4,networkClients:2,offlineBeforeCrash:1,
     termination:'SIGKILL',prior,first,phase:restored.state,ledgerPrefix:original.length,
-    tickets:4,duplicates:0,clientBalance:18000000,restoredClients:2}));
+    tickets:4,duplicates:0,clientBalance:18000000,restoredClients:2,completion}));
 }finally{
   if(server && server.exitCode===null && server.signalCode===null){
     const ended=once(server,'exit');server.kill('SIGTERM');await ended;

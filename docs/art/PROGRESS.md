@@ -48,6 +48,13 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Added Devnet-only Anchor receipt, mode-bound journal, checkpoint and atomic payout source in programs/divine-ledger. Pin the US validator by identity. Native compilation and SBF verification pending, no deployment.
 - Rust tests 6/6 and SBF compilation passed. Offline VM confirms atomic rollback on the last invalid destination and unchanged balances for simulated mode. Add independent digest comparison. RPC showed 1,051,189,675 lamports of minimum program-data rent and zero treasury SOL, 20 test USDC. Still no ADB peer.
 - Local SBF validation passed with the 410,576-byte build. SHA-256, six host tests, both rolling roots and simulated-mode balance invariance are in art/evidence/online/ledger-program.txt. Live network deployment pending SOL.
+- Wire the private Devnet-only sender. Exercise canonical instruction sizes, receipt ordering, signer and cluster guards and a read-only predeployment refusal under server/tools/chain/. No signing or sending during this check.
+- Schema 5 adds immutable match keys, event witnesses, attempted signatures and proof holds. Verify exact binding of the player signature to the signed quote and one transfer ID per seat in server/tests/Divine.Tests/.
+- Connect payout worker to verified per-room jobs. Abort an unsafe mode at startup. Add operator hold/release and verified refund controls. Keep all RPC work outside the combat lock, with one private Node sender. Verify under fakes before a live deployment.
+- Add isolated payment recovery fixtures for the server’s verified job path. Three earlier auth tests selected incompatible mode settings. Run those against the in-memory rollup port. The production ledger guard stays enabled.
+- All 200 tests passed through operator release and late receipt settlement. Add checksummed restart copies, independent paid-entry manifests and one-time witness migration for pre-release ledgers. Verify both corrupted-copy cases and Rust/JS/.NET digest vectors.
+- 206 tests passed, including corrupted-copy recovery and matching hashes across three languages. Run the full combat process crash with two players, one already disconnected. Finish through settlement without operator control. Evidence target art/evidence/online/complete-restart.json.
+- 206 tests passed, ledger schema version 5 integrity OK, Unity generation 6 clean. See art/evidence/online/settlement-tests.txt. The isolated crash-through-settlement run is in progress. No Devnet deployment or device connection yet.
 
 ## Unity player journey · 2026-12-16
 

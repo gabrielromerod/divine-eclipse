@@ -29,7 +29,15 @@ erDiagram
 | Money | `ledger_events`, `ledger_balances` | Every economic event of a match with a unique ID, and the account balances |
 | Money | `custody_ops` | Operation keys that make custody calls idempotent |
 | Money | `chain_payments` | Each Devnet signature accepted as a ticket, usable once |
-| Money | `chain_transfers` | One payout or refund per match and wallet, with its state and signature |
+| Money | `chain_transfers` | One stable transfer ID per room and wallet. Every confirmed recipient in a room shares the atomic settlement signature. |
+| Recovery | `room_backup`, `room_entries` | Checksummed snapshot copy and separate paid-entry manifest. The manifest can support a verified refund when both snapshots fail. |
+| Audit | `ledger_witness` | Append-time payload digest and unique event ID at each sequence. Recheck against ordered entries and balances. |
+| Proof | `chain_rooms` | Random 32-byte room key, mode, public account addresses, status, retry deadline, reason, proof root, cancellation request and optimistic version |
+| Proof | `chain_quotes` | Fixed amount, wallet and seat. The first quote locks the selected armor. |
+| Proof | `chain_jobs` | Purpose, immutable operation ID, request, pending signed bytes, height, state and signatures. Restrict access like the rest of the database. |
+| Proof | `chain_attempts` | Every signature, validity height, operation, outcome and timestamps. Each attempt remains available after retries. |
+| Proof | `chain_checkpoints` | Room, index, elapsed time and event count at the 30-second boundary |
+| Proof | `chain_alerts` | Held reasons and operator review decisions with server timestamps |
 | Money | `grants` | Test coins given by the operator or the faucet |
 | History | `matches` | Finished matches: state, pot, reserve, end time |
 | History | `match_players` | The four seats: champion, pantheon, stake, place, payout |
@@ -41,16 +49,16 @@ erDiagram
 
 1. Sign in writes `challenges` then `sessions`. The nickname goes to `profile_info`.
 2. A ticket confirmation writes `chain_payments` and the match ledger (`ledger_events`).
-3. When a match ends, `MatchDirector.Complete` settles it and then records it once: `matches`, `match_players`, `player_stats`, and the pantheon wins. Recording twice changes nothing.
-4. Winnings and refunds are queued in `chain_transfers` and sent by the payout worker.
+3. At the end of play the authority closes the pot. Simulated wallet credits and the local result commit together. Devnet wins and stats wait for the verified settlement receipt.
+4. The payout worker compares the room's receipts, every event, balances, closing amounts and returned journal. It confirms the whole `chain_transfers` group once. [Operator review](10-reconnection-and-failures.md#settlement-delays) cannot bypass those checks.
 5. `GET /me/stats` reads `player_stats` and the latest matches. `GET /catalog/...` reads the code catalogs.
 
 ## Demo data
 
-`SeedDemo=true` in `server/.env` fills an empty database with twelve named players, thirty finished matches and pantheon wins. Their wallets start with `demo-`. To remove them, stop the server and delete `divine.db`.
+`SeedDemo=true` in `server/.env` fills an empty database with twelve named players, thirty finished matches and pantheon wins. Their wallets start with `demo-`. Use a separate database for synthetic data. Preserve match databases, including the WAL, whenever receipts are outstanding.
 
 ## Versioned migrations and recovery
 
-[`SchemaMigrations`](../server/src/Divine.Persistence/SchemaMigrations.cs) applies numbered migrations atomically at startup. Version 1 adopts the existing tables. Version 2 adds recovery state and a unique position per match ledger. Version 3 stores immutable mode and difficulty in `room_modes`, the session and challenge mode, a wallet registry in `identity_modes`, and the stake and reason per `bot_seats` row. Old sessions and challenges are invalidated. New tokens are stored as SHA-256 digests. Version 4 adds `bot_decisions`, keyed by match, simulation step and seat. It records the difficulty, role, intent, target, planned destination, ability slot and health fraction. A database newer than the server fails closed. Back up the database using SQLite's backup API before an upgrade. An active WAL can contain committed writes that are absent from the main file.
+[`SchemaMigrations`](../server/src/Divine.Persistence/SchemaMigrations.cs) applies numbered migrations atomically at startup. Version 1 adopts the existing tables. Version 2 adds recovery state and a unique position per match ledger. Version 3 stores immutable mode and difficulty in `room_modes`, the session and challenge mode, a wallet registry in `identity_modes`, and the stake and reason per `bot_seats` row. Old sessions and challenges are invalidated. New tokens are stored as SHA-256 digests. Version 4 adds `bot_decisions`, keyed by match, simulation step and seat. It records the difficulty, role, intent, target, planned destination, ability slot and health fraction. Version 5 adds [proof and recovery tables](../server/src/Divine.Persistence/ProofSchema.cs). It seeds witnesses for pre-existing events once. It cannot retroactively anchor an old match. A database newer than the server fails closed. Back up the database using SQLite's backup API before an upgrade. An active WAL can contain committed writes that are absent from the main file.
 
 [MatchStore](../server/src/Divine.Persistence/MatchStore.cs) commits the room snapshot, normalized actions and economic writes together. Replay uses the recorded sequence, verifies each event and all balances, and never collects a second ticket. Cancelled rooms enter history without adding a competitive win or match to stats. [§10](10-reconnection-and-failures.md) defines the ten-minute recovery limit. Pre-migration in-memory matches cannot be reconstructed.

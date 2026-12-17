@@ -16,7 +16,7 @@ namespace Divine.Api.Endpoints
     {
         public static void MapPayments(this IEndpointRouteBuilder app)
         {
-            app.MapPost("/matches/{id}/payment-intent", (string id, HttpContext http, AuthService auth, MatchDirector director, ChainGate gate) =>
+            app.MapPost("/matches/{id}/payment-intent", (string id, HttpContext http, AuthService auth, MatchDirector director, ChainGate gate, Chain.TicketService tickets) =>
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, wallet) =>
                 {
                     if (entry.Match.State != MatchState.Funding) throw new InvalidOperationException("WRONG_STATE");
@@ -31,15 +31,16 @@ namespace Divine.Api.Endpoints
                         reference = SimulatedPayment.Reference(entry.Id, wallet, amount),
                         deadline = entry.Match.PhaseEndsAt,
                         chain = entry.Mode == "solana"
-                            ? new { treasury = gate.Chain!.Treasury, mint = gate.Chain.Mint, cluster = gate.Chain.Cluster } : null,
+                            ? (gate.Receipts ? tickets.Intent(entry,wallet) : new { treasury = gate.Chain!.Treasury, mint = gate.Chain.Mint, cluster = gate.Chain.Cluster }) : null,
                     });
                 }));
 
             app.MapPost("/matches/{id}/payment-confirm", (string id, PaymentConfirmRequest body, HttpContext http,
-                AuthService auth, MatchDirector director, ChainGate gate, ChainPaymentLog log, ILogger<ChainPaymentLog> logger) =>
+                AuthService auth, MatchDirector director, ChainGate gate, ChainPaymentLog log, ILogger<ChainPaymentLog> logger, Chain.TicketService tickets) =>
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, wallet) =>
                 {
                     long amount = Usdc.Ticket + entry.Match.StakeOf(wallet);
+                    if (entry.Mode=="solana" && gate.Receipts)return tickets.Confirm(entry,wallet,body);
                     if (entry.Mode == "solana") ConfirmOnChain(gate.Chain!, log, entry.Id, wallet, amount, body.Signature);
                     else SimulatedPayment.Verify(SimulatedPayment.Reference(entry.Id, wallet, amount), body.Signature);
 

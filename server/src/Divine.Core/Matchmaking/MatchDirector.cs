@@ -72,6 +72,8 @@ namespace Divine.Core
         public Settlement Complete(MatchEntry entry)
         {
             Settlement result = entry.Match.Finish();
+            // A Devnet result stays provisional until the verified payout worker confirms it.
+            if (entry.Mode == "solana") return result;
             if (_recorded.Add(entry.Id))
                 foreach (var winner in entry.Match.FinalStandings.Where(w => entry.Match.PlaceOf(w) == 1 && !entry.Bots.Contains(w)))
                     _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);

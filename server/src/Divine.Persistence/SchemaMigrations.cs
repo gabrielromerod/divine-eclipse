@@ -34,12 +34,13 @@ CREATE TABLE bot_decisions(match_id TEXT NOT NULL,step INTEGER NOT NULL,seat INT
             db.InTransaction(() =>
             {
                 db.Execute("CREATE TABLE IF NOT EXISTS schema_versions(version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)");
-                string[] migrations = { Schema.CreateAll, Replay, FundingModes, Decisions };
+                string[] migrations = { Schema.CreateAll, Replay, FundingModes, Decisions, ProofSchema.Create };
                 int current = Convert.ToInt32(db.Scalar("SELECT COALESCE(MAX(version),0) FROM schema_versions"));
                 if (current > migrations.Length) throw new InvalidOperationException("DATABASE_NEWER_THAN_SERVER");
                 for (int i = current; i < migrations.Length; i++)
                 {
                     db.Execute(migrations[i]);
+                    if(i==4)ProofBackfill.Run(db);
                     db.Execute("INSERT INTO schema_versions VALUES($n,unixepoch())", ("$n", i + 1));
                 }
                 return 0;

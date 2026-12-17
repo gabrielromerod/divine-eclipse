@@ -65,6 +65,12 @@ Two independent HTTP and WebSocket players and two server bots [finished a local
 
 At the last predeployment check the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. Recalculate rent before deployment. No deployment, funded seats or live ER receipts yet.
 
+## Verified worker
+
+The [schema 5 checks](../art/evidence/online/settlement-tests.txt) passed on the release branch. The [worker tests](../server/tests/Divine.Tests/Chain/ProofTests.cs) exercise short outage recovery, holding at exactly 900 seconds, release with fresh verification, event corruption, a lost response after settlement, simulation isolation, operator cancellation and recovery of a late ticket. [Wire tests](../server/tests/Divine.Tests/Chain/WireTests.cs) check the SBF vectors and bind the player's signature to one quote. The [server test double](../server/tests/Divine.Tests/Chain/MemoryRollup.cs) cannot transfer tokens. The live adapter's read-only preflight returned `PROGRAM_UNAVAILABLE`, as expected before deployment.
+
+The server offers simulated matches with `Ledger=local` by default. A judge deployment uses `Ledger=magicblock` for both modes. `Wallet=solana` adds the funded queue and refuses the local-only setting. Review [the account model](../programs/README.md), [operator holds](10-reconnection-and-failures.md#settlement-delays) and [versioned schema](20-database.md#versioned-migrations-and-recovery) before enabling it.
+
 ## Devnet operations
 
 Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.

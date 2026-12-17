@@ -21,6 +21,12 @@ The server enforces the grace period and restores local match state using [SQLit
 
 Freeze every active clock, including reconnect windows. A player who was already offline keeps their remaining time. A previously connected player gets a fresh 60 seconds after restoration. Downtime never counts toward abandonment. Cancel under the rules below if downtime exceeds ten minutes or if recovery cannot preserve money exactly. See the [recovery decision](decisions/2026-12-17-online-recovery.md).
 
+## Settlement delays
+
+The [rollup decision](decisions/2026-12-17-online-ledger.md) keeps the game playable on the local ledger during an outage. Show the pending amount and reason from `GET /matches/{id}/proof`. A Solana payout must wait for matching receipts, a verified event chain, an empty pot and the returned account. The server backs off between attempts. A mismatch immediately holds the room. After 15 minutes of failed verification the server stops sending for that room and records an operator alert.
+
+Use the authenticated local `GET /operator/settlements/alerts` and `POST /operator/settlements/{id}/release` or `/cancel` routes. Release rechecks proof. Cancellation cannot replace a potentially accepted settlement. Reconcile the signature first. A deposit found after funding timeout joins the same verified refund. The [local checks](22-diagnosis.md#verified-worker) use a test double.
+
 ## Cancellations after a verifiable server failure
 
 A verified cancellation follows these rules instead of abandonment. Live rollup credits remain provisional until wallet settlement. The partial case concerns interruption of the single settlement.

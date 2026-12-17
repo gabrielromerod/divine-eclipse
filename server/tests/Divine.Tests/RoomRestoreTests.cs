@@ -122,6 +122,28 @@ namespace Divine.Tests
             Assert.Single(Seat.Ledger.Events, e => e.Type == "cancel");
         }
 
+        [Fact] public void MissingPrimaryRestoresOnlyTheVerifiedCopy()
+        {
+            Advance(36);
+            _db.Execute("UPDATE room_snapshots SET snapshot='{'");
+            Boot();
+            Assert.Equal(MatchState.Preparation,Seat.Match.State);
+            Assert.Equal(36,Seat.Match.Elapsed);
+            Assert.Equal(4,Seat.Match.Paid.Count);
+        }
+
+        [Fact] public void TwoBrokenCopiesUseExactPaidManifestWithoutForfeiting()
+        {
+            Advance(16);
+            _db.Execute("UPDATE room_snapshots SET snapshot='{}'; UPDATE room_backup SET snapshot='{}'");
+            Boot();
+            Assert.Equal(MatchState.Cancelled,Seat.Match.State);
+            Assert.DoesNotContain(Seat.Ledger.Events,e=>e.Type=="forfeit");
+            Assert.All(_wallets,w=>Assert.Equal(10_000_000,_bank.WalletBalance(w)));
+            Boot();
+            Assert.Equal(40_000_000,_bank.TotalInWallets());
+        }
+
         public void Dispose() => _db.Dispose();
     }
 }

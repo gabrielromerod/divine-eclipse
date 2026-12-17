@@ -4,9 +4,10 @@ using Divine.Persistence;
 
 namespace Divine.Api.Recovery
 {
-    public sealed class RoomRuntime(MatchStore store, CombatHub hub, IClock clock, IConfiguration config) : IMatchStore
+    public sealed class RoomRuntime(MatchStore store, CombatHub hub, IClock clock, IConfiguration config, ProofStore? proofs = null) : IMatchStore
     {
         private readonly Dictionary<string,int> _cursor = new();
+        private readonly Dictionary<string,int> _checkpoint = new();
         private readonly HashSet<string> _closed = new();
         private readonly HashSet<string> _armed = new();
 
@@ -32,6 +33,13 @@ namespace Divine.Api.Recovery
                         }
                         _cursor[room.Id] = position;
                     }
+                    if (proofs != null && config["Ledger"]=="magicblock")
+                    {
+                        var points=m.Checkpoints.All;
+                        int offset=_checkpoint.GetValueOrDefault(room.Id);
+                        for(;offset<points.Count;offset++)proofs.Checkpoint(room.Id,points[offset]);
+                        _checkpoint[room.Id]=offset;
+                    }
                     store.Save(RoomSnapshot.From(room, fight?.Steps ?? 0), clock.NowSeconds);
                     if (m.Result != null) _closed.Add(room.Id);
                 }
@@ -42,6 +50,7 @@ namespace Divine.Api.Recovery
         public void Attach(MatchEntry e)
         {
             store.Bind(e);
+            if(config["Ledger"]=="magicblock" && e.Match.Result==null)proofs?.Track(e.Id,e.Mode);
             foreach (var bot in e.StakeReasons.Keys) store.SaveBot(e, bot);
             if (e.Match.Result != null) { _closed.Add(e.Id); return; }
             e.Journal = (wallet, kind, args) =>

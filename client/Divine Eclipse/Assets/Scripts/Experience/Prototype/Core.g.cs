@@ -1047,6 +1047,31 @@ using System.Linq;
 }
 #endregion
 
+#region src/Divine.Core/Match/Match.Refund.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Collections.Generic;
+    public sealed partial class Match
+    {
+        // Server recovery only. The caller reconciles the atomic settlement signature before entering.
+        public void RefundUnsettled(string? lateSeat)
+        {
+            Guard.Require(State == MatchState.Cancelled || State == MatchState.Settled, "WRONG_STATE");
+            if (lateSeat != null)
+            {
+                Guard.Require(State == MatchState.Cancelled && _roster.Contains(lateSeat), "BAD_LATE_RECEIPT");
+                _roster.MarkPaid(lateSeat);
+            }
+            var refunds = new Dictionary<string,long>();
+            foreach (string wallet in Paid) refunds[wallet] = Usdc.Ticket + StakeOf(wallet);
+            _closer.Restore(new Settlement(refunds, 0), new List<string>());
+            State = MatchState.Cancelled;
+        }
+    }
+}
+#endregion
+
 #region src/Divine.Core/Match/Match.cs
 #nullable enable
 namespace Divine.Core
@@ -1982,6 +2007,8 @@ using System.Linq;
         public Settlement Complete(MatchEntry entry)
         {
             Settlement result = entry.Match.Finish();
+            // A Devnet result stays provisional until the verified payout worker confirms it.
+            if (entry.Mode == "solana") return result;
             if (_recorded.Add(entry.Id))
                 foreach (var winner in entry.Match.FinalStandings.Where(w => entry.Match.PlaceOf(w) == 1 && !entry.Bots.Contains(w)))
                     _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);

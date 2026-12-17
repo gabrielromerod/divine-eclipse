@@ -21,11 +21,17 @@ namespace Divine.Persistence
 
         /// <summary>Queues what a match owes a wallet. Repeating the same match and wallet changes nothing.</summary>
         public void Owe(string matchId, string wallet, long amount) =>
-            _db.Execute("INSERT OR IGNORE INTO chain_transfers (match_id, wallet, amount) VALUES ($m, $w, $a)",
+            _db.Execute("INSERT OR IGNORE INTO chain_transfers (match_id, wallet, amount,transfer_id) VALUES ($m,$w,$a,$m||':payout:'||$w)",
                 ("$m", matchId), ("$w", wallet), ("$a", amount));
 
         public List<Transfer> Due(long now) => Read("status = 'pending' AND retry_at <= $n", ("$n", now));
         public List<Transfer> Sending() => Read("status = 'sending'");
+        public List<Transfer> Room(string id) => Read("match_id=$m",("$m",id));
+
+        public void ConfirmRoom(string id,string signature,long now) =>
+            _db.Execute(@"UPDATE chain_transfers SET status='paid',signature=$g,sent_at=$t,error=NULL
+                WHERE match_id=$i AND status!='paid'",("$g",signature),("$t",now),("$i",id));
+
         public List<Transfer> All() => Read("1 = 1");
 
         public void MarkSending(Transfer t, string signature, long now) =>

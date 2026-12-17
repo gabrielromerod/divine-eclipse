@@ -20,12 +20,13 @@ namespace Divine.Api.Http
         private async Task Write(HttpContext context, Exception error)
         {
             // A WebSocket that fails after the upgrade has no HTTP response left to write.
-            if (context.Response.HasStarted) { _log.LogError(error, "Realtime failure"); return; }
+            if (context.Response.HasStarted) { _log.LogError("Realtime failure during {Kind}",error.GetType().Name); return; }
             (int status, string code) = Classify(error);
-            if (status >= 500) _log.LogError(error, "Unhandled {Code} on {Path}", code, context.Request.Path);
-            else _log.LogWarning("Refused {Code} on {Path}: {Reason}", code, context.Request.Path, error.Message);
+            if(code.Length>72 || code.Any(c=>!char.IsAsciiLetterUpper(c)&&c!='_'&&!char.IsAsciiDigit(c)))code="INTERNAL_ERROR";
+            if (status >= 500) _log.LogError("Unhandled {Code} during {Kind}", code,error.GetType().Name);
+            else _log.LogWarning("Refused {Code}",code);
             context.Response.StatusCode = status;
-            await context.Response.WriteAsJsonAsync(new { code, message = error.Message });
+            await context.Response.WriteAsJsonAsync(new { code, message = code });
         }
 
         private static (int status, string code) Classify(Exception error) => error switch

@@ -13,15 +13,18 @@ namespace Divine.Persistence
         public bool Record(string signature, string matchId, string wallet, long amount) =>
             _db.InTransaction(() =>
             {
-                object? owner = _db.Scalar("SELECT match_id || ':' || wallet FROM chain_payments WHERE signature = $s", ("$s", signature));
-                if (owner != null) return owner.ToString() == matchId + ":" + wallet;
+                if(amount<=0||string.IsNullOrWhiteSpace(signature))return false;
+                var existing=_db.Query(@"SELECT signature,match_id,wallet,amount FROM chain_payments
+                    WHERE signature=$s OR (match_id=$m AND wallet=$w)",("$s",signature),("$m",matchId),("$w",wallet));
+                if(existing.Count>0)return existing.Count==1 && Equals(existing[0][0],signature)
+                    && Equals(existing[0][1],matchId) && Equals(existing[0][2],wallet) && Equals(existing[0][3],amount);
                 _db.Execute("INSERT INTO chain_payments (signature, match_id, wallet, amount) VALUES ($s, $m, $w, $a)",
                     ("$s", signature), ("$m", matchId), ("$w", wallet), ("$a", amount));
                 return true;
             });
 
         public bool Has(string matchId, string wallet, long amount) =>
-            _db.Scalar("SELECT 1 FROM chain_payments WHERE match_id = $m AND wallet = $w AND amount >= $a",
+            _db.Scalar("SELECT 1 FROM chain_payments WHERE match_id = $m AND wallet = $w AND amount = $a",
                 ("$m", matchId), ("$w", wallet), ("$a", amount)) != null;
     }
 }
