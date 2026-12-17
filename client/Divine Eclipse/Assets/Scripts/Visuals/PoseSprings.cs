@@ -5,6 +5,7 @@ namespace DivineEclipse.Visuals
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
     public static partial class MotionQuality
     {
+        static UnityEngine.Rendering.RenderPipelineAsset previous;
         static int level=-1;
         static bool detailed;
         public static bool Detailed
@@ -12,11 +13,15 @@ namespace DivineEclipse.Visuals
             get
             {
                 int current=QualitySettings.GetQualityLevel();
-                if(current!=level)
+                var pipeline=UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline;
+                if(current!=level || !ReferenceEquals(pipeline,previous))
                 {
                     level=current;
-                    var key=QualitySettings.names[level];
-                    detailed=key=="Desktop" || key=="PC";
+                    previous=pipeline;
+                    // Standalone Play Mode can remove the Mobile/Web names.
+                    // Respect the applied asset when previewing a budget profile.
+                    var key=pipeline?pipeline.name:QualitySettings.names[level];
+                    detailed=key=="Desktop_RPAsset" || key=="PC_RPAsset" || key=="Desktop" || key=="PC";
                 }
                 return detailed;
             }
