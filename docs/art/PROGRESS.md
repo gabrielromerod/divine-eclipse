@@ -1,12 +1,10 @@
 # Art production log
 
-Earlier art pass on `art/full-roster` from `art/mvp-assets` at `79eca18` · started 2026-12-16 · [approved brief](https://chatgpt.com/space/page_516aed26b2888191a51ed0875012ce6d)
-
 ## Presentation polish · 2026-12-16
 
 [Approved brief](https://chatgpt.com/space/page_e993cd6605488191b1ff6da093141163) · Local branch `art/presentation-polish` from `e3036ee`. Keep the two pre-existing user settings outside all commits. The earlier records below describe historical runs.
 
-Plan: record references and the 160 m baseline, rebuild the south, calibrate Horus and Raijin, update the roster, verify contact and collisions, add motion and weather, polish ambient life, profile three presets, then verify import and Mac play.
+The plan was to record references and the 160 m baseline, rebuild the south, calibrate Horus and Raijin, update the roster, verify contact and collisions, add motion and weather, polish ambient life, profile three presets, then verify import and Mac play.
 
 External operations for this pass include consulting public sources, checking the CLI, communicating with the project Editor, running Blender with graphics access, Unity imports, rendering, light and navigation bakes, Play Mode, isolated batch Editors and local Mac builds. These may write normal application caches, preferences and logs. Keep builds and raw logs in ignored storage. No uploads, asset downloads, push or merge.
 
@@ -148,6 +146,12 @@ External operations for this pass include consulting public sources, checking th
 - The final [run](../../art/evidence/Presentation/Travel.csv) and [half-frame](../../art/evidence/Presentation/HalfSteps.csv) passes recorded 6,630 poses from 13 role and rig pairs with every support within 0.008 mm. All 49 creature clips, 25 peak shadows, 744 rest measurements and 1,184 moving champion poses passed again. The runtime support and regenerated scarab change the assembled player. Recheck the final production commit with a new isolated import, both players, camera comparisons, signatures and a windowed test from its own path.
 - The [role summary](../../art/evidence/Presentation/CreatureTravel.json) cross-checks configured speeds and sample positions for every creature and both travel directions. Refresh the current Play Mode input and field checks after the motion correction, then return the saved arena to Edit Mode.
 - The [clean import](../../art/evidence/Practice/CleanImport.json) of `4a7f9495` checked 1,425 paths with no import errors or art warnings. [Play Mode](../../art/evidence/Practice/Session.txt) passed all 43 checks and [field review](../../art/evidence/Practice/Field.txt) all 18. The editor is back in Edit Mode. After both builds exit, measure the same 11 fixed cameras, five populated routes and Frame Debugger samples for each preset on this revision.
+- Added independent checks for all [67 storm samples](../../art/evidence/Presentation/Storm.csv). They confirm four frozen observations, one audio cue, one second of shelter, continuous 2% exposure and the separate 8% hit at 90 s. The windowed test will use a new ignored `Build/PresentationGrounded` path to leave the earlier local player undisturbed.
+- Regenerated the [asset manifest](asset-manifest.md) after adding TravelReview. The inventory check now finds all 1,244 tracked assets and review scripts. All internal links and anchors pass across 68 Markdown files. Regenerate the report and rerun coverage against the final build evidence.
+- Both `4a7f9495` [arena](../../art/evidence/Practice/ArenaBuild.json) and [training](../../art/evidence/Practice/TrainingBuild.json) players built for arm64 with zero errors. Each had two isolated Services and symbol notices. Confirm bundle identity and local signatures with macOS. Keep the new local build separate from the running player.
+- Local [signatures](../../art/evidence/Presentation/Signatures.json) passed on both builds and the 217-file local copy. All three 11-camera runs exited 0. The isolated profiler’s Package Manager again reported EPIPE after writing the measurements. Run the populated camera tests in the same snapshot with the separate measurement script.
+- The three fixed passes sampled 528 frames. The five populated scenarios produced 1,800 frames. Average and peak draw calls and batch counts pass all [48 comparisons](../../art/evidence/Presentation/Performance.csv). Replay samples 30 and 78 with Unity’s Frame Debugger for an independent batch comparison before starting the windowed player.
+- All [50 Frame Debugger replays](../../art/evidence/Presentation/CameraEvents.csv) matched the continuous SRP counts. The primary batch counter is unavailable, so the battle comparison uses per-frame SRP flushes plus dynamic batches. Geometry cost rose in 15 views. Run the new arm64 player at 1,280 × 720 in a separate window for input, terrain and restart checks, then quit only that test session.
 
 ## Arena practice · 2026-12-16
 
@@ -270,6 +274,8 @@ External operations planned for this pass include reading Unity documentation an
 The baseline includes unrelated Unity preloaded asset changes and an untracked dedicated-server settings folder. Exclude both from commits. Keep SunTrial, build scenes and all gameplay unchanged.
 
 ## Full roster plan · December 16
+
+Earlier art pass on `art/full-roster` from `art/mvp-assets` at `79eca18` · started 2026-12-16 · [approved brief](https://chatgpt.com/space/page_516aed26b2888191a51ed0875012ce6d)
 
 1. Baseline review complete. No unresolved art defects in the measured baseline. Preserve all four originals byte for byte. Keep physical device tests deferred.
 2. Calibrate Poseidon against Zeus. Prove 5 m/s foot contacts, Humanoid import, ten clips, four release events, effects, portrait and rendering before scaling to eleven more.
@@ -1436,7 +1442,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Integration · Arena and training | Both scenes loaded and 160 clips played | [ImportReview.json](../../art/evidence/Practice/ImportReview.json) |
 | Arena · 16 champion comparison | Rendered | [UnityArena.png](../../art/renders/Roster/UnityArena.png) |
 | Integration · SunTrial | Exercised in Play Mode | [TrainingRegression.json](../../art/evidence/Practice/TrainingRegression.json) |
-| Integration · Clean batch import | 0 import errors, 0 art warnings | [CleanImport.json](../../art/evidence/Practice/CleanImport.json) |
+| Integration · Clean batch import | 4a7f9495 · 0 import errors, 0 art warnings | [CleanImport.json](../../art/evidence/Practice/CleanImport.json) |
 | DE_Eclipse_Ground · Triangle collision | Pre-baked | [DE_Eclipse_Ground.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Ground.fbx.meta) |
 | DE_Eclipse_Way · Triangle collision | Pre-baked | [DE_Eclipse_Way.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Way.fbx.meta) |
 | DE_Eclipse_Sanctuary · Triangle collision | Pre-baked | [DE_Eclipse_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_Sanctuary.fbx.meta) |
@@ -1466,8 +1472,8 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_Altar · Triangle collision | Pre-baked | [DE_Inca_Altar.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Altar.fbx.meta) |
 | DE_Inca_Sanctuary · Triangle collision | Pre-baked | [DE_Inca_Sanctuary.fbx.meta](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Sanctuary.fbx.meta) |
 | Arena · Player collision | 113 pre-baked mesh instances | [MeshBakes.csv](../../art/evidence/Practice/MeshBakes.csv) |
-| Integration · MacBuild | Compiled Sun Trial for macOS arm64 | [TrainingBuild.json](../../art/evidence/Practice/TrainingBuild.json) |
-| Integration · ArenaBuild | Compiled for macOS arm64 | [ArenaBuild.json](../../art/evidence/Practice/ArenaBuild.json) |
+| Integration · MacBuild | 4a7f9495 · Sun Trial, 0 errors and 2 notices | [TrainingBuild.json](../../art/evidence/Practice/TrainingBuild.json) |
+| Integration · ArenaBuild | 4a7f9495 · Arena_MVP, 0 errors and 2 notices | [ArenaBuild.json](../../art/evidence/Practice/ArenaBuild.json) |
 | Integration · Scope and metadata | 1,498 distinct GUIDs, protected paths unchanged | [Scope.json](../../art/evidence/Presentation/Scope.json) |
 | Integration · Baseline import | Passed before collision baking | [ImportBeforeCollision.json](../../art/evidence/ImportBeforeCollision.json) |
 | Arena · NavMesh restored | 1,704 paths match the open state | [PracticeRestored.csv](../../art/evidence/Practice/PracticeRestored.csv) |
@@ -2180,3 +2186,4 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Presentation · Creature baseline | 398 raised frames on sloped terrain | [Travel.csv](../../art/evidence/Presentation/Before/Travel.csv) |
 | Practice checks · TravelReview.cs | In-engine contact checks | [TravelReview.cs](../../client/Divine%20Eclipse/ArenaTools/TravelReview.cs) |
 | Presentation · Creature support summary | 6,630 poses on flat ground, stairs and incline | [CreatureTravel.json](../../art/evidence/Presentation/CreatureTravel.json) |
+| Integration · Local integrity | Both arm64 players and the local copy passed codesign | [Signatures.json](../../art/evidence/Presentation/Signatures.json) |
