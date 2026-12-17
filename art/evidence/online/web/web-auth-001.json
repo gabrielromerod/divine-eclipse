@@ -1,0 +1,41 @@
+{
+  "purpose": "web-auth-001",
+  "at": "2026-12-17T22:59:30.252Z",
+  "cluster": "devnet",
+  "provider": "Phantom",
+  "origin": "http://127.0.0.1:8175",
+  "wallet": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+  "network": "Solana Devnet",
+  "genesisCheck": true,
+  "connected": true,
+  "approval": "auth message",
+  "exactChallenge": true,
+  "signatureTextSha256": "4eda8f9c34bb21d72858855604780a6d3ed4222538cb5c9d9dc8061cf1e1acf4",
+  "transactionSignature": null,
+  "statuses": [
+    [
+      "/config",
+      200
+    ],
+    [
+      "/auth/challenge",
+      200
+    ],
+    [
+      "/auth/verify",
+      200
+    ],
+    [
+      "/me",
+      200
+    ]
+  ],
+  "jsErrors": 0,
+  "consumedChallenge": true,
+  "rows": {
+    "chain_payments": 0,
+    "chain_jobs": 0,
+    "chain_transfers": 0,
+    "room_snapshots": 0
+  }
+}

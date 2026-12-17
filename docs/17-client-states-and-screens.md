@@ -125,7 +125,7 @@ The wallet records entry and settlement in integer base units. A provisional cre
 
 | Source | Prototype behavior |
 | --- | --- |
-| Public contracts | Altar of Faith pays on contact with a five-second gap between eligible ticks. Lost Relic pays at the marked pickup. Players can negotiate Divine Alliance, but the server needs an operator to complete it. |
+| Public contracts | Hold a purple altar alone for 15 seconds per 0.05 test USDC tick. Interrupted control pauses the interval. All holders share the contract's eight-tick cap. Deliver the Lost Relic to a sanctuary. Divine Alliance completes when every living participant in the locked split meets at the same altar. |
 | Bounty loot | Carry a pickup to a green sanctuary. Unsecured loot can drop or go into the final relic fund. |
 | Armor | Paid pieces distribute credits when broken. A kill has no fixed bounty. Shopping spends provisional earnings. A cache equips armor directly. |
 | The Final Eclipse | Hold the funded relic alone at the center. Its value depends on what remains. |
@@ -136,19 +136,19 @@ Compare your payout with ticket **plus** armor stake. Armor returned, a cancella
 
 ## Match recovery
 
-- **Simulation.** [MatchRun](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/MatchRun.cs) runs a generated C# snapshot of the local server rules. It reuses the original 30 Hz combat, bots, map objectives, armor and treasury functions with a replayable clock. The paid prototype follows the server's open movement surface. Free practice retains the detailed collision and path system.
+- **Simulation.** [MatchRun](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/MatchRun.cs) runs a generated C# snapshot of the local server rules. It reuses the original 30 Hz combat, bots, map objectives, armor and treasury functions with a replayable clock. The server uses [arena geometry and visibility checks](22-diagnosis.md#navigation-and-visibility). Free practice remains local.
 - **Persistence.** [JournalStore](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/JournalStore.cs) stores a checksummed file and previous generation per development wallet under `Application.persistentDataPath/Journey/offline`. It saves the profile, lesson and gate, wallet, queue, draw, payment reference, command history, receipts and match digest. Active combat checkpoints approximately every two seconds. Discrete economic actions, lost focus, pause and clean shutdown also trigger saves. A hard kill can lose input since the last completed write. The Web template enables automatic file synchronization with IndexedDB. The [fallback](../client/Divine%20Eclipse/Assets/Plugins/WebGL/JourneySync.jslib) flushes writes if the host does not enable automatic synchronization.
 - **Recovery.** Sign in with the same name on the same device. The client verifies the journal, reconstructs the saved simulation, checks its digest and advances through missed ticks before presenting the room. The backup handles a damaged current file. Unusable saves and incompatible simulations fail visibly. Browser storage belongs to that browser and origin. Clearing site data removes local saves. These files provide crash recovery and cannot establish ownership or payment.
 - **Leaving.** Voluntary abandonment during play forfeits match earnings. Intact armor can return up to the initial stake. The ticket is lost and unsecured loot drops. Leaving after combat elimination keeps secured earnings. A verified cancellation follows the [refund rules](10-reconnection-and-failures.md).
-- **Disconnecting.** A champion remains vulnerable. The 60-second overlay is a retry window. Under this server revision, even a later return can resume an eligible match. The disconnected player can also have been eliminated or the match may have finished. Only the expiry demo forces abandonment at the documented time limit.
-- **Completion.** At the time limit, multiple survivors are ordered by the original combat routine. The offline adapter then simulates the operator's finish action once. Live waits for the host to publish a result. The client never receives an operator key. A closed ledger, one receipt per room and acknowledgement prevent duplicate awards.
+- **Disconnecting.** An online champion remains vulnerable. The server enforces a 60-second return window. Expiry forfeits earnings. During downtime the clock pauses. Recovery restores remaining grace for a disconnected player and grants connected players a new window. [§10](10-reconnection-and-failures.md) covers long outages and refunds. The offline journal follows its own replay clock.
+- **Completion.** Both the local match and the server resolve multiple survivors automatically. The live client waits for the host result. A result and a wallet credit have different meanings. The [settlement screen](18-money-flow.md#the-output-contract) reports proof, retry and payment status. Keep operator keys out of the client.
 
 ## Guided demos
 
 Open **Developer tools** on the title screen or Home while using Mock. Choose **Guided demo · Choose a chapter**. The [20 chapters](../client/Divine%20Eclipse/Assets/Scripts/Experience/Guidance) run with a temporary account. **Take control** clears held inputs and retains the current state. **Autoplay** continues from there. **Chapters** starts a fresh example. **End test session** returns to the selected adapter. An active ordinary room or queue blocks adapter changes.
 
-- Start with **Wallet to arena** for the full sequence. Use **Altar of Faith** to show a planned 15-second tick and **Lost Relic** for the planned delivery. **Divine Alliance** demonstrates the agreement timer and completion. Explorer, Guardian and Champion Hunt are preview contracts.
-- **At the forge** demonstrates a four-second channel and interruption. Regular purchases are immediate. The relic preview demonstrates progress reset. **Missed reconnect** shows the planned expiry on an accelerated clock. **Sudden death** and **Settlement retry** show intermediate phases and simulated failures.
+- Start with **Wallet to arena** for the full sequence. Use **Altar of Faith** to show a 15-second tick and **Lost Relic** for sanctuary delivery. **Divine Alliance** demonstrates the agreement timer and completion. Explorer, Guardian and Champion Hunt are preview contracts.
+- **At the forge** demonstrates a four-second channel and interruption. Regular purchases are immediate. The relic preview demonstrates progress reset. **Missed reconnect** shows the expiry on an accelerated clock. **Sudden death** and **Settlement retry** show intermediate phases and simulated failures.
 - For an isolated failure, select a [scenario](../client/Divine%20Eclipse/Assets/Scripts/Experience/GameSettings.cs) in Developer tools. The [scenario proof](../art/evidence/ui/proof/force-desktop.txt) covers 19 forced cases across boot, signatures, funding, connectivity, abandonment, duplication, cancellation and settlement. These cases cannot change a normal account or the API.
 
 ## Switch to LiveBackend
@@ -165,7 +165,7 @@ Live uses player-visible data only. Store the tutorial and portrait preferences 
 
 ## Verification results
 
-The [online client check](22-diagnosis.md#unity-online-client) covers selection from 16 champions, custom armor, simulated payment, reconnect, settlement, stats and rankings. The gallery and build evidence below predate the roster and wallet integration.
+The [online client check](22-diagnosis.md#unity-online-client) covers selection from 16 champions, custom armor, simulated payment, reconnect, settlement, stats and rankings. The [two-platform rehearsal](22-diagnosis.md#webgl-and-native-rehearsal) and [browser wallet check](22-diagnosis.md#phantom-browser-sign-in) cover the release branch. The gallery and earlier build evidence below predate these changes.
 
 These checks use Unity 6000.7.0f1 on a Mac. The player profile, money, room and timing in a scripted test are disposable.
 

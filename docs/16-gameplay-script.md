@@ -51,7 +51,7 @@ From `landing-gods/`, run `npm ci` with the committed lockfile. The [package scr
 
 ## What is not built or not checked
 
-- The walkthrough uses simulated funds. Phone authorization and Devnet transfers need a device test. Program custody and MagicBlock settlement remain planned.
+- The walkthrough uses simulated funds. Phone authorization and Devnet transfers need a device test. [WebGL sign-in](22-diagnosis.md#phantom-browser-sign-in) reached profile setup. The [program](../programs/README.md) restricts deposits and settlement from the server treasury. Live MagicBlock and token receipts are pending.
 - [Guided previews](17-client-states-and-screens.md#guided-demos) cover future rules. Divine Alliance completes when everyone in the agreed split meets at one altar. The server ranks survivors and pools tied prizes automatically.
 - A new client process can restore a local mock match. A dropped socket can rejoin the running service. [Server replay](22-diagnosis.md#recovery-checks) restores rooms and checks all stored economic events.
 - The armor ring shows piece count. The champion mesh does not change with purchased armor.

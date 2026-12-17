@@ -149,6 +149,7 @@ signin.kicker	DEVELOPMENT WALLET
 signin.wallet	Wallet name
 signin.hint	Choose a name to create or resume a test wallet on this device.
 signin.server	Sign in to the development server with a test identity.
+devnet.safe	Check that Phantom shows Solana Devnet. Never enter a private key or recovery phrase here.
 signin.safe	Use a nickname. Never enter a private key or recovery phrase.
 signin.go	Sign in
 signin.sdk	Connect wallet
