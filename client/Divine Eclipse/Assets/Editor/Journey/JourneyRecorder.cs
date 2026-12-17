@@ -212,6 +212,7 @@ namespace DivineEclipse.Tools
             App.SignIn("northstar").GetAwaiter().GetResult();
             if(!kind.StartsWith("training")&&kind!="tutorial")App.Account.tutorial=true;
             App.Profile("Northstar","PE","Zeus").GetAwaiter().GetResult();
+            if(kind.StartsWith("record")){yield return RecordPass();yield break;}
             if(kind.StartsWith("ending")){yield return EndPass();yield break;}
             if(kind.StartsWith("battle")){yield return BattlePass();yield break;}
             if(kind.StartsWith("loading"))

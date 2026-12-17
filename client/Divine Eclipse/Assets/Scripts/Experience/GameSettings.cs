@@ -33,6 +33,14 @@ namespace DivineEclipse.Experience
         public int botFillSeconds, reconnectSeconds, warningSeconds, relicAt, captureSeconds;
         public int altarSeconds, tickCap, negotiationSeconds, forgeSeconds, queueTimeout, issueSeconds, lifetimeSeconds;
         public int baseDurability,maxGain;
+        public int waveSize,lootWaves,waveSeconds,designForgeSeconds,designAltarSeconds;
+        [NonSerialized]public Arena.ProgressionRules encounters;
+        [NonSerialized]public Arena.Climate terrain;
+        [Serializable] sealed class EnvironmentRules
+        {
+            public Arena.Climate climate=new Arena.Climate();
+            public Arena.ProgressionRules progression=new Arena.ProgressionRules();
+        }
         public long midpoint;
         public string[] countries;
         public Net.ShopRow[] shop;
@@ -42,6 +50,8 @@ namespace DivineEclipse.Experience
         public static RuleSet Read()
         {
             var rules=JsonUtility.FromJson<RuleSet>(Resources.Load<TextAsset>("Journey/Rules").text);
+            var environment=JsonUtility.FromJson<EnvironmentRules>(Resources.Load<TextAsset>("Journey/Simulation").text);
+            rules.terrain=environment.climate;rules.encounters=environment.progression;
             return rules;
         }
     }

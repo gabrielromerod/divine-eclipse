@@ -61,6 +61,11 @@ External operations for this pass include Git ref checks and local commits, Unit
 - 19 of 20 Edit Mode checks passed. An idle champion reached the final defeat before the spectator check. Preserved that result case and added an early fight at the Olympus boss so separate tests cover both routes. No gameplay changes.
 - 21 Edit Mode tests passed, including the Olympus encounter, final defeat, delayed and failed receipt reads, and spectator departure. The Play Mode recorder declined to start because the active scene was no longer Menu. Verify editor state before starting the ending captures.
 - Ending tests passed on desktop, phone and tablet in Unity. The real mock session recovered a disconnect, switched camera after elimination, and completed one settlement after delayed and failed reads. Two more matches covered verified cancellation, voluntary departure and the Home banner. See `art/evidence/ui/proof/ending-tablet.txt` and `art/evidence/ui/recovery.jsonl`.
+- History, individual results, activity, profile and rankings now use the common service boundary in `Experience/Flow/Records.cs`. The profile separates prize and reward income from returned armor, and excludes cancellations from match counts.
+- The illustrated codex in `Experience/UI/Codex.cs` uses eight chapters, a shared tip catalog and the server simulation's encounter and climate data. Wallet exposure, contracts, four regional bosses, settlements and planned variants each have a labeled entry.
+- Tablet Play Mode confirmed 41 illustrated codex pages, record navigation and filters, and the profile earnings calculation. Fit uncropped images between realm symbols and clarified the mainnet risk example. Rechecking all sizes in `RecordProof.cs`.
+- After reframing, the record test inspected the surrounding element. Pointed it at the actual image and required the displayed illustration to be at least 160 logical pixels tall.
+- Record checks passed at 960×720, 1280×720 and 1560×720. Each pass opened 41 illustrated entries, empty records, post-match receipt, all four transaction filters, profile and identity edit. Evidence in `art/evidence/ui/proof/record-desktop.txt` and the three image folders.
 
 ## Presentation polish · 2026-12-16
 

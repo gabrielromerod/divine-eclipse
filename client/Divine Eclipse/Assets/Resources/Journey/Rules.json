@@ -120,5 +120,10 @@
     1680000,
     480000,
     240000
-  ]
+  ],
+  "waveSize": 2,
+  "lootWaves": 4,
+  "waveSeconds": 60,
+  "designForgeSeconds": 4,
+  "designAltarSeconds": 15
 }

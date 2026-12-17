@@ -75,7 +75,7 @@ namespace DivineEclipse.Experience
             if(row.wallet!=User.wallet)throw new ApiException("UNAUTHORIZED",null);
             User.name=row.name;User.country=row.country;User.balance=row.balance;User.wins=row.wins;
             User.queued=row.queued;User.openMatchId=row.openMatchId;
-            if(row.queued&&User.queuedAt==0)User.queuedAt=Now;
+            if(!row.queued)User.queuedAt=0;else if(User.queuedAt==0)User.queuedAt=Now;
             foreach(var item in row.history??Array.Empty<HistoryRow>())
                 if(!User.history.Any(h=>h.id==item.id))
                     User.history.Insert(0,new Receipt{id=item.id,state=item.state,place=item.place,payout=item.payout,complete=true});

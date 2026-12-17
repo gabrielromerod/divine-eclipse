@@ -757,3 +757,126 @@ settle.amount	{0} returned to your test balance.
 settle.bank	This build records a simulated wallet transfer. No real funds moved. An explorer link will be available when a chain receipt exists.
 settle.link	Transaction link unavailable
 settle.empty	No settlement receipt is available yet.
+log.all	ALL ACTIVITY
+log.entry	ID   {0}
+log.unknown	Time unavailable
+log.time	{0:MMM d, yyyy   HH:mm:ss} UTC
+log.hint	Wallet transfers and provisional entries appear separately.
+log.empty	No entries here
+log.begin	A faucet grant or ticket payment will appear here.
+log.filter	Change the filter to see other entries.
+log.tab0	All events
+log.tab1	Wallet
+log.tab2	Armor
+log.tab3	Forfeits
+log.tab4	Rewards
+event.other	Match entry
+history.recent	MATCHES   /   NEWEST FIRST
+history.none	Your first match awaits
+history.start	Finished matches and cancellations will appear here. Training and practice do not affect your record.
+history.cancelled	Cancelled
+history.abandon	Abandoned
+history.summary	SETTLEMENT SUMMARY
+history.unavailable	Receipt unavailable
+profile.record	BATTLE RECORD
+profile.first	No completed battles yet.
+profile.empty	Play a match to see placements, earnings, your most played champion and pantheon. Cancellations do not count.
+profile.games	Matches
+profile.wins	Wins
+profile.favorite	Favorite champion
+profile.faith	Favorite pantheon
+profile.earned	Earnings after purchases
+profile.placements	Placements   ·   finishes at each rank
+ranking.global	GLOBAL PANTHEON SCORE
+ranking.guide	GUIDED SCOREBOARD
+ranking.local	OFFLINE PANTHEON SCORE
+ranking.note	The winning player earns one win for their pantheon. Bot wins do not count.
+ranking.none	No ranked wins yet
+ranking.start	The first player victory will put a pantheon on this board.
+ranking.score	{0} wins
+guide.next	Next page
+guide.missing	Guide unavailable
+guide.retry	Return to the sanctuary to refresh the rules.
+bookpage.0	Your wallet
+bookpage.1	Divine Contracts
+bookpage.2	Objectives
+bookpage.3	Battle phases
+bookpage.4	The five regions
+bookpage.5	Camps and bosses
+bookpage.6	Armor
+bookpage.7	Leaving a match
+topic.wallet	What a ticket buys
+codex.wallet	Each of {1} players pays {0} to enter. Together those tickets fund a {2} pot. Your armor stake stays separate. This build simulates the wallet with Devnet test USDC. You cannot withdraw it.
+topic.pot	Follow the pot
+codex.pot	Tickets set aside {0} for contracts, {1} for loot, {2} for final prizes and {3} for the platform reserve. Players share a limited pool. One credit cannot be paid twice.
+topic.credits	Where earnings come from
+codex.credits	Hold altars, complete contracts, secure loot, break rival armor, capture the funded relic or place in the top three. Eligible players can share forfeited or unclaimed funds. Caches grant armor only.
+topic.prizes	Divine Ascension
+codex.prizes	The first three places receive {0}%, {1}% and {2}% of the final prize fund. Broken armor can add to that fund. Check the results for the actual amounts. The provisional ledger becomes one wallet credit at settlement.
+topic.mainnet	Your wallet would be at risk
+codex.mainnet	A future mainnet match could take real USDC from your own wallet and pay winnings back to it. Try the risk here with test funds. If a {0} ticket and {1} stake yield no rewards or intact armor, your loss is {2}. Winnings are never guaranteed.
+topic.contracts	Read the contract board
+codex.contracts	Public offers rotate every {0} s until {2}. Each offer has a {1} s lifetime and a reserved budget. Altar, relic and alliance offers are in the rotation. Personal contracts appear only in guided previews.
+codex.contract	Up to {0}. {1} {2}
+codex.ticks	Moving away stops new payments. You keep earlier credits unless you abandon.
+codex.orange	This is separate from the Final Eclipse relic.
+codex.futurecontract	This objective is part of the design and can be previewed in the guide.
+topic.contractDesign	Planned contract changes
+codex.contractDesign	The design calls for altar payments at {0} s intervals and carrying the Lost Relic to a sanctuary. The guide also demonstrates a {1} s deadline for accepting a proposed split. These differ from ordinary prototype matches.
+topic.altars	Read the purple rings
+codex.altars	Each realm has a regional altar. Check the contract board before crossing the ring. While the contract is active, stand inside to collect its remaining ticks.
+topic.loot	Bounty waves
+codex.loot	The arena has {0} loot drops worth {1} each. Look for {2} new gold dots every {3} s until all have appeared. Step onto a dot to carry it. A white rim marks your cargo.
+topic.sanctuary	Green is safe delivery
+codex.sanctuary	Enter a green sanctuary to move carried loot into your provisional earnings. Regional sanctuaries also offer armor. The pink villages sell armor but do not secure your loot.
+topic.relic	The Final Eclipse
+codex.relic	At {0}, available contract and loot funds move to the central relic. Red marks its capture area. An uncontested hold needs {1} s. Check the capture ring before committing.
+topic.caches	Armor before combat
+codex.caches	A gold diamond marks a cache. The first champion there gains {0} of armor. It costs nothing to collect and adds no spendable balance.
+topic.prepare	Preparation
+codex.prepare	Your opening window is {0}. Explore new ground, practice fighting and collect resources. H2 unlocks at {1} XP and your Ultimate at {2} XP. Abilities use cooldowns.
+topic.combat	Combat
+codex.combat	Eliminations and armor damage are now possible. Watch regional warnings {1} s before each event. Fight inside the safe zone. The combat deadline is {0} from the start of preparation.
+topic.final	Closing ground
+codex.final	At {0}, the central objective becomes the focus. The ring eventually shrinks to {1} m. Damage outside it increases. Stay mobile and time your return.
+topic.sudden	Sudden death
+codex.sudden	Survivors have up to {0} more seconds. {1} The offline simulation completes the result automatically. A live room may wait for an operator.
+topic.north	North   /   Olympus
+codex.north	Stick to the paths near storm clouds. A charged patch off the trail costs {0:0%} of maximum health each second. A lightning strike during a regional event costs {1:0%}. Watch the warning.
+topic.east	East   /   Japanese shrines
+codex.east	Bamboo and tall grass break enemy targeting. Attacking reveals you for {0} s. During {1} s of fog, nearby silhouettes are easier to read than distant targets.
+topic.south	South   /   The Andes
+codex.south	Gain {0} m of sight on high ground. Terraces improve vision without changing attack power. If a path collapses, take an alternate stairway during the {1} s closure.
+topic.west	West   /   Egyptian desert
+codex.west	Leaving the road for sand slows you by {0:0%}. Reeds can conceal you. A sandstorm restricts sight for {1} s. Locate the oasis before taking a shortcut.
+topic.heart	Center   /   Eclipse Sanctuary
+codex.heart	Four roads meet at the neutral sanctuary. Learn the routes to the altars and the orange Lost Relic marker. At the end, return to the red center for the funded relic.
+topic.minor	Experience comes from play
+codex.minor	Minor camps give {0} XP once. Discovering a region gives {1} XP. A champion elimination gives {2} XP. Creatures return to their camps if pulled too far.
+topic.buff	The buff camp
+codex.buff	Clear the regional buff camp to cut cooldowns by {0:0%} for {1} s. The first clear pays {2} XP. The camp returns after {3} s.
+topic.boss0	Olympus   /   Cyclops
+codex.boss0	Claim the last hit for {0} XP. Strength raises damage by {1:0%} for {2} s. Dodge its special attack before moving in.
+topic.boss1	Japan   /   Oni
+codex.boss1	Claim the last hit for {0} XP. The blessing raises healing power by {1:0%} for {2} s. A rival can steal the final hit.
+topic.boss2	Andes   /   Amaru
+codex.boss2	Claim the last hit for {0} XP. Vitality raises maximum health by {1:0%} for {2} s. The Amaru appears only once.
+topic.boss3	Egypt   /   Sphinx
+codex.boss3	Claim the last hit for {0} XP. Resistance cuts incoming damage by {1:0%} for {2} s. Save a skill for the last hit.
+topic.stake	What armor protects
+codex.stake	Stake up to {0} at entry. The cap during play is {1}. Each extra unit buys less durability than the one before it. In combat, the head, torso and legs each have a durability meter. Remaining intact value returns at settlement.
+topic.break	When a plate breaks
+codex.break	Attackers share {0}% in proportion to damage. The prize fund receives {1}% and the reserve receives {2}%. If no attacker is credited, the broken plate goes to the prize fund.
+topic.forge	Buy at a forge
+codex.forge	Stand in a pink village or beside a regional sanctuary. Spend provisional earnings to buy a plate immediately. Available prices are {0}. The purchase reduces your spendable earnings.
+codex.join	,
+topic.forgeDesign	Channeling a plate
+codex.forgeDesign	The guided forge takes {0} s. Moving, fighting or cancelling interrupts it. Your earnings stay untouched until the channel finishes.
+topic.leave	Abandonment
+codex.leave	Leaving while alive transfers all credited earnings and excess armor to eligible participants. Only intact armor up to the stake can return. The ticket stays spent and unsecured loot drops.
+topic.fall	Combat elimination
+codex.fall	Secured credits survive combat elimination. Carried loot falls on the map. Watch the survivors or leave spectator view. You can check the final payout in history.
+topic.refund	Cancellation
+codex.refund	When the prototype cancels a funded room, it returns the ticket and stake. Unfunded players have no debit to reverse. A verified failure and a voluntary exit have different outcomes.
+topic.window	Planned reconnect rule
+codex.window	The current prototype accepts an explicit exit. A dropped connection alone does not forfeit earnings. The guided scenario shows what happens under the planned {0} s deadline if a player fails to reconnect.
