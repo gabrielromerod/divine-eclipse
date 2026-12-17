@@ -26,9 +26,15 @@ Keep warm earth under oxide red, gold and green. Use tocapu-inspired panels on t
 
 Use epic stylized realism. Build each character’s individual profile, jaw, cheek planes, age, expression, brow and eye spacing before adding hair or regalia. A helmet, mask or animal head needs a distinct silhouette too. Compare the 16 portraits at one scale, then review each champion’s profile and rear three-quarter pose in motion. Read hand contact, the line of the action and the planted foot at isometric scale. Keep follow-through subordinate to the release. Check every silhouette against its moving shadow.
 
+Keep the eyes readable in a square portrait and in the shallow selection card. [Compare all sixteen](../../art/renders/Roster/Portraits.png) at the same crop. Repeat at [gameplay scale](../../art/renders/Practice/InArena). Give each hand its own attachment and curl. Show preparation, contact and recovery in three dimensions. Keep the release pose legible before adding a trail. At speed the wrists follow the shoulder swing, the chest counters the hips and the stance foot takes the weight.
+
+Use the same identifying sign at every size. Raijin’s drums need air around the rim, two distinct sticks and a drum emblem at 64 px. Let Athena’s shield lead and launch a single gold spear on confirmed release. Keep the string continuous throughout Neith’s draw. Keep Anubis’s staff tip grounded when he moves. Let Zeus and Ra draw power straight up. Inti’s gold takes its shadows from warm ochre and bronze. [Attack and identity review](qa-report.md#champion-identities).
+
 ## Reading the landscape
 
-A landmark identifies the destination. Houses give it scale. Let the angle and color of a road lead the player to the next useful turn. Keep the visible trail inside the safe strip. Use a moving silhouette near a quiet edge of the image. Reserve rapid flashes and high-contrast ground marks for warnings.
+A landmark identifies the destination. Houses give it scale. Let the angle and color of a road lead the player to the next useful turn. Keep the visible trail inside the safe strip. Use a moving silhouette near a quiet edge of the image. Use wind and the dark edge of a cloud to show a charged patch on Olympus. Scorched stone marks the edge from the ground. Flash over the exposed champion, then show the bolt and impact. Keep the trail free of lightning signs.
+
+Use the mixed sun for legible, pose-specific shadows. A thin contact contour can follow the planted foot or paw. Remove any circular stand-in. Keep breeze, stream glints, wings, blossoms and distant smoke slower and lower contrast than attacks. Preserve the broad arc of a cape on mobile by updating fewer joints. Check the [gameplay crops](../../art/renders/Presentation/Distance.png) before judging contrast in a close-up.
 
 | Region | Architectural reference | Interpretation from the camera |
 | --- | --- | --- |
@@ -62,7 +68,7 @@ Tanks carry broad shoulder armor and a strong vertical line. Assassins carry a t
 | [Neith](https://collection.barnesfoundation.org/objects/6668/barnes-collection-object/) | Tall red crown and curved bow | Paired diagonal bands on dark linen |
 | [Anubis](https://www.metmuseum.org/art/collection/search/329798) | Upright jackal ears and a narrow muzzle | Layered collar and a balance motif |
 | [Raijin](https://digital.kenyon.edu/arthistorystudycollection/733/) | A ring of taiko drums | Fierce oni-like face, storm hair and two drumsticks |
-| [Susanoo](https://www.kokugakuin.ac.jp/assets/uploads/2024/03/Kenkyukaihatsusuisinkikou_kiyouNo16.pdf#page=192) | Wind-swept hair above a single bright edge | Split storm coat, short swept shoulder plates |
+| [Susanoo](https://www.kokugakuin.ac.jp/assets/uploads/2024/03/Kenkyukaihatsusuisinkikou_kiyouNo16.pdf#page=192) | Wind-swept hair above a Kusanagi-inspired storm blade | Split storm coat, short swept shoulder plates |
 | [Tsukuyomi](https://d-museum.kokugakuin.ac.jp/eos/detail/?id=9136) | Open silver crescent | Dark court dress and a pale lunar focus |
 | [Viracocha](https://www.worldhistory.org/image/2320/viracocha/) | Paired stepped staves | Wide stone-colored cuirass and rain inlays |
 | [Supay](https://revistamusicalchilena.uchile.cl/index.php/RMCH/article/download/18583/19638/55908#page=17) | Descending terraces on a dark mineral mask | Veins of reflected green light evoke Ukhu Pacha. Exclude Christian devil imagery. |

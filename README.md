@@ -104,18 +104,18 @@ flowchart LR
 | Area | Current state |
 | --- | --- |
 | [Game design](docs/README.md) | Complete and documented |
-| [Unity client](docs/06-match-flow.md#playing-in-unity) | Both scenes passed [Play Mode and macOS build checks](docs/art/qa-report.md#import-and-regression). Sun Trial remains the default build. |
-| [Champion art](docs/art/asset-manifest.md#champions) | [16 Humanoid prefabs, 16 portraits and 160 clips](docs/art/qa-report.md#character-budgets). The 12 additions have [48 verified effect releases](docs/art/qa-report.md#extended-roster). The [competitive MVP](docs/09-mvp-scope.md) keeps its four champions. |
+| [Unity client](docs/06-match-flow.md#playing-in-unity) | Both scenes [imported and built for Apple Silicon](docs/art/qa-report.md#import-and-regression). Arena practice passed [Play Mode checks](docs/art/qa-report.md#local-practice). Sun Trial remains the default build. |
+| [Champion art](docs/art/asset-manifest.md#champions) | [16 Humanoid prefabs, 16 portraits and 160 clips](docs/art/qa-report.md#character-budgets). All 16 have [individual faces and revised attacks](docs/art/qa-report.md#champion-identities), [animated shadows](docs/art/qa-report.md#contacts-and-shadows) and [secondary motion](docs/art/qa-report.md#secondary-motion-and-magic). The [competitive MVP](docs/09-mvp-scope.md) keeps its four champions. |
 | [Abilities](docs/art/asset-manifest.md#ability-previews-and-icons) | 64 standalone [effect previews](docs/art/qa-report.md#effect-budgets) and 64 icons |
 | [Local arena practice](docs/06-match-flow.md#local-arena-practice) | Play any champion with 11 or 3 AI. [All 64 actions](docs/art/qa-report.md#local-practice) tested with both groups. [36 special abilities](docs/04-pantheons-and-champions.md#provisional-abilities-for-local-practice) have provisional tuning. |
-| [Arena_MVP](docs/art/qa-report.md#arena) | 160 × 160 m with [regional terrain](docs/05-map-and-eclipse.md#terrain-and-trails), [12 camps and four bosses](docs/art/asset-manifest.md#jungle-encounters), [baked routes](docs/art/qa-report.md#navigation-and-sightlines) and a [shrinking eclipse](docs/05-map-and-eclipse.md#safe-zone) |
+| [Arena_MVP](docs/art/qa-report.md#arena) | 160 × 160 m with [Andean terraces](docs/art/qa-report.md#andean-ridge), [targeted lightning](docs/art/qa-report.md#olympus-storm), [regional terrain](docs/05-map-and-eclipse.md#terrain-and-trails), [12 camps and four bosses](docs/art/asset-manifest.md#jungle-encounters), [baked routes](docs/art/qa-report.md#navigation-and-sightlines) and a [shrinking eclipse](docs/05-map-and-eclipse.md#safe-zone) |
 | [Wallet and USDC economy](docs/decisions/2026-12-16-wallet-usdc.md) | Design approved. Payments, live balances, forfeits and settlement are not implemented yet. |
 | [Paid armor](docs/decisions/2026-12-16-paid-armor.md) | Design approved. Stake armor, break it for live USDC transfers, with diminishing returns. Not implemented yet. |
 | [Interface contracts](docs/12-interface-contracts.md) , [system map](docs/13-system-map-and-endpoints.md) and [screens and fakes](docs/14-screens-operator-console-and-fakes.md) | Proposed hexagonal design, 26 systems, endpoints, 24 screens, an operator console and the plan to swap fakes for real services. For team review. |
 | [Game server](server/AGENTS.md) | Started fake-first in C#. The [money core](server/src/Divine.Core/MatchEconomy.cs) and in-memory ledger pass 28 tests, including 200 random matches that close at zero. Combat, lifecycle and API are not built yet. |
 | [Anchor programs](docs/08-architecture.md) | Not implemented yet |
 | [MagicBlock integration](docs/11-open-items.md#security-and-integration) | Not implemented yet |
-| [Android/iOS builds](docs/09-mvp-scope.md) | Not implemented yet. [Mobile quality checks](docs/art/qa-report.md#editor-rendering) ran in the Mac Editor. Device FPS is unmeasured. |
+| [Android/iOS builds](docs/09-mvp-scope.md) | Not implemented yet. [Mobile, Web and Desktop profiles](docs/art/qa-report.md#editor-rendering) measured in the Mac Editor. Device and browser FPS are unmeasured. |
 | [Playtesting](docs/11-open-items.md#playtesting-and-release) | [Local simulation checks](docs/art/qa-report.md#local-practice) completed. Balance and competitive acceptance tests pending. |
 
 ## Get started

@@ -10,9 +10,9 @@ The functional decisions and initial parameters from rounds 1 through 8 are inco
 
 - The [new map and ring](decisions/2026-12-16-arena-expansion.md), [terrain and cover](decisions/2026-12-16-regional-terrain.md), [camps and bosses](decisions/2026-12-16-jungle-encounters.md) and [local AI practice](decisions/2026-12-16-arena-practice.md) passed [local checks](art/qa-report.md#local-practice). Validate these rules with human players and an authoritative server before competitive use.
 - Tune the [36 additional specials](04-pantheons-and-champions.md#provisional-abilities-for-local-practice) and provisional targeting, sight and event settings with players. [All 128 action cases](../art/evidence/Practice/PlayCasts.csv) used controlled unlocks. Measure how often players reach 450 XP through normal exploration and combat.
-- In the four [12-champion simulations](../art/evidence/Practice/Journeys.csv), three to six champions entered lethal combat with 1 HP. The human slot stood still. Test with moving players before adjusting damage, recovery or retreat behavior. Keep the preparation floor and class stats.
-- Profile the arena on Android and iOS before setting device quality defaults. The [Mac measurements](art/qa-report.md#editor-rendering) include close-range fights around each boss.
-- Leave weapon length, hand grip and wrist motion for a later champion art pass.
+- In the four [12-champion simulations](../art/evidence/Practice/Journeys.csv), two to three champions entered lethal combat with 1 HP. The human slot stood still. Test with moving players before adjusting damage, recovery or retreat behavior. Keep the preparation floor and class stats.
+- Validate the [Mobile and Web presets](art/qa-report.md#quality-presets) on Android, iOS and in browsers. The [Mac measurements](art/qa-report.md#editor-rendering) include close-range fights around each boss. Sustained frame rates and thermal limits remain open.
+- The [presentation pass](decisions/2026-12-16-presentation-polish.md) addressed weapon length, grip and wrist motion across the [sixteen champions](art/qa-report.md#champion-identities). Review transitions on uneven terrain with human players. [Contact and collision checks](art/qa-report.md#contacts-and-shadows) cover sampled poses and routes.
 
 ## Implementation and balance
 
