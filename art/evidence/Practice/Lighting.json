@@ -25,14 +25,14 @@
                 "z": 0.0
             },
             "incident": {
-                "r": 0.4572584331035614,
-                "g": 0.3854714334011078,
-                "b": 0.9249326586723328,
+                "r": 0.45709362626075745,
+                "g": 0.38543790578842163,
+                "b": 0.9249134659767151,
                 "a": 1.0
             },
             "temperature": 0.0,
             "tint": 0.0,
-            "mean8BitDelta": 4.505757808685303
+            "mean8BitDelta": 4.464249134063721
         },
         {
             "region": "Greek",
@@ -50,7 +50,7 @@
             },
             "temperature": -12.0,
             "tint": -3.0,
-            "mean8BitDelta": 6.56597900390625
+            "mean8BitDelta": 6.562366485595703
         },
         {
             "region": "Japanese",
@@ -61,14 +61,14 @@
                 "z": -6.0
             },
             "incident": {
-                "r": 0.659162700176239,
-                "g": 0.23816579580307007,
-                "b": 0.34269481897354126,
+                "r": 0.6602261662483215,
+                "g": 0.23823761940002441,
+                "b": 0.34276971220970154,
                 "a": 1.0
             },
             "temperature": 5.0,
             "tint": 10.0,
-            "mean8BitDelta": 1.7477778196334839
+            "mean8BitDelta": 1.7448821067810059
         },
         {
             "region": "Inca",
@@ -79,14 +79,14 @@
                 "z": -25.0
             },
             "incident": {
-                "r": 0.270231157541275,
-                "g": 0.7882803082466125,
-                "b": 0.6077818274497986,
+                "r": 0.2689700126647949,
+                "g": 0.7924385070800781,
+                "b": 0.6125880479812622,
                 "a": 1.0
             },
             "temperature": -6.0,
             "tint": -10.0,
-            "mean8BitDelta": 2.9510090351104736
+            "mean8BitDelta": 2.9332048892974854
         },
         {
             "region": "Egyptian",
@@ -97,35 +97,35 @@
                 "z": -6.0
             },
             "incident": {
-                "r": 0.8963789939880371,
-                "g": 0.44959041476249695,
-                "b": 0.25618574023246765,
+                "r": 0.8969438672065735,
+                "g": 0.4498208463191986,
+                "b": 0.2562522888183594,
                 "a": 1.0
             },
             "temperature": 15.0,
             "tint": 1.0,
-            "mean8BitDelta": 3.715643882751465
+            "mean8BitDelta": 3.708918809890747
         }
     ],
     "maps": [
         {
             "asset": "Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr",
             "format": "BC6H",
-            "receivers": 170,
+            "receivers": 173,
             "width": 1024,
             "height": 1024
         },
         {
             "asset": "Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr",
             "format": "BC6H",
-            "receivers": 52,
+            "receivers": 53,
             "width": 512,
             "height": 512
         },
         {
             "asset": "Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr",
             "format": "BC6H",
-            "receivers": 20,
+            "receivers": 16,
             "width": 512,
             "height": 512
         }

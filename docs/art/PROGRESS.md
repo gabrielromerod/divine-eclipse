@@ -98,6 +98,9 @@ External operations for this pass include consulting public sources, checking th
 - P05 now passes the Editor draw and batch limits in both measured tiers. All eight small image deltas disappeared with the caster set held constant. Restrict the optimization to surfaces that cannot cast in real time and verify that all views still meet the budget. The full-board overview intentionally omits only the smallest wings and petals.
 - With native caster culling restored, P06 passed all Mobile views and populated fights. Keep only 37 non-casting surfaces in the custom check. Attach the fit to display installation, recheck the 30 camera pairs and verify all three profiles after a clean import.
 - Final [paired visibility check](../../art/evidence/Presentation/ViewBounds.csv) passed 30 gameplay shots at 896 × 504, 37 meshes and 434 spans. The 84 m overview reduces airborne detail on 74 pixels. In the [full camera comparison](../../art/renders/Practice/Map/LandmarkComparison.png), broad green triangles on the far side of the ridge still compete with the settlement. Refine this non-traversable rock edge before the final region captures.
+- The first cliff render confirmed the rough ledges read from gameplay, but green seams and slab-like wall tops remained conspicuous. Extend fitted joints over parapets and lintels, add woven accents and match the Inca court surface to the 169 mm deck. Only southern meshes change. Verify the saved collider and placement definitions before rebaking.
+- Compared all 74 modules plus the southern countryside [JSON](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Inca_Scenery.json) against the last commit. Only six triangle values changed. The short plaza wall also needs a cap. Regenerate its FBX, then bake the revised stonework and inspect the resulting masks and sightlines.
+- Final ridge bake completed in 12.93 s. The [arena](../../art/renders/Presentation/After/IncaIsometric.png) retains its 160 m extent, 7,994 navigation triangles and [all open routes](../../art/evidence/Practice/RidgeFinal.txt). New [inventory](../../art/evidence/Practice/Placements.json) counts 582,418 active scene triangles before culling. Recapture moving shadows, ground contact and all event previews against this bake.
 
 ## Arena practice · 2026-12-16
 
@@ -1263,9 +1266,9 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Arena · Lighting | Baked | [LightingData.asset](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/LightingData.asset) |
 | Arena · Sky review | Rendered | [EclipseSky.png](../../art/renders/Practice/Map/EclipseSky.png) |
 | Arena · Baked lighting and profiles | Reloaded and tested | [Lighting.json](../../art/evidence/Practice/Lighting.json) |
-| Arena · Lightmap-0_comp_light | 170 receivers | [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) |
-| Arena · Lightmap-1_comp_light | 52 receivers | [Lightmap-1_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr) |
-| Arena · Lightmap-2_comp_light | 20 receivers | [Lightmap-2_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr) |
+| Arena · Lightmap-0_comp_light | 173 receivers | [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) |
+| Arena · Lightmap-1_comp_light | 53 receivers | [Lightmap-1_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr) |
+| Arena · Lightmap-2_comp_light | 16 receivers | [Lightmap-2_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr) |
 | Arena · Lightmap-3_comp_light | 37 receivers | [Lightmap-3_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-3_comp_light.exr) |
 | Arena · Baked reflection | Reloaded | [ReflectionProbe-0.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-0.exr) |
 | Arena · Baked environment | Saved by Unity | [ReflectionProbe-1.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-1.exr) |
@@ -1292,16 +1295,16 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Arena · DE_Egyptian_Drift | Created | [DE_Egyptian_Drift.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Drift.mat) |
 | Arena · DE_Eclipse_Claim | Created | [DE_Eclipse_Claim.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Claim.mat) |
 | Arena · DE_Eclipse_Boundary | Created | [DE_Eclipse_Boundary.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Boundary.mat) |
-| Arena · DE_Greek_LightningVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Japanese_FogVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Inca_LandslideVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Egyptian_SandstormVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Greek_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Japanese_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Inca_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Egyptian_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Eclipse_RelicCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Eclipse_Ring | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Greek_LightningVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Japanese_FogVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Inca_LandslideVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Egyptian_SandstormVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Greek_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Japanese_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Inca_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Egyptian_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Eclipse_RelicCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Eclipse_Ring | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
 | Preview · Greek_Warning | Captured on Mobile | [Greek_Warning.png](../../art/renders/Practice/Events/Greek_Warning.png) |
 | Preview · Greek_Play | Captured on Mobile | [Greek_Play.png](../../art/renders/Practice/Events/Greek_Play.png) |
 | Preview · Greek_Motion | Captured on Mobile | [Greek_Motion.png](../../art/renders/Practice/Events/Greek_Motion.png) |
@@ -1488,7 +1491,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_AylluHouse · Model | 5076 triangles | [DE_Inca_AylluHouse.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AylluHouse.fbx) |
 | DE_Inca_Kallanka · Model | 3780 triangles | [DE_Inca_Kallanka.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Kallanka.fbx) |
 | DE_Inca_SunStone · Model | 144 triangles | [DE_Inca_SunStone.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_SunStone.fbx) |
-| DE_Inca_FittedWall · Model | 536 triangles | [DE_Inca_FittedWall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FittedWall.fbx) |
+| DE_Inca_FittedWall · Model | 576 triangles | [DE_Inca_FittedWall.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FittedWall.fbx) |
 | DE_Inca_Cordillera · Model | 2120 triangles | [DE_Inca_Cordillera.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Cordillera.fbx) |
 | DE_Inca_AndenesStair · Model | 1792 triangles | [DE_Inca_AndenesStair.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_AndenesStair.fbx) |
 | DE_Inca_FarmTerrace · Model | 2532 triangles | [DE_Inca_FarmTerrace.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_FarmTerrace.fbx) |
@@ -1510,7 +1513,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_AylluHouse · Prefab | Stone, 5076 triangles | [DE_Inca_AylluHouse.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AylluHouse.prefab) |
 | DE_Inca_Kallanka · Prefab | Stone, 3780 triangles | [DE_Inca_Kallanka.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Kallanka.prefab) |
 | DE_Inca_SunStone · Prefab | Stone, 144 triangles | [DE_Inca_SunStone.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_SunStone.prefab) |
-| DE_Inca_FittedWall · Prefab | Stone, 536 triangles | [DE_Inca_FittedWall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FittedWall.prefab) |
+| DE_Inca_FittedWall · Prefab | Stone, 576 triangles | [DE_Inca_FittedWall.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FittedWall.prefab) |
 | DE_Inca_Cordillera · Prefab | Horizon, 2120 triangles | [DE_Inca_Cordillera.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Cordillera.prefab) |
 | DE_Inca_AndenesStair · Prefab | Stone, 1792 triangles | [DE_Inca_AndenesStair.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_AndenesStair.prefab) |
 | DE_Inca_FarmTerrace · Prefab | Stone, 2532 triangles | [DE_Inca_FarmTerrace.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_FarmTerrace.prefab) |
@@ -1523,10 +1526,10 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Inca_Ichu2 · Prefab | Grass, 2812 triangles | [DE_Inca_Ichu2.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu2.prefab) |
 | DE_Inca_Ichu3 · Prefab | Grass, 912 triangles | [DE_Inca_Ichu3.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Ichu3.prefab) |
 | Practice · IncaCalibration | (160.00, 4.66, 160.00) / 2520 nav triangles / 141 sites / 1680 paths / 151 direct trails / 1 flags | [IncaCalibration.txt](../../art/evidence/Practice/IncaCalibration.txt) |
-| DE_Inca_Foothills · Model | 560 triangles | [DE_Inca_Foothills.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Foothills.fbx) |
+| DE_Inca_Foothills · Model | 7403 triangles | [DE_Inca_Foothills.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Foothills.fbx) |
 | DE_Inca_UrubambaFord · Model | 244 triangles | [DE_Inca_UrubambaFord.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_UrubambaFord.fbx) |
 | DE_Inca_UrubambaBank · Model | 3480 triangles | [DE_Inca_UrubambaBank.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_UrubambaBank.fbx) |
-| DE_Inca_Foothills · Prefab | Horizon, 560 triangles | [DE_Inca_Foothills.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Foothills.prefab) |
+| DE_Inca_Foothills · Prefab | Horizon, 7403 triangles | [DE_Inca_Foothills.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Foothills.prefab) |
 | DE_Inca_UrubambaFord · Prefab | Horizon, 244 triangles | [DE_Inca_UrubambaFord.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_UrubambaFord.prefab) |
 | DE_Inca_UrubambaBank · Prefab | Grass, 3480 triangles | [DE_Inca_UrubambaBank.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_UrubambaBank.prefab) |
 | Practice · Inca | (160.00, 4.66, 160.00) / 2530 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Inca.txt](../../art/evidence/Practice/Inca.txt) |
@@ -1950,9 +1953,9 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Mac player | Exercised two populations in standalone player | [MacPlayer.json](../../art/evidence/Practice/MacPlayer.json) |
 | Practice · Eclipse retreats | 256 approaches with 16 champions and 0 failures | [RingRetreat.csv](../../art/evidence/Practice/RingRetreat.csv) |
 | DE_Inca_Tambo · Model | 5500 triangles | [DE_Inca_Tambo.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Tambo.fbx) |
-| DE_Inca_Incline · Model | 2704 triangles | [DE_Inca_Incline.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Incline.fbx) |
+| DE_Inca_Incline · Model | 3064 triangles | [DE_Inca_Incline.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Inca_Incline.fbx) |
 | DE_Inca_Tambo · Prefab | Stone, 5500 triangles | [DE_Inca_Tambo.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Tambo.prefab) |
-| DE_Inca_Incline · Prefab | Stone, 2704 triangles | [DE_Inca_Incline.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Incline.prefab) |
+| DE_Inca_Incline · Prefab | Stone, 3064 triangles | [DE_Inca_Incline.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Inca_Incline.prefab) |
 | Practice · Ridge01 | (160.00, 8.79, 160.00) / 8058 nav triangles / 143 sites / 1704 paths / 149 direct trails / 4 flags | [Ridge01.txt](../../art/evidence/Practice/Ridge01.txt) |
 | Practice · Ridge02 | (160.00, 7.82, 160.00) / 8007 nav triangles / 143 sites / 1704 paths / 152 direct trails / 1 flags | [Ridge02.txt](../../art/evidence/Practice/Ridge02.txt) |
 | Practice · Ridge03 | (160.00, 7.82, 160.00) / 8008 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Ridge03.txt](../../art/evidence/Practice/Ridge03.txt) |
@@ -2006,3 +2009,4 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Life02 | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Life02.txt](../../art/evidence/Practice/Life02.txt) |
 | Practice · Canopy | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Canopy.txt](../../art/evidence/Practice/Canopy.txt) |
 | DE_Eclipse_StoneFinish | Linear finish | [DE_Eclipse_StoneFinish.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_StoneFinish.png) |
+| Practice · RidgeFinal | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [RidgeFinal.txt](../../art/evidence/Practice/RidgeFinal.txt) |

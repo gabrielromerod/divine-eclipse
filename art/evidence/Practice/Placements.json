@@ -1,10 +1,10 @@
 {
     "unity": "6000.7.0f1",
     "scene": "Assets/Scenes/Arena_MVP.unity",
-    "activeTriangles": 573107,
-    "allTriangles": 600747,
+    "activeTriangles": 582418,
+    "allTriangles": 610058,
     "characters": 0,
-    "environment": 573097,
+    "environment": 582408,
     "indicators": 10,
     "batchableInstances": 242,
     "placedModules": 816,
@@ -215,7 +215,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 1,
             "active": true,
             "staticBatching": true
         },
@@ -241,7 +241,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 1,
             "active": true,
             "staticBatching": true
         },
@@ -267,7 +267,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 1,
             "active": true,
             "staticBatching": true
         },
@@ -1125,7 +1125,7 @@
             "triangles": 1156,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 1,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -1177,7 +1177,7 @@
             "triangles": 1156,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 1,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -5571,7 +5571,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 1,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -5727,7 +5727,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 1,
+            "lightmap": 2,
             "active": true,
             "staticBatching": true
         },
@@ -5805,7 +5805,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 1,
             "active": true,
             "staticBatching": true
         },
@@ -5909,7 +5909,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 0,
+            "lightmap": 2,
             "active": true,
             "staticBatching": true
         },
@@ -6117,7 +6117,7 @@
             "triangles": 640,
             "slots": 1,
             "colliders": 3,
-            "lightmap": 0,
+            "lightmap": 2,
             "active": true,
             "staticBatching": true
         },
@@ -7365,7 +7365,7 @@
             "triangles": 2916,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 0,
+            "lightmap": 1,
             "active": true,
             "staticBatching": true
         },
@@ -12016,7 +12016,7 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 432,
+            "triangles": 522,
             "slots": 1,
             "colliders": 1,
             "lightmap": 0,
@@ -12042,10 +12042,10 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 432,
+            "triangles": 522,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 1,
+            "lightmap": 2,
             "active": true,
             "staticBatching": true
         },
@@ -12068,7 +12068,7 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 432,
+            "triangles": 522,
             "slots": 1,
             "colliders": 1,
             "lightmap": 0,
@@ -12094,7 +12094,7 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 432,
+            "triangles": 522,
             "slots": 1,
             "colliders": 1,
             "lightmap": 2,
@@ -12120,10 +12120,10 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 432,
+            "triangles": 522,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 0,
+            "lightmap": 2,
             "active": true,
             "staticBatching": true
         },
@@ -12146,10 +12146,10 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 432,
+            "triangles": 522,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 0,
+            "lightmap": 2,
             "active": true,
             "staticBatching": true
         },
@@ -12172,10 +12172,10 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 432,
+            "triangles": 522,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 0,
+            "lightmap": 2,
             "active": true,
             "staticBatching": true
         },
@@ -12198,10 +12198,10 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 432,
+            "triangles": 522,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -12224,7 +12224,7 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 628,
+            "triangles": 718,
             "slots": 1,
             "colliders": 5,
             "lightmap": 0,
@@ -12250,7 +12250,7 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 3092,
+            "triangles": 3846,
             "slots": 1,
             "colliders": 13,
             "lightmap": 0,
@@ -12406,10 +12406,10 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 992,
+            "triangles": 1044,
             "slots": 1,
             "colliders": 3,
-            "lightmap": 0,
+            "lightmap": 1,
             "active": true,
             "staticBatching": true
         },
@@ -12432,10 +12432,10 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 992,
+            "triangles": 1044,
             "slots": 1,
             "colliders": 3,
-            "lightmap": 1,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -12484,7 +12484,7 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 560,
+            "triangles": 7403,
             "slots": 1,
             "colliders": 0,
             "lightmap": -1,
@@ -12614,7 +12614,7 @@
                 "y": 0.8700000047683716,
                 "z": 0.8700001239776611
             },
-            "triangles": 536,
+            "triangles": 576,
             "slots": 1,
             "colliders": 1,
             "lightmap": 0,
@@ -12640,7 +12640,7 @@
                 "y": 0.8199999928474426,
                 "z": 0.8200001120567322
             },
-            "triangles": 536,
+            "triangles": 576,
             "slots": 1,
             "colliders": 1,
             "lightmap": 0,
@@ -13111,7 +13111,7 @@
             "triangles": 1792,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -13137,7 +13137,7 @@
             "triangles": 1792,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -13163,7 +13163,7 @@
             "triangles": 1792,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -13189,7 +13189,7 @@
             "triangles": 1792,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -13215,7 +13215,7 @@
             "triangles": 1792,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -13241,7 +13241,7 @@
             "triangles": 1792,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -16228,7 +16228,7 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 2704,
+            "triangles": 3064,
             "slots": 1,
             "colliders": 40,
             "lightmap": 0,
@@ -16254,7 +16254,7 @@
                 "y": 1.0,
                 "z": 1.0
             },
-            "triangles": 2704,
+            "triangles": 3064,
             "slots": 1,
             "colliders": 40,
             "lightmap": 0,
@@ -16335,7 +16335,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 1,
             "active": true,
             "staticBatching": true
         },
@@ -16387,7 +16387,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 0,
+            "lightmap": 1,
             "active": true,
             "staticBatching": true
         },
@@ -16439,7 +16439,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 1,
+            "lightmap": 2,
             "active": true,
             "staticBatching": true
         },
@@ -16465,7 +16465,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 1,
             "active": true,
             "staticBatching": true
         },
@@ -16491,7 +16491,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 2,
+            "lightmap": 1,
             "active": true,
             "staticBatching": true
         },
@@ -16621,7 +16621,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 1,
+            "lightmap": 2,
             "active": true,
             "staticBatching": true
         },
@@ -16647,7 +16647,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 1,
+            "lightmap": 2,
             "active": true,
             "staticBatching": true
         },
@@ -16725,7 +16725,7 @@
             "triangles": 336,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 1,
+            "lightmap": 2,
             "active": true,
             "staticBatching": true
         },
@@ -16907,7 +16907,7 @@
             "triangles": 1348,
             "slots": 1,
             "colliders": 3,
-            "lightmap": 2,
+            "lightmap": 0,
             "active": true,
             "staticBatching": true
         },
@@ -17453,7 +17453,7 @@
             "triangles": 644,
             "slots": 1,
             "colliders": 1,
-            "lightmap": 0,
+            "lightmap": 1,
             "active": true,
             "staticBatching": true
         },

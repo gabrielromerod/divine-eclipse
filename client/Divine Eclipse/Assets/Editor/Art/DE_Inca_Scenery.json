@@ -128,7 +128,7 @@
           "d": 1.04
         }
       ],
-      "triangles": 536
+      "triangles": 576
     },
     {
       "id": "DE_Inca_Cordillera",
@@ -140,7 +140,7 @@
       "id": "DE_Inca_Foothills",
       "style": "Horizon",
       "boxes": [],
-      "triangles": 560
+      "triangles": 7403
     },
     {
       "id": "DE_Inca_AndenesStair",
@@ -557,7 +557,7 @@
           "d": 0.97
         }
       ],
-      "triangles": 2704
+      "triangles": 3064
     },
     {
       "id": "DE_Inca_ForestWings",

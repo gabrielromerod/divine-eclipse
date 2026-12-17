@@ -49,15 +49,46 @@ def cordillera(reg):
     apron(m,106,[0,9,12,15,18,21,24,27,31,34,34],spine,color,867)
     reg.asset('Cordillera',m,'Horizon');reg.put('Cordillera',0,80,dy=-7.2)
     m=Kit()
+    # The upper band seals the join directly below the ridge parapet. The
+    # dark, eroded ledges descend into the valley and turn into forest.
+    depths=(0,.85,1.56,2.4,3.9,5.1,6.3,7.6,9.8,12.2,15,15)
     def ledge(x,d,j,rng):
-        if j==0:return -.52+7.2*min(1,max(0,(51-abs(x))/22))
-        if j==5:return -5
-        return min(1,d/9)*(4.5+sin(x*.16+d*.29)*3.6+cos(x*.36)*2.5+rng.uniform(-.8,1.8))
+        ridge=7.2*min(1,max(0,(51-abs(x))/22))
+        if j==0:return ridge-.025
+        if j==len(depths)-1:return -6
+        slope=min(1,d/8.7)
+        cut=sin(x*.59+.32*d)*.9+.48*cos(x*1.27-.31*d)+.24*sin(2.4*x+.03*d)
+        crest=(ridge-.09)*(1-slope)
+        scar=rng.uniform(-.53,.38)+cut*.57
+        valley=1.67*sin(x*.22+.37*d)+1.13*cos(x*.07-.12*d)-1.14
+        h=crest+slope*valley+scar
+        if d<1.4:h=min(h,ridge-.24)
+        return h
     def green(y,j,x):
-        if j==5:return 'hair'
-        if y>6:return 'skin'
-        return 'lips' if sin(x*.39+j*.36)>.047 and j in (1,3,4) else 'shadow'
-    apron(m,56,[0,2.1,5.5,9.8,13.5,15],ledge,green,554)
+        if j==len(depths)-1:return 'hair'
+        moss=sin(.53*x+.81*j)+.47*sin(.28*x-.2*j)+.36*cos(2.3*x+j)
+        if j==1:return 'hair' if moss<.36 else 'skin'
+        if j<5:return 'skin' if moss>.47 else 'hair'
+        if j<8:return 'shadow' if moss<-.37 else ('hair' if moss<.87 else 'lips')
+        return 'shadow' if moss<.76 else 'hair'
+    apron(m,144,depths,ledge,green,554)
+    # Crooked outcrops, heather and tufts tucked into crevices. Connect
+    # directly to the generated surface so the bases never hover.
+    g=Random(10332)
+    for j in (1,2,4,5,6):
+        for k in range(8,137):
+            if g.random()>.39:continue
+            x,y,z=m.v[j*145+k]
+            if y>-.64:continue
+            w=g.uniform(.22,.69)
+            if j>1 and g.random()>.44:
+                m.stack([(z-.56,w*.92,w*.56,y,x),(z+.47*w,w,w*.51,y+.13,x+.1),
+                         (z+w*.95,w*.64,w*.43,y+.11,x-.05)],['hair','skin' if j<5 else 'shadow'],None,5,False)
+            for n in range(g.randint(3,7)):
+                dx,dy=g.uniform(-.5,.5)*w,g.uniform(-.54,.54)*w
+                pts=[(x+dx-.12,y+dy,z-.18),(x+dx+.12,y+dy,z-.18),
+                     (x+dx*1.88,y+dy*1.88,z+g.uniform(.16,.82)*w)]
+                m.face([m.vertex(q,None) for q in pts],g.choice(['lips','lips','shadow','edge']))
     reg.asset('Foothills',m,'Horizon');reg.put('Foothills',0,80,dy=-7.2)
 
 def dunes(reg):

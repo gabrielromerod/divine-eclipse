@@ -376,6 +376,7 @@ def inca(reg):
     reg.asset('SunStone',m,r=2.04)
     m=Kit()
     andes.ashlar(m,(0,0),4.86,1.04,-1.51,1.47,13)
+    andes.paving(m,(0,0),4.74,.95,1.488,87)
     reg.asset('FittedWall',m,body=(4.86,1.47,1.04))
     from horizons import cordillera
     cordillera(reg)
