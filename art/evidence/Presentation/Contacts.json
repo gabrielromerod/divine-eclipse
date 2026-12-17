@@ -5,7 +5,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.002742,
     "attackFrame": 12,
-    "changedShadowPixels": 21628,
+    "changedShadowPixels": 21614,
     "maxPlantedGapMm": 0.00668
   },
   {
@@ -14,7 +14,7 @@
     "restSamples": 36,
     "maxRestGapMm": 0.004649,
     "attackFrame": 16,
-    "changedShadowPixels": 20148,
+    "changedShadowPixels": 20190,
     "maxPlantedGapMm": 0.00566,
     "maxWalkingTipGapMm": 0.00381
   },
@@ -24,7 +24,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.002623,
     "attackFrame": 12,
-    "changedShadowPixels": 26663,
+    "changedShadowPixels": 26640,
     "maxPlantedGapMm": 0.00739
   },
   {
@@ -33,7 +33,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.00298,
     "attackFrame": 12,
-    "changedShadowPixels": 25958,
+    "changedShadowPixels": 25902,
     "maxPlantedGapMm": 0.0062
   },
   {
@@ -42,7 +42,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.002742,
     "attackFrame": 12,
-    "changedShadowPixels": 19133,
+    "changedShadowPixels": 19113,
     "maxPlantedGapMm": 0.00668
   },
   {
@@ -51,7 +51,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.002146,
     "attackFrame": 16,
-    "changedShadowPixels": 28390,
+    "changedShadowPixels": 28340,
     "maxPlantedGapMm": 0.0056
   },
   {
@@ -60,7 +60,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.002027,
     "attackFrame": 12,
-    "changedShadowPixels": 16510,
+    "changedShadowPixels": 16503,
     "maxPlantedGapMm": 0.00691
   },
   {
@@ -69,7 +69,7 @@
     "restSamples": 36,
     "maxRestGapMm": 0.002861,
     "attackFrame": 12,
-    "changedShadowPixels": 19901,
+    "changedShadowPixels": 19813,
     "maxPlantedGapMm": 0.00644,
     "maxWalkingTipGapMm": 0.00203
   },
@@ -79,7 +79,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.003338,
     "attackFrame": 12,
-    "changedShadowPixels": 20671,
+    "changedShadowPixels": 20633,
     "maxPlantedGapMm": 0.0062
   },
   {
@@ -88,7 +88,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.002146,
     "attackFrame": 16,
-    "changedShadowPixels": 27041,
+    "changedShadowPixels": 26990,
     "maxPlantedGapMm": 0.0056
   },
   {
@@ -97,7 +97,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.002742,
     "attackFrame": 12,
-    "changedShadowPixels": 22762,
+    "changedShadowPixels": 22708,
     "maxPlantedGapMm": 0.00739
   },
   {
@@ -106,7 +106,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.002503,
     "attackFrame": 12,
-    "changedShadowPixels": 20028,
+    "changedShadowPixels": 19956,
     "maxPlantedGapMm": 0.0062
   },
   {
@@ -115,7 +115,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.002503,
     "attackFrame": 12,
-    "changedShadowPixels": 20137,
+    "changedShadowPixels": 20103,
     "maxPlantedGapMm": 0.0062
   },
   {
@@ -124,7 +124,7 @@
     "restSamples": 48,
     "maxRestGapMm": 0.002384,
     "attackFrame": 16,
-    "changedShadowPixels": 25306,
+    "changedShadowPixels": 25310,
     "maxPlantedGapMm": 0.00551,
     "maxWalkingTipGapMm": 0.00286
   },
@@ -134,7 +134,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.005245,
     "attackFrame": 12,
-    "changedShadowPixels": 31821,
+    "changedShadowPixels": 31743,
     "maxPlantedGapMm": 0.00715
   },
   {
@@ -143,7 +143,7 @@
     "restSamples": 36,
     "maxRestGapMm": 0.002861,
     "attackFrame": 12,
-    "changedShadowPixels": 19934,
+    "changedShadowPixels": 19853,
     "maxPlantedGapMm": 0.00572,
     "maxWalkingTipGapMm": 0.0025
   },
@@ -153,7 +153,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.000358,
     "attackFrame": 10,
-    "changedShadowPixels": 28787
+    "changedShadowPixels": 28766
   },
   {
     "actor": "Cyclops",
@@ -161,7 +161,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.000477,
     "attackFrame": 10,
-    "changedShadowPixels": 26100
+    "changedShadowPixels": 26323
   },
   {
     "actor": "Kappa",
@@ -169,7 +169,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.000238,
     "attackFrame": 10,
-    "changedShadowPixels": 20093
+    "changedShadowPixels": 20073
   },
   {
     "actor": "Oni",
@@ -177,7 +177,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.001788,
     "attackFrame": 10,
-    "changedShadowPixels": 20920
+    "changedShadowPixels": 21047
   },
   {
     "actor": "Condor",
@@ -185,7 +185,7 @@
     "restSamples": 24,
     "maxRestGapMm": 0.000358,
     "attackFrame": 10,
-    "changedShadowPixels": 29262
+    "changedShadowPixels": 29221
   },
   {
     "actor": "Puma",
@@ -193,7 +193,7 @@
     "restSamples": 48,
     "maxRestGapMm": 0.003934,
     "attackFrame": 10,
-    "changedShadowPixels": 27121
+    "changedShadowPixels": 27341
   },
   {
     "actor": "Amaru",
@@ -201,7 +201,7 @@
     "restSamples": 12,
     "maxRestGapMm": 0.000119,
     "attackFrame": 10,
-    "changedShadowPixels": 6112
+    "changedShadowPixels": 6120
   },
   {
     "actor": "Scarab",
@@ -209,7 +209,7 @@
     "restSamples": 72,
     "maxRestGapMm": 0.001013,
     "attackFrame": 10,
-    "changedShadowPixels": 47788
+    "changedShadowPixels": 50086
   },
   {
     "actor": "Sphinx",
@@ -217,6 +217,6 @@
     "restSamples": 48,
     "maxRestGapMm": 0.003695,
     "attackFrame": 10,
-    "changedShadowPixels": 30029
+    "changedShadowPixels": 31133
   }
 ]

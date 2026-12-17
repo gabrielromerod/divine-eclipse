@@ -141,6 +141,11 @@ External operations for this pass include consulting public sources, checking th
 - The [independent Frame Debugger checks](../../art/evidence/Presentation/CameraEvents.csv) matched all 50 live SRP samples at frame 30 or 78. Compared the revised boss views and the normal entrance. Running the verified local arm64 arena in a 1,280 × 720 window for both roster sizes. Keep player IDs and the Unity log out of Git.
 - An earlier player was already open at the local review path. Left its result screen untouched. Close only the new QA process started from this shell and launch the identical signed snapshot at its separate path to disambiguate the windows. Keep the first launch log in ignored storage.
 - The [windowed player](../../art/evidence/Practice/MacPlayer.json) at e56bde59 passed both roster sizes. Raijin reached the terraces with 11 rivals. With three rivals, Athena saw a bolt, returned to safe trail, re-entered the storm and held at 1 HP before the combat transition. Restart restored full health. Normal exit 0, no logged errors. Rechecked all 217 local bundle entries.
+- Additional motion review. The resting checks cover every creature, but the moving stair captures cover champions. Use the saved arena and disposable prefab instances in Edit Mode to measure support while each of the nine creature rigs runs on the court, stairs and slope. Compare both directions to reveal downhill errors.
+- The [initial travel sweep](../../art/evidence/Presentation/Before/Travel.csv) measured 398 unsupported frames of 3,354. Peaks reached 75.512 mm in tilted talons. Root rotation was counted as part of the step lift. Separate the clip’s vertical motion from the slope, then repeat the travel, attack, landing and import checks.
+- Separating pose lift and slope removed all moving gaps. The [first correction](../../art/evidence/Presentation/Before/TiltCorrection.csv) also revealed a scarab shell touching the descending stair by up to 9.643 mm in three poses. Test the height of the six-legged shell against its uphill supports. All 744 rest and 1,184 moving champion readings still passed.
+- The highest leg approximation left two 7.43 mm contacts and one 1.17 mm contact in the half-frame pass. Remove that exception. Raise the underside of the scarab’s low shell in the [generator](../../art/blender/scripts/creatures.py) while keeping its top, joints, texture and extent in plan. Regenerate only the scarab with Blender and reimport it with its retained bindings.
+- The final [run](../../art/evidence/Presentation/Travel.csv) and [half-frame](../../art/evidence/Presentation/HalfSteps.csv) passes recorded 6,630 poses from 13 role and rig pairs with every support within 0.008 mm. All 49 creature clips, 25 peak shadows, 744 rest measurements and 1,184 moving champion poses passed again. The runtime support and regenerated scarab change the assembled player. Recheck the final production commit with a new isolated import, both players, camera comparisons, signatures and a windowed test from its own path.
 
 ## Arena practice · 2026-12-16
 
@@ -2031,7 +2036,7 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Sphinx · Support profile | Fitted | [DE_Sphinx_Guardian.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Egyptian/Sphinx/Prefabs/DE_Sphinx_Guardian.prefab) |
 | Practice · Contact | (160.00, 7.82, 160.00) / 8005 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Contact.txt](../../art/evidence/Practice/Contact.txt) |
 | Practice · Solids | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Solids.txt](../../art/evidence/Practice/Solids.txt) |
-| Practice · Flags | (160.00, 7.82, 160.00) / 7815 nav triangles / 143 sites / 1704 paths / 152 direct trails / 1 flags | [Flags.txt](../../art/evidence/Practice/Flags.txt) |
+| Practice · Flags | Superseded trial with one flagged trail. Follow-up passed 153 trails | [Ties.txt](../../art/evidence/Practice/Ties.txt) |
 | Practice · Ties | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Ties.txt](../../art/evidence/Practice/Ties.txt) |
 | Arena · DE_Greek_StormShelf | Created | [DE_Greek_StormShelf.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Greek_StormShelf.mat) |
 | Practice · StormShelf | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [StormShelf.txt](../../art/evidence/Practice/StormShelf.txt) |
@@ -2167,3 +2172,8 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Samples · Desktop · Frame Debugger | 10 practice frames | [DesktopEvents.csv](../../art/evidence/Presentation/After/DesktopEvents.csv) |
 | Presentation · Replay audit | 50 SRP batch counts confirmed | [CameraEvents.csv](../../art/evidence/Presentation/CameraEvents.csv) |
 | Integration · Windowed arena | Both populations, storm, high ground, defeat and restart | [MacPlayer.json](../../art/evidence/Practice/MacPlayer.json) |
+| Presentation · Creature trial | Earlier correction, three low shell contacts | [TiltCorrection.csv](../../art/evidence/Presentation/Before/TiltCorrection.csv) |
+| Presentation · Creature Travel | 13 rig and role pairs, 3354 poses, 0 outside 0.5 mm, range -0.0042 to 0.0038 mm | [Travel.csv](../../art/evidence/Presentation/Travel.csv) |
+| Presentation · Creature HalfSteps | 13 rig and role pairs, 3276 poses, 0 outside 0.5 mm, range -0.0043 to 0.0072 mm | [HalfSteps.csv](../../art/evidence/Presentation/HalfSteps.csv) |
+| Presentation · Creature baseline | 398 raised frames on sloped terrain | [Travel.csv](../../art/evidence/Presentation/Before/Travel.csv) |
+| Practice checks · TravelReview.cs | In-engine contact checks | [TravelReview.cs](../../client/Divine%20Eclipse/ArenaTools/TravelReview.cs) |

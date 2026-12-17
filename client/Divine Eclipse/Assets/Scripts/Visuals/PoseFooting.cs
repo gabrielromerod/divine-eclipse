@@ -112,14 +112,17 @@ namespace DivineEclipse.Visuals
 
         // Read the actual support polygon, including the projecting front edge
         // of a tread. An ankle-centre ray alone misses that edge on ascent.
-        float StepOffset(Support pad,bool retainLift)
+        float StepOffset(Support pad,bool retainLift) =>
+            StepOffset(pad,retainLift,Vector3.up,transform.position.y);
+
+        float StepOffset(Support pad,bool retainLift,Vector3 liftAxis,float zero)
         {
             float low=float.MaxValue,gap=float.MaxValue;
             var m=pad.bone.localToWorldMatrix;
             foreach(var v in pad.perimeter)
             {
                 var heel=m.MultiplyPoint3x4(v);
-                low=Mathf.Min(low,heel.y);
+                if(retainLift)low=Mathf.Min(low,Vector3.Dot(heel,liftAxis));
                 if(tiles!=null && tiles.TryHeight(heel,gap,out var y))
                 {
                     float h=heel.y-y;
@@ -135,7 +138,7 @@ namespace DivineEclipse.Visuals
                     gap=h;pad.contact=hit.point;pad.normal=hit.normal;
                 }
             }
-            pad.lift=retainLift?Mathf.Max(0,low-transform.position.y):0;
+            pad.lift=retainLift?Mathf.Max(0,low-zero):0;
             if(gap==float.MaxValue){pad.lift=2;return 0;}
             return Mathf.Clamp(pad.lift-gap,-.48f,.52f);
         }
@@ -197,21 +200,34 @@ namespace DivineEclipse.Visuals
             var x=Vector3.right*.72f;var z=Vector3.forward*.72f;
             var normal=new Vector3(Height(p-x)-Height(p+x),1.44f,Height(p-z)-Height(p+z));
             float level=0;
+            // Measure the authored stride in its own up direction. After the body
+            // tilts about the root, an uphill foot can be well above the pivot
+            // plane even when the animation has it flat on the ground.
+            var axis=Vector3.up;
             if(normal.x*normal.x+normal.z*normal.z>.000001f)
-                rootJoint.rotation=Quaternion.FromToRotation(Vector3.up,normal.normalized)*rootJoint.rotation;
-            bool rest=!moving&&!casting;
+            {
+                axis=normal.normalized;
+                rootJoint.rotation=Quaternion.FromToRotation(Vector3.up,axis)*rootJoint.rotation;
+            }
+            float zero=p.y+Vector3.Dot(rootJoint.position,axis-Vector3.up);
+            float clearance=float.MaxValue;
             for(int i=0;i<pads.Length;i++)
             {
                 var pad=pads[i];
-                float dy=StepOffset(pad,!rest);
+                float dy=StepOffset(pad,moving||casting,axis,zero);
+                clearance=Mathf.Min(clearance,pad.lift);
                 padOffsets[i]=dy;
                 level+=dy;
             }
             level/=pads.Length;
-            rootJoint.position+=Vector3.up*level;
+            // A run always has a stance limb. Retain the relative lift of the
+            // other limbs and leave authored airborne boss attacks intact.
+            float settle=moving && !casting && clearance<2?clearance:0;
+            rootJoint.position+=Vector3.up*(level-settle);
             for(int i=0;i<pads.Length;i++)
             {
                 var pad=pads[i];
+                if(pad.lift<2)pad.lift-=settle;
                 if(pad.bone==rootJoint)continue;
                 Remember(pad.bone);
                 pad.bone.position+=Vector3.up*(padOffsets[i]-level);
