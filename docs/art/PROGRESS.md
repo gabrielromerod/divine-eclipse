@@ -83,6 +83,11 @@ External operations for this pass include consulting public sources, checking th
 - The 30-group [animation check](../../client/Divine%20Eclipse/ArenaTools/AmbientReview.cs) found no visible ember pulse and reloaded wing bounds only 0.8 m wide for a 4.44 m flight arc. Mask the atlas inlay directly and reapply [shader travel bounds](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/SceneryBounds.cs) on load. Rebuild the affected prefabs and test the saved geometry.
 - The ember shot, new shadows and bounds now pass. The first anchor test expected reeds and short sedge to have identical tip travel, even though [sedge](../../art/blender/scripts/villages.py) grows to 0.63 m and full flex starts at 0.809 m. Check for pinned roots and moving tips on every mesh and retain the recorded peak.
 - All [30 material groups](../../art/evidence/Practice/Ambient.csv) passed paired frames, displacement bounds, root and caster checks. [Life02](../../art/evidence/Practice/Life02.txt) still reaches 1,704 routes and 153 direct trails. All 798 solids, 1,008 openings and 45 rules passed. The saved scene is staged for the shadowmask bake and display binding.
+- Checked the project's two URP assets and quality map. Standalone uses PC, WebGL shares Mobile. Apply the three approved project-wide profiles through the Editor. Preserve the PC GUID for dependent scenes and renderer data. Other platform defaults and the pre-existing project and dedicated-server changes stay untouched.
+- Verified the [three tiers](../../art/evidence/Presentation/Presets.csv) in memory and on disk. Unity needed a full settings save to persist the WebGL default. Both existing local files retain their original hashes. Use the saved [Progressive GPU settings](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaLighting.cs) for the mixed bake, then check receivers, the sun mask and the loaded probes before captures.
+- The first mixed bake wrote three sun masks and 1,300 probes in 14.78 s. [Sightline testing](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaSightlines.cs) found 12.94% visible at the pickup (−41, 3.57, −66). The uphill tree at (−33.34, 5.91, −73.98) projected 40 triangles across it. Fit a shorter ridge tree, preserve the pickup and resample the affected navigation and light.
+- The new Inca placement export changes only the overgrown tree’s scale from 1.2427 to 0.81. Regenerate the NavMesh and bake for this adjustment. The motion budget now follows the applied pipeline when Standalone Play Mode filters platform names.
+- After the adjustment, [19 silhouettes](../../art/evidence/Practice/Sightlines.json) are fully visible and the [five dials](../../art/evidence/Practice/CaptureSightlines.json) retain at least 98.06%. [Navigation](../../art/evidence/Practice/Canopy.txt) remains complete. Saved [three atlases and sun masks](../../art/evidence/Practice/Lighting.json) for 242 surfaces in 16.89 s, 1,300 probes, restored all practice displays and captured [28 views](../../art/renders/Practice/Map/). Next sample the Metal renderer using a disposable checkout, local Unity caches and normal licensing.
 
 ## Arena practice · 2026-12-16
 
@@ -1245,12 +1250,12 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Arena · DE_Japanese_Dawn volume | Assigned | [DE_Japanese_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Japanese_Dawn.asset) |
 | Arena · DE_Inca_Dawn volume | Assigned | [DE_Inca_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Inca_Dawn.asset) |
 | Arena · DE_Egyptian_Dawn volume | Assigned | [DE_Egyptian_Dawn.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Lighting/DE_Egyptian_Dawn.asset) |
-| Arena · Lighting | Ready to bake | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · Lighting | Baked | [LightingData.asset](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/LightingData.asset) |
 | Arena · Sky review | Rendered | [EclipseSky.png](../../art/renders/Practice/Map/EclipseSky.png) |
 | Arena · Baked lighting and profiles | Reloaded and tested | [Lighting.json](../../art/evidence/Practice/Lighting.json) |
-| Arena · Lightmap-0_comp_light | 180 receivers | [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) |
-| Arena · Lightmap-1_comp_light | 26 receivers | [Lightmap-1_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr) |
-| Arena · Lightmap-2_comp_light | 51 receivers | [Lightmap-2_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr) |
+| Arena · Lightmap-0_comp_light | 170 receivers | [Lightmap-0_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-0_comp_light.exr) |
+| Arena · Lightmap-1_comp_light | 52 receivers | [Lightmap-1_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-1_comp_light.exr) |
+| Arena · Lightmap-2_comp_light | 20 receivers | [Lightmap-2_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-2_comp_light.exr) |
 | Arena · Lightmap-3_comp_light | 37 receivers | [Lightmap-3_comp_light.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/Lightmap-3_comp_light.exr) |
 | Arena · Baked reflection | Reloaded | [ReflectionProbe-0.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-0.exr) |
 | Arena · Baked environment | Saved by Unity | [ReflectionProbe-1.exr](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP/ReflectionProbe-1.exr) |
@@ -1277,16 +1282,16 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Arena · DE_Egyptian_Drift | Created | [DE_Egyptian_Drift.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Drift.mat) |
 | Arena · DE_Eclipse_Claim | Created | [DE_Eclipse_Claim.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Claim.mat) |
 | Arena · DE_Eclipse_Boundary | Created | [DE_Eclipse_Boundary.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Boundary.mat) |
-| Arena · DE_Greek_LightningVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Japanese_FogVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Inca_LandslideVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Egyptian_SandstormVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Greek_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Japanese_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Inca_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Egyptian_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Eclipse_RelicCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
-| Arena · DE_Eclipse_Ring | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Greek_LightningVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Japanese_FogVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Inca_LandslideVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Egyptian_SandstormVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Greek_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Japanese_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Inca_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Egyptian_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Eclipse_RelicCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Eclipse_Ring | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
 | Preview · Greek_Warning | Captured on Mobile | [Greek_Warning.png](../../art/renders/Practice/Events/Greek_Warning.png) |
 | Preview · Greek_Play | Captured on Mobile | [Greek_Play.png](../../art/renders/Practice/Events/Greek_Play.png) |
 | Preview · Greek_Motion | Captured on Mobile | [Greek_Motion.png](../../art/renders/Practice/Events/Greek_Motion.png) |
@@ -1822,8 +1827,8 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Frontiers | (160.00, 4.66, 160.00) / 8459 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Frontiers.txt](../../art/evidence/Practice/Frontiers.txt) |
 | Practice · Citadel | (160.00, 4.66, 160.00) / 8451 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Citadel.txt](../../art/evidence/Practice/Citadel.txt) |
 | Practice · LandingProbe | 798 solids, 1008 passages, 0 narrow pairs for inspection, 0 failures | [LandingProbe.txt](../../art/evidence/Practice/LandingProbe.txt) |
-| Practice · Sites | 141 measured positions | [Sites.csv](../../art/evidence/Practice/Sites.csv) |
-| Practice · ImportOpen | (160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [ImportOpen.txt](../../art/evidence/Practice/ImportOpen.txt) |
+| Practice · Sites | 143 measured positions | [Sites.csv](../../art/evidence/Practice/Sites.csv) |
+| Practice · ImportOpen | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [ImportOpen.txt](../../art/evidence/Practice/ImportOpen.txt) |
 | Practice · Geometry | Measured by region | [RegionGeometry.csv](../../art/evidence/Practice/RegionGeometry.csv) |
 | Practice · TopDown | Mobile profile | [TopDown.png](../../art/renders/Practice/Map/TopDown.png) |
 | Practice · Isometric | Mobile profile | [Isometric.png](../../art/renders/Practice/Map/Isometric.png) |
@@ -1989,3 +1994,4 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Eclipse_VesperWings · Prefab | Orbit, 140 triangles | [DE_Eclipse_VesperWings.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Eclipse_VesperWings.prefab) |
 | Practice · Life01 | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Life01.txt](../../art/evidence/Practice/Life01.txt) |
 | Practice · Life02 | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Life02.txt](../../art/evidence/Practice/Life02.txt) |
+| Practice · Canopy | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Canopy.txt](../../art/evidence/Practice/Canopy.txt) |
