@@ -26,6 +26,11 @@ impl Room {
                 && (sequence > 0 || cancelled),
             Fault::InvalidProof
         );
+        // One atomic distribution. An unsettled cancellation owes each exact receipt.
+        require!(
+            !cancelled || (reserve == 0 && amounts == self.received),
+            Fault::Unbalanced
+        );
         let mut total = reserve;
         for (seat, amount) in amounts.iter().enumerate() {
             require!(self.received[seat] > 0 || *amount == 0, Fault::WrongSeat);

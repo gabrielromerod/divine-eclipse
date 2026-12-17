@@ -47,7 +47,7 @@ In the MVP example, **8.00 USDC − 1.20 USDC = 6.80 USDC**. Dividing the balanc
 
 Every payment and refund must be idempotent. Settled rewards plus refunds must equal the original pot. Allocate rounding remainders using the [largest-remainder method](07-economy.md#usdc-precision-and-rounding) in §7.
 
-Verify the cancellation flow for partially settled matches before enabling it. These rules apply to the MVP with test USDC on Devnet, which has no real monetary value.
+The [atomic program](../programs/README.md) has no partial state. An unsettled cancellation requires a zero reserve and the exact amount received from each seat. Verify the partial case before enabling any path with partial settlement. These rules apply to the MVP with test USDC on Devnet, which has no real monetary value.
 
 ---
 

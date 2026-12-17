@@ -91,6 +91,9 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Cloudflare HTTPS player and config returned 200, operator and lab routes 404. WSS rejected an invalid Resume. Run one extra simulated match over HTTPS/WSS against a loopback peer, disconnect, resume and reconcile. See server/tools/online/edge-check.mjs.
 - Verified WebGL release intro, title, server selection and simulated queue in a clean Chrome for Testing profile with the injected provider detected. See art/evidence/online/web/. The extension remains at onboarding. No approvals. The hosted rehearsal completed a WSS rejoin. Check receipt consistency on finish.
 - Ten browser and gateway checks passed. Online simulated sign-in opened Profile and Training in the WebGL release. Server schema 5 remains unchanged. ADB has no authorized devices. Next harden proof recovery and atomic refunds before any Devnet deployment.
+- Audit found a balanced but misdirected cancellation could pass the program. Add a regression with uneven stakes, two paying seats exchanging one base unit and a one-unit reserve before hardening the program. See docs/decisions/2026-12-17-online-reconciliation.md.
+- The new Rust test failed on the one-unit seat swap. Require exact per-seat refunds with no reserve. Rebuild the pinned program and replay with synthetic SPL accounts, including a missing seat and duplicate refund.
+- Seven Rust tests and both LiteSVM modes passed. A partially funded room returned each deposit exactly once. The 410,880-byte binary needs 1,058,461,475 lamports for program data at exact size. Treasury has zero lamports and 20 test USDC. No new transaction. Evidence in art/evidence/online/ledger-program.txt.
 
 ## Unity player journey · 2026-12-16
 

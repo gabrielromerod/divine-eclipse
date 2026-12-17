@@ -84,6 +84,10 @@ for (const mode of ['solana','simulated']) {
     assert.equal(balance(treasury),8_000_000);
     assert.equal(read().closed,false);
     execute(settle({...result,reserve:800_001}),false);
+    execute(settle({...result,cancelled:true}),false);
+    execute(settle({...result,cancelled:true,reserve:0,amounts:[2_000_001,1_999_999,2_000_000,2_000_000]}),false);
+    assert.equal(balance(treasury),8_000_000);
+    assert.deepEqual(players.map(balance),[18_000_000,18_000_000,18_000_000,18_000_000]);
   }
   const info=vm.getAccount(log);
   vm.setAccount(log,{...info,lamports:info.lamports+12_000_000});
@@ -94,3 +98,24 @@ for (const mode of ['solana','simulated']) {
   assert.deepEqual(players.map(balance),[21_000_000,20_000_000,19_200_000,19_000_000]);
   console.log(mode,'replay denied, verified totals',players.map(balance).join('/'),'reserve',balance(treasury));
 }
+// Verify an actual refund against a partially funded room with unequal armor stakes.
+const q={mode:'solana',id:hash('partial-cancellation').toString('hex'),players:players.map(String)};
+const {room,log}=addresses(q);
+const before=players.map(balance),prior=balance(treasury);
+execute(open(q));
+const amounts=[2_000_000,5_000_000,0,3_000_000];
+for(const [seat,amount] of amounts.entries()){
+  if(amount)execute(deposit({...q,seat,amount,until:60}),true,players[seat]);
+}
+changed(room,b=>{b[233]=1;});
+changed(log,b=>{b.writeUInt32LE(1,109);b[113]=1;});
+const refund={...q,cancelled:true,sequence:0,root:roots(q,[])[0],amounts,reserve:0};
+execute(settle({...refund,reserve:1,amounts:[1_999_999,5_000_000,0,3_000_000]}),false);
+execute(settle({...refund,amounts:[5_000_000,2_000_000,0,3_000_000]}),false);
+assert.equal(balance(treasury),prior+10_000_000);
+execute(settle(refund));execute(settle(refund),false);
+assert.equal(balance(treasury),prior);
+assert.deepEqual(players.map(balance),before);
+const cancelled=roomState(vm.getAccount(room),q);
+assert.ok(cancelled.closed && cancelled.cancelled && cancelled.reserve===0);
+console.log('Cancelled uneven receipts returned in full once. Seat swap and retained reserve rejected.');
