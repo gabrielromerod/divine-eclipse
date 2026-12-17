@@ -30,6 +30,15 @@ External operations for this pass include Git ref checks and local commits, Unit
 - Replaced the superseded Spanish menu screens with the English journey on MenuController. Kept its scene GUID, Net clients and MatchHandoff. All 16 original models now have high-resolution key art.
 - The second title check found a narrow uncovered strip below the gradient. Corrected the lower edge and expanded the test fixture to actual 960, 1280 and 1560 × 720 targets with a uniform-image check.
 - Play Mode passed at 960 × 720, 1280 × 720 and 1560 × 720 after the title correction. Eighteen usable captures in art/evidence/ui/{tablet,desktop,phone}. Sign-in and portrait selection use simulated input. The fixture sets completion to inspect Home separately from training.
+- Added 37 interactive steps to Resources/Journey/English.txt, covering rewards, financial risk, map navigation, preparation, combat and settlement. Running offline speech and two-pass normalization through client/Tools/narrate.py.
+- Offline synthesis passed. The 37 subtitle keys map to 356.6 seconds of audio at −18.50 to −17.86 LUFS. See art/evidence/ui/voice-training.json. Added the TrainingCourse actions and checkpoint restart tests.
+- Ten Edit Mode tests pass including all 37 tutorial checkpoints and a caption/audio pair per line. Connecting the exercises to the arena view with held-input cancellation and controller support.
+- Built the tutorial page with a live compass, target marker, action feedback, ticket and stake breakdowns, altar event IDs and a net wallet calculation. See Experience/UI/TrainingScreen.cs.
+- Connected the additive Arena_MVP lifecycle and tutorial narrator to Menu. Training uses real movement, damage, XP and ability releases with isolated exercises. Checking the scene in Play Mode next.
+- The dedicated editor captured the proof panel over the actual arena. The first automated pass mixed wall time and capture time and timed out at the first prompt. Aligning the recorder with Unity's fixed capture interval.
+- First training pass reached Home through 37 actions on the real arena. Review found the prompt over the health panel. Split captions from the objective, made the compass interactive and moved delivery to Greek.Sanctuary.shrine.
+- Re-tested the route in 4:3 through all 37 lessons. Added the original 80 s score and five synthesized cues with separate gains for music, SFX and voice. See client/Tools/journey_score.py.
+- Tutorial verification passed at 960 × 720, 1280 × 720 and 1560 × 720. Recorded 8,972 frames in 373.83 s with 37 cues and matching audio and video durations. See art/evidence/ui/tutorial.mp4, tutorial-actions.txt, tutorial-capture.json and training.jsonl. Inputs are scripted, sound is mixed at recorded frames.
 
 ## Presentation polish · 2026-12-16
 

@@ -1,0 +1,10 @@
+{"fullName":"DivineEclipse.Experience.Tests.FlowTests.AdaptersHaveTheSameSurface","status":"Passed","duration":0.0029643,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.FlowTests.AllPagesAreReachableAndRejectionsAreAtomic","status":"Passed","duration":0.0433532,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.FlowTests.EveryMatchTransition","status":"Passed","duration":0.0008765,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.AbandonmentReturnsIntactStakeWithoutTicket","status":"Passed","duration":0.7758412,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.FullJourneyAndSettlementAreIdempotent","status":"Passed","duration":1.6686694,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.InterruptedFundingNeverCharges","status":"Passed","duration":0.014845,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.RefundOnce","status":"Passed","duration":0.0062491,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.TrainingTests.CannotAdvanceWithoutSolvingOrThreeFailures","status":"Passed","duration":0.0015327,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.TrainingTests.CompleteCourseAfterRestartAtEachLesson","status":"Passed","duration":0.0131294,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.TrainingTests.TrainingHasACaptionAndAudioForEveryAction","status":"Passed","duration":0.0029059,"message":null,"stackTrace":null}

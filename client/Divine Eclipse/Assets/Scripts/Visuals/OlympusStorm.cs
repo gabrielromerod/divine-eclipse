@@ -19,6 +19,7 @@ namespace DivineEclipse.Visuals
         }
         readonly Discharge[] subjects;
         readonly Transform stage;
+        public float Gain {get;set;}=1;
         AudioSource source;
         AudioClip clip;
         bool soundRequested;
@@ -145,6 +146,7 @@ namespace DivineEclipse.Visuals
                 source.playOnAwake=false;source.spatialBlend=0;source.volume=.56f;
                 source.clip=clip;
             }
+            source.volume=.56f*Gain;
             source.Play();
         }
         public void Freeze(bool pause)

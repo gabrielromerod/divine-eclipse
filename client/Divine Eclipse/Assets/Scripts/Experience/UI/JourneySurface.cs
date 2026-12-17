@@ -263,6 +263,7 @@ namespace DivineEclipse.Experience
         }
         void RegisterPages()
         {
+            Register(Page.Tutorial,TrainingPage);Register(Page.Practice,PracticePage);
             Register(Page.Title,Title);Register(Page.Boot,Boot);Register(Page.Notice,Notice);
             Register(Page.SignIn,SignIn);Register(Page.Setup,Setup);Register(Page.Home,Home);
             Register(Page.Settings,Settings);Register(Page.Credits,Credits);

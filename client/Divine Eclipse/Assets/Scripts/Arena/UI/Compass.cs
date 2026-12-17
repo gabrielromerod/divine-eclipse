@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 namespace DivineEclipse.Arena.UI
 {
     // Project east/north onto the same 45-degree axes as the isometric camera.
-    internal static class Compass
+    public static class Compass
     {
         static readonly Color Gold=new Color32(255,213,125,255);
         static readonly Color[] Lands={new Color32(59,93,142,255),new Color32(133,61,86,255),

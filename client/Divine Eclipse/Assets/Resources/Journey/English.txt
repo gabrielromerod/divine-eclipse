@@ -302,3 +302,190 @@ debug.SettlementDelayed	Delayed settlement
 debug.SettlementFailed	Failed settlement
 debug.sessionNote	Demonstration only  ·  Separate test wallet
 debug.dismiss	End demo
+step.welcome	Enter the training grounds
+voice.training.welcome	The eclipse is gathering over four realms. Here, you command Zeus. You can train at no cost, while we follow a reward from your first objective to your wallet.
+do.welcome	Begin
+step.funds	Which funds can you use today?
+voice.training.funds	This build uses simulated Devnet test USDC. It has no real value. You cannot deposit, withdraw, or earn real money here. Choose the test wallet to continue.
+do.funds	Devnet test USDC
+wrong.funds	Real funds
+step.future	What could you lose in a future match?
+voice.training.future	The proposed mainnet game would take a ticket and optional armor stake from your own wallet. If you earn nothing and your armor breaks, you could lose both.
+do.future	Ticket and stake
+wrong.future	Only the ticket
+step.pot	What funds the prize pool?
+voice.training.pot	Imagine four players paying their tickets. Half the pot funds contracts, a tenth funds loot, and thirty percent funds prizes. The remaining tenth is the platform reserve.
+do.pot	Player tickets
+wrong.pot	Creature kills
+step.stake	Preview a training stake
+voice.training.stake	A stake buys protection. Three pieces absorb damage, with diminishing returns as you spend more. Intact value can come back at settlement. Preview the stake shown here.
+do.stake	Equip training armor
+step.map	Open the field map
+voice.training.map	Read the arena before you move. Select the map to see the four regions around the Eclipse Sanctuary. Your starting point is just north of the center.
+do.map	Open map
+step.olympus	Select the northern realm
+voice.training.olympus	Olympus rises in the north. Marked storm clouds can strike you off the trail. Watch the lightning warning and take the road. Find Olympus on the map.
+do.olympus	Olympus
+wrong.olympus	Egypt
+step.desert	Find the western river
+voice.training.desert	The river cuts through the Egyptian desert to the west. Sand slows you away from roads. Reeds can hide a champion from enemy targeting. Find the desert.
+do.desert	Egypt
+wrong.desert	Japan
+step.shrines	Find eastern cover
+voice.training.shrines	East of the sanctuary, bamboo and tall grass conceal you between Japanese shrines. Attacking reveals you for two seconds. Select the eastern region.
+do.shrines	Japan
+wrong.shrines	Andes
+step.andes	Find the southern high ground
+voice.training.andes	The Inca roads lead south through the Andes. High terraces extend your sight. If a passage collapses, use the alternate route. Select the mountains to return.
+do.andes	Andes
+wrong.andes	Olympus
+step.move	Move to the glowing diamond
+voice.training.move	Move with the left stick, arrow keys, or W A S D. Follow the gold diamond. Reach it to claim a training cache near the center.
+do.move	Move
+step.cache	Did the cache pay your wallet?
+voice.training.cache	A cache gives armor to the first player who reaches it. The armor can protect you now, but the pickup itself puts no money in your wallet.
+do.cache	Armor only
+wrong.cache	Wallet credit
+step.basic	Hit the practice rival
+voice.training.basic	A rival has appeared. Come within range and tap the basic attack, or hold Space. Watch your champion turn, release the bolt and recover.
+do.basic	Basic attack
+step.one	Cast your first ability
+voice.training.one	Now aim at the rival and press Q, or drag and release your first skill. Each ability has its own cooldown. There is no mana cost.
+do.one	Cast H1
+step.two	Cast your second ability
+voice.training.two	Press E or use your second skill. We unlocked every ability for training. In a match, you need level two for this one. Watch the cooldown.
+do.two	Cast H2
+step.ultimate	Cast your Ultimate
+voice.training.ultimate	Your Ultimate becomes available at level four. Use R or the largest skill button. Aim inside the highlighted area. The longer recovery makes timing important.
+do.ultimate	Cast Ultimate
+step.floor	Survive a camp hit at one health
+voice.training.floor	During preparation, even a lethal hit leaves one health. Approach the creature with your training health reduced. Let it hit you once to see the protection.
+do.floor	Approach camp
+step.minor	Clear the minor camp
+voice.training.minor	Your health is restored. Defeat the camp with your basic attack. Creatures grant experience and some grant temporary powers. They never pay test USDC.
+do.minor	Clear camp
+step.boss	Who earns the boss reward?
+voice.training.boss	A buff camp shortens cooldowns. A regional boss grants a blessing and experience. A rival can take that reward with the final hit. Who gets it?
+do.boss	The last hitter
+wrong.boss	The first attacker
+step.accept	Accept Altar of Faith
+voice.training.accept	Open contracts have a shared budget and an expiry time. Accept Altar of Faith. Follow the purple ring to earn a series of small credits.
+do.accept	Accept contract
+step.altar	Hold the purple ring for two credits
+voice.training.altar	Stand inside the purple circle. Watch your provisional earnings change. The first credit arrives on contact. Hold for another tick. If you step away, paid ticks stay credited.
+do.altar	Hold altar
+step.ledger	Inspect your provisional credits
+voice.training.ledger	Open the activity log. Each altar credit has a unique event identifier. Repeating a message cannot pay it twice. These funds are still inside the match.
+do.ledger	Inspect activity
+step.pickup	Collect the gold circle
+voice.training.pickup	Loot arrives in waves. Follow the gold circle to pick up a bounty. Carrying a bounty leaves it at risk. Watch the carrying indicator as you approach.
+do.pickup	Collect loot
+step.secure	Reach the green sanctuary
+voice.training.secure	Deliver the bounty to the green sanctuary to secure it. If you fall or leave before delivery, the bounty drops and someone else can pick it up.
+do.secure	Secure loot
+step.lost	Select the Lost Relic objective
+voice.training.lost	The orange marker is the Lost Relic. In the current prototype, reaching it completes the contract. The center relic is different. Select the orange objective.
+do.lost	Lost Relic
+wrong.lost	Center relic
+step.alliance	Choose a cooperative split
+voice.training.alliance	An alliance can divide a contract. Players propose shares in ten percent steps and must agree before the offer expires. Completion currently needs an operator. Pick a valid split.
+do.alliance	60 / 40
+wrong.alliance	65 / 35
+step.trade	Select an armor purchase
+voice.training.trade	The forge spends provisional earnings on replacement armor, reducing the amount you take home. Set aside some training credit. Choose a plate you can afford.
+do.trade	Inspect plates
+step.forge	Buy the plate near the sanctuary
+voice.training.forge	Stand by the regional sanctuary to buy your plate. A village also works. In this prototype, purchases complete immediately. No new money enters the pot.
+do.forge	Buy plate
+step.combat	Begin combat
+voice.training.combat	Enter combat. The health floor is gone and rival champions can eliminate you. Breaking their armor can credit you with a share of its value.
+do.combat	Start combat
+step.exit	Step outside the ring
+voice.training.exit	The eclipse closes in stages. The boundary here is reduced for training. Walk beyond the ring until the danger warning appears. Stay ready to turn back.
+do.exit	Cross the boundary
+step.return	Get back inside
+voice.training.return	Outside the safe zone, damage rises as the eclipse tightens. Move toward the center. Getting caught outside in combat can end your match.
+do.return	Return to safety
+step.relic	How do you capture the center relic?
+voice.training.relic	In the Final Eclipse, hold the center alone for the time shown. Another champion inside contests the capture. Its fund comes from remaining contract and loot resources.
+do.relic	Hold it alone
+wrong.relic	Touch it once
+step.prizes	Inspect the prize split
+voice.training.prizes	Finish among the top three to earn a placement prize. Eligible players may also share unclaimed funds and forfeits. Compare those credits with the original cost of entry.
+do.prizes	Show prize split
+step.leave	What preserves secured earnings?
+voice.training.leave	Combat elimination preserves your earnings. Abandoning forfeits them to eligible players. Your ticket stays spent. Only intact armor up to your original stake can return.
+do.leave	Combat elimination
+wrong.leave	Abandoning
+step.disconnect	Choose a safe response to a lost connection
+voice.training.disconnect	If the connection drops, try to resume. A lost connection alone does not count as leaving this prototype. A verified match cancellation refunds the ticket and armor stake.
+do.disconnect	Reconnect
+wrong.disconnect	Leave permanently
+step.settle	Compare your net wallet change
+voice.training.settle	One settlement returns the payout to your test wallet. Subtract your ticket and stake to see what you gained or lost. A positive payout can still mean a loss.
+do.settle	Compare totals
+step.finish	Finish training
+voice.training.finish	Your training balance stays here. On the home screen, open your wallet for test funds, or play a free practice round. Return to this lesson whenever you like.
+do.finish	Finish training
+train.label	TRAINING   /   {0:00} OF {1:00}
+train.free	Free training   ·   Devnet test USDC
+train.again	Try again. Listen to the hint or reset this exercise.
+train.replay	Listen again
+train.working	Follow the cue
+train.reset	Reset step
+train.ok	Complete
+train.goal	{0}   ·   {1:0.0} m
+train.help	Move with the stick or WASD
+train.slot0	Space   /   X
+train.slot1	Q   /   LB
+train.slot2	E   /   RB
+train.slot3	R   /   Y
+train.hold	{0} of 2 credits   ·   {1:0.0} s
+train.ticks	#{0:00}   ·   Altar credit
+train.cost	Ticket
+train.armor	Armor value
+train.stake	Armor stake
+train.cache	Cache armor
+train.balance	Provisional
+train.plate	New plate
+train.earned	Credits left
+train.prize	Third place
+train.prizes	Place {0}
+train.settled	Settlement
+train.net	Net change
+train.ledger	EXERCISE LOG
+train.budget	TRAINING QUOTE
+train.contracts	Contracts
+train.loot	Loot
+train.final	Final prizes
+train.reserve	Reserve
+train.pot	Ticket pool
+train.unsecured	Carrying {0}   ·   At risk
+train.secured	Secured {0}
+train.outside	Outside the eclipse   ·   Return to safety
+train.stop	Save and leave training?
+train.restore	This exercise restarts when you sign in again. Finish the course before entering the queue.
+train.exit	Leave this replay?
+train.home	Practice and training never charge your wallet.
+train.end	End training
+train.ready	Loading training grounds
+train.zone	Eclipse radius   ·   {0:0} m
+train.skip	Skip step
+train.lesson	Training
+train.map.0	N   ·   Olympus
+train.map.1	E   ·   Japan
+train.map.2	S   ·   Andes
+train.map.3	W   ·   Egypt
+train.lost	Lost Relic
+train.center	Center relic
+train.forge	Available
+train.saved	Saving tutorial progress
+train.diamond	◆
+train.retry	Save again
+train.target	Aim here
+train.action	{0}   /   {1}
+train.hud	{0}   ·   {1}
+practice.ready	Opening practice
+practice.back	Exit practice
+error.SCENE_UNAVAILABLE	The arena could not open. Return to the menu and try again.
+train.meters	{0:0.0} m
