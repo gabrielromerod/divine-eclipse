@@ -1,0 +1,5 @@
+Historical Unity text blobs: 1713 candidates: 0
+Assets 531 candidates: 0
+Packages 330 candidates: 0
+ProjectSettings 30 candidates: 0
+Build/OnlineBaseline 250 candidates: 0

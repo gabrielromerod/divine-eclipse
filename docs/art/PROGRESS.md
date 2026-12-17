@@ -1,5 +1,16 @@
 # Art production log
 
+## Online multiplayer · 2026-12-17
+
+Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual pass → simulated server → Devnet Android → web, desktop and iPhone → verification. Keep all personal wallets and browser profiles out of scope. Use one transaction sender and one device controller. Never push or merge into main.
+
+- Confirmed latest main, branch and clean tracked baseline. Ignore existing Finder files. Existing .NET SDK 10.0.405 in the ignored journey cache. 168 baseline tests passed with NU1903 warnings. Unity macOS build succeeded. Evidence pending collation in `art/evidence/online/`.
+- External operations for diagnosis include Git fetch, local SDK and CLI checks, USB inventory, Unity player and Editor builds, isolated localhost runs and the Unity 6000.7.0f1 Android and iOS modules. Android SDK license approval received. USB lists Huawei MNA-LX9. No iPhone listed. ADB pending.
+- Planned external tools include pinned official SDK and package downloads, verified Devnet RPC reads, private signing setup, Android and isolated browser control and a temporary HTTPS/WSS play tunnel. Check each transaction plan and prior receipts before any send. Keep credential files untracked.
+- Original Menu loopback passed with operator finish and 25 events. Two WebSocket clients moved, but a 62 s absence was accepted and a killed server lost the match. Baseline evidence in art/evidence/online/baseline/. Installed iOS and Android support. ADB pending authorization. Unity scan found no candidate keys in inspected text or Mac player. Dedicated server keys created only after checking the ignore rule. No transfers yet.
+- Devnet funding plan fund-treasury-sol-001 and fund-treasury-usdc-001 in docs/22-diagnosis.md. Use the official endpoints and verify balances before signing or repeating anything.
+- Recorded approved rules, mode separation, outage holds and restoration in docs/decisions/2026-12-17-online-*.md. See docs/references/sdk-versions.md and docs/22-diagnosis.md. Circle treasury funding finalized. No SOL received, no signing or bot transfers. ADB still lists no device.
+
 ## Unity player journey · 2026-12-16
 
 [Decision](../decisions/2026-12-16-unity-player-journey.md) · `client/game-experience` from `55005ee9`. Preserve the other checkout, server, landing page and game parameters.

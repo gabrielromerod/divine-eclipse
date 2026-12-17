@@ -8,7 +8,7 @@ The [server prototype](16-gameplay-script.md) implements a four-seat match with 
 
 ## Server follow-up
 
-- Obtain team consensus on the [two-minute preparation and contract-funded armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md). Keep the eclipse start at minute 5.
+- Verify the [approved online rules](decisions/2026-12-17-online-rules.md), including two-minute preparation, contract-funded caches, 16 picks and per-slot pricing. Eclipse start remains at minute 5. See [baseline failures](22-diagnosis.md).
 - Verify [the client journey](17-client-states-and-screens.md) on two computers and physical mobile devices. The loopback test covers reconnect to the same running process. Rebuilding an active fight after a server restart and enforcing the planned [disconnect window](10-reconnection-and-failures.md) still need server work.
 - Test the contract and split controls with human teammates. The prototype still needs an operator to complete Divine Alliance. Validate the operator console separately from its API.
 - Move tutorial completion and portrait choice into the shared profile when its API supports them. Until then the Live adapter stores these fields locally and the queue gate is client-side.
@@ -48,8 +48,7 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 
 ## Wallet economy questions
 
-- If everyone abandons, who receives forfeited USDC? No recipient or fallback has been approved.
-- If control breaks partway through a 15-second altar interval, does the unfinished interval pause or restart? Paid ticks always stand.
+- Test the [approved fallback and paused altar intervals](decisions/2026-12-17-online-rules.md). Everyone abandoning returns intact armor first, then divides the rest in proportion to entries.
 - If a participant later abandons after another player forfeits, when should the ledger finalize the eligible recipient list? The final split must exclude all who abandoned.
 
 ## Paid armor questions

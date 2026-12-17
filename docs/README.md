@@ -29,11 +29,14 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 | [Arena controls](06-match-flow.md#playing-in-unity) · [Movement audit](art/movement-audit.md) · [Practice tests](art/qa-report.md#local-practice) | How to explore the 160 m arena, fight camps and rivals, and reproduce traversal checks |
 | [Art direction](art/style-guide.md) · [Manifest](art/asset-manifest.md) | Pantheon palettes, original sources, Unity paths and per-asset budgets |
 | [Art pipeline](art/pipeline.md) · [QA](art/qa-report.md) · [Progress](art/PROGRESS.md) | How to generate and verify models, animation, arena, particles and sprites |
+| [§22 · Release diagnosis](22-diagnosis.md) · [SDK pins](references/sdk-versions.md) | Baseline, known failures, Devnet operations and independent verification |
 | [Decision records](#decision-records) | Which rules are settled and which parameters still need testing |
 | [Working instructions](../AGENTS.md) | Planned workspaces, contribution rules, and documentation updates |
 | [Project overview](../README.md) | Match summary, team, and implementation status |
 
 ## Decision records
+
+The December 17 online release decisions cover [game rules](decisions/2026-12-17-online-rules.md), [admission and treasury](decisions/2026-12-17-online-modes.md), [restart behavior](decisions/2026-12-17-online-recovery.md) and [rollup holds](decisions/2026-12-17-online-ledger.md). They supersede the corresponding proposals.
 
 [Unity player journey](decisions/2026-12-16-unity-player-journey.md) defines the offline match, automatic local completion, saved progress, live adapter and separate demonstrations.
 

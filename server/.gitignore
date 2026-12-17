@@ -16,3 +16,6 @@ tunnel.env
 
 # Server logs
 logs/
+
+# Devnet signing and phone credentials must never enter Git.
+/secrets/

@@ -1,0 +1,31 @@
+# Online release diagnosis
+
+The release branch starts at `42474a78` on 2026-12-17. All token amounts refer to Solana Devnet test tokens. No production wallet or mainnet transactions are authorized.
+
+## Baseline
+
+The server passed 168 tests with two NU1903 advisories for System.Text.Json 11.0.0. Unity 6000.7.0f1 built the macOS player. The [Menu loopback](../art/evidence/online/baseline/baseline-menu.txt) moved a champion, rejoined a session and closed 16 accounts after an operator finished the match. These checks do not count toward the online acceptance suite.
+
+| Observation | Cause and repair |
+| --- | --- |
+| [Two simulated clients](../art/evidence/online/baseline/two-client.txt) joined one room and moved. Resume still succeeded after 62 seconds. | The socket handler only verifies roster membership. Track the active connection per seat and enforce the remaining grace time on the server. |
+| Restarting the API with the same SQLite database returned `NOT_FOUND`. | The director keeps active rooms in memory. Persist match state, ordered inputs and financial state together. |
+| Finishing with several survivors requires the operator. | Apply the combat tiebreak and finish through the regular settlement path. |
+| Altar credit can occur on entry and every five seconds. | Replace the world scan timestamp with 15 seconds of accumulated control. |
+| One server setting selects a wallet implementation. Bots use a simulated faucet and copy the first stake. | Bind the mode at admission. Separate queues, wallets and payment eligibility. Reserve funded bot seats before accepting human payments. |
+| Ticket signatures are remembered only in memory. The payout worker forgets uncertain signatures on retry. | Store durable intents, collect receipts and retain attempted signatures across restart. Check prior results before broadcasting. |
+| Active app only calls Phantom on phones. | Configure the SDK for Android and iOS and use a separate browser adapter. Prove actual receipts before claiming support. |
+| [Static scan](../art/evidence/online/baseline/scan.txt) found no matching private key JSON in Unity or the inspected history. | No wallet file to move. The scan checks recognizable plaintext formats. Recheck each player build. Keep runtime keys under ignored `server/secrets/`. |
+
+## Environment
+
+The [toolchain inventory](references/sdk-versions.md) covers installed versions and integration sources. Android, iOS, WebGL and macOS modules are present on this Apple Silicon Mac with Xcode 27.3. The USB tree includes a Huawei MNA-LX9, but ADB lists no authorized device. No iPhone was listed. The initial Android build uses a disposable copy of the baseline. No Phantom account has been inspected or used.
+
+## Devnet operations
+
+Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.
+
+| Expected ID | Purpose | Status |
+| --- | --- | --- |
+| `fund-treasury-sol-001` | Request 2 Devnet SOL from the official Solana faucet for treasury fees. Address `C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9`. | CLI returned no signature. Rechecked at zero lamports. |
+| `fund-treasury-usdc-001` | Request 20 test USDC from Circle for the same treasury after checking existing funds. | [Finalized in slot 534183695](https://explorer.solana.com/tx/2skx12hEvyT1waNr3HWYHHfqni4vCdSSwEdtUpgqqTZMM7mR2HAJfcCYgX3tmvH8xFdyP51HnDzzNKVSeqjNYnkK?cluster=devnet). Verified 20,000,000 units. |
