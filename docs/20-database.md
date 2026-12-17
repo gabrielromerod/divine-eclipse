@@ -18,6 +18,9 @@ erDiagram
 
 | Group | Table | What it holds |
 | --- | --- | --- |
+| Release | `schema_versions` | Applied migration numbers and timestamps |
+| Recovery | `room_snapshots` | One room's immutable mode, picks, slot prices, payment order, clock, saved step, grace periods, closure and recovery reason |
+| Recovery | `room_actions` | Accepted actions by room, step, logical second and insertion sequence. No authentication payloads |
 | Login | `challenges`, `sessions` | One-use sign-in texts and open sessions with expiry |
 | Players | `profile_info` | Nickname and country |
 | Players | `profiles`, `pantheons` | Wins per player and per pantheon (rankings) |
@@ -46,8 +49,8 @@ erDiagram
 
 `SeedDemo=true` in `server/.env` fills an empty database with twelve named players, thirty finished matches and pantheon wins. Their wallets start with `demo-`. To remove them, stop the server and delete `divine.db`.
 
-## What is still missing
+## Versioned migrations and recovery
 
-- Match state in progress lives in memory. A restart during a match loses it, but money already settled stays in `chain_transfers` and the ledger.
-- Cancelled matches are not written to `matches` yet.
-- Versioned migrations. Today a new table is added with `CREATE TABLE IF NOT EXISTS`, which is enough until a column must change.
+[`SchemaMigrations`](../server/src/Divine.Persistence/SchemaMigrations.cs) applies numbered migrations atomically at startup. Version 1 adopts the existing tables. Version 2 adds recovery state and a unique position per match ledger. A database newer than the server fails closed. Back up the database using SQLite's backup API before an upgrade. An active WAL can contain committed writes that are absent from the main file.
+
+[MatchStore](../server/src/Divine.Persistence/MatchStore.cs) commits the room snapshot, normalized actions and economic writes together. Replay uses the recorded sequence, verifies each event and all balances, and never collects a second ticket. Cancelled rooms enter history without adding a competitive win or match to stats. [§10](10-reconnection-and-failures.md) defines the ten-minute recovery limit. Pre-migration in-memory matches cannot be reconstructed.

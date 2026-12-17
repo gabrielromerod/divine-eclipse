@@ -9,8 +9,8 @@ The [server prototype](16-gameplay-script.md) implements a four-seat match with 
 ## Server follow-up
 
 - Verify the [approved online rules](decisions/2026-12-17-online-rules.md), including two-minute preparation, contract-funded caches, 16 picks and per-slot pricing. Eclipse start remains at minute 5. See [baseline failures](22-diagnosis.md).
-- Verify [the client journey](17-client-states-and-screens.md) on two computers and physical mobile devices. The loopback test covers reconnect to the same running process. Rebuilding an active fight after a server restart and enforcing the planned [disconnect window](10-reconnection-and-failures.md) still need server work.
-- Test the contract and split controls with human teammates. The prototype still needs an operator to complete Divine Alliance. Validate the operator console separately from its API.
+- Verify [the client journey](17-client-states-and-screens.md) on two computers and physical devices. [Local recovery checks](22-diagnosis.md#recovery-checks) cover process restart and disconnect expiry.
+- Test the contract and split controls with human teammates. Test willing partners reaching the same altar after agreeing on the split. Validate the operator console separately from its API.
 - Move tutorial completion and portrait choice into the shared profile when its API supports them. Until then the Live adapter stores these fields locally and the queue gate is client-side.
 
 ## Arena practice · December 16, 2026
@@ -78,11 +78,11 @@ Editor checks covered movement, pickup, delivery, pause, timeout, restart, and C
 
 These notes flag ambiguities in the source. They do not change the design.
 
-- **Standings.** [§6](06-match-flow.md) orders survivors after sudden death. How should simultaneous eliminations be ranked, including a final elimination that leaves no survivor?
+- [Standings](decisions/2026-12-17-online-rules.md) use total damage for simultaneous eliminations. Test exact ties with all four seats.
 - **Relic funding.** [§6](06-match-flow.md) and [§7](07-economy.md#the-final-eclipse-and-pot-closure) protect active contract reserves at minute 12. Does carried but unsecured loot count as available, and can later expirations increase the relic reward?
 - **Reserved USDC.** [§7](07-economy.md#divine-contracts) reserves the full reward at issue. [§8](08-architecture.md) couples credit with a budget reduction. How should the ledger represent both steps so the same amount is deducted only once?
-- **Settlement boundary.** [§8](08-architecture.md) schedules settlement at match end. [§10](10-reconnection-and-failures.md) preserves amounts already settled on cancellation. At what exact point does a credit become final if settlement is interrupted?
-- **Token custody on MagicBlock.** [Research](decisions/2026-12-17-magicblock-token-research.md) finds the Ephemeral SPL Token program and hosted API usable on Devnet with the same test USDC mint. Should the team reverse "Ephemeral SPL Token remains out of scope", and does the vault have to belong to our own program?
+- [Settlement finality](decisions/2026-12-17-online-ledger.md) requires confirmed settlement. Verify reconciliation on Devnet.
+- [Treasury custody](decisions/2026-12-17-online-modes.md) stays on Devnet with the server custody key. Ephemeral SPL Token custody remains outside this release.
 
 ---
 

@@ -1005,6 +1005,48 @@ using System.Linq;
 }
 #endregion
 
+#region src/Divine.Core/Match/Match.Recovery.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Collections.Generic;
+using System.Linq;
+    public sealed partial class Match
+    {
+        public MatchTime? Timeline => _clock as MatchTime;
+        public long Now => _clock.NowSeconds;
+        public bool Live => IsPlaying;
+
+        // A single clock edge can expire all remaining humans. Decide the winner after the batch.
+        public void ExpireTogether(IReadOnlyCollection<string> expired)
+        {
+            if (!IsPlaying) return;
+            foreach (var wallet in _roster.Players.Where(expired.Contains))
+            {
+                if (_standings.IsOut(wallet)) continue;
+                Economy.Forfeit(wallet);
+                _standings.MarkAbandoned(wallet);
+                Objectives.PlayerOut(wallet);
+                if (InCombat) _standings.MarkEliminated(wallet);
+            }
+            CheckForWinner();
+        }
+
+        public void RestoreClosed(MatchState state, Settlement result, IReadOnlyList<string> standings,
+            IReadOnlyDictionary<string, int> places, IEnumerable<string> abandoned)
+        {
+            Guard.Require(state == MatchState.Settled || state == MatchState.Cancelled, "BAD_CHECKPOINT");
+            foreach (var wallet in abandoned) _standings.MarkAbandoned(wallet);
+            foreach (var wallet in standings)
+                if (places.TryGetValue(wallet, out int rank) && rank > 0 && rank <= standings.Count)
+                    _standings.Tie(standings[rank - 1], wallet);
+            State = state;
+            _closer.Restore(result, standings);
+        }
+    }
+}
+#endregion
+
 #region src/Divine.Core/Match/Match.cs
 #nullable enable
 namespace Divine.Core
@@ -1091,6 +1133,7 @@ using System.Collections.Generic;
             Economy.StartMatch(Roster);
             State = MatchState.Preparation;
             _phases.StartMatch(_clock.NowSeconds);
+            Timeline?.Started();
         }
 
         /// <summary>Advance the phase and the objectives from the clock. Safe to repeat.</summary>
@@ -1168,6 +1211,8 @@ using System.Collections.Generic;
         /// <summary>The outcome of the last close, or null while the match is still open.</summary>
         public MatchOutcome? Last { get; private set; }
 
+        public void Restore(Settlement result, IReadOnlyList<string> order) => Last = new MatchOutcome(result, order);
+
         public MatchOutcome Settle()
         {
             List<string> standings = _standings.Build();
@@ -1224,6 +1269,30 @@ namespace Divine.Core
             _economy.Join(player, _roster.StakeOf(player), _roster.PiecesOf(player));
             _roster.MarkPaid(player);
             return status;
+        }
+    }
+}
+#endregion
+
+#region src/Divine.Core/Match/MatchResult.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Collections.Generic;
+using System.Linq;
+    public sealed class MatchResult
+    {
+        public IReadOnlyList<string> Standings { get; }
+        public IReadOnlyList<LedgerEvent> Events { get; }
+        public IReadOnlyList<string> Abandoned { get; }
+
+        public MatchResult(MatchEntry room)
+        {
+            var game = room.Match;
+            Guard.Require(game.Result != null, "NOT_ENDED");
+            Standings = game.FinalStandings;
+            Events = room.Ledger.Events;
+            Abandoned = game.Roster.Where(game.HasAbandoned).ToArray();
         }
     }
 }
@@ -1356,6 +1425,25 @@ using System.Linq;
 }
 #endregion
 
+#region src/Divine.Core/Match/MatchStart.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Linq;
+    public sealed class MatchStart
+    {
+        public MatchEntry Room { get; }
+        public string MatchId => Room.Id;
+        public long Pot => Room.Match.Roster.Sum(w => Usdc.Ticket + Room.Match.StakeOf(w));
+        public MatchStart(MatchEntry room)
+        {
+            Guard.Require(room.Match.Roster.Count > 0 && room.Match.Paid.Count == room.Match.Roster.Count, "NOT_FUNDED");
+            Room = room;
+        }
+    }
+}
+#endregion
+
 #region src/Divine.Core/Match/MatchState.cs
 #nullable enable
 namespace Divine.Core
@@ -1364,6 +1452,33 @@ namespace Divine.Core
     public enum MatchState
     {
         Open, Funding, Preparation, Combat, SuddenDeath, Ending, Settled, Cancelled
+    }
+}
+#endregion
+
+#region src/Divine.Core/Match/MatchTime.cs
+#nullable enable
+namespace Divine.Core
+{
+
+    /// <summary>Room-local seconds. Sample the live source or replay exact previously sampled instants.</summary>
+    public sealed class MatchTime : IClock
+    {
+        private long _offset;
+        public long NowSeconds { get; private set; }
+        public long FundingAt { get; }
+        public long StartedAt { get; private set; }
+
+        public MatchTime(long createdAt) { FundingAt = NowSeconds = createdAt; }
+        public void Started() => StartedAt = NowSeconds;
+        public void Replay(long logical) => NowSeconds = logical;
+        public void Resume(long logical, long actual)
+        {
+            NowSeconds = logical;
+            _offset = actual - logical;
+        }
+
+        public void Observe(long actual) => NowSeconds = System.Math.Max(NowSeconds, actual - _offset);
     }
 }
 #endregion
@@ -1440,6 +1555,60 @@ namespace Divine.Core
             _suddenDeathStart = now;
             return MatchState.SuddenDeath;
         }
+    }
+}
+#endregion
+
+#region src/Divine.Core/Match/SeatConnections.cs
+#nullable enable
+namespace Divine.Core
+{
+using System;
+using System.Collections.Generic;
+using System.Linq;
+    /// <summary>Each socket has a lease. An old socket cannot disconnect or control its replacement.</summary>
+    public sealed class SeatConnections
+    {
+        public const int Grace = 60;
+        private long _next;
+        private readonly Dictionary<string, long> _leases = new Dictionary<string, long>();
+        private readonly Dictionary<string, long> _deadlines = new Dictionary<string, long>();
+
+        public long Attach(string wallet, long now)
+        {
+            Guard.Require(!_deadlines.TryGetValue(wallet, out var end) || now < end, "RESUME_EXPIRED");
+            _deadlines.Remove(wallet);
+            return _leases[wallet] = ++_next;
+        }
+
+        public bool Owns(string wallet, long lease) => _leases.TryGetValue(wallet, out var latest) && latest == lease;
+
+        public bool Detach(string wallet, long lease, long now)
+        {
+            if (!Owns(wallet, lease)) return false;
+            _leases.Remove(wallet);
+            _deadlines[wallet] = now + Grace;
+            return true;
+        }
+
+        public void AwaitFirstConnection(IEnumerable<string> humans, long now)
+        {
+            foreach (var wallet in humans)
+                if (!_leases.ContainsKey(wallet) && !_deadlines.ContainsKey(wallet)) _deadlines.Add(wallet, now + Grace);
+        }
+
+        public Dictionary<string, long> Remaining(long now) =>
+            _deadlines.ToDictionary(p => p.Key, p => Math.Max(0, p.Value - now));
+
+        public void Restart(IEnumerable<string> humans, IReadOnlyDictionary<string, long> remaining, long now)
+        {
+            _leases.Clear();
+            _deadlines.Clear();
+            foreach (string wallet in humans)
+                _deadlines[wallet] = now + (remaining.TryGetValue(wallet, out var left) ? Math.Min(Grace, Math.Max(0, left)) : Grace);
+        }
+
+        public IReadOnlyList<string> Due(long now) => _deadlines.Where(p => p.Value <= now).Select(p => p.Key).ToList();
     }
 }
 #endregion
@@ -1571,6 +1740,41 @@ using System.Linq;
 }
 #endregion
 
+#region src/Divine.Core/Matchmaking/MatchDirector.Storage.cs
+#nullable enable
+namespace Divine.Core
+{
+using System;
+using System.Linq;
+    public sealed partial class MatchDirector
+    {
+        private IMatchStore? _store;
+
+        public void UseStore(IMatchStore store) => _store = store;
+
+        public void Restore(MatchEntry entry)
+        {
+            _matches.Add(entry.Id, entry);
+            if (!IsLive(entry)) _recorded.Add(entry.Id);
+            else foreach (string wallet in entry.Match.Roster) _openMatchOf[wallet] = entry.Id;
+            _store?.Attach(entry);
+        }
+
+        private T Execute<T>(Func<T> action)
+        {
+            if (_store == null) return action();
+            return _store.Execute(() =>
+            {
+                T output = action();
+                foreach (var entry in _matches.Values.Where(e => e.Match.State == MatchState.Cancelled))
+                    if (_recorded.Add(entry.Id)) _history?.Record(MatchRecorder.Build(entry, _clock.NowSeconds));
+                return output;
+            }, _matches.Values);
+        }
+    }
+}
+#endregion
+
 #region src/Divine.Core/Matchmaking/MatchDirector.cs
 #nullable enable
 namespace Divine.Core
@@ -1583,7 +1787,7 @@ using System.Linq;
     /// advances every match on the clock and records wins.
     /// MVP rule: a fixed room of four, filled by the first four players in the queue.
     /// </summary>
-    public sealed class MatchDirector
+    public sealed partial class MatchDirector
     {
         public const int RoomSize = 4;
 
@@ -1617,7 +1821,7 @@ using System.Linq;
         /// <summary>Everything that touches matches runs under this lock, so requests never interleave.</summary>
         public T Run<T>(Func<T> action)
         {
-            lock (_gate) return action();
+            lock (_gate) return Execute(action);
         }
 
         public IReadOnlyCollection<MatchEntry> Matches => _matches.Values.ToList();
@@ -1653,12 +1857,13 @@ using System.Linq;
             var bots = BotRoster.Names(id, RoomSize - room.Count);
             foreach (string bot in bots) room.Add(new KeyValuePair<string, long>(bot, room[0].Value));
             ILedgerPort ledger = _ledgerFor(id);
-            var match = new Match(id, RoomSize, _clock, _custody, ledger);
+            var match = new Match(id, RoomSize, _store == null ? _clock : new MatchTime(_clock.NowSeconds), _custody, ledger);
             foreach (var player in room) match.Join(player.Key, player.Value);
 
             var draws = ChampionDraw.For(room.Select(p => p.Key).ToList(), _counter * 7919);
             var entry = new MatchEntry(id, match, ledger, draws);
             _matches[id] = entry;
+            _store?.Attach(entry);
             foreach (var player in room) _openMatchOf[player.Key] = id;
             PayForBots(match, bots, room[0].Value);
             return entry;
@@ -1670,7 +1875,8 @@ using System.Linq;
             FillStaleRoom();
             foreach (MatchEntry entry in _matches.Values.ToList())
             {
-                entry.Match.Tick();
+                if (_store != null) _store.Advance(entry, _clock.NowSeconds);
+                else entry.Match.Tick();
                 if (entry.Match.CanFinish) Complete(entry);
             }
         }
@@ -1699,7 +1905,7 @@ using System.Linq;
         {
             Settlement result = entry.Match.Finish();
             if (_recorded.Add(entry.Id))
-                foreach (var winner in entry.Match.FinalStandings.Where(w => entry.Match.PlaceOf(w) == 1 && !BotRoster.IsBot(w)))
+                foreach (var winner in entry.Match.FinalStandings.Where(w => entry.Match.PlaceOf(w) == 1 && !entry.Bots.Contains(w)))
                     _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);
             _history?.Record(MatchRecorder.Build(entry, _clock.NowSeconds));
             return result;
@@ -1720,13 +1926,21 @@ using System.Collections.Generic;
     public sealed class MatchEntry
     {
         public string Id { get; }
+        public string Mode { get; }
+        public IReadOnlyList<string> Bots { get; }
+        public SeatConnections Connections { get; } = new SeatConnections();
+        public System.Action<string,string,string>? Journal { get; set; }
+        public void Record(string wallet, string action, string args) => Journal?.Invoke(wallet, action, args);
         public Match Match { get; }
         public ILedgerPort Ledger { get; }
         public ChampionPicks Picks { get; }
         public IReadOnlyDictionary<string, Draw> Draws => Picks.Current;
 
-        public MatchEntry(string id, Match match, ILedgerPort ledger, IReadOnlyDictionary<string, Draw> draws)
+        public MatchEntry(string id, Match match, ILedgerPort ledger, IReadOnlyDictionary<string, Draw> draws,
+            string mode = "simulated", IReadOnlyList<string>? bots = null)
         {
+            Mode = mode;
+            Bots = bots ?? System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(match.Roster, BotRoster.IsBot));
             Id = id;
             Match = match;
             Ledger = ledger;
@@ -2599,6 +2813,21 @@ namespace Divine.Core
 }
 #endregion
 
+#region src/Divine.Core/Ports/IGameEngine.cs
+#nullable enable
+namespace Divine.Core
+{
+
+    /// <summary>Only funded rooms can enter combat. Wallets and transports are outside the engine.</summary>
+    public interface IGameEngine
+    {
+        void Start(MatchStart match);
+        void AdvanceStep();
+        MatchResult? Result { get; }
+    }
+}
+#endregion
+
 #region src/Divine.Core/Ports/ILeaderboard.cs
 #nullable enable
 namespace Divine.Core
@@ -2651,6 +2880,22 @@ using System.Collections.Generic;
 
         /// <summary>The player's latest matches, newest first.</summary>
         IReadOnlyList<MatchRecord> Recent(string wallet, int take);
+    }
+}
+#endregion
+
+#region src/Divine.Core/Ports/IMatchStore.cs
+#nullable enable
+namespace Divine.Core
+{
+using System;
+using System.Collections.Generic;
+    /// <summary>Make a director operation atomic with the roster, clock and economic side effects.</summary>
+    public interface IMatchStore
+    {
+        T Execute<T>(Func<T> action, IEnumerable<MatchEntry> rooms);
+        void Attach(MatchEntry entry);
+        void Advance(MatchEntry entry, long actual);
     }
 }
 #endregion

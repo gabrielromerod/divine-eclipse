@@ -49,8 +49,12 @@ namespace Divine.Api.Realtime
         private static GroundPoint Point(JsonElement message, string x, string z) =>
             new GroundPoint(Float(message, x), Float(message, z));
 
-        private static float Float(JsonElement message, string name) =>
-            message.TryGetProperty(name, out JsonElement value) ? value.GetSingle() : 0f;
+        private static float Float(JsonElement message, string name)
+        {
+            float f = message.TryGetProperty(name, out JsonElement value) ? value.GetSingle() : 0;
+            if (!float.IsFinite(f) || Math.Abs(f) > 1000) throw new ArgumentException("coordinate");
+            return f;
+        }
 
         private static object Leave(Match match, string wallet, MatchCombat? fight)
         {

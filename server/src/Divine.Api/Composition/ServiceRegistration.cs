@@ -1,4 +1,5 @@
 using Divine.Api.Infrastructure;
+using Divine.Api.Recovery;
 using Divine.Combat;
 using Divine.Core;
 using Divine.Fakes;
@@ -46,18 +47,24 @@ namespace Divine.Api.Composition
             services.AddSingleton<IMatchHistory, SqliteMatchHistory>();
             services.AddSingleton<ISessionStore, SqliteSessionStore>();
             services.AddSingleton<AuthService>();
+            services.AddSingleton<MatchStore>();
+            services.AddSingleton<RoomRuntime>();
+            services.AddSingleton<RoomRestore>();
             services.AddSingleton(sp =>
             {
                 var db = sp.GetRequiredService<SqliteDatabase>();
-                return new MatchDirector(
+                var director = new MatchDirector(
                     sp.GetRequiredService<IClock>(),
                     sp.GetRequiredService<ICustodyPort>(),
                     matchId => new SqliteLedger(db, matchId),
                     sp.GetRequiredService<IProfileStore>(),
                     sp.GetRequiredService<IFaucet>(),
                     sp.GetRequiredService<IConfiguration>().GetValue<long>("BotFillSeconds"),
-                    Convert.ToInt32(db.Scalar("SELECT COALESCE(MAX(CAST(SUBSTR(match_id, 2) AS INTEGER)), 0) FROM ledger_events")),
+                    sp.GetRequiredService<MatchStore>().NextAfter,
                     sp.GetRequiredService<IMatchHistory>());
+                director.UseStore(sp.GetRequiredService<RoomRuntime>());
+                sp.GetRequiredService<RoomRestore>().Load(director);
+                return director;
             });
 
             services.AddSingleton(_ => new CombatHub(ArenaData.Load()));

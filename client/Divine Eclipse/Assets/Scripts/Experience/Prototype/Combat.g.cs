@@ -403,7 +403,7 @@ using DivineEclipse.Arena;
         private readonly Dictionary<int, (int by, double at)> _lastDamager = new Dictionary<int, (int, double)>();
         private readonly double[] _dealt;
         private readonly WorldRules _world;
-        private long _steps;
+        private long _steps, _restored;
 
         public PracticeSession Game { get; }
         public IReadOnlyList<string> Wallets => _wallets;
@@ -429,6 +429,9 @@ using DivineEclipse.Arena;
 
         public long Steps => _steps;
 
+        // Exclude replay CPU time from the amount of live simulation owed.
+        public void ResumeClock() => _restored = _steps - (long)(_wall.Elapsed.TotalSeconds * StepsPerSecond);
+
         public WorldRules World => _world;
 
         public long[] ArmorLeft(string wallet) => _shield.Remaining(wallet);
@@ -437,7 +440,7 @@ using DivineEclipse.Arena;
         public void Update()
         {
             if (!Running()) return;
-            long owed = (long)(_wall.Elapsed.TotalSeconds * StepsPerSecond) - _steps;
+            long owed = _restored + (long)(_wall.Elapsed.TotalSeconds * StepsPerSecond) - _steps;
             for (long i = 0; i < Math.Min(owed, MaxStepsPerUpdate); i++) AdvanceStep();
         }
 

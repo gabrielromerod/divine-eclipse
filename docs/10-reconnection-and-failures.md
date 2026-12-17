@@ -4,7 +4,7 @@ This section defines player recovery, abandonment, and how to return USDC after 
 
 Source: design doc §10 · [Spanish original](source/Divine_Eclipse.es.md)
 
-**Implementation boundary.** This is the recovery and settlement specification. The [prototype](16-gameplay-script.md#what-is-not-built-or-not-checked) supports explicit leave and simulated accounting. The [Unity loopback test](../art/evidence/ui/live-api.txt) covers a dropped connection and rejoin to a running host. [Local mock recovery](17-client-states-and-screens.md#match-recovery) can replay a saved fight. Server restart recovery and automatic abandonment on timeout remain open. On-chain refunds and settlement remain planned.
+The server enforces the grace period and restores local match state using [SQLite](20-database.md). [Restart evidence](22-diagnosis.md#recovery-checks) covers local simulated play. Devnet cancellation and physical device verification remain separate checks.
 
 ## Disconnections
 

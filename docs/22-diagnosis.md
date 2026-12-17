@@ -27,6 +27,12 @@ The [toolchain inventory](references/sdk-versions.md) covers installed versions 
 
 [Android baseline](../art/evidence/online/baseline/android.txt) covers the APK built from the starting revision. [Editor captures](art/online-visuals.md) show the revised training map and draft. The wallet animation fixture injects phase names for visual checks. It cannot prove a signature.
 
+## Recovery checks
+
+[Two network clients](../art/evidence/online/process-restart.json) moved in a four-seat simulated room. The [probe](../server/tools/restart_probe.mjs) disconnected one client, terminated its private API with SIGKILL and opened the same SQLite file in a new process. It compared the entire prior event prefix, ticket count, position and wallet balance after both clients returned. The [clock and corruption tests](../server/tests/Divine.Tests/RoomRestoreTests.cs) verify an expired socket lease, 41 seconds left after a 19-second absence, a fresh 60 seconds for connected players, restoration at exactly 600 seconds and cancellation after 601 seconds or an event mismatch. No cancellation counts as a completed acceptance match.
+
+The [combat restart](../art/evidence/online/combat-restart.json) reached Combat at normal speed. Both players returned after a forced process kill. Ten prior events matched, including four tickets. The first resumed frame had the same position for the observed seat. No payout was triggered by the restart. This is a recovery probe, separate from the completed-match suite.
+
 ## Devnet operations
 
 Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.

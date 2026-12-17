@@ -101,6 +101,8 @@ Walking over loot picks it up and entering a sanctuary secures it. Use **Contrac
 
 ## 6. Results
 
+A replacement `Resume` acquires a new socket lease. Wait for `Welcome` before showing a successful return. Reuse the prior event sequence. `RESUME_EXPIRED` means the 60-second window elapsed or the player already abandoned. Server downtime freezes deadlines. Use `match.now` with `phaseEndsAt` for a restored room. [Recovery](10-reconnection-and-failures.md) explains cancellation after more than ten minutes.
+
 `GET /matches/{id}/result` returns places, payouts and armor returned once the match ends, plus `rows`: one line per place with `place`, `wallet`, `champion`, `pantheon` and `payout`. With `Wallet=solana` the winnings of a real wallet are queued and then sent from the server's custody key; `GET /operator/transfers` (operator key) lists each transfer with its status `pending`, `sending` or `paid`, its signature and the last error. `GET /me` then shows it in `history`.
 
 While the server awaits a result, `NOT_ENDED` means keep waiting. The player checks `GET /matches/{id}/settlement` after the result and re-reads the wallet. See the [simulated loopback test](../art/evidence/ui/live-api.txt).

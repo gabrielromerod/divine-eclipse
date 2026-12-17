@@ -1,0 +1,57 @@
+using Divine.Combat;
+using Divine.Core;
+using Divine.Persistence;
+
+namespace Divine.Api.Recovery
+{
+    public sealed class RoomRuntime(MatchStore store, CombatHub hub, IClock clock, IConfiguration config) : IMatchStore
+    {
+        private readonly HashSet<string> _closed = new();
+        private readonly HashSet<string> _armed = new();
+
+        public T Execute<T>(Func<T> action, IEnumerable<MatchEntry> rooms)
+        {
+            return store.Atomic(() =>
+            {
+                var result = action();
+                foreach (var room in rooms)
+                {
+                    if (_closed.Contains(room.Id)) continue;
+                    var m = room.Match;
+                    if (m.Live && _armed.Add(room.Id) && !(clock is Divine.Fakes.ManualClock && config.GetValue<bool>("OperatorFixtures")))
+                        room.Connections.AwaitFirstConnection(m.Alive.Except(room.Bots), m.Now);
+                    store.Save(RoomSnapshot.From(room, hub.Of(room.Id)?.Steps ?? 0), clock.NowSeconds);
+                    if (m.Result != null) _closed.Add(room.Id);
+                }
+                return result;
+            });
+        }
+
+        public void Attach(MatchEntry e)
+        {
+            if (e.Match.Result != null) { _closed.Add(e.Id); return; }
+            e.Journal = (wallet, kind, args) =>
+                store.Append(e.Id, hub.Of(e.Id)?.Steps ?? 0, e.Match.Now, wallet, kind, args);
+        }
+
+        public void Advance(MatchEntry e, long actual)
+        {
+            var m = e.Match;
+            if (m.Result != null) return;
+            long previous = m.Now;
+            m.Timeline!.Observe(actual);
+            if (m.Live)
+            {
+                var expired = e.Connections.Due(m.Now).Intersect(m.Alive).ToArray();
+                if (expired.Length > 0)
+                {
+                    e.Record("", "Expired", System.Text.Json.JsonSerializer.Serialize(expired));
+                    m.ExpireTogether(expired);
+                    foreach (var w in expired) hub.Of(e.Id)?.Remove(w);
+                }
+            }
+            if (m.Live && m.Now != previous) e.Record("", "Tick", "");
+            m.Tick();
+        }
+    }
+}

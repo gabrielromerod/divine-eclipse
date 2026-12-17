@@ -11,7 +11,7 @@ namespace Divine.Api.Realtime
     /// After that, client messages are applied through the match rules and the server pushes every
     /// change twice a second until the match ends.
     /// </summary>
-    public sealed class MatchSession
+    public sealed partial class MatchSession
     {
         private readonly WebSocket _socket;
         private readonly MatchDirector _director;
@@ -32,19 +32,6 @@ namespace Divine.Api.Realtime
             _matchId = matchId;
         }
 
-        public async Task Run(CancellationToken stop)
-        {
-            Task pump = Pump(stop);
-            var buffer = new byte[16 * 1024];
-            while (_socket.State == WebSocketState.Open && !stop.IsCancellationRequested)
-            {
-                WebSocketReceiveResult read = await _socket.ReceiveAsync(buffer, stop);
-                if (read.MessageType == WebSocketMessageType.Close) break;
-                await Receive(Encoding.UTF8.GetString(buffer, 0, read.Count));
-            }
-            await Task.WhenAny(pump, Task.Delay(1));
-        }
-
         private async Task Receive(string text)
         {
             string type = "";
@@ -59,12 +46,14 @@ namespace Divine.Api.Realtime
             catch (Exception error)
             {
                 string code = error is InvalidOperationException ? error.Message.Split(':')[0] : "BAD_REQUEST";
-                await Send(new { type = "Error", code, replyTo = type, message = error.Message });
+                if (code.Length > 48 || !code.All(c => char.IsAsciiLetterUpper(c) || c == '_')) code = "BAD_REQUEST";
+                await Send(new { type = "Error", code, replyTo = type, message = code });
             }
         }
 
         private async Task Resume(JsonElement message)
         {
+            if (_wallet != null) throw new InvalidOperationException("ALREADY_CONNECTED");
             string? wallet = _auth.Resolve(message.GetProperty("token").GetString() ?? "");
             if (wallet == null) throw new InvalidOperationException("UNAUTHORIZED");
             int lastSeq = message.TryGetProperty("lastSeq", out JsonElement s) ? s.GetInt32() : 0;
@@ -73,7 +62,10 @@ namespace Divine.Api.Realtime
             {
                 MatchEntry entry = _director.Get(_matchId);
                 if (!entry.Match.Roster.Contains(wallet)) throw new InvalidOperationException("FORBIDDEN");
-                var feed = new ServerFeed(wallet, lastSeq);
+                if (entry.Bots.Contains(wallet)) throw new InvalidOperationException("FORBIDDEN");
+                if (entry.Match.HasAbandoned(wallet)) throw new InvalidOperationException("RESUME_EXPIRED");
+                _lease = entry.Connections.Attach(wallet, entry.Match.Now);
+                var feed = new ServerFeed(wallet, Math.Clamp(lastSeq, 0, entry.Ledger.Events.Count));
                 var all = new List<object> { feed.Welcome(entry) };
                 all.AddRange(feed.Poll(entry));
                 _wallet = wallet;
@@ -86,7 +78,12 @@ namespace Divine.Api.Realtime
         private async Task Apply(string type, JsonElement message)
         {
             if (_wallet == null) throw new InvalidOperationException("UNAUTHORIZED");
-            object? reply = _director.Run(() => ClientMessages.Handle(type, message, _director.Get(_matchId), _wallet, _hub));
+            object? reply = _director.Run(() =>
+            {
+                var e = _director.Get(_matchId);
+                if (!e.Connections.Owns(_wallet, _lease)) throw new InvalidOperationException("SESSION_REPLACED");
+                return RoomCommand.Apply(type, message, e, _wallet, _hub);
+            });
             if (reply != null) await Send(reply);
         }
 
@@ -101,6 +98,11 @@ namespace Divine.Api.Realtime
                     if (_feed == null) continue;
                     try
                     {
+                        if (!_director.Run(() => _director.Get(_matchId).Connections.Owns(_wallet!, _lease)))
+                        {
+                            _socket.Abort();
+                            return;
+                        }
                         object? frame = _director.Run(Frame);
                         if (frame != null) await Send(frame);
                         if (++round % 5 != 0) continue;
@@ -130,8 +132,8 @@ namespace Divine.Api.Realtime
         private async Task Send(object message)
         {
             byte[] bytes = JsonSerializer.SerializeToUtf8Bytes(message);
-            await _sendLock.WaitAsync();
-            try { if (_socket.State == WebSocketState.Open) await _socket.SendAsync(bytes, WebSocketMessageType.Text, true, CancellationToken.None); }
+            await _sendLock.WaitAsync(_lifetime);
+            try { if (_socket.State == WebSocketState.Open) await _socket.SendAsync(bytes, WebSocketMessageType.Text, true, _lifetime); }
             finally { _sendLock.Release(); }
         }
     }

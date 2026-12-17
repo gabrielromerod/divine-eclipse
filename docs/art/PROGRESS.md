@@ -16,6 +16,12 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Plan fund-treasury-sol-002. Check genesis, balance and all recent treasury receipts, then request 1 test SOL using the official CLI only if the first request never landed. Record result in docs/22-diagnosis.md.
 - Second CLI request fund-treasury-sol-002 returned no signature. Only one Circle receipt, zero SOL. No more funding attempts while blocked. Added rule tests for 450-step altar timing, alliance, Lost Relic and ties.
 - 173 server tests passed, including world control and standings. Baseline ARM64 APK built. Scan uncompressed APK entries for recognizable private keys in art/evidence/online/baseline/android.txt. Verify the current USB connection before device testing.
+- Added room-local time, per-seat connection leases, IGameEngine and transactional schema versions. Recovery integration and real process termination tests pending in server/tests/Divine.Tests/.
+- Integrated SQLite room snapshots and normalized action replay, virtual timestamps and WebSocket lease cleanup. Verify server/src/Divine.Api/Recovery/ with a fresh database, process restarts and corruption tests.
+- Replay-guard integration passed 173 tests. Launch two loopback clients and terminate only their disposable server, with one client disconnected before the crash. Evidence target art/evidence/online/process-restart.json.
+- A real SIGKILL in preparation with one player already offline restored two WebSocket clients and six identical ledger events in art/evidence/online/process-restart.json. Start the real-time combat variant, with a private database and no remote services.
+- Four focused expiry and recovery tests passed, including a disconnected player across a 600-second outage and cancellation at 601 seconds. Unity recompile e25b093243b44388bf7a07e7d777b35a passed with zero errors. docs/20-database.md records versions 1 and 2.
+- 177 tests passed. Preparation and combat SIGKILL probes restored both test clients with one initially offline. See art/evidence/online/{process-restart,combat-restart}.json. Start an isolated simulated API at 127.0.0.1:5199 with random untracked operator credentials and schema v2.
 
 ## Unity player journey · 2026-12-16
 

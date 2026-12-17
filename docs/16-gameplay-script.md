@@ -29,8 +29,8 @@ The minimap and the arena use the same legend. All amounts below are simulated t
 | Gold (diamond) | Armor cache | Four near the center. The first player to arrive gets 0.50 USDC of armor, even with no stake. It equips armor directly |
 | Green | Sanctuary | Secures carried loot. Also a shop |
 | Pink | Village | A shop, in each region |
-| Purple | Altar | While an Altar of Faith contract is open, standing on it earns 0.05 USDC every 5 s, up to 8 times |
-| Orange | Lost relic point | Reaching it completes the Lost Relic contract |
+| Purple | Altar | While an Altar of Faith contract is open, holding it alone earns 0.05 test USDC every 15 s of control, up to 8 times |
+| Orange | Lost relic point | Carry it to a sanctuary to complete the Lost Relic contract |
 | Red (big ring) | Central relic | Appears at minute 12. Hold it alone for 20 s to win the relic fund |
 | Red (dot) | Rival champion in sight | Can be attacked. Its armor breaks into your earnings |
 | Cyan (dot) | Allied champion | Pantheon teammate, harmless during preparation |
@@ -48,8 +48,8 @@ From `landing-gods/`, run `npm ci` with the committed lockfile. The [package scr
 ## What is not built or not checked
 
 - The walkthrough uses simulated funds. Phone authorization and Devnet transfers need a device test. Program custody and MagicBlock settlement remain planned.
-- [Guided previews](17-client-states-and-screens.md#guided-demos) cover future rules. The current server still needs operator completion for Divine Alliance and some multi-survivor finishes.
-- A new client process can restore a local mock match. A dropped socket can rejoin the running service. The server cannot reconstruct active combat from SQLite after its own restart.
+- [Guided previews](17-client-states-and-screens.md#guided-demos) cover future rules. Divine Alliance completes when everyone in the agreed split meets at one altar. The server ranks survivors and pools tied prizes automatically.
+- A new client process can restore a local mock match. A dropped socket can rejoin the running service. [Server replay](22-diagnosis.md#recovery-checks) restores rooms and checks all stored economic events.
 - The armor ring shows piece count. The champion mesh does not change with purchased armor.
 - The three layout sets are Unity render targets. Physical mobile performance, two-computer multiplayer and a broad human playtest are still open.
 

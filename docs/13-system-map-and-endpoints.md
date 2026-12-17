@@ -220,7 +220,7 @@ The ports in [§12](12-interface-contracts.md) cover sections 4 to 6 above. The 
 
 ## 10. Implementation status
 
-The [.NET 10 server](../server/src/Divine.Api/Program.cs) uses simulated signatures, wallet custody and ledger balances. The [combat simulation](../server/src/Divine.Combat/Match/MatchCombat.cs) is authoritative. The [test project](../server/tests/Divine.Tests) covers API and game rules. Devnet acceptance, restart recovery and cross-computer validation remain open.
+The [.NET 10 server](../server/src/Divine.Api/Program.cs) uses simulated signatures, wallet custody and ledger balances. The [combat simulation](../server/src/Divine.Combat/Match/MatchCombat.cs) is authoritative. The [test project](../server/tests/Divine.Tests) covers API and game rules. Two local clients passed [restart recovery](22-diagnosis.md#recovery-checks). Devnet acceptance and cross-device validation remain open.
 
 **HTTP (section 4).** The [client guide](15-api-guide-for-unity.md) covers login, profile, queue, champion picks, payments, shop and results. Additional routes include `POST /matches/{id}/armor/buy`, `GET /matches/{id}/contracts`, `POST .../contracts/{cid}/accept`, `POST .../contracts/{cid}/coop/propose` and `/coop/respond`, `GET /matches/{id}/loot`, `/relic` and `/checkpoints`. `GET /me` includes the match history. Payment uses a reference from `payment-intent` that `payment-confirm` must sign (`PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH`). Login challenges are limited to 10 per wallet per minute (`RATE_LIMITED`) and expire (`CHALLENGE_EXPIRED`).
 

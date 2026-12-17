@@ -8,6 +8,8 @@ namespace Divine.Api.Http
         public static object Describe(MatchEntry entry) => new
         {
             id = entry.Id,
+            mode = entry.Mode,
+            now = entry.Match.Now,
             state = entry.Match.State.ToString(),
             phaseEndsAt = entry.Match.PhaseEndsAt,
             players = entry.Match.Roster.Select(wallet => new
@@ -32,7 +34,7 @@ namespace Divine.Api.Http
                 payouts = result.Payouts,
                 rows = entry.Match.FinalStandings.Select((wallet, i) => new
                 {
-                    place = i + 1, wallet,
+                    place = entry.Match.PlaceOf(wallet), wallet,
                     champion = entry.Draws.TryGetValue(wallet, out var d) ? d.Champion : "",
                     pantheon = entry.Draws.TryGetValue(wallet, out var q) ? q.Pantheon : "",
                     payout = result.Payouts.TryGetValue(wallet, out long p) ? p : 0L,
@@ -57,7 +59,7 @@ namespace Divine.Api.Http
             {
                 id = e.Id,
                 state = e.Match.State.ToString(),
-                place = e.Match.FinalStandings.ToList().IndexOf(wallet) + 1,
+                place = e.Match.FinalStandings.Contains(wallet) ? e.Match.PlaceOf(wallet) : 0,
                 payout = e.Match.Result!.Payouts.GetValueOrDefault(wallet),
             });
 

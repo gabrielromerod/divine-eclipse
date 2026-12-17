@@ -1,0 +1,38 @@
+using System.Text.Json;
+using Divine.Core;
+
+namespace Divine.Persistence
+{
+    /// <summary>All writes share the SQL transaction used by custody, the ledger and history.</summary>
+    public sealed class MatchStore(SqliteDatabase db)
+    {
+        public int NextAfter => Convert.ToInt32(db.Scalar(@"SELECT COALESCE(MAX(CAST(SUBSTR(id,2) AS INTEGER)),0)
+            FROM (SELECT id FROM room_snapshots UNION SELECT id FROM matches UNION SELECT match_id AS id FROM ledger_events)"));
+
+        public IEnumerable<(RoomSnapshot Snapshot, long Saved)> All()
+        {
+            foreach (var row in db.Query("SELECT snapshot,saved_at FROM room_snapshots ORDER BY rowid"))
+                yield return (JsonSerializer.Deserialize<RoomSnapshot>((string)row[0]!)!, (long)row[1]!);
+        }
+
+        public void Save(RoomSnapshot state, long actual, string? recovery = null)
+        {
+            db.Execute(@"INSERT INTO room_snapshots(id,state,mode,snapshot,saved_at,recovery) VALUES($i,$s,$m,$j,$t,$r)
+                ON CONFLICT(id) DO UPDATE SET state=excluded.state, snapshot=excluded.snapshot, saved_at=excluded.saved_at,
+                recovery=COALESCE(excluded.recovery,room_snapshots.recovery) WHERE room_snapshots.mode=excluded.mode
+                AND (room_snapshots.snapshot!=excluded.snapshot OR room_snapshots.saved_at!=excluded.saved_at OR $r IS NOT NULL)",
+                ("$i", state.Id), ("$m", state.Mode), ("$s", state.State.ToString()), ("$j", JsonSerializer.Serialize(state)),
+                ("$t", actual), ("$r", recovery));
+        }
+
+        public void Append(string id, long step, long time, string wallet, string kind, string payload) =>
+            db.Execute(@"INSERT INTO room_actions(match_id,step,time,actor,kind,payload) VALUES($id,$n,$t,$w,$k,$p)",
+                ("$id", id), ("$n", step), ("$t", time), ("$w", wallet), ("$k", kind), ("$p", payload));
+
+        public IEnumerable<(long Step, long Time, string Wallet, string Kind, string Args)> Actions(string id) =>
+            db.Query("SELECT step,time,actor,kind,payload FROM room_actions WHERE match_id=$id ORDER BY seq", ("$id", id))
+                .Select(r => ((long)r[0]!, (long)r[1]!, (string)r[2]!, (string)r[3]!, (string)r[4]!));
+
+        public T Atomic<T>(Func<T> operation) => db.InTransaction(operation);
+    }
+}

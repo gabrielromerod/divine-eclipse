@@ -9,7 +9,7 @@ namespace Divine.Core
     /// advances every match on the clock and records wins.
     /// MVP rule: a fixed room of four, filled by the first four players in the queue.
     /// </summary>
-    public sealed class MatchDirector
+    public sealed partial class MatchDirector
     {
         public const int RoomSize = 4;
 
@@ -43,7 +43,7 @@ namespace Divine.Core
         /// <summary>Everything that touches matches runs under this lock, so requests never interleave.</summary>
         public T Run<T>(Func<T> action)
         {
-            lock (_gate) return action();
+            lock (_gate) return Execute(action);
         }
 
         public IReadOnlyCollection<MatchEntry> Matches => _matches.Values.ToList();
@@ -79,12 +79,13 @@ namespace Divine.Core
             var bots = BotRoster.Names(id, RoomSize - room.Count);
             foreach (string bot in bots) room.Add(new KeyValuePair<string, long>(bot, room[0].Value));
             ILedgerPort ledger = _ledgerFor(id);
-            var match = new Match(id, RoomSize, _clock, _custody, ledger);
+            var match = new Match(id, RoomSize, _store == null ? _clock : new MatchTime(_clock.NowSeconds), _custody, ledger);
             foreach (var player in room) match.Join(player.Key, player.Value);
 
             var draws = ChampionDraw.For(room.Select(p => p.Key).ToList(), _counter * 7919);
             var entry = new MatchEntry(id, match, ledger, draws);
             _matches[id] = entry;
+            _store?.Attach(entry);
             foreach (var player in room) _openMatchOf[player.Key] = id;
             PayForBots(match, bots, room[0].Value);
             return entry;
@@ -96,7 +97,8 @@ namespace Divine.Core
             FillStaleRoom();
             foreach (MatchEntry entry in _matches.Values.ToList())
             {
-                entry.Match.Tick();
+                if (_store != null) _store.Advance(entry, _clock.NowSeconds);
+                else entry.Match.Tick();
                 if (entry.Match.CanFinish) Complete(entry);
             }
         }
@@ -125,7 +127,7 @@ namespace Divine.Core
         {
             Settlement result = entry.Match.Finish();
             if (_recorded.Add(entry.Id))
-                foreach (var winner in entry.Match.FinalStandings.Where(w => entry.Match.PlaceOf(w) == 1 && !BotRoster.IsBot(w)))
+                foreach (var winner in entry.Match.FinalStandings.Where(w => entry.Match.PlaceOf(w) == 1 && !entry.Bots.Contains(w)))
                     _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);
             _history?.Record(MatchRecorder.Build(entry, _clock.NowSeconds));
             return result;
