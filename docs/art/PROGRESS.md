@@ -45,6 +45,9 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Pilot 1 settled all 52 entries with zero residue but clients tried accepting offers after elimination. Gate contract inputs on the current player view, then assert no rejections on a second two-client pilot in server/tools/online/. Android SDK tools installed, ADB 37.0.1 still sees no authorized device.
 - Pin the Devnet program and bridge under programs/ and server/tools/chain/. Verify account layouts, PDA authorization, event sequence and terminal payout in host and SBF tests before attempting deployment. No on-chain writes during compilation.
 - Pilot 2 passed with two clients and two bots. See art/evidence/online/two-client-pilot.json for the reconnect, account totals and 61 unique events. The acceptance harness now waits for the final WebSocket sequence on every seat.
+- Added Devnet-only Anchor receipt, mode-bound journal, checkpoint and atomic payout source in programs/divine-ledger. Pin the US validator by identity. Native compilation and SBF verification pending, no deployment.
+- Rust tests 6/6 and SBF compilation passed. Offline VM confirms atomic rollback on the last invalid destination and unchanged balances for simulated mode. Add independent digest comparison. RPC showed 1,051,189,675 lamports of minimum program-data rent and zero treasury SOL, 20 test USDC. Still no ADB peer.
+- Local SBF validation passed with the 410,576-byte build. SHA-256, six host tests, both rolling roots and simulated-mode balance invariance are in art/evidence/online/ledger-program.txt. Live network deployment pending SOL.
 
 ## Unity player journey · 2026-12-16
 

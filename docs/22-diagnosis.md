@@ -59,6 +59,12 @@ The [accelerated four-role fixture](../server/tests/Divine.Tests/BotTests.cs) us
 
 Two independent HTTP and WebSocket players and two server bots [finished a local match](../art/evidence/online/two-client-pilot.json) without an operator. One player disconnected and resumed. The match recorded 61 unique events, zero rejected orders and zero residual balance in each account. The HTTP receipt was final before one socket received the last two events. The [network suite](../server/tools/online/simulated.mjs) now waits for every socket’s final sequence before closing. This accelerated [test host](../server/tools/MatchLab/Program.cs) never signs or transfers tokens. The pilot is separate from the acceptance matrix.
 
+## Program verification
+
+[Six host tests and LiteSVM](../art/evidence/online/ledger-program.txt) passed against the [Anchor program](../programs/README.md). The in-memory test executes the SBF binary and SPL token transfers. Duplicate payment and settlement attempts fail. A wrong fourth destination rolls back the other transfers. Simulated attestation leaves all test token balances unchanged. Rust and JavaScript agree on both mode-specific journal hashes. The test supplies signer flags, a stand-in for the Magic executable check and a returned-journal fixture. It does not execute a real MagicBlock commit.
+
+At the last predeployment check the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. Recalculate rent before deployment. No deployment, funded seats or live ER receipts yet.
+
 ## Devnet operations
 
 Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.

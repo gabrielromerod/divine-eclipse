@@ -1,0 +1,6 @@
+target/
+.anchor/
+test-ledger/
+*.key.json
+*-keypair.json
+*.so

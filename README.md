@@ -120,8 +120,8 @@ Open [Menu](docs/17-client-states-and-screens.md#first-match) to play a four-sea
 | [Treasury and armor](docs/07-economy.md#server-prototype) | Simulated wallet, ticket collection, armor purchases, loot, contract credits and settlement. The optional [Devnet wallet path](docs/17-wallet-and-solana-sdk.md) still needs device testing. Every movement is mapped in the [money flow](docs/18-money-flow.md). Match history, player totals and the champion, armor and plate catalogs are stored in SQLite ([schema](docs/20-database.md)); the armor screen shows each pantheon's themed set ([screens](docs/21-screens.md)). Logs go to the console, files and Loki. |
 | [Landing page](docs/16-gameplay-script.md#landing-page) | React and Vite site with champion selection, an altar demo and simulated entry. |
 | [Interfaces and gaps](docs/13-system-map-and-endpoints.md#10-implementation-status) | HTTP and WebSocket routes exist. The [operator console](docs/14-screens-operator-console-and-fakes.md) remains a proposal. |
-| [Anchor programs](docs/08-architecture.md) | Not implemented yet |
-| [MagicBlock integration](docs/11-open-items.md#security-and-integration) | Not implemented yet |
+| [Anchor programs](programs/README.md) | [Local SBF tests](docs/22-diagnosis.md#program-verification) cover deposits, atomic settlement and replay rejection. Devnet deployment pending. |
+| [MagicBlock integration](docs/22-diagnosis.md#program-verification) | Delegation and checkpoint instructions compile. Live commits and undelegation remain unverified. |
 | [Android/iOS builds](docs/09-mvp-scope.md) | [Original Android build compiled](art/evidence/online/baseline/android.txt). Device, release APK and iOS validation pending. [Mobile, Web and Desktop profiles](docs/art/qa-report.md#editor-rendering) measured in the Mac Editor. Device and browser FPS are unmeasured. |
 | [Playtesting](docs/11-open-items.md#playtesting-and-release) | [Local simulation checks](docs/art/qa-report.md#local-practice) completed. Balance and competitive acceptance tests pending. |
 
@@ -181,7 +181,7 @@ divine-eclipse/
 ├── art/                          Blender scripts, editable sources, renders and measurements
 ├── server/                        Authoritative C# server, SQLite and tests
 ├── landing-gods/                  React and Vite landing page
-├── programs/                      Anchor programs and tests · planned
+├── programs/                      Devnet Anchor program and tests
 └── docs/
     ├── README.md                  Documentation index
     ├── 01-… through 11-…          Numbered design sections in English
