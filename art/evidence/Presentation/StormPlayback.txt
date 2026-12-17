@@ -1,0 +1,10 @@
+PASS Standing on trail in charged area
+PASS One active camera listener
+PASS Thunder playback, 24 kHz mono, audio device rate 48000
+PASS Freeze clock and thunder at 54
+PASS One warning, contact, sparks and thunder in the first second
+PASS HP fell while exposed from 1050 to 1029.701
+PASS Return to trail ends exposure
+PASS No audio source after leaving practice
+PASS Restart clear
+Finished with 0 failures

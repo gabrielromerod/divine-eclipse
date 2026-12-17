@@ -101,6 +101,10 @@ External operations for this pass include consulting public sources, checking th
 - The first cliff render confirmed the rough ledges read from gameplay, but green seams and slab-like wall tops remained conspicuous. Extend fitted joints over parapets and lintels, add woven accents and match the Inca court surface to the 169 mm deck. Only southern meshes change. Verify the saved collider and placement definitions before rebaking.
 - Compared all 74 modules plus the southern countryside [JSON](../../client/Divine%20Eclipse/Assets/Editor/Art/DE_Inca_Scenery.json) against the last commit. Only six triangle values changed. The short plaza wall also needs a cap. Regenerate its FBX, then bake the revised stonework and inspect the resulting masks and sightlines.
 - Final ridge bake completed in 12.93 s. The [arena](../../art/renders/Presentation/After/IncaIsometric.png) retains its 160 m extent, 7,994 navigation triangles and [all open routes](../../art/evidence/Practice/RidgeFinal.txt). New [inventory](../../art/evidence/Practice/Placements.json) counts 582,418 active scene triangles before culling. Recapture moving shadows, ground contact and all event previews against this bake.
+- Post-bake checks passed for [25 posed shadows](../../art/evidence/Presentation/Shadows.csv), 744 resting contacts, 1,184 stair samples, 128 release trials, 64 spring sequences and all previews. Validate [12a408d3](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) in a fresh Library under ignored art/.scratch/PresentationRelease. Run local graphics batch, licensing and package cache, then separate Training and Arena macOS compilations and renderer comparisons. Use ordinary Play Mode in the existing Editor for QA, with temporary tick control. Keep both user settings out of the snapshot.
+- Clean batch [import](../../art/evidence/Practice/CleanImport.json) passed on 12a408d3. [Practice](../../art/evidence/Practice/Session.txt) passed 43 checks, [field](../../art/evidence/Practice/Field.txt) passed four boss encounters and [storm playback](../../art/evidence/Presentation/StormPlayback.txt) passed 9 checks in ordinary Play Mode, including [lightning in the HUD](../../art/renders/Presentation/Storm/PlayHUD.png), actual AudioSource playback, pause, exit and restart. Recheck sweeps, seams, exits and each path with the final scene.
+- Final Play Mode [open](../../art/evidence/Practice/WalkOpen.csv), [closed](../../art/evidence/Practice/WalkClosed.csv) and [restored](../../art/evidence/Practice/WalkRestored.csv) traversals passed 5,088 walks and 30 corner tests. All 128 ability casts, 798 solids, 1,008 openings, 312 crossings and 153 trail checks passed. [Raijin](../../art/renders/Presentation/After/Practice.png) showed the high ground indicator on the ridge stairs. Recheck the saved scene HUD while the isolated Mac arena player compiles.
+- The [HUD play test](../../art/evidence/Practice/UIStates.json) passed. Inspected all twelve light and dark views and saved [selection](../../art/renders/Presentation/After/Select.png), [ridge](../../art/renders/Presentation/After/Practice.png) and [late Eclipse](../../art/renders/Presentation/After/Eclipse.png) Game views, the last two with staged position or clock. Restored the original tick setting, verified the saved Arena_MVP in Edit Mode and zero current console errors and warnings. The [gameplay audit](../../art/evidence/Practice/Gameplay.json) passed. The training build succeeded, pending verification alongside the arena build.
 
 ## Arena practice · 2026-12-16
 
@@ -1295,16 +1299,16 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Arena · DE_Egyptian_Drift | Created | [DE_Egyptian_Drift.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Drift.mat) |
 | Arena · DE_Eclipse_Claim | Created | [DE_Eclipse_Claim.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Claim.mat) |
 | Arena · DE_Eclipse_Boundary | Created | [DE_Eclipse_Boundary.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Boundary.mat) |
-| Arena · DE_Greek_LightningVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Japanese_FogVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Inca_LandslideVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Egyptian_SandstormVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Greek_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Japanese_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Inca_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Egyptian_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Eclipse_RelicCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Eclipse_Ring | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Greek_LightningVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Japanese_FogVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Inca_LandslideVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Egyptian_SandstormVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Greek_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Japanese_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Inca_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Egyptian_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Eclipse_RelicCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Eclipse_Ring | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
 | Preview · Greek_Warning | Captured on Mobile | [Greek_Warning.png](../../art/renders/Practice/Events/Greek_Warning.png) |
 | Preview · Greek_Play | Captured on Mobile | [Greek_Play.png](../../art/renders/Practice/Events/Greek_Play.png) |
 | Preview · Greek_Motion | Captured on Mobile | [Greek_Motion.png](../../art/renders/Practice/Events/Greek_Motion.png) |
@@ -1691,9 +1695,9 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | DE_Eclipse_TempleDeck · Model | 124 triangles | [DE_Eclipse_TempleDeck.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_TempleDeck.fbx) |
 | DE_Eclipse_CentralDeck · Model | 124 triangles | [DE_Eclipse_CentralDeck.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Eclipse_CentralDeck.fbx) |
 | Practice · Passages | (160.00, 4.66, 160.00) / 8473 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [Passages.txt](../../art/evidence/Practice/Passages.txt) |
-| Practice · Traversal | 762 solids, 1067 passages, 0 narrow pairs for inspection, 0 failures | [Traversal.txt](../../art/evidence/Practice/Traversal.txt) |
+| Practice · Traversal | 798 solids, 1008 passages, 0 narrow pairs for inspection, 0 failures | [Traversal.txt](../../art/evidence/Practice/Traversal.txt) |
 | Practice · DressedFinal | (160.00, 4.66, 160.00) / 8475 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [DressedFinal.txt](../../art/evidence/Practice/DressedFinal.txt) |
-| Practice · Exits | 152 trails, 0 dead ends, 0 exitless platforms, 0 broken stairs | [Exits.csv](../../art/evidence/Practice/Exits.csv) |
+| Practice · Exits | 153 trails, 0 dead ends, 0 exitless platforms, 0 broken stairs | [Exits.csv](../../art/evidence/Practice/Exits.csv) |
 | Practice · Terrain and clock | 45 cases, 0 failures | [Rules.txt](../../art/evidence/Practice/Rules.txt) |
 | Harpy · Atlas | 1024 px | [DE_Harpy_Atlas.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Textures/DE_Harpy_Atlas.png) |
 | Harpy · Model | 1740 triangles | [DE_Harpy_Guardian.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Guardians/Greek/Harpy/Models/DE_Harpy_Guardian.fbx) |
@@ -1822,14 +1826,14 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Sphinx · Special frame | Captured | [Sphinx_Special.png](../../art/renders/Practice/Guardians/Sphinx_Special.png) |
 | Practice · Guardians | 49 clips played | [Guardians.csv](../../art/evidence/Practice/Guardians.csv) |
 | Practice · Tuning | 16 kits, three camp profiles, climate and progression | [DE_Practice.asset](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) |
-| Practice · Roam11 | 11 of 11 roamed, 16 clears, 86 boss hits, 4 boss kills, 4 contested, 167 PvP hits including 1 on player. 1.99 s CPU | [Roam11.csv](../../art/evidence/Practice/Roam11.csv) |
-| Practice · Roam3 | 3 of 3 roamed, 12 clears, 51 boss hits, 1 boss kills, 2 contested, 32 PvP hits including 1 on player. 0.81 s CPU | [Roam3.csv](../../art/evidence/Practice/Roam3.csv) |
+| Practice · Roam11 | 11 of 11 roamed, 15 clears, 65 boss hits, 3 boss kills, 3 contested, 194 PvP hits including 10 on player. 2.70 s CPU | [Roam11.csv](../../art/evidence/Practice/Roam11.csv) |
+| Practice · Roam3 | 3 of 3 roamed, 7 clears, 47 boss hits, 1 boss kills, 1 contested, 26 PvP hits including 4 on player. 1.40 s CPU | [Roam3.csv](../../art/evidence/Practice/Roam3.csv) |
 | Practice · Combat | 128 actions, 169 checks, 0 failures | [Combat.txt](../../art/evidence/Practice/Combat.txt) |
 | Practice · Star chart | Original 2,048 × 1,024 sky | [DE_Eclipse_Chart.png](../../client/Divine%20Eclipse/Assets/Art/UI/DE_Eclipse_Chart.png) |
 | Practice · Scene | Bound camera, controls, world, weather and roster | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Practice · PracticeOpen | (160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [PracticeOpen.txt](../../art/evidence/Practice/PracticeOpen.txt) |
-| Practice · PracticeClosed | (160.00, 4.66, 160.00) / 8453 nav triangles / 139 sites / 1656 paths / 144 direct trails / 0 flags | [PracticeClosed.txt](../../art/evidence/Practice/PracticeClosed.txt) |
-| Practice · PracticeRestored | (160.00, 4.66, 160.00) / 8441 nav triangles / 141 sites / 1680 paths / 152 direct trails / 0 flags | [PracticeRestored.txt](../../art/evidence/Practice/PracticeRestored.txt) |
+| Practice · PracticeOpen | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [PracticeOpen.txt](../../art/evidence/Practice/PracticeOpen.txt) |
+| Practice · PracticeClosed | (160.00, 7.82, 160.00) / 8006 nav triangles / 141 sites / 1680 paths / 145 direct trails / 0 flags | [PracticeClosed.txt](../../art/evidence/Practice/PracticeClosed.txt) |
+| Practice · PracticeRestored | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [PracticeRestored.txt](../../art/evidence/Practice/PracticeRestored.txt) |
 | DE_Japanese_InlandSea · Model | 216 triangles | [DE_Japanese_InlandSea.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_InlandSea.fbx) |
 | DE_Japanese_PineIslands · Model | 2852 triangles | [DE_Japanese_PineIslands.fbx](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Models/DE_Japanese_PineIslands.fbx) |
 | DE_Japanese_InlandSea · Prefab | Water, 216 triangles | [DE_Japanese_InlandSea.prefab](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Prefabs/DE_Japanese_InlandSea.prefab) |

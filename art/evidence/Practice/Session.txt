@@ -7,7 +7,7 @@ pass | Pause freezes clock and motion
 pass | Resume
 pass | Space fires one assisted basic, target HP 975.00 of 1050.00
 pass | Aimed Q released once, 6.23 s left
-pass | Terrace aim at elevation 4.50 m, error 0.0000 m, sight 24 m
+pass | Terrace aim at elevation 5.46 m, error 0.0000 m, sight 24 m
 pass | Hidden target has neither a lock nor a visible model
 pass | Inside the same patch the model returns
 pass | All four regions telegraph before second 90
@@ -28,7 +28,7 @@ pass | Pause freezes clock and motion
 pass | Resume
 pass | Space fires one assisted basic, target HP 1195.00 of 1250.00
 pass | Aimed Q released once, 7.23 s left
-pass | Terrace aim at elevation 4.50 m, error 0.0000 m, sight 24 m
+pass | Terrace aim at elevation 5.46 m, error 0.0000 m, sight 24 m
 pass | Hidden target has neither a lock nor a visible model
 pass | Inside the same patch the model returns
 pass | All four regions telegraph before second 90
