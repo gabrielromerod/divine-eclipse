@@ -1,4 +1,5 @@
 using UnityEngine;
+using Newtonsoft.Json.Linq;
 
 namespace DivineEclipse.Net
 {
@@ -20,7 +21,7 @@ namespace DivineEclipse.Net
             JsonUtility.FromJson<CountryList>("{\"rows\":" + await Api.Get<string>("/countries") + "}").rows;
 
         public static Awaitable<ProfileReply> SaveProfile(string name, string country) =>
-            Api.Put<ProfileReply>("/me/profile", "{\"name\":\"" + name.Replace("\"", "") + "\",\"country\":\"" + country + "\"}");
+            Api.Put<ProfileReply>("/me/profile",new JObject { ["name"]=name,["country"]=country }.ToString());
 
         public static async Awaitable<ShopRow[]> Shop() =>
             JsonUtility.FromJson<ShopList>("{\"rows\":" + await Api.Get<string>("/shop") + "}").rows;

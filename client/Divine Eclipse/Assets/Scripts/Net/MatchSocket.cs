@@ -12,8 +12,10 @@ namespace DivineEclipse.Net
     /// The WebSocket of one match. Reading happens on a background task and every message waits in
     /// a queue, so the game thread picks them up in its own Update and never blocks.
     /// </summary>
+    #if !UNITY_WEBGL || UNITY_EDITOR
     public sealed class MatchSocket : IDisposable
     {
+        readonly SemaphoreSlim writing = new SemaphoreSlim(1,1);
         readonly ClientWebSocket socket = new ClientWebSocket();
         readonly ConcurrentQueue<string> inbox = new ConcurrentQueue<string>();
         readonly CancellationTokenSource stop = new CancellationTokenSource();
@@ -22,11 +24,11 @@ namespace DivineEclipse.Net
         public string State => socket.State.ToString();
         public bool Connected => socket.State == WebSocketState.Open;
 
-        public async Task Open(string matchId, string token)
+        public async Task Open(string matchId, string token, int lastSeq=0)
         {
             await socket.ConnectAsync(new Uri(ServerAddress.Socket(matchId)), stop.Token);
             _ = Listen();
-            Send("{\"type\":\"Resume\",\"token\":\"" + token + "\",\"lastSeq\":0}");
+            Send("{\"type\":\"Resume\",\"token\":\"" + token + "\",\"lastSeq\":"+lastSeq+"}");
         }
 
         public bool TryRead(out string message) => inbox.TryDequeue(out message);
@@ -34,7 +36,12 @@ namespace DivineEclipse.Net
         public async void Send(string json)
         {
             if (!Connected) return;
-            try { await socket.SendAsync(Encoding.UTF8.GetBytes(json), WebSocketMessageType.Text, true, stop.Token); }
+            try
+            {
+                await writing.WaitAsync(stop.Token);
+                try { await socket.SendAsync(Encoding.UTF8.GetBytes(json), WebSocketMessageType.Text, true, stop.Token); }
+                finally { writing.Release(); }
+            }
             catch (Exception error) { Failure = error.Message; }
         }
 
@@ -56,7 +63,7 @@ namespace DivineEclipse.Net
                 }
             }
             catch (Exception error) when (!(error is OperationCanceledException)) { Failure = error.Message; }
-            if (Failure == null && !stop.IsCancellationRequested) Failure = "Se cerró la conexión con el servidor.";
+            if (Failure == null && !stop.IsCancellationRequested) Failure = "NO_CONNECTION";
         }
 
         public void Dispose()
@@ -65,4 +72,5 @@ namespace DivineEclipse.Net
             try { socket.Dispose(); } catch (Exception) { }
         }
     }
+#endif
 }

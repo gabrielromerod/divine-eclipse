@@ -6,7 +6,8 @@ namespace DivineEclipse.Net
     /// The signed-in player. With the simulated wallet the signature is a development string; the
     /// real wallet will replace only <see cref="Sign"/>.
     /// </summary>
-    public static class Session
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public static partial class Session
     {
         const string WalletKey = "divine.wallet";
         public static string Wallet { get; private set; }
@@ -16,12 +17,17 @@ namespace DivineEclipse.Net
         public static async Awaitable Login(string wallet)
         {
             wallet = wallet.Trim().ToLowerInvariant();
-            if (wallet.Length < 3) throw new ApiException("BAD_REQUEST", "El nombre necesita al menos 3 letras.");
+            if (wallet.Length < 3) throw new ApiException("BAD_REQUEST", "BAD_REQUEST");
             Api.Token = null;
             var challenge = await Api.Post<ChallengeReply>("/auth/challenge", "{\"wallet\":\"" + wallet + "\"}");
             string json = "{\"wallet\":\"" + wallet + "\",\"challenge\":\"" + challenge.challenge +
                           "\",\"signature\":\"" + Sign(wallet, challenge.challenge) + "\"}";
-            Api.Token = (await Api.Post<TokenReply>("/auth/verify", json)).token;
+            Accept(wallet,(await Api.Post<TokenReply>("/auth/verify", json)).token);
+        }
+
+        internal static void Accept(string wallet,string token)
+        {
+            Api.Token = token;
             Wallet = wallet;
             PlayerPrefs.SetString(WalletKey, wallet);
         }
