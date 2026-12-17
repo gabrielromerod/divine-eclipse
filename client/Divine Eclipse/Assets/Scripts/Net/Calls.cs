@@ -1,4 +1,5 @@
 using UnityEngine;
+using Newtonsoft.Json.Linq;
 
 namespace DivineEclipse.Net
 {
@@ -25,7 +26,7 @@ namespace DivineEclipse.Net
             JsonUtility.FromJson<CountryList>("{\"rows\":" + await Api.Get<string>("/countries") + "}").rows;
 
         public static Awaitable<ProfileReply> SaveProfile(string name, string country) =>
-            Api.Put<ProfileReply>("/me/profile", "{\"name\":\"" + name.Replace("\"", "") + "\",\"country\":\"" + country + "\"}");
+            Api.Put<ProfileReply>("/me/profile",new JObject { ["name"]=name,["country"]=country }.ToString());
 
         public static async Awaitable<ShopRow[]> Shop() =>
             JsonUtility.FromJson<ShopList>("{\"rows\":" + await Api.Get<string>("/shop") + "}").rows;
@@ -58,14 +59,19 @@ namespace DivineEclipse.Net
 
         public static Awaitable<MatchReply> Match(string id) => Api.Get<MatchReply>("/matches/" + id);
 
-        public static Awaitable<IntentReply> PaymentIntent(string id) =>
-            Api.Post<IntentReply>("/matches/" + id + "/payment-intent");
+        // JsonUtility materializes an empty ChainInfo even for JSON null.
+        // Preserve the wire distinction between simulated and wallet payments.
+        public static IntentReply ParseIntent(string json) =>
+            Newtonsoft.Json.JsonConvert.DeserializeObject<IntentReply>(json);
+
+        public static async Awaitable<IntentReply> PaymentIntent(string id) =>
+            ParseIntent(await Api.Post<string>("/matches/" + id + "/payment-intent"));
 
         /// <summary>Confirms the payment. The simulated wallet signs the reference with a fixed prefix.</summary>
         public static Awaitable<PayReply> PaymentConfirm(string id, string reference) => ConfirmWith(id, "sim:" + reference);
 
         /// <summary>Confirms a payment with the signature of a real Solana transaction.</summary>
         public static Awaitable<PayReply> ConfirmWith(string id, string signature) =>
-            Api.Post<PayReply>("/matches/" + id + "/payment-confirm", "{\"signature\":\"" + signature + "\"}");
+            Api.Post<PayReply>("/matches/" + id + "/payment-confirm", new JObject { ["signature"]=signature }.ToString());
     }
 }

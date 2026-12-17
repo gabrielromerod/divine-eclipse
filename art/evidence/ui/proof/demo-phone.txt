@@ -1,0 +1,223 @@
+Starting
+initialized 1560x720 at 10
+fx 0 Rise 0.520
+still 8 Demo-chapters
+fx 8 Touch 0.390
+fx 8 Rise 0.520
+open Altar Match Preparation
+still 49 Demo-approach
+fx 209 Chime 0.358
+still 214 Demo-altarTick
+fx 214 Touch 0.390
+still 229 Demo-manual
+fx 229 Touch 0.390
+handover 6.05 m back 0.58 m. Credit 50000 once.
+fx 249 Touch 0.390
+still 253 Demo-contractTicks
+fx 253 Touch 0.390
+still 261 Demo-navigation
+fx 261 Touch 0.390
+fx 261 Rise 0.520
+open Alliance Match Preparation
+fx 295 Touch 0.390
+still 298 Demo-joint
+fx 298 Touch 0.390
+still 303 Demo-proposal
+still 590 Demo-expired
+fx 590 Touch 0.390
+still 594 Demo-divide
+fx 594 Touch 0.390
+still 620 Demo-locked
+fx 622 Touch 0.390
+fx 632 Chime 0.358
+still 637 Demo-share
+split expires then agreed in 10% steps, credit 480000
+fx 637 Touch 0.390
+fx 640 Touch 0.390
+fx 640 Rise 0.520
+open Wallet Wallet Open
+still 647 Demo-Wallet
+still 688 Demo-Stake
+still 719 Demo-Queue
+still 733 Demo-Draft
+still 764 Demo-Payment
+still 789 Demo-delegating
+still 840 Demo-act-Wallet
+fx 1004 Chime 0.358
+still 1006 Demo-done-Wallet
+fx 1046 Rise 0.520
+chapter Wallet duration 406 frames
+still 1076 Demo-act-Altar
+still 1163 Demo-holding
+fx 1240 Chime 0.358
+still 1242 Demo-done-Altar
+fx 1282 Rise 0.520
+chapter Altar duration 236 frames
+still 1312 Demo-act-Delivery
+still 1323 Demo-bringBack
+fx 1330 Chime 0.358
+still 1332 Demo-done-Delivery
+fx 1372 Rise 0.520
+chapter Delivery duration 90 frames
+still 1402 Demo-act-Alliance
+fx 1440 Chime 0.358
+still 1442 Demo-done-Alliance
+fx 1482 Rise 0.520
+chapter Alliance duration 110 frames
+still 1512 Demo-act-Explorer
+fx 1529 Chime 0.358
+still 1531 Demo-done-Explorer
+fx 1571 Rise 0.520
+chapter Explorer duration 89 frames
+still 1601 Demo-act-Guardian
+fx 1606 Cast 0.273
+fx 1607 Chime 0.358
+still 1609 Demo-done-Guardian
+fx 1649 Rise 0.520
+chapter Guardian duration 78 frames
+still 1679 Demo-act-ChampionHunt
+fx 1680 Cast 0.273
+fx 1691 Cast 0.273
+fx 1702 Cast 0.273
+fx 1713 Cast 0.273
+fx 1724 Cast 0.273
+fx 1735 Cast 0.273
+fx 1737 Chime 0.358
+fx 1737 Chime 0.358
+fx 1737 Chime 0.358
+fx 1746 Cast 0.273
+fx 1757 Cast 0.273
+fx 1759 Chime 0.377
+fx 1759 Chime 0.358
+still 1761 Demo-done-ChampionHunt
+fx 1801 Rise 0.520
+chapter ChampionHunt duration 152 frames
+still 1831 Demo-act-Loot
+still 1836 Demo-carry
+fx 1871 Chime 0.358
+still 1873 Demo-done-Loot
+fx 1913 Rise 0.520
+chapter Loot duration 112 frames
+still 1943 Demo-act-Forge
+fx 1957 Impact 0.260
+still 1958 Demo-interrupt
+still 1981 Demo-forging
+fx 2020 Chime 0.358
+still 2022 Demo-done-Forge
+fx 2062 Rise 0.520
+chapter Forge duration 149 frames
+fx 2092 Cast 0.273
+still 2092 Demo-act-Break
+fx 2103 Cast 0.273
+fx 2114 Cast 0.273
+fx 2125 Cast 0.273
+fx 2136 Cast 0.273
+fx 2147 Cast 0.273
+fx 2149 Chime 0.358
+fx 2149 Chime 0.358
+fx 2149 Chime 0.358
+still 2151 Demo-done-Break
+fx 2191 Rise 0.520
+chapter Break duration 129 frames
+still 2221 Demo-act-Warning
+displayed Lightning in 4s remaining 34 elapsed 86.10
+still 2237 Demo-warning
+still 2289 Demo-done-Warning
+fx 2329 Rise 0.520
+chapter Warning duration 138 frames
+displayed Outside the Eclipse remaining 240 elapsed 660.50
+still 2359 Demo-act-Eclipse
+still 2395 Demo-done-Eclipse
+fx 2435 Rise 0.520
+chapter Eclipse duration 106 frames
+still 2465 Demo-act-Relic
+fx 2503 Impact 0.260
+still 2504 Demo-reset
+still 2604 Demo-capture
+fx 2703 Chime 0.358
+still 2705 Demo-done-Relic
+fx 2745 Rise 0.520
+chapter Relic duration 310 frames
+still 2775 Demo-act-Forfeit
+still 2818 Demo-Abandoned
+fx 2893 Rise 0.520
+chapter Forfeit duration 148 frames
+still 2922 Demo-act-Expiry
+still 2944 Demo-Reconnecting
+still 3064 Demo-timeout
+fx 3139 Rise 0.520
+chapter Expiry duration 246 frames
+still 3168 Demo-act-Drop
+fx 3190 Impact 0.650
+still 3197 Demo-Eliminated
+fx 3272 Rise 0.520
+chapter Drop duration 133 frames
+still 3302 Demo-act-SuddenDeath
+still 3344 Demo-SuddenDeath
+still 3418 Demo-Ending
+still 3428 Demo-Settling
+fx 3447 Chime 0.358
+fx 3447 Chime 0.358
+fx 3447 Chime 0.358
+fx 3447 Rise 0.520
+still 3454 Demo-Victory
+still 3485 Demo-Results
+fx 3591 Rise 0.520
+chapter SuddenDeath duration 319 frames
+still 3620 Demo-act-Victory
+fx 3629 Cast 0.273
+fx 3640 Cast 0.273
+fx 3651 Cast 0.273
+fx 3662 Cast 0.273
+fx 3673 Cast 0.273
+fx 3684 Cast 0.273
+fx 3686 Chime 0.377
+fx 3686 Chime 0.358
+fx 3686 Chime 0.358
+fx 3686 Chime 0.358
+fx 3716 Chime 0.358
+fx 3716 Chime 0.358
+fx 3716 Chime 0.358
+fx 3716 Rise 0.520
+fx 3860 Rise 0.520
+chapter Victory duration 269 frames
+still 3889 Demo-act-Settlement
+fx 3898 Cast 0.273
+fx 3909 Cast 0.273
+fx 3920 Cast 0.273
+fx 3931 Cast 0.273
+fx 3942 Cast 0.273
+fx 3953 Cast 0.273
+fx 3955 Chime 0.377
+fx 3955 Chime 0.358
+fx 3955 Chime 0.358
+fx 3955 Chime 0.358
+fx 3985 Chime 0.358
+fx 3985 Chime 0.358
+fx 3985 Chime 0.358
+fx 3985 Rise 0.520
+still 4064 Demo-delayed
+still 4095 Demo-retry
+fx 4160 Rise 0.520
+chapter Settlement duration 300 frames
+still 4189 Demo-act-Rankings
+fx 4198 Cast 0.273
+fx 4209 Cast 0.273
+fx 4220 Cast 0.273
+fx 4231 Cast 0.273
+fx 4242 Cast 0.273
+fx 4253 Cast 0.273
+fx 4255 Chime 0.377
+fx 4255 Chime 0.358
+fx 4255 Chime 0.358
+fx 4255 Chime 0.358
+fx 4285 Chime 0.358
+fx 4285 Chime 0.358
+fx 4285 Chime 0.358
+fx 4285 Rise 0.520
+fx 4388 Rise 0.520
+still 4395 Demo-Rankings
+chapter Rankings duration 260 frames
+still 4464 Demo-complete
+Layout check on 72 images. No horizontal, vertical or text metric flags in visible Menu controls.
+PASS

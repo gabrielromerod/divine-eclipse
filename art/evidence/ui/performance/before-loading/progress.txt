@@ -1,0 +1,7 @@
+Starting
+initialized 1280x720 at 10
+fx 0 Rise 0.520
+quality Mobile_RPAsset  Editor 6000.7.0f1  Apple M5 Pro
+frames 21 mean 4.56 p50 1.65 p95 16.65 max 38.96 ms
+still 0 field
+PASS

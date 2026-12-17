@@ -1,3 +1,4 @@
+using static DivineEclipse.Arena.Words;
 using System;
 using System.Collections.Generic;
 using DivineEclipse.Arena;
@@ -24,9 +25,32 @@ namespace DivineEclipse.Visuals
         public bool Paused { get; private set; }
         // Set during a server match: the session is a mirror and every action goes to the server.
         public IMatchLink Link { get; set; }
+        public int CameraUnit;
+        public Func<bool> Blocked;
+        public Action LeavePractice;
+        bool? controllerHints;
+        public Func<Vector2,bool> OverOverlay;
+        public bool AssistKeyboard;
+        public Func<GroundPoint> GuidedDirection;
+        bool suppressUntilRelease;
+        public void ClearHeld()
+        {
+            aimKey=selectedSlot=-1;mouseBasic=attackTap=false;
+            suppressUntilRelease=true;
+            if(hud.Root!=null){hud.CancelGestures();hud.Hint(-1);}
+            Link?.Steer(default);
+        }
+        public void AttachSession(PracticeSession game,IMatchLink link)
+        {
+            ResetStage();
+            Session=game;Link=link;
+            CreateStage("Journey");
+            props=new WorldProps(stage);
+            hud.Select(game.Player.Name);hud.Population(game.Population-1);hud.Show(game);
+            Present(0,true);
+        }
 
         readonly Weather[] shown=new Weather[4];
-        readonly string[] blessings={"Strength","Healing","Vitality","Resistance"};
         readonly List<Rect> tagPositions=new List<Rect>(40);
         PracticeActor[] actors;
         PracticeMarks marks;
@@ -83,18 +107,47 @@ namespace DivineEclipse.Visuals
             for(int i=0;i<weather.Length;i++){weather[i].Stop();shown[i]=Weather.Quiet;}
             foreach(var v in objectives){v.SetOwner(-1);v.ResetProgress();}
         }
+        public System.Collections.IEnumerator AttachField(PracticeSession game,IMatchLink link,Action<int,int> progress)
+        {
+            ResetStage();
+            var build=MakeStage(game,"Match");
+            yield return null;
+            while(build.MoveNext())
+            {
+                // Resolve each first pose with its own placement. Render the party
+                // once behind the loading screen before adding the camp actors.
+                actors[build.Current-1].Sync(game,0,true,CameraUnit);
+                lens.enabled=build.Current==game.Population;
+                if(lens.enabled)PositionCamera(actors[CameraUnit].Body.position+Vector3.up*.83f);
+                progress(build.Current,game.Units.Length);
+                yield return null;
+            }
+            Session=game;Link=link;
+            props=new WorldProps(stage);
+            hud.Select(game.Player.Name);hud.Population(game.Population-1);hud.Show(game);
+            Present(0,true);
+            yield return null;
+        }
         void CreateStage(string stageName)
         {
-            Session.OnNotice+=Notice;
+            var build=MakeStage(Session,stageName);
+            while(build.MoveNext()){}
+        }
+        IEnumerator<int> MakeStage(PracticeSession game,string stageName)
+        {
             stage=new GameObject(stageName).transform;
             stage.SetParent(transform,false);
-            actors=new PracticeActor[Session.Units.Length];
+            actors=new PracticeActor[game.Units.Length];
             for(int i=0;i<actors.Length;i++)
-                actors[i]=new PracticeActor(Session.Units[i],hud.catalog,stage,floorTiles);
+            {
+                actors[i]=new PracticeActor(game.Units[i],hud.catalog,stage,floorTiles);
+                yield return i+1;
+            }
+            game.OnNotice+=Notice;
             marks=new PracticeMarks(hud.catalog,stage);
             strokes=new ArenaStrokes(stage,hud.catalog.arc);
             Storm=new OlympusStorm(stage,actors.Length);
-            Storm.Observe(Session);
+            Storm.Observe(game);
         }
         public void Begin(string champion,int rivals)
         {
@@ -105,7 +158,7 @@ namespace DivineEclipse.Visuals
             CreateStage("Local practice");
             hud.Select(champion);hud.Population(rivals);hud.Show(Session);
             Present(0,true);
-            hud.Toast("Explore regions and clear camps for XP",3.25f);
+            hud.Toast(T("practice.begin"),3.25f);
         }
         // Builds a mirror of a server match. Every champion is listed, the local player first.
         public PracticeSession OpenMatch(IReadOnlyList<string> lineup)
@@ -132,7 +185,7 @@ namespace DivineEclipse.Visuals
         {
             if(!Running||Link!=null||Session.Finished||Paused||Session.Clock.Combat)return;
             Session.Skip();
-            hud.Toast("Combat begins   ·   Alliances have ended");
+            hud.Toast(T("practice.fight"));
             WeatherDisplay();hud.Refresh();
         }
         void Pause()=>SetPause(true);
@@ -160,14 +213,13 @@ namespace DivineEclipse.Visuals
             marks.Cue(Session,n);
             if(n.subject==0)
             {
-                if(n.kind==Signal.Level)hud.Toast("Level "+(int)n.amount+
-                    (n.amount==2?"   ·   Second ability unlocked":n.amount==4?"   ·   Ultimate unlocked":"   ·   HP, damage and healing increased"));
-                if(n.kind==Signal.Experience)hud.Toast("+"+(int)n.amount+" XP",1.5f);
-                if(n.kind==Signal.Blessing)hud.Toast(blessings[n.slot]+" blessing   ·   "+(int)n.amount+"s");
-                if(n.kind==Signal.Buff)hud.Toast("Cooldowns reduced   ·   "+(int)n.amount+"s");
+                if(n.kind==Signal.Level)hud.Toast(T(n.amount==2?"gain.second":n.amount==4?"gain.ultimate":"gain.level",(int)n.amount));
+                if(n.kind==Signal.Experience)hud.Toast(T("gain.xp",(int)n.amount),1.5f);
+                if(n.kind==Signal.Blessing)hud.Toast(T("gain.blessing",T("blessing."+n.slot),(int)n.amount));
+                if(n.kind==Signal.Buff)hud.Toast(T("gain.buff",(int)n.amount));
             }
             if(n.kind==Signal.Warning && n.other==0)
-                hud.Toast(Session.Units[n.subject].Name+"   ·   Dodge the marked area",1.15f);
+                hud.Toast(T("gain.dodge",TitleFor(Session.Units[n.subject])),1.15f);
         }
         void WeatherDisplay()
         {
@@ -207,7 +259,7 @@ namespace DivineEclipse.Visuals
         }
         void ReleaseTouch(int slot,Vector2 motion)
         {
-            if(!hud.Active)return;
+            if(!hud.Active||Blocked?.Invoke()==true)return;
             if(slot==0){attackTap=true;return;}
             Request(slot,TouchTarget(slot,motion),motion.sqrMagnitude<=.01f);
         }
@@ -216,8 +268,8 @@ namespace DivineEclipse.Visuals
             var p=Session.Player;
             if(Link!=null){Link.Ability(slot,target,assist);return;}
             if(Session.Cast(p,slot,target,assist)){hud.Refresh();return;}
-            if(!p.Xp.Unlocked(slot))hud.Toast("Unlock at "+Session.Awards.thresholds[slot==2?1:3]+" XP",1.1f);
-            else if(p.Ready(slot))hud.Toast(Session.Clock.Now<p.rootEnd?"Rooted":"Aim at clear ground",1);
+            if(!p.Xp.Unlocked(slot))hud.Toast(T("practice.need",Session.Awards.thresholds[slot==2?1:3]),1.1f);
+            else if(p.Ready(slot))hud.Toast(T(Session.Clock.Now<p.rootEnd?"status.Rooted":"practice.ground"),1);
         }
         GroundPoint Controls(Keyboard keyboard)
         {
@@ -233,12 +285,25 @@ namespace DivineEclipse.Visuals
                 if(keyboard.eKey.wasPressedThisFrame)aimKey=2;
                 if(keyboard.rKey.wasPressedThisFrame)aimKey=3;
             }
+            var pad=Gamepad.current;
+            if(pad!=null)
+            {
+                input+=pad.leftStick.ReadValue();
+                if(pad.buttonWest.wasPressedThisFrame)attackTap=true;
+                int use=pad.leftShoulder.wasPressedThisFrame?1:pad.rightShoulder.wasPressedThisFrame?2:
+                    pad.buttonNorth.wasPressedThisFrame?3:-1;
+                if(use>0)
+                {
+                    Vector2 point=pad.rightStick.ReadValue();
+                    Request(use,TouchTarget(use,point),point.sqrMagnitude<=.01f);
+                }
+            }
             var mouse=Mouse.current;
             Vector2 pixel=mouse==null?Vector2.zero:mouse.position.ReadValue();
             if(mouse!=null)
             {
                 if(!mouse.leftButton.isPressed)mouseBasic=false;
-                if(mouse.leftButton.wasPressedThisFrame && !hud.OverControl(pixel))mouseBasic=attackTap=true;
+                if(mouse.leftButton.wasPressedThisFrame && !hud.OverControl(pixel) && OverOverlay?.Invoke(pixel)!=true)mouseBasic=attackTap=true;
                 if(mouse.rightButton.wasPressedThisFrame && aimKey>0){aimKey=-1;hud.Hint(-1);}
             }
             selectedSlot=hud.Aiming;
@@ -247,7 +312,7 @@ namespace DivineEclipse.Visuals
             {
                 selectedSlot=aimKey;
                 hud.Hint(aimKey);
-                bool assist=mouse==null || hud.OverControl(pixel) || !GroundUnder(pixel,out aim);
+                bool assist=AssistKeyboard || mouse==null || hud.OverControl(pixel) || OverOverlay?.Invoke(pixel)==true || !GroundUnder(pixel,out aim);
                 if(assist)aim=TouchTarget(aimKey,default);
                 var key=keyboard==null?null:aimKey==1?keyboard.qKey:aimKey==2?keyboard.eKey:keyboard.rKey;
                 if(key==null || !key.isPressed)
@@ -260,15 +325,55 @@ namespace DivineEclipse.Visuals
         void Update()
         {
             var keys=Keyboard.current;
+            var pad=Gamepad.current;
+            bool blocked=Blocked?.Invoke()==true;
+            if(Link==null&&hud.Root!=null&&(!Running||Paused||ended))
+            {
+                if(controllerHints!=(pad!=null))hud.ControllerHints(pad!=null);
+                controllerHints=pad!=null;
+            }
+            else controllerHints=null;
+            bool confirm=keys?.enterKey.wasPressedThisFrame==true||pad?.buttonSouth.wasPressedThisFrame==true;
+            bool back=keys?.escapeKey.wasPressedThisFrame==true||pad?.buttonEast.wasPressedThisFrame==true;
             if(!Running)
             {
-                if(hud.Root!=null && hud.Root.visible && keys!=null && keys.enterKey.wasPressedThisFrame)hud.Confirm();
+                if(blocked||hud.Root==null||hud.Root.resolvedStyle.display==DisplayStyle.None)return;
+                if(back){LeavePractice?.Invoke();return;}
+                if(keys?.tabKey.wasPressedThisFrame==true||pad?.leftShoulder.wasPressedThisFrame==true||
+                   pad?.rightShoulder.wasPressedThisFrame==true)hud.Population(hud.Count==3?11:3);
+                int dx=keys?.rightArrowKey.wasPressedThisFrame==true||pad?.dpad.right.wasPressedThisFrame==true?1:
+                    keys?.leftArrowKey.wasPressedThisFrame==true||pad?.dpad.left.wasPressedThisFrame==true?-1:0;
+                int dy=keys?.downArrowKey.wasPressedThisFrame==true||pad?.dpad.down.wasPressedThisFrame==true?1:
+                    keys?.upArrowKey.wasPressedThisFrame==true||pad?.dpad.up.wasPressedThisFrame==true?-1:0;
+                if(dx!=0||dy!=0)hud.StepChoice(dx,dy);
+                if(confirm)hud.Confirm();
                 return;
             }
-            if(!Session.Finished && keys!=null && keys.escapeKey.wasPressedThisFrame)SetPause(!Paused);
+            if(!blocked&&Link==null)
+            {
+                if(ended||Paused)
+                {
+                    if(confirm){if(ended)hud.Confirm();else Resume();return;}
+                    if(pad?.buttonNorth.wasPressedThisFrame==true||keys?.cKey.wasPressedThisFrame==true){Choose();return;}
+                    if(Paused&&(keys?.rKey.wasPressedThisFrame==true||pad?.buttonWest.wasPressedThisFrame==true)){hud.Confirm();return;}
+                    if(back){if(ended)Choose();else Resume();return;}
+                }
+                if(!ended&&(back||pad?.startButton.wasPressedThisFrame==true)){SetPause(!Paused);return;}
+                if(!ended&&!Paused)
+                {
+                    if(keys?.mKey.wasPressedThisFrame==true||pad?.dpad.up.wasPressedThisFrame==true)hud.ToggleMap();
+                    if(keys?.fKey.wasPressedThisFrame==true||pad?.dpad.down.wasPressedThisFrame==true)Skip();
+                }
+            }
             if(Paused || ended)return;
-            var movement=Controls(keys);
-            bool held=mouseBasic || hud.Attacking || keys!=null && keys.spaceKey.isPressed;
+            if(blocked && !suppressUntilRelease)ClearHeld();
+            if(suppressUntilRelease&&!blocked&&!hud.Attacking&&hud.Stick.sqrMagnitude<.001f &&
+                Mouse.current?.leftButton.isPressed!=true && keys?.spaceKey.isPressed!=true &&
+                Gamepad.current?.buttonWest.isPressed!=true)suppressUntilRelease=false;
+            var movement=blocked?default:GuidedDirection!=null?GuidedDirection():Controls(keys);
+            bool held=!blocked&&!suppressUntilRelease&&(mouseBasic || hud.Attacking ||
+                keys?.spaceKey.isPressed==true || Gamepad.current?.buttonWest.isPressed==true);
+            if(blocked)attackTap=false;
             if(Link!=null)
             {
                 Link.Steer(movement);
@@ -318,18 +423,22 @@ namespace DivineEclipse.Visuals
             marks.Draw(Session,selectedSlot,aim,showAttack,strokes,actors);
             strokes.Finish();
         }
-        void Present(float dt,bool snap,bool attacking=false)
+        void PositionCamera(Vector3 at)
         {
-            WeatherDisplay();
-            foreach(var actor in actors)actor.Sync(Session,dt,snap);
-            if(props!=null)props.Sync(Session,Time.time);
-            pendingPose=true;
-            var at=actors[0].Body.position+Vector3.up*.83f;
-            float size=Session.Player.ground.high?11.7f:9.2f;
-            zoom=Mathf.Lerp(zoom,size,snap?1:1-Mathf.Exp(-5*dt));
             lens.orthographicSize=zoom;
             lens.transform.SetPositionAndRotation(at-View*Vector3.forward*Distance,View);
             if(focus)focus.position=at;
+        }
+        void Present(float dt,bool snap,bool attacking=false)
+        {
+            WeatherDisplay();
+            foreach(var actor in actors)actor.Sync(Session,dt,snap,CameraUnit);
+            if(props!=null)props.Sync(Session,Time.time);
+            pendingPose=true;
+            var at=actors[CameraUnit].Body.position+Vector3.up*.83f;
+            float size=Session.Player.ground.high?11.7f:9.2f;
+            zoom=Mathf.Lerp(zoom,size,snap?1:1-Mathf.Exp(-5*dt));
+            PositionCamera(at);
             // The Greek peristyle is open. Show its interior during a walk underneath.
             if(templeRoof)
             {

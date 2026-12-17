@@ -7,13 +7,13 @@
         <ui:VisualElement class="row heading">
           <ui:VisualElement name="seal" picking-mode="Ignore" />
           <ui:VisualElement class="grow">
-            <ui:Label text="DIVINE ECLIPSE    /    ARENA PRACTICE" class="kicker"/>
-            <ui:Label text="Choose a champion" class="title"/>
+            <ui:Label name="practice-heading" class="kicker"/>
+            <ui:Label name="practice-select" class="title"/>
           </ui:VisualElement>
-          <ui:Label text="AI champions" class="ai-label"/>
+          <ui:Label name="practice-ai" class="ai-label"/>
           <ui:VisualElement class="row switch">
-            <ui:Button name="few" text="3" class="count"/>
-            <ui:Button name="many" text="11" class="count"/>
+            <ui:Button name="few" class="count"/>
+            <ui:Button name="many" class="count"/>
           </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="row selection-body">
@@ -30,12 +30,12 @@
               </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement name="kit"/>
-            <ui:Button name="enter" text="Enter arena" class="primary"/>
+            <ui:Button name="enter" class="primary"/>
           </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement class="row help">
-          <ui:Label text="WASD or arrows to move    ·    Hold Space to attack    ·    Aim with the pointer and press Q, E or R"/>
-          <ui:Label class="touch" text="Drag a skill to aim    ·    Tap to assist"/>
+          <ui:Label name="practice-keyboard"/>
+          <ui:Label class="touch" name="practice-drag"/>
         </ui:VisualElement>
       </ui:VisualElement>
       <ui:VisualElement name="game" class="cover hidden" picking-mode="Ignore">
@@ -66,18 +66,18 @@
             <ui:Label name="time" class="bold"/>
             <ui:Label name="phase" class="accent"/>
           </ui:VisualElement>
-          <ui:Button name="skip" text="Skip to combat"/>
+          <ui:Button name="skip"/>
           <ui:Label name="warning" class="badge hidden" picking-mode="Ignore"/>
           <ui:Label name="toast" class="badge hidden" picking-mode="Ignore"/>
         </ui:VisualElement>
-        <ui:Button name="pause" text="Pause"/>
+        <ui:Button name="pause"/>
         <ui:Button name="map">
           <ui:VisualElement name="radar" class="cover" picking-mode="Ignore"/>
-          <ui:Label class="map-name nw" text="DESERT" picking-mode="Ignore"/>
-          <ui:Label class="map-name ne" text="OLYMPUS" picking-mode="Ignore"/>
-          <ui:Label class="map-name sw" text="ANDES" picking-mode="Ignore"/>
-          <ui:Label class="map-name se" text="SHRINES" picking-mode="Ignore"/>
-          <ui:Label class="map-name legend" text="Dorado: botín y cofres · Rosa: tienda · Verde: santuario · Morado: altar · Rojo: rival · Gris: criaturas" picking-mode="Ignore"/>
+          <ui:Label class="map-name nw" name="practice-west" picking-mode="Ignore"/>
+          <ui:Label class="map-name ne" name="practice-north" picking-mode="Ignore"/>
+          <ui:Label class="map-name sw" name="practice-south" picking-mode="Ignore"/>
+          <ui:Label class="map-name se" name="practice-east" picking-mode="Ignore"/>
+          <ui:Label class="map-name legend" name="practice-legend" picking-mode="Ignore"/>
         </ui:Button>
         <ui:VisualElement name="stick">
           <ui:VisualElement name="nub" picking-mode="Ignore"/>
@@ -90,9 +90,9 @@
           <ui:Label name="recap" class="kicker"/>
           <ui:Label name="outcome" class="title"/>
           <ui:Label name="totals"/>
-          <ui:Button name="resume" text="Resume" class="primary"/>
-          <ui:Button name="restart" text="Restart practice"/>
-          <ui:Button name="choose" text="Change champion"/>
+          <ui:Button name="resume" class="primary"/>
+          <ui:Button name="restart"/>
+          <ui:Button name="choose"/>
         </ui:VisualElement>
       </ui:VisualElement>
     </ui:VisualElement>

@@ -1,0 +1,625 @@
+variant,run,frame,elapsedMs,marker
+before,1,42,0.064,begin
+before,1,42,1.611,staged
+before,1,42,1.722,camera active
+before,1,42,2.288,ready
+before,1,42,2.303,entered
+before,1,43,3.362,linked
+before,1,43,4.042,reset
+before,1,43,5.968,actor
+before,1,43,19.853,eof
+before,1,44,20.418,actor
+before,1,44,29.908,eof
+before,1,45,30.508,actor
+before,1,45,30.892,eof
+before,1,46,31.141,actor
+before,1,46,31.347,eof
+before,1,47,31.610,actor
+before,1,47,31.974,eof
+before,1,48,32.090,actor
+before,1,48,32.606,eof
+before,1,49,32.816,actor
+before,1,49,32.988,eof
+before,1,50,33.064,actor
+before,1,50,33.319,eof
+before,1,51,33.627,actor
+before,1,51,33.959,eof
+before,1,52,34.200,actor
+before,1,52,34.501,eof
+before,1,53,34.813,actor
+before,1,53,35.008,eof
+before,1,54,35.357,actor
+before,1,54,35.499,eof
+before,1,55,35.916,actor
+before,1,55,36.060,eof
+before,1,56,36.469,actor
+before,1,56,36.626,eof
+before,1,57,38.715,actor
+before,1,57,38.851,eof
+before,1,58,39.004,actor
+before,1,58,39.144,eof
+before,1,59,39.285,actor
+before,1,59,39.433,eof
+before,1,60,39.584,actor
+before,1,60,39.717,eof
+before,1,61,39.875,actor
+before,1,61,40.014,eof
+before,1,62,40.175,actor
+before,1,62,40.319,eof
+before,1,63,40.474,actors built
+before,1,63,41.213,marks
+before,1,63,41.361,world props
+before,1,63,42.442,hud select
+before,1,63,45.605,items
+before,1,63,45.663,camera
+before,1,63,46.580,hud
+before,1,63,46.581,present
+before,1,63,46.586,camera on
+before,1,63,46.589,begin props
+before,1,63,47.121,end props
+before,1,63,47.345,view wired
+before,1,63,48.608,show arena
+before,1,63,59.993,begin pose
+before,1,63,63.728,end pose
+before,1,63,80.458,camera begin
+before,1,63,92.393,camera end
+before,1,63,92.548,eof
+before,1,64,94.537,items
+before,1,64,94.544,camera
+before,1,64,94.559,hud
+before,1,64,95.052,begin pose
+before,1,64,95.124,end pose
+before,1,64,95.245,camera begin
+before,1,64,95.658,camera end
+before,1,65,95.917,items
+before,1,65,95.921,camera
+before,1,65,95.930,hud
+before,1,65,96.009,begin pose
+before,1,65,96.067,end pose
+before,1,65,96.149,camera begin
+before,1,65,96.483,camera end
+before,1,66,96.698,items
+before,1,66,96.701,camera
+before,1,66,96.709,hud
+before,1,66,96.778,begin pose
+before,1,66,96.831,end pose
+before,1,66,96.899,camera begin
+before,1,66,97.159,camera end
+before,1,67,97.278,items
+before,1,67,97.282,camera
+before,1,67,97.288,hud
+before,1,67,97.373,begin pose
+before,1,67,97.424,end pose
+before,1,67,97.492,camera begin
+before,1,67,97.749,camera end
+before,2,42,0.067,begin
+before,2,42,1.661,staged
+before,2,42,1.775,camera active
+before,2,42,2.346,ready
+before,2,42,2.364,entered
+before,2,43,3.415,linked
+before,2,43,4.069,reset
+before,2,43,5.851,actor
+before,2,43,19.801,eof
+before,2,44,20.431,actor
+before,2,44,29.911,eof
+before,2,45,30.619,actor
+before,2,45,31.011,eof
+before,2,46,31.151,actor
+before,2,46,31.362,eof
+before,2,47,31.623,actor
+before,2,47,31.964,eof
+before,2,48,32.146,actor
+before,2,48,32.346,eof
+before,2,49,32.518,actor
+before,2,49,32.669,eof
+before,2,50,32.820,actor
+before,2,50,33.096,eof
+before,2,51,33.215,actor
+before,2,51,33.940,eof
+before,2,52,34.118,actor
+before,2,52,34.402,eof
+before,2,53,34.525,actor
+before,2,53,34.711,eof
+before,2,54,35.249,actor
+before,2,54,35.399,eof
+before,2,55,35.649,actor
+before,2,55,35.797,eof
+before,2,56,36.024,actor
+before,2,56,36.174,eof
+before,2,57,36.391,actor
+before,2,57,36.521,eof
+before,2,58,36.807,actor
+before,2,58,36.960,eof
+before,2,59,37.227,actor
+before,2,59,37.378,eof
+before,2,60,37.767,actor
+before,2,60,37.917,eof
+before,2,61,38.316,actor
+before,2,61,38.453,eof
+before,2,62,38.863,actor
+before,2,62,38.993,eof
+before,2,63,39.419,actors built
+before,2,63,40.131,marks
+before,2,63,40.272,world props
+before,2,63,41.367,hud select
+before,2,63,44.449,items
+before,2,63,44.505,camera
+before,2,63,45.410,hud
+before,2,63,45.411,present
+before,2,63,45.417,camera on
+before,2,63,45.420,begin props
+before,2,63,45.940,end props
+before,2,63,46.162,view wired
+before,2,63,47.382,show arena
+before,2,63,58.601,begin pose
+before,2,63,62.414,end pose
+before,2,63,79.780,camera begin
+before,2,63,91.168,camera end
+before,2,63,91.313,eof
+before,2,64,93.448,items
+before,2,64,93.453,camera
+before,2,64,93.469,hud
+before,2,64,93.918,begin pose
+before,2,64,93.983,end pose
+before,2,64,94.097,camera begin
+before,2,64,94.473,camera end
+before,2,65,94.621,items
+before,2,65,94.623,camera
+before,2,65,94.631,hud
+before,2,65,94.709,begin pose
+before,2,65,94.763,end pose
+before,2,65,94.834,camera begin
+before,2,65,95.113,camera end
+before,2,66,95.324,items
+before,2,66,95.328,camera
+before,2,66,95.335,hud
+before,2,66,95.415,begin pose
+before,2,66,95.469,end pose
+before,2,66,95.541,camera begin
+before,2,66,95.840,camera end
+before,2,67,96.246,items
+before,2,67,96.250,camera
+before,2,67,96.257,hud
+before,2,67,96.331,begin pose
+before,2,67,96.384,end pose
+before,2,67,96.539,camera begin
+before,2,67,96.827,camera end
+poses,1,41,0.056,begin
+poses,1,41,1.500,staged
+poses,1,41,1.595,camera active
+poses,1,41,2.131,ready
+poses,1,41,2.143,entered
+poses,1,42,3.106,linked
+poses,1,42,3.813,reset
+poses,1,42,7.108,actor
+poses,1,42,20.835,eof
+poses,1,43,21.557,actor
+poses,1,43,30.874,eof
+poses,1,44,31.669,actor
+poses,1,44,32.062,eof
+poses,1,45,32.359,actor
+poses,1,45,32.853,camera begin
+poses,1,45,43.668,camera end
+poses,1,45,43.692,eof
+poses,1,46,44.061,actor
+poses,1,46,45.594,eof
+poses,1,47,45.759,actor
+poses,1,47,46.020,eof
+poses,1,48,47.765,actor
+poses,1,48,47.990,eof
+poses,1,49,48.223,actor
+poses,1,49,48.540,eof
+poses,1,50,48.767,actor
+poses,1,50,49.113,eof
+poses,1,51,49.351,actor
+poses,1,51,49.693,eof
+poses,1,52,49.929,actor
+poses,1,52,50.140,eof
+poses,1,53,50.526,actor
+poses,1,53,50.702,eof
+poses,1,54,51.106,actor
+poses,1,54,51.281,eof
+poses,1,55,51.660,actor
+poses,1,55,51.810,eof
+poses,1,56,52.203,actor
+poses,1,56,52.362,eof
+poses,1,57,52.760,actor
+poses,1,57,52.912,eof
+poses,1,58,53.304,actor
+poses,1,58,53.458,eof
+poses,1,59,53.878,actor
+poses,1,59,54.063,eof
+poses,1,60,54.360,actor
+poses,1,60,54.580,eof
+poses,1,61,54.685,actor
+poses,1,61,54.852,eof
+poses,1,62,54.992,actors built
+poses,1,62,55.609,marks
+poses,1,62,55.662,world props
+poses,1,62,56.671,hud select
+poses,1,62,58.063,items
+poses,1,62,58.076,camera
+poses,1,62,58.938,hud
+poses,1,62,58.939,present
+poses,1,62,66.558,begin pose
+poses,1,62,70.101,end pose
+poses,1,62,70.723,eof
+poses,1,63,71.613,items
+poses,1,63,71.617,camera
+poses,1,63,71.628,hud
+poses,1,63,72.015,begin pose
+poses,1,63,72.067,end pose
+poses,1,63,72.144,camera begin
+poses,1,63,73.032,camera end
+poses,1,63,73.196,eof
+poses,1,64,73.323,items
+poses,1,64,73.326,camera
+poses,1,64,73.334,hud
+poses,1,64,73.347,camera on
+poses,1,64,73.352,begin props
+poses,1,64,73.912,end props
+poses,1,64,74.153,view wired
+poses,1,64,75.313,show arena
+poses,1,64,79.028,begin pose
+poses,1,64,79.092,end pose
+poses,1,64,96.070,camera begin
+poses,1,64,96.501,camera end
+poses,1,64,96.524,eof
+poses,1,65,97.884,items
+poses,1,65,97.889,camera
+poses,1,65,97.904,hud
+poses,1,65,97.991,begin pose
+poses,1,65,98.053,end pose
+poses,1,65,98.149,camera begin
+poses,1,65,98.480,camera end
+poses,1,66,98.601,items
+poses,1,66,98.604,camera
+poses,1,66,98.611,hud
+poses,1,66,98.677,begin pose
+poses,1,66,98.730,end pose
+poses,1,66,98.794,camera begin
+poses,1,66,99.043,camera end
+poses,1,67,99.196,items
+poses,1,67,99.199,camera
+poses,1,67,99.205,hud
+poses,1,67,99.283,begin pose
+poses,1,67,99.334,end pose
+poses,1,67,99.399,camera begin
+poses,1,67,99.635,camera end
+poses,1,68,99.794,items
+poses,1,68,99.797,camera
+poses,1,68,99.803,hud
+poses,1,68,99.865,begin pose
+poses,1,68,99.915,end pose
+poses,1,68,99.995,camera begin
+poses,1,68,100.238,camera end
+poses,2,43,0.058,begin
+poses,2,43,1.472,staged
+poses,2,43,1.565,camera active
+poses,2,43,2.120,ready
+poses,2,43,2.131,entered
+poses,2,44,3.134,linked
+poses,2,44,3.852,reset
+poses,2,44,7.182,actor
+poses,2,44,20.609,eof
+poses,2,45,21.259,actor
+poses,2,45,30.538,eof
+poses,2,46,31.482,actor
+poses,2,46,31.889,eof
+poses,2,47,32.156,actor
+poses,2,47,32.639,camera begin
+poses,2,47,43.376,camera end
+poses,2,47,43.406,eof
+poses,2,48,43.807,actor
+poses,2,48,45.298,eof
+poses,2,49,45.479,actor
+poses,2,49,45.735,eof
+poses,2,50,47.314,actor
+poses,2,50,47.529,eof
+poses,2,51,47.840,actor
+poses,2,51,48.151,eof
+poses,2,52,48.381,actor
+poses,2,52,48.702,eof
+poses,2,53,48.957,actor
+poses,2,53,49.301,eof
+poses,2,54,49.550,actor
+poses,2,54,49.767,eof
+poses,2,55,50.233,actor
+poses,2,55,50.396,eof
+poses,2,56,50.776,actor
+poses,2,56,50.932,eof
+poses,2,57,51.342,actor
+poses,2,57,51.515,eof
+poses,2,58,51.890,actor
+poses,2,58,52.060,eof
+poses,2,59,52.443,actor
+poses,2,59,52.620,eof
+poses,2,60,52.990,actor
+poses,2,60,53.144,eof
+poses,2,61,53.556,actor
+poses,2,61,53.708,eof
+poses,2,62,54.128,actor
+poses,2,62,54.301,eof
+poses,2,63,54.399,actor
+poses,2,63,54.559,eof
+poses,2,64,54.699,actors built
+poses,2,64,55.327,marks
+poses,2,64,55.380,world props
+poses,2,64,56.382,hud select
+poses,2,64,57.773,items
+poses,2,64,57.786,camera
+poses,2,64,58.650,hud
+poses,2,64,58.652,present
+poses,2,64,66.183,begin pose
+poses,2,64,69.650,end pose
+poses,2,64,70.241,eof
+poses,2,65,71.005,items
+poses,2,65,71.009,camera
+poses,2,65,71.019,hud
+poses,2,65,71.369,begin pose
+poses,2,65,71.420,end pose
+poses,2,65,71.484,camera begin
+poses,2,65,72.308,camera end
+poses,2,65,72.443,eof
+poses,2,66,72.635,items
+poses,2,66,72.638,camera
+poses,2,66,72.647,hud
+poses,2,66,72.663,camera on
+poses,2,66,72.669,begin props
+poses,2,66,73.229,end props
+poses,2,66,73.481,view wired
+poses,2,66,74.613,show arena
+poses,2,66,78.370,begin pose
+poses,2,66,78.438,end pose
+poses,2,66,95.446,camera begin
+poses,2,66,95.866,camera end
+poses,2,66,95.888,eof
+poses,2,67,97.274,items
+poses,2,67,97.279,camera
+poses,2,67,97.292,hud
+poses,2,67,97.382,begin pose
+poses,2,67,97.438,end pose
+poses,2,67,97.524,camera begin
+poses,2,67,97.840,camera end
+poses,2,68,98.023,items
+poses,2,68,98.026,camera
+poses,2,68,98.034,hud
+poses,2,68,98.103,begin pose
+poses,2,68,98.160,end pose
+poses,2,68,98.233,camera begin
+poses,2,68,98.490,camera end
+poses,2,69,98.606,items
+poses,2,69,98.609,camera
+poses,2,69,98.618,hud
+poses,2,69,98.687,begin pose
+poses,2,69,98.737,end pose
+poses,2,69,98.798,camera begin
+poses,2,69,99.015,camera end
+poses,2,70,99.206,items
+poses,2,70,99.209,camera
+poses,2,70,99.215,hud
+poses,2,70,99.283,begin pose
+poses,2,70,99.329,end pose
+poses,2,70,99.397,camera begin
+poses,2,70,99.588,camera end
+split,1,39,0.067,begin
+split,1,39,1.652,staged
+split,1,39,1.770,camera active
+split,1,39,2.362,ready
+split,1,39,2.375,entered
+split,1,40,3.490,linked
+split,1,40,18.665,eof
+split,1,41,19.298,reset
+split,1,41,23.197,actor
+split,1,41,23.548,eof
+split,1,42,24.096,actor
+split,1,42,33.931,eof
+split,1,43,34.549,actor
+split,1,43,34.970,eof
+split,1,44,35.337,actor
+split,1,44,35.926,camera begin
+split,1,44,47.409,camera end
+split,1,44,47.446,eof
+split,1,45,47.854,actor
+split,1,45,49.213,eof
+split,1,46,49.444,actor
+split,1,46,49.859,eof
+split,1,47,51.474,actor
+split,1,47,51.788,eof
+split,1,48,51.964,actor
+split,1,48,52.570,eof
+split,1,49,52.753,actor
+split,1,49,53.161,eof
+split,1,50,53.354,actor
+split,1,50,53.740,eof
+split,1,51,53.953,actor
+split,1,51,54.196,eof
+split,1,52,54.342,actor
+split,1,52,54.543,eof
+split,1,53,55.139,actor
+split,1,53,55.330,eof
+split,1,54,55.521,actor
+split,1,54,55.700,eof
+split,1,55,56.106,actor
+split,1,55,56.351,eof
+split,1,56,58.062,actor
+split,1,56,58.324,eof
+split,1,57,58.438,actor
+split,1,57,58.625,eof
+split,1,58,58.724,actor
+split,1,58,58.894,eof
+split,1,59,59.051,actor
+split,1,59,59.233,eof
+split,1,60,59.449,actor
+split,1,60,59.651,eof
+split,1,61,59.823,actors built
+split,1,61,60.523,marks
+split,1,61,60.586,world props
+split,1,61,61.736,hud select
+split,1,61,63.319,items
+split,1,61,63.339,camera
+split,1,61,64.296,hud
+split,1,61,64.298,present
+split,1,61,72.676,begin pose
+split,1,61,76.470,end pose
+split,1,61,77.248,eof
+split,1,62,77.957,items
+split,1,62,77.962,camera
+split,1,62,77.974,hud
+split,1,62,77.981,camera on
+split,1,62,77.987,begin props
+split,1,62,78.540,end props
+split,1,62,82.292,begin pose
+split,1,62,82.365,end pose
+split,1,62,88.088,camera begin
+split,1,62,89.047,camera end
+split,1,62,89.263,eof
+split,1,63,90.737,items
+split,1,63,90.745,camera
+split,1,63,90.761,hud
+split,1,63,90.770,view wired
+split,1,63,92.179,show arena
+split,1,63,92.820,begin pose
+split,1,63,92.901,end pose
+split,1,63,107.444,camera begin
+split,1,63,107.901,camera end
+split,1,63,107.929,eof
+split,1,64,108.856,items
+split,1,64,108.863,camera
+split,1,64,108.877,hud
+split,1,64,108.995,begin pose
+split,1,64,109.064,end pose
+split,1,64,109.184,camera begin
+split,1,64,109.574,camera end
+split,1,65,109.744,items
+split,1,65,109.748,camera
+split,1,65,109.756,hud
+split,1,65,109.868,begin pose
+split,1,65,109.923,end pose
+split,1,65,109.999,camera begin
+split,1,65,110.280,camera end
+split,1,66,110.438,items
+split,1,66,110.443,camera
+split,1,66,110.451,hud
+split,1,66,110.518,begin pose
+split,1,66,110.576,end pose
+split,1,66,110.651,camera begin
+split,1,66,110.952,camera end
+split,1,67,111.137,items
+split,1,67,111.140,camera
+split,1,67,111.149,hud
+split,1,67,111.225,begin pose
+split,1,67,111.279,end pose
+split,1,67,111.360,camera begin
+split,1,67,111.614,camera end
+split,2,42,0.069,begin
+split,2,42,1.641,staged
+split,2,42,1.761,camera active
+split,2,42,2.329,ready
+split,2,42,2.341,entered
+split,2,43,3.350,linked
+split,2,43,17.960,eof
+split,2,44,18.369,reset
+split,2,44,21.834,actor
+split,2,44,22.115,eof
+split,2,45,22.322,actor
+split,2,45,31.861,eof
+split,2,46,32.729,actor
+split,2,46,33.117,eof
+split,2,47,33.401,actor
+split,2,47,34.020,camera begin
+split,2,47,44.841,camera end
+split,2,47,44.869,eof
+split,2,48,45.225,actor
+split,2,48,45.782,eof
+split,2,49,45.975,actor
+split,2,49,46.208,eof
+split,2,50,47.288,actor
+split,2,50,47.459,eof
+split,2,51,47.718,actor
+split,2,51,48.087,eof
+split,2,52,48.283,actor
+split,2,52,48.697,eof
+split,2,53,48.870,actor
+split,2,53,49.233,eof
+split,2,54,49.457,actor
+split,2,54,49.667,eof
+split,2,55,50.146,actor
+split,2,55,50.320,eof
+split,2,56,50.732,actor
+split,2,56,50.896,eof
+split,2,57,51.306,actor
+split,2,57,51.462,eof
+split,2,58,51.902,actor
+split,2,58,52.061,eof
+split,2,59,52.453,actor
+split,2,59,52.606,eof
+split,2,60,53.013,actor
+split,2,60,53.173,eof
+split,2,61,53.550,actor
+split,2,61,53.711,eof
+split,2,62,54.064,actor
+split,2,62,54.214,eof
+split,2,63,54.338,actor
+split,2,63,54.564,eof
+split,2,64,54.718,actors built
+split,2,64,55.345,marks
+split,2,64,55.398,world props
+split,2,64,56.422,hud select
+split,2,64,57.839,items
+split,2,64,57.853,camera
+split,2,64,58.713,hud
+split,2,64,58.715,present
+split,2,64,66.307,begin pose
+split,2,64,69.998,end pose
+split,2,64,70.700,eof
+split,2,65,71.488,items
+split,2,65,71.494,camera
+split,2,65,71.504,hud
+split,2,65,71.510,camera on
+split,2,65,71.515,begin props
+split,2,65,72.041,end props
+split,2,65,75.899,begin pose
+split,2,65,75.959,end pose
+split,2,65,81.241,camera begin
+split,2,65,82.229,camera end
+split,2,65,82.439,eof
+split,2,66,83.902,items
+split,2,66,83.907,camera
+split,2,66,83.922,hud
+split,2,66,83.930,view wired
+split,2,66,85.254,show arena
+split,2,66,85.848,begin pose
+split,2,66,85.915,end pose
+split,2,66,99.035,camera begin
+split,2,66,99.491,camera end
+split,2,66,99.514,eof
+split,2,67,102.568,items
+split,2,67,102.575,camera
+split,2,67,102.588,hud
+split,2,67,102.705,begin pose
+split,2,67,102.769,end pose
+split,2,67,102.863,camera begin
+split,2,67,103.309,camera end
+split,2,68,103.541,items
+split,2,68,103.547,camera
+split,2,68,103.554,hud
+split,2,68,103.623,begin pose
+split,2,68,103.675,end pose
+split,2,68,103.742,camera begin
+split,2,68,104.035,camera end
+split,2,69,104.226,items
+split,2,69,104.230,camera
+split,2,69,104.238,hud
+split,2,69,104.315,begin pose
+split,2,69,104.367,end pose
+split,2,69,104.440,camera begin
+split,2,69,104.714,camera end
+split,2,70,104.905,items
+split,2,70,104.908,camera
+split,2,70,104.914,hud
+split,2,70,104.986,begin pose
+split,2,70,105.034,end pose
+split,2,70,105.092,camera begin
+split,2,70,105.319,camera end

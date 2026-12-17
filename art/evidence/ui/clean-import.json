@@ -1,0 +1,22 @@
+{
+  "engine": "6000.7.0f1",
+  "target": "WebGL",
+  "sha256": "9b80a658de4d1c187e583c66936e349599483df0f920e6e20b40843a4f3781b2",
+  "rebuiltLibrary": true,
+  "uniqueProjectImports": 1577,
+  "matchedImports": 1577,
+  "importOrCompilerErrors": 0,
+  "buildWarnings": 2,
+  "checks": {
+    "successfulExit": true,
+    "buildMethodCompleted": true,
+    "expectedScenesOpened": true,
+    "targetMatches": true,
+    "success": true,
+    "defaultMock": true,
+    "verifiedBinary": true
+  },
+  "cloudTokenUnavailable": true,
+  "servicesUnlinked": true,
+  "nativeSymbolsSkipped": false
+}

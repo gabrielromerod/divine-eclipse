@@ -1,0 +1,64 @@
+Starting
+initialized 1560x720 at 10
+fx 0 Rise 0.520
+fx 30 Cast 0.488
+fx 30 Cast 0.273
+fx 30 Cast 0.273
+fx 31 Cast 0.488
+fx 34 Cast 0.488
+fx 37 Cast 0.488
+fx 46 Cast 0.488
+fx 46 Cast 0.273
+fx 46 Cast 0.273
+fx 46 Cast 0.273
+fx 47 Cast 0.273
+fx 47 Chime 0.358
+fx 47 Chime 0.358
+fx 47 Chime 0.358
+fx 47 Cast 0.273
+fx 47 Cast 0.488
+fx 47 Cast 0.273
+fx 47 Cast 0.273
+fx 48 Cast 0.273
+fx 48 Chime 0.358
+fx 48 Chime 0.358
+fx 48 Chime 0.358
+fx 48 Cast 0.273
+fx 48 Cast 0.488
+fx 48 Cast 0.273
+fx 48 Impact 0.260
+fx 48 Impact 0.358
+fx 48 Impact 0.358
+fx 48 Impact 0.358
+fx 49 Impact 0.260
+fx 49 Cast 0.273
+fx 49 Cast 0.273
+fx 49 Cast 0.273
+fx 49 Cast 0.273
+fx 49 Chime 0.358
+fx 49 Chime 0.358
+fx 49 Chime 0.358
+fx 50 Impact 0.260
+fx 50 Cast 0.488
+fx 50 Cast 0.273
+fx 50 Cast 0.273
+fx 50 Chime 0.377
+fx 50 Chime 0.358
+fx 50 Chime 0.358
+fx 50 Chime 0.358
+fx 50 Rise 0.520
+Ordinary mock. 29 attack inputs. Match clock 146.93 s. First place, 28719072 test USDC base units.
+still 62 Victory-ready
+fx 62 Touch 0.390
+still 66 Results-first
+fx 66 Touch 0.390
+still 70 Settlement-first
+fx 70 Touch 0.390
+fx 70 Rise 0.520
+fx 74 Touch 0.390
+still 82 Rankings-ready
+fx 82 Rise 0.520
+fx 82 Touch 0.390
+still 86 Profile-victory
+Layout check on 5 images. No horizontal, vertical or text metric flags in visible Menu controls.
+PASS

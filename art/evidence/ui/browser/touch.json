@@ -1,0 +1,23 @@
+{
+  "metrics": {
+    "viewport": [
+      844,
+      390
+    ],
+    "canvas": [
+      1266,
+      585
+    ],
+    "pixelRatio": 2,
+    "jspi": true,
+    "events": {
+      "touchstart": 15,
+      "touchmove": 12,
+      "touchend": 15,
+      "touchcancel": 0
+    }
+  },
+  "fieldEntered": true,
+  "faults": [],
+  "ok": true
+}

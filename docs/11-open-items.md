@@ -9,8 +9,9 @@ The [server prototype](16-gameplay-script.md) implements a four-seat match with 
 ## Server follow-up
 
 - Obtain team consensus on the [two-minute preparation and contract-funded armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md). Keep the eclipse start at minute 5.
-- Check the full menu and results flow on two computers. Verify reconnect, resume and restart recovery against [the failure rules](10-reconnection-and-failures.md).
-- Add player controls for contract acceptance and cooperative splits. Validate the operator console separately from its API.
+- Verify [the client journey](17-client-states-and-screens.md) on two computers and physical mobile devices. The loopback test covers reconnect to the same running process. Rebuilding an active fight after a server restart and enforcing the planned [disconnect window](10-reconnection-and-failures.md) still need server work.
+- Test the contract and split controls with human teammates. The prototype still needs an operator to complete Divine Alliance. Validate the operator console separately from its API.
+- Move tutorial completion and portrait choice into the shared profile when its API supports them. Until then the Live adapter stores these fields locally and the queue gate is client-side.
 
 ## Arena practice · December 16, 2026
 

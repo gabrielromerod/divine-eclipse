@@ -1,0 +1,257 @@
+Starting
+initialized 960x720 at 10
+cue 0 training/welcome 9.600
+lesson welcome path 0 start 0.00
+still 9 Tutorial-welcome
+fx 74 Touch 0.390
+fx 74 Chime 0.260
+solved welcome 7.40 at 0.0,12.4
+at 100 welcome 10.00 over 9.6 modal False dt 0.1
+cue 100 training/funds 11.325
+lesson funds path 0 start 0.00
+still 110 Tutorial-funds
+fx 189 Touch 0.390
+fx 189 Chime 0.260
+solved funds 8.80 at 0.0,12.4
+at 100 funds 10.00 over 11.325 modal False dt 0.1
+cue 218 training/future 8.975
+lesson future path 0 start 0.00
+still 228 Tutorial-future
+fx 289 Touch 0.390
+fx 289 Chime 0.260
+solved future 7.00 at 0.0,12.4
+cue 313 training/pot 10.875
+lesson pot path 0 start 0.00
+still 323 Tutorial-pot
+fx 398 Touch 0.390
+fx 398 Chime 0.260
+solved pot 8.40 at 0.0,12.4
+at 100 pot 10.00 over 10.875 modal False dt 0.1
+cue 427 training/stake 10.675
+lesson stake path 0 start 0.00
+still 437 Tutorial-stake
+fx 511 Touch 0.390
+fx 511 Chime 0.260
+solved stake 8.30 at 0.0,12.4
+at 100 stake 10.00 over 10.675 modal False dt 0.1
+cue 539 training/map 9.125
+lesson map path 0 start 0.00
+still 549 Tutorial-map
+fx 611 Touch 0.390
+fx 611 Chime 0.260
+solved map 7.10 at 0.0,12.4
+cue 635 training/olympus 8.925
+lesson olympus path 0 start 0.00
+still 645 Tutorial-olympus
+fx 705 Touch 0.390
+fx 705 Chime 0.260
+solved olympus 6.90 at 0.0,12.4
+cue 729 training/desert 9.550
+lesson desert path 0 start 0.00
+still 739 Tutorial-desert
+fx 804 Touch 0.390
+fx 804 Chime 0.260
+solved desert 7.40 at 0.0,12.4
+cue 829 training/shrines 9.425
+lesson shrines path 0 start 0.00
+still 839 Tutorial-shrines
+fx 903 Touch 0.390
+fx 903 Chime 0.260
+solved shrines 7.30 at 0.0,12.4
+cue 928 training/andes 10.000
+lesson andes path 0 start 0.00
+still 938 Tutorial-andes
+fx 1007 Touch 0.390
+fx 1007 Chime 0.260
+solved andes 7.80 at 0.0,12.4
+at 100 andes 10.00 over 10 modal False dt 0.1
+cue 1033 training/move 8.375
+lesson move path 1 start 3.15
+still 1043 Tutorial-move
+fx 1054 Chime 0.260
+solved move 2.10 at 0.0,14.1
+still 1093 Tutorial-move-action
+cue 1122 training/cache 8.200
+lesson cache path 0 start 1.65
+still 1132 Tutorial-cache
+fx 1187 Touch 0.390
+fx 1187 Chime 0.260
+solved cache 6.40 at 0.0,14.1
+cue 1209 training/basic 8.850
+lesson basic path 1 start 6.50
+still 1219 Tutorial-basic
+fx 1236 Cast 0.273
+fx 1239 Chime 0.260
+solved basic 3.00 at 0.0,14.1
+still 1269 Tutorial-basic-action
+cue 1303 training/one 8.150
+lesson one path 1 start 6.50
+still 1313 Tutorial-one
+fx 1343 Chime 0.260
+fx 1343 Cast 0.488
+solved one 4.00 at 0.0,14.1
+still 1363 Tutorial-one-action
+cue 1390 training/two 8.700
+lesson two path 1 start 6.50
+still 1400 Tutorial-two
+fx 1432 Chime 0.260
+fx 1432 Cast 0.488
+solved two 4.20 at 0.0,14.1
+still 1450 Tutorial-two-action
+cue 1482 training/ultimate 10.325
+lesson ultimate path 1 start 6.50
+still 1492 Tutorial-ultimate
+fx 1528 Chime 0.260
+fx 1528 Cast 0.488
+solved ultimate 4.60 at 0.0,14.1
+still 1542 Tutorial-ultimate-action
+at 100 ultimate 10.00 over 10.325 modal False dt 0.1
+cue 1590 training/floor 8.875
+lesson floor path 1 start 4.78
+still 1600 Tutorial-floor
+fx 1604 Chime 0.260
+solved floor 1.40 at 0.0,15.6
+still 1650 Tutorial-floor-action
+cue 1684 training/minor 10.025
+lesson minor path 1 start 1.92
+fx 1689 Impact 0.260
+still 1694 Tutorial-minor
+fx 1705 Impact 0.260
+fx 1711 Cast 0.273
+fx 1721 Cast 0.273
+fx 1722 Impact 0.260
+fx 1731 Cast 0.273
+fx 1738 Impact 0.260
+fx 1741 Cast 0.273
+fx 1742 Chime 0.260
+solved minor 5.80 at 0.0,15.6
+still 1744 Tutorial-minor-action
+at 100 minor 10.00 over 10.025 modal False dt 0.1
+cue 1789 training/boss 9.025
+lesson boss path 0 start 3.15
+still 1799 Tutorial-boss
+fx 1860 Touch 0.390
+fx 1860 Chime 0.260
+solved boss 7.00 at 0.0,15.6
+cue 1884 training/accept 8.575
+lesson accept path 0 start 15.45
+still 1894 Tutorial-accept
+fx 1952 Touch 0.390
+fx 1952 Chime 0.260
+solved accept 6.70 at 0.0,15.6
+cue 1975 training/altar 10.875
+lesson altar path 3 start 15.45
+still 1985 Tutorial-altar
+still 2035 Tutorial-altar-action
+fx 2068 Chime 0.260
+solved altar 9.30 at -0.2,30.1
+at 100 altar 10.00 over 10.875 modal False dt 0.1
+cue 2089 training/ledger 9.800
+lesson ledger path 0 start 17.68
+still 2099 Tutorial-ledger
+fx 2166 Touch 0.390
+fx 2166 Chime 0.260
+solved ledger 7.60 at -0.2,30.1
+at 100 ledger 10.00 over 9.8 modal False dt 0.1
+cue 2192 training/pickup 9.075
+lesson pickup path 1 start 7.93
+still 2202 Tutorial-pickup
+fx 2222 Chime 0.260
+solved pickup 3.00 at 0.0,36.7
+still 2252 Tutorial-pickup-action
+cue 2288 training/secure 8.650
+lesson secure path 1 start 22.35
+still 2298 Tutorial-secure
+fx 2339 Chime 0.260
+solved secure 5.10 at -0.8,54.6
+still 2348 Tutorial-secure-action
+cue 2380 training/lost 10.000
+lesson lost path 0 start 42.23
+still 2390 Tutorial-lost
+fx 2459 Touch 0.390
+fx 2459 Chime 0.260
+solved lost 7.80 at -0.8,54.6
+at 100 lost 10.00 over 10 modal False dt 0.1
+cue 2485 training/alliance 11.400
+lesson alliance path 0 start 42.23
+still 2495 Tutorial-alliance
+fx 2574 Touch 0.390
+fx 2574 Chime 0.260
+solved alliance 8.80 at -0.8,54.6
+at 100 alliance 10.00 over 11.4 modal False dt 0.1
+cue 2604 training/trade 9.450
+lesson trade path 0 start 4.38
+still 2614 Tutorial-trade
+fx 2678 Touch 0.390
+fx 2678 Chime 0.260
+solved trade 7.30 at -0.8,54.6
+cue 2703 training/forge 10.000
+lesson forge path 0 start 4.38
+still 2713 Tutorial-forge
+fx 2782 Touch 0.390
+fx 2782 Chime 0.260
+solved forge 7.80 at -0.8,54.6
+at 100 forge 10.00 over 10 modal False dt 0.1
+cue 2808 training/combat 8.700
+lesson combat path 0 start 0.00
+still 2818 Tutorial-combat
+fx 2876 Touch 0.390
+fx 2876 Chime 0.260
+solved combat 6.70 at 0.0,12.4
+cue 2900 training/exit 9.550
+lesson exit path 1 start 5.10
+still 2910 Tutorial-exit
+fx 2925 Chime 0.260
+solved exit 2.50 at 0.0,16.3
+still 2960 Tutorial-exit-action
+cue 3000 training/return 8.325
+lesson return path 1 start 3.85
+still 3010 Tutorial-return
+fx 3021 Chime 0.260
+solved return 2.10 at 0.0,15.0
+still 3060 Tutorial-return-action
+cue 3088 training/relic 10.850
+lesson relic path 0 start 2.57
+still 3098 Tutorial-relic
+fx 3173 Touch 0.390
+fx 3173 Chime 0.260
+solved relic 8.40 at 0.0,15.0
+at 100 relic 10.00 over 10.85 modal False dt 0.1
+cue 3201 training/prizes 10.775
+lesson prizes path 0 start 2.57
+still 3211 Tutorial-prizes
+fx 3285 Touch 0.390
+fx 3285 Chime 0.260
+solved prizes 8.30 at 0.0,15.0
+at 100 prizes 10.00 over 10.775 modal False dt 0.1
+cue 3314 training/leave 11.175
+lesson leave path 0 start 2.57
+still 3324 Tutorial-leave
+fx 3402 Touch 0.390
+fx 3402 Chime 0.260
+solved leave 8.70 at 0.0,15.0
+at 100 leave 10.00 over 11.175 modal False dt 0.1
+cue 3431 training/disconnect 11.175
+lesson disconnect path 0 start 2.57
+still 3441 Tutorial-disconnect
+fx 3519 Touch 0.390
+fx 3519 Chime 0.260
+solved disconnect 8.70 at 0.0,15.0
+at 100 disconnect 10.00 over 11.175 modal False dt 0.1
+cue 3548 training/settle 9.775
+lesson settle path 0 start 2.57
+still 3558 Tutorial-settle
+fx 3625 Touch 0.390
+fx 3625 Chime 0.260
+solved settle 7.60 at 0.0,15.0
+at 100 settle 10.00 over 9.775 modal False dt 0.1
+cue 3651 training/finish 9.450
+lesson finish path 0 start 2.57
+still 3661 Tutorial-finish
+fx 3725 Touch 0.390
+fx 3725 Chime 0.260
+solved finish 7.30 at 0.0,15.0
+fx 3750 Rise 0.520
+still 3751 Tutorial-completed
+Layout check on 50 images. No horizontal, vertical or text metric flags in visible Menu controls.
+PASS

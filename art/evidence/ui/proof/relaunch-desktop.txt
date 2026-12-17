@@ -1,0 +1,25 @@
+Starting
+initialized 1280x720 at 10
+fx 12 Rise 0.520
+fighting auth + reconstruction 148 frames 1212.27 ms. p95 22.42, max 55.51 ms.
+still 16 Home-fighting
+fx 16 Touch 0.390
+still 61 Match-restored
+fx 61 Rise 0.520
+pre-settlement auth + reconstruction 195 frames 1553.42 ms. p95 24.45, max 49.69 ms.
+still 65 Home-pre-settlement
+fx 65 Touch 0.390
+still 85 Results-restored
+fx 85 Rise 0.520
+foregone auth + reconstruction 44 frames 203.43 ms. p95 31.05, max 44.38 ms.
+still 89 Home-foregone
+fx 89 Touch 0.390
+still 99 Abandoned-restored
+fx 99 Touch 0.390
+fx 99 Rise 0.520
+fx 104 Touch 0.390
+fx 116 Touch 0.390
+After exit | activity 500000 | forfeited 500000 | armor 3000000 | payout 3000000 | net -2000000
+still 124 Detail-forfeited
+Layout check on 7 images. No horizontal, vertical or text metric flags in visible Menu controls.
+PASS

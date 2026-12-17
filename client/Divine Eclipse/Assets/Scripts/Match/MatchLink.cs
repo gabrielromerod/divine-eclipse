@@ -39,7 +39,7 @@ namespace DivineEclipse.Match
                 try { Handle(raw); }
                 catch (Exception error) { Debug.LogException(error); }
             }
-            if (socket.Failure != null) { hud.Say(socket.Failure); hud.Lost(Quit); }
+            if (socket.Failure != null) { hud.Say(Words.T("screen.Offline")); hud.Lost(Quit); }
             SyncClock();
             mirror.Smooth(dt);
             hud.Money(earnings, armor, pieces);
@@ -53,8 +53,10 @@ namespace DivineEclipse.Match
                 case "Snapshot": Frame(JsonUtility.FromJson<SnapshotMessage>(raw)); break;
                 case "Welcome": var w = JsonUtility.FromJson<WelcomeMessage>(raw); earnings = w.earnings; armor = w.armor; break;
                 case "BalanceChanged": var b = JsonUtility.FromJson<BalanceMessage>(raw); earnings = b.earnings; armor = b.armor; break;
-                case "PhaseChanged": hud.Say("Fase: " + JsonUtility.FromJson<PhaseMessage>(raw).state); break;
-                case "Error": hud.Say("Servidor: " + JsonUtility.FromJson<Typed>(raw).code); break;
+                case "PhaseChanged": var phase="phase."+JsonUtility.FromJson<PhaseMessage>(raw).state;
+                    if(Words.Has(phase))hud.Say(Words.T(phase));
+                    break;
+                case "Error": hud.Say(Words.Describe(JsonUtility.FromJson<Typed>(raw).code)); break;
                 case "MatchEnded": Ended(raw); break;
             }
         }

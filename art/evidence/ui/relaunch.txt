@@ -1,0 +1,20 @@
+Unity 6000.7.0f1 | seed PID 55492 | restore PID 68743
+Each restored state compared with uninterrupted play at the same clock.
+The digest covers the profile, tutorial, pending entry, every event ID and amount, receipts, balance, wins and the active match checksum.
+case | landing | balance in test USDC base units | results | activity | replay ms
+lesson | Tutorial | 0 | 0 | 0 | 6
+waiting | Queue | 20000000 | 0 | 1 | 0
+assigned | Draft | 20000000 | 0 | 1 | 8
+intent | Draft | 20000000 | 0 | 1 | 2
+expired | Cancelled | 20000000 | 1 | 1 | 2
+paid | Loading | 11999999 | 1 | 3 | 12
+moving | Loading | 11999999 | 1 | 4 | 64
+disconnected | Loading | 11999999 | 1 | 4 | 361
+fighting | Loading | 11999999 | 1 | 4 | 651
+foregone | Abandoned | 8397499 | 3 | 17 | 41
+pre-settlement | Results | 13397499 | 2 | 10 | 818
+post-settlement | Results | 13397499 | 2 | 10 | 0
+refund | Cancelled | 13397499 | 3 | 13 | 0
+receipt | Home | 13397499 | 2 | 10 | 0
+repeat | Draft | 13397499 | 2 | 10 | 1
+PASS

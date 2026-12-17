@@ -1,0 +1,2 @@
+7e3bfeb44281 · sample 2 · Mobile preset
+Metal: Vertex or Fragment Shader "Universal Render Pipeline/Lit" requires a ComputeBuffer at index 6 to be bound, but none provided. Skipping draw calls to avoid crashing.

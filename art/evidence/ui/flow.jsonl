@@ -1,0 +1,7 @@
+{"fullName":"DivineEclipse.Experience.Tests.FlowTests.AdaptersHaveTheSameSurface","status":"Passed","duration":0.0036343,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.FlowTests.AllPagesAreReachableAndRejectionsAreAtomic","status":"Passed","duration":0.0421261,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.FlowTests.EveryMatchTransition","status":"Passed","duration":0.0010091,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.AbandonmentReturnsIntactStakeWithoutTicket","status":"Passed","duration":0.8691256,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.FullJourneyAndSettlementAreIdempotent","status":"Passed","duration":1.7879171,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.InterruptedFundingNeverCharges","status":"Passed","duration":0.0146093,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.RefundOnce","status":"Passed","duration":0.0089247,"message":null,"stackTrace":null}

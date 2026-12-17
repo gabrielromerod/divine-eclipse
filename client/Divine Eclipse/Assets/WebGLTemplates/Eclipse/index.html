@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090919">
+<title>@@game@@ · @@subtitle@@</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%230f0c25' stroke='%23f6c86b' stroke-width='4'/%3E%3Cpath fill='%23f6c86b' d='M32 0l3 13-3 7-3-7zM32 44l3 7-3 13-3-13zM0 32l13-3 7 3-7 3zM44 32l7-3 13 3-13 3z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Cinzel;src:url(TemplateData/Cinzel.ttf);font-display:swap}
+:root{color-scheme:dark;background:#070714;color:#ffe2ae;font-family:Cinzel,serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{position:fixed;inset:0;margin:0;overflow:hidden;-webkit-user-select:none;user-select:none}
+main{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  display:grid;place-items:center;container-type:size}
+canvas{display:block;outline:none;touch-action:none;background:#09091b;
+  width:min(100vw,216.666667vh);height:min(100vh,75vw)}
+@supports(width:1cqw){
+  canvas{width:min(100cqw,216.666667cqh);height:min(100cqh,75cqw)}
+}
+#veil{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;
+  background:radial-gradient(ellipse at 50% 32%,#3b2849 0,#1d183d 34%,#0d0d25 63%,#070714 91%)}
+#veil:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.56;
+  background:radial-gradient(1px 1px at 19% 21%,#fff7db 50%,transparent 80%) 0 0/93px 81px,
+    radial-gradient(1.3px 1.3px at 72% 60%,#f8b990 24%,transparent 88%) 0 0/161px 131px,
+    radial-gradient(1px 1px at 24% 92%,#faf6ff 20%,transparent 88%) 0 0/119px 166px}
+#seal{position:relative;width:min(33vmin,270px);aspect-ratio:1;border:1px solid #ecbf7266;border-radius:50%;
+  background:radial-gradient(#0000 56%,#e699482b 57%,#f99e4b00 70%);margin:2vmin auto 4.5vmin}
+#seal:before{content:"";position:absolute;inset:4%;border-radius:50%;background:repeating-conic-gradient(#ffe4aa 0deg .6deg,transparent .75deg 7.5deg);
+  mask:radial-gradient(closest-side,transparent 91%,#000 92%);animation:turn 80s linear infinite}
+#seal:after{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 50% 80%,#121127 0,#08091b 71%);
+  border:1px solid #ffe2a0;box-shadow:0 -.55vmin .9vmin #fff4cc,0 -.8vmin 2vmin #ffa74c,0 -.5vmin 5vmin #f37b3d88,0 0 10vmin #cd336944}
+#seal i{position:absolute;width:2vmin;height:4vmin;left:calc(50% - 1vmin);top:-2vmin;background:#ffdf9a;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);z-index:1}
+#seal i:nth-child(2){top:auto;bottom:-2vmin}
+#seal i:nth-child(3),#seal i:nth-child(4){top:calc(50% - 2vmin);left:-1vmin;transform:rotate(90deg)}
+#seal i:nth-child(4){left:auto;right:-1vmin}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#seal:before{animation:none}}
+h1,p,button,progress{position:relative;margin:0}
+h1{font-size:clamp(24px,6.9vmin,72px);font-weight:500;letter-spacing:.065em;line-height:1.22}
+p{font:600 clamp(11px,1.85vmin,20px) Cinzel,serif;letter-spacing:.24em;margin-top:.75vmin;color:#efcb8b}
+#failure p{margin-bottom:1em}
+#entry{display:grid;place-items:center;margin-top:5vmin;min-height:52px}
+button{min-width:clamp(200px,36vmin,290px);min-height:48px;cursor:pointer;
+  color:#fff1d4;border:1px solid #efc176;background:#962747;
+  border-radius:3px 11px;font:600 clamp(16px,2.4vmin,22px) Cinzel,serif;letter-spacing:.04em}
+button:hover,button:focus-visible{outline:2px solid #ffe4a7;outline-offset:3px;background:#b62e50}
+progress{width:min(53vw,292px);height:4px;appearance:none;border:none;background:#514052;color:#ffd27f;accent-color:#ffd27f}
+progress::-webkit-progress-bar{background:#514052}
+progress::-webkit-progress-value{background:#ffd27f}
+progress::-moz-progress-bar{background:#ffd27f}
+</style>
+</head>
+<body>
+<main id="player">
+  <canvas id="unity-canvas" width="1280" height="720" tabindex="-1" aria-label="@@game@@"></canvas>
+  <section id="veil">
+    <div id="seal" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1>@@game@@</h1><p>@@subtitle@@</p>
+    <div id="entry">
+      <progress max="1" value="0" aria-label="@@state.loading@@"></progress>
+      <button id="play" hidden>@@title.action@@</button>
+      <div id="failure" role="alert" hidden><p>@@state.error@@</p><button id="retry">@@go.retry@@</button></div>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+const canvas=document.querySelector("canvas");
+const veil=document.getElementById("veil"), bar=document.querySelector("progress");
+const play=document.getElementById("play"), failure=document.getElementById("failure");
+function fail(reason) {
+  console.error(reason);
+  bar.hidden=play.hidden=true;
+  veil.hidden=failure.hidden=false;
+  document.getElementById("retry").focus();
+}
+document.getElementById("retry").onclick=()=>location.reload();
+// Let Unity initialize the Web Audio context before the first pointer/keyboard gesture.
+// The player starts on the next Unity frame, so no opening lines elapse behind this page.
+function enter() {
+  if(!failure.hidden)return;
+  veil.hidden=true;
+  canvas.focus({preventScroll:true});
+}
+play.onclick=enter;
+window["journeyReady"]=function() {
+  if(veil.hidden)return 1;
+  if(play.hidden && failure.hidden){
+    bar.hidden=true;
+    play.hidden=false;
+    play.focus({preventScroll:true});
+  }
+  if(navigator.getGamepads && window.isSecureContext && document.hasFocus()) {
+    try{
+      if(Array.from(navigator.getGamepads()).some(p=>p&&p.buttons[0]&&p.buttons[0].pressed))enter();
+    }catch(_){ /* An embedded player may not have access to gamepads. */ }
+  }
+  return 0;
+};
+document.addEventListener("keydown",e=>{
+  if(!play.hidden&&!veil.hidden&&(e.key==="Enter"||e.key===" ")){
+    e.preventDefault();
+    enter();
+  }
+});
+const settings={
+  companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+  productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+  productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+  frameworkUrl:"Build/{{{ FRAMEWORK_FILENAME }}}",
+#if PROGRESSIVE_ASSET_LOADING
+  primaryDataUrls: {{{ JSON.stringify(PRIMARY_DATA_FILES) }}},
+  secondaryDataUrls: {{{ JSON.stringify(SECONDARY_DATA_FILES) }}},
+#else
+  dataUrl:"Build/{{{ DATA_FILENAME }}}",
+#endif
+#if USE_WASM
+  codeUrl:"Build/{{{ CODE_FILENAME }}}",
+#endif
+#if SYMBOLS_FILENAME
+  symbolsUrl:"Build/{{{ SYMBOLS_FILENAME }}}",
+#endif
+  streamingAssetsUrl:"StreamingAssets",
+  fullscreenElementID:"player",
+  autoSyncPersistentDataPath:true,
+  devicePixelRatio:Math.min(devicePixelRatio||1,1.5)
+};
+const loader=document.createElement("script");
+loader.src="Build/{{{ LOADER_FILENAME }}}";
+loader.onerror=fail;
+loader.onload=()=>createUnityInstance(canvas,settings,fraction=>bar.value=fraction)
+  .then(()=>window["journeyReady"]()).catch(fail);
+document.head.appendChild(loader);
+</script>
+</body>
+</html>

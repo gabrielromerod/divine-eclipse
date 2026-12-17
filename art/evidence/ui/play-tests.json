@@ -1,0 +1,39 @@
+{
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "fullName": "DivineEclipse.Arena.Tests.ArenaHudStates.ArenaPractice",
+      "status": "Passed",
+      "duration": 0.400222,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DivineEclipse.Experience.PlayTests.JourneyHudStates.Desktop",
+      "status": "Passed",
+      "duration": 0.8055316,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DivineEclipse.Experience.PlayTests.JourneyHudStates.Phone",
+      "status": "Passed",
+      "duration": 0.5556563,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "DivineEclipse.Experience.PlayTests.JourneyHudStates.Tablet",
+      "status": "Passed",
+      "duration": 0.4128843,
+      "message": null,
+      "stackTrace": null
+    }
+  ]
+}

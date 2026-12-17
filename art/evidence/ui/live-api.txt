@@ -1,0 +1,45 @@
+Integration | Menu UI → LiveBackend → unmodified Divine.Api on loopback
+Temporary SQLite, development signatures and simulated test USDC only.
+No server settings or operator key are stored in this report.
+Advertised rules {"cluster": null, "combatEndSeconds": 900, "curve": {"baseDurability": 100, "maxGain": 200, "midpoint": 6000000}, "fundingSeconds": 60, "maxArmor": 20000000, "maxEntryStake": 15000000, "preparationSeconds": 120, "roomSize": 4, "rulesVersion": "2026-12-16", "suddenDeathSeconds": 60, "ticket": 2000000, "walletMode": "simulated"}
+Manual test clock advances from preparation to sudden death. Commands and snapshots are real WebSocket messages.
+Isolated operator finished m1 after all 4 places were decided.
+Ledger entries 25. All 16 remaining balances equal zero.
+Starting
+initialized 1280x720 at 10
+fx 3 Touch 0.390
+Selected Live from debug menu. Config, countries, shop loaded.
+fx 21 Touch 0.390
+fx 21 Touch 0.390
+fx 21 Touch 0.390
+fx 30 Touch 0.390
+fx 30 Touch 0.390
+Challenge, dev verification, profile and tutorial gate confirmed.
+fx 32 Rise 0.520
+Development faucet delivered 20000000 test USDC base units
+fx 41 Rise 0.520
+fx 1368 Touch 0.390
+fx 1370 Touch 0.390
+fx 1373 Touch 0.390
+Queue, cancel, bot fill, 16 champions, slot selection (3 + 1 + 0 test USDC) and payment confirmed. Match m1
+Paid champion moved 2.08 m on authoritative snapshots. Seq 7
+stream rejoined at 7
+received combat
+received sudden
+fx 3948 Touch 0.390
+fx 3951 Touch 0.390
+fx 3951 Rise 0.520
+fx 3957 Touch 0.390
+Reopened pending result after leaving the arena. No active controls, premature result or abandonment.
+waiting on operator
+fx 8942 Rise 0.520
+fx 8942 Touch 0.390
+Settlement 7130000 credited once. Balance 21130000 test USDC base units.
+fx 8948 Rise 0.520
+fx 8957 Rise 0.520
+fx 8960 Rise 0.520
+fx 8967 Touch 0.390
+Receipt, activity de-duplication, lifetime stats, 16 plates, pantheon, player and country rankings returned.
+fx 8970 Rise 0.520
+Signed out and returned to an isolated mock with no session token.
+PASS
