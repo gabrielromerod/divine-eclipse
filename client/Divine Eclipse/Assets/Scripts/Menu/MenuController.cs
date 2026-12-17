@@ -32,7 +32,20 @@ namespace DivineEclipse.Menu
             return mode==Adapter.Live?new LiveBackend(Settings.address):
                 new MockBackend(new JournalStore(JournalFolder),latency:Settings.delayMilliseconds);
         }
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // Browsers may suspend audio until the player interacts with the canvas.
+        // Avoid advancing the first Timeline or a restored lesson before that input.
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern int JourneyReady();
+        System.Collections.IEnumerator Start()
+        {
+            while(JourneyReady()==0) yield return null;
+            yield return null;
+            StartMenu();
+        }
+        void StartMenu()
+#else
         void Start()
+#endif
         {
             Settings=GameSettings.Load();
             Options=Preferences.Read();Options.Apply();

@@ -19,7 +19,12 @@ namespace DivineEclipse.Menu
             music.loop=true;
             foreach(string name in new[]{"Touch","Chime","Rise","Cast","Impact"})
                 cues.Add(name,Resources.Load<AudioClip>("Journey/Audio/"+name));
-            Volume();music.Play();
+            Volume();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            StartCoroutine(StartWebMusic());
+#else
+            music.Play();
+#endif
         }
         void Volume()
         {
