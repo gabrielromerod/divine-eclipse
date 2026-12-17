@@ -17,7 +17,14 @@ export function headlessIdentities(){
     return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(path,'utf8'))));
   });
 }
+// Lock the raw ed25519 signing input to the server's exact single-use Devnet message.
+// In particular, a prefix and a suffix do not authorize arbitrary bytes between them.
+export function assertLogin(value){
+  const shape=/^Sign in to Divine Eclipse: [0-9a-f]{32} \(Solana Devnet only\)$/;
+  if(typeof value!=='string'||!shape.test(value)||value.includes('\n'))throw Error('CHALLENGE_REJECTED');
+}
 function signChallenge(key,challenge){
+  assertLogin(challenge);
   const prefix=Buffer.from('302e020100300506032b657004220420','hex');
   const privateKey=createPrivateKey({key:Buffer.concat([prefix,key.secretKey.slice(0,32)]),format:'der',type:'pkcs8'});
   return bs58.encode(sign(null,Buffer.from(challenge,'utf8'),privateKey));
@@ -48,15 +55,22 @@ async function ticket(player,key,room){
 }
 
 export async function players(base,level,keys) {
+  assert.ok(/^http:\/\/127\.0\.0\.1:[1-9]\d{3,4}$/.test(base)&&new URL(base).origin===base);
+  assert.equal(new Set(keys.map(k=>k.publicKey.toString())).size,4);
   const cfg=await (await fetch(base+'/config',{redirect:'error'})).json();
   assert.equal(cfg.cluster,'devnet');assert.equal(cfg.ledger,'magicblock');
   assert.equal(cfg.treasury,treasury.toString());assert.equal(cfg.program,program.toString());
+  assert.equal(cfg.mint,mint.toString());assert.equal(cfg.ticket,2_000_000);
+  assert.ok(cfg.modes.includes('solana'));
   const users=keys.map(k=>new Player(base,k.publicKey.toString(),'solana',level));
   try{
     for(const [i,p] of users.entries())await p.login(c=>signChallenge(keys[i],c));
     for(const p of users)await p.queue(0);
     const rooms=await Promise.all(users.map(p=>p.room()));
-    assert.ok(rooms.every(r=>r.id===rooms[0].id&&r.players.every(w=>!w.bot)));
+    const roster=rooms[0].players.map(w=>w.wallet);
+    assert.deepEqual([...roster].sort(),users.map(p=>p.wallet).sort());
+    assert.ok(rooms.every((r,i)=>r.id===rooms[0].id&&r.players.every((w,j)=>!w.bot&&w.wallet===roster[j])
+      &&roster[users[i].me]===users[i].wallet));
     const tickets=await Promise.all(users.map(async(p,i)=>{
       const list=await p.api(p.url+'/champions');
       const wanted=list.champions.filter(c=>c.pantheonMine)[i];
