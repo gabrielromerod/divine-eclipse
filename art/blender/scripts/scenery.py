@@ -430,6 +430,12 @@ def inca(reg):
     reg.scatter(['Quenua','TreeFern','TreeFern'],56,(-64,46,-22,77),reserved,(.79,1.31),1.86)
     reg.scatter(['Quenua','TreeFern'],38,exclude=reserved)
     reg.scatter(['Outcrop'],31,exclude=reserved,sc=(.43,1.11))
+    # Keep the climbing sightline from the southwest pickup clear at the
+    # fixed camera yaw. Retain the full spacing of the older canopy.
+    for spot in reg.spots:
+        if spot['id']!=reg.prefix+'Quenua':continue
+        x,z=local(reg.i,spot['x'],spot['z'])
+        if z>69 and abs(x+z-(41+66))<1.4:spot['size']=min(spot['size'],.81)
     reg.wildlife([(-48,64),(-13,63),(34,51)])
     def ichu(m,g,p):
         if p.x>22 and p.y<-44:plant(m,g,p,7,g.uniform(.73,1.36),.19)
