@@ -734,6 +734,7 @@ ending.provisional	The match ledger stays provisional here. Check settlement for
 ending.prize	Placement prize
 ending.gear	Armor returned
 ending.other	Other credits
+ending.spent	Other spending
 ending.credit	Payout
 ending.debit	Ticket and stake
 ending.net	Wallet change

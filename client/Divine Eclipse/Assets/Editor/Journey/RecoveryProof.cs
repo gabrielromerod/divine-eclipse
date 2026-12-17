@@ -60,6 +60,21 @@ namespace DivineEclipse.Tools
                     yield return WaitFor(()=>App.Flow.Here==Page.Abandoned,"return to abandonment");
                     Expect(App.ArmorAtExit==3000000&&App.Forfeit==500000,"forfeit mismatch");
                     yield return Shot("Abandoned-restored");
+                    string id=App.Match.Id;
+                    Submit("go.home");yield return Frames(4);
+                    wall+=(App.Rules.combatEndSeconds+App.Rules.suddenDeathSeconds)*1000L;
+                    yield return WaitFor(()=>App.Account.history.Any(r=>r.id==id),"post-exit settlement");
+                    Submit("go.history");
+                    yield return WaitFor(()=>App.Flow.Here==Page.History&&!App.Flow.Busy,"load history");
+                    yield return Frames(5);
+                    Submit("open-"+id);
+                    yield return WaitFor(()=>App.Flow.Here==Page.Detail&&!App.Flow.Busy,"open exit statement");
+                    var r=App.Selected;
+                    Expect(r.id==id&&r.forfeit==500000&&r.payout==3000000,"incorrect forfeited amount");
+                    Expect(r.prize+r.returned+r.share+r.OtherActivity-r.forfeit==r.payout,"payout mismatch");
+                    Expect(r.Net==-App.Rules.ticket,"entry should be the only loss");
+                    Log($"After exit | activity {r.OtherActivity} | forfeited {r.forfeit} | armor {r.returned} | payout {r.payout} | net {r.Net}");
+                    yield return Shot("Detail-forfeited");
                 }
             }
             File.WriteAllLines(Folder+"/restart.csv",rows);

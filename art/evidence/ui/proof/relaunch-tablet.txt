@@ -1,18 +1,25 @@
 Starting
 initialized 960x720 at 10
 fx 12 Rise 0.520
-fighting auth + reconstruction 157 frames 1442.08 ms. p95 35.04, max 57.93 ms.
+fighting auth + reconstruction 173 frames 804.71 ms. p95 6.79, max 8.99 ms.
 still 16 Home-fighting
 fx 16 Touch 0.390
-still 52 Match-restored
-fx 52 Rise 0.520
-pre-settlement auth + reconstruction 191 frames 1701.69 ms. p95 35.25, max 67.64 ms.
-still 56 Home-pre-settlement
-fx 56 Touch 0.390
-still 67 Results-restored
-fx 67 Rise 0.520
-foregone auth + reconstruction 21 frames 162.68 ms. p95 34.71, max 42.10 ms.
-still 71 Home-foregone
-fx 71 Touch 0.390
-still 80 Abandoned-restored
+still 65 Match-restored
+fx 65 Rise 0.520
+pre-settlement auth + reconstruction 205 frames 1033.68 ms. p95 7.08, max 12.19 ms.
+still 69 Home-pre-settlement
+fx 69 Touch 0.390
+still 100 Results-restored
+fx 100 Rise 0.520
+foregone auth + reconstruction 66 frames 97.49 ms. p95 6.14, max 6.75 ms.
+still 104 Home-foregone
+fx 104 Touch 0.390
+still 134 Abandoned-restored
+fx 134 Touch 0.390
+fx 134 Rise 0.520
+fx 139 Touch 0.390
+fx 152 Touch 0.390
+After exit | activity 500000 | forfeited 500000 | armor 3000000 | payout 3000000 | net -2000000
+still 163 Detail-forfeited
+Layout check on 7 images. No horizontal, vertical or text metric flags in visible Menu controls.
 PASS
