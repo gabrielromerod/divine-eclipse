@@ -223,7 +223,8 @@ namespace DivineEclipse.Art
             Require(EditorSceneManager.SaveScene(s),"save visual components");
             foreach(var behaviour in root.GetComponentsInChildren<MonoBehaviour>(true))
                 Record("Arena · "+behaviour.name,"Wired",ArenaPath);
-            return "Four events, five capture areas and one externally driven ring";
+            var budget=world?" · "+FitScenery():string.Empty;
+            return "Four events, five capture areas and one externally driven ring"+budget;
         }
     }
 }

@@ -8,12 +8,16 @@ namespace DivineEclipse.Visuals
     public sealed class SceneryBounds : MonoBehaviour
     {
         [Min(0)] public float travel;
-        void OnEnable()
+        void OnEnable()=>Refresh();
+        public void Refresh()
         {
             var mesh=GetComponent<MeshFilter>().sharedMesh;
             if(!mesh || travel<=0)return;
             var b=mesh.bounds;
-            b.Expand(2*travel);
+            // The flight orbit is in world metres even on a smaller bird.
+            var s=transform.lossyScale;
+            float k=Mathf.Min(Mathf.Abs(s.x),Mathf.Abs(s.y),Mathf.Abs(s.z));
+            b.Expand(2*travel/Mathf.Clamp(k,.01f,1f));
             GetComponent<MeshRenderer>().localBounds=b;
         }
 

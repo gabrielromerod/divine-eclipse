@@ -88,6 +88,16 @@ External operations for this pass include consulting public sources, checking th
 - The first mixed bake wrote three sun masks and 1,300 probes in 14.78 s. [Sightline testing](../../client/Divine%20Eclipse/Assets/Editor/Art/ArenaSightlines.cs) found 12.94% visible at the pickup (−41, 3.57, −66). The uphill tree at (−33.34, 5.91, −73.98) projected 40 triangles across it. Fit a shorter ridge tree, preserve the pickup and resample the affected navigation and light.
 - The new Inca placement export changes only the overgrown tree’s scale from 1.2427 to 0.81. Regenerate the NavMesh and bake for this adjustment. The motion budget now follows the applied pipeline when Standalone Play Mode filters platform names.
 - After the adjustment, [19 silhouettes](../../art/evidence/Practice/Sightlines.json) are fully visible and the [five dials](../../art/evidence/Practice/CaptureSightlines.json) retain at least 98.06%. [Navigation](../../art/evidence/Practice/Canopy.txt) remains complete. Saved [three atlases and sun masks](../../art/evidence/Practice/Lighting.json) for 242 surfaces in 16.89 s, 1,300 probes, restored all practice displays and captured [28 views](../../art/renders/Practice/Map/). Next sample the Metal renderer using a disposable checkout, local Unity caches and normal licensing.
+- All [47 preview frames](../../art/evidence/Practice/EventPreviews.json) pass after the lighting and weather change. Profile pass P01 on 3df86c94 lowered fight draws in both measured tiers. Mobile exceeded budget by three draws at the Japanese altar and one to three SRP batches in several views. Trace individual Frame Debugger breaks in the existing disposable Editor before adjusting renderers. Track the old batch Editor's UPM shutdown EPIPE separately from import errors.
+- P01 showed SRPBatch totals, but the initial trace had no individual draw metadata. Collect each local event after selecting its Frame Debugger limit in the scratch project. Do this after the 16 measured frames and leave the production sampler unchanged.
+- P02 in the scratch project eliminated static batch overages by using identical ground finish keywords and one baked queue. The populated trace initially requested event data too early. Allow another Editor tick to retrieve the prior captured frame. Investigate the overly broad regional bounds visible from Japan.
+- The separate populated trace held the simulation past its sample window while waiting for GPU data. Bound the diagnostic to five Editor ticks with practice paused. Preserve the original untimed counter windows and compare the actual camera views.
+- P04 uses the [4 px matte finish](../../art/blender/scripts/arena.py), retaining zero metal and each ground material’s smoothness. In the scratch Editor, all SRP batch counts meet the previous budget. Three excess draws remain at the Japanese altar, where meshes from all five regions pass the ordinary rectangular bounds test. Add conservative view bounds and compare timed and untimed images.
+- FitScenery stopped before saving. The Editor had one in-memory visibility component and zero LOD groups. Unity’s missing-component proxy passed a C# null-coalescing check. Use TryGetComponent to handle both missing and previously created groups before retrying.
+- The five overview LOD groups and [62 conservative mesh bounds](../../client/Divine%20Eclipse/Assets/Editor/Art/SceneryBudget.cs) reduced the Japanese altar from 175 to 164 draws, below its prior 172. Eight paired images differed in 1–10 pixels out of 451,584. Isolate the shadow pass, repeated renders and reduced detail before accepting them.
+- P05 now passes the Editor draw and batch limits in both measured tiers. All eight small image deltas disappeared with the caster set held constant. Restrict the optimization to surfaces that cannot cast in real time and verify that all views still meet the budget. The full-board overview intentionally omits only the smallest wings and petals.
+- With native caster culling restored, P06 passed all Mobile views and populated fights. Keep only 37 non-casting surfaces in the custom check. Attach the fit to display installation, recheck the 30 camera pairs and verify all three profiles after a clean import.
+- Final [paired visibility check](../../art/evidence/Presentation/ViewBounds.csv) passed 30 gameplay shots at 896 × 504, 37 meshes and 434 spans. The 84 m overview reduces airborne detail on 74 pixels. In the [full camera comparison](../../art/renders/Practice/Map/LandmarkComparison.png), broad green triangles on the far side of the ridge still compete with the settlement. Refine this non-traversable rock edge before the final region captures.
 
 ## Arena practice · 2026-12-16
 
@@ -1282,16 +1292,16 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Arena · DE_Egyptian_Drift | Created | [DE_Egyptian_Drift.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Egyptian_Drift.mat) |
 | Arena · DE_Eclipse_Claim | Created | [DE_Eclipse_Claim.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Claim.mat) |
 | Arena · DE_Eclipse_Boundary | Created | [DE_Eclipse_Boundary.mat](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Materials/DE_Eclipse_Boundary.mat) |
-| Arena · DE_Greek_LightningVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Japanese_FogVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Inca_LandslideVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Egyptian_SandstormVisual | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Greek_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Japanese_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Inca_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Egyptian_AltarCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Eclipse_RelicCapture | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
-| Arena · DE_Eclipse_Ring | Wired | [Arena_MVP.unity](../../client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) |
+| Arena · DE_Greek_LightningVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Japanese_FogVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Inca_LandslideVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Egyptian_SandstormVisual | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Greek_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Japanese_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Inca_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Egyptian_AltarCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Eclipse_RelicCapture | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
+| Arena · DE_Eclipse_Ring | Preview tested | [EventPreviews.json](../../art/evidence/Practice/EventPreviews.json) |
 | Preview · Greek_Warning | Captured on Mobile | [Greek_Warning.png](../../art/renders/Practice/Events/Greek_Warning.png) |
 | Preview · Greek_Play | Captured on Mobile | [Greek_Play.png](../../art/renders/Practice/Events/Greek_Play.png) |
 | Preview · Greek_Motion | Captured on Mobile | [Greek_Motion.png](../../art/renders/Practice/Events/Greek_Motion.png) |
@@ -1995,3 +2005,4 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice · Life01 | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Life01.txt](../../art/evidence/Practice/Life01.txt) |
 | Practice · Life02 | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Life02.txt](../../art/evidence/Practice/Life02.txt) |
 | Practice · Canopy | (160.00, 7.82, 160.00) / 7994 nav triangles / 143 sites / 1704 paths / 153 direct trails / 0 flags | [Canopy.txt](../../art/evidence/Practice/Canopy.txt) |
+| DE_Eclipse_StoneFinish | Linear finish | [DE_Eclipse_StoneFinish.png](../../client/Divine%20Eclipse/Assets/Art/Environment/Arena/Textures/DE_Eclipse_StoneFinish.png) |
