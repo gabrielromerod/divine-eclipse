@@ -61,6 +61,21 @@ public static class Passages
         }
         return true;
     }
+    // Compound walls follow elevation in short pieces. Count every opening except when a
+    // third piece of the same object fills the entire interval at capsule height.
+    static bool Continuous(Collider a,Collider b,Vector3 pa,Vector3 pb)
+    {
+        if(a.transform!=b.transform)return false;
+        var sections=a.GetComponents<Collider>();
+        for(int j=1;j<16;j++)
+        {
+            var p=Vector3.Lerp(pa,pb,j/16f);
+            if(!sections.Any(c=>c!=a && c!=b && c.enabled && !c.isTrigger &&
+                (c.ClosestPoint(p)-p).sqrMagnitude<.000001f))return false;
+        }
+        return true;
+    }
+
     static bool IsPair(Collider a,Collider b)
     {
         if(a.name.EndsWith("_Wall") || b.name.EndsWith("_Wall"))return false;
@@ -104,7 +119,7 @@ public static class Passages
             var across=new GroundPoint(-delta.z,delta.x);
             var p=mid-across*1.34f;var q=mid+across*1.34f;
             string pair=$"{Id(a)},{Id(b)},{mid.x:F2},{mid.z:F2},{w:F3}";
-            if(w<1.499f){narrow.Add(pair);continue;}
+            if(w<1.499f){if(!Continuous(a,b,pa,pb))narrow.Add(pair);continue;}
             if(!Free(p,q))continue;
             if(!Walk(p,q,out var state) || !Walk(q,p,out state))faults.Add(pair+" "+state);
             gaps.Add($"{pair},{p.x:F2},{p.z:F2},{q.x:F2},{q.z:F2},{state}");

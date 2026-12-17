@@ -26,7 +26,7 @@ namespace DivineEclipse.Art
             surface.collectObjects=CollectObjects.Children;
             surface.useGeometry=NavMeshCollectGeometry.PhysicsColliders;
             surface.overrideVoxelSize=true;
-            surface.voxelSize=.095f;
+            surface.voxelSize=.08f;
             surface.overrideTileSize=true;
             surface.tileSize=256;
             var modules=Modules().ToDictionary(m=>m.id);

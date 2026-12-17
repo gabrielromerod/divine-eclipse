@@ -16,7 +16,7 @@ namespace DivineEclipse.Visuals
         [Serializable] public sealed class Support
         {
             public Transform bone;
-            public Vector3[] perimeter;
+            public Vector3[] perimeter,outline=Array.Empty<Vector3>();
             public Transform upper,lower,end;
             [NonSerialized] public Vector3 contact,normal;
             [NonSerialized] public float lift;

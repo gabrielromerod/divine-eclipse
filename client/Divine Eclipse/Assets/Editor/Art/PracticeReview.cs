@@ -38,7 +38,8 @@ namespace DivineEclipse.Art
                 Require(BakedCollision(importer,entry.convex,false),entry.path+" pre-bake");
                 rows.Add($"{entry.path},{entry.convex},{entry.count},True");
             }
-            Require(meshes.Count(m=>m.convex)==4,"regional convex outcrop bakes");
+            Require(meshes.Count(m=>m.convex && m.path.EndsWith("_Outcrop.fbx"))==4 &&
+                    meshes.Any(m=>m.convex && m.path.EndsWith("_SunStone.fbx")),"outcrop and sun stone convex bakes");
             File.WriteAllLines(Output(ProofFolder+"MeshBakes.csv"),rows);
             return $"{meshes.Length} meshes, {meshes.Sum(m=>m.count)} colliders, {changes} changed";
         }

@@ -124,9 +124,11 @@ namespace DivineEclipse.Visuals
             Animate(unit.moving?run:idle);
             animator.speed=unit.moving && unit.Hero?unit.Speed/unit.Stats.speed:1;
         }
-        public void FitPose()
+        public void FitPose(ArenaStrokes strokes)
         {
-            if(Visible && support)support.Fit();
+            if(!Visible || !support)return;
+            support.Fit();
+            strokes.Contact(support);
         }
         void Tag(VisualElement parent)
         {

@@ -342,7 +342,7 @@ def inca(reg):
     reg.put('Tambo',-19.52,35.3,13,.83)
     reg.put('FittedWall',-4.1,72.08,-17,.87)
     reg.put('FittedWall',13.7,72,9,.82)
-    reg.flags([(-12.63,72.19,15),(-.24,72.1,-10),(11.1,54,0),(-16.55,35.7,-35)])
+    reg.flags([(-11.81,71.15,15),(-.24,72.1,-10),(11.1,54,0),(-15.05,35.45,-35)])
     # Doorways face the nearest branch of the village road. Set foundations on
     # both sides of the path and leave a turning court between the two groups.
     for j,(x,z,yaw,size) in enumerate([(-23,65.5,32,.74),(-19.25,57,-17,.78),
