@@ -111,7 +111,9 @@ def bird(m):
 def scarab(m):
     m.joint('Body',(0,0,.51),'Root')
     m.joint('Head',(0,-.47,.48))
-    m.oval((0,.1,.552),(.603,.735,.418),'hair')
+    # Keep the top at 0.97 m and clear the riser between the front and
+    # middle claws. The abdomen sits inside the same articulated shell.
+    m.oval((0,.1,.58),(.603,.735,.39),'hair')
     for s in (-1,1):
         cover=m.joint('Wing'+str(s),(.06*s,-.21,.81))
         m.oval((.267*s,.13,.735),(.324,.65,.241),'skin',cover,rot(0,17*s,0),10,5)
