@@ -273,7 +273,7 @@ namespace DivineEclipse.Experience
             Register(Page.Wallet,WalletPage);Register(Page.Stake,StakePage);
             Register(Page.Loading,LoadingPage);Register(Page.Match,FieldPage);
             Register(Page.Queue,QueuePage);Register(Page.Draft,DraftPage);Register(Page.Payment,PaymentPage);
-            RegisterEndings();
+            RegisterEndings();RegisterRecords();Register(Page.Codex,Codex);
             Register(Page.Settings,Settings);Register(Page.Credits,Credits);
         }
     }

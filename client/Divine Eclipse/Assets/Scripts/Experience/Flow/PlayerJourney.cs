@@ -43,7 +43,7 @@ namespace DivineEclipse.Experience
         public void Switch(IGameBackend service)
         {
             if(!CanSwitch)throw new InvalidOperationException("ALREADY_IN_MATCH");
-            Release();Attach(service);Flow.Go(Page.Boot,PanelState.Loading);
+            Release();Attach(service);ResetRecords();Flow.Go(Page.Boot,PanelState.Loading);
         }
         public void Dispose(){if(!disposed){disposed=true;Release();}}
         public void Checkpoint()=>host.Checkpoint();
@@ -138,7 +138,7 @@ namespace DivineEclipse.Experience
         public void SignOut()
         {
             if(processing)return;
-            Generation++;refreshing=false;Stake=0;LastCharge=null;Intent=null;host.SignOut();Selected=null;Consent=false;
+            Generation++;refreshing=false;Stake=0;LastCharge=null;Intent=null;host.SignOut();ResetRecords();Selected=null;Consent=false;
             Flow.Go(Page.Boot);Flow.Go(Page.Title);
         }
         public Task Home()=>Run(async h=>{await h.Me();},()=>Flow.Go(Page.Home));
@@ -146,6 +146,10 @@ namespace DivineEclipse.Experience
         {
             if((page==Page.Stake||page==Page.Queue||page==Page.Draft||page==Page.Payment)&&NeedsTutorial)
                 throw new InvalidOperationException("TUTORIAL_REQUIRED");
+            if(page==Page.Activity||page==Page.History||page==Page.Rankings||page==Page.Profile||page==Page.Detail)
+            {
+                _=RecordPage(page);return;
+            }
             if(page==Page.Settlement){_=Settle();return;}
             if(page==Page.Wallet){_=OpenWallet();return;}
             if(page==Page.Stake){OpenStake();return;}

@@ -31,6 +31,7 @@ namespace DivineEclipse.Experience
             if(string.IsNullOrEmpty(id))
             {
                 var ids=User.history.Select(h=>h.id).ToList();
+                ids.Reverse();
                 if(!string.IsNullOrEmpty(User.openMatchId))ids.Add(User.openMatchId);
                 foreach(var key in ids.Distinct())await Ledger(key,after);
                 return User.activity;
@@ -49,7 +50,7 @@ namespace DivineEclipse.Experience
             var room=await Gate(Calls.Match(id));
             await Ledger(id,0);
             var result=RecordResult(id,obj,room.players);
-            await Me();return result;
+            if(path=="settlement")await Me();return result;
         }
         Receipt RecordResult(string id,JToken obj,PlayerRow[] roster)
         {
