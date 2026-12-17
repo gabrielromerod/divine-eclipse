@@ -6,7 +6,7 @@ namespace DivineEclipse.Visuals
 {
     // Draws the match objectives in the 3D world: spinning gold for loot, glowing rings for
     // sanctuaries and altars, and tall beams for the relics. It only mirrors Session.Markers.
-    internal sealed class WorldProps
+    public sealed class WorldProps
     {
         sealed class Prop { public MarkerKind kind; public GameObject root; public Transform spin; public bool tilt; }
 

@@ -73,7 +73,7 @@ namespace DivineEclipse.Tools
         }
         JourneyRecorder(string task,MenuController player)
         {
-            host=player;kind=task;
+            host=player;kind=task;startQuality=QualitySettings.GetQualityLevel();
             movie=task=="tutorial"||task=="intro";
             width=task.StartsWith("intro")?1920:task.EndsWith("phone")?1560:task.EndsWith("tablet")?960:1280;
             height=width==1920?1080:720;
@@ -165,6 +165,11 @@ namespace DivineEclipse.Tools
             Application.logMessageReceived-=Message;
             foreach(var error in errors)Log(error);
             Log(errors.Count==0?"PASS":"FAIL");
+            if(kind=="loading")
+            {
+                QualitySettings.SetQualityLevel(startQuality);
+                QualitySettings.renderPipeline=beforePipeline;
+            }
             Time.captureFramerate=0;
             EditorApplication.ExitPlaymode();
         }
@@ -202,7 +207,19 @@ namespace DivineEclipse.Tools
             Log($"initialized {width}x{height} at {fps}");
             App.Boot(false).GetAwaiter().GetResult();App.Play();App.Accept();
             App.SignIn("northstar").GetAwaiter().GetResult();
+            if(!kind.StartsWith("training")&&kind!="tutorial")App.Account.tutorial=true;
             App.Profile("Northstar","PE","Zeus").GetAwaiter().GetResult();
+            if(kind.StartsWith("loading"))
+            {
+                var stream=Loading();while(stream.MoveNext())yield return stream.Current;
+                yield break;
+            }
+            if(kind=="gallery")
+            {
+                var gallery=GuideArt();
+                while(gallery.MoveNext())yield return gallery.Current;
+                yield break;
+            }
             var waiting=new WaitForEndOfFrame();
             int last=-1;
             for(int i=0;i<1600&&host.Course==null;i++)yield return waiting;

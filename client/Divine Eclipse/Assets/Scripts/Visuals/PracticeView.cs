@@ -104,18 +104,40 @@ namespace DivineEclipse.Visuals
             for(int i=0;i<weather.Length;i++){weather[i].Stop();shown[i]=Weather.Quiet;}
             foreach(var v in objectives){v.SetOwner(-1);v.ResetProgress();}
         }
+        public System.Collections.IEnumerator AttachField(PracticeSession game,IMatchLink link,Action<int,int> progress)
+        {
+            ResetStage();
+            var build=MakeStage(game,"Match");
+            while(build.MoveNext())
+            {
+                progress(build.Current,game.Units.Length);
+                yield return null;
+            }
+            Session=game;Link=link;
+            props=new WorldProps(stage);
+            hud.Select(game.Player.Name);hud.Population(game.Population-1);hud.Show(game);
+            Present(0,true);
+        }
         void CreateStage(string stageName)
         {
-            Session.OnNotice+=Notice;
+            var build=MakeStage(Session,stageName);
+            while(build.MoveNext()){}
+        }
+        IEnumerator<int> MakeStage(PracticeSession game,string stageName)
+        {
             stage=new GameObject(stageName).transform;
             stage.SetParent(transform,false);
-            actors=new PracticeActor[Session.Units.Length];
+            actors=new PracticeActor[game.Units.Length];
             for(int i=0;i<actors.Length;i++)
-                actors[i]=new PracticeActor(Session.Units[i],hud.catalog,stage,floorTiles);
+            {
+                actors[i]=new PracticeActor(game.Units[i],hud.catalog,stage,floorTiles);
+                yield return i+1;
+            }
+            game.OnNotice+=Notice;
             marks=new PracticeMarks(hud.catalog,stage);
             strokes=new ArenaStrokes(stage,hud.catalog.arc);
             Storm=new OlympusStorm(stage,actors.Length);
-            Storm.Observe(Session);
+            Storm.Observe(game);
         }
         public void Begin(string champion,int rivals)
         {

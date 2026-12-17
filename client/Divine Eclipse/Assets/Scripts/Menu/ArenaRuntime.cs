@@ -80,53 +80,74 @@ namespace DivineEclipse.Menu
             OnTransition(page);
             EnsureScene();
         }
+        PracticeView staged;
+        static bool Funding(Page p)=>p==Page.Stake||p==Page.Queue||p==Page.Draft||p==Page.Payment;
+        public bool Staged=>staged;
         void EnsureScene()
         {
-            if(cycling||shuttingDown||quitting||sceneFailed)return;
+            if(cycling||shuttingDown||quitting||sceneFailed||inArena)return;
+            var page=App.Flow.Here;
             var scene=SceneManager.GetSceneByName(ArenaName);
-            if(RequiresArena(App.Flow.Here)?!inArena:scene.isLoaded)StartCoroutine(ChangeScene());
+            if(RequiresArena(page)||Funding(page)&&!staged||!Funding(page)&&scene.isLoaded)
+                StartCoroutine(ChangeScene());
         }
         IEnumerator ChangeScene()
         {
             cycling=true;
-            int owner=revision;
             var scene=SceneManager.GetSceneByName(ArenaName);
-            if(scene.isLoaded)
+            if(scene.isLoaded&&!staged)
             {
                 SceneManager.SetActiveScene(gameObject.scene);
                 yield return SceneManager.UnloadSceneAsync(scene);
             }
-            if(owner!=revision||!RequiresArena(App.Flow.Here)){cycling=false;yield break;}
-            stagePage=SceneFor(App.Flow.Here);
-            ScreenUI.LoadPortion=0;
-            ArenaStreaming?.Invoke(true);
-            // Let the loading screen paint before asking Unity for the scene.
-            yield return null;
-            if(listener)listener.enabled=false;
-            var operation=SceneManager.LoadSceneAsync(ArenaName,LoadSceneMode.Additive);
-            if(operation==null){FailScene();yield break;}
-            while(!operation.isDone)
+            if(!RequiresArena(App.Flow.Here)&&!Funding(App.Flow.Here))
             {
-                if(owner==revision)ScreenUI.LoadPortion=operation.progress;
+                if(staged)
+                {
+                    staged=null;
+                    yield return SceneManager.UnloadSceneAsync(ArenaName);
+                }
+                cycling=false;yield break;
+            }
+            if(!staged)
+            {
+                ScreenUI.LoadPortion=0;
+                ArenaStreaming?.Invoke(true);
                 yield return null;
-            }
-            scene=SceneManager.GetSceneByName(ArenaName);
-            if(!scene.isLoaded){FailScene();yield break;}
-            if(owner!=revision)
-            {
-                yield return SceneManager.UnloadSceneAsync(scene);
+                if(listener)listener.enabled=false;
+                var operation=SceneManager.LoadSceneAsync(ArenaName,LoadSceneMode.Additive);
+                if(operation==null){FailScene();yield break;}
+                while(!operation.isDone)
+                {
+                    ScreenUI.LoadPortion=operation.progress;
+                    yield return null;
+                }
+                scene=SceneManager.GetSceneByName(ArenaName);
+                if(!scene.isLoaded){FailScene();yield break;}
+                staged=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<PracticeView>(true)).FirstOrDefault();
+                if(!staged){FailScene();yield break;}
+                float until=Time.realtimeSinceStartup+10;
+                while(staged.hud.Root==null&&Time.realtimeSinceStartup<until)yield return null;
+                if(staged.hud.Root==null){FailScene();yield break;}
+                staged.enabled=false;
+                staged.lens.gameObject.SetActive(false);
+                staged.hud.Root.style.display=DisplayStyle.None;
                 if(listener)listener.enabled=true;
-                ArenaStreaming?.Invoke(false);cycling=false;yield break;
+                ScreenUI.LoadPortion=1;
+                ArenaStreaming?.Invoke(false);
             }
+            if(!RequiresArena(App.Flow.Here)){cycling=false;yield break;}
+            int owner=revision;
+            stagePage=SceneFor(App.Flow.Here);
+            scene=staged.gameObject.scene;
+            ArenaView=staged;staged=null;
             SceneManager.SetActiveScene(scene);
             if(menuCamera)menuCamera.enabled=false;
-            ArenaView=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<PracticeView>(true)).FirstOrDefault();
-            if(!ArenaView){FailScene();yield break;}
             var other=ArenaView.lens.GetComponent<AudioListener>();
             if(listener)listener.enabled=!other||!other.enabled;
-            float until=Time.realtimeSinceStartup+10;
-            while(ArenaView.hud.Root==null&&Time.realtimeSinceStartup<until&&owner==revision)yield return null;
-            if(ArenaView.hud.Root==null||owner!=revision){FailScene(owner!=revision);yield break;}
+            ArenaView.lens.gameObject.SetActive(true);
+            ArenaView.enabled=true;
+            ArenaView.hud.Root.style.display=DisplayStyle.Flex;
 #if UNITY_EDITOR
             BeforeDisplay?.Invoke(ArenaView);
 #endif
@@ -163,8 +184,8 @@ namespace DivineEclipse.Menu
             {
                 ArenaView.enabled=false;
                 ArenaView.Link=null;
-                ArenaView.hud.gameObject.SetActive(false);
-                ArenaView.lens.gameObject.SetActive(false);
+                if(ArenaView.hud)ArenaView.hud.gameObject.SetActive(false);
+                if(ArenaView.lens)ArenaView.lens.gameObject.SetActive(false);
             }
             if(Course!=null)
             {
@@ -174,8 +195,8 @@ namespace DivineEclipse.Menu
                 Course.Finished-=SaveTraining;
             }
             ScreenUI.Lesson=null;ScreenUI.ArenaReady=false;
-            ScreenUI.LoadPortion=0;
-            lastLine=-1;Narrator.Stop();Narrator.clip=null;
+            ScreenUI.LoadPortion=0;ScreenUI.Placed=ScreenUI.FieldTotal=0;
+            lastLine=-1;if(Narrator){Narrator.Stop();Narrator.clip=null;}
             ResetScene();
             ArenaView=null;
             if(listener)listener.enabled=true;
