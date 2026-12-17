@@ -27,4 +27,5 @@ cue 471 intro/andes 3.425
 cue 518 intro/inti 4.275
 still 540 Intro-replay
 first launch / early skip blocked / skip / Settings replay / return
+Layout check on 6 images. No horizontal, vertical or text metric flags in visible Menu controls.
 PASS

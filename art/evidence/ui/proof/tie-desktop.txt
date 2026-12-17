@@ -1,0 +1,25 @@
+Starting
+initialized 1280x720 at 10
+fx 0 Rise 0.520
+fx 32 Chime 0.358
+fx 35 Chime 0.377
+fx 44 Impact 0.260
+fx 51 Impact 0.260
+fx 139 Chime 0.358
+fx 140 Chime 0.358
+fx 142 Chime 0.358
+fx 145 Chime 0.358
+fx 149 Chime 0.358
+fx 154 Chime 0.358
+still 186 SuddenDeath-ready
+fx 186 Touch 0.390
+still 190 SuddenDeath-field
+fx 200 Chime 0.358
+fx 200 Chime 0.358
+fx 200 Chime 0.358
+fx 200 Impact 0.650
+Ordinary mock. 2 survivors at 960 s. Simulation clock 900.00 s. Ordered by damage. One automatic settlement without an operator.
+fx 200 Touch 0.390
+still 204 Results-tiebreak
+Layout check on 3 images. No horizontal, vertical or text metric flags in visible Menu controls.
+PASS

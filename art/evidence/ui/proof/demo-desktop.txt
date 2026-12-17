@@ -219,4 +219,5 @@ fx 4386 Rise 0.520
 still 4393 Demo-Rankings
 chapter Rankings duration 260 frames
 still 4462 Demo-complete
+Layout check on 72 images. No horizontal, vertical or text metric flags in visible Menu controls.
 PASS

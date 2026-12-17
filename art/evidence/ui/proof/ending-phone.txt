@@ -42,4 +42,5 @@ fx 158 Touch 0.390
 fx 158 Rise 0.520
 still 162 Home-resume
 still 166 Home-receipt
+Layout check on 14 images. No horizontal, vertical or text metric flags in visible Menu controls.
 PASS

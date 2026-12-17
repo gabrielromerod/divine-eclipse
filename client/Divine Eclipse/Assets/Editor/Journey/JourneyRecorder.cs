@@ -213,6 +213,7 @@ namespace DivineEclipse.Tools
         {
             yield return null;
             Log($"initialized {width}x{height} at {fps}");
+            if(kind.StartsWith("player")){yield return PlayerPass();yield break;}
             if(kind.StartsWith("trial")){yield return TrialPass();yield break;}
             if(kind.StartsWith("control")){yield return ControlPass();yield break;}
             if(kind.StartsWith("matrix")){yield return MatrixPass();yield break;}
@@ -222,9 +223,10 @@ namespace DivineEclipse.Tools
             if(kind.StartsWith("cinema")||kind.StartsWith("cut")||kind=="intro")
             {yield return FilmPass();yield break;}
             App.Boot(false).GetAwaiter().GetResult();App.Play();App.Accept();
-            App.SignIn("northstar").GetAwaiter().GetResult();
+            App.SignIn(kind.StartsWith("fight")||kind.StartsWith("tie")?"orion":"northstar").GetAwaiter().GetResult();
             if(!kind.StartsWith("training")&&kind!="tutorial")App.Account.tutorial=true;
             App.Profile("Northstar","PE","Zeus").GetAwaiter().GetResult();
+            if(kind.StartsWith("fight")||kind.StartsWith("tie")){yield return FightPass();yield break;}
             if(kind.StartsWith("force")){yield return ScenarioPass();yield break;}
             if(kind.StartsWith("demo")||kind.StartsWith("pilot")){yield return DemoPass();yield break;}
             if(kind.StartsWith("record")){yield return RecordPass();yield break;}
@@ -241,6 +243,10 @@ namespace DivineEclipse.Tools
                 while(gallery.MoveNext())yield return gallery.Current;
                 yield break;
             }
+            yield return Train(false);
+        }
+        IEnumerator Train(bool interactive)
+        {
             var waiting=new WaitForEndOfFrame();
             int last=-1;
             for(int i=0;i<1600&&host.Course==null;i++)yield return waiting;
@@ -254,8 +260,24 @@ namespace DivineEclipse.Tools
             bool solved=false;
             while(App.Flow.Here==Page.Tutorial)
             {
+                if(step.Done)
+                {
+                    yield return WaitFor(()=>App.Flow.Here==Page.Home,"save course");
+                    break;
+                }
                 if(last!=step.Index)
                 {
+                    if(interactive&&step.Key=="funds")
+                    {
+                        for(int attempt=1;attempt<=3;attempt++)
+                        {
+                            Submit("alternative");
+                            yield return Frames(2);
+                            Expect((UI.Root.Q<Button>("train.skip")!=null)==(attempt==3),"skip threshold");
+                        }
+                        yield return Shot("Run-fallback");
+                        Expect(!step.Satisfied,"advanced on a wrong answer");
+                    }
                     last=step.Index;local=0;solved=false;
                     route.Clear();
                     if(step.Moving)nav.Path(step.Game.Player.position,step.Target,route);
@@ -282,13 +304,12 @@ namespace DivineEclipse.Tools
                     Log($"solved {step.Key} {host.LineTime:F2} at {step.Game.Player.position.x:F1},{step.Game.Player.position.z:F1}");
                 }
                 yield return waiting;
-                if(local==fps&&App.Flow.Here==Page.Tutorial)Picture(step.Key);
-                if(local==fps*6&&step.Moving)Picture(step.Key+"-action");
-                if(movie)WriteFrame();
-                
+                if(!interactive&&local==fps&&App.Flow.Here==Page.Tutorial)Picture((movie?"":"Tutorial-")+step.Key);
+                if(!interactive&&local==fps*6&&step.Moving)Picture((movie?"":"Tutorial-")+step.Key+"-action");
+                if(movie)WriteFrame();else frames++;
             }
             Expect(App.Flow.Here==Page.Home&&App.Account.tutorial,"Training incomplete");
-            Picture("finished");
+            if(!interactive)Picture(movie?"finished":"Tutorial-completed");
         }
     }
 }

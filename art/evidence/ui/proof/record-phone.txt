@@ -130,4 +130,5 @@ fx 252 Touch 0.390
 fx 256 Touch 0.390
 fx 256 Rise 0.520
 Transactions 10, matches 1, money 1714999 net -3285001
+Layout check on 55 images. No horizontal, vertical or text metric flags in visible Menu controls.
 PASS

@@ -1,0 +1,287 @@
+Starting
+initialized 960x720 at 10
+visit Boot
+visit Intro
+cue 65 intro/shadow 2.525
+fx 82 Touch 0.390
+visit Title
+fx 86 Touch 0.390
+visit Notice
+fx 88 Touch 0.390
+visit SignIn
+fx 90 Touch 0.390
+visit Setup
+fx 256 Touch 0.390
+fx 256 Touch 0.390
+visit Tutorial
+cue 308 training/welcome 9.600
+Direct queue refused before the course.
+lesson welcome path 0 start 0.00
+fx 382 Touch 0.390
+fx 382 Chime 0.260
+solved welcome 7.40 at 0.0,12.4
+cue 408 training/funds 11.325
+fx 409 Touch 0.390
+fx 411 Touch 0.390
+fx 413 Touch 0.390
+still 419 Run-fallback
+lesson funds path 0 start 0.00
+fx 497 Touch 0.390
+fx 497 Chime 0.260
+solved funds 8.80 at 0.0,12.4
+at 100 funds 11.00 over 11.325 modal False dt 0.1
+cue 526 training/future 8.975
+lesson future path 0 start 0.00
+fx 597 Touch 0.390
+fx 597 Chime 0.260
+solved future 7.00 at 0.0,12.4
+cue 621 training/pot 10.875
+lesson pot path 0 start 0.00
+fx 706 Touch 0.390
+fx 706 Chime 0.260
+solved pot 8.40 at 0.0,12.4
+at 100 pot 10.00 over 10.875 modal False dt 0.1
+cue 735 training/stake 10.675
+lesson stake path 0 start 0.00
+fx 819 Touch 0.390
+fx 819 Chime 0.260
+solved stake 8.30 at 0.0,12.4
+at 100 stake 10.00 over 10.675 modal False dt 0.1
+cue 847 training/map 9.125
+lesson map path 0 start 0.00
+fx 919 Touch 0.390
+fx 919 Chime 0.260
+solved map 7.10 at 0.0,12.4
+cue 943 training/olympus 8.925
+lesson olympus path 0 start 0.00
+fx 1013 Touch 0.390
+fx 1013 Chime 0.260
+solved olympus 6.90 at 0.0,12.4
+cue 1037 training/desert 9.550
+lesson desert path 0 start 0.00
+fx 1112 Touch 0.390
+fx 1112 Chime 0.260
+solved desert 7.40 at 0.0,12.4
+cue 1137 training/shrines 9.425
+lesson shrines path 0 start 0.00
+fx 1211 Touch 0.390
+fx 1211 Chime 0.260
+solved shrines 7.30 at 0.0,12.4
+cue 1236 training/andes 10.000
+lesson andes path 0 start 0.00
+fx 1315 Touch 0.390
+fx 1315 Chime 0.260
+solved andes 7.80 at 0.0,12.4
+at 100 andes 10.00 over 10 modal False dt 0.1
+cue 1341 training/move 8.375
+lesson move path 1 start 3.15
+fx 1362 Chime 0.260
+solved move 2.10 at 0.0,14.1
+cue 1430 training/cache 8.200
+lesson cache path 0 start 1.65
+fx 1495 Touch 0.390
+fx 1495 Chime 0.260
+solved cache 6.40 at 0.0,14.1
+cue 1517 training/basic 8.850
+lesson basic path 1 start 6.50
+fx 1544 Cast 0.273
+fx 1547 Chime 0.260
+solved basic 3.00 at 0.0,14.1
+cue 1611 training/one 8.150
+lesson one path 1 start 6.50
+fx 1651 Chime 0.260
+fx 1651 Cast 0.488
+solved one 4.00 at 0.0,14.1
+cue 1698 training/two 8.700
+lesson two path 1 start 6.50
+fx 1740 Chime 0.260
+fx 1740 Cast 0.488
+solved two 4.20 at 0.0,14.1
+cue 1790 training/ultimate 10.325
+lesson ultimate path 1 start 6.50
+fx 1836 Chime 0.260
+fx 1836 Cast 0.488
+solved ultimate 4.60 at 0.0,14.1
+at 100 ultimate 10.00 over 10.325 modal False dt 0.1
+cue 1898 training/floor 8.875
+lesson floor path 1 start 4.78
+fx 1912 Chime 0.260
+solved floor 1.40 at 0.0,15.6
+cue 1992 training/minor 10.025
+lesson minor path 1 start 1.92
+fx 1997 Impact 0.260
+fx 2013 Impact 0.260
+fx 2019 Cast 0.273
+fx 2029 Cast 0.273
+fx 2030 Impact 0.260
+fx 2039 Cast 0.273
+fx 2046 Impact 0.260
+fx 2049 Cast 0.273
+fx 2050 Chime 0.260
+solved minor 5.80 at 0.0,15.6
+at 100 minor 10.00 over 10.025 modal False dt 0.1
+cue 2097 training/boss 9.025
+lesson boss path 0 start 3.15
+fx 2168 Touch 0.390
+fx 2168 Chime 0.260
+solved boss 7.00 at 0.0,15.6
+cue 2192 training/accept 8.575
+lesson accept path 0 start 15.45
+fx 2260 Touch 0.390
+fx 2260 Chime 0.260
+solved accept 6.70 at 0.0,15.6
+cue 2283 training/altar 10.875
+lesson altar path 3 start 15.45
+fx 2376 Chime 0.260
+solved altar 9.30 at -0.2,30.1
+at 100 altar 10.00 over 10.875 modal False dt 0.1
+cue 2397 training/ledger 9.800
+lesson ledger path 0 start 17.68
+fx 2474 Touch 0.390
+fx 2474 Chime 0.260
+solved ledger 7.60 at -0.2,30.1
+at 100 ledger 10.00 over 9.8 modal False dt 0.1
+cue 2500 training/pickup 9.075
+lesson pickup path 1 start 7.93
+fx 2530 Chime 0.260
+solved pickup 3.00 at 0.0,36.7
+cue 2596 training/secure 8.650
+lesson secure path 1 start 22.35
+fx 2647 Chime 0.260
+solved secure 5.10 at -0.8,54.6
+cue 2688 training/lost 10.000
+lesson lost path 0 start 42.23
+fx 2767 Touch 0.390
+fx 2767 Chime 0.260
+solved lost 7.80 at -0.8,54.6
+at 100 lost 10.00 over 10 modal False dt 0.1
+cue 2793 training/alliance 11.400
+lesson alliance path 0 start 42.23
+fx 2882 Touch 0.390
+fx 2882 Chime 0.260
+solved alliance 8.80 at -0.8,54.6
+at 100 alliance 10.00 over 11.4 modal False dt 0.1
+cue 2912 training/trade 9.450
+lesson trade path 0 start 4.38
+fx 2986 Touch 0.390
+fx 2986 Chime 0.260
+solved trade 7.30 at -0.8,54.6
+cue 3011 training/forge 10.000
+lesson forge path 0 start 4.38
+fx 3090 Touch 0.390
+fx 3090 Chime 0.260
+solved forge 7.80 at -0.8,54.6
+at 100 forge 10.00 over 10 modal False dt 0.1
+cue 3116 training/combat 8.700
+lesson combat path 0 start 0.00
+fx 3184 Touch 0.390
+fx 3184 Chime 0.260
+solved combat 6.70 at 0.0,12.4
+cue 3208 training/exit 9.550
+lesson exit path 1 start 5.10
+fx 3233 Chime 0.260
+solved exit 2.50 at 0.0,16.3
+cue 3308 training/return 8.325
+lesson return path 1 start 3.85
+fx 3329 Chime 0.260
+solved return 2.10 at 0.0,15.0
+cue 3396 training/relic 10.850
+lesson relic path 0 start 2.57
+fx 3481 Touch 0.390
+fx 3481 Chime 0.260
+solved relic 8.40 at 0.0,15.0
+at 100 relic 10.00 over 10.85 modal False dt 0.1
+cue 3509 training/prizes 10.775
+lesson prizes path 0 start 2.57
+fx 3593 Touch 0.390
+fx 3593 Chime 0.260
+solved prizes 8.30 at 0.0,15.0
+at 100 prizes 10.00 over 10.775 modal False dt 0.1
+cue 3622 training/leave 11.175
+lesson leave path 0 start 2.57
+fx 3710 Touch 0.390
+fx 3710 Chime 0.260
+solved leave 8.70 at 0.0,15.0
+at 100 leave 10.00 over 11.175 modal False dt 0.1
+cue 3739 training/disconnect 11.175
+lesson disconnect path 0 start 2.57
+fx 3827 Touch 0.390
+fx 3827 Chime 0.260
+solved disconnect 8.70 at 0.0,15.0
+at 100 disconnect 10.00 over 11.175 modal False dt 0.1
+cue 3856 training/settle 9.775
+lesson settle path 0 start 2.57
+fx 3933 Touch 0.390
+fx 3933 Chime 0.260
+solved settle 7.60 at 0.0,15.0
+at 100 settle 10.00 over 9.775 modal False dt 0.1
+cue 3959 training/finish 9.450
+lesson finish path 0 start 2.57
+fx 4033 Touch 0.390
+fx 4033 Chime 0.260
+solved finish 7.30 at 0.0,15.0
+fx 4087 Rise 0.520
+visit Home
+All 37 steps completed without skips. Completion saved on this wallet with no charges.
+still 4095 Run-trained
+fx 4095 Touch 0.390
+visit Wallet
+fx 4125 Touch 0.390
+fx 4168 Touch 0.390
+visit Stake
+fx 4170 Touch 0.390
+visit Queue
+visit Draft
+fx 4320 Touch 0.390
+visit Payment
+fx 4427 Touch 0.390
+visit Loading
+visit Match
+First paid match m1 retained Amaterasu, moved 7.52 m. Advancing simulation clock to combat.
+still 4673 Run-fighting
+fx 4674 Impact 0.260
+fx 4675 Impact 0.260
+fx 4675 Impact 0.358
+fx 4675 Impact 0.358
+fx 4675 Impact 0.358
+fx 4675 Chime 0.358
+fx 4675 Chime 0.358
+fx 4675 Chime 0.358
+fx 4675 Impact 0.650
+visit Defeat
+fx 4679 Touch 0.390
+visit Results
+fx 4684 Touch 0.390
+visit Settlement
+still 4812 Run-settled
+fx 4812 Touch 0.390
+fx 4812 Rise 0.520
+visit Home
+fx 4812 Touch 0.390
+visit History
+fx 4863 Touch 0.390
+visit Detail
+fx 4919 Touch 0.390
+visit Activity
+still 4975 Run-ledger
+fx 4975 Touch 0.390
+visit Detail
+fx 5024 Touch 0.390
+visit History
+fx 5076 Touch 0.390
+fx 5076 Rise 0.520
+visit Home
+fx 5078 Touch 0.390
+visit Profile
+fx 5130 Touch 0.390
+fx 5130 Rise 0.520
+visit Home
+fx 5132 Touch 0.390
+visit Rankings
+One receipt for m1. Place 3. 9 unique entries. Net -3910001. Wallet 16089999 test USDC base units.
+Restoring the signed-in mock account from disk.
+fx 5279 Rise 0.520
+fx 5279 Touch 0.390
+Restarted account can queue again.
+Layout check on 5 images. No horizontal, vertical or text metric flags in visible Menu controls.
+PASS

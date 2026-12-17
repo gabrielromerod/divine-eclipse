@@ -103,10 +103,10 @@ namespace DivineEclipse.Experience
         {
             var c=Sheet(App.LeaveLog);
             if(Waiting(c))return;
-            var heading=Box(c,"row between");
+            var heading=Box(c,"row between steady");
             LabelAt(heading,App.LogMatch==null?T("log.all"):T("common.match",App.LogMatch),"kicker");
             LabelAt(heading,T("log.hint"),"small quiet");
-            var filters=Box(c,"row space break");
+            var filters=Box(c,"row space break steady");
             var list=Scroll(c);
             var buttons=new Button[5];
             var items=App.Transactions.ToArray();

@@ -25,4 +25,5 @@ still 79 Match-secondOffer
 fx 79 Touch 0.390
 still 84 Match-activeContract
 Field controls passed. Four blocking panels allowed simulation time but no player input.
+Layout check on 11 images. No horizontal, vertical or text metric flags in visible Menu controls.
 PASS

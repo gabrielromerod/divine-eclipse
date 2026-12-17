@@ -1241,3 +1241,5 @@ status.SuddenDeath	FINAL PHASE
 status.Match	MATCH STREAM
 status.Abandoned	FORFEIT SUMMARY
 status.Cancelled	REFUND STATUS
+hud.operator	Awaiting the host’s final result
+hud.waitResult	The battle has ended. You can wait here or check your match from Home. Returning Home after battle doesn’t forfeit your earnings.
