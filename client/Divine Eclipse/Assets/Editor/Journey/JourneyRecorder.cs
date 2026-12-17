@@ -286,7 +286,9 @@ namespace DivineEclipse.Tools
                     Log($"lesson {step.Key} path {route.Count} start {step.Distance:F2}");
                 }
                 if(local>0&&local%(10*fps)==0)Log($"at {local} {step.Key} {host.LineTime:F2} over {host.Narrator.clip.length} modal {UI.Modal} dt {Time.deltaTime}");
-                if(++local>35*fps)throw new Exception($"Stuck on {step.Key}, distance {step.Distance} HP {step.Game.Player.hp}");
+                // Allow both configured earning intervals in addition to approach time.
+                int allowance=35+(step.Key=="altar"?2*step.Rules.altarSeconds:0);
+                if(++local>allowance*fps)throw new Exception($"Stuck on {step.Key}, distance {step.Distance} HP {step.Game.Player.hp}");
                 steering=default;
                 if(step.Moving&&step.CanAct&&host.LineTime>1.75f)
                 {
