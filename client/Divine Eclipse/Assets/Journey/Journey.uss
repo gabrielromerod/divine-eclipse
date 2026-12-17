@@ -134,7 +134,10 @@
 .instruction.field .body { font-size: 18px; }
 .instruction.field .h3 { font-size: 21px; }
 .field-readout { position: absolute; left: 17px; top: 119px; background-color: var(--shade); padding: 9px 12px; border-radius: 7px; }
-.training-map {position: absolute; right: 2%; top: 50%; translate: 0 -50%; width: 430px; height: 430px;}
+.training-map {position: absolute; right: 6%; top: 53%; translate: 0 -50%; width: 498px; height: 498px;
+    background-color: var(--shade); border-color: var(--gold); border-width: 2px; }
+.compact-screen .training-map { right: 3%; width: 420px; height: 420px; }
+.map-dot { width: 11px; height: 11px; margin-right: 7px; border-radius: 6px; }
 .button.map-realm { position: absolute; translate: -50% -50%; margin: 0; padding: 4px 6px; font-size: 17px; border-radius: 4px; }
 .training-log {position: absolute; right: 4%; top: 51%; translate: 0 -50%; width: 37%; max-width: 420px; padding: 18px 20px;}
 .target-guide { position: absolute; width: 84px; align-items: center; }

@@ -1,0 +1,15 @@
+# Online visual verification
+
+## Scope and workflow
+
+Work from the clean local branch `art/online-visuals` at `42474a78`. Verify a scene-derived map with north at the top, a full champion draft and real-stage loading artwork, then calibrate the resting and running grips on Horus and Raijin. Check all sixteen, regenerate the affected films and record the results. The release owner integrates changes and verifies Android.
+
+Use only this worktree’s Unity Editor, the installed Blender executable, FFmpeg and local scripts. Keep imported caches, temporary frames and Unity logs under ignored paths. No phone, browser, network accounts or wallet operations are involved.
+
+## Field map
+
+The reduced tutorial strips out all roads and most landmarks. The atlas now photographs the full Arena_MVP scene in Edit Mode, looking north-up over the exact 160 m extent. The full scene layout supplies 153 trail segments, the five sanctuary pins and four altar pins. The white marker comes from the current training actor. Tapping the field uses the arena’s own region classifier. The same four realm buttons remain available for keyboard and controller input.
+
+Use **Divine Eclipse → Journey → Photograph training atlas** from Menu whenever terrain or landmark geometry changes. The checked-in 1,024 px texture sits under Assets/Resources/Journey. The Egyptian river is west of the sanctuary, the pond lies to the east and the stream runs between the southern terraces. Reviewed captions against those positions. The map is visible from step six onward through all four region exercises.
+
+Unity 6000.7.0f1 Play Mode completed all 37 lessons using JourneyRecorder’s training-phone, training-tablet and training-desktop tasks. Its text layout audit reported zero rows at all three sizes. The [map evidence](../../art/evidence/online/visuals/map/) contains each view and the course logs. These are Play Mode render targets. Physical device captures are pending.

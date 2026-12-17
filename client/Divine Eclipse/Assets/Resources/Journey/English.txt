@@ -320,14 +320,14 @@ wrong.pot	Creature kills
 step.stake	Preview a training stake
 voice.training.stake	A stake buys protection. Three pieces absorb damage, with diminishing returns as you spend more. Intact value can come back at settlement. Preview the stake shown here.
 do.stake	Equip training armor
-step.map	Open the field map
+step.map	Read the field map
 voice.training.map	Read the arena before you move. Select the map to see the four regions around the Eclipse Sanctuary. Your starting point is just north of the center.
-do.map	Open map
+do.map	Explore the map
 step.olympus	Select the northern realm
 voice.training.olympus	Olympus rises in the north. Marked storm clouds can strike you off the trail. Watch the lightning warning and take the road. Find Olympus on the map.
 do.olympus	Olympus
 wrong.olympus	Egypt
-step.desert	Find the western river
+step.desert	Which realm has the western river?
 voice.training.desert	The river cuts through the Egyptian desert to the west. Sand slows you away from roads. Reeds can hide a champion from enemy targeting. Find the desert.
 do.desert	Egypt
 wrong.desert	Japan
@@ -1324,3 +1324,6 @@ plate.inca-plate-l	Golden Breastplate of Cusco
 plate.inca-plate-xl	Aegis of Inti
 gear.none	No damage absorption
 draft.inspect	Compare abilities
+atlas.altar	Altar
+atlas.shrine	Sanctuary
+atlas.road	Trail
