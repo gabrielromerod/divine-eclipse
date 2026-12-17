@@ -35,6 +35,10 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Route and collision tests passed for 4 spawns × 48 objectives × 2 closure states. Added server-side visibility filtering, six-tick aim history and a 10-second attribution boundary test. Check snapshots, client mirroring and the signed-in regression suite.
 - 187 tests passed, including the exact 300- and 301-frame attribution boundary. Corrected socket casing so combat events match Unity DTOs. Verify Editor compile and protocol tests before committing.
 - 187 regression tests and Unity compilation passed. Navigation, visibility and recovery evidence in art/evidence/online/navigation.txt. Refresh the local API and recheck USB.
+- Bots now plan around visible threats and public objectives, use normal movement and ability orders and log decisions in migration 4. Run isolated, accelerated matches for all four roles at each difficulty. These fixtures do not count as Devnet matches.
+- Three isolated all-bot fixtures completed with zero pot residue, real shop, altar and delivery events. Added missing §4 contract and secured-loot XP and a per-frame relic interruption test, then recheck all difficulties.
+- 191 tests passed. All four roles fought in three complete simulated calibration matches, closing at exactly zero. Build a local telemetry replay in art/evidence/online/bots/ and review it using a separate temporary browser profile. Rechecked treasury at 20 test USDC and 0 SOL.
+- Reviewed the three recordings through an isolated browser. All three show each class tactic and retreats. See art/evidence/online/bots/preview.png, runs.js and index.html. Start the service on migration 4.
 
 ## Unity player journey · 2026-12-16
 

@@ -27,6 +27,12 @@ namespace Divine.Persistence
                 DO UPDATE SET stake=excluded.stake, reason=excluded.reason WHERE bot_seats.reason!=excluded.reason",
                 ("$id", e.Id), ("$w", bot), ("$d", e.Difficulty), ("$a", e.Match.StakeOf(bot)), ("$r", e.StakeReasons[bot]));
 
+        public void LogDecision(string id,long step,int seat,string level,string role,string intent,int target,int slot,
+            float x,float z,float health) =>
+            db.Execute("INSERT OR IGNORE INTO bot_decisions VALUES($id,$n,$s,$d,$r,$i,$t,$a,$x,$z,$h)",
+                ("$id",id),("$n",step),("$s",seat),("$d",level),("$r",role),("$i",intent),("$t",target),("$a",slot),
+                ("$x",x),("$z",z),("$h",health));
+
         public string Mode(string id) =>
             db.Scalar("SELECT mode FROM room_modes WHERE id=$i", ("$i", id)) as string ?? throw new InvalidOperationException("UNKNOWN_MODE");
         public string Difficulty(string id) =>

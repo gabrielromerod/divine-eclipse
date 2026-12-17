@@ -16,6 +16,7 @@ namespace Divine.Combat
         // The server samples every simulation step. A contested ring pauses progress for both players.
         public void Control(int frames = 1)
         {
+            Relic(frames);
             foreach (var contract in _match.Objectives.Contracts)
             {
                 if (contract.Kind != ContractKind.AltarOfFaith || contract.State != ContractState.Active) continue;
@@ -41,6 +42,8 @@ namespace Divine.Combat
                     if (count < duration) continue;
                     _match.Objectives.AltarTick(contract.Id, wallet, contract.TicksPaid + 1);
                     _control[key] -= duration;
+                    if (contract.State == ContractState.Completed)
+                        _game.ObjectiveXp(holder,"contract:" + contract.Id,_game.Awards.contract);
                     _announce("AltarTick", holder, ContractRules.AltarTick, altar.Point);
                 }
             }
@@ -57,7 +60,10 @@ namespace Divine.Combat
                 if (!Map.Altars.Any(a => participants.All(i => _game.Units[i].position.Distance(a.Point) <= a.Radius))) continue;
                 _match.Objectives.Complete(c.Id, _wallets[participants[0]]);
                 foreach (int i in participants)
+                {
+                    _game.ObjectiveXp(i,"contract:" + c.Id,_game.Awards.contract);
                     _announce("AllianceCompleted", i, c.Reward * c.LockedSplit[_wallets[i]] / 100, _game.Units[i].position);
+                }
             }
         }
 
@@ -70,6 +76,7 @@ namespace Divine.Combat
                 if (c.Carrier == wallet && InSanctuary(unit.position))
                 {
                     _match.Objectives.Complete(c.Id, wallet);
+                    _game.ObjectiveXp(index,"contract:" + c.Id,_game.Awards.contract);
                     _announce("ContractDone", index, c.Reward, unit.position);
                 }
                 else if (c.Carrier == null && unit.position.Distance(Map.LostRelic.Point) <= PickupReach &&

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divine Eclipse · Bot review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1130px;background:#10111e;color:#f7eedb;font:16px/1.45 system-ui;padding:clamp(14px,3vw,46px)}
+h1{font:2em Georgia,serif;margin:5px 0 22px}small{color:#d1b272;text-transform:uppercase;letter-spacing:.14em;font-size:11px}
+main{display:grid;grid-template-columns:1.6fr 1fr;gap:28px}canvas{width:100%;border:1px solid #665436}
+button,select{border:1px solid #746342;padding:10px 18px;color:inherit;background:#20213a;border-radius:4px;cursor:pointer;font-size:15px}
+button:hover,select:hover{background:#433234}button:focus,select:focus{outline:2px solid #ffc96f}
+#cards>div{padding:14px 2px;border-top:1px solid #3a3a4c}b{font-size:18px}p{color:#bcbccd;font-size:14px}
+header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}nav{margin:12px 0}
+input{display:block;width:100%;accent-color:#f8c562}output{font-variant-numeric:tabular-nums;margin-left:auto}
+meter{display:block;width:100%;height:14px;margin-top:6px}#cards span{float:right;font-size:14px}
+@media(max-width:760px){main{grid-template-columns:auto;gap:12px}h1{font-size:24px}#cards>div{padding:8px 0}}
+</style>
+<small>Divine Eclipse · Server verification</small><h1>Four roles in the arena</h1>
+<main><section>
+<canvas width="920" height="920" id="map" aria-label="Arena positions, paths and destinations"></canvas>
+<input type="range" min="0" step=".1" value="0" id="time" aria-label="Match time">
+<nav><button id="play">Play</button><select id="speed" aria-label="Replay speed"><option>1</option><option>4</option><option selected>8</option><option>16</option></select>× <output id="stamp"></output></nav>
+</section><aside><header><select id="level" aria-label="Difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select>
+<select id="jump" aria-label="Decision to find"><option>retreat</option><option>altar</option><option>deliver</option><option>shop</option><option>flank</option><option>protect</option><option>kite</option><option>engage</option><option>alliance</option></select><button id="seek">Find next</button></header>
+<div id="cards"></div><p id="report"></p>
+<p>Local four-bot tests. Paths join server positions sampled every two seconds. Dashed lines show the last recorded destination. Health bars use the last sample. Orders show intent, not proof of a hit. No tokens moved.</p></aside></main>
+<script src="runs.js"></script>
+<script>
+const $=id=>document.getElementById(id), map=$('map'), ctx=map.getContext('2d'), time=$('time')
+const colors=['#76deff','#ffd177','#ff789e','#b0ee9d'], img=new Image()
+img.src='../../../../client/Divine%20Eclipse/Assets/Resources/Journey/TrainingAtlas.png'
+let run,playing=false,now=0,last=0
+function setLevel(){
+ run=runs[$('level').value];now=0;time.max=run.steps/30
+ const count=k=>run.events.filter(e=>e===k).length
+ $('report').textContent=run.decisions.length+' recorded decisions · '+count('secure_loot')+' deliveries · '+count('credit_altar_tick')+' altar ticks · '+count('break_armor')+' armor breaks · '+run.pot+' base units remaining.'
+ render()
+}
+function render(){
+ let list=run.snapshots, t=Math.min(list.length-1,Math.max(0,(now-1)/2)), frame=Math.floor(t)
+ let at=(x,z)=>[(80+x)*5.75,(80-z)*5.75]
+ ctx.fillStyle='#171729';ctx.fillRect(0,0,920,920)
+ if(img.naturalWidth){ctx.globalAlpha=.62;ctx.drawImage(img,0,0,920,920);ctx.globalAlpha=1}
+ $('stamp').value=Math.floor(now/60)+':'+String(Math.floor(now%60)).padStart(2,'0')+' · '+(now<120?'Preparation':now<900?'Combat':'Sudden death')
+ time.value=now
+ let html=''
+ run.ids.forEach((name,i)=>{
+  let d=run.decisions.findLast(e=>e.step<=now*30&&e.seat===i), v=list[frame][i], w=list[Math.min(list.length-1,frame+1)][i]
+  let [x,y]=at(v[0]+(w[0]-v[0])*(t-frame),v[1]+(w[1]-v[1])*(t-frame))
+  ctx.lineWidth=4;ctx.strokeStyle=colors[i];ctx.beginPath()
+  for(let k=Math.max(0,frame-5);k<=frame;k++)ctx.lineTo(...at(...list[k][i]))
+  ctx.lineTo(x,y);ctx.stroke()
+  if(d&&v[2]>0){ctx.setLineDash([7,8]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(...at(d.x,d.z));ctx.stroke();ctx.setLineDash([])}
+  ctx.fillStyle=v[2]>0?colors[i]:'#888';ctx.strokeStyle='#161721';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,15,0,Math.PI*2);ctx.fill();ctx.stroke()
+  ctx.font='bold 17px system-ui';ctx.fillStyle='#10111e';ctx.textAlign='center';ctx.fillText(i+1,x,y+6)
+  let order=d&&d.slot>=0&&now-d.step/30<1.3?' · '+['Basic','H1','H2','Ultimate'][d.slot]:''
+  html+='<div><span>'+Math.ceil(v[2])+' HP</span><b style="color:'+colors[i]+'">'+(i+1)+' · '+name+'</b> '+(d?.role||'')+'<br>'+(v[2]<=0?'Eliminated':(d?.intent||'Ready')+order)+'<meter value="'+v[2]+'" max="'+v[3]+'"></meter></div>'
+ })
+ $('cards').innerHTML=html
+}
+function toggle(){playing=!playing;if(playing&&now>=+time.max)now=0;$('play').textContent=playing?'Pause':'Play'}
+function update(ms){if(playing){now=Math.min(+time.max,now+Math.min(.2,(ms-last)/1000)*+$('speed').value);render();if(now>=+time.max)toggle()}last=ms;requestAnimationFrame(update)}
+$('play').onclick=toggle;$('level').onchange=setLevel
+$('seek').onclick=()=>{let rows=run.decisions.filter(d=>d.intent===$('jump').value);let v=rows.find(d=>d.step>now*30+1)||rows[0];if(v){now=v.step/30+.001;render()}else $('stamp').value='No matching order'}
+time.oninput=()=>{now=+time.value;render()};img.onload=render;setLevel();requestAnimationFrame(update)
+</script></html>

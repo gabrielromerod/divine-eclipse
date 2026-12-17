@@ -39,6 +39,7 @@ namespace Divine.Combat
         {
             if (notice.kind != Signal.Damage || notice.other < 0 || notice.other >= _wallets.Count ||
                 notice.subject >= _wallets.Count || notice.subject == notice.other) return;
+            _world.Hit(notice.subject);
             _lastDamager[notice.subject] = (notice.other, Game.Clock.Now);
             _dealt[notice.other] += notice.amount;
         }

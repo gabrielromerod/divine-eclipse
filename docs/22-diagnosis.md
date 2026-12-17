@@ -43,6 +43,18 @@ The original server used an unobstructed square and an older layout. The [Unity 
 
 [187 tests](../art/evidence/online/navigation.txt) passed after switching smoothing to cell traversal. Each of the four primary spawns reached 48 destinations in both pass states. The [visibility tests](../server/tests/Divine.Tests/VisibilityTests.cs) check concealed carriers, visible targeting, the six-tick cap and the 300/301-step last-hit boundary. Unity compiled the mirror with zero errors. Phone testing remains open.
 
+## Bot calibration
+
+The [accelerated four-role fixture](../server/tests/Divine.Tests/BotTests.cs) uses the same GameEngine, map, normal orders, progression, shops and SQLite settlement as online simulation. [191 server tests](../art/evidence/online/bots/verification.txt) passed. In the first pass, contracts and deliveries paid correctly but did not grant their documented XP. The revised tests assign 120 XP once on contract completion and 30 per secured loot item. Damage or a contested frame resets central capture, including partial seconds.
+
+| Difficulty | Steps at 30 Hz | Logged decisions | Loot secured | Altar ticks | Armor breaks | Residue in base units |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Easy | 15,894 | 799 | 5 | 8 | 21 | 0 |
+| Normal | 13,893 | 711 | 8 | 8 | 21 | 0 |
+| Hard | 13,326 | 951 | 7 | 8 | 24 | 0 |
+
+[Replay](../art/evidence/online/bots/index.html) · [Recorded data](../art/evidence/online/bots/runs.js) · [Browser review](../art/evidence/online/bots/preview.png). Each recording includes engagement, flanking, protection, kiting, retreat and objective pursuit. These are local tests with no external clients or tokens. They do not count toward the twenty required matches.
+
 ## Devnet operations
 
 Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.

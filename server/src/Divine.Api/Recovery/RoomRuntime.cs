@@ -6,6 +6,7 @@ namespace Divine.Api.Recovery
 {
     public sealed class RoomRuntime(MatchStore store, CombatHub hub, IClock clock, IConfiguration config) : IMatchStore
     {
+        private readonly Dictionary<string,int> _cursor = new();
         private readonly HashSet<string> _closed = new();
         private readonly HashSet<string> _armed = new();
 
@@ -20,7 +21,18 @@ namespace Divine.Api.Recovery
                     var m = room.Match;
                     if (m.Live && _armed.Add(room.Id) && !(clock is Divine.Fakes.ManualClock && config.GetValue<bool>("OperatorFixtures")))
                         room.Connections.AwaitFirstConnection(m.Alive.Except(room.Bots), m.Now);
-                    store.Save(RoomSnapshot.From(room, hub.Of(room.Id)?.Steps ?? 0), clock.NowSeconds);
+                    var fight = hub.Of(room.Id);
+                    if (fight != null)
+                    {
+                        int position = _cursor.GetValueOrDefault(room.Id);
+                        for (;position<fight.Decisions.Count;position++)
+                        {
+                            var d = fight.Decisions[position];
+                            store.LogDecision(room.Id,d.Step,d.Seat,d.Difficulty,d.Role,d.Intent,d.Target,d.Slot,d.X,d.Z,d.HpFraction);
+                        }
+                        _cursor[room.Id] = position;
+                    }
+                    store.Save(RoomSnapshot.From(room, fight?.Steps ?? 0), clock.NowSeconds);
                     if (m.Result != null) _closed.Add(room.Id);
                 }
                 return result;

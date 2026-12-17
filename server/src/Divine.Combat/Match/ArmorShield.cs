@@ -44,6 +44,8 @@ namespace Divine.Combat
             return left;
         }
 
+        public Action<int> OnArmorDamage { get; set; }
+
         public float Absorb(Fighter from, Fighter victim, float amount)
         {
             if (from == null || !from.Hero || !victim.Hero || from.Id >= _wallets.Count || victim.Id >= _wallets.Count) return amount;
@@ -52,6 +54,7 @@ namespace Divine.Combat
             var intact = Enumerable.Range(0, 3).Where(p => _match.Economy.PieceValue(target, (ArmorPiece)p) > 0).ToList();
             if (intact.Count == 0 || target == source) return amount;
 
+            OnArmorDamage?.Invoke(victim.Id);
             float through = 0;
             foreach (int piece in intact)
             {

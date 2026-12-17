@@ -23,13 +23,18 @@ CREATE TABLE bot_seats(match_id TEXT NOT NULL,wallet TEXT NOT NULL,difficulty TE
 CREATE TABLE room_modes(id TEXT PRIMARY KEY, mode TEXT NOT NULL CHECK(mode IN ('solana','simulated')), difficulty TEXT NOT NULL);
 INSERT INTO room_modes SELECT id, mode, 'normal' FROM room_snapshots;";
 
+        private const string Decisions = @"
+CREATE TABLE bot_decisions(match_id TEXT NOT NULL,step INTEGER NOT NULL,seat INTEGER NOT NULL,
+  difficulty TEXT NOT NULL,role TEXT NOT NULL,intent TEXT NOT NULL,target INTEGER NOT NULL,slot INTEGER NOT NULL,
+  x REAL NOT NULL,z REAL NOT NULL,health REAL NOT NULL,PRIMARY KEY(match_id,step,seat));";
+
         public static void Run(SqliteDatabase db)
         {
             db.Execute("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
             db.InTransaction(() =>
             {
                 db.Execute("CREATE TABLE IF NOT EXISTS schema_versions(version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)");
-                string[] migrations = { Schema.CreateAll, Replay, FundingModes };
+                string[] migrations = { Schema.CreateAll, Replay, FundingModes, Decisions };
                 int current = Convert.ToInt32(db.Scalar("SELECT COALESCE(MAX(version),0) FROM schema_versions"));
                 if (current > migrations.Length) throw new InvalidOperationException("DATABASE_NEWER_THAN_SERVER");
                 for (int i = current; i < migrations.Length; i++)

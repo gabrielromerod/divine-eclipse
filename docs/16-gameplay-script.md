@@ -1,6 +1,6 @@
 # 16 · Gameplay script and what works today
 
-Start with [Menu](17-client-states-and-screens.md#first-match). **Local simulation** runs without a service. To test **Dev server**, follow [Switch to LiveBackend](17-client-states-and-screens.md#switch-to-livebackend) first. The default server and local simulation use simulated balances. The [optional phone wallet](17-wallet-and-solana-sdk.md) uses Devnet. All paths use test USDC with no real value. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are implemented pending team agreement.
+Start with [Menu](17-client-states-and-screens.md#first-match). **Local simulation** runs without a service. To test **Dev server**, follow [Switch to LiveBackend](17-client-states-and-screens.md#switch-to-livebackend) first. The default server and local simulation use simulated balances. The [optional phone wallet](17-wallet-and-solana-sdk.md) uses Devnet. All paths use test USDC with no real value. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are [approved](decisions/2026-12-17-online-rules.md).
 
 The team’s earlier four-player tests exercise the server. The [Unity gallery](../art/evidence/ui/index.html) covers the current screens. The [loopback run](../art/evidence/ui/live-api.txt) uses one Unity client, three bots and a disposable service on the same Mac.
 
@@ -38,6 +38,10 @@ The minimap and the arena use the same legend. All amounts below are simulated t
 | Gray | Creatures | Camps, buffs and bosses, who give XP and never USDC |
 
 Shops accept only provisional earnings. Prices are light 0.25, reinforced 0.50, heavy 1.00 and divine 2.00 USDC.
+
+## Review a server match
+
+Open the [local review page](../art/evidence/online/bots/index.html) from a checkout. Select a difficulty and search for a decision such as `retreat` or `deliver`. The map interpolates server samples. The panel reports HP, the last orders and verified ledger counts. These [calibration matches](22-diagnosis.md#bot-calibration) used local simulated funds.
 
 ## Landing page
 

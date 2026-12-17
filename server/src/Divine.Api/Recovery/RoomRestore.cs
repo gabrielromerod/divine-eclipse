@@ -100,7 +100,9 @@ namespace Divine.Api.Recovery
                 while (fight.Steps < step)
                 {
                     if (!game.Live) throw new InvalidOperationException("REPLAY_EARLY_END");
+                    long previous = fight.Steps;
                     engine.AdvanceStep();
+                    if (previous == fight.Steps) throw new InvalidOperationException("REPLAY_STALLED");
                 }
             }
 

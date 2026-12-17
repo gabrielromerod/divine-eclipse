@@ -18,6 +18,28 @@ namespace Divine.Tests
         }
 
         [Fact]
+        public void EnemyDamageAndBriefContestsResetPartialRelicSeconds()
+        {
+            rig.Clock.Advance(600);
+            rig.Match.Tick();
+            var player = fight.Game.Units[0];
+            player.position = fight.World.Map.Relic.Point;
+            for (int i=0;i<59;i++) fight.World.Control();
+            Assert.Equal(1,rig.Match.Objectives.RelicProgress);
+            fight.Game.Emit(new Notice(Signal.Damage,player,player.position,amount:10,other:fight.Game.Units[1]));
+            Assert.Equal(0,rig.Match.Objectives.RelicProgress);
+            for (int i=0;i<29;i++) fight.World.Control();
+            Assert.Equal(0,rig.Match.Objectives.RelicProgress);
+            fight.Game.Units[1].position = player.position;
+            fight.World.Control();
+            fight.Game.Units[1].position = new(17,0);
+            for (int i=0;i<599;i++) fight.World.Control();
+            Assert.Equal(19,rig.Match.Objectives.RelicProgress);
+            fight.World.Control();
+            Assert.Equal(RelicState.Captured,rig.Match.Objectives.RelicState);
+        }
+
+        [Fact]
         public void MaskedCarrierExposesNoPositionOrCombatNotice()
         {
             var game = fight.Game;

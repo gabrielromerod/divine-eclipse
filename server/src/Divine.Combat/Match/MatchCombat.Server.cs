@@ -1,3 +1,5 @@
+using System.Linq;
+using System.Collections.Generic;
 using DivineEclipse.Arena;
 
 namespace Divine.Combat
@@ -5,11 +7,19 @@ namespace Divine.Combat
     public sealed partial class MatchCombat
     {
         private AimHistory _history;
+        private MatchBot[] _bots = System.Array.Empty<MatchBot>();
+        private readonly List<BotDecision> _decisions = new();
+        public IReadOnlyList<BotDecision> Decisions => _decisions;
+        internal void StartBots(Divine.Core.MatchEntry room)
+        {
+            _bots = room.Bots.Select(w => new MatchBot(this,room,IndexOf(w),_decisions.Add)).ToArray();
+        }
 
         partial void BeforeStep()
         {
             if (Game.Surface is ServerSurface surface)
                 surface.Closed = Game.Clock.Event(2) == Weather.Active;
+            foreach (var bot in _bots) bot.Step();
             if (_history == null) (_history = new AimHistory(Game)).Save(Game,Steps);
         }
 
