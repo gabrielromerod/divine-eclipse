@@ -1,3 +1,4 @@
+using static DivineEclipse.Arena.Words;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -97,16 +98,16 @@ public sealed class SunTrial : MonoBehaviour
         card = Box(root, "card");
         eyebrow = Text(card, "eyebrow");
         heading = Text(card, "heading");
-        Text(card, "tag", "WAR OF THE PANTHEONS");
+        Text(card, "tag", T("trial.tag"));
         Box(card,"line");
         message = Text(card, "body");
-        action = Control(card, "start", "Begin trial", Advance);
+        action = Control(card, "start", T("trial.begin"), Advance);
         record = Text(card, "record");
         hud = Box(root, "hud");
         goal = Text(hud, "goal");
         seconds = Text(hud, "seconds");
         clockFill = Box(Box(hud,"clock"),"fill");
-        Control(hud, "pause", "Pause", () => Show(Stage.Paused));
+        Control(hud, "pause", T("practice.pause"), () => Show(Stage.Paused));
         sound = Control(root, "sound", "", () => {
             muted = !muted;
             PlayerPrefs.SetInt("training.muted", muted ? 1 : 0);
@@ -114,7 +115,7 @@ public sealed class SunTrial : MonoBehaviour
             Unity.Insights.Events.Events.SendSettingsChanged("sound", muted ? "off" : "on");
         });
         SetSound();
-        Text(root,"help","WASD  /  ARROWS      •      TAP OR HOLD TO MOVE");
+        Text(root,"help",T("trial.help"));
     }
 
     void Show(Stage next)
@@ -124,20 +125,20 @@ public sealed class SunTrial : MonoBehaviour
         card.style.display = next==Stage.Run ? DisplayStyle.None : DisplayStyle.Flex;
         hud.style.display = next==Stage.Run ? DisplayStyle.Flex : DisplayStyle.None;
         shadow.gameObject.SetActive(next==Stage.Run || next==Stage.Paused);
-        eyebrow.text = "INTI    /    FREE TRAINING";
-        heading.text = "Divine\nEclipse";
-        message.text = "Find the golden relic. Carry it to the turquoise gate in 15 seconds. The moving shadow slows you.";
-        action.text = "Begin trial";
+        eyebrow.text = T("trial.name");
+        heading.text = T("trial.logo");
+        message.text = T("trial.find",Duration);
+        action.text = T("trial.begin");
         if(next==Stage.Paused) {
-            heading.text="Trial\npaused"; action.text="Resume";
-            message.text=Carrying ? "Take the relic to the turquoise gate." : "Reach the floating golden relic.";
+            heading.text=T("trial.pause"); action.text=T("go.resume");
+            message.text=Carrying ? T("trial.carry") : T("trial.pickup");
         }
         if(next==Stage.Won || next==Stage.Lost) {
-            heading.text=next==Stage.Won ? "Relic\nsecured" : "Time\nis up";
-            message.text=next==Stage.Won ? $"You reached the sanctuary in {Duration-Remaining:0.00} seconds." : "The eclipse caught you. Try a wider route around the shadow.";
-            action.text="Play again";
+            heading.text=next==Stage.Won ? T("trial.won") : T("trial.lost");
+            message.text=next==Stage.Won ? T("trial.finish",Duration-Remaining) : T("trial.miss");
+            action.text=T("trial.again");
         }
-        record.text=best>0 ? $"BEST TIME    {best:0.00} s" : "TRAINING   /   NO GOLD AT STAKE";
+        record.text=best>0 ? T("trial.best",best) : T("trial.free");
         Changed?.Invoke(next);
     }
 
@@ -157,8 +158,8 @@ public sealed class SunTrial : MonoBehaviour
 
     void UpdateHud()
     {
-        goal.text=Carrying ? "02    Reach the turquoise gate" : "01    Collect the golden relic";
-        seconds.text=$"{Remaining:0.0} s";
+        goal.text=Carrying ? T("trial.gate") : T("trial.relic");
+        seconds.text=T("trial.seconds",Remaining);
         clockFill.style.width=Length.Percent(100*Remaining/Duration);
     }
 
@@ -258,7 +259,7 @@ public sealed class SunTrial : MonoBehaviour
         if(saved>0 && (best<=0 || saved<best)){
             best=saved;
             PlayerPrefs.SetFloat(BestKey,best);
-            record.text=$"BEST TIME    {best:0.00} s";
+            record.text=T("trial.best",best);
         } else if(best>0 && (saved<=0 || best<saved)) await PlayerSave.SaveAsync(best);
     }
 
@@ -272,7 +273,7 @@ public sealed class SunTrial : MonoBehaviour
     void SetSound()
     {
         fx.mute=music.mute=muted;
-        sound.text=muted ? "Sound off" : "Sound on";
+        sound.text=muted ? T("trial.mute") : T("trial.sound");
     }
 
     void SetupAudio()

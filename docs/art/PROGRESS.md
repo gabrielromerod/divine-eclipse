@@ -89,6 +89,11 @@ External operations for this pass include Git ref checks and local commits, Unit
 - Reviewing a contact sheet sampled at all 26 shots caught a torii beam entering the moving council camera. Tightened that dolly before re-export. The audio and frame lengths matched at 80.00 s.
 - Six checkpoints now keep all four champions unobstructed through the shrine council. Regenerating the 1080p output from cut05.
 - Timeline complete. Full decode and shot review passed for art/renders/cinematic/intro.mp4 (1,920 frames at 24 fps, 1920 × 1080, stereo AAC, 80.00 s). See contact-sheet.jpg, shot-index.json, intro.vtt and art/evidence/ui/proof/cinema-*.txt. Proceed to the English and recovery audits.
+- Moved the editor smoke bridge and Sun Trial text to Resources/Journey/English.txt, including the leftover currency caption. Kept existing scene and smoke entry points intact.
+- Pulled practice labels, statuses, map colors, 64 ability labels and nine creature names into the English table. Aligned the editor smoke tip with the gold square used for caches in Compass.
+- ArenaHudStates passed pointer, drag, selection, movement, combat, defeat and retry. Review exposed an off-screen map caption. Wrapped the color key, added D-pad practice input and fixed Cancel while a menu button has focus. Retesting.
+- Static scan matched every ability to champion and slot, and every WAV to its subtitle. Added controller-cancel, 16-portrait traversal and safe-width assertions to the Play Mode checks.
+- All four Play Mode UI checks passed. The color key now fits the practice panel, with balanced lines. See art/evidence/ui/arena-controls.txt, journey-controls.txt and strings.json. Next verify full relaunch, replay equivalence and live routing.
 
 ## Presentation polish · 2026-12-16
 

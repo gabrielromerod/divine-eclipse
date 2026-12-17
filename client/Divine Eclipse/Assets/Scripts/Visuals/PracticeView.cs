@@ -1,3 +1,4 @@
+using static DivineEclipse.Arena.Words;
 using System;
 using System.Collections.Generic;
 using DivineEclipse.Arena;
@@ -26,6 +27,8 @@ namespace DivineEclipse.Visuals
         public IMatchLink Link { get; set; }
         public int CameraUnit;
         public Func<bool> Blocked;
+        public Action LeavePractice;
+        bool? controllerHints;
         public Func<Vector2,bool> OverOverlay;
         public bool AssistKeyboard;
         public Func<GroundPoint> GuidedDirection;
@@ -48,7 +51,6 @@ namespace DivineEclipse.Visuals
         }
 
         readonly Weather[] shown=new Weather[4];
-        readonly string[] blessings={"Strength","Healing","Vitality","Resistance"};
         readonly List<Rect> tagPositions=new List<Rect>(40);
         PracticeActor[] actors;
         PracticeMarks marks;
@@ -149,7 +151,7 @@ namespace DivineEclipse.Visuals
             CreateStage("Local practice");
             hud.Select(champion);hud.Population(rivals);hud.Show(Session);
             Present(0,true);
-            hud.Toast("Explore regions and clear camps for XP",3.25f);
+            hud.Toast(T("practice.begin"),3.25f);
         }
         // Builds a mirror of a server match. Every champion is listed, the local player first.
         public PracticeSession OpenMatch(IReadOnlyList<string> lineup)
@@ -176,7 +178,7 @@ namespace DivineEclipse.Visuals
         {
             if(!Running||Link!=null||Session.Finished||Paused||Session.Clock.Combat)return;
             Session.Skip();
-            hud.Toast("Combat begins   ·   Alliances have ended");
+            hud.Toast(T("practice.fight"));
             WeatherDisplay();hud.Refresh();
         }
         void Pause()=>SetPause(true);
@@ -204,14 +206,13 @@ namespace DivineEclipse.Visuals
             marks.Cue(Session,n);
             if(n.subject==0)
             {
-                if(n.kind==Signal.Level)hud.Toast("Level "+(int)n.amount+
-                    (n.amount==2?"   ·   Second ability unlocked":n.amount==4?"   ·   Ultimate unlocked":"   ·   HP, damage and healing increased"));
-                if(n.kind==Signal.Experience)hud.Toast("+"+(int)n.amount+" XP",1.5f);
-                if(n.kind==Signal.Blessing)hud.Toast(blessings[n.slot]+" blessing   ·   "+(int)n.amount+"s");
-                if(n.kind==Signal.Buff)hud.Toast("Cooldowns reduced   ·   "+(int)n.amount+"s");
+                if(n.kind==Signal.Level)hud.Toast(T(n.amount==2?"gain.second":n.amount==4?"gain.ultimate":"gain.level",(int)n.amount));
+                if(n.kind==Signal.Experience)hud.Toast(T("gain.xp",(int)n.amount),1.5f);
+                if(n.kind==Signal.Blessing)hud.Toast(T("gain.blessing",T("blessing."+n.slot),(int)n.amount));
+                if(n.kind==Signal.Buff)hud.Toast(T("gain.buff",(int)n.amount));
             }
             if(n.kind==Signal.Warning && n.other==0)
-                hud.Toast(Session.Units[n.subject].Name+"   ·   Dodge the marked area",1.15f);
+                hud.Toast(T("gain.dodge",TitleFor(Session.Units[n.subject])),1.15f);
         }
         void WeatherDisplay()
         {
@@ -260,8 +261,8 @@ namespace DivineEclipse.Visuals
             var p=Session.Player;
             if(Link!=null){Link.Ability(slot,target,assist);return;}
             if(Session.Cast(p,slot,target,assist)){hud.Refresh();return;}
-            if(!p.Xp.Unlocked(slot))hud.Toast("Unlock at "+Session.Awards.thresholds[slot==2?1:3]+" XP",1.1f);
-            else if(p.Ready(slot))hud.Toast(Session.Clock.Now<p.rootEnd?"Rooted":"Aim at clear ground",1);
+            if(!p.Xp.Unlocked(slot))hud.Toast(T("practice.need",Session.Awards.thresholds[slot==2?1:3]),1.1f);
+            else if(p.Ready(slot))hud.Toast(T(Session.Clock.Now<p.rootEnd?"status.Rooted":"practice.ground"),1);
         }
         GroundPoint Controls(Keyboard keyboard)
         {
@@ -317,14 +318,46 @@ namespace DivineEclipse.Visuals
         void Update()
         {
             var keys=Keyboard.current;
+            var pad=Gamepad.current;
+            bool blocked=Blocked?.Invoke()==true;
+            if(Link==null&&hud.Root!=null&&(!Running||Paused||ended))
+            {
+                if(controllerHints!=(pad!=null))hud.ControllerHints(pad!=null);
+                controllerHints=pad!=null;
+            }
+            else controllerHints=null;
+            bool confirm=keys?.enterKey.wasPressedThisFrame==true||pad?.buttonSouth.wasPressedThisFrame==true;
+            bool back=keys?.escapeKey.wasPressedThisFrame==true||pad?.buttonEast.wasPressedThisFrame==true;
             if(!Running)
             {
-                if(hud.Root!=null && hud.Root.visible && keys!=null && keys.enterKey.wasPressedThisFrame)hud.Confirm();
+                if(blocked||hud.Root==null||hud.Root.resolvedStyle.display==DisplayStyle.None)return;
+                if(back){LeavePractice?.Invoke();return;}
+                if(keys?.tabKey.wasPressedThisFrame==true||pad?.leftShoulder.wasPressedThisFrame==true||
+                   pad?.rightShoulder.wasPressedThisFrame==true)hud.Population(hud.Count==3?11:3);
+                int dx=keys?.rightArrowKey.wasPressedThisFrame==true||pad?.dpad.right.wasPressedThisFrame==true?1:
+                    keys?.leftArrowKey.wasPressedThisFrame==true||pad?.dpad.left.wasPressedThisFrame==true?-1:0;
+                int dy=keys?.downArrowKey.wasPressedThisFrame==true||pad?.dpad.down.wasPressedThisFrame==true?1:
+                    keys?.upArrowKey.wasPressedThisFrame==true||pad?.dpad.up.wasPressedThisFrame==true?-1:0;
+                if(dx!=0||dy!=0)hud.StepChoice(dx,dy);
+                if(confirm)hud.Confirm();
                 return;
             }
-            bool blocked=Blocked?.Invoke()==true;
-            if(!blocked && !Session.Finished && (keys?.escapeKey.wasPressedThisFrame==true||
-                Gamepad.current?.startButton.wasPressedThisFrame==true))SetPause(!Paused);
+            if(!blocked&&Link==null)
+            {
+                if(ended||Paused)
+                {
+                    if(confirm){if(ended)hud.Confirm();else Resume();return;}
+                    if(pad?.buttonNorth.wasPressedThisFrame==true||keys?.cKey.wasPressedThisFrame==true){Choose();return;}
+                    if(Paused&&(keys?.rKey.wasPressedThisFrame==true||pad?.buttonWest.wasPressedThisFrame==true)){hud.Confirm();return;}
+                    if(back){if(ended)Choose();else Resume();return;}
+                }
+                if(!ended&&(back||pad?.startButton.wasPressedThisFrame==true)){SetPause(!Paused);return;}
+                if(!ended&&!Paused)
+                {
+                    if(keys?.mKey.wasPressedThisFrame==true||pad?.dpad.up.wasPressedThisFrame==true)hud.ToggleMap();
+                    if(keys?.fKey.wasPressedThisFrame==true||pad?.dpad.down.wasPressedThisFrame==true)Skip();
+                }
+            }
             if(Paused || ended)return;
             if(blocked && !suppressUntilRelease)ClearHeld();
             if(suppressUntilRelease&&!blocked&&!hud.Attacking&&hud.Stick.sqrMagnitude<.001f &&

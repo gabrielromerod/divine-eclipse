@@ -814,7 +814,7 @@ codex.credits	Hold altars, complete contracts, secure loot, break rival armor, c
 topic.prizes	Divine Ascension
 codex.prizes	The first three places receive {0}%, {1}% and {2}% of the final prize fund. Broken armor can add to that fund. Check the results for the actual amounts. The provisional ledger becomes one wallet credit at settlement.
 topic.mainnet	Your wallet would be at risk
-codex.mainnet	A future mainnet match could take real USDC from your own wallet and pay winnings back to it. Try the risk here with test funds. If a {0} ticket and {1} stake yield no rewards or intact armor, your loss is {2}. Winnings are never guaranteed.
+codex.mainnet	A future mainnet match could take real USDC from your own wallet and pay winnings back to it. This build uses test USDC. If a {0} ticket and {1} stake yield no rewards or intact armor, your loss is {2}. Winnings are never guaranteed.
 topic.contracts	Read the contract board
 codex.contracts	Public offers rotate every {0} s until {2}. Each offer has a {1} s lifetime and a reserved budget. Altar, relic and alliance offers are in the rotation. Personal contracts appear only in guided previews.
 codex.contract	Up to {0}. {1} {2}
@@ -975,3 +975,214 @@ film.Egypt	The Nile
 film.Japan	The shrines of Japan
 film.Andes	The Andes
 film.Sanctuary	Eclipse Sanctuary
+bridge.balance	Provisional   {0}\nArmor   {1}
+bridge.away	Look for a pink village or a green sanctuary.
+bridge.lost	The server stopped responding. Return to the menu to check your match.
+bridge.return	Return to menu
+bridge.done	{0}\nPayout   {1}
+bridge.center	Hold the center alone. Capture progress   {0} s
+bridge.cache	Reach a square gold cache first for armor.
+bridge.altar	Stand on an active purple altar to earn test USDC.
+bridge.find	Reach the Lost Relic at the orange marker.
+bridge.goal	Bring gold pickups to a green sanctuary. Buy armor at pink villages.
+bridge.captured	The center relic has been claimed.
+trial.tag	WAR OF THE PANTHEONS
+trial.begin	Begin trial
+trial.help	WASD  /  ARROWS      •      TAP OR HOLD TO MOVE
+trial.name	INTI    /    FREE TRAINING
+trial.logo	Divine\nEclipse
+trial.find	Find the golden relic. Carry it to the turquoise gate in {0} seconds. The moving shadow slows you.
+trial.pause	Trial\npaused
+trial.carry	Take the relic to the turquoise gate.
+trial.pickup	Reach the floating golden relic.
+trial.won	Relic\nsecured
+trial.lost	Time\nis up
+trial.finish	You reached the sanctuary in {0:0.00} seconds.
+trial.miss	The eclipse caught you. Try a wider route around the shadow.
+trial.again	Play again
+trial.best	BEST TIME    {0:0.00} s
+trial.free	TRAINING   /   FREE ENTRY
+trial.gate	02    Reach the turquoise gate
+trial.relic	01    Collect the golden relic
+trial.seconds	{0:0.0} s
+trial.mute	Sound off
+trial.sound	Sound on
+practice.pause	Pause
+practice.heading	DIVINE ECLIPSE    /    ARENA PRACTICE
+practice.select	Choose a champion
+practice.ai	AI champions
+practice.few	3
+practice.many	11
+practice.enter	Enter arena
+practice.keyboard	WASD or arrows to move    ·    Hold Space to attack    ·    Aim with the pointer and press Q, E or R
+practice.drag	Drag a skill to aim    ·    Tap to assist
+practice.skip	Skip to combat
+practice.west	DESERT
+practice.north	OLYMPUS
+practice.south	ANDES
+practice.east	SHRINES
+practice.legend	Gold dots for loot   ·   Squares for caches\nPink shops   ·   Green sanctuaries\nPurple altars   ·   Red rivals   ·   Gray creatures
+practice.resume	Resume
+practice.restart	Restart practice
+practice.choose	Change champion
+ability.Zeus.0	Divine Spark
+ability.Zeus.1	Chain Lightning
+ability.Zeus.2	Electric Field
+ability.Zeus.3	Fury of Olympus
+ability.Poseidon.0	Trident Strike
+ability.Poseidon.1	Sea Barrier
+ability.Poseidon.2	Impact Wave
+ability.Poseidon.3	Wrath of the Ocean
+ability.Ares.0	War Slash
+ability.Ares.1	Martial Charge
+ability.Ares.2	Devastating Strike
+ability.Ares.3	Spartan Fury
+ability.Athena.0	Spear of Wisdom
+ability.Athena.1	Aegis Shield
+ability.Athena.2	Tactical Inspiration
+ability.Athena.3	Protection of Olympus
+ability.Ra.0	Solar Ray
+ability.Ra.1	Solar Sphere
+ability.Ra.2	Blinding Flash
+ability.Ra.3	Crown of the Sun
+ability.Horus.0	Celestial Strike
+ability.Horus.1	Protective Wings
+ability.Horus.2	Falcon’s Descent
+ability.Horus.3	Guardian of the Sky
+ability.Neith.0	Divine Arrow
+ability.Neith.1	Trap of Destiny
+ability.Neith.2	Precision Shot
+ability.Neith.3	Threads of Fate
+ability.Anubis.0	Funerary Projectile
+ability.Anubis.1	Seal of the Underworld
+ability.Anubis.2	Spirit Drain
+ability.Anubis.3	Judgment of Souls
+ability.Tsukuyomi.0	Lunar Fragment
+ability.Tsukuyomi.1	Night Mirage
+ability.Tsukuyomi.2	Lunar Eclipse
+ability.Tsukuyomi.3	Eternal Night
+ability.Raijin.0	Thunderous Strike
+ability.Raijin.1	Resonant Drum
+ability.Raijin.2	Electric Armor
+ability.Raijin.3	Storm of the Heavens
+ability.Susanoo.0	Wind Slash
+ability.Susanoo.1	Storm Step
+ability.Susanoo.2	Cyclonic Slash
+ability.Susanoo.3	Divine Tempest
+ability.Amaterasu.0	Radiant Light
+ability.Amaterasu.1	Solar Blessing
+ability.Amaterasu.2	Sacred Mirror
+ability.Amaterasu.3	Celestial Dawn
+ability.Inti.0	Flame of the Intihuatana
+ability.Inti.1	Solar Explosion
+ability.Inti.2	Circle of Light
+ability.Inti.3	Fury of the Sun
+ability.Viracocha.0	Scepter of Creation
+ability.Viracocha.1	Ancestral Wall
+ability.Viracocha.2	Primordial Impact
+ability.Viracocha.3	Genesis of the World
+ability.Supay.0	Claw of Ukhu Pacha
+ability.Supay.1	Shadow Step
+ability.Supay.2	Mark of the Underworld
+ability.Supay.3	Descent into Ukhu Pacha
+ability.Pachamama.0	Earth Fragment
+ability.Pachamama.1	Ancestral Roots
+ability.Pachamama.2	Blessing of the Earth
+ability.Pachamama.3	Rebirth of Nature
+wild.Harpy	Harpy
+wild.Cyclops	Cyclops
+wild.Kappa	Kappa
+wild.Oni	Oni
+wild.Condor	Condor
+wild.Puma	Puma
+wild.Amaru	Amaru
+wild.Scarab	Scarab
+wild.Sphinx	Sphinx
+input.0	Space
+input.1	Q
+input.2	E
+input.3	R
+practice.stats	{0:N0} HP    ·    {1:0.#} m/s
+practice.range	{0:0.#} m basic range
+practice.cast	Release to cast
+practice.defeat	Defeated
+practice.complete	Practice complete
+practice.paused	Practice paused
+practice.summary	{0} XP    ·    {1} camps    ·    {2} eliminations
+practice.max	{0} XP   ·   Max level
+practice.xp	{0} / {1} XP
+practice.shielded	{0} / {1}   +{2}
+practice.combat	Combat    {0} m
+practice.cool	{0:0.0}
+practice.divider	·
+practice.until	{0} {1}s
+shape.Melee	Melee
+shape.Bolt	Projectile
+shape.Dash	Dash
+shape.Area	Area
+shape.Trap	Trap
+shape.Self	Self
+shape.Allies	Allies
+shape.Ally	Self or ally
+skill.damage	{0:0} damage
+skill.heal	{0:0} healing
+skill.shield	{0:0} shield
+skill.guard	Protection
+skill.chain	{0} + chain
+skill.slow	{0} + slow
+skill.root	{0} + root
+skill.blind	{0} + blind
+skill.selfHeal	{0} + heal
+skill.drain	{0} + drain
+skill.haste	{0} + haste
+skill.expose	{0} + expose
+skill.rate	{0:0.#}/s
+skill.recast	{0:0.#}s
+skill.summary	{0}   ·   {1}   ·   {2}
+ground.0	Olympus
+ground.1	Shrines
+ground.2	Andes
+ground.3	Desert
+ground.4	Sanctuary
+ground.storm	Storm damage
+ground.high	High ground
+ground.hide	Concealed
+ground.sand	Sand  −{0:0%} speed
+ground.trail	Trail
+ground.outside	Outside the Eclipse
+ground.soon	{0} in {1}s
+weather.0	Lightning
+weather.1	Fog
+weather.2	Landslide
+weather.3	Sandstorm
+blessing.0	Strength
+blessing.1	Healing
+blessing.2	Vitality
+blessing.3	Resistance
+status.Cooldowns	Cooldowns
+status.Shield	Shield
+status.Slowed	Slowed
+status.Haste	Haste
+status.Fortified	Fortified
+status.Exposed	Exposed
+status.Blinded	Blinded
+status.Rooted	Rooted
+status.Revealed	Revealed
+practice.begin	Explore regions and clear camps for XP
+practice.fight	Combat begins   ·   Alliances have ended
+practice.need	Unlock at {0} XP
+practice.ground	Aim at clear ground
+practice.returning	Returning
+practice.plate	{0}  {1}
+practice.buff	{0}  +
+gain.second	Level {0}   ·   Second ability unlocked
+gain.ultimate	Level {0}   ·   Ultimate unlocked
+gain.level	Level {0}   ·   HP, damage and healing increased
+gain.xp	+{0} XP
+gain.blessing	{0} blessing   ·   {1}s
+gain.buff	Cooldowns reduced   ·   {0}s
+gain.dodge	{0}   ·   Dodge the marked area
+practice.gamepad	D-pad to choose   ·   Bumpers to set rivals   ·   A to play   ·   B to exit
+practice.padFight	X to attack   ·   LB, RB and Y for abilities   ·   Start to pause
+practice.padPause	A to resume    ·    X to restart    ·    Y to choose
+practice.padDone	A to restart    ·    Y to choose

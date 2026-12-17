@@ -1,3 +1,4 @@
+using static DivineEclipse.Arena.Words;
 using DivineEclipse.Arena;
 using DivineEclipse.Net;
 
@@ -37,14 +38,12 @@ namespace DivineEclipse.Match
         public static string Goal(WorldRow world)
         {
             if (world == null) return "";
-            if (world.carrying > 0) return "Llevas botín: entra a un santuario (círculo verde) para asegurarlo.";
-            if (world.relic != null && world.relic.state == "Funded")
-                return "Reliquia activa en el centro: captúrala solo, sin rivales cerca (" + (int)world.relic.progress + "/20 s).";
-            if (world.caches != null && !HasCache(world) && AnyFree(world))
-                return "Corre a un cofre de armadura (cuadro cian): el primero en llegar se lo queda.";
-            if (world.altarOpen) return "Altar abierto: párate en un altar morado y gana 0.05 USDC cada 5 s.";
-            if (world.lostRelic != null && world.lostRelic.active) return "Contrato: llega al punto naranja del centro.";
-            return "Recoge el botín dorado y llévalo a un santuario verde. Compra armadura en una aldea rosa.";
+            if (world.carrying > 0) return T("hud.pickup");
+            if (world.relic?.state == "Funded") return T("bridge.center",(int)world.relic.progress);
+            if (world.caches != null && !HasCache(world) && AnyFree(world)) return T("bridge.cache");
+            if (world.altarOpen) return T("bridge.altar");
+            if (world.lostRelic?.active == true) return T("bridge.find");
+            return T("bridge.goal");
         }
 
         static bool AnyFree(WorldRow world)
@@ -63,14 +62,14 @@ namespace DivineEclipse.Match
         {
             switch (kind)
             {
-                case "LootPicked": return "Botín recogido. Llévalo a un santuario antes de que te eliminen.";
-                case "LootSecured": return "Botín asegurado: +" + Usdc.Show(amount);
-                case "BountyAppeared": return "¡Botín dorado en el mapa! " + Usdc.Show(amount) + " para quien lo asegure. Mira el minimapa.";
-                case "CacheTaken": return "¡Cofre de armadura tuyo! +" + Usdc.Show(amount) + " en armadura";
-                case "AltarTick": return "Altar: +" + Usdc.Show(amount);
-                case "ContractDone": return "Contrato cumplido: +" + Usdc.Show(amount);
-                case "RelicProgress": return "Capturando la reliquia: " + amount + "/20 s";
-                case "RelicCaptured": return "¡Reliquia capturada!";
+                case "LootPicked": return T("hud.pickup");
+                case "LootSecured": return T("hud.posted",T("event.loot"),Usdc.Delta(amount));
+                case "BountyAppeared": return T("common.pair",T("hud.wave"),Usdc.Show(amount));
+                case "CacheTaken": return T("hud.posted",T("event.cache"),Usdc.Delta(amount));
+                case "AltarTick": return T("hud.posted",T("event.altar"),Usdc.Delta(amount));
+                case "ContractDone": return T("hud.posted",T("event.contract"),Usdc.Delta(amount));
+                case "RelicProgress": return T("bridge.center",amount);
+                case "RelicCaptured": return T("bridge.captured");
                 default: return null;
             }
         }

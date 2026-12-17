@@ -1,0 +1,7 @@
+status:completed total:1 passed:1 failed:0
+[UI check] initial: selection 1278x720 grid 598x507 few 63x45
+[UI check] choose: pick-Amaterasu 140x112 champion 246x51 enter 533x57
+[UI check] prepare: skip 165x41 health 207x22 cast-3 83x83
+[UI check] navigation: map 405x405 radar 401x401
+[UI check] combat: hp 4x22 time 73x30 effects 271x30
+[UI check] defeat: restart 356x49 choose 356x51 totals 325x22

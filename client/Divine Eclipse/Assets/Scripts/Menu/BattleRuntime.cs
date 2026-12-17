@@ -24,7 +24,7 @@ namespace DivineEclipse.Menu
             ScreenUI.Watching=()=>{
                 if(!ArenaView||!ArenaView.Running)return T("hud.wait");
                 var focus=ArenaView.Session.Units[ArenaView.CameraUnit];
-                return focus.Alive?focus.Name:T("hud.wait");
+                return focus.Alive?TitleFor(focus):T("hud.wait");
             };
             ScreenUI.LeaveBattle=()=>_=App.Abandon();
         }
