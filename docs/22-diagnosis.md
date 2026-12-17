@@ -57,7 +57,7 @@ The [accelerated four-role fixture](../server/tests/Divine.Tests/BotTests.cs) us
 
 ## Simulated network pilot
 
-Two independent HTTP and WebSocket players and two server bots [finished a local match](../art/evidence/online/two-client-pilot.json) without an operator. One player disconnected and resumed. The match recorded 61 unique events, zero rejected orders and zero residual balance in each account. The HTTP receipt was final before one socket received the last two events. The [network suite](../server/tools/online/simulated.mjs) now waits for every socket’s final sequence before closing. This accelerated [test host](../server/tools/MatchLab/Program.cs) never signs or transfers tokens. The pilot is separate from the acceptance matrix.
+Two independent HTTP and WebSocket players and two server bots [finished a local match](../art/evidence/online/two-client-pilot.json) without an operator. One player disconnected and resumed. The match recorded 61 unique events, zero rejected orders and zero residual balance in each account. The HTTP receipt was final before one socket received the last two events. The [network suite](../server/tools/online/simulated.mjs) now waits for every socket’s final sequence before closing. The local mode of this [test host](../server/tools/MatchLab/Program.cs) never signs or transfers tokens. The pilot is separate from the acceptance matrix.
 
 ## Four-seat network acceptance
 
@@ -75,6 +75,8 @@ Eight of the fourteen automated slots ran through HTTP, WebSocket and SQLite on 
 | [A08](../art/evidence/online/automated/A08.json) | 4 + 0 | Easy | 39 | 8,000,000 | 6,999,996 | 1,000,004 |
 
 An independent forced restart caught a shared-array bug after cache awards. The [entry armor fix](decisions/2026-12-17-entry-armor.md) and [test](../server/tests/Divine.Tests/LoadoutSnapshotTests.cs) preceded all eight runs above. 207 tests passed. Unity compiled the matching snapshot with zero errors.
+
+The [Devnet lab safeguards](../art/evidence/online/lab.md) passed offline. A09–A12 reserve four runs for separately authenticated clients with a forced reconnect. A13–A14 reserve two for four server-funded test bots. The standalone executable checks a fresh database, a loopback address and a test-only environment. Its bot seed has no route or reference in the demo server. These slots have no network results yet.
 
 ## Program verification
 

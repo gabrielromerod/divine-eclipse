@@ -59,6 +59,8 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - All 8 local matches closed at zero but a separate forced restart stopped at step 3653. Both bot cache rewards overwrote entry slot arrays, producing BAD_LOADOUT. Preserve the independent entry manifest, isolate armor arrays, verify original deposits and repeat after repair.
 - 207 tests passed. Reopen the failed database copy, then run a fresh two-client SIGKILL test on the repaired service. Re-run the local matrix with checks for preserved entry values after armor purchases, loot caches and breaks.
 - 207 server tests and Unity generation 7 passed. Recovered the failed copy with both players and the original paid values. A01–A08 completed across three difficulties. All accounts closed at zero. See art/evidence/online/automated/ and docs/22-diagnosis.md. Two real-time settlement probes still running.
+- Add a separate test executable for A09–A14. Exercise only the offline guards, captured ledger hashes and invalid launch paths while treasury SOL is unavailable. The API build must not expose the four-bot test mode.
+- Lab compiled cleanly. Altered event values, duplicate IDs and unsafe invocations rejected. Checks in art/evidence/online/lab.md. A09–A14 remain unrun. ADB still shows no authorized phone. Integrate explicit queue mode and the program ticket in Unity next.
 
 ## Unity player journey · 2026-12-16
 
