@@ -55,3 +55,16 @@ While calibrating, the constant axes of the new idle poses vanished in FBX. A Bl
 | [Pachamama](../../art/evidence/online/visuals/hands/after/Pachamama.jpg) | 0.7949 | 0.1034 | 8.73° |
 
 The moving staff correction on Andean steps used to bend the wrist to reach the ground. The revised correction moves the shoulder first. Including the lower shaft in the contact sample also resolves clipping on Anubis. The largest recorded absolute foot gap was 0.00596 mm and the [largest staff gap](../../art/evidence/online/visuals/hands/after/staffs.csv) was 0.00477 mm. These figures describe the sampled poses and surfaces in the Editor. Other slopes, animation transitions and physical devices still need separate checks.
+
+## Films
+
+The two video files tracked at the start of this review were the opening film and the tutorial. Both were recorded again in the Menu scene with the updated characters. There was no additional trailer video in the repository.
+
+| Film | Captured in Unity 6000.7.0f1 | Evidence |
+| --- | --- | --- |
+| [Opening](../../art/renders/cinematic/intro.mp4) | 80 seconds, 1,920 frames at 1920 × 1080, 26 shots, 16 spoken lines | [Contact sheet](../../art/renders/cinematic/contact-sheet.jpg) · [Probe](../../art/renders/cinematic/intro-capture.json) |
+| [Training](../../art/evidence/ui/tutorial.mp4) | 398.708 seconds, 9,569 frames at 1280 × 720, 37 lessons completed with scripted input | [Contact sheet](../../art/evidence/online/visuals/tutorial-contact.jpg) · [Actions](../../art/evidence/ui/tutorial-actions.txt) · [Probe](../../art/evidence/ui/tutorial-capture.json) |
+
+For a repeat capture, use the release training narration and rules snapshot from `a93a1380` and `24c9639c`. In the Editor, call `DivineEclipse.Tools.JourneyRecorder.Start("intro")` and wait for PASS before starting `"tutorial"` in the same way. Run `python client/Tools/export_journey.py intro` and `python client/Tools/export_journey.py tutorial` from the repository root with the existing narration environment. The recorder allows two configured altar intervals in addition to approach time. The altar exercise took 34.17 seconds with 15-second intervals.
+
+Both H.264 recordings played through an FFmpeg decode check at 24 fps with stereo AAC at 48 kHz. The [UI audit](../../client/Tools/audit_ui.py) verified all 53 voice recordings against the release text, digests and subtitles. The tutorial capture had no layout violations. The Editor reported no current compilation or console errors before it closed. The recordings use scripted Editor input and local simulation. They provide no evidence of network, transaction or Android behavior.

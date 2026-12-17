@@ -60,53 +60,53 @@ A buff camp shortens cooldowns. A regional boss grants a blessing and experience
 00:03:07.833 --> 00:03:16.408
 Open contracts have a shared budget and an expiry time. Accept Altar of Faith. Follow the purple ring to earn a series of small credits.
 
-00:03:16.875 --> 00:03:27.750
-Stand inside the purple circle. Watch your provisional earnings change. The first credit arrives on contact. Hold for another tick. If you step away, paid ticks stay credited.
+00:03:16.875 --> 00:03:29.425
+Stand inside the purple circle. Every fifteen seconds of control earns five cents in test USDC. Hold for two credits. Stepping away pauses the timer. Your paid ticks stay credited.
 
-00:03:28.208 --> 00:03:38.008
+00:03:51.083 --> 00:04:00.883
 Open the activity log. Each altar credit has a unique event identifier. Repeating a message cannot pay it twice. These funds are still inside the match.
 
-00:03:38.458 --> 00:03:47.533
+00:04:01.333 --> 00:04:10.408
 Loot arrives in waves. Follow the gold circle to pick up a bounty. Carrying a bounty leaves it at risk. Watch the carrying indicator as you approach.
 
-00:03:48.000 --> 00:03:56.650
+00:04:10.875 --> 00:04:19.525
 Deliver the bounty to the green sanctuary to secure it. If you fall or leave before delivery, the bounty drops and someone else can pick it up.
 
-00:03:57.125 --> 00:04:07.125
-The orange marker is the Lost Relic. In the current prototype, reaching it completes the contract. The center relic is different. Select the orange objective.
+00:04:20.000 --> 00:04:29.500
+The orange marker is the Lost Relic. Carry it to a sanctuary to complete the contract. The center relic is different. Select the orange objective.
 
-00:04:07.583 --> 00:04:18.983
-An alliance can divide a contract. Players propose shares in ten percent steps and must agree before the offer expires. Completion currently needs an operator. Pick a valid split.
+00:04:29.958 --> 00:04:41.758
+An alliance can divide a contract. Players propose shares in ten percent steps and must agree before the offer expires. Stand together at the same altar to finish. Pick a valid split.
 
-00:04:19.458 --> 00:04:28.908
+00:04:42.208 --> 00:04:51.658
 The forge spends provisional earnings on replacement armor, reducing the amount you take home. Set aside some training credit. Choose a plate you can afford.
 
-00:04:29.375 --> 00:04:39.375
+00:04:52.125 --> 00:05:02.125
 Stand by the regional sanctuary to buy your plate. A village also works. In this prototype, purchases complete immediately. No new money enters the pot.
 
-00:04:39.833 --> 00:04:48.533
+00:05:02.583 --> 00:05:11.283
 Enter combat. The health floor is gone and rival champions can eliminate you. Breaking their armor can credit you with a share of its value.
 
-00:04:49.000 --> 00:04:58.550
+00:05:11.750 --> 00:05:21.300
 The eclipse closes in stages. The boundary here is reduced for training. Walk beyond the ring until the danger warning appears. Stay ready to turn back.
 
-00:04:59.000 --> 00:05:07.325
+00:05:21.750 --> 00:05:30.075
 Outside the safe zone, damage rises as the eclipse tightens. Move toward the center. Getting caught outside in combat can end your match.
 
-00:05:07.792 --> 00:05:18.642
+00:05:30.542 --> 00:05:41.392
 In the Final Eclipse, hold the center alone for the time shown. Another champion inside contests the capture. Its fund comes from remaining contract and loot resources.
 
-00:05:19.125 --> 00:05:29.900
+00:05:41.875 --> 00:05:52.650
 Finish among the top three to earn a placement prize. Eligible players may also share unclaimed funds and forfeits. Compare those credits with the original cost of entry.
 
-00:05:30.375 --> 00:05:41.550
+00:05:53.125 --> 00:06:04.300
 Combat elimination preserves your earnings. Abandoning forfeits them to eligible players. Your ticket stays spent. Only intact armor up to your original stake can return.
 
-00:05:42.000 --> 00:05:53.175
-If the connection drops, try to resume. A lost connection alone does not count as leaving this prototype. A verified match cancellation refunds the ticket and armor stake.
+00:06:04.750 --> 00:06:18.050
+If your connection drops, return within sixty seconds. Missing the deadline counts as leaving. Server downtime pauses that clock. A verified cancellation before settlement refunds your ticket and armor stake.
 
-00:05:53.625 --> 00:06:03.400
+00:06:18.500 --> 00:06:28.275
 One settlement returns the payout to your test wallet. Subtract your ticket and stake to see what you gained or lost. A positive payout can still mean a loss.
 
-00:06:03.875 --> 00:06:13.325
+00:06:28.750 --> 00:06:38.200
 Your training balance stays here. On the home screen, open your wallet for test funds, or play a free practice round. Return to this lesson whenever you like.
