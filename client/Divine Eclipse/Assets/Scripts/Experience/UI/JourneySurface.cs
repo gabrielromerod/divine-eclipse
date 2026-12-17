@@ -270,7 +270,7 @@ namespace DivineEclipse.Experience
         void RegisterPages()
         {
             Register(Page.Tutorial,TrainingPage);Register(Page.Practice,PracticePage);
-            Register(Page.Title,Title);Register(Page.Boot,Boot);Register(Page.Notice,Notice);
+            Register(Page.Intro,Prologue);Register(Page.Title,Title);Register(Page.Boot,Boot);Register(Page.Notice,Notice);
             Register(Page.SignIn,SignIn);Register(Page.Setup,Setup);Register(Page.Home,Home);
             Register(Page.Wallet,WalletPage);Register(Page.Stake,StakePage);
             Register(Page.Loading,LoadingPage);Register(Page.Match,FieldPage);

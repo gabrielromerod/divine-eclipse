@@ -118,7 +118,8 @@ namespace DivineEclipse.Tools
         }
         void Message(string text,string stack,LogType category)
         {
-            if(category==LogType.Warning||category==LogType.Log)return;
+            if(category==LogType.Log)return;
+            if(category==LogType.Warning&&text.IndexOf("audio listeners",StringComparison.OrdinalIgnoreCase)<0)return;
             if(errors.Count<6)errors.Add(text+"\n"+stack);
         }
         void Log(string text)=>File.AppendAllText(Folder+"/progress.txt",text+"\n");
@@ -209,6 +210,9 @@ namespace DivineEclipse.Tools
         {
             yield return null;
             Log($"initialized {width}x{height} at {fps}");
+            if(kind.StartsWith("scout")){yield return SelectLocations();yield break;}
+            if(kind.StartsWith("cinema")||kind.StartsWith("cut")||kind=="intro")
+            {yield return FilmPass();yield break;}
             App.Boot(false).GetAwaiter().GetResult();App.Play();App.Accept();
             App.SignIn("northstar").GetAwaiter().GetResult();
             if(!kind.StartsWith("training")&&kind!="tutorial")App.Account.tutorial=true;

@@ -31,6 +31,7 @@ namespace DivineEclipse.Menu
 #endif
         partial void SetupRuntime()
         {
+            SceneManager.sceneLoaded+=RouteListener;
             if(menuCamera)listener=menuCamera.GetComponent<AudioListener>();
             Narrator=Speaker();
             CreateScore();
@@ -60,8 +61,18 @@ namespace DivineEclipse.Menu
             if(inArena)Detach();
             sceneFailed=false;
         }
+        void RouteListener(Scene scene,LoadSceneMode mode)
+        {
+            if(!listener||scene.name!=ArenaName)return;
+            foreach(var root in scene.GetRootGameObjects())
+            {
+                var channel=root.GetComponentInChildren<AudioListener>();
+                if(channel&&channel.isActiveAndEnabled){listener.enabled=false;return;}
+            }
+        }
         partial void DisposeRuntime()
         {
+            SceneManager.sceneLoaded-=RouteListener;
             if(inArena)Detach();
             DisposePresentation();
         }
@@ -114,7 +125,7 @@ namespace DivineEclipse.Menu
                 ScreenUI.LoadPortion=0;
                 ArenaStreaming?.Invoke(true);
                 yield return null;
-                if(listener)listener.enabled=false;
+                // The menu keeps playing until the scene owns an active listener.
                 var operation=SceneManager.LoadSceneAsync(ArenaName,LoadSceneMode.Additive);
                 if(operation==null){FailScene();yield break;}
                 while(!operation.isDone)
@@ -126,6 +137,8 @@ namespace DivineEclipse.Menu
                 if(!scene.isLoaded){FailScene();yield break;}
                 staged=scene.GetRootGameObjects().SelectMany(x=>x.GetComponentsInChildren<PracticeView>(true)).FirstOrDefault();
                 if(!staged){FailScene();yield break;}
+                if(listener&&staged.lens.GetComponent<AudioListener>()?.isActiveAndEnabled==true)
+                    listener.enabled=false;
                 float until=Time.realtimeSinceStartup+10;
                 while(staged.hud.Root==null&&Time.realtimeSinceStartup<until)yield return null;
                 if(staged.hud.Root==null){FailScene();yield break;}

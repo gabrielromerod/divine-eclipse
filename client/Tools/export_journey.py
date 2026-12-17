@@ -74,9 +74,21 @@ def publish(name):
     shutil.copy(cache/'progress.txt',directory/(name+'-actions.txt'))
     print(report)
     if intro:
+        # One view per Timeline shot plus the opening light and closing eclipse.
+        cuts=[(int(frame),name) for frame,name in re.findall(r'^camera (\d+) (\S+) ',log,re.M)]
+        assert len(cuts)==26 and len({c[1]for c in cuts})==26
+        panels=[dict(frame=fps//3,shot='Opening')]
+        for i,(frame,shot) in enumerate(cuts):
+            stop=cuts[i+1][0] if i+1<len(cuts) else count
+            sample=frame+round((stop-frame)*(.72 if shot.startswith('Chosen') else .52))
+            assert frame<sample<stop
+            panels.append(dict(shot=shot,frame=sample))
+        panels.append(dict(shot='Close',frame=count-fps//2))
+        select='+'.join('eq(n\\,%d)'%row['frame']for row in panels)
         subprocess.run(['ffmpeg','-loglevel','error','-y','-i',str(path),'-vf',
-          f'fps=20/{count/fps},scale=384:216,tile=4x5','-frames:v','1','-q:v','2',
+          f'select={select},scale=384:216,tile=4x7:padding=3:color=0x161324','-frames:v','1','-q:v','2',
           str(directory/'contact-sheet.jpg')],check=True)
+        (directory/'shot-index.json').write_text(json.dumps(panels,indent=2)+'\n')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()

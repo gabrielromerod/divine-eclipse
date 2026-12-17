@@ -953,3 +953,25 @@ demo.tip.Shared	Both partners received their agreed shares.
 demo.tip.Credited	Open your balance to inspect the credit.
 demo.tip.Expired	Contract expired. Restart to try again.
 pay.delegating	All four tickets are in. Preparing the delegated match ledger…
+voice.intro.shadow	The eclipse began without a sound.
+voice.intro.cross	In four distant realms, the same shadow fell.
+voice.intro.olympus	On Olympus, the gods watched the sky go dark.
+voice.intro.zeus	Athena raised her shield. Zeus answered with thunder.
+voice.intro.egypt	Along the Nile, the sun vanished from the water.
+voice.intro.ra	Ra, the sun god, took the last ember of their light.
+voice.intro.japan	In Japan, the wind fell still among the shrines.
+voice.intro.amaterasu	The gods turned to Amaterasu, and her mirror shone.
+voice.intro.andes	At noon, night fell on the terraces of the Andes.
+voice.intro.inti	The Inca gods gathered. Inti lifted the sun above them.
+voice.intro.gift	Each pantheon gave its champion a share of its power.
+voice.intro.roads	Four roads now led to a place that belonged to no one.
+voice.intro.race	Down the mountain. Across the river. Through the gates.
+voice.intro.center	Four champions reached the Eclipse Sanctuary.
+voice.intro.last	Only one would carry victory home.
+voice.intro.call	Which pantheon will you lead?
+intro.continue	Continue to the menu
+film.Olympus	Mount Olympus
+film.Egypt	The Nile
+film.Japan	The shrines of Japan
+film.Andes	The Andes
+film.Sanctuary	Eclipse Sanctuary
