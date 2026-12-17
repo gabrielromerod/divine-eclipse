@@ -1,0 +1,38 @@
+Integration | Menu UI → LiveBackend → unmodified Divine.Api on loopback
+Temporary SQLite, development signatures and simulated test USDC only.
+No server settings or operator key are stored in this report.
+Advertised rules {"combatEndSeconds": 900, "curve": {"baseDurability": 100, "maxGain": 200, "midpoint": 6000000}, "fundingSeconds": 60, "maxArmor": 20000000, "maxEntryStake": 15000000, "preparationSeconds": 120, "roomSize": 4, "rulesVersion": "2026-12-16", "suddenDeathSeconds": 60, "ticket": 2000000}
+Manual test clock advances from preparation to sudden death. Commands and snapshots are real WebSocket messages.
+Isolated operator finished m1 after all 4 places were decided.
+Ledger entries 25. All 16 remaining balances equal zero.
+Starting
+initialized 1280x720 at 10
+fx 3 Touch 0.390
+Selected Live from debug menu. Config, countries, shop loaded.
+fx 6 Touch 0.390
+fx 6 Touch 0.390
+fx 6 Touch 0.390
+fx 9 Touch 0.390
+fx 9 Touch 0.390
+Challenge, dev verification, profile and tutorial gate confirmed.
+fx 10 Rise 0.520
+Development faucet delivered 20000000 test USDC base units
+fx 18 Rise 0.520
+fx 1037 Touch 0.390
+fx 1040 Touch 0.390
+Queue, cancel, bot fill, pick and payment confirmed. Match m1
+Paid champion moved 2.07 m on authoritative snapshots. Seq 7
+stream rejoined at 7
+received combat
+received sudden
+waiting on operator
+fx 3863 Rise 0.520
+fx 3863 Touch 0.390
+Settlement 6130001 credited once. Balance 21130000 test USDC base units.
+fx 3871 Rise 0.520
+fx 3878 Rise 0.520
+fx 3879 Rise 0.520
+Receipt detail, activity de-duplication, stats and rankings returned.
+fx 3881 Rise 0.520
+Signed out and returned to an isolated mock with no session token.
+PASS

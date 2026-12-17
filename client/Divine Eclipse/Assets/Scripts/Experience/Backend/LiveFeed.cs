@@ -58,7 +58,14 @@ namespace DivineEclipse.Experience
                 while(socket!=null&&socket.TryRead(out string raw))Handle(raw);
                 if(socket?.Failure!=null&&!Current.Terminal)Lost("NO_CONNECTION");
             }
-            catch(Exception e){Lost(e.Message=="SEQUENCE_GAP"?e.Message:"BAD_RESPONSE");}
+            catch(Exception e)
+            {
+#if UNITY_EDITOR || DEBUG
+                // Log the failing parser location only. Never log packets or credentials.
+                Debug.LogWarning("Match stream "+e.GetType().Name+" "+e.StackTrace);
+#endif
+                Lost(e.Message=="SEQUENCE_GAP"?e.Message:"BAD_RESPONSE");
+            }
         }
         void Lost(string why)
         {
