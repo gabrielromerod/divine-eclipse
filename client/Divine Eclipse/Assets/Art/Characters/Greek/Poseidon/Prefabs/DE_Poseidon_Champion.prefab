@@ -432,6 +432,7 @@ GameObject:
   - component: {fileID: 3953204359131094293}
   - component: {fileID: 1844737449310543223}
   - component: {fileID: 1214576907648518562}
+  - component: {fileID: 2209015407903087705}
   m_Layer: 0
   m_Name: DE_Poseidon_Champion
   m_TagString: Untagged
@@ -761,6 +762,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114764, y: 0.5928268, z: 0.80301267, w: 0.036258575}
     rightRotation: {x: 0.058218952, y: 0.30036604, z: 0.95186836, w: -0.018371418}
   metresPerCycle: 3
+--- !u!114 &2209015407903087705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3191828902819863928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Poseidon
+  accent: {r: 0.12156863, g: 0.8352941, b: 1, a: 1}
+  primary:
+    joint: {fileID: 4882158225120636595}
+    offset: {x: -0.000000006993708, y: 1.2050778, z: -0.0309985}
+  secondary:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  exit:
+    joint: {fileID: 4882158225120636595}
+    offset: {x: -0.000000006993708, y: 1.2050778, z: -0.0309985}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &3284149500366630868
 GameObject:
   m_ObjectHideFlags: 0

@@ -302,6 +302,7 @@ GameObject:
   - component: {fileID: 4305790409253368439}
   - component: {fileID: 8691600551082509369}
   - component: {fileID: 7506902202950084149}
+  - component: {fileID: 5592967988178455682}
   m_Layer: 0
   m_Name: DE_Raijin_Champion
   m_TagString: Untagged
@@ -582,6 +583,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114797, y: 0.59282684, z: 0.80301285, w: 0.036258567}
     rightRotation: {x: 0.05821894, y: 0.300366, z: 0.9518683, w: -0.018371401}
   metresPerCycle: 3
+--- !u!114 &5592967988178455682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2561648617615291077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Raijin
+  accent: {r: 1, g: 0.40784314, b: 0.35686275, a: 1}
+  primary:
+    joint: {fileID: 8138004668967727621}
+    offset: {x: -0.000000004283729, y: 0.482, z: -0.000000004266026}
+  secondary:
+    joint: {fileID: 7743653303767091141}
+    offset: {x: -0.0000000042837036, y: 0.482, z: -7.150995e-10}
+  exit:
+    joint: {fileID: 8138004668967727621}
+    offset: {x: -0.000000004283729, y: 0.482, z: -0.000000004266026}
+  rightDrum:
+    joint: {fileID: 4163358216256523758}
+    offset: {x: -0.696, y: 0.35600007, z: 0.10900006}
+  leftDrum:
+    joint: {fileID: 4163358216256523758}
+    offset: {x: 0.696, y: 0.35600007, z: 0.10899994}
 --- !u!1 &2818313918478163551
 GameObject:
   m_ObjectHideFlags: 0

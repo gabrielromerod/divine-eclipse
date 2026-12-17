@@ -936,6 +936,7 @@ GameObject:
   - component: {fileID: 2810351408994120159}
   - component: {fileID: 171035334782106918}
   - component: {fileID: 3725300179256369827}
+  - component: {fileID: 6465523848224577347}
   m_Layer: 0
   m_Name: DE_Susanoo_Champion
   m_TagString: Untagged
@@ -1216,6 +1217,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114782, y: 0.59282696, z: 0.8030128, w: 0.0362586}
     rightRotation: {x: 0.05821891, y: 0.30036652, z: 0.9518683, w: -0.018371483}
   metresPerCycle: 3.6000001
+--- !u!114 &6465523848224577347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6890036922817426026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Susanoo
+  accent: {r: 0.25882354, g: 0.69411767, b: 0.99215686, a: 1}
+  primary:
+    joint: {fileID: 7804434025743607095}
+    offset: {x: 0.123175494, y: 1.2190443, z: -0.00030903376}
+  secondary:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  exit:
+    joint: {fileID: 7804434025743607095}
+    offset: {x: 0.123175494, y: 1.2190443, z: -0.00030903376}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &7001584692501686568
 GameObject:
   m_ObjectHideFlags: 0

@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 3345493300184325453}
   - component: {fileID: 4315907450684831928}
   - component: {fileID: 2672874128866497466}
+  - component: {fileID: 4100141177319641879}
   m_Layer: 0
   m_Name: DE_Zeus_Champion
   m_TagString: Untagged
@@ -371,6 +372,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114645, y: 0.59282696, z: 0.8030126, w: 0.036258534}
     rightRotation: {x: 0.058218855, y: 0.3003661, z: 0.9518685, w: -0.018371433}
   metresPerCycle: 3.3000002
+--- !u!114 &4100141177319641879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1097730562973530376}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Zeus
+  accent: {r: 0.3647059, g: 0.7882353, b: 1, a: 1}
+  primary:
+    joint: {fileID: 5132151758102682536}
+    offset: {x: 0.08599996, y: 0.646, z: 0.005999989}
+  secondary:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  exit:
+    joint: {fileID: 5132151758102682536}
+    offset: {x: 0.08599996, y: 0.646, z: 0.005999989}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &1100102932240554718
 GameObject:
   m_ObjectHideFlags: 0

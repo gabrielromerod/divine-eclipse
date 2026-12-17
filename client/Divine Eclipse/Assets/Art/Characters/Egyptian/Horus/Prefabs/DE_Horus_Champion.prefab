@@ -652,6 +652,7 @@ GameObject:
   - component: {fileID: 1677033096954165442}
   - component: {fileID: 5822435464406500340}
   - component: {fileID: 5239217258191774070}
+  - component: {fileID: 4487654498518038438}
   m_Layer: 0
   m_Name: DE_Horus_Champion
   m_TagString: Untagged
@@ -932,6 +933,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114797, y: 0.59282684, z: 0.80301285, w: 0.036258567}
     rightRotation: {x: 0.05821894, y: 0.300366, z: 0.9518683, w: -0.018371401}
   metresPerCycle: 3
+--- !u!114 &4487654498518038438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4502837238729510288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Horus
+  accent: {r: 0.9647059, g: 0.69411767, b: 0.22745098, a: 1}
+  primary:
+    joint: {fileID: 4775403908720390813}
+    offset: {x: -0.000000004546002, y: 1.1999999, z: -0.003000005}
+  secondary:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  exit:
+    joint: {fileID: 4775403908720390813}
+    offset: {x: -0.000000004546002, y: 1.1999999, z: -0.003000005}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &4528684444472292469
 GameObject:
   m_ObjectHideFlags: 0

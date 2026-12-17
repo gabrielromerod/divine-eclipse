@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using DivineEclipse.Arena;
 using UnityEngine;
-using UnityEngine.Rendering;
 using Object=UnityEngine.Object;
 
 namespace DivineEclipse.Visuals
@@ -23,35 +22,13 @@ namespace DivineEclipse.Visuals
             public float radius;
             public Color color;
         }
-        readonly List<LineRenderer> lines=new List<LineRenderer>();
+        ArenaStrokes ink;
         readonly List<Pulse> pulses=new List<Pulse>();
         readonly Dictionary<int,Burst> effects=new Dictionary<int,Burst>();
         readonly PracticeCatalog catalog;
         readonly Transform root;
-        int active;
 
         public PracticeMarks(PracticeCatalog book,Transform parent){catalog=book;root=parent;}
-        LineRenderer Line(int count,float width,Color tint,bool loop)
-        {
-            if(active==lines.Count)
-            {
-                var obj=new GameObject("Contour "+active);
-                obj.transform.SetParent(root,false);
-                var stroke=obj.AddComponent<LineRenderer>();
-                stroke.useWorldSpace=true;
-                stroke.sharedMaterial=catalog.arc;
-                stroke.shadowCastingMode=ShadowCastingMode.Off;
-                stroke.receiveShadows=false;
-                stroke.lightProbeUsage=LightProbeUsage.Off;
-                stroke.reflectionProbeUsage=ReflectionProbeUsage.Off;
-                lines.Add(stroke);
-            }
-            var line=lines[active++];
-            line.enabled=true;line.loop=loop;line.positionCount=count;
-            line.startColor=line.endColor=tint;
-            line.startWidth=line.endWidth=width;
-            return line;
-        }
         static Vector3 At(GroundPoint point,float lift=.11f)
         {
             ArenaFooting.At(point,out var at);at.y+=lift;return at;
@@ -59,19 +36,30 @@ namespace DivineEclipse.Visuals
         void Ring(GroundPoint p,float radius,Color tint,float width=.073f,float lift=.11f)
         {
             int count=radius>2?44:22;
-            var line=Line(count,width,tint,true);
-            for(int i=0;i<count;i++)
+            var first=Vector3.zero;
+            var prev=Vector3.zero;
+            var last=Vector3.zero;
+            for(int i=0;i<=count;i++)
             {
-                float a=2*Mathf.PI*i/count;
-                var point=p+new GroundPoint(Mathf.Cos(a),Mathf.Sin(a))*radius;
-                line.SetPosition(i,At(point,lift));
+                float angle=2*Mathf.PI*(i%count)/count;
+                var axis=new GroundPoint(Mathf.Cos(angle),Mathf.Sin(angle));
+                var q=i==count?first:At(p+axis*radius,lift);
+                var side=ArenaFooting.World(axis)*Mathf.Min(width*.5f,radius);
+                if(i==0)first=q;
+                else ink.Quad(prev-last,prev+last,q+side,q-side,tint,tint);
+                prev=q;last=side;
             }
         }
         void Segment(GroundPoint a,GroundPoint b,Color color,float width=.073f,float lift=.11f)
         {
-            int count=Mathf.Clamp(Mathf.CeilToInt(a.Distance(b)*1.25f)+1,2,18);
-            var line=Line(count,width,color,false);
-            for(int i=0;i<count;i++)line.SetPosition(i,At(a+(b-a)*(i/(float)(count-1)),lift));
+            int count=Mathf.Clamp(Mathf.CeilToInt(a.Distance(b)*1.25f),1,17);
+            var previous=At(a,lift);
+            for(int i=1;i<=count;i++)
+            {
+                var q=At(a+(b-a)*(i/(float)count),lift);
+                ink.Beam(previous,q,width,width,color,color);
+                previous=q;
+            }
         }
         void Release(Fighter actor,int slot,GroundPoint target)
         {
@@ -127,9 +115,9 @@ namespace DivineEclipse.Visuals
             if(!a.self)Segment(u.position,point,c,.045f);
             Ring(point,single?.79f:game.Combat.Radius(slot),c,.093f);
         }
-        public void Draw(PracticeSession game,int aimSlot,GroundPoint point,bool attacking)
+        public void Draw(PracticeSession game,int aimSlot,GroundPoint point,bool attacking,ArenaStrokes strokes,PracticeActor[] actors)
         {
-            active=0;
+            ink=strokes;
             var human=game.Player;
             Ring(human.position,.65f,human.Hidden?Friendly:Gold,.095f);
             if(aimSlot>0 && human.Xp.Unlocked(aimSlot))Outline(game,human,aimSlot,point,Aim);
@@ -159,6 +147,9 @@ namespace DivineEclipse.Visuals
                 if(shot.kind==ImpactType.Trap)Ring(shot.position,game.Combat.areaRadius,c);
                 else
                 {
+                    var model=actors[shot.owner.Id];
+                    if(model.Visible && model.motion && model.motion.Projectile(ink,shot.slot,At(shot.position,1.13f),
+                        ArenaFooting.World(shot.direction),shot.origin.Distance(shot.position),MotionQuality.Detailed))continue;
                     Segment(shot.position-shot.direction*.87f,shot.position,c,.31f,1.04f);
                     Segment(shot.position-shot.direction*.51f,shot.position,Color.white,.13f,1.13f);
                 }
@@ -171,7 +162,6 @@ namespace DivineEclipse.Visuals
                 var tint=p.color;tint.a*=t;
                 Ring(p.point,p.radius*(1-.48f*t),tint,.13f+.08f*t,.23f);
             }
-            for(int i=active;i<lines.Count;i++)lines[i].enabled=false;
         }
         public void Freeze(bool pause)
         {

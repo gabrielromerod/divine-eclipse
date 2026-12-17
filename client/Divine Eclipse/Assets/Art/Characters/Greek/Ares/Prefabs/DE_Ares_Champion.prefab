@@ -76,6 +76,7 @@ GameObject:
   - component: {fileID: 8995829668045420746}
   - component: {fileID: 1397259089084229175}
   - component: {fileID: 4120222566051467834}
+  - component: {fileID: 1862434801340814175}
   m_Layer: 0
   m_Name: DE_Ares_Champion
   m_TagString: Untagged
@@ -356,6 +357,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114782, y: 0.59282696, z: 0.8030128, w: 0.0362586}
     rightRotation: {x: 0.05821891, y: 0.30036652, z: 0.9518683, w: -0.018371483}
   metresPerCycle: 3.6000001
+--- !u!114 &1862434801340814175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 322035449760048359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Ares
+  accent: {r: 1, g: 0.34901962, b: 0.16470589, a: 1}
+  primary:
+    joint: {fileID: 3304023703176265387}
+    offset: {x: -0.053241972, y: 1.0752343, z: -0.0003090179}
+  secondary:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  exit:
+    joint: {fileID: 3304023703176265387}
+    offset: {x: -0.053241972, y: 1.0752343, z: -0.0003090179}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &361673704985944913
 GameObject:
   m_ObjectHideFlags: 0

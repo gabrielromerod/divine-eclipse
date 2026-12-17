@@ -10,11 +10,61 @@ namespace DivineEclipse.Art
 {
     public static partial class ArtPipeline
     {
+        static void FitMotion(GameObject instance,string id,SkinnedMeshRenderer skin)
+        {
+            var fx=instance.GetComponent<DivineMotion>()??instance.AddComponent<DivineMotion>();
+            fx.champion=id;
+            var vertices=skin.sharedMesh.vertices;
+            var bindings=skin.sharedMesh.bindposes;
+            var bones=skin.bones;
+            var weights=skin.sharedMesh.boneWeights;
+            DivineMotion.Socket Socket(string key,Vector3? pivot=null)
+            {
+                int j=Array.FindIndex(bones,t=>t.name==key);
+                Require(j>=0,id+" missing "+key);
+                // Attribute points along the source Z axis. Store a real surface
+                // vertex, so a length or curvature change also moves the ribbon.
+                Vector3 end=pivot??Enumerable.Range(0,vertices.Length).Where(i=>weights[i].boneIndex0==j)
+                    .Select(i=>vertices[i]).OrderByDescending(p=>p.z).First();
+                return new DivineMotion.Socket{joint=bones[j],offset=bindings[j].MultiplyPoint3x4(end)};
+            }
+            fx.primary=Socket("Sign");
+            fx.exit=fx.primary;
+            switch(id)
+            {
+                case "Athena":
+                    fx.secondary=fx.exit=Socket("LeftSign",new Vector3(-1.045f,-.284f,1.64f));break;
+                case "Neith":
+                    // Throat of the bow at nock height, on the same side as the drawn arrow.
+                    fx.exit=Socket("Sign",new Vector3(.998f,-.07f,1.744f));break;
+                case "Raijin":
+                    fx.primary=Socket("Sign",new Vector3(1.045f,-.049f,2.122f));
+                    fx.secondary=Socket("LeftSign",new Vector3(-1.045f,-.049f,2.122f));
+                    fx.exit=fx.primary;
+                    fx.rightDrum=Socket("UpperChest",new Vector3(.696f,.109f,1.871f));
+                    fx.leftDrum=Socket("UpperChest",new Vector3(-.696f,.109f,1.871f));
+                    break;
+                case "Supay":case "Viracocha":fx.secondary=Socket("LeftSign");break;
+            }
+            fx.accent=id switch
+            {
+                "Zeus"=>new Color32(93,201,255,255), "Poseidon"=>new Color32(31,213,255,255),
+                "Ares"=>new Color32(255,89,42,255), "Athena"=>new Color32(255,202,76,255),
+                "Horus"=>new Color32(246,177,58,255), "Anubis"=>new Color32(17,228,208,255),
+                "Neith"=>new Color32(65,245,222,255), "Ra"=>new Color32(255,139,29,255),
+                "Amaterasu"=>new Color32(255,131,105,255),"Susanoo"=>new Color32(66,177,253,255),
+                "Tsukuyomi"=>new Color32(164,184,255,255),"Raijin"=>new Color32(255,104,91,255),
+                "Viracocha"=>new Color32(134,223,185,255),"Supay"=>new Color32(235,78,47,255),
+                "Pachamama"=>new Color32(144,236,83,255),_=>new Color32(255,180,38,255)
+            };
+        }
+
         // Derive support polygons once from the imported, retargeted skin.
         // The player never reads an FBX or bakes a skinned mesh for contact.
         static void FitSupport(GameObject instance,string id,bool hero)
         {
             var source=instance.GetComponentInChildren<SkinnedMeshRenderer>();
+            if(hero)FitMotion(instance,id,source);
             var a=instance.GetComponent<Animator>();
             var fit=instance.GetComponent<PoseFooting>()??instance.AddComponent<PoseFooting>();
             var indices=source.sharedMesh.boneWeights;

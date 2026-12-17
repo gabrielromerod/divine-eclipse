@@ -395,6 +395,7 @@ GameObject:
   - component: {fileID: 4225663314604908919}
   - component: {fileID: 7816184850299290587}
   - component: {fileID: 1278470740929034943}
+  - component: {fileID: 5444423120208298280}
   m_Layer: 0
   m_Name: DE_Anubis_Champion
   m_TagString: Untagged
@@ -724,6 +725,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114663, y: 0.59282696, z: 0.8030126, w: 0.03625853}
     rightRotation: {x: 0.058218848, y: 0.30036613, z: 0.9518683, w: -0.01837144}
   metresPerCycle: 3.3000002
+--- !u!114 &5444423120208298280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3772735091144972711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Anubis
+  accent: {r: 0.06666667, g: 0.89411765, b: 0.8156863, a: 1}
+  primary:
+    joint: {fileID: 7214213182328015128}
+    offset: {x: 0.018612737, y: 0.72455823, z: -0.010500005}
+  secondary:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  exit:
+    joint: {fileID: 7214213182328015128}
+    offset: {x: 0.018612737, y: 0.72455823, z: -0.010500005}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &3839425537076284549
 GameObject:
   m_ObjectHideFlags: 0

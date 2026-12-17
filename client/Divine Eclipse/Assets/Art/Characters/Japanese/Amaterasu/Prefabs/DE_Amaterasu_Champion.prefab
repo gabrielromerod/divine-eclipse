@@ -1034,6 +1034,7 @@ GameObject:
   - component: {fileID: 1150699933566212505}
   - component: {fileID: 4144071243649773845}
   - component: {fileID: 3800901314375066918}
+  - component: {fileID: 6413344183813701938}
   m_Layer: 0
   m_Name: DE_Amaterasu_Champion
   m_TagString: Untagged
@@ -1297,6 +1298,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114645, y: 0.59282696, z: 0.8030126, w: 0.036258534}
     rightRotation: {x: 0.058218855, y: 0.3003661, z: 0.9518685, w: -0.018371433}
   metresPerCycle: 3.3000002
+--- !u!114 &6413344183813701938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6915599778664415659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Amaterasu
+  accent: {r: 1, g: 0.5137255, b: 0.4117647, a: 1}
+  primary:
+    joint: {fileID: 6827972032410368273}
+    offset: {x: -0.0000000064466903, y: 0.51373637, z: -0.024741396}
+  secondary:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  exit:
+    joint: {fileID: 6827972032410368273}
+    offset: {x: -0.0000000064466903, y: 0.51373637, z: -0.024741396}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &6958547354990432188
 GameObject:
   m_ObjectHideFlags: 0

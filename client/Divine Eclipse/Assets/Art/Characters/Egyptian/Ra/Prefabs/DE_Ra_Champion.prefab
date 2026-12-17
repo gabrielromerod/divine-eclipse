@@ -812,6 +812,7 @@ GameObject:
   - component: {fileID: 390235361895718570}
   - component: {fileID: 8427379241028378945}
   - component: {fileID: 7733967592541341378}
+  - component: {fileID: 8472901325620984557}
   m_Layer: 0
   m_Name: DE_Ra_Champion
   m_TagString: Untagged
@@ -1075,6 +1076,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114645, y: 0.59282696, z: 0.8030126, w: 0.036258534}
     rightRotation: {x: 0.058218855, y: 0.3003661, z: 0.9518685, w: -0.018371433}
   metresPerCycle: 3.3000002
+--- !u!114 &8472901325620984557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5943434392704368778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Ra
+  accent: {r: 1, g: 0.54509807, b: 0.11372549, a: 1}
+  primary:
+    joint: {fileID: 3557550032513267505}
+    offset: {x: -0.000000004020756, y: 0.5043231, z: 0.0030080595}
+  secondary:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  exit:
+    joint: {fileID: 3557550032513267505}
+    offset: {x: -0.000000004020756, y: 0.5043231, z: 0.0030080595}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &5992935046229962833
 GameObject:
   m_ObjectHideFlags: 0

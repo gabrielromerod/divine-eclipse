@@ -1130,6 +1130,7 @@ GameObject:
   - component: {fileID: 1883559794417124309}
   - component: {fileID: 1048499982533973996}
   - component: {fileID: 3913604094991005385}
+  - component: {fileID: 6269564566278168768}
   m_Layer: 0
   m_Name: DE_Pachamama_Champion
   m_TagString: Untagged
@@ -1457,6 +1458,35 @@ MonoBehaviour:
     leftRotation: {x: -0.04911464, y: 0.592827, z: 0.8030127, w: 0.036258545}
     rightRotation: {x: 0.058218844, y: 0.30036613, z: 0.9518684, w: -0.018371448}
   metresPerCycle: 3.3000002
+--- !u!114 &6269564566278168768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8089789209569408475}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Pachamama
+  accent: {r: 0.5647059, g: 0.9254902, b: 0.3254902, a: 1}
+  primary:
+    joint: {fileID: 5965579898674260397}
+    offset: {x: -0.000000004647944, y: 0.69871175, z: -0.00416612}
+  secondary:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  exit:
+    joint: {fileID: 5965579898674260397}
+    offset: {x: -0.000000004647944, y: 0.69871175, z: -0.00416612}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &8482980648164110143
 GameObject:
   m_ObjectHideFlags: 0

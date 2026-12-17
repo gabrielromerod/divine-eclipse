@@ -425,6 +425,7 @@ GameObject:
   - component: {fileID: 4862561113784345576}
   - component: {fileID: 5419813099017499794}
   - component: {fileID: 241397911296456976}
+  - component: {fileID: 6864447416503293731}
   m_Layer: 0
   m_Name: DE_Supay_Champion
   m_TagString: Untagged
@@ -705,6 +706,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114767, y: 0.5928268, z: 0.80301267, w: 0.036258575}
     rightRotation: {x: 0.05821891, y: 0.30036658, z: 0.9518683, w: -0.01837149}
   metresPerCycle: 3.6000001
+--- !u!114 &6864447416503293731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3839565637112410463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Supay
+  accent: {r: 0.92156863, g: 0.30588236, b: 0.18431373, a: 1}
+  primary:
+    joint: {fileID: 5993681811656452712}
+    offset: {x: -0.000000024938517, y: 0.6434461, z: -0.23626325}
+  secondary:
+    joint: {fileID: 5887439605227039325}
+    offset: {x: -0.000000024938492, y: 0.5344461, z: -0.23626325}
+  exit:
+    joint: {fileID: 5993681811656452712}
+    offset: {x: -0.000000024938517, y: 0.6434461, z: -0.23626325}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &3920503113114541317
 GameObject:
   m_ObjectHideFlags: 0

@@ -903,6 +903,7 @@ GameObject:
   - component: {fileID: 6685323575614562457}
   - component: {fileID: 8668662296330914015}
   - component: {fileID: 7068670994935207827}
+  - component: {fileID: 5757597300604167436}
   m_Layer: 0
   m_Name: DE_Neith_Champion
   m_TagString: Untagged
@@ -1183,6 +1184,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114767, y: 0.5928268, z: 0.80301267, w: 0.036258575}
     rightRotation: {x: 0.05821891, y: 0.30036658, z: 0.9518683, w: -0.01837149}
   metresPerCycle: 3.6000001
+--- !u!114 &5757597300604167436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6759643437968796573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Neith
+  accent: {r: 0.25490198, g: 0.9607843, b: 0.87058824, a: 1}
+  primary:
+    joint: {fileID: 1299972860346392693}
+    offset: {x: 0.00000000869637, y: 0.65788543, z: 0.14847505}
+  secondary:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  exit:
+    joint: {fileID: 1299972860346392693}
+    offset: {x: 0.046999924, y: 0.10399997, z: -0.021000009}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &7107148159529685911
 GameObject:
   m_ObjectHideFlags: 0

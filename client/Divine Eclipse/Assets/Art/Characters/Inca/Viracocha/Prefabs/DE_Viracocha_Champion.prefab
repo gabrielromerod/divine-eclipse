@@ -869,6 +869,7 @@ GameObject:
   - component: {fileID: 311701546842393732}
   - component: {fileID: 7372411953741104787}
   - component: {fileID: 5596189634650929342}
+  - component: {fileID: 1517281007760995264}
   m_Layer: 0
   m_Name: DE_Viracocha_Champion
   m_TagString: Untagged
@@ -1247,6 +1248,35 @@ MonoBehaviour:
     leftRotation: {x: -0.0491148, y: 0.59282684, z: 0.8030128, w: 0.03625858}
     rightRotation: {x: 0.058218956, y: 0.30036625, z: 0.95186836, w: -0.018371413}
   metresPerCycle: 3
+--- !u!114 &1517281007760995264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6293305483327763964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Viracocha
+  accent: {r: 0.5254902, g: 0.8745098, b: 0.7254902, a: 1}
+  primary:
+    joint: {fileID: 105782738642941460}
+    offset: {x: -0.06333602, y: 0.87600005, z: -0.0275}
+  secondary:
+    joint: {fileID: 2828100584277839672}
+    offset: {x: -0.06333602, y: 0.676, z: -0.027499996}
+  exit:
+    joint: {fileID: 105782738642941460}
+    offset: {x: -0.06333602, y: 0.87600005, z: -0.0275}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &6441748157710825936
 GameObject:
   m_ObjectHideFlags: 0

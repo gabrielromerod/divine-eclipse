@@ -425,6 +425,7 @@ GameObject:
   - component: {fileID: 8787837112932118797}
   - component: {fileID: 2188251716496255965}
   - component: {fileID: 25703063169782950}
+  - component: {fileID: 3153390461660666687}
   m_Layer: 0
   m_Name: DE_Athena_Champion
   m_TagString: Untagged
@@ -705,6 +706,35 @@ MonoBehaviour:
     leftRotation: {x: -0.049114663, y: 0.592827, z: 0.80301255, w: 0.03625853}
     rightRotation: {x: 0.058218855, y: 0.3003661, z: 0.9518685, w: -0.018371433}
   metresPerCycle: 3.3000002
+--- !u!114 &3153390461660666687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1917067210231790692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9830b2c9b20b64a5f96920bb1f610a6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DivineEclipse.Visuals.DivineMotion
+  champion: Athena
+  accent: {r: 1, g: 0.7921569, b: 0.29803923, a: 1}
+  primary:
+    joint: {fileID: 1049618619441710899}
+    offset: {x: -0.000000004546002, y: 1.1550001, z: -0.003000005}
+  secondary:
+    joint: {fileID: 666781817941780573}
+    offset: {x: -0.00000002482806, y: -8.31911e-10, z: -0.23500001}
+  exit:
+    joint: {fileID: 666781817941780573}
+    offset: {x: -0.00000002482806, y: -8.31911e-10, z: -0.23500001}
+  rightDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
+  leftDrum:
+    joint: {fileID: 0}
+    offset: {x: 0, y: 0, z: 0}
 --- !u!1 &2356360040579687337
 GameObject:
   m_ObjectHideFlags: 0
