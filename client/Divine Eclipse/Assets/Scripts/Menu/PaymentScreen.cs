@@ -58,7 +58,7 @@ namespace DivineEclipse.Menu
                         pay.SetEnabled(false);
                         try
                         {
-                            var paid = await Calls.PaymentConfirm(matchId, reference);
+                            var paid = await Settle(intent, reference, detail);
                             if (paid.payment != "Collected" && paid.payment != "AlreadyCollected")
                                 throw new ApiException("BALANCE_SHORT", paid.payment);
                         }
@@ -67,6 +67,22 @@ namespace DivineEclipse.Menu
                     });
                 }
                 await Awaitable.WaitForSecondsAsync(1f);
+            }
+        }
+
+        /// <summary>A real wallet sends the USDC to Devnet first; the simulated one just confirms the reference.</summary>
+        async Awaitable<PayReply> Settle(IntentReply intent, string reference, Label detail)
+        {
+            if (intent.chain == null || string.IsNullOrEmpty(intent.chain.treasury) || !Session.RealWallet)
+                return await Calls.PaymentConfirm(matchId, reference);
+
+            detail.text = "Enviando el pago a Devnet y esperando la confirmación…";
+            string signature = await Chain.TicketPayment.Send(intent.chain.treasury, intent.chain.mint, intent.amount);
+            for (int attempt = 0; ; attempt++)
+            {
+                try { return await Calls.ConfirmWith(matchId, signature); }
+                catch (ApiException error) when (error.Code == "PAYMENT_NOT_FOUND" && attempt < 8)
+                { await Awaitable.WaitForSecondsAsync(2f); }
             }
         }
 

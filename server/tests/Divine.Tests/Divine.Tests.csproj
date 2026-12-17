@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -24,6 +24,7 @@
     <ProjectReference Include="..\..\src\Divine.Fakes\Divine.Fakes.csproj" />
     <ProjectReference Include="..\..\src\Divine.Api\Divine.Api.csproj" />
     <ProjectReference Include="..\..\src\Divine.Persistence\Divine.Persistence.csproj" />
+    <ProjectReference Include="..\..\src\Divine.Solana\Divine.Solana.csproj" />
   </ItemGroup>
 
 </Project>

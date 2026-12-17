@@ -20,6 +20,10 @@ namespace DivineEclipse.Net
             "RATE_LIMITED" => "Demasiados intentos. Espera un momento.",
             "CHAMPION_TAKEN" => "Otro jugador ya eligió ese campeón.",
             "ALREADY_PICKED" => "Ya elegiste tu campeón.",
+            "TREASURY_NOT_SET" => "El servidor todavía no tiene la dirección que recibe los pagos. Pídesela a quien lo administra.",
+            "PAYMENT_NOT_FOUND" => "Devnet todavía no muestra tu pago. Espera unos segundos.",
+            "PAYMENT_MISMATCH" => "El pago no coincide con lo que se cobra. No se aceptó.",
+            "USE_DEVNET_FAUCET" => "Con billetera de Solana el USDC de prueba se pide en faucet.circle.com (Solana Devnet).",
             "WRONG_STATE" => "La partida ya no está en ese paso.",
             _ => Code,
         };

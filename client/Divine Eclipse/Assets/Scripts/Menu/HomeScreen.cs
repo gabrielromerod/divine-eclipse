@@ -24,7 +24,10 @@ namespace DivineEclipse.Menu
             faucet.clicked += () => Run(async () => { await Calls.Faucet(); await Refresh(summary, history); });
             var leave = Ui.Action("Salir", false);
             leave.clicked += () => { Session.Logout(); Flow.Go(new ServerScreen()); };
-            Card.Add(play); Card.Add(bots); Card.Add(profile); Card.Add(faucet); Card.Add(leave);
+            Card.Add(play); Card.Add(bots); Card.Add(profile);
+            if (Session.RealWallet) WalletPanel.AddTo(Card, work => Run(work));
+            else Card.Add(faucet);
+            Card.Add(leave);
             Run(() => Refresh(summary, history));
         }
 

@@ -1,6 +1,6 @@
 # Divine Eclipse documentation
 
-The [original Spanish design](source/Divine_Eclipse.es.md) is the historical baseline. Approved decisions supersede conflicting terms. Sections 1–11 translate the source and incorporate later decisions. Sections 12–14 describe the target interfaces. For the running prototype, start with the [API guide](15-api-guide-for-unity.md) and [gameplay walkthrough](16-gameplay-script.md). Wallet signatures and balances are simulated. Devnet acceptance remains open.
+The [original Spanish design](source/Divine_Eclipse.es.md) is the historical baseline. Approved decisions supersede conflicting terms. Sections 1–11 translate the source and incorporate later decisions. Sections 12–14 describe the target interfaces. For the running prototype, start with the [API guide](15-api-guide-for-unity.md) and [gameplay walkthrough](16-gameplay-script.md). Wallet signatures and balances are simulated by default; the server can use real Devnet wallets ([§17](17-wallet-and-solana-sdk.md)). Devnet acceptance remains open.
 
 | Read this | To understand |
 | --- | --- |
@@ -21,6 +21,7 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 | [§14 · Screens, operator console and fakes](14-screens-operator-console-and-fakes.md) | Player screens, test console, replaceable services and the swap plan |
 | [§15 · API guide for the Unity team](15-api-guide-for-unity.md) | How to start the server, sign in, queue, pick a champion, pay, play over the socket and read results, with examples |
 | [§16 · Gameplay script and status](16-gameplay-script.md) | One match step by step with what works today and what is missing |
+| [§17 · Wallet screens and the Solana SDK](17-wallet-and-solana-sdk.md) | Real-wallet sign-in flow, who holds which key, and how the SDK is installed |
 | [Ability and economy glossary](glossary.md) | USDC terms and original Spanish ability names |
 | [Arena controls](06-match-flow.md#playing-in-unity) · [Movement audit](art/movement-audit.md) · [Practice tests](art/qa-report.md#local-practice) | How to explore the 160 m arena, fight camps and rivals, and reproduce traversal checks |
 | [Art direction](art/style-guide.md) · [Manifest](art/asset-manifest.md) | Pantheon palettes, original sources, Unity paths and per-asset budgets |
@@ -31,7 +32,7 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 
 ## Decision records
 
-[Champion selection](decisions/2026-12-16-champion-pick.md) covers locking a pick before payment. [Short preparation and armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) describes the implemented timing and budget changes pending consensus. The [server proposal](decisions/2026-12-16-fake-first-server.md) explains the simulated adapters.
+[Champion selection](decisions/2026-12-16-champion-pick.md) covers locking a pick before payment, and the [16-champion pick](decisions/2026-12-17-sixteen-champion-pick.md) widens it (needs consensus). [Short preparation and armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) describes the implemented timing and budget changes pending consensus. The [server proposal](decisions/2026-12-16-fake-first-server.md) explains the simulated adapters.
 
 December 16, 2026 · [Wallet USDC and settlement](decisions/2026-12-16-wallet-usdc.md) updates the competitive economy. The planned hackathon build uses Devnet test USDC only. Practice and Sun Trial have no payment step. The Menu scene uses the simulated bank.
 

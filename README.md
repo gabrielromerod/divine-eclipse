@@ -42,7 +42,7 @@ In the [four-player prototype](docs/16-gameplay-script.md) and [planned MVP](doc
 
 The [server prototype](docs/16-gameplay-script.md) uses the following timeline. The team still needs to approve the [shorter preparation and cache funding](docs/decisions/2026-12-16-armor-caches-shop-and-short-preparation.md).
 
-1. **Entry and selection.** Keep the draw or [lock a champion](docs/decisions/2026-12-16-champion-pick.md) before paying. Each player pays a simulated 2.00 USDC ticket plus an optional armor stake.
+1. **Entry and selection.** Keep the draw or [lock one of the 16 champions](docs/decisions/2026-12-17-sixteen-champion-pick.md) before paying. Each player pays a simulated 2.00 USDC ticket plus an optional armor stake.
 2. **Preparation, minutes 0–2.** Explore, race for [armor caches](docs/07-economy.md#server-prototype) and collect loot. Nobody can be eliminated.
 3. **Combat, minutes 2–15.** Armor absorbs damage and breaking it pays attackers. The [safe zone](docs/05-map-and-eclipse.md#safe-zone) starts shrinking at minute 5.
 4. **The Final Eclipse, minute 12.** A [relic](docs/07-economy.md#the-final-eclipse-and-pot-closure) appears inside the safe zone. Capture it for 20 consecutive seconds. Enemy damage resets progress.
@@ -110,7 +110,7 @@ Start in [Menu](docs/15-api-guide-for-unity.md) for a server match or open [Aren
 | [Local arena practice](docs/06-match-flow.md#local-arena-practice) | Play any champion with 11 or 3 AI. [All 64 actions](docs/art/qa-report.md#local-practice) tested with both groups. [36 special abilities](docs/04-pantheons-and-champions.md#provisional-abilities-for-local-practice) have provisional tuning. |
 | [Arena_MVP](docs/art/qa-report.md#arena) | 160 × 160 m with [Andean terraces](docs/art/qa-report.md#andean-ridge), [targeted lightning](docs/art/qa-report.md#olympus-storm), [regional terrain](docs/05-map-and-eclipse.md#terrain-and-trails), [12 camps and four bosses](docs/art/asset-manifest.md#jungle-encounters), [baked routes](docs/art/qa-report.md#navigation-and-sightlines) and a [shrinking eclipse](docs/05-map-and-eclipse.md#safe-zone) |
 | [Server and multiplayer](docs/08-architecture.md#current-implementation) | .NET 10 handles matchmaking, bots, 30 Hz combat and objectives. Unity sends commands and displays server snapshots over WebSocket. |
-| [Unity menu](docs/16-gameplay-script.md) | Server selection, sign-in, profile, queue, champion pick, payment and results. Cross-computer play and a full screen review remain pending. |
+| [Unity menu](docs/16-gameplay-script.md) | Server selection, sign-in (simulated or Devnet wallet), profile, queue, champion pick with portraits and actions, payment and results. Cross-computer play and a full screen review remain pending. |
 | [Treasury and armor](docs/07-economy.md#server-prototype) | Simulated wallet, ticket collection, armor purchases, loot, contract credits and settlement. Solana wallet signatures and transfers remain pending. |
 | [Landing page](docs/16-gameplay-script.md#landing-page) | React and Vite site with champion selection, an altar demo and simulated entry. |
 | [Interfaces and gaps](docs/13-system-map-and-endpoints.md#10-implementation-status) | HTTP and WebSocket routes exist. The [operator console](docs/14-screens-operator-console-and-fakes.md) remains a proposal. |

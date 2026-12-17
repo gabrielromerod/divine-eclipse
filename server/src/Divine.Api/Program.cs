@@ -4,6 +4,14 @@ using Divine.Api.Http;
 using Divine.Api.Infrastructure;
 using Divine.Api.Realtime;
 
+// "new-payout-key <file>" makes the Devnet custody key and prints only its public address.
+if (args.Length == 2 && args[0] == "new-payout-key")
+{
+    Console.WriteLine("Custody address: " + Divine.Solana.PayoutKey.Create(args[1]));
+    Console.WriteLine("The key is in " + args[1] + ". Keep that file private and out of git; it is for test coins only.");
+    return;
+}
+
 DotEnv.Load(Directory.GetCurrentDirectory(), AppContext.BaseDirectory);
 var builder = WebApplication.CreateBuilder(args);
 

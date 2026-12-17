@@ -42,7 +42,7 @@ namespace DivineEclipse.Net
 
     [Serializable] public sealed class ConfigReply
     {
-        public string rulesVersion;
+        public string rulesVersion, walletMode, cluster;
         public long ticket, maxEntryStake, maxArmor;
         public int roomSize, fundingSeconds, preparationSeconds;
     }
@@ -63,6 +63,7 @@ namespace DivineEclipse.Net
         public PlayerRow[] players;
     }
 
-    [Serializable] public sealed class IntentReply { public long amount, ticket, stake, deadline; public string reference; }
+    [Serializable] public sealed class ChainInfo { public string treasury, mint, cluster; }
+    [Serializable] public sealed class IntentReply { public long amount, ticket, stake, deadline; public string reference; public ChainInfo chain; }
     [Serializable] public sealed class PayReply { public string payment, state; }
 }

@@ -21,7 +21,9 @@ namespace DivineEclipse.Menu
                 try
                 {
                     var rules = await Calls.Config();
-                    Flow.Go(new LoginScreen(rules));
+                    // The server decides how players sign in: a real Devnet wallet or the simulated test bank.
+                    if (rules.walletMode == "solana") Flow.Go(new WalletScreen(rules));
+                    else Flow.Go(new LoginScreen(rules));
                 }
                 finally { connect.SetEnabled(true); }
             });

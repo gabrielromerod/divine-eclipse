@@ -9,8 +9,11 @@ namespace Divine.Api.Endpoints
 
         public static void MapPublic(this IEndpointRouteBuilder app)
         {
-            app.MapGet("/config", () => Results.Ok(new
+            app.MapGet("/config", (Divine.Api.Composition.ChainGate gate) => Results.Ok(new
             {
+                // "solana" means players sign in and pay with a real Devnet wallet; "simulated" is the test bank.
+                walletMode = gate.Chain == null ? "simulated" : "solana",
+                cluster = gate.Chain?.Cluster,
                 rulesVersion = RulesVersion,
                 ticket = Usdc.Ticket,
                 maxEntryStake = Usdc.MaxEntryStake,

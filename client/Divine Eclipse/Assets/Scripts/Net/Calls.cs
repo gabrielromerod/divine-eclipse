@@ -44,7 +44,10 @@ namespace DivineEclipse.Net
             Api.Post<IntentReply>("/matches/" + id + "/payment-intent");
 
         /// <summary>Confirms the payment. The simulated wallet signs the reference with a fixed prefix.</summary>
-        public static Awaitable<PayReply> PaymentConfirm(string id, string reference) =>
-            Api.Post<PayReply>("/matches/" + id + "/payment-confirm", "{\"signature\":\"sim:" + reference + "\"}");
+        public static Awaitable<PayReply> PaymentConfirm(string id, string reference) => ConfirmWith(id, "sim:" + reference);
+
+        /// <summary>Confirms a payment with the signature of a real Solana transaction.</summary>
+        public static Awaitable<PayReply> ConfirmWith(string id, string signature) =>
+            Api.Post<PayReply>("/matches/" + id + "/payment-confirm", "{\"signature\":\"" + signature + "\"}");
     }
 }

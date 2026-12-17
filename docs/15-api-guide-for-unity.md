@@ -23,6 +23,18 @@ POST /auth/verify      {"wallet":"renzo","challenge":"...",
 
 The `dev:` signature is the stand-in for a real wallet signature. Only the signing line changes when the Solana wallet lands.
 
+### Signing in with a real Solana wallet
+
+Start the server with the setting `Wallet=solana` (in `server/.env` or as an environment variable). The server then refuses the `dev:` signature and checks real ones:
+
+- `wallet` is the wallet's public key in base58 (32 bytes, 43 or 44 characters).
+- `challenge` is the exact text the server returned. Sign its UTF-8 bytes with the wallet's message signing (`signMessage` in the Solana Unity SDK), with no prefix and no added characters.
+- `signature` is the 64-byte ed25519 result in base58.
+
+When `Wallet=solana` the payment intent also returns `chain` with the treasury, the mint and the cluster. Send a USDC transfer of `amount` from the player's wallet to that treasury, wait for Devnet to confirm it, then call `payment-confirm` with the transaction signature (base58) instead of `sim:...`. The server answers `PAYMENT_NOT_FOUND` (404) while the node does not show it yet, so retry after a couple of seconds, and `PAYMENT_MISMATCH` (409) when the amount, payer or signature is wrong or already used. `/me` then shows the wallet's on-chain USDC balance and `/me/faucet` answers `USE_DEVNET_FAUCET`.
+
+The challenge lasts 5 minutes, works once and is tied to that wallet. Wrong keys, changed text and malformed values all return `401`. The simulated wallet names such as `renzo` only work while `Wallet` is not `solana`.
+
 ## 3. Player and menu calls
 
 | Call | Use |
@@ -41,8 +53,8 @@ All amounts are integer USDC base units: **1 USDC = 1,000,000**.
 POST /queue   {"stake":3000000,"fillBots":false}     -> {"status":"queued"} or {"status":"matched","matchId":"m7"}
 DELETE /queue                                           leave the queue
 GET  /matches/m7                                        state and the four players (paid or not)
-GET  /matches/m7/champions                              champions on offer, who locked each, yours
-POST /matches/m7/pick  {"champion":"Ra"}                lock one (409 CHAMPION_TAKEN, ALREADY_PICKED)
+GET  /matches/m7/champions                              the 16 champions, who locked each pantheon, yours
+POST /matches/m7/pick  {"champion":"Ra"}                lock one of the 16; swaps pantheons with another player (409 CHAMPION_TAKEN, ALREADY_PICKED)
 POST /matches/m7/payment-intent                         -> {"reference","ticket","stake","amount"}
 POST /matches/m7/payment-confirm {"signature":"sim:<reference>"}   -> {"payment":"Collected","state":"..."}
 POST /matches/m7/leave                                  leave before or during the match
@@ -89,7 +101,7 @@ Objectives need no button: walking over loot picks it up, entering a sanctuary s
 
 ## 6. Results
 
-`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends. `GET /me` then shows it in `history`.
+`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends. With `Wallet=solana` the winnings of a real wallet are queued and then sent from the server's custody key; `GET /operator/transfers` (operator key) lists each transfer with its status `pending`, `sending` or `paid`, its signature and the last error. `GET /me` then shows it in `history`.
 
 ## 7. Errors
 

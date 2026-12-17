@@ -14,13 +14,17 @@ namespace Divine.Tests.Api
 
         private readonly WebApplicationFactory<Program> _factory;
 
-        public ApiRig()
+        public ApiRig(string? wallet = null, Action<Microsoft.Extensions.DependencyInjection.IServiceCollection>? services = null)
         {
             _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
             {
                 builder.UseSetting("Clock", "manual");
                 builder.UseSetting("Database", "Data Source=:memory:");
                 builder.UseSetting("OperatorKey", OperatorKey);
+                // Tests never inherit the developer's .env: the wallet is simulated unless a test asks otherwise.
+                builder.UseSetting("Wallet", wallet ?? "simulated");
+                if (wallet == "solana") builder.UseSetting("Treasury", "11111111111111111111111111111111");
+                if (services != null) builder.ConfigureServices(services);
             });
             Operator = _factory.CreateClient();
             Operator.DefaultRequestHeaders.Add("X-Operator-Key", OperatorKey);

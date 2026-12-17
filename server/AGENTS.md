@@ -7,6 +7,7 @@ C# on .NET 10, built hexagonally. The HTTP API and WebSocket match loop run agai
 | `src/Divine.Core` | Pure rules and ports. Targets `netstandard2.1` so Unity can reuse it. No network, files or Solana types. |
 | `src/Divine.Combat` | The authoritative fight. It compiles the client's engine-free arena files unchanged, loads numbers from `data/*.json` (export them with `python server/tools/export_combat_data.py` after changing the Unity asset), and connects damage to armor and eliminations to the money rules. |
 | `src/Divine.Persistence` | SQLite adapters for the ledger, the simulated wallet bank (custody and faucet), profiles and sessions. This is the simulated money side. |
+| `src/Divine.Solana` | The real chain side: base58 addresses, ed25519 signatures, payment checks, and the custody key that builds and signs payouts. Turned on with `Wallet=solana`; `PayoutKeyFile` adds payouts. The runner and queue are in `Divine.Api/Composition/PayoutRunner.cs` and `Divine.Persistence/ChainTransferLog.cs`. |
 | `src/Divine.Fakes` | The manual test clock and the simulated wallet signature check (`dev:{wallet}:{message}`). |
 | `src/Divine.Api` | ASP.NET Core minimal API: login, queue, matches, payment, results, rankings, operator tools, and the one-second tick service. |
 | `tests/Divine.Tests` | xUnit tests for the rules, the SQLite adapters and the whole API through `WebApplicationFactory`. |

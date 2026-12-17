@@ -8,3 +8,7 @@ Work from `client/Divine Eclipse/` with Unity Editor 6000.7.0f1. Start in [Menu]
 - Commit each asset with its Unity metadata. Keep generated caches, logs, and builds out of Git.
 - Preserve the [root rules](../AGENTS.md). Training times are noncompetitive. Keep payouts and authoritative match logic outside this client.
 - The [telemetry registry](Divine%20Eclipse/Assets/Resources/Telemetry/telemetry_registry.ugtr) covers the training scene only. Revalidate changed IDs and check sandbox captures before release.
+
+## Solana SDK
+
+`Packages/com.solana.unity_sdk` is an embedded, pinned copy of the Solana Unity SDK with one patch. Do not edit it by hand; reinstall it with `client/tools/vendor-solana-sdk.ps1`. Read [wallet screens and the SDK](../docs/17-wallet-and-solana-sdk.md) first. Only `Assets/Scripts/Chain` and the wallet screens use it.

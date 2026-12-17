@@ -5,6 +5,7 @@
     <ProjectReference Include="..\Divine.Combat\Divine.Combat.csproj" />
     <ProjectReference Include="..\Divine.Fakes\Divine.Fakes.csproj" />
     <ProjectReference Include="..\Divine.Persistence\Divine.Persistence.csproj" />
+    <ProjectReference Include="..\Divine.Solana\Divine.Solana.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

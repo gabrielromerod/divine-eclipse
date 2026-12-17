@@ -22,9 +22,24 @@ namespace Divine.Api.Composition
 
             // The simulated money and wallet side.
             services.AddSingleton<SqliteCustody>();
-            services.AddSingleton<ICustodyPort>(sp => sp.GetRequiredService<SqliteCustody>());
+            services.AddSingleton<ChainPaymentLog>();
+            services.AddSingleton<ChainTransferLog>();
+            // Wallet=solana: real wallets pay on Devnet and the server confirms each payment on-chain.
+            services.AddSingleton(sp => ChainSetup.Build(sp.GetRequiredService<IConfiguration>()));
+            services.AddHostedService<PayoutWorker>();
+            services.AddSingleton<ICustodyPort>(sp =>
+            {
+                var chain = sp.GetRequiredService<ChainGate>().Chain;
+                var simulated = sp.GetRequiredService<SqliteCustody>();
+                return chain == null ? simulated
+                    : new ChainCustody(simulated, sp.GetRequiredService<ChainPaymentLog>(), sp.GetRequiredService<ChainTransferLog>(), chain, Divine.Solana.SolanaSignatureVerifier.IsAddress);
+            });
             services.AddSingleton<IFaucet>(sp => sp.GetRequiredService<SqliteCustody>());
-            services.AddSingleton<ISignatureVerifier, DevSignatureVerifier>();
+            // Wallet=solana checks real ed25519 signatures from Solana wallets; anything else keeps the simulated one.
+            services.AddSingleton<ISignatureVerifier>(sp =>
+                sp.GetRequiredService<IConfiguration>()["Wallet"] == "solana"
+                    ? new Divine.Solana.SolanaSignatureVerifier()
+                    : new DevSignatureVerifier());
 
             // The real application side.
             services.AddSingleton<IProfileStore, SqliteProfileStore>();

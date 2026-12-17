@@ -8,3 +8,5 @@ TestResults/
 *.db-wal
 
 .env
+*.key.json
+payout-key*
