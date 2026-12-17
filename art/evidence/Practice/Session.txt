@@ -22,8 +22,8 @@ pass | 15-minute limit and 4 m final radius
 pass | Exit during closure restores champion selection and all routes
 pass | Enter 3 AI session
 pass | Pachamama starts with level 1 and 16 camps
-pass | W, 2.200 m in 0.400 s
-pass | Right arrow, 2.200 m
+pass | W, 2.383 m in 0.433 s
+pass | Right arrow, 2.017 m
 pass | Pause freezes clock and motion
 pass | Resume
 pass | Space fires one assisted basic, target HP 1195.00 of 1250.00

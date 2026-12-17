@@ -146,6 +146,8 @@ External operations for this pass include consulting public sources, checking th
 - Separating pose lift and slope removed all moving gaps. The [first correction](../../art/evidence/Presentation/Before/TiltCorrection.csv) also revealed a scarab shell touching the descending stair by up to 9.643 mm in three poses. Test the height of the six-legged shell against its uphill supports. All 744 rest and 1,184 moving champion readings still passed.
 - The highest leg approximation left two 7.43 mm contacts and one 1.17 mm contact in the half-frame pass. Remove that exception. Raise the underside of the scarab’s low shell in the [generator](../../art/blender/scripts/creatures.py) while keeping its top, joints, texture and extent in plan. Regenerate only the scarab with Blender and reimport it with its retained bindings.
 - The final [run](../../art/evidence/Presentation/Travel.csv) and [half-frame](../../art/evidence/Presentation/HalfSteps.csv) passes recorded 6,630 poses from 13 role and rig pairs with every support within 0.008 mm. All 49 creature clips, 25 peak shadows, 744 rest measurements and 1,184 moving champion poses passed again. The runtime support and regenerated scarab change the assembled player. Recheck the final production commit with a new isolated import, both players, camera comparisons, signatures and a windowed test from its own path.
+- The [role summary](../../art/evidence/Presentation/CreatureTravel.json) cross-checks configured speeds and sample positions for every creature and both travel directions. Refresh the current Play Mode input and field checks after the motion correction, then return the saved arena to Edit Mode.
+- The [clean import](../../art/evidence/Practice/CleanImport.json) of `4a7f9495` checked 1,425 paths with no import errors or art warnings. [Play Mode](../../art/evidence/Practice/Session.txt) passed all 43 checks and [field review](../../art/evidence/Practice/Field.txt) all 18. The editor is back in Edit Mode. After both builds exit, measure the same 11 fixed cameras, five populated routes and Frame Debugger samples for each preset on this revision.
 
 ## Arena practice · 2026-12-16
 
@@ -1933,12 +1935,12 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Preview · Edge_16m | Captured on Mobile | [Edge_16m.png](../../art/renders/Practice/Events/Edge_16m.png) |
 | Preview · Radius_4m | Captured on Mobile | [Radius_4m.png](../../art/renders/Practice/Events/Radius_4m.png) |
 | Preview · Edge_4m | Captured on Mobile | [Edge_4m.png](../../art/renders/Practice/Events/Edge_4m.png) |
-| Practice · Camera stress | 600 frames | [Populated.csv](../../art/evidence/Practice/Populated.csv) |
+| Practice · Camera stress | 600 frames per profile | [MobileCrowd.csv](../../art/evidence/Presentation/After/MobileCrowd.csv) |
 | Practice · Play Mode | 43 checks | [Session.txt](../../art/evidence/Practice/Session.txt) |
 | Practice · Cast matrix | 128 casts | [PlayCasts.csv](../../art/evidence/Practice/PlayCasts.csv) |
 | Practice · HUD | UI Toolkit fixture passed | [UIStates.json](../../art/evidence/Practice/UIStates.json) |
 | Practice · All routes | 5,016 routes, 1,240,302 steps | [Gameplay.json](../../art/evidence/Practice/Gameplay.json) |
-| Practice · Ambient movement | 28 moving groups | [Ambient.csv](../../art/evidence/Practice/Ambient.csv) |
+| Practice · Ambient movement | 30 moving groups verified | [Ambient.csv](../../art/evidence/Practice/Ambient.csv) |
 | Practice · Rival exploration | Eight trials | [Journeys.csv](../../art/evidence/Practice/Journeys.csv) |
 | Practice · Amaterasu at spawn | Instantiated in clean import | [Amaterasu.png](../../art/renders/Practice/InArena/Amaterasu.png) |
 | Practice · Supay at spawn | Instantiated in clean import | [Supay.png](../../art/renders/Practice/InArena/Supay.png) |
@@ -2177,3 +2179,4 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Presentation · Creature HalfSteps | 13 rig and role pairs, 3276 poses, 0 outside 0.5 mm, range -0.0043 to 0.0072 mm | [HalfSteps.csv](../../art/evidence/Presentation/HalfSteps.csv) |
 | Presentation · Creature baseline | 398 raised frames on sloped terrain | [Travel.csv](../../art/evidence/Presentation/Before/Travel.csv) |
 | Practice checks · TravelReview.cs | In-engine contact checks | [TravelReview.cs](../../client/Divine%20Eclipse/ArenaTools/TravelReview.cs) |
+| Presentation · Creature support summary | 6,630 poses on flat ground, stairs and incline | [CreatureTravel.json](../../art/evidence/Presentation/CreatureTravel.json) |
