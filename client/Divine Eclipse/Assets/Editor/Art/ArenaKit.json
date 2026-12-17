@@ -1,0 +1,1423 @@
+{
+  "parts": [
+    {
+      "id": "DE_Eclipse_Ground",
+      "realm": "Eclipse",
+      "kind": "Ground",
+      "triangles": 2,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_Way",
+      "realm": "Eclipse",
+      "kind": "Way",
+      "triangles": 468,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_Sanctuary",
+      "realm": "Eclipse",
+      "kind": "Sanctuary",
+      "triangles": 2416,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": [
+        {
+          "x": -5.230150479019718,
+          "y": 0.79,
+          "z": 2.8369042928533585,
+          "w": 0.827,
+          "h": 1.58,
+          "d": 0.827
+        },
+        {
+          "x": -5.230150479019718,
+          "y": 0.79,
+          "z": -2.8369042928533585,
+          "w": 0.827,
+          "h": 1.58,
+          "d": 0.827
+        },
+        {
+          "x": -2.836904292853358,
+          "y": 0.79,
+          "z": -5.230150479019718,
+          "w": 0.827,
+          "h": 1.58,
+          "d": 0.827
+        },
+        {
+          "x": 2.8369042928533577,
+          "y": 0.79,
+          "z": -5.230150479019718,
+          "w": 0.827,
+          "h": 1.58,
+          "d": 0.827
+        },
+        {
+          "x": 5.230150479019718,
+          "y": 0.79,
+          "z": -2.8369042928533585,
+          "w": 0.827,
+          "h": 1.58,
+          "d": 0.827
+        },
+        {
+          "x": 5.230150479019718,
+          "y": 0.79,
+          "z": 2.836904292853357,
+          "w": 0.827,
+          "h": 1.58,
+          "d": 0.827
+        },
+        {
+          "x": 2.836904292853359,
+          "y": 0.79,
+          "z": 5.230150479019718,
+          "w": 0.827,
+          "h": 1.58,
+          "d": 0.827
+        },
+        {
+          "x": -2.8369042928533568,
+          "y": 0.79,
+          "z": 5.230150479019719,
+          "w": 0.827,
+          "h": 1.58,
+          "d": 0.827
+        }
+      ]
+    },
+    {
+      "id": "DE_Eclipse_Relic",
+      "realm": "Eclipse",
+      "kind": "Relic",
+      "triangles": 2228,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Relic",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_Seat",
+      "realm": "Eclipse",
+      "kind": "Seat",
+      "triangles": 420,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_Spire",
+      "realm": "Eclipse",
+      "kind": "Spire",
+      "triangles": 360,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 2.1,
+          "z": 0,
+          "w": 2.48,
+          "h": 4.2,
+          "d": 2.48
+        }
+      ]
+    },
+    {
+      "id": "DE_Eclipse_Gold10G",
+      "realm": "Eclipse",
+      "kind": "Gold10G",
+      "triangles": 1520,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_DroppedGold",
+      "realm": "Eclipse",
+      "kind": "DroppedGold",
+      "triangles": 1440,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_LostRelic",
+      "realm": "Eclipse",
+      "kind": "LostRelic",
+      "triangles": 594,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_Guardian",
+      "realm": "Eclipse",
+      "kind": "Guardian",
+      "triangles": 932,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Eclipse_StartingCache",
+      "realm": "Eclipse",
+      "kind": "StartingCache",
+      "triangles": 494,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Greek_Ground",
+      "realm": "Greek",
+      "kind": "Ground",
+      "triangles": 2,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Greek_Way",
+      "realm": "Greek",
+      "kind": "Way",
+      "triangles": 488,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": []
+    },
+    {
+      "id": "DE_Greek_Explorer",
+      "realm": "Greek",
+      "kind": "Explorer",
+      "triangles": 452,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Greek_CornerR",
+      "realm": "Greek",
+      "kind": "CornerR",
+      "triangles": 1,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Greek_CornerL",
+      "realm": "Greek",
+      "kind": "CornerL",
+      "triangles": 1,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Greek_Wall",
+      "realm": "Greek",
+      "kind": "Wall",
+      "triangles": 336,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0.845,
+          "z": 0,
+          "w": 10,
+          "h": 1.69,
+          "d": 1
+        }
+      ]
+    },
+    {
+      "id": "DE_Greek_Gate",
+      "realm": "Greek",
+      "kind": "Gate",
+      "triangles": 832,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 2.88,
+          "y": 1.942,
+          "z": 0,
+          "w": 0.8912511999999999,
+          "h": 3.884,
+          "d": 0.8912511999999999
+        },
+        {
+          "x": -2.88,
+          "y": 1.942,
+          "z": 0,
+          "w": 0.8912511999999999,
+          "h": 3.884,
+          "d": 0.8912511999999999
+        },
+        {
+          "x": 0,
+          "y": 4.25,
+          "z": 0,
+          "w": 7.64,
+          "h": 1.41,
+          "d": 1
+        }
+      ]
+    },
+    {
+      "id": "DE_Greek_Altar",
+      "realm": "Greek",
+      "kind": "Altar",
+      "triangles": 1146,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": [
+        {
+          "x": 2.208,
+          "y": 1.4755,
+          "z": 1.453,
+          "w": 0.8548735999999999,
+          "h": 2.951,
+          "d": 0.8548735999999999
+        },
+        {
+          "x": -2.208,
+          "y": 1.4755,
+          "z": 1.453,
+          "w": 0.8548735999999999,
+          "h": 2.951,
+          "d": 0.8548735999999999
+        }
+      ]
+    },
+    {
+      "id": "DE_Greek_Sanctuary",
+      "realm": "Greek",
+      "kind": "Sanctuary",
+      "triangles": 4004,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": [
+        {
+          "x": 3.16,
+          "y": 2.435,
+          "z": 2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 3.16,
+          "y": 2.435,
+          "z": -2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 0,
+          "y": 5.43,
+          "z": -2.16,
+          "w": 8.52,
+          "h": 1.98,
+          "d": 1.56
+        },
+        {
+          "x": -3.16,
+          "y": 2.435,
+          "z": 2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": -3.16,
+          "y": 2.435,
+          "z": -2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 0,
+          "y": 5.43,
+          "z": 2.16,
+          "w": 8.52,
+          "h": 1.98,
+          "d": 1.56
+        }
+      ]
+    },
+    {
+      "id": "DE_Greek_Terrain",
+      "realm": "Greek",
+      "kind": "Terrain",
+      "triangles": 936,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "w": 6.971,
+          "h": 2,
+          "d": 4.754
+        }
+      ]
+    },
+    {
+      "id": "DE_Greek_Lightning",
+      "realm": "Greek",
+      "kind": "Lightning",
+      "triangles": 1874,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": []
+    },
+    {
+      "id": "DE_Greek_Grove",
+      "realm": "Greek",
+      "kind": "Grove",
+      "triangles": 1706,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Greek_Laurel",
+      "realm": "Greek",
+      "kind": "Laurel",
+      "triangles": 1386,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Greek_Ruin",
+      "realm": "Greek",
+      "kind": "Ruin",
+      "triangles": 1688,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.61,
+          "z": 0,
+          "w": 6.431,
+          "h": 3.22,
+          "d": 3.48
+        }
+      ]
+    },
+    {
+      "id": "DE_Greek_Verge",
+      "realm": "Greek",
+      "kind": "Verge",
+      "triangles": 370,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": []
+    },
+    {
+      "id": "DE_Japanese_Ground",
+      "realm": "Japanese",
+      "kind": "Ground",
+      "triangles": 2,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Japanese_Way",
+      "realm": "Japanese",
+      "kind": "Way",
+      "triangles": 488,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": []
+    },
+    {
+      "id": "DE_Japanese_Explorer",
+      "realm": "Japanese",
+      "kind": "Explorer",
+      "triangles": 452,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Japanese_CornerR",
+      "realm": "Japanese",
+      "kind": "CornerR",
+      "triangles": 1,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Japanese_CornerL",
+      "realm": "Japanese",
+      "kind": "CornerL",
+      "triangles": 1,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Japanese_Wall",
+      "realm": "Japanese",
+      "kind": "Wall",
+      "triangles": 336,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0.845,
+          "z": 0,
+          "w": 10,
+          "h": 1.69,
+          "d": 1
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Gate",
+      "realm": "Japanese",
+      "kind": "Gate",
+      "triangles": 640,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 2.88,
+          "y": 1.942,
+          "z": 0,
+          "w": 0.8912511999999999,
+          "h": 3.884,
+          "d": 0.8912511999999999
+        },
+        {
+          "x": -2.88,
+          "y": 1.942,
+          "z": 0,
+          "w": 0.8912511999999999,
+          "h": 3.884,
+          "d": 0.8912511999999999
+        },
+        {
+          "x": 0,
+          "y": 4.25,
+          "z": 0,
+          "w": 7.64,
+          "h": 1.41,
+          "d": 1
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Altar",
+      "realm": "Japanese",
+      "kind": "Altar",
+      "triangles": 922,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": [
+        {
+          "x": 2.208,
+          "y": 1.4755,
+          "z": 1.453,
+          "w": 0.8548735999999999,
+          "h": 2.951,
+          "d": 0.8548735999999999
+        },
+        {
+          "x": -2.208,
+          "y": 1.4755,
+          "z": 1.453,
+          "w": 0.8548735999999999,
+          "h": 2.951,
+          "d": 0.8548735999999999
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Sanctuary",
+      "realm": "Japanese",
+      "kind": "Sanctuary",
+      "triangles": 3316,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": [
+        {
+          "x": 3.16,
+          "y": 2.435,
+          "z": 2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 3.16,
+          "y": 2.435,
+          "z": -2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 0,
+          "y": 5.43,
+          "z": -2.16,
+          "w": 8.52,
+          "h": 1.98,
+          "d": 1.56
+        },
+        {
+          "x": -3.16,
+          "y": 2.435,
+          "z": 2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": -3.16,
+          "y": 2.435,
+          "z": -2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 0,
+          "y": 5.43,
+          "z": 2.16,
+          "w": 8.52,
+          "h": 1.98,
+          "d": 1.56
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Terrain",
+      "realm": "Japanese",
+      "kind": "Terrain",
+      "triangles": 936,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "w": 6.971,
+          "h": 2,
+          "d": 4.754
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Fog",
+      "realm": "Japanese",
+      "kind": "Fog",
+      "triangles": 560,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 3.917,
+          "y": 1.329,
+          "z": 0,
+          "w": 0.76,
+          "h": 2.658,
+          "d": 0.76
+        },
+        {
+          "x": -3.917,
+          "y": 1.329,
+          "z": 0,
+          "w": 0.76,
+          "h": 2.658,
+          "d": 0.76
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Grove",
+      "realm": "Japanese",
+      "kind": "Grove",
+      "triangles": 1412,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Pine",
+      "realm": "Japanese",
+      "kind": "Pine",
+      "triangles": 1418,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Bamboo",
+      "realm": "Japanese",
+      "kind": "Bamboo",
+      "triangles": 1760,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Ruin",
+      "realm": "Japanese",
+      "kind": "Ruin",
+      "triangles": 1860,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.61,
+          "z": 0,
+          "w": 6.431,
+          "h": 3.22,
+          "d": 3.48
+        }
+      ]
+    },
+    {
+      "id": "DE_Japanese_Verge",
+      "realm": "Japanese",
+      "kind": "Verge",
+      "triangles": 370,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": []
+    },
+    {
+      "id": "DE_Egyptian_Ground",
+      "realm": "Egyptian",
+      "kind": "Ground",
+      "triangles": 2,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Egyptian_Way",
+      "realm": "Egyptian",
+      "kind": "Way",
+      "triangles": 468,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": []
+    },
+    {
+      "id": "DE_Egyptian_Explorer",
+      "realm": "Egyptian",
+      "kind": "Explorer",
+      "triangles": 452,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Egyptian_CornerR",
+      "realm": "Egyptian",
+      "kind": "CornerR",
+      "triangles": 1,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Egyptian_CornerL",
+      "realm": "Egyptian",
+      "kind": "CornerL",
+      "triangles": 1,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Egyptian_Wall",
+      "realm": "Egyptian",
+      "kind": "Wall",
+      "triangles": 336,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0.845,
+          "z": 0,
+          "w": 10,
+          "h": 1.69,
+          "d": 1
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Gate",
+      "realm": "Egyptian",
+      "kind": "Gate",
+      "triangles": 1348,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 2.88,
+          "y": 1.942,
+          "z": 0,
+          "w": 0.8912511999999999,
+          "h": 3.884,
+          "d": 0.8912511999999999
+        },
+        {
+          "x": -2.88,
+          "y": 1.942,
+          "z": 0,
+          "w": 0.8912511999999999,
+          "h": 3.884,
+          "d": 0.8912511999999999
+        },
+        {
+          "x": 0,
+          "y": 4.25,
+          "z": 0,
+          "w": 7.64,
+          "h": 1.41,
+          "d": 1
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Altar",
+      "realm": "Egyptian",
+      "kind": "Altar",
+      "triangles": 938,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": [
+        {
+          "x": 2.208,
+          "y": 1.4755,
+          "z": 1.453,
+          "w": 0.8548735999999999,
+          "h": 2.951,
+          "d": 0.8548735999999999
+        },
+        {
+          "x": -2.208,
+          "y": 1.4755,
+          "z": 1.453,
+          "w": 0.8548735999999999,
+          "h": 2.951,
+          "d": 0.8548735999999999
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Sanctuary",
+      "realm": "Egyptian",
+      "kind": "Sanctuary",
+      "triangles": 4868,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": [
+        {
+          "x": 3.16,
+          "y": 2.435,
+          "z": 2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 3.16,
+          "y": 2.435,
+          "z": -2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 0,
+          "y": 5.43,
+          "z": -2.16,
+          "w": 8.52,
+          "h": 1.98,
+          "d": 1.56
+        },
+        {
+          "x": -3.16,
+          "y": 2.435,
+          "z": 2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": -3.16,
+          "y": 2.435,
+          "z": -2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 0,
+          "y": 5.43,
+          "z": 2.16,
+          "w": 8.52,
+          "h": 1.98,
+          "d": 1.56
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Terrain",
+      "realm": "Egyptian",
+      "kind": "Terrain",
+      "triangles": 384,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "w": 6.971,
+          "h": 2,
+          "d": 4.754
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Sandstorm",
+      "realm": "Egyptian",
+      "kind": "Sandstorm",
+      "triangles": 756,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 3.918,
+          "y": 2,
+          "z": 0,
+          "w": 1.261,
+          "h": 4,
+          "d": 1.261
+        },
+        {
+          "x": -3.918,
+          "y": 2,
+          "z": 0,
+          "w": 1.261,
+          "h": 4,
+          "d": 1.261
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Grove",
+      "realm": "Egyptian",
+      "kind": "Grove",
+      "triangles": 1146,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Obelisk",
+      "realm": "Egyptian",
+      "kind": "Obelisk",
+      "triangles": 1024,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Ruin",
+      "realm": "Egyptian",
+      "kind": "Ruin",
+      "triangles": 1636,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.61,
+          "z": 0,
+          "w": 6.431,
+          "h": 3.22,
+          "d": 3.48
+        }
+      ]
+    },
+    {
+      "id": "DE_Egyptian_Verge",
+      "realm": "Egyptian",
+      "kind": "Verge",
+      "triangles": 370,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": []
+    },
+    {
+      "id": "DE_Inca_Ground",
+      "realm": "Inca",
+      "kind": "Ground",
+      "triangles": 2,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Inca_Way",
+      "realm": "Inca",
+      "kind": "Way",
+      "triangles": 468,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": []
+    },
+    {
+      "id": "DE_Inca_Explorer",
+      "realm": "Inca",
+      "kind": "Explorer",
+      "triangles": 452,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Pickup",
+      "boxes": []
+    },
+    {
+      "id": "DE_Inca_CornerR",
+      "realm": "Inca",
+      "kind": "CornerR",
+      "triangles": 1,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Inca_CornerL",
+      "realm": "Inca",
+      "kind": "CornerL",
+      "triangles": 1,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Floor",
+      "boxes": []
+    },
+    {
+      "id": "DE_Inca_Wall",
+      "realm": "Inca",
+      "kind": "Wall",
+      "triangles": 522,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0.785,
+          "z": 0,
+          "w": 10,
+          "h": 1.57,
+          "d": 0.97
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_Gate",
+      "realm": "Inca",
+      "kind": "Gate",
+      "triangles": 1044,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 2.88,
+          "y": 1.942,
+          "z": 0,
+          "w": 0.8912511999999999,
+          "h": 3.884,
+          "d": 0.8912511999999999
+        },
+        {
+          "x": -2.88,
+          "y": 1.942,
+          "z": 0,
+          "w": 0.8912511999999999,
+          "h": 3.884,
+          "d": 0.8912511999999999
+        },
+        {
+          "x": 0,
+          "y": 4.25,
+          "z": 0,
+          "w": 7.64,
+          "h": 1.41,
+          "d": 1
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_Altar",
+      "realm": "Inca",
+      "kind": "Altar",
+      "triangles": 718,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": [
+        {
+          "x": 2.208,
+          "y": 1.4755,
+          "z": 1.453,
+          "w": 0.8548735999999999,
+          "h": 2.951,
+          "d": 0.8548735999999999
+        },
+        {
+          "x": -2.208,
+          "y": 1.4755,
+          "z": 1.453,
+          "w": 0.8548735999999999,
+          "h": 2.951,
+          "d": 0.8548735999999999
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_Sanctuary",
+      "realm": "Inca",
+      "kind": "Sanctuary",
+      "triangles": 3846,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Low",
+      "boxes": [
+        {
+          "x": 3.16,
+          "y": 2.435,
+          "z": 2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 3.16,
+          "y": 2.435,
+          "z": -2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 0,
+          "y": 5.43,
+          "z": -2.16,
+          "w": 8.52,
+          "h": 1.98,
+          "d": 1.56
+        },
+        {
+          "x": -3.16,
+          "y": 2.435,
+          "z": 2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": -3.16,
+          "y": 2.435,
+          "z": -2.16,
+          "w": 1.2914048,
+          "h": 4.87,
+          "d": 1.2914048
+        },
+        {
+          "x": 0,
+          "y": 5.43,
+          "z": 2.16,
+          "w": 8.52,
+          "h": 1.98,
+          "d": 1.56
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_Terrain",
+      "realm": "Inca",
+      "kind": "Terrain",
+      "triangles": 936,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1,
+          "z": 0,
+          "w": 6.971,
+          "h": 2,
+          "d": 4.754
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_Landslide",
+      "realm": "Inca",
+      "kind": "Landslide",
+      "triangles": 330,
+      "materials": 2,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0.92,
+          "z": 0,
+          "w": 6.32,
+          "h": 1.84,
+          "d": 1.94
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_Grove",
+      "realm": "Inca",
+      "kind": "Grove",
+      "triangles": 1204,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_StoneWall",
+      "realm": "Inca",
+      "kind": "StoneWall",
+      "triangles": 964,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.31,
+          "z": 0,
+          "w": 3.68,
+          "h": 2.62,
+          "d": 3.26
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_Ruin",
+      "realm": "Inca",
+      "kind": "Ruin",
+      "triangles": 1260,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.61,
+          "z": 0,
+          "w": 6.431,
+          "h": 3.22,
+          "d": 3.48
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_Verge",
+      "realm": "Inca",
+      "kind": "Verge",
+      "triangles": 370,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Detail",
+      "boxes": []
+    },
+    {
+      "id": "DE_Inca_Terrace",
+      "realm": "Inca",
+      "kind": "Terrace",
+      "triangles": 608,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Terrace",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0.75,
+          "z": 0,
+          "w": 8,
+          "h": 1.5,
+          "d": 10
+        }
+      ]
+    },
+    {
+      "id": "DE_Inca_Ramp",
+      "realm": "Inca",
+      "kind": "Ramp",
+      "triangles": 840,
+      "materials": 1,
+      "textureSize": 1024,
+      "role": "Ramp",
+      "boxes": []
+    }
+  ]
+}

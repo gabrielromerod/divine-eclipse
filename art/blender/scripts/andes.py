@@ -1,7 +1,7 @@
 """Masonry, ichu and woven trim shared by the Inca settlement and objective kit."""
 from random import Random
 from form import V, X, Y, Z
-from math import sin, cos, ceil
+from math import sin, cos, ceil, tau
 
 def cut(poly,u,v,c):
     """Clip an ordered convex face against one joint in the fitted pavement."""
@@ -15,12 +15,49 @@ def cut(poly,u,v,c):
         if t<=0:out.append(b)
     return out
 
+def paving(m,center,width,depth,height,seed,disc=0):
+    """Irregular joints on visible horizontal surfaces. The walking plane stays flat."""
+    g=Random(seed)
+    if disc:
+        outline=[(.5*width*cos(tau*j/disc),.5*depth*sin(tau*j/disc)) for j in range(disc)]
+    else:
+        outline=[(-width/2,-depth/2),(width/2,-depth/2),(width/2,depth/2),(-width/2,depth/2)]
+    cols=max(2,round(width/(1.33 if disc else 1.17)))
+    rows=max(1,round(depth/(1.14 if disc else .71)))
+    pts=[((i+.5+g.uniform(-.28,.28))*width/cols-width/2,
+          (j+.5+g.uniform(-.32,.32))*depth/rows-depth/2) for i in range(cols) for j in range(rows)]
+    ox,oy=center
+    for a,b in pts:
+        poly=outline
+        for x,y in pts:
+            if abs(x-a)>4.5 or abs(y-b)>4.5 or (a,b)==(x,y):continue
+            poly=cut(poly,x-a,y-b,.5*(x*x+y*y-a*a-b*b))
+            if not poly:break
+        poly=[p for p,q in zip(poly,poly[1:]+poly[:1]) if abs(p[0]-q[0])+abs(p[1]-q[1])>.012]
+        if len(poly)<3:continue
+        x0=sum(p[0] for p in poly)/len(poly)
+        y0=sum(p[1] for p in poly)/len(poly)
+        slab=g.choice(('skin','skin','ivory','skin','hair') if not disc else ('ivory','skin','skin','skin','skin'))
+        line=[]
+        for x,y in poly:
+            u,v=x*.968+x0*.032,y*.968+y0*.032
+            line.append((ox+u,oy+v))
+        m.relief(line,height,slab)
+        if not disc:
+            # Shallow dressed edges catch the grazing sun above the eye line.
+            for j,(x,y) in enumerate(line):
+                u,v=line[j-1]
+                m.face([m.vertex(pt,None) for pt in ((u,v,height-.045),(x,y,height-.045),(x,y,height),(u,v,height))],slab)
+
 def ashlar(m,center,width,depth,bottom,top,seed=17,fine=False,ends=True):
     """Four inward leaning faces. Stones share bisectors and meet at recessed arrises."""
     g=Random(seed)
     h=top-bottom
     at=V((*center,bottom))
     inset=min(.057,.058*min(width,depth))
+    if (not ends or top-bottom<1.52) and not fine:
+        # The exposed top follows the same inward batter as the faces.
+        paving(m,center,width-(.09 if ends else 0),depth-.082,top+.019,seed+53)
     # Continuous dark backing just inside the joints and beneath the cap.
     m.slab(*center,bottom,width-2*inset-.05,depth-2*inset-.05,h,'hair',.025)
     for out,span,thick in ((-Y,width,depth),(Y,width,depth),(-X,depth,width),(X,depth,width)):

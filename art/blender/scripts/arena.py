@@ -239,12 +239,17 @@ def lintel(m,realm,y,h,half,deep):
             b=side*(half-1.21)
             m.panel([(a,y-deep*.4,h-1.92),(b,y-deep*.4,h),
                      (side*(half+.14),y-deep*.4,h)],'skin',None,deep*.8,Y)
-        andes.ashlar(m,(0,y),w+1.18,deep,h-.06,h+.69,seed=53)
+        andes.ashlar(m,(0,y),w+1.18,deep,h-.06,h+.754,seed=53)
         for s in (-1,1):
             # Recesses across the top of the portal face the approach.
             for x in (-1.84,0,1.84):
                 andes.portal(m,(x,y+s*deep*.5),s*Y,.63,h+.091,.422)
-        m.slab(0,y,h+.666,w+1.18,deep,.117,'ivory',.016)
+        # The woven band ties the middle five stones and drapes over the outer edges.
+        for j in range(-2,3):
+            x=j*.62
+            q=[(x-.31,y-deep*.5),(x+.31,y-deep*.5),(x+.31,y+deep*.5),(x-.31,y+deep*.5)]
+            m.relief(q,h+.79,'cloth' if j%2 else 'trim')
+            m.relief([(u*.998,y+(v-y)*.79) for u,v in q],h+.804,'trim' if j%2 else 'trim2')
 def gate(realm,mats):
     m=Kit()
     for s in (-1,1):pillar(m,realm,s*2.88,0,.98,3.884)
@@ -252,9 +257,11 @@ def gate(realm,mats):
     m.block(0,4.25,0,7.64,1.41,1)
     m.export(realm,'Gate',mats)
 def andean_floor(m,r):
-    # A plain stone court fitting the standard traversable deck.
-    m.disc(.005,r,.154,'skin',32 if r>4 else 20,r-.11)
-    m.edge(r-.27,.16,.108,'gold')
+    # Keep the medium-grey stone inlay flush with the physical deck at 169 mm.
+    count=32 if r>4 else 20
+    m.disc(.005,r,.155,'hair',count,r-.12)
+    andes.paving(m,(0,0),2*(r-.12),2*(r-.12),.169,85,count)
+    m.edge(r-.28,.175,.073,'gold',count)
     m.traversal='Low'
 
 def sanctuary(realm,mats):
