@@ -55,6 +55,10 @@ The [accelerated four-role fixture](../server/tests/Divine.Tests/BotTests.cs) us
 
 [Replay](../art/evidence/online/bots/index.html) · [Recorded data](../art/evidence/online/bots/runs.js) · [Browser review](../art/evidence/online/bots/preview.png). Each recording includes engagement, flanking, protection, kiting, retreat and objective pursuit. These are local tests with no external clients or tokens. They do not count toward the twenty required matches.
 
+## Simulated network pilot
+
+Two independent HTTP and WebSocket players and two server bots [finished a local match](../art/evidence/online/two-client-pilot.json) without an operator. One player disconnected and resumed. The match recorded 61 unique events, zero rejected orders and zero residual balance in each account. The HTTP receipt was final before one socket received the last two events. The [network suite](../server/tools/online/simulated.mjs) now waits for every socket’s final sequence before closing. This accelerated [test host](../server/tools/MatchLab/Program.cs) never signs or transfers tokens. The pilot is separate from the acceptance matrix.
+
 ## Devnet operations
 
 Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.

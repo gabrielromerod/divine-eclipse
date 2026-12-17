@@ -39,6 +39,12 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Three isolated all-bot fixtures completed with zero pot residue, real shop, altar and delivery events. Added missing §4 contract and secured-loot XP and a per-frame relic interruption test, then recheck all difficulties.
 - 191 tests passed. All four roles fought in three complete simulated calibration matches, closing at exactly zero. Build a local telemetry replay in art/evidence/online/bots/ and review it using a separate temporary browser profile. Rechecked treasury at 20 test USDC and 0 SOL.
 - Reviewed the three recordings through an isolated browser. All three show each class tactic and retreats. See art/evidence/online/bots/preview.png, runs.js and index.html. Start the service on migration 4.
+- Preparing a loopback-only match harness outside the API build. It reuses HTTP, WebSocket, SQLite, objective rules and all 30 steps per match second. Start with an isolated network pilot before the acceptance suite.
+- Loopback-only MatchLab compiled without warnings. Start the two-network-client pilot with two server bots, a disconnect, rejoin and automated settlement checks. Scope is isolated and simulated only.
+- Verify pinned MagicBlock, Anchor and SPL package artifacts with official registries and inspect Devnet validator versions before coding the chain adapter. Reads only, no signatures.
+- Pilot 1 settled all 52 entries with zero residue but clients tried accepting offers after elimination. Gate contract inputs on the current player view, then assert no rejections on a second two-client pilot in server/tools/online/. Android SDK tools installed, ADB 37.0.1 still sees no authorized device.
+- Pin the Devnet program and bridge under programs/ and server/tools/chain/. Verify account layouts, PDA authorization, event sequence and terminal payout in host and SBF tests before attempting deployment. No on-chain writes during compilation.
+- Pilot 2 passed with two clients and two bots. See art/evidence/online/two-client-pilot.json for the reconnect, account totals and 61 unique events. The acceptance harness now waits for the final WebSocket sequence on every seat.
 
 ## Unity player journey · 2026-12-16
 
