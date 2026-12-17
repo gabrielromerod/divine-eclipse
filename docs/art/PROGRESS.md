@@ -1,5 +1,19 @@
 # Art production log
 
+## Unity player journey · 2026-12-16
+
+[Decision](../decisions/2026-12-16-unity-player-journey.md) · `client/game-experience` from `55005ee9`. Preserve the other checkout, server, landing page and game parameters.
+
+Plan: build and test the mock and live boundary, then onboarding through Home, interactive training, queue and loading, match and recovery, records and guide, Timeline intro, and verification. Capture evidence under `art/evidence/ui/` and `art/renders/cinematic/`. Mark measured results separately from targets.
+
+External operations for this pass include Git ref checks and local commits, Unity CLI, Editor and local player tests, official documentation checks, an isolated offline speech environment with model and voice dependencies, optional OFL font sources and Timeline package resolution, audio normalization and local video encoding. Keep caches and builds untracked. No push, merge, uploads or real funds.
+
+- Read project guidance and current rules. Baseline includes shared MapPalette and the disconnect card from main. The main checkout has no tracked edits. Keep Finder files untracked.
+- Shared rules: synced the server’s pure match, armor, bot and objective code without changing server files. Source check passed for simulation 179206d2c795b7e5. Unity CLI 1.3.0 baseline has 0 errors, 17 warnings, cursor 17. See client/Tools/sync_prototype.py.
+- Backend model and recovery journal added. MatchRun replays player input against a fresh test bank and ledger, then invokes the server finish routine. Timeline 6.7.0 is installed. Reopened Unity in a persistent foreground process after the first detached CLI session exited. Verification pending.
+- Implemented the mock wallet, queue, payment deadlines, draft, world projection, event de-duplication, simulated operator and match receipts in Assets/Scripts/Experience/Backend. Verifying against deterministic runs next.
+- Four Unity Edit Mode cases passed for restart equivalence, interrupted funding, refund and abandonment. See art/evidence/ui/recovery.jsonl. Bot wins are excluded from mock pantheon rankings, following MatchDirector.
+
 ## Presentation polish · 2026-12-16
 
 [Approved brief](https://chatgpt.com/space/page_e993cd6605488191b1ff6da093141163) · Local branch `art/presentation-polish` from `origin/main` at `e3036ee2`. The two pre-existing user settings stay outside all commits.

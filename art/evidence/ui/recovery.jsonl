@@ -1,0 +1,4 @@
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.AbandonmentReturnsIntactStakeWithoutTicket","status":"Passed","duration":0.8655723,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.FullJourneyAndSettlementAreIdempotent","status":"Passed","duration":1.7344826,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.InterruptedFundingNeverCharges","status":"Passed","duration":0.009019,"message":null,"stackTrace":null}
+{"fullName":"DivineEclipse.Experience.Tests.JourneyTests.RefundOnce","status":"Passed","duration":0.0076607,"message":null,"stackTrace":null}

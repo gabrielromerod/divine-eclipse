@@ -1,0 +1,126 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using DivineEclipse.Arena;
+using NUnit.Framework;
+
+namespace DivineEclipse.Experience.Tests
+{
+    public class JourneyTests
+    {
+        long ms;
+        string directory;
+        JournalStore store;
+        MockBackend host;
+        const string Who="pilgrim";
+        [SetUp] public void Open()
+        {
+            ms=1800000000000L;
+            directory=Path.Combine(Path.GetTempPath(),"journey-"+Guid.NewGuid().ToString("N"));
+            store=new JournalStore(directory);
+            host=Login();
+        }
+        [TearDown] public void Close(){host?.Dispose();if(Directory.Exists(directory))Directory.Delete(directory,true);}
+        static void Do(Task task)=>task.GetAwaiter().GetResult();
+        static T Read<T>(Task<T> task)=>task.GetAwaiter().GetResult();
+        static void Refused(Task task,string code)=>Assert.That(Assert.Throws<InvalidOperationException>(()=>Do(task)).Message,Is.EqualTo(code));
+        MockBackend Login()
+        {
+            var h=new MockBackend(store,()=>ms,0);
+            var c=Read(h.Challenge(Who));
+            Do(h.Verify(Who,c.challenge,"dev:"+Who+":"+c.challenge));
+            return h;
+        }
+        void Relaunch(){host.Dispose();host=Login();}
+        string Room()
+        {
+            Do(host.SaveProfile("Pilot","PE","Zeus"));
+            Do(host.CompleteTutorial());
+            Do(host.Faucet());
+            return Read(host.Queue(2000000,true)).matchId;
+        }
+        void Pay(string id)
+        {
+            Do(host.Pick(id,"Zeus"));Refused(host.Pick(id,"Ra"),"ALREADY_PICKED");
+            var intent=Read(host.PaymentIntent(id));
+            Do(host.PaymentConfirm(id,intent.reference));
+            Do(host.PaymentConfirm(id,intent.reference));
+            Assert.That(host.User.balance,Is.EqualTo(16000000L));
+        }
+        [Test] public void FullJourneyAndSettlementAreIdempotent()
+        {
+            IGameBackend backend=host;
+            Assert.That(Read(backend.Config()).roomSize,Is.EqualTo(4));
+            Refused(host.Queue(0,true),"TUTORIAL_REQUIRED");
+            var id=Room();
+            Assert.That(host.Current.Roster.Length,Is.EqualTo(4));
+            Pay(id);
+            Assert.That(host.Current.Phase,Is.EqualTo(Phase.Preparation));
+            Assert.That(host.Current.Simulation.Player.Alive,Is.True);
+            host.Input(new GroundPoint(.125f,.25f));
+            ms+=1100;host.Step(1.1f);host.Attack(default);
+            ms+=5000;host.Step(5);
+            host.Input(default);host.Ability(1,default,true);
+            host.Checkpoint();
+            var hash=host.User.run.digest;
+            var pos=host.Current.Simulation.Player.position;
+            Relaunch();
+            Assert.That(host.User.run.digest,Is.EqualTo(hash));
+            Assert.That(host.Current.Simulation.Player.position.Distance(pos),Is.LessThan(.00001f));
+            Assert.That(host.User.name,Is.EqualTo("Pilot"));
+            Assert.That(host.User.tutorial,Is.True);
+            host.Force(Scenario.Duplicate);
+            ms+=host.Rules.preparationSeconds*1000;
+            host.Step(1);Assert.That(host.Current.Phase,Is.EqualTo(Phase.Combat));
+            host.Checkpoint();
+            ms+=1000000;
+            var afterCrash=Login();
+            host.Step(1);
+            var a=Read(host.Settlement(id));
+            var b=Read(afterCrash.Settlement(id));
+            Assert.That(a.state,Is.EqualTo("Settled"));
+            Assert.That(b.payout,Is.EqualTo(a.payout));
+            CollectionAssert.AreEqual(a.standings,b.standings);
+            CollectionAssert.AreEqual(host.User.activity.Select(e=>e.eventId),afterCrash.User.activity.Select(e=>e.eventId));
+            afterCrash.Dispose();Relaunch();
+            Assert.That(host.User.history.Count,Is.EqualTo(1));
+            Assert.That(host.User.balance,Is.EqualTo(20000000L+a.Net));
+            Assert.That(host.User.wins,Is.EqualTo(a.place==1?1:0));
+            Assert.That(a.price,Is.EqualTo(2000000));
+            Assert.That(a.stake,Is.EqualTo(2000000));
+            Assert.That(host.User.activity.GroupBy(e=>e.eventId).Max(g=>g.Count()),Is.EqualTo(1));
+            Assert.That(Read(host.Queue(0,true)).matchId,Is.Not.EqualTo(id));
+        }
+        [Test] public void InterruptedFundingNeverCharges()
+        {
+            var id=Room();
+            var intent=Read(host.PaymentIntent(id));
+            Relaunch();
+            Assert.That(Read(host.PaymentIntent(id)).reference,Is.EqualTo(intent.reference));
+            ms+=host.Rules.fundingSeconds*1000;
+            Relaunch();
+            Assert.That(host.User.openMatchId,Is.Null);
+            Assert.That(host.User.balance,Is.EqualTo(20000000));
+            Assert.That(Read(host.Result(id)).refund,Is.Zero);
+        }
+        [Test] public void RefundOnce()
+        {
+            var id=Room();Pay(id);
+            host.Force(Scenario.Cancelled);Relaunch();
+            Assert.That(host.User.balance,Is.EqualTo(20000000));
+            Assert.That(Read(host.Settlement(id)).refund,Is.EqualTo(4000000));
+            Assert.That(host.User.activity.Count(e=>e.type=="refund"),Is.EqualTo(1));
+        }
+        [Test] public void AbandonmentReturnsIntactStakeWithoutTicket()
+        {
+            var id=Room();Pay(id);Do(host.Leave(id));Relaunch();
+            Assert.That(host.Current.Abandoned,Is.True);
+            Refused(host.Resume(id,0),"RESUME_EXPIRED");
+            ms+=1000000;host.Step(1);
+            var r=Read(host.Settlement(id));
+            Assert.That(r.place,Is.Zero);Assert.That(r.payout,Is.EqualTo(r.stake));
+            Assert.That(host.User.balance,Is.EqualTo(18000000));
+        }
+    }
+}
