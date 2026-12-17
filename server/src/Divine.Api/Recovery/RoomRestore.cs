@@ -30,6 +30,7 @@ namespace Divine.Api.Recovery
                         string outcome;
                         try
                         {
+                            if (heartbeat<0)throw new InvalidOperationException("MISSING_SNAPSHOT");
                             if (current - heartbeat > 600) throw new InvalidOperationException("DOWNTIME_LIMIT");
                             if (match.Live) Replay(entry, saved);
                             if (match.State != saved.State) throw new InvalidOperationException("REPLAY_PHASE_MISMATCH");

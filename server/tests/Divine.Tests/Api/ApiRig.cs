@@ -2,6 +2,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Divine.Fakes;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 
@@ -20,7 +21,7 @@ namespace Divine.Tests.Api
             {
                 builder.UseSetting("Clock", "manual");
                 builder.UseSetting("ZeroBotStakes", "true");
-                builder.UseSetting("Ledger", "local");
+                builder.UseSetting("Ledger", wallet=="solana"?"magicblock":"local");
                 builder.UseSetting("PayoutKeyFile", "");
                 builder.UseSetting("OperatorFixtures", "true"); // existing tests move a lobby without four sockets
                 builder.UseSetting("Database", "Data Source=:memory:");
@@ -28,7 +29,14 @@ namespace Divine.Tests.Api
                 // Tests never inherit the developer's .env: the wallet is simulated unless a test asks otherwise.
                 builder.UseSetting("Wallet", wallet ?? "simulated");
                 builder.UseSetting("SeedDemo", "false"); // the developer's .env must not fill the test database
-                if (wallet == "solana") builder.UseSetting("Treasury", "11111111111111111111111111111111");
+                if (wallet=="solana"){
+                    builder.UseSetting("Treasury",Divine.Api.Chain.DevnetBridge.Authority);
+                    builder.ConfigureServices(s=>{
+                        s.AddSingleton<Divine.Api.Chain.IRollup>(new Divine.Tests.Chain.MemoryRollup());
+                        foreach(var worker in s.Where(x=>x.ImplementationType==typeof(Divine.Api.Composition.PayoutWorker)).ToArray())
+                            s.Remove(worker);
+                    });
+                }
                 if (services != null) builder.ConfigureServices(services);
             });
             Operator = _factory.CreateClient();

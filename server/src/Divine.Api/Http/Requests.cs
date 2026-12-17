@@ -8,7 +8,7 @@ namespace Divine.Api.Http
 
     public sealed record QueueRequest(long Stake, bool FillBots = false, string? Mode = null, string Difficulty = "normal");
 
-    public sealed record PaymentConfirmRequest(string? Signature);
+    public sealed record PaymentConfirmRequest(string? Signature,string? SignedTransaction=null);
 
     public sealed record GrantRequest(string Wallet, long Amount, string? Note);
 

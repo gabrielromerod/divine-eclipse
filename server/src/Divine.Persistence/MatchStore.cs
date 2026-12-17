@@ -9,11 +9,7 @@ namespace Divine.Persistence
         public int NextAfter => Convert.ToInt32(db.Scalar(@"SELECT COALESCE(MAX(CAST(SUBSTR(id,2) AS INTEGER)),0)
             FROM (SELECT id FROM room_snapshots UNION SELECT id FROM matches UNION SELECT match_id AS id FROM ledger_events)"));
 
-        public IEnumerable<(RoomSnapshot Snapshot, long Saved)> All()
-        {
-            foreach (var row in db.Query("SELECT snapshot,saved_at FROM room_snapshots ORDER BY rowid"))
-                yield return (JsonSerializer.Deserialize<RoomSnapshot>((string)row[0]!)!, (long)row[1]!);
-        }
+        public IEnumerable<(RoomSnapshot Snapshot, long Saved)> All()=>SnapshotGuard.Read(db);
 
         public void Bind(MatchEntry e)
         {
@@ -44,12 +40,14 @@ namespace Divine.Persistence
 
         public void Save(RoomSnapshot state, long actual, string? recovery = null)
         {
-            db.Execute(@"INSERT INTO room_snapshots(id,state,mode,snapshot,saved_at,recovery) VALUES($i,$s,$m,$j,$t,$r)
+            string json=JsonSerializer.Serialize(state);
+            int changed=db.Execute(@"INSERT INTO room_snapshots(id,state,mode,snapshot,saved_at,recovery) VALUES($i,$s,$m,$j,$t,$r)
                 ON CONFLICT(id) DO UPDATE SET state=excluded.state, snapshot=excluded.snapshot, saved_at=excluded.saved_at,
                 recovery=COALESCE(excluded.recovery,room_snapshots.recovery) WHERE room_snapshots.mode=excluded.mode
                 AND (room_snapshots.snapshot!=excluded.snapshot OR room_snapshots.saved_at!=excluded.saved_at OR $r IS NOT NULL)",
-                ("$i", state.Id), ("$m", state.Mode), ("$s", state.State.ToString()), ("$j", JsonSerializer.Serialize(state)),
+                ("$i", state.Id), ("$m", state.Mode), ("$s", state.State.ToString()), ("$j", json),
                 ("$t", actual), ("$r", recovery));
+            if(changed>0)SnapshotGuard.Backup(db,state,json,actual);
         }
 
         public void Append(string id, long step, long time, string wallet, string kind, string payload) =>

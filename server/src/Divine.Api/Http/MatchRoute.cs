@@ -22,7 +22,11 @@ namespace Divine.Api.Http
             Func<MatchEntry, IResult> action)
         {
             http.RequireOperator(config);
-            return director.Run(() => action(director.Get(id)));
+            return director.Run(() => {
+                var room=director.Get(id);
+                if(room.Mode=="solana")throw new InvalidOperationException("FORBIDDEN");
+                return action(room);
+            });
         }
     }
 }

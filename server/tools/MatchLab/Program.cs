@@ -36,6 +36,7 @@ app.MapArmor();
 app.MapShop();
 app.MapStats();
 app.MapPayments();
+app.MapProofs();
 app.MapPlay();
 app.MapRealtime();
 await app.RunAsync();

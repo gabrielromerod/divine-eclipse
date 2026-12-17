@@ -76,6 +76,9 @@ namespace Divine.Persistence
             _db.Execute("INSERT INTO ledger_events (match_id, event_id, seq, type, entries) VALUES ($m, $e, $s, $t, $j)",
                 ("$m", _matchId), ("$e", ledgerEvent.EventId), ("$s", seq), ("$t", ledgerEvent.Type),
                 ("$j", JsonSerializer.Serialize(ledgerEvent.Entries)));
+            var proof=EventProof.From(ledgerEvent);
+            _db.Execute("INSERT INTO ledger_witness VALUES($m,$n,$i,$d)",("$m",_matchId),("$n",seq),
+                ("$i",proof.Id),("$d",proof.Digest));
             foreach (var pair in balances)
                 _db.Execute(
                     "INSERT INTO ledger_balances (match_id, account, balance) VALUES ($m, $a, $b) " +

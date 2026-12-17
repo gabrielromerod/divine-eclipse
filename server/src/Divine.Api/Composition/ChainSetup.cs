@@ -20,17 +20,13 @@ namespace Divine.Api.Composition
                 throw new InvalidOperationException("DEVNET_ONLY");
             var rpc = new HttpSolanaRpc(endpoint);
 
-            PayoutKey? key = null;
-            string keyFile = config["PayoutKeyFile"] ?? "";
-            if (keyFile.Length > 0) key = PayoutKey.Load(keyFile);
-
-            // Players can sign in and fund their wallets before a treasury exists; paying is refused until it is set.
-            string treasury = key?.Address ?? config["Treasury"] ?? "";
-            if (treasury.Length > 0 && !SolanaSignatureVerifier.IsAddress(treasury))
-                throw new InvalidOperationException("Treasury must be a Solana address (the wallet that receives tickets).");
-            if (key != null && (config["Treasury"] ?? "").Length > 0 && config["Treasury"] != key.Address)
-                throw new InvalidOperationException("Treasury does not match PayoutKeyFile. Remove Treasury: the key's address is used.");
-            return new ChainGate(new SolanaChainPayments(rpc, treasury, mint, cluster), key == null ? null : new SolanaPayouts(rpc, key, mint));
+            if(config["Ledger"]!="magicblock")throw new InvalidOperationException("VERIFIED_LEDGER_REQUIRED");
+            string treasury=string.IsNullOrWhiteSpace(config["Treasury"])?Chain.DevnetBridge.Authority:config["Treasury"]!;
+            if(treasury!=Chain.DevnetBridge.Authority)throw new InvalidOperationException("TREASURY_MISMATCH");
+            if(!string.IsNullOrEmpty(config["PayoutKeyFile"]) && PayoutKey.Load(config["PayoutKeyFile"]!).Address!=treasury)
+                throw new InvalidOperationException("TREASURY_MISMATCH");
+            // Only the serialized journal worker may submit. Never activate the legacy individual payer here.
+            return new ChainGate(new SolanaChainPayments(rpc,treasury,mint,cluster),receipts:true);
         }
     }
 }
