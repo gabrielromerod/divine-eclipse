@@ -176,3 +176,32 @@
 .load-edge .track {margin-top: 9px;}
 .load-edge .micro {margin-top: 6px;}
 .compact-screen .loading-info { padding: 16px; }
+.hud-armor { position: absolute; top: 112px; left: 18px; width: 310px; }
+.hud-plate, .hud-cell, .hud-relic, .hud-observer { background-color: rgba(9,12,31,.93); border-radius: 7px; border-width: 1px; border-color: var(--line); padding: 5px 12px; }
+.hud-plate { margin-right: 4px; padding: 3px; }
+.hud-clock { position: absolute; top: 16px; left: 50%; translate: -50% 0; max-width: 440px; }
+.hud-earnings, .button.hud-pay { color: var(--good); min-height: 40px; margin-top: 4px; }
+.hud-tools { position: absolute; top: 14px; right: 15px; width: 165px; }
+.hud-tools .button { margin: 3px; padding: 5px; background-color: rgba(10,14,37,.91); }
+.hud-tools .button.picked { color: var(--good); border-color: var(--good); }
+.hud-tools .world-map { width: 158px; height: 158px; border-radius: 80px; }
+.hud-relic { position: absolute; align-self: center; bottom: 160px; }
+.progress-disk { width: 38px; height: 38px; margin-right: 6px; }
+.hud-observer { position: absolute; align-self: center; bottom: 50px; }
+.atlas { width: 430px; height: 430px; }
+.key-dot { width: 13px; height: 13px; margin: 9px; border-radius: 7px; }
+.compact-screen .atlas { width: 365px; height: 365px; }
+.hud-armor.trimmed { width: 264px; top: 99px; }
+.compact-screen .hud-clock { max-width: 342px; }
+.compact-screen .hud-tools { width: 149px; }
+.compact-screen .hud-tools .world-map { width: 142px; height: 142px; }
+.mission { background-color: rgba(46,48,78,.66); border-radius: 8px; margin-bottom: 7px; padding: 7px 10px; min-height: 112px; flex-shrink: 0; }
+.mission-art { width: 140px; height: 100%; min-height: 91px; border-radius: 5px; margin-right: 7px; }
+.mission-side { width: 178px; }
+.compact-screen .mission-art { width: 100px; }
+.compact-screen .mission-side { width: 143px; }
+.compact-screen .mission-side .button { padding-left: 5px; padding-right: 5px; }
+.hud-plate .unity-label { margin: 0; padding: 0; }
+.hud-plate { height: 52px; }
+.toast.field-toast { top: 25%; max-width: 42%; }
+.field-toast .toast-label { -unity-text-align: middle-center; padding: 8px 12px; }

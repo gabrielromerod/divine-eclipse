@@ -360,7 +360,7 @@ namespace DivineEclipse.Arena.UI
                 Toggle(times[i],locked || left>0);
                 if(!locked && left<=0){casts[i].RemoveFromClassList("dim");continue;}
                 times[i].EnableInClassList("locked",locked);
-                times[i].text=locked?$"{milestones[i==2?1:3]} XP":left>0?$"{left:0.0}":"";
+                times[i].text=locked?Words.T("hud.unlock",i==2?2:4):left>0?$"{left:0.0}":"";
                 casts[i].EnableInClassList("dim",locked || left>0);
             }
             Region(u,clock);

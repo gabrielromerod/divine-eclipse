@@ -61,23 +61,17 @@ namespace DivineEclipse.Match
         {
             var me = game.Player;
             for (int i = 0; i < 4 && i < you.cooldowns.Length; i++) me.ready[i] = game.Clock.Now + you.cooldowns[i];
-            Level(me, LevelFor(you.xp));
+            if (you.xp > me.Xp.Experience)
+                me.Xp.Grant("sync" + (++grants), you.xp - me.Xp.Experience);
         }
 
         void Level(Fighter unit, int level)
         {
             var steps = game.Awards.thresholds;
-            while (unit.Xp.Level < level && unit.Xp.Level <= steps.Length)
+            while (unit.Xp.Level < level && unit.Xp.Level < steps.Length)
                 unit.Xp.Grant("sync" + (++grants), steps[unit.Xp.Level] - unit.Xp.Experience);
         }
 
-        int LevelFor(int xp)
-        {
-            var steps = game.Awards.thresholds;
-            int level = 1;
-            while (level < steps.Length && xp >= steps[level]) level++;
-            return level;
-        }
 
         public void Replay(EventRow row)
         {

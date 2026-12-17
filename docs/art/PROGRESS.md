@@ -52,6 +52,10 @@ External operations for this pass include Git ref checks and local commits, Unit
 - First staged handoff took 236.0 ms for 20 actors. Found a destroyed camera reference on Editor shutdown. Guarded teardown and disabled world rendering behind the opaque loading art.
 - The 4:3 loading capture now shows the real assembly counter beside the sigils and Zeus. Repeating the Mobile-preset benchmark after suppressing the hidden camera and retaining the three width captures.
 - 2026-12-17 · Paid-room handoff passes at all three widths. On Mobile_RPAsset in the M5 Pro editor, warm handoff averaged 5.19 ms per frame, p95 29.79 ms, max 37.22 ms over 21 uncapped frames. Preload max 100.70 ms. Cold and warm runs are distinct. No physical-device FPS measured. See art/evidence/ui/performance/.
+- Match work in progress. Added phase, minimap, provisional ledger, durability and capture views in `Experience/UI/FieldPage.cs`, with command validation in `Flow/Battle.cs`. Snapshot XP now uses the server total.
+- Play Mode exercised steering, four input-blocking overlays and the preparation-to-combat transition. Tablet review found the armor row covering the location tag and credit toasts hiding the clock. Tightened the plate labels, repositioned the toast, coalesced damage audio and added a real contract acceptance check in `BattleProof.cs`.
+- Tablet, desktop and phone all passed field movement, background clock and split input checks. Verified the Altar of Faith offer at combat and submitted acceptance through the UI. Final layout pass follows panel resize for the location tag.
+- Match HUD passed with all three widths in Unity. The test steered Zeus 4.96 m, let four overlays block input without stopping time, reached combat and accepted an issued contract. See `art/evidence/ui/proof/battle-desktop.txt` and the three sets of `Match-*.jpg`. Guided edge cases and endings follow.
 
 ## Presentation polish · 2026-12-16
 

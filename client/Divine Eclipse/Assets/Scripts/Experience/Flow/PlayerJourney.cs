@@ -155,6 +155,7 @@ namespace DivineEclipse.Experience
             if(disposed)return;
             host.Step(seconds);
             FundingTick(seconds);
+            Monitor();
         }
     }
 }

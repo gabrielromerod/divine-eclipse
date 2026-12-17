@@ -3,8 +3,8 @@
         <ui:VisualElement name="sky" class="fill" picking-mode="Ignore" />
         <ui:VisualElement name="safe" class="fill" picking-mode="Ignore">
             <ui:VisualElement name="page" class="fill" picking-mode="Ignore" />
-            <ui:VisualElement name="toast" class="toast" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="curtain" class="fill" picking-mode="Ignore" />
+        <ui:VisualElement name="toast" class="toast" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

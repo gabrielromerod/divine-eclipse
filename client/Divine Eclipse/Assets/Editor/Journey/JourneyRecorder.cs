@@ -175,14 +175,17 @@ namespace DivineEclipse.Tools
         }
         IEnumerator Drive()
         {
-            var go=Run();
+            var stack=new Stack<IEnumerator>();stack.Push(Run());
             while(errors.Count==0)
             {
                 object wait;
                 try
                 {
-                    if(!go.MoveNext())break;
+                    if(stack.Count==0)break;
+                    var go=stack.Peek();
+                    if(!go.MoveNext()){stack.Pop();continue;}
                     wait=go.Current;
+                    if(wait is IEnumerator child){stack.Push(child);continue;}
                 }
                 catch(Exception e){errors.Add(e.ToString());break;}
                 yield return wait;
@@ -209,6 +212,7 @@ namespace DivineEclipse.Tools
             App.SignIn("northstar").GetAwaiter().GetResult();
             if(!kind.StartsWith("training")&&kind!="tutorial")App.Account.tutorial=true;
             App.Profile("Northstar","PE","Zeus").GetAwaiter().GetResult();
+            if(kind.StartsWith("battle")){yield return BattlePass();yield break;}
             if(kind.StartsWith("loading"))
             {
                 var stream=Loading();while(stream.MoveNext())yield return stream.Current;

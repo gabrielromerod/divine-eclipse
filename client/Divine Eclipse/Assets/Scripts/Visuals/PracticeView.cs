@@ -24,6 +24,7 @@ namespace DivineEclipse.Visuals
         public bool Paused { get; private set; }
         // Set during a server match: the session is a mirror and every action goes to the server.
         public IMatchLink Link { get; set; }
+        public int CameraUnit;
         public Func<bool> Blocked;
         public Func<Vector2,bool> OverOverlay;
         public bool AssistKeyboard;
@@ -385,10 +386,10 @@ namespace DivineEclipse.Visuals
         void Present(float dt,bool snap,bool attacking=false)
         {
             WeatherDisplay();
-            foreach(var actor in actors)actor.Sync(Session,dt,snap);
+            foreach(var actor in actors)actor.Sync(Session,dt,snap,CameraUnit);
             if(props!=null)props.Sync(Session,Time.time);
             pendingPose=true;
-            var at=actors[0].Body.position+Vector3.up*.83f;
+            var at=actors[CameraUnit].Body.position+Vector3.up*.83f;
             float size=Session.Player.ground.high?11.7f:9.2f;
             zoom=Mathf.Lerp(zoom,size,snap?1:1-Mathf.Exp(-5*dt));
             lens.orthographicSize=zoom;

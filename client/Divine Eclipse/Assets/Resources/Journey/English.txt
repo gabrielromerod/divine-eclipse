@@ -587,3 +587,115 @@ tip.3	Camps and bosses grant XP or temporary powers. They never pay test USDC.
 tip.4	Losing a fight preserves secured earnings. Leaving while alive forfeits them, with no ticket refund.
 tip.5	Hold the center alone for {0} seconds to claim a funded Final Eclipse relic.
 load.actors	Champions and creatures   ·   {0} / {1}
+mode.guided	Guided demo   ·   Test USDC only
+phase.Funding	Funding
+phase.Delegating	Delegating
+phase.Preparation	Preparation
+phase.Combat	Combat
+phase.SuddenDeath	Sudden death
+phase.Ending	Deciding places
+phase.Settling	Settling
+phase.Settled	Settled
+phase.Cancelled	Cancelled
+phase.Open	Open
+hud.wait	Waiting for arena data
+hud.exposed	Empty
+hud.durability	{0} DP
+hud.contracts	Contracts   {0}
+hud.clock	{0}    ·    {1}
+hud.clockZone	{0}    ·    {1}    ·    {2} m
+hud.earnings	{0}   ·   Provisional
+hud.carry	Carrying {0}   ·   {1}   ·   Find green
+hud.relic	Center   {0}/{1} s   ·   {2}
+hud.options	Match menu
+hud.unpaused	The match keeps running while this panel is open.
+hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Aim with Q, E and R or drag a skill. On a controller use the left stick, X, the bumpers and Y.
+hud.abandon	Abandon match
+hud.abandonQuestion	Leave your champion behind?
+hud.risk	You forfeit {0} in match earnings and drop carried loot. Other eligible players share the forfeiture. Up to {1} of intact armor can return. Your ticket stays spent.
+hud.purse	Match ledger
+hud.unsettled	Provisional earnings
+hud.gear	Current armor value
+hud.settle	These entries are provisional until the match settles. DP measures durability. Only intact armor up to your initial stake can return if you abandon.
+hud.map	Arena map
+hud.next	Next champion
+hud.spectate	Watching   ·   {0}
+legend.0	You
+legend.1	Loot and armor caches
+legend.2	Secure loot or buy armor
+legend.3	Village forge
+legend.4	Altar of Faith
+legend.5	Lost Relic
+legend.6	Rival or center relic
+legend.7	Camps and bosses
+legend.8	Ally
+name.AltarOfFaith	Altar of Faith
+name.LostRelic	Lost Relic
+name.DivineAlliance	Divine Alliance
+name.Explorer	Explorer
+name.Guardian	Guardian
+name.ChampionHunt	Champion Hunt
+goal.AltarOfFaith	Stand on purple for {0} on arrival and every {1} s. Up to {2} payments across this contract.
+goal.LostRelic	Reach the orange marker to recover the Lost Relic.
+goal.DivineAlliance	Agree on a split before completing a cooperative objective.
+goal.Explorer	Discover the assigned locations.
+goal.Guardian	Protect the marked objective.
+goal.ChampionHunt	Eliminate the assigned rival in combat.
+goal.unknown	Check the objective with the host.
+book.title	Divine Contracts
+book.public	Public
+book.private	Personal
+book.accept	Accept
+book.joined	Accepted
+book.done	Completed
+book.expired	Expired
+book.ticks	{0}   ·   {1}/{2} ticks   ·   {3} paid
+book.count	{0}   ·   {1} accepted
+book.none	No active contracts. Watch for the next offer.
+book.noPrivate	No personal offers. The prototype issues public contracts automatically.
+book.divide	Share reward
+split.clock	Offer expires in {0}
+split.pool	Contract ends in {0}
+split.expired	Offer expired. Propose another split.
+split.locked	Split locked
+split.rule	Move 10% at a time between your share and a partner’s.
+split.invite	At least one more player must accept this contract. Practice bots do not negotiate. Try a guided alliance to see both sides.
+split.agree	Agree
+split.decline	Decline
+split.wait	Considering
+split.yes	Agreed
+split.none	Outside split
+split.part	{0}%   ·   {1}
+split.less	−10%
+split.more	+10%
+split.send	Propose split
+split.finish	Everyone in the split must agree. The current prototype requires an operator to complete the objective.
+error.SPLIT_INVALID	Include yourself and a partner. Use positive shares in steps of 10% that add up to 100%.
+error.NOT_ACCEPTED	A partner must accept the contract first.
+forge.shop	Forge
+forge.near	Forge here
+forge.instant	Choose a plate to buy instantly with provisional earnings. Keep your remaining balance in mind.
+forge.channel	Demo rule. Hold still for {0} s to forge a plate. You can interrupt before it finishes.
+forge.stop	Interrupt forging
+forge.timing	Forging   ·   {0} s
+forge.still	Stay at the forge
+forge.interrupt	Forge interrupted. No test USDC was spent.
+forge.cap	{0}  /  {1}
+forge.ready	You’re in reach of a forge.
+forge.full	Armor cap
+forge.short	Need earnings
+forge.empty	No plates available.
+forge.buy	Buy   ·   {0}
+plate.plate-s	Light plate
+plate.plate-m	Reinforced plate
+plate.plate-l	Heavy plate
+plate.plate-xl	Divine plate
+plate.fallback	Armor plate
+ending.tie	If several champions survive, the prototype ranks survivors by damage dealt. A tie keeps their existing order.
+hud.pickup	Loot carried. Reach a green sanctuary to secure it.
+hud.wave	New loot appeared. Look for gold dots.
+hud.dropped	Carried loot dropped on the map.
+hud.posted	{0}   ·   {1}
+hud.rivalRelic	A rival captured the center relic.
+hud.unlock	Lv {0}
+hud.restored	Reconnected. The match continued while you were away.

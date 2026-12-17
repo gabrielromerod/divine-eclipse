@@ -1,0 +1,28 @@
+Starting
+initialized 1560x720 at 10
+fx 0 Rise 0.520
+fx 10 Chime 0.358
+still 13 Match-ready
+steered 4.96 m, phase Preparation, contracts 0
+fx 26 Touch 0.390
+still 32 Match-atlas
+fx 34 Touch 0.390
+still 40 Match-earnings
+fx 42 Touch 0.390
+still 48 Match-forge.shop
+fx 50 Touch 0.390
+still 56 Match-hud.options
+fx 56 Touch 0.390
+still 60 Match-leave
+fx 62 Touch 0.390
+still 67 Match-public
+fx 67 Touch 0.390
+still 71 Match-personalEmpty
+fx 72 Impact 0.260
+still 75 Match-combat
+fx 75 Touch 0.390
+still 79 Match-secondOffer
+fx 79 Touch 0.390
+still 84 Match-activeContract
+Field controls passed. Four blocking panels allowed simulation time but no player input.
+PASS

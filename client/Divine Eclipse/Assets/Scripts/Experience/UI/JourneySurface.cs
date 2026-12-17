@@ -28,6 +28,7 @@ namespace DivineEclipse.Experience
         float tapped;
         string focused;
         Action back,close;
+        Action<float> modalTick;
         public string Wallet,Nickname,Country="PE",Avatar="Zeus";
         public bool Wide=>Root.resolvedStyle.width>1270;
         public float Age=>age;
@@ -68,11 +69,13 @@ namespace DivineEclipse.Experience
         {
             age+=dt;
             for(int i=0;i<ticks.Count;i++)ticks[i](age);
+            modalTick?.Invoke(age);
             if(toast.childCount>0&&Time.unscaledTime>=toastUntil)toast.Clear();
         }
         public void Draw()
         {
             var key=Flow.Here;
+            toast.EnableInClassList("field-toast",key==Page.Match);
             bool entering=shown!=Flow.Visit;
             if(entering){shown=Flow.Visit;age=0;focused=null;toast.Clear();}
             ticks.Clear();back=null;page.Clear();sky.Clear();CloseModal(false);
@@ -109,18 +112,19 @@ namespace DivineEclipse.Experience
         public void Alert(string key)=>Toast(Has(key)?T(key):Describe(key));
         public void Toast(string value)
         {
-            toast.Clear();LabelAt(toast,value,"toast-label small strong copy");
+            toast.BringToFront();toast.Clear();LabelAt(toast,value,"toast-label small strong copy");
             toastUntil=Time.unscaledTime+4;
         }
         public void CloseModal(bool restore=true)
         {
-            close=null;curtain.Clear();curtain.pickingMode=PickingMode.Ignore;
+            modalTick=null;close=null;curtain.Clear();curtain.pickingMode=PickingMode.Ignore;
             page.SetEnabled(true);
+            toast.EnableInClassList("field-toast",Flow.Here==Page.Match);
             if(restore){Focus(page,focused);Returned?.Invoke();}
         }
         public VisualElement ModalBox(string title,Action dismiss=null,bool lockOpen=false)
         {
-            curtain.Clear();curtain.pickingMode=PickingMode.Position;
+            modalTick=null;curtain.Clear();toast.RemoveFromClassList("field-toast");toast.Clear();curtain.pickingMode=PickingMode.Position;
             page.SetEnabled(false);close=lockOpen?null:dismiss??(()=>CloseModal());
             var mask=Box(curtain,"fill veil middle");
             var box=Box(mask,"card popup");
@@ -267,7 +271,7 @@ namespace DivineEclipse.Experience
             Register(Page.Title,Title);Register(Page.Boot,Boot);Register(Page.Notice,Notice);
             Register(Page.SignIn,SignIn);Register(Page.Setup,Setup);Register(Page.Home,Home);
             Register(Page.Wallet,WalletPage);Register(Page.Stake,StakePage);
-            Register(Page.Loading,LoadingPage);Register(Page.Match,()=>{});
+            Register(Page.Loading,LoadingPage);Register(Page.Match,FieldPage);
             Register(Page.Queue,QueuePage);Register(Page.Draft,DraftPage);Register(Page.Payment,PaymentPage);
             Register(Page.Settings,Settings);Register(Page.Credits,Credits);
         }
