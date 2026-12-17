@@ -11,11 +11,16 @@ namespace Divine.Api.Endpoints
             app.MapGet("/matches/{id}", (string id, HttpContext http, AuthService auth, MatchDirector director) =>
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, _) => Results.Ok(MatchViews.Describe(entry))));
 
-            app.MapPost("/matches/{id}/leave", (string id, HttpContext http, AuthService auth, MatchDirector director) =>
+            app.MapPost("/matches/{id}/leave", (string id, HttpContext http, AuthService auth, MatchDirector director, Divine.Combat.CombatHub hub) =>
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, wallet) =>
                 {
                     if (entry.Match.State == MatchState.Funding) entry.Match.Cancel();
-                    else entry.Match.Abandon(wallet);
+                    else
+                    {
+                        entry.Match.Abandon(wallet);
+                        hub.Of(id)?.Remove(wallet);
+                        entry.Record(wallet, "Leave", "{}");
+                    }
                     return Results.Ok(new { state = entry.Match.State.ToString() });
                 }));
 

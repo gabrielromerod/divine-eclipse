@@ -82,7 +82,7 @@ namespace Divine.Api.Realtime
         {
             foreach (Contract c in entry.Match.Objectives.ContractsFor(_wallet))
             {
-                string now = $"{c.State}|{c.Accepted.Count}|{c.Proposal.Count}|{c.Agreed.Count}|{c.LockedSplit.Count}|{c.TicksPaid}";
+                string now = $"{c.State}|{c.Accepted.Count}|{c.Carrier}|{c.ProposalEndsAt}|{c.Proposal.Count}|{c.Agreed.Count}|{c.LockedSplit.Count}|{c.TicksPaid}";
                 if (!_contracts.TryGetValue(c.Id, out string? before)) messages.Add(new { type = "ContractOffered", contract = ObjectiveViews.Contract(c) });
                 else if (before != now) messages.Add(new { type = ContractEvent(c), contract = ObjectiveViews.Contract(c) });
                 _contracts[c.Id] = now;

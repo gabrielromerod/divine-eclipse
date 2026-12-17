@@ -19,6 +19,7 @@ namespace Divine.Tests.Api
             _factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
             {
                 builder.UseSetting("Clock", "manual");
+                builder.UseSetting("OperatorFixtures", "true"); // existing tests move a lobby without four sockets
                 builder.UseSetting("Database", "Data Source=:memory:");
                 builder.UseSetting("OperatorKey", OperatorKey);
                 // Tests never inherit the developer's .env: the wallet is simulated unless a test asks otherwise.

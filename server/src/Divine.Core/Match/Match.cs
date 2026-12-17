@@ -83,6 +83,7 @@ namespace Divine.Core
             Economy.StartMatch(Roster);
             State = MatchState.Preparation;
             _phases.StartMatch(_clock.NowSeconds);
+            Timeline?.Started();
         }
 
         /// <summary>Advance the phase and the objectives from the clock. Safe to repeat.</summary>
