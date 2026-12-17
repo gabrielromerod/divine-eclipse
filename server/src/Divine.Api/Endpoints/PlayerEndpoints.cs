@@ -39,9 +39,10 @@ namespace Divine.Api.Endpoints
             });
 
             // Test USDC for the signed-in player while the real wallet is not connected (rule G23).
-            app.MapPost("/me/faucet", (HttpContext http, AuthService auth, ICustodyPort custody, IFaucet faucet) =>
+            app.MapPost("/me/faucet", (HttpContext http, AuthService auth, ICustodyPort custody, IFaucet faucet, Divine.Api.Composition.ChainGate gate) =>
             {
                 string wallet = http.Wallet(auth);
+                if (gate.Pays(wallet)) throw new InvalidOperationException("USE_DEVNET_FAUCET");
                 if (custody.WalletBalance(wallet) >= FaucetAmount) throw new InvalidOperationException("FAUCET_NOT_NEEDED");
                 return Results.Ok(new { balance = faucet.Grant(wallet, FaucetAmount, "player faucet") });
             });

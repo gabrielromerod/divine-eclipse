@@ -19,6 +19,17 @@ namespace Divine.Api.Endpoints
                 return Results.Ok(new { wallet = request.Wallet, balance });
             });
 
+            // What the server owes and has sent on the chain: winnings and refunds.
+            app.MapGet("/operator/transfers", (HttpContext http, IConfiguration config, Divine.Persistence.ChainTransferLog log) =>
+            {
+                http.RequireOperator(config);
+                return Results.Ok(log.All().Select(t => new
+                {
+                    matchId = t.MatchId, wallet = t.Wallet, amount = t.Amount, status = t.Status,
+                    signature = t.Signature, attempts = t.Attempts, error = t.Error,
+                }));
+            });
+
             app.MapPost("/operator/clock/advance", (AdvanceClockRequest request, HttpContext http,
                 IConfiguration config, IClock clock, MatchDirector director) =>
             {

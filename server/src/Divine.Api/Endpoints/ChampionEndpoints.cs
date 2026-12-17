@@ -30,8 +30,10 @@ namespace Divine.Api.Endpoints
             {
                 champion = c.Champion,
                 pantheon = c.Pantheon,
-                takenBy = entry.Picks.LockedBy(c.Champion),
+                // Locked by another player: that player's pantheon cannot be picked at all.
+                takenBy = entry.Picks.LockedBy(c.Pantheon) is string who && who != wallet ? who : null,
                 mine = entry.Draws[wallet].Champion == c.Champion,
+                pantheonMine = entry.Draws[wallet].Pantheon == c.Pantheon,
             }),
         };
     }

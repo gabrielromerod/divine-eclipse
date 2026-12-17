@@ -8,12 +8,12 @@ namespace Divine.Tests.Api
         private static async Task<System.Text.Json.JsonElement> Read(HttpResponseMessage r) => await ApiRig.Json(r);
 
         [Fact]
-        public async Task EveryPlayerStartsWithOneChampionAndSeesTheFourOnOffer()
+        public async Task EveryPlayerStartsWithOneChampionAndSeesAllSixteenOnOffer()
         {
             using ApiTable t = await ApiTable.SeatFour();
             var view = await Read(await t.Players["zeus"].GetAsync($"/matches/{t.MatchId}/champions"));
             Assert.True(view.GetProperty("open").GetBoolean());
-            Assert.Equal(4, view.GetProperty("champions").GetArrayLength());
+            Assert.Equal(16, view.GetProperty("champions").GetArrayLength());
             Assert.False(view.GetProperty("mine").GetProperty("locked").GetBoolean());
         }
 
@@ -40,7 +40,7 @@ namespace Divine.Tests.Api
             using ApiTable t = await ApiTable.SeatFour();
             await t.Play("zeus", "pick", new { champion = "Ra" });
 
-            var taken = await t.Play("pacha", "pick", new { champion = "Ra" });
+            var taken = await t.Play("pacha", "pick", new { champion = "Horus" }); // same pantheon as Ra, whose player locked
             Assert.Equal(HttpStatusCode.Conflict, taken.StatusCode);
             Assert.Equal("CHAMPION_TAKEN", (await Read(taken)).GetProperty("code").GetString());
 
@@ -49,6 +49,41 @@ namespace Divine.Tests.Api
 
             var unknown = await t.Play("ra", "pick", new { champion = "Nobody" });
             Assert.Equal(HttpStatusCode.NotFound, unknown.StatusCode);
+        }
+
+        [Fact]
+        public async Task AnyOfTheSixteenCanBePickedAndEveryPantheonKeepsOnePlayer()
+        {
+            using ApiTable t = await ApiTable.SeatFour();
+            foreach (string pick in new[] { "Athena", "Pachamama", "Susanoo", "Anubis" })
+            {
+                string who = ApiTable.Names[Array.IndexOf(new[] { "Athena", "Pachamama", "Susanoo", "Anubis" }, pick)];
+                var r = await t.Play(who, "pick", new { champion = pick });
+                Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+            }
+            var champions = new HashSet<string>();
+            var pantheons = new HashSet<string>();
+            foreach (string who in ApiTable.Names)
+            {
+                var v = await Read(await t.Players[who].GetAsync($"/matches/{t.MatchId}/champions"));
+                string champion = v.GetProperty("mine").GetProperty("champion").GetString()!;
+                champions.Add(champion);
+                foreach (var c in v.GetProperty("champions").EnumerateArray())
+                    if (c.GetProperty("champion").GetString() == champion) pantheons.Add(c.GetProperty("pantheon").GetString()!);
+            }
+            Assert.Equal(4, champions.Count);
+            Assert.Equal(4, pantheons.Count);
+            Assert.Equal(new[] { "Anubis", "Athena", "Pachamama", "Susanoo" }, champions.OrderBy(c => c).ToArray());
+        }
+
+        [Fact]
+        public async Task ALockedPantheonShowsAsTakenToEveryoneElse()
+        {
+            using ApiTable t = await ApiTable.SeatFour();
+            await t.Play("zeus", "pick", new { champion = "Poseidon" });
+            var other = await Read(await t.Players["ra"].GetAsync($"/matches/{t.MatchId}/champions"));
+            foreach (var c in other.GetProperty("champions").EnumerateArray().Where(c => c.GetProperty("pantheon").GetString() == "Greek"))
+                Assert.False(string.IsNullOrEmpty(c.GetProperty("takenBy").GetString()));
         }
 
         [Fact]

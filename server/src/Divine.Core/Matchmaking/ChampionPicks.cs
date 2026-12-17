@@ -5,9 +5,10 @@ using System.Linq;
 namespace Divine.Core
 {
     /// <summary>
-    /// Champion selection for one match. Everyone starts with a random champion; a player who picks
-    /// one locks it. Taking a champion someone has not locked swaps the two, so the four champions
-    /// stay one per player at every moment. A locked champion cannot be taken.
+    /// Champion selection for one match. Everyone starts with a random pantheon's champion and may pick
+    /// any of the 16 champions; picking locks the choice. There is always one player per pantheon: picking
+    /// a champion of another player's pantheon swaps pantheons with that player, who is handed a champion
+    /// of the pantheon the picker leaves. A pantheon whose player has locked cannot be taken.
     /// </summary>
     public sealed class ChampionPicks
     {
@@ -27,10 +28,10 @@ namespace Divine.Core
         public string? HolderOf(string champion) =>
             _draws.FirstOrDefault(d => Same(d.Value.Champion, champion)).Key;
 
-        /// <summary>The holder of a champion only when they locked it.</summary>
-        public string? LockedBy(string champion)
+        /// <summary>The player who locked this pantheon, or null while its player can still be swapped.</summary>
+        public string? LockedBy(string pantheon)
         {
-            string? holder = HolderOf(champion);
+            string? holder = _draws.FirstOrDefault(d => Same(d.Value.Pantheon, pantheon)).Key;
             return holder != null && _locked.Contains(holder) ? holder : null;
         }
 
@@ -41,13 +42,15 @@ namespace Divine.Core
                           ?? throw new InvalidOperationException("CHAMPION_NOT_FOUND");
             if (_locked.Contains(player)) throw new InvalidOperationException("ALREADY_PICKED");
 
-            string holder = HolderOf(wanted.Champion)!;
-            if (holder != player)
+            Draw leaving = _draws[player];
+            string? other = _draws.Where(d => d.Key != player && Same(d.Value.Pantheon, wanted.Pantheon))
+                                  .Select(d => d.Key).FirstOrDefault();
+            if (other != null)
             {
-                if (_locked.Contains(holder)) throw new InvalidOperationException("CHAMPION_TAKEN");
-                _draws[holder] = _draws[player];
-                _draws[player] = wanted;
+                if (_locked.Contains(other)) throw new InvalidOperationException("CHAMPION_TAKEN");
+                _draws[other] = leaving;
             }
+            _draws[player] = wanted;
             _locked.Add(player);
             return wanted;
         }

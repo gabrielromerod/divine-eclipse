@@ -83,6 +83,7 @@ namespace Divine.Tests.Api
 
             var config = await ApiRig.Json(await rig.Anonymous().GetAsync("/config"));
             Assert.Equal(2_000_000, config.GetProperty("ticket").GetInt64());
+            Assert.Equal("simulated", config.GetProperty("walletMode").GetString());
 
             var outOfRange = await rig.Anonymous().GetAsync("/stake-quote?amount=16000000");
             Assert.Equal(HttpStatusCode.BadRequest, outOfRange.StatusCode);
