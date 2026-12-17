@@ -138,6 +138,7 @@ namespace DivineEclipse.Tools
         {
             Read();
             File.WriteAllBytes(Folder+"/"+name+".jpg",pixels.EncodeToJPG(91));
+            if(!kind.StartsWith("matrix"))Layout(UI.Root,name);
             Log($"still {frames} {name}");
         }
         void WriteFrame()
@@ -164,6 +165,7 @@ namespace DivineEclipse.Tools
                 if(encoder.ExitCode!=0)errors.Add("Encoder failure");
                 encoder.Dispose();
             }
+            CleanInputs();
             restorePreferences?.Invoke();
             Application.logMessageReceived-=Message;
             foreach(var error in errors)Log(error);
@@ -211,6 +213,8 @@ namespace DivineEclipse.Tools
         {
             yield return null;
             Log($"initialized {width}x{height} at {fps}");
+            if(kind.StartsWith("control")){yield return ControlPass();yield break;}
+            if(kind.StartsWith("matrix")){yield return MatrixPass();yield break;}
             if(kind=="live-check"){yield return LivePass();yield break;}
             if(kind.StartsWith("relaunch")){yield return RecoveryPass();yield break;}
             if(kind.StartsWith("scout")){yield return SelectLocations();yield break;}

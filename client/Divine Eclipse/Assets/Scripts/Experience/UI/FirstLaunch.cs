@@ -57,7 +57,13 @@ namespace DivineEclipse.Experience
             field.RegisterCallback<KeyDownEvent>(e=>{
                 if(e.keyCode==KeyCode.Return&&enter.enabledSelf)_=App.SignIn(Wallet);
             });
-            Btn(body,"signin.sdk",()=>Toast(T("signin.future")),"outline").SetEnabled(!Flow.Busy);
+            Btn(body,"signin.sdk",()=>{
+                var dialog=ModalBox(T("signin.sdk"));
+                LabelAt(dialog,T("signin.future"),"body copy break");
+                LabelAt(dialog,T("notice.risk"),"small copy quiet break");
+                LabelAt(dialog,T("money.note"),"small gold strong break");
+                Btn(dialog,"go.ok",()=>CloseModal(),"primary");
+            },"outline").SetEnabled(!Flow.Busy);
         }
         void Setup()
         {

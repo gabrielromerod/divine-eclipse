@@ -40,12 +40,12 @@ namespace DivineEclipse.Experience
             var away=Btn(c,"rejoin.home",()=>App.Go(Page.Home),"outline");
             RegisterTick(_=>{
                 long seconds=App.ResumeLeft;
-                clock.text=T(App.Rejoining?"rejoin.wait":"rejoin.left",Timer(seconds));
+                clock.text=T(App.Rejoining||Flow.Busy?"rejoin.wait":"rejoin.left",Timer(seconds));
                 note.text=Flow.State==PanelState.Error&&Flow.Message!="RESUME_EXPIRED"?Describe(Flow.Message):
                     T(App.ForcedExpiry?"rejoin.risk":seconds==0?"rejoin.expired":"rejoin.safe");
                 Meter(progress,(float)seconds/Math.Max(1,App.Rules.reconnectSeconds));
-                retry.SetEnabled(!App.Rejoining&&!App.ForcedExpiry);
-                away.SetEnabled(!App.Rejoining);
+                retry.SetEnabled(!Flow.Busy&&!App.Rejoining&&!App.ForcedExpiry);
+                away.SetEnabled(!Flow.Busy&&!App.Rejoining);
             });
             LabelAt(c,T("money.note"),"micro quiet space");
         }
@@ -142,7 +142,7 @@ namespace DivineEclipse.Experience
             {
                 Status(c);
                 if(Flow.Busy)Pulse(c);
-                if(r==null||Flow.State==PanelState.Empty)LabelAt(c,T("ending.none"),"copy quiet");
+                if(Flow.State==PanelState.Empty||Flow.State==PanelState.Ready&&r==null)LabelAt(c,T("ending.none"),"copy quiet");
                 Btn(c,"go.home",App.FinishView);return;
             }
             var row=Box(c,"row grow break result-panels");
