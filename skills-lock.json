@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "magicblock": {
+      "source": "magicblock-labs/magicblock-dev-skill",
+      "sourceType": "github",
+      "skillPath": "skill/SKILL.md",
+      "computedHash": "a5de5c46a350e2da1f0484dc7fab059d71b9045c191a198b22b92815a74dd011"
+    }
+  }
+}
