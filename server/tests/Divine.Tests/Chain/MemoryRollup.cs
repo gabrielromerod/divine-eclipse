@@ -10,7 +10,12 @@ namespace Divine.Tests.Chain
         private readonly HashSet<string> _confirmed=[];
         private readonly List<EventProof> _rows=[];
         private Receipts? _room;
-        private JournalView? _log;
+        private JournalView? _log,_base;
+        public string? Lost;
+        public bool NoEvidence;
+        public int ReturnedOffset;
+        public readonly Dictionary<string,int> Attempts=[];
+        public readonly HashSet<string> Readbacks=[];
         public bool Unavailable,Corrupt,DropAfterLanding;
         public int Paid,Sent,Commits;
         public long[]? Net;
@@ -23,15 +28,22 @@ namespace Divine.Tests.Chain
             switch(call.Action)
             {
                 case "inspect":
-                    var log=Corrupt&&_log!=null?_log with {Root="invalid"}:_log;
+                    var log=Corrupt&&_base!=null?_base with {Root="invalid"}:_base;
+                    if(log?.Sealed==true)log=log with {Index=log.Index+ReturnedOffset};
                     return Task.FromResult(new RollupReply{Table="table",Ledger="journal",Room=_room,Committed=log,
-                        Active=_room?.Delegated==true?log:null});
+                        Active=_room?.Delegated==true&&_log?.Sealed!=true?_log:null});
                 case "prepare":
                     bool offer=q.Op=="deposit"&&!q.Bot;
                     return Task.FromResult(new RollupReply{Signature=offer?"":"sig-"+ ++_serial,Wire="private-fixture",Height=200});
+                case "evidence":
+                    Readbacks.Add(call.Signature);
+                    if(NoEvidence||!_confirmed.Contains(call.Signature))return Task.FromResult(new RollupReply{Status="missing"});
+                    return Task.FromResult(new RollupReply{Status="confirmed",Signature=call.Signature});
                 case "status":
+                    if(Lost==call.Signature)return Task.FromResult(new RollupReply{Status="expired"});
                     return Task.FromResult(new RollupReply{Status=_confirmed.Contains(call.Signature)?"confirmed":"missing"});
                 case "broadcast":
+                    Attempts[call.Signature]=Attempts.GetValueOrDefault(call.Signature)+1;
                     if(_confirmed.Add(call.Signature)){Apply(q);Sent++;}
                     if(DropAfterLanding&&q.Op=="settle"){
                         DropAfterLanding=false;throw new IOException("CHAIN_UNAVAILABLE");
@@ -40,6 +52,9 @@ namespace Divine.Tests.Chain
                 case "find":
                     return Task.FromResult(new RollupReply{Signature="signed-ticket-"+q.Seat});
                 case "commit":
+                    Readbacks.Add(call.Signature);
+                    if(NoEvidence || !_confirmed.Contains(call.Signature))
+                        return Task.FromResult(new RollupReply{Status="missing"});
                     return Task.FromResult(new RollupReply{Status="confirmed",Landed="base-"+call.Signature});
                 default:throw new InvalidOperationException("NO_NETWORK_IN_TEST");
             }
@@ -51,19 +66,19 @@ namespace Divine.Tests.Chain
             {
                 case "open":
                     _room=new Receipts(q.Mode=="solana"?Received:new long[4],false,false,false,[],0,"");
-                    _log=new JournalView(true,0,EventProof.Roots(q.Id,q.Mode,[])[0],0,false);
+                    _base=_log=new JournalView(true,0,EventProof.Roots(q.Id,q.Mode,[])[0],0,false);
                     break;
                 case "deposit": Received[q.Seat]=q.Amount;break;
                 case "delegate":
                     _room=_room! with {Delegated=true};
-                    _log=_log! with {Owned=false};break;
+                    _base=_log=_log! with {Owned=false};break;
                 case "write":
                     if(_log!.Root!=q.Root||q.Sequence!=_rows.Count)throw new InvalidDataException("BAD_ORDER");
                     _rows.AddRange(q.Rows);
                     _log=_log with {Root=EventProof.Roots(q.Id,q.Mode,_rows.ToArray())[^1],Sequence=_rows.Count};break;
                 case "checkpoint":case "return":
                     Commits++;
-                    _log=_log! with {Sealed=q.Finish,Index=q.Index,Owned=q.Finish};
+                    _base=_log=_log! with {Sealed=q.Finish,Index=q.Index,Owned=q.Finish};
                     if(q.Finish)Withdrawn=q.Root;
                     break;
                 case "settle":

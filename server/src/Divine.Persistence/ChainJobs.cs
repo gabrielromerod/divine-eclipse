@@ -31,8 +31,39 @@ namespace Divine.Persistence
                     ("$g",next.Signature),("$m",next.Match),("$i",next.Id))==null)
                     throw new InvalidOperationException("SIGNATURE_REUSED");
             }
+            if(next.BaseSignature.Length>0)
+            {
+                db.Execute(@"INSERT OR IGNORE INTO chain_attempts VALUES($g,$m,$i,0,'landed',$t,$t)",
+                    ("$g",next.BaseSignature),("$m",next.Match),("$i",next.Id+":base"),("$t",next.Changed));
+                if(db.Scalar("SELECT 1 FROM chain_attempts WHERE signature=$g AND match_id=$m AND op_id=$i AND status='landed'",
+                    ("$g",next.BaseSignature),("$m",next.Match),("$i",next.Id+":base"))==null)
+                    throw new InvalidDataException("BASE_SIGNATURE_REUSED");
+            }
             return 0;
         });
+
+        public long? Validate(string id,ChainJob[] jobs)
+        {
+            var receipts=db.Query(@"SELECT signature,op_id,status,height,created FROM chain_attempts WHERE match_id=$m",("$m",id))
+                .ToDictionary(r=>(string)r[0]!);
+            long? oldest=null;
+            foreach(var j in jobs)
+            {
+                if(j.InFlight||j.State=="complete"){
+                    if(j.Signature==""||!receipts.TryGetValue(j.Signature,out var a)
+                        ||!Equals(a[1],j.Id)||!Equals(a[2],j.State)||!Equals(a[3],j.Height))
+                        throw new InvalidDataException("ATTEMPT_MISMATCH");
+                    if(j.InFlight)oldest=Math.Min(oldest??long.MaxValue,(long)a[4]!);
+                }
+                if(j.State=="complete"&&j.Kind is "checkpoint" or "return" &&
+                    (!receipts.TryGetValue(j.BaseSignature,out var b)||!Equals(b[1],j.Id+":base")||!Equals(b[2],"landed")))
+                    throw new InvalidDataException("BASE_RECEIPT_MISMATCH");
+            }
+            if(oldest==null)return null;
+            var review=db.Scalar(@"SELECT MAX(created) FROM chain_alerts
+                WHERE match_id=$m AND detail IN ('OPERATOR_RELEASE','OPERATOR_CANCEL')",("$m",id));
+            return Math.Max(oldest.Value,review is long at?at:0);
+        }
 
         public bool HasUncertain(string id)=>All(id).Any(j=>j.InFlight);
     }

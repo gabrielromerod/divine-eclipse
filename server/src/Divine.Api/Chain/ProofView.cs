@@ -24,7 +24,7 @@ namespace Divine.Api.Chain
                 ledgerUrl=anchored?Link(terminal!.Signature,true):"",
                 ticket=ticket?.Signature??"",ticketUrl=Link(ticket?.Signature??""),
                 settlement=final?.Signature??"",settlementUrl=Link(final?.Signature??""),
-                transferId=money==null?"":id+":payout:"+wallet,
+                transferId=money?.TransferId??"",
                 payout=money?.Signature??"",payoutUrl=Link(money?.Signature??""),
                 proofs=history.Where(j=>j.State=="complete"&&j.Kind!="write").Select(j=>new{
                     operation=j.Id,signature=j.Signature,url=Link(j.Signature,j.Kind is "checkpoint" or "return"),

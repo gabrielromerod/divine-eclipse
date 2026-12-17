@@ -1,6 +1,5 @@
 using Divine.Core;
 using Divine.Persistence;
-using System.Text.Json;
 
 namespace Divine.Api.Chain
 {
@@ -16,20 +15,17 @@ namespace Divine.Api.Chain
         {
             return db.InTransaction(()=>
             {
-                string stored=db.Scalar("SELECT snapshot FROM room_snapshots WHERE id=$i",("$i",record.Match)) as string
-                    ??throw new InvalidDataException("SNAPSHOT_MISSING");
-                var room=JsonSerializer.Deserialize<RoomSnapshot>(stored)??throw new InvalidDataException("SNAPSHOT_MISSING");
+                var room=proofs.Snapshot(record.Match);
                 if(room.Mode!=record.Mode||room.Id!=record.Match||room.Roster.Length!=4)
                     throw new InvalidDataException("ROOM_IDENTITY");
                 var ledger=ProofLedger.Load(db,record,room);
                 var history=jobs.All(room.Id);
-                foreach(var job in history.Where(j=>j.Kind=="write"&&j.State=="complete"))
-                {
-                    var request=JobPump.Decode(job);
-                    if(!request.Rows.SequenceEqual(ledger.Rows.Skip(request.Sequence).Take(request.Rows.Length)))
-                        throw new InvalidDataException("EVENT_MISMATCH_"+(request.Sequence+1));
-                }
-                return new ProofFrame(record,room,ledger,proofs.Checkpoints(room.Id),history,proofs.Quotes(room.Id),now);
+                var frame=new ProofFrame(record,room,ledger,proofs.Checkpoints(room,ledger.Rows.Length),history,
+                    proofs.Quotes(room.Id),now);
+                ProofPlan.ValidateHistory(frame);
+                var first=jobs.Validate(room.Id,history);
+                if(first.HasValue && now-first.Value>=ProofPolicy.MaxDelay)throw new InvalidDataException("RECEIPT_TIMEOUT");
+                return frame;
             });
         }
 
@@ -38,6 +34,11 @@ namespace Divine.Api.Chain
             if(view==null)return;
             if(view.Sequence<0||view.Sequence>=Book.Roots.Length||view.Root!=Book.Roots[view.Sequence])
                 throw new InvalidDataException("ANCHOR_MISMATCH_"+view.Sequence);
+            if(view.Index<0 || view.Index>Points.Length+(view.Sealed?1:0) ||
+                (view.Sealed && view.Index!=Points.Length+1))throw new InvalidDataException("CHECKPOINT_INDEX");
+            if(!view.Sealed && ((view.Index>0 && view.Sequence<Points[view.Index-1]) ||
+                (view.Index<Points.Length && view.Sequence>Points[view.Index])))
+                throw new InvalidDataException("CHECKPOINT_RANGE");
             if(view.Sealed && (!Ended||view.Sequence!=Book.Rows.Length))
                 throw new InvalidDataException("EARLY_SEAL_"+view.Sequence);
         }
@@ -46,7 +47,8 @@ namespace Divine.Api.Chain
         {
             if(!Funded)return;
             var due=transfers.Room(Id);
-            if(due.Any(t=>!Room.Roster.Contains(t.Wallet))||Room.Roster
+            if(due.Any(t=>t.TransferId!=Id+":payout:"+t.Wallet || t.Status!="pending" || t.Signature!="" ||
+                !Room.Roster.Contains(t.Wallet))||Room.Roster
                 .Where((p,i)=>(due.SingleOrDefault(t=>t.Wallet==p)?.Amount??0)!=Book.Outgoing[i]).Any())
                 throw new InvalidDataException("TRANSFER_MISMATCH");
         }

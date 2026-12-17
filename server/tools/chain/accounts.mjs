@@ -31,13 +31,13 @@ export function journalState(info,q){
   return {owned:returned,sequence:b.readUInt32LE(73),root:b.subarray(77,109).toString('hex'),
     index:b.readUInt32LE(109),sealed:!!b[113],lamports:info.lamports};
 }
-export function roots(q,rows){
+export function roots(q,rows,previous='',start=0){
   const {id,sim}=addresses(q),seen=new Set();
-  let digest=hash('divine:journal:v1',id,byte(+sim));
+  let digest=previous?binary(previous):hash('divine:journal:v1',id,byte(+sim));
   const values=[digest.toString('hex')];
   for(const row of rows){
     check(!seen.has(row.id));seen.add(row.id);
-    digest=hash(digest,u32(values.length),str(row.id),binary(row.digest));
+    digest=hash(digest,u32(start+values.length),str(row.id),binary(row.digest));
     values.push(digest.toString('hex'));
   }
   return values;
