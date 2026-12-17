@@ -82,6 +82,72 @@ public static class SolidAlignment
             }
         }
     }
+    // The perimeter diagnostic includes buried convex-hull points. Also approach
+    // the solids from open ground in motor-sized steps, then check where the
+    // live capsule actually stops. Keep every skip reason in the inventory.
+    public static string Contact()
+    {
+        if(Application.isPlaying)throw new Exception("Use the saved arena in Edit Mode");
+        Physics.SyncTransforms();
+        var world=Object.FindAnyObjectByType<ArenaWorld>();
+        var props=world.GetComponentsInChildren<Collider>().Where(c=>c.enabled && !c.isTrigger && c.gameObject.layer==0)
+            .OrderBy(Id).ThenBy(c=>c.bounds.center.x).ThenBy(c=>c.bounds.center.z).ThenBy(c=>c.bounds.center.y).ToArray();
+        var rows=new List<string>{"solid,x,y,z,total,offNavOrNoFloor,initialOverlap,otherHit,noContact,contacts,maxGapM,hitX,hitY,hitZ"};
+        int tested=0,solids=0;
+        float worst=0;
+        foreach(var c in props)
+        {
+            var mf=c.GetComponentInParent<MeshFilter>();
+            if(!mf)mf=c.GetComponentInChildren<MeshFilter>();
+            if(!mf || !mf.sharedMesh || !mf.GetComponent<MeshRenderer>().enabled)
+                throw new Exception("No visible mesh for "+Id(c));
+            var mesh=mf.sharedMesh;
+            var vertices=mesh.vertices.Select(mf.transform.TransformPoint).ToArray();
+            var tris=mesh.triangles;
+            var center=c.bounds.center;
+            int total=0,noFloor=0,overlap=0,neighbor=0,clear=0,hits=0;
+            float gap=-1;
+            Vector3 point=default;
+            foreach(var p in Perimeter(c))
+            {
+                total++;
+                var dir=center-p;
+                dir.y=0;
+                dir.Normalize();
+                var start=p-dir*1.12f;
+                if(dir.sqrMagnitude<.99f || !ArenaFooting.At(ArenaFooting.Flat(start),out var foot)
+                    || !NavMesh.SamplePosition(foot,out var nav,.25f,NavMesh.AllAreas)
+                    || ArenaFooting.Flat(nav.position-foot).Length>.09f){noFloor++;continue;}
+                if(Physics.CheckCapsule(foot+Vector3.up*(ArenaFooting.Radius+.04f),
+                    foot+Vector3.up*(ArenaFooting.Height-ArenaFooting.Radius),ArenaFooting.Radius,
+                    ArenaFooting.SolidMask,QueryTriggerInteraction.Ignore)){overlap++;continue;}
+                const float step=.10f;
+                bool stopped=false;
+                for(int i=0;i<16;i++)
+                {
+                    if(!ArenaFooting.At(ArenaFooting.Flat(foot+dir*step),out var next) || Abs(next.y-foot.y)>.62f)break;
+                    if(!ArenaFooting.Sweep(foot,dir,step+.015f,out var hit)){foot=next;continue;}
+                    stopped=true;
+                    if(hit.collider!=c){neighbor++;break;}
+                    float distance=Gap(hit.point,vertices,tris,foot.y+.04f,foot.y+ArenaFooting.Height);
+                    hits++;
+                    if(distance>gap){gap=distance;point=hit.point;}
+                    break;
+                }
+                if(!stopped)clear++;
+            }
+            if(noFloor+overlap+neighbor+clear+hits!=total)throw new Exception(Id(c)+" count");
+            if(hits>0){tested+=hits;solids++;worst=Max(worst,gap);}
+            var info=FormattableString.Invariant($"{Id(c)},{center.x:F3},{center.y:F3},{center.z:F3},{total},{noFloor},{overlap},{neighbor},{clear},{hits},");
+            rows.Add(info+(hits>0?FormattableString.Invariant($"{gap:F5},{point.x:F3},{point.y:F3},{point.z:F3}"):",,,"));
+        }
+        var file=ArtPipeline.Polished+"GroundedSweeps.csv";
+        File.WriteAllLines(ArtPipeline.Output(file),rows);
+        var result=FormattableString.Invariant($"{tested} grounded contacts on {solids} of {props.Length} solids, largest plan gap {worst:F5} m");
+        ArtPipeline.Record("Presentation · Grounded sweeps",result,file);
+        return result;
+    }
+
     public static string Run()
     {
         if(Application.isPlaying)throw new Exception("Use the saved arena in Edit Mode");

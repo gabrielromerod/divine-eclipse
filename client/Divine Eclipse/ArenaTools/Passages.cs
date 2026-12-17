@@ -79,8 +79,9 @@ public static class Passages
     static bool IsPair(Collider a,Collider b)
     {
         if(a.name.EndsWith("_Wall") || b.name.EndsWith("_Wall"))return false;
-        return a.transform!=b.transform || (a.transform.TransformPoint(((BoxCollider)a).center)
-            - b.transform.TransformPoint(((BoxCollider)b).center)).magnitude>1.75f;
+        // The plinth and upper shaft of a column share a footprint. Other
+        // columns on the same building can still form a genuine opening.
+        return a.transform!=b.transform || At(a.bounds.center-b.bounds.center).Length>1.75f;
     }
     public static string Run()=>Review("Traversal");
     public static string Before()=>Review("DressingAudit");
