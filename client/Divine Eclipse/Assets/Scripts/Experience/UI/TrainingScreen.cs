@@ -39,7 +39,8 @@ namespace DivineEclipse.Experience
         {
             if(!ArenaReady){EnteringArena("practice.ready");return;}
             var bottom=Box(page,"practice-exit");
-            Btn(bottom,"practice.back",()=>App.Go(Page.Home),"compact outline");
+            // D-pad and submit belong to the arena selector and pause dialog.
+            Btn(bottom,"practice.back",()=>App.Go(Page.Home),"compact outline").focusable=false;
         }
         void QuitTraining()
         {

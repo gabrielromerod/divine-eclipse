@@ -177,7 +177,11 @@ namespace DivineEclipse.Menu
             try
             {
                 if(stagePage==Page.Tutorial)BeginTraining();
-                else if(stagePage==Page.Practice)ScreenUI.Redraw();
+                else if(stagePage==Page.Practice)
+                {
+                    ArenaView.LeavePractice=()=>App.Go(Page.Home);
+                    ScreenUI.Redraw();
+                }
                 else OnArenaReady(stagePage);
             }
             catch(Exception e){Debug.LogException(e);FailScene();yield break;}

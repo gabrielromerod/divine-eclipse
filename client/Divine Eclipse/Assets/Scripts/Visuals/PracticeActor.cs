@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using DivineEclipse.Arena;
+using static DivineEclipse.Arena.Words;
 using UnityEngine.Rendering;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -233,8 +234,8 @@ namespace DivineEclipse.Visuals
                 Color fillColor=unit.returning?Color.gray:side==1?new Color32(68,225,212,255):
                     side==2?new Color32(255,180,72,255):side==3?new Color32(94,176,252,255):new Color32(253,88,85,255);
                 bar.style.backgroundColor=fillColor;
-                caption.text=unit.returning?"Returning":unit.Hero?unit.Name+"  "+unit.Xp.Level:
-                    unit.Name+(unit.Kind==Camp.Buff?"  +":"");
+                caption.text=unit.returning?T("practice.returning"):unit.Hero?T("practice.plate",TitleFor(unit),unit.Xp.Level):
+                    unit.Kind==Camp.Buff?T("practice.buff",TitleFor(unit)):TitleFor(unit);
                 lastLevel=unit.Xp.Level;lastSide=side;returning=unit.returning;
             }
             int fill=Mathf.CeilToInt(unit.hp/unit.MaxHp*100);

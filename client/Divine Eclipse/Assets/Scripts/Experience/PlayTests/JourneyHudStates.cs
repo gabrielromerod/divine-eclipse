@@ -45,7 +45,15 @@ namespace DivineEclipse.Experience.PlayTests
             yield return Capture("Title","title.action","eclipse");
             Click("go.settings");
             yield return Capture("Settings","go.replay","music");
-            Click("go.back");
+            var button=rootVisualElement.Q<Button>("go.back");
+            button.Focus();
+            using(var cancel=NavigationCancelEvent.GetPooled())
+            {
+                cancel.target=button;
+                button.SendEvent(cancel);
+            }
+            simulate.FrameUpdate();
+            Assert.That(app.Flow.Here,Is.EqualTo(Page.Title),"Controller cancel from a focused button");
             Click("title.action");
             yield return Capture("Notice","notice.action");
             Click("notice.action");

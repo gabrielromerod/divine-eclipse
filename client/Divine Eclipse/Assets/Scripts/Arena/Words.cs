@@ -37,6 +37,7 @@ namespace DivineEclipse.Arena
             return Has("error."+code)?T("error."+code):T("error.CODE",T("error.UNKNOWN"),
                 System.Text.RegularExpressions.Regex.IsMatch(code,"^[A-Z0-9_]+$")?code:"UNKNOWN");
         }
+        public static string TitleFor(Fighter unit)=>T((unit.Hero?"hero.":"wild.")+unit.Name);
         public static string Timer(long seconds)
         {
             seconds=Math.Max(0,seconds);

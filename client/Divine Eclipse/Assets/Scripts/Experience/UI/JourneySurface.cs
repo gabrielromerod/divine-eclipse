@@ -91,7 +91,7 @@ namespace DivineEclipse.Experience
         public void Redraw()=>Draw();
         void Cancel(NavigationCancelEvent e)
         {
-            if(e.target is TextElement t&&t.focusable)return;
+            if(e.target is VisualElement target&&(target is TextField||target.GetFirstAncestorOfType<TextField>()!=null))return;
             e.StopPropagation();Back();
         }
         public void Back()
@@ -104,9 +104,9 @@ namespace DivineEclipse.Experience
             root.schedule.Execute(()=>{
                 if(root.panel==null||root!=curtain&&Modal)return;
                 Button pick=id==null?null:root.Q<Button>(id);
-                if(pick==null||!pick.enabledInHierarchy)
-                    pick=root.Query<Button>(className:"primary").Where(b=>b.enabledInHierarchy).First()
-                        ??root.Query<Button>().Where(b=>b.enabledInHierarchy).First();
+                if(pick==null||!pick.focusable||!pick.enabledInHierarchy)
+                    pick=root.Query<Button>(className:"primary").Where(b=>b.focusable&&b.enabledInHierarchy).First()
+                        ??root.Query<Button>().Where(b=>b.focusable&&b.enabledInHierarchy).First();
                 pick?.Focus();
             });
         }
