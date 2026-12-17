@@ -14,7 +14,7 @@ namespace Divine.Core
 
         public EntryService(EconomyState state) { _state = state; }
 
-        public void Join(string player, long stake)
+        public void Join(string player, long stake, long[]? pieces = null)
         {
             if (stake < 0 || stake > Usdc.MaxEntryStake)
                 throw new ArgumentOutOfRangeException(nameof(stake), "Stake must be 0.00 to 15.00 USDC.");
@@ -26,7 +26,7 @@ namespace Divine.Core
             if (!_state.Post($"join:{player}", "join", entries)) return;
             _state.Players.Add(player);
             _state.Stake[player] = stake;
-            _state.Pieces[player] = ArmorCurve.PieceValues(stake);
+            _state.Pieces[player] = pieces ?? ArmorCurve.PieceValues(stake);
         }
 
         /// <summary>Divide the pot 50/10/30/10 into contracts, loot, Ascension and reserve.</summary>

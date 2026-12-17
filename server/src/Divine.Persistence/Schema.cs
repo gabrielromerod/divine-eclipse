@@ -1,9 +1,9 @@
 namespace Divine.Persistence
 {
-    /// <summary>The tables of the SQLite database. Created on first use.</summary>
+    /// <summary>The tables of the SQLite database, in modules: money and login here, history and catalog beside it. Created on first use.</summary>
     internal static class Schema
     {
-        public const string CreateAll = @"
+        public const string Money = @"
 CREATE TABLE IF NOT EXISTS ledger_events (
     match_id TEXT NOT NULL, event_id TEXT NOT NULL, seq INTEGER NOT NULL,
     type TEXT NOT NULL, entries TEXT NOT NULL, PRIMARY KEY (match_id, event_id));
@@ -26,5 +26,8 @@ CREATE TABLE IF NOT EXISTS profile_info (wallet TEXT PRIMARY KEY, name TEXT NOT 
 CREATE TABLE IF NOT EXISTS pantheons (name TEXT PRIMARY KEY, wins INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS challenges (text TEXT PRIMARY KEY, wallet TEXT NOT NULL, expires INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS sessions (token TEXT PRIMARY KEY, wallet TEXT NOT NULL, expires INTEGER NOT NULL);";
+
+        /// <summary>Every table, in the order they are created.</summary>
+        public const string CreateAll = Money + "\n" + SchemaHistory.Tables + "\n" + SchemaCatalog.Tables;
     }
 }

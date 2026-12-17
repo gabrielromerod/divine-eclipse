@@ -23,7 +23,7 @@ namespace Divine.Core
             CollectStatus status = _custody.Collect(_matchId, player, Usdc.Ticket + _roster.StakeOf(player));
             if (status != CollectStatus.Collected && status != CollectStatus.AlreadyCollected) return status;
 
-            _economy.Join(player, _roster.StakeOf(player));
+            _economy.Join(player, _roster.StakeOf(player), _roster.PiecesOf(player));
             _roster.MarkPaid(player);
             return status;
         }

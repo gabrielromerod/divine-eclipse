@@ -7,7 +7,9 @@ namespace Divine.Api.Http
     {
         private readonly RequestDelegate _next;
 
-        public ErrorMiddleware(RequestDelegate next) { _next = next; }
+        private readonly ILogger<ErrorMiddleware> _log;
+
+        public ErrorMiddleware(RequestDelegate next, ILogger<ErrorMiddleware> log) { _next = next; _log = log; }
 
         public async Task InvokeAsync(HttpContext context)
         {
@@ -15,11 +17,13 @@ namespace Divine.Api.Http
             catch (Exception error) { await Write(context, error); }
         }
 
-        private static async Task Write(HttpContext context, Exception error)
+        private async Task Write(HttpContext context, Exception error)
         {
             // A WebSocket that fails after the upgrade has no HTTP response left to write.
-            if (context.Response.HasStarted) { Console.Error.WriteLine("Realtime failure: " + error); return; }
+            if (context.Response.HasStarted) { _log.LogError(error, "Realtime failure"); return; }
             (int status, string code) = Classify(error);
+            if (status >= 500) _log.LogError(error, "Unhandled {Code} on {Path}", code, context.Request.Path);
+            else _log.LogWarning("Refused {Code} on {Path}: {Reason}", code, context.Request.Path, error.Message);
             context.Response.StatusCode = status;
             await context.Response.WriteAsJsonAsync(new { code, message = error.Message });
         }
@@ -47,7 +51,7 @@ namespace Divine.Api.Http
                 "UNAUTHORIZED" or "BAD_SIGNATURE" or "CHALLENGE_EXPIRED" => 401,
                 "FORBIDDEN" => 403,
                 "RATE_LIMITED" => 429,
-                "SPLIT_INVALID" or "WRONG_TICK" => 400,
+                "SPLIT_INVALID" or "WRONG_TICK" or "BAD_LOADOUT" => 400,
                 _ => 409,
             };
         }

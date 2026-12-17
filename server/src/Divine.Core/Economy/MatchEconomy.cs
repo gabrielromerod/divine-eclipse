@@ -36,7 +36,7 @@ namespace Divine.Core
 
         public long Balance(string account) => _state.Ledger.Balance(account);
 
-        public void Join(string player, long stake) => _entry.Join(player, stake);
+        public void Join(string player, long stake, long[]? pieces = null) => _entry.Join(player, stake, pieces);
 
         public void StartMatch() => _entry.StartMatch();
 

@@ -41,6 +41,19 @@ namespace Divine.Core
         public long PhaseEndsAt => _phases.EndsAt(State);
         public long StakeOf(string player) => _roster.StakeOf(player);
 
+        /// <summary>The value on each armor slot of a player.</summary>
+        public long[] PiecesOf(string player) => _roster.PiecesOf(player);
+
+        /// <summary>Chooses the item on each slot before paying. The stake becomes the sum of the three.</summary>
+        public void SetLoadout(string player, long[] pieces)
+        {
+            Guard.Require(State == MatchState.Funding, "WRONG_STATE");
+            Guard.Require(_roster.Contains(player), "NOT_IN_ROSTER");
+            Guard.Require(!_roster.HasPaid(player), "ALREADY_PAID");
+            ArmorTiers.Validate(pieces);
+            _roster.SetLoadout(player, pieces);
+        }
+
         public void Join(string player, long stake)
         {
             Guard.Require(State == MatchState.Open, "WRONG_STATE");

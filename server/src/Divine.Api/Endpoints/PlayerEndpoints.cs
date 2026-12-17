@@ -1,3 +1,4 @@
+using Divine.Api.Logging;
 using Divine.Api.Http;
 using Divine.Core;
 
@@ -47,12 +48,13 @@ namespace Divine.Api.Endpoints
                 return Results.Ok(new { balance = faucet.Grant(wallet, FaucetAmount, "player faucet") });
             });
 
-            app.MapPost("/queue", (QueueRequest request, HttpContext http, AuthService auth, MatchDirector director) =>
+            app.MapPost("/queue", (QueueRequest request, HttpContext http, AuthService auth, MatchDirector director, ILogger<MatchDirector> log) =>
             {
                 string wallet = http.Wallet(auth);
                 return director.Run(() =>
                 {
                     MatchEntry? entry = director.Enqueue(wallet, request.Stake, request.FillBots);
+                    log.LogInformation("{Wallet} joined the queue (stake {Stake}) -> {Result}", wallet.Tag(), request.Stake, entry == null ? "waiting" : "match " + entry.Id);
                     return entry == null
                         ? Results.Ok(new { status = "queued" })
                         : Results.Ok(new { status = "matched", matchId = entry.Id });

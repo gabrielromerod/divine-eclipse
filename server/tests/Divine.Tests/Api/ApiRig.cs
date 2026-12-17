@@ -23,6 +23,7 @@ namespace Divine.Tests.Api
                 builder.UseSetting("OperatorKey", OperatorKey);
                 // Tests never inherit the developer's .env: the wallet is simulated unless a test asks otherwise.
                 builder.UseSetting("Wallet", wallet ?? "simulated");
+                builder.UseSetting("SeedDemo", "false"); // the developer's .env must not fill the test database
                 if (wallet == "solana") builder.UseSetting("Treasury", "11111111111111111111111111111111");
                 if (services != null) builder.ConfigureServices(services);
             });

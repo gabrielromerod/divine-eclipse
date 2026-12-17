@@ -20,6 +20,7 @@ namespace DivineEclipse.Match
         public static void Enter(string id, PlayerRow[] players)
         {
             matchId = id;
+            DivineEclipse.Net.Session.PendingResult = id;
             roster = players.ToList();
             SceneManager.sceneLoaded += OnLoaded;
             SceneManager.LoadScene(ArenaScene);

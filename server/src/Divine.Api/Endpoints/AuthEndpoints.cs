@@ -1,3 +1,4 @@
+using Divine.Api.Logging;
 using Divine.Api.Http;
 using Divine.Core;
 
@@ -14,10 +15,11 @@ namespace Divine.Api.Endpoints
                 return Results.Ok(new { challenge = challenge.Text, expiresAt = challenge.ExpiresAt });
             });
 
-            app.MapPost("/auth/verify", (VerifyRequest request, AuthService auth) =>
+            app.MapPost("/auth/verify", (VerifyRequest request, AuthService auth, ILogger<AuthService> log) =>
             {
-                Session session = auth.Verify(request.Wallet, request.Challenge, request.Signature)
-                    ?? throw new InvalidOperationException("BAD_SIGNATURE");
+                Session? session = auth.Verify(request.Wallet, request.Challenge, request.Signature);
+                if (session == null) { log.LogWarning("Login refused for {Wallet}: bad signature", request.Wallet.Tag()); throw new InvalidOperationException("BAD_SIGNATURE"); }
+                log.LogInformation("Login ok for {Wallet}", request.Wallet.Tag());
                 return Results.Ok(new { token = session.Token, expiresAt = session.ExpiresAt });
             });
         }

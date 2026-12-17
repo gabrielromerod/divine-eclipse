@@ -21,9 +21,10 @@ namespace Divine.Api.Endpoints
                         earnings,
                         armor,
                         armorCap = Usdc.MaxArmor,
+                        pantheon = entry.Draws[wallet].Pantheon,
                         items = Shop.Items.Select(i => new
                         {
-                            id = i.Id, name = i.Name, price = i.Price,
+                            id = i.Id, name = ShopCatalog.NameFor(entry.Draws[wallet].Pantheon, i.Id), price = i.Price,
                             canBuy = atShop && earnings >= i.Price && armor + i.Price <= Usdc.MaxArmor,
                             why = !atShop ? "NOT_AT_SHOP" : earnings < i.Price ? "BALANCE_SHORT" : armor + i.Price > Usdc.MaxArmor ? "CAP_REACHED" : "",
                         }),

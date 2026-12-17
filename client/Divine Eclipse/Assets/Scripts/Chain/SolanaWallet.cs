@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using Solana.Unity.SDK;
 using Solana.Unity.Wallet;
 using Solana.Unity.Wallet.Utilities;
@@ -9,13 +10,12 @@ using UnityEngine;
 namespace DivineEclipse.Chain
 {
     /// <summary>
-    /// The player's own Solana wallet, kept on this device and encrypted with a local password. The
-    /// private key never leaves it: the game only asks it to sign. Everything here runs on Devnet.
-    /// A saved wallet is never replaced by accident: create and import refuse while one exists.
+    /// The player's own Solana wallet, held by a wallet app such as Phantom. The private key never
+    /// reaches this game: it only receives the public address and asks the app to sign. Devnet only.
     /// </summary>
     public static class SolanaWallet
     {
-        const string KeystoreKey = "EncryptedKeystore";
+        const int ConnectSeconds = 90;
 
         public static bool Connected => Web3.Account != null;
         public static string Address => Web3.Account?.PublicKey.Key;
@@ -26,80 +26,29 @@ namespace DivineEclipse.Chain
         public static bool PhoneAppsAvailable =>
             Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer;
 
-        public static bool HasSavedWallet => PlayerPrefs.HasKey(KeystoreKey);
-
-        /// <summary>The 12-word recovery phrase of the connected wallet. Show it only when the player asks or right after creating it.</summary>
-        public static string RecoveryPhrase => Web3.Wallet?.Mnemonic?.ToString() ?? "";
-
-        public static async Awaitable Unlock(string password)
-        {
-            Check(password);
-            if (!HasSavedWallet) throw new Exception("No hay una billetera guardada en este equipo.");
-            WalletHost.Ensure();
-            if (await Web3.Instance.LoginInGameWallet(password) == null)
-                throw new Exception("Contraseña incorrecta para la billetera guardada en este equipo.");
-        }
-
         /// <summary>Connects the player's own wallet app (Phantom, Solflare). The game only gets the public address.</summary>
         public static async Awaitable ConnectPhoneApp()
         {
             if (!PhoneAppsAvailable)
-                throw new Exception("Phantom se conecta desde el celular (Android o iOS). En la computadora usa la billetera de pruebas.");
+                throw new Exception("Phantom se conecta desde el celular (Android o iOS).");
             WalletHost.Ensure();
-            if (await Web3.Instance.LoginWalletAdapter() == null)
+            Debug.Log("[Wallet] asking the wallet app to connect");
+            var login = Web3.Instance.LoginWalletAdapter();
+            if (await Task.WhenAny(login, Task.Delay(ConnectSeconds * 1000)) != login)
+                throw new Exception("Phantom no respondió. Ábrela, activa Devnet y vuelve a intentarlo.");
+            if (login.IsFaulted) { Debug.LogError("[Wallet] connect failed: " + login.Exception); throw new Exception("No se pudo abrir la billetera: " + login.Exception?.GetBaseException().Message); }
+            if (login.Result == null)
                 throw new Exception("No se pudo conectar con tu billetera. Abre Phantom, ponla en modo Devnet y vuelve a intentarlo.");
-        }
-
-        /// <summary>Creates a new wallet and returns its recovery phrase.</summary>
-        public static async Awaitable<string> Create(string password)
-        {
-            Check(password);
-            NoSavedWallet();
-            WalletHost.Ensure();
-            if (await Web3.Instance.CreateAccount(null, password) == null) throw new Exception("No se pudo crear la billetera.");
-            return RecoveryPhrase;
-        }
-
-        /// <summary>Restores a wallet from its 12-word phrase, for example to use the same wallet on another computer.</summary>
-        public static async Awaitable Import(string phrase, string password)
-        {
-            Check(password);
-            NoSavedWallet();
-            string clean = string.Join(" ", (phrase ?? "").Split((char[])null, StringSplitOptions.RemoveEmptyEntries)).ToLowerInvariant();
-            if (clean.Split(' ').Length != 12) throw new Exception("La frase de recuperación tiene 12 palabras.");
-            WalletHost.Ensure();
-            Account account;
-            try { account = await Web3.Instance.CreateAccount(clean, password); }
-            catch (Exception) { throw new Exception("Esa frase de recuperación no es válida."); }
-            if (account == null) throw new Exception("No se pudo restaurar la billetera.");
+            Debug.Log("[Wallet] connected " + login.Result.PublicKey.Key);
         }
 
         public static void Disconnect() => Web3.Instance?.Logout();
-
-        /// <summary>Removes the saved wallet from this computer. Only the recovery phrase can bring it back.</summary>
-        public static void Forget()
-        {
-            Disconnect();
-            PlayerPrefs.DeleteKey(KeystoreKey);
-            PlayerPrefs.Save();
-        }
 
         /// <summary>Signs the exact text with the wallet's key and returns the signature in base58.</summary>
         public static async Awaitable<string> Sign(string message)
         {
             byte[] signature = await Web3.Wallet.SignMessage(Encoding.UTF8.GetBytes(message));
             return Encoders.Base58.EncodeData(signature);
-        }
-
-        static void Check(string password)
-        {
-            if (string.IsNullOrEmpty(password) || password.Length < 6)
-                throw new Exception("La contraseña local necesita al menos 6 caracteres.");
-        }
-
-        static void NoSavedWallet()
-        {
-            if (HasSavedWallet) throw new Exception("Ya hay una billetera guardada en este equipo. Desbloquéala, o elige usar otra billetera.");
         }
     }
 }

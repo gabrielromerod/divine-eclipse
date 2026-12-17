@@ -30,6 +30,13 @@ namespace Divine.Api.Http
                 state = entry.Match.State.ToString(),
                 standings = entry.Match.FinalStandings,
                 payouts = result.Payouts,
+                rows = entry.Match.FinalStandings.Select((wallet, i) => new
+                {
+                    place = i + 1, wallet,
+                    champion = entry.Draws.TryGetValue(wallet, out var d) ? d.Champion : "",
+                    pantheon = entry.Draws.TryGetValue(wallet, out var q) ? q.Pantheon : "",
+                    payout = result.Payouts.TryGetValue(wallet, out long p) ? p : 0L,
+                }),
                 platformReserve = result.PlatformReserve,
             };
         }

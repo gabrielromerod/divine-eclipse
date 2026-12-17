@@ -13,6 +13,11 @@ namespace DivineEclipse.Net
 
         public static Awaitable<ChampionsReply> Champions(string id) => Api.Get<ChampionsReply>("/matches/" + id + "/champions");
 
+        public static Awaitable<ArmorReply> Armor(string id) => Api.Get<ArmorReply>("/matches/" + id + "/armor");
+
+        public static Awaitable<ArmorReply> SetLoadout(string id, long[] pieces) =>
+            Api.Post<ArmorReply>("/matches/" + id + "/loadout", "{\"pieces\":[" + string.Join(",", pieces) + "]}");
+
         public static Awaitable<ChampionsReply> Pick(string id, string champion) =>
             Api.Post<ChampionsReply>("/matches/" + id + "/pick", "{\"champion\":\"" + champion + "\"}");
 
@@ -24,6 +29,19 @@ namespace DivineEclipse.Net
 
         public static async Awaitable<ShopRow[]> Shop() =>
             JsonUtility.FromJson<ShopList>("{\"rows\":" + await Api.Get<string>("/shop") + "}").rows;
+
+        public static Awaitable<ResultReply> Result(string id) => Api.Get<ResultReply>("/matches/" + id + "/result");
+
+        public static Awaitable<StatsReply> Stats() => Api.Get<StatsReply>("/me/stats");
+
+        public static async Awaitable<LeaderRow[]> Leaders() =>
+            JsonUtility.FromJson<LeaderList>("{\"rows\":" + await Api.Get<string>("/rankings/players") + "}").rows;
+
+        public static async Awaitable<CountryTop[]> CountryTops() =>
+            JsonUtility.FromJson<CountryTopList>("{\"rows\":" + await Api.Get<string>("/rankings/countries") + "}").rows;
+
+        public static async Awaitable<PlateList> Plates() =>
+            JsonUtility.FromJson<PlateList>("{\"rows\":" + await Api.Get<string>("/catalog/plates") + "}");
 
         public static Awaitable<MeReply> Me() => Api.Get<MeReply>("/me");
 
