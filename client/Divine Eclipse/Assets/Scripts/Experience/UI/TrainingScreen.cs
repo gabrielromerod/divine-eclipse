@@ -38,9 +38,8 @@ namespace DivineEclipse.Experience
         void PracticePage()
         {
             if(!ArenaReady){EnteringArena("practice.ready");return;}
-            var bottom=Box(page,"practice-exit");
-            // D-pad and submit belong to the arena selector and pause dialog.
-            Btn(bottom,"practice.back",()=>App.Go(Page.Home),"compact outline").focusable=false;
+            // PracticeHud owns selection and pause controls, including return
+            // to Home. The live thumbstick must have an unobstructed hit area.
         }
         void QuitTraining()
         {

@@ -1,0 +1,115 @@
+Starting
+initialized 960x720 at 10
+fx 13 Touch 0.390
+fx 16 Touch 0.390
+fx 19 Touch 0.390
+fx 22 Touch 0.390
+fx 25 Touch 0.390
+still 29 SignIn-walletPreview
+fx 29 Touch 0.390
+fx 31 Touch 0.390
+still 35 SignIn-submitted
+fx 478 Touch 0.390
+still 627 Setup-invalidName
+fx 627 Touch 0.390
+still 631 Setup-portrait
+fx 631 Touch 0.390
+cue 756 training/welcome 9.600
+still 760 Tutorial-ready
+still 866 Tutorial-quitPrompt
+fx 866 Touch 0.390
+fx 944 Rise 0.520
+fx 950 Touch 0.390
+still 954 Settings-member
+fx 954 Touch 0.390
+fx 957 Touch 0.390
+fx 960 Touch 0.390
+fx 963 Touch 0.390
+fx 966 Touch 0.390
+fx 969 Touch 0.390
+still 976 Settings-changed
+fx 976 Touch 0.150
+fx 979 Touch 0.150
+still 983 Settings-signout
+fx 983 Touch 0.150
+fx 985 Touch 0.150
+fx 988 Touch 0.150
+still 992 Credits-font1
+fx 992 Touch 0.150
+fx 994 Touch 0.150
+still 998 Credits-font2
+fx 998 Touch 0.150
+fx 1000 Touch 0.150
+still 1004 Credits-voice
+fx 1004 Touch 0.150
+fx 1006 Touch 0.150
+still 1010 Credits-game
+fx 1010 Touch 0.150
+fx 1012 Touch 0.150
+fx 1015 Touch 0.150
+cue 1018 training/welcome 9.600
+still 1022 Tutorial-replay
+still 1026 Tutorial-exitReplay
+fx 1026 Touch 0.150
+fx 1032 Touch 0.150
+fx 1032 Rise 0.200
+Consent and tutorial gates, profile correction, 3 URP presets, both frame caps, subtitles, 3 volume channels, 4 license panels and tutorial replay passed.
+fx 1036 Touch 0.150
+still 1043 Practice-ready
+still 1052 Practice-gamepad
+still 1075 Practice-walking
+still 1084 Practice-paused
+still 1098 Practice-combat
+still 1114 Practice-small
+fx 1117 Rise 0.200
+Practice 16 champions. D-pad and submit selected Tsukuyomi. Keyboard W moved 6.05 m. Pause, resume, skip and 3 rivals verified. No ledger activity.
+fx 1124 Touch 0.150
+still 1128 Stake-noFunds
+fx 1128 Touch 0.150
+still 1132 Wallet-checking
+fx 1247 Touch 0.150
+still 1251 Wallet-granting
+still 1387 Wallet-cap
+fx 1387 Touch 0.150
+still 1394 Stake-overCap
+fx 1394 Touch 0.150
+still 1398 Stake-max
+still 1402 Stake-fraction
+fx 1402 Touch 0.150
+still 1406 Stake-quoting
+still 1600 Queue-finding
+fx 1600 Touch 0.150
+fx 1792 Rise 0.200
+fx 1792 Touch 0.150
+fx 1795 Touch 0.150
+fx 1795 Touch 0.150
+still 1971 Queue-countdown
+still 1975 Queue-full
+still 2172 Draft-locked
+fx 2172 Touch 0.150
+still 2652 Draft-alreadyPicked
+fx 2652 Touch 0.150
+still 2948 Payment-warning
+fx 2948 Touch 0.150
+still 2952 Payment-leavePrompt
+fx 2952 Touch 0.150
+fx 2952 Touch 0.150
+still 2956 Payment-pending
+still 3454 Payment-declined
+fx 3454 Touch 0.150
+still 4025 Payment-accepted
+still 4060 Match-funded
+fx 4061 Chime 0.138
+still 4065 Cancelled-refund
+fx 4065 Touch 0.150
+still 4513 Settlement-refund
+fx 4513 Touch 0.150
+fx 4513 Rise 0.200
+fx 4513 Touch 0.150
+fx 4667 Touch 0.150
+still 4841 Detail-refund
+fx 4841 Touch 0.150
+still 5007 Activity-refund
+Short balance, faucet cap, decimal stake, queue cancel and rejoin, reserved and already-picked states, deadline, payment retry, one debit, cancellation, full refund and activity verified.
+Layout check on 44 images. No horizontal, vertical or text metric flags in visible Menu controls.
+PASS

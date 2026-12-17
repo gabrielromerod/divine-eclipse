@@ -82,8 +82,17 @@ namespace DivineEclipse.Experience
             page.style.backgroundColor=Color.clear;
             sky.style.backgroundColor=Color.clear;
             page.pickingMode=PickingMode.Ignore;
-            if(painters.TryGetValue(key,out var draw))draw();
-            else if(key!=Page.Practice)Basic();
+            if(!ShowAvailability(key))
+            {
+                if(painters.TryGetValue(key,out var draw))draw();
+                else Basic();
+            }
+            if(Flow.Busy)
+            {
+                // Pointer, gamepad and keyboard submit share the same lock.
+                foreach(var field in page.Query<TextField>().ToList())field.SetEnabled(false);
+                foreach(var button in page.Query<Button>().ToList())button.SetEnabled(false);
+            }
             if(Presenter!=null)GuideDock();
             if(entering)Opened?.Invoke(key);
             if(!Modal)Focus(page,focused);
@@ -129,7 +138,7 @@ namespace DivineEclipse.Experience
             page.SetEnabled(false);close=lockOpen?null:dismiss??(()=>CloseModal());
             var mask=Box(curtain,"fill veil middle");
             var box=Box(mask,"card popup");
-            var top=Box(box,"row between break");
+            var top=Box(box,"row between break steady");
             LabelAt(top,title,"display h2 gold grow");
             if(!lockOpen)ButtonAt(top,"modal-close",T("go.close"),close,"compact flat");
             Focus(curtain);
@@ -220,7 +229,7 @@ namespace DivineEclipse.Experience
             Sky(false,hero);
             page.pickingMode=PickingMode.Position;
             var top=Box(page,"topbar");
-            if(previous!=null){back=previous;Btn(top,"go.back",previous,"compact outline");}
+            if(previous!=null){back=previous;Btn(top,"go.back",previous,"compact outline").SetEnabled(!Flow.Busy);}
             LabelAt(top,title??T("screen."+Flow.Here),"display h1 gap grow");
             Brand(top);
             var content=Box(page,"main");

@@ -128,7 +128,18 @@ namespace DivineEclipse.Experience
                 else Flow.Go(playIntro?Page.Intro:Page.Title);
             });
         }
-        public Task RetryBoot()=>Boot(firstFilm,restoring);
+        public async Task RetryBoot()
+        {
+            if(processing||disposed)return;
+            var previous=Flow.Here;
+            int current=Generation;
+            await Boot(firstFilm,restoring);
+            if(!disposed&&Generation==current&&(Flow.Here==Page.Title||Flow.Here==Page.Home))
+                Alert?.Invoke(previous switch{
+                    Page.Offline=>"restored.Offline",Page.Maintenance=>"restored.Maintenance",
+                    Page.Update=>"restored.Update",Page.Error=>"restored.Error",_=>"restored.Boot"
+                });
+        }
         public void Play()
         {
             if(!Consent){Flow.Go(Page.Notice);return;}

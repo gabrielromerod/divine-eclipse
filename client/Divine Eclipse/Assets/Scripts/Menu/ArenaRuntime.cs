@@ -168,7 +168,7 @@ namespace DivineEclipse.Menu
             inArena=true;
             ScreenUI.LoadPortion=1;ScreenUI.ArenaReady=true;
             ArenaView.OverOverlay=ScreenUI.OverUI;
-            ArenaView.Blocked=()=>ScreenUI.Modal||App.Flow.Here switch
+            ArenaView.Blocked=()=>ScreenUI.Modal||App.Flow.State!=PanelState.Ready||App.Flow.Here switch
             {
                 Page.Tutorial=>Course==null||!Course.CanAct,
                 Page.Practice=>false,Page.Match=>BlockMatch?.Invoke()??false,
@@ -180,6 +180,7 @@ namespace DivineEclipse.Menu
                 else if(stagePage==Page.Practice)
                 {
                     ArenaView.LeavePractice=()=>App.Go(Page.Home);
+                    ArenaView.hud.OfferHome(ArenaView.LeavePractice);
                     ScreenUI.Redraw();
                 }
                 else OnArenaReady(stagePage);

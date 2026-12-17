@@ -111,6 +111,15 @@ namespace DivineEclipse.Arena.UI
             Show(session,paused);
             Toggle(Root,true);
         }
+        public void OfferHome(Action leave)
+        {
+            // The standalone arena has no Menu to return to.
+            if(Root.Q("exit-selection")!=null)return;
+            var selection=new Button(leave){name="exit-selection",text=T("practice.back"),focusable=false};
+            selection.style.width=152;selection.style.height=44;selection.style.marginLeft=24;
+            menu.Q(className:"heading").Add(selection);
+            modal.Q(className:"dialog").Add(new Button(leave){name="exit-practice",text=T("practice.back"),focusable=false});
+        }
         void Layout()
         {
             Rect r=Screen.safeArea;

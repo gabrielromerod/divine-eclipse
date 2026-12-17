@@ -1186,3 +1186,58 @@ practice.gamepad	D-pad to choose   ·   Bumpers to set rivals   ·   A to play  
 practice.padFight	X to attack   ·   LB, RB and Y for abilities   ·   Start to pause
 practice.padPause	A to resume    ·    X to restart    ·    Y to choose
 practice.padDone	A to restart    ·    Y to choose
+status.checking	PLEASE WAIT
+status.unavailable	NO DATA
+restored.Boot	The game is ready.
+restored.Error	The game is ready again.
+restored.Update	Version check passed. You can play.
+restored.Maintenance	Maintenance has ended. Welcome back.
+restored.Offline	Connection restored.
+missing.Boot	No game configuration was returned. Check for a connection and try again.
+missing.Error	There are no details for the last interruption. Reload to check your session.
+missing.Offline	No connection information is available. Check your network, then try again.
+missing.Maintenance	There’s no service update yet. Try again in a moment.
+missing.Update	The version check returned no information. Try again before entering.
+missing.Intro	The introduction is missing from this installation. Continue to the menu.
+missing.Title	The title art is missing. Check the installation and reload.
+missing.Notice	The test USDC terms are missing. Sign-in is locked until they are available.
+missing.SignIn	No sign-in methods are available. Return to the title screen to try again.
+missing.Setup	No countries are available. Reload the profile choices to continue.
+missing.Tutorial	No lessons are available. You can resume training when the arena is ready.
+missing.Practice	There are no practice champions to select. Return Home to reload the arena.
+missing.Home	No profile details are available. Refresh your session to continue.
+missing.Wallet	Wallet information hasn’t arrived. Return Home and refresh your session.
+missing.Stake	No armor quote is available. Return Home and check the entry rules again.
+missing.Queue	No seats have been assigned yet. Check matchmaking from Home.
+missing.Draft	No champion choices have arrived. Check the room again before funding closes.
+missing.Payment	No payment summary is available. Check the room from Home before signing.
+missing.Loading	The roster hasn’t arrived. Return Home to check the match status.
+missing.Match	No arena snapshot is available. Resume the match from Home.
+missing.Reconnecting	No recent position is available. Reconnect to request a fresh snapshot.
+missing.Abandoned	Your forfeit breakdown hasn’t arrived. Check the receipt in History once the match ends.
+missing.Eliminated	Placement is pending. Check the result from Home after the last battle.
+missing.SuddenDeath	There’s no final order yet. Return to the arena to follow the last battle.
+missing.Victory	Your match receipt hasn’t arrived. Check the standings again.
+missing.Defeat	Your match receipt hasn’t arrived. Check the standings again.
+missing.Cancelled	No refund breakdown is available. Check History for the cancellation receipt.
+missing.Settings	No preferences are available. Return to the menu and reopen Settings.
+missing.Credits	The credits and license notices are missing. Check the installation.
+status.Update	CLIENT VERSION
+status.Error	SESSION INTERRUPTED
+status.Offline	OFFLINE
+status.Maintenance	TEMPORARY OUTAGE
+status.Boot	VERSION CHECK
+status.Title	TITLE ART
+status.Notice	TEST USDC NOTICE
+status.Tutorial	TRAINING SCENE
+status.Practice	PRACTICE SCENE
+status.Intro	OPENING FILM
+status.Settings	PREFERENCES
+status.Credits	LICENSE NOTICES
+status.Victory	FINAL STANDINGS
+status.Defeat	FINAL STANDINGS
+status.Eliminated	PLACEMENT
+status.SuddenDeath	FINAL PHASE
+status.Match	MATCH STREAM
+status.Abandoned	FORFEIT SUMMARY
+status.Cancelled	REFUND STATUS
