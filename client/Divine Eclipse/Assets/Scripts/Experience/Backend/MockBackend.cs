@@ -68,13 +68,13 @@ namespace DivineEclipse.Experience
             while(times.Count>0&&Now-times.Peek()>=60)times.Dequeue();
             Require(times.Count<10,"RATE_LIMITED");times.Enqueue(Now);
             wallet=name;challengeTime=Now;nonce=Guid.NewGuid().ToString("N");
-            return new ChallengeReply{challenge=nonce};
+            return new ChallengeReply{challenge=nonce,expiresAt=Now+300};
         }
         public async Task Verify(string name,string challenge,string signature)
         {
             await Wait();
             string expected=nonce;nonce=null;
-            Require(Scenario!=Scenario.ExpiredChallenge&&Now-challengeTime<300,"CHALLENGE_EXPIRED");
+            Require(Scenario!=Scenario.ExpiredChallenge&&Now-challengeTime<=300,"CHALLENGE_EXPIRED");
             Require(Scenario!=Scenario.BadSignature&&wallet==name&&expected!=null&&challenge==expected&&
                 signature=="dev:"+name+":"+challenge,"BAD_SIGNATURE");
             var profile=store.Read(name);
@@ -98,6 +98,7 @@ namespace DivineEclipse.Experience
             Save();
         }
         public async Task CompleteTutorial(){await Wait();User.tutorial=true;User.lesson=0;Save();}
+        public void Acknowledge(string id){if(User?.pendingResult==id){User.pendingResult=null;Checkpoint();}}
         public void SaveLesson(int step){if(!User.tutorial){User.lesson=step;Checkpoint();}}
         public async Task<FaucetReply> Faucet()
         {

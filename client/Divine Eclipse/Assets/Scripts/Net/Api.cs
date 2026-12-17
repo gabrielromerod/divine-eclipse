@@ -6,7 +6,8 @@ using UnityEngine.Networking;
 namespace DivineEclipse.Net
 {
     /// <summary>The HTTP connection to the server. Every call returns the parsed reply or throws <see cref="ApiException"/>.</summary>
-    public static class Api
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public static partial class Api
     {
         public static string Token;
 

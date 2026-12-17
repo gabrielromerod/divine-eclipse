@@ -20,6 +20,7 @@ namespace DivineEclipse.Experience
         Task SaveProfile(string name,string country,string avatar);
         Task CompleteTutorial();
         void SaveLesson(int step);
+        void Acknowledge(string id);
     }
     public interface IWallet
     {

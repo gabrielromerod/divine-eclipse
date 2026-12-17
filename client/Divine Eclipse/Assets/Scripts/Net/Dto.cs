@@ -4,7 +4,7 @@ namespace DivineEclipse.Net
 {
     // The JSON shapes the server returns. Field names match the server exactly.
     [Serializable] public sealed class ErrorReply { public string code, message; }
-    [Serializable] public sealed class ChallengeReply { public string challenge; }
+    [Serializable] public sealed class ChallengeReply { public string challenge; public long expiresAt; }
     [Serializable] public sealed class TokenReply { public string token; }
     [Serializable] public sealed class FaucetReply { public long balance; }
     [Serializable] public sealed class QueueReply { public string status, matchId; }
@@ -40,11 +40,14 @@ namespace DivineEclipse.Net
         public HistoryRow[] history;
     }
 
+    [Serializable] public sealed class CurveReply { public int baseDurability,maxGain; public long midpoint; }
+
     [Serializable] public sealed class ConfigReply
     {
         public string rulesVersion;
         public long ticket, maxEntryStake, maxArmor;
-        public int roomSize, fundingSeconds, preparationSeconds;
+        public int roomSize, fundingSeconds, preparationSeconds, combatEndSeconds, suddenDeathSeconds;
+        public CurveReply curve;
     }
 
     [Serializable] public sealed class QuoteReply { public long stake, durability; public long[] pieceValues; }

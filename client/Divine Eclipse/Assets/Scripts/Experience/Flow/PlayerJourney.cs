@@ -1,0 +1,157 @@
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using DivineEclipse.Net;
+
+namespace DivineEclipse.Experience
+{
+    // The presentation observes Flow and Match. All service calls are issued
+    // here, including polling, retries and the equivalent scripted demo actions.
+    public sealed partial class PlayerJourney : IDisposable
+    {
+        public readonly AppFlow Flow=new AppFlow();
+        public event Action<string> Alert;
+        public event Action Refreshed;
+        public Account Account=>host.User;
+        public MatchModel Match=>host.Current;
+        public RuleSet Rules=>host.Rules;
+        public Adapter Mode=>host.Mode;
+        public long Now=>host.Now;
+        public Scenario Scenario=>(host as MockBackend)?.Scenario??Scenario.Normal;
+        public Receipt Selected {get;private set;}
+        public IMatch Controls=>host;
+        public bool NeedsTutorial=>Account==null||!Account.tutorial;
+        public bool InRoom=>!string.IsNullOrEmpty(Account?.openMatchId);
+        public bool CanSwitch=>!InRoom&&Account?.queued!=true&&!processing;
+        public bool InMatch=>Flow.Here==Page.Match||Flow.Here==Page.Reconnecting||Flow.Here==Page.Eliminated||Flow.Here==Page.SuddenDeath;
+        public bool Consent {get; private set;}
+        public bool Replay {get;private set;}
+        public bool Live=>Mode==Adapter.Live;
+        public int Generation {get;private set;}
+        bool disposed,processing;
+        IGameBackend host;
+        public PlayerJourney(IGameBackend adapter){Attach(adapter);}
+        void Attach(IGameBackend service)
+        {
+            host=service;host.Changed+=Refresh;host.Error+=OnError;
+        }
+        void Release()
+        {
+            Generation++;processing=false;host.Changed-=Refresh;host.Error-=OnError;
+            host.Dispose();Selected=null;Consent=false;
+        }
+        public void Switch(IGameBackend service)
+        {
+            if(!CanSwitch)throw new InvalidOperationException("ALREADY_IN_MATCH");
+            Release();Attach(service);Flow.Go(Page.Boot,PanelState.Loading);
+        }
+        public void Dispose(){if(!disposed){disposed=true;Release();}}
+        public void Checkpoint()=>host.Checkpoint();
+        public void Force(Scenario value)
+        {
+            if(host is MockBackend mock)mock.Force(value);
+        }
+        void Refresh()=>Refreshed?.Invoke();
+        void OnError(string code)
+        {
+            if(code=="QUEUE_TIMEOUT"&&Flow.Here==Page.Queue)Flow.Show(PanelState.Error,code);
+            else Alert?.Invoke(code);
+        }
+        public static string Code(Exception e)
+        {
+            if(e is ApiException a)return a.Code;
+            if(e is TimeoutException)return "TIMEOUT";
+            if(e is InvalidOperationException||e is ArgumentException||e is System.IO.InvalidDataException)
+                return e.Message.Split(':')[0];
+            return "UNKNOWN";
+        }
+        public void Error(string code)
+        {
+            var target=code switch{
+                "MAINTENANCE"=>Page.Maintenance,"UPDATE_REQUIRED"=>Page.Update,
+                "NO_CONNECTION" or "TIMEOUT"=>Page.Offline,
+                _=>Flow.Here==Page.Boot?Page.Error:Flow.Here
+            };
+            if(target!=Flow.Here&&Flow.Allows(target))Flow.Go(target,PanelState.Error,code);
+            else Flow.Show(PanelState.Error,code);
+        }
+        async Task Run(Func<IGameBackend,Task> action,Action done=null,string pending=null)
+        {
+            if(processing||disposed)return;
+            int gen=Generation,visit=Flow.Visit;
+            processing=true;
+            try
+            {
+                Flow.Show(PanelState.Loading,pending);
+                await action(host);
+                if(gen!=Generation||visit!=Flow.Visit)return;
+                if(done!=null)done();else Flow.Show();
+            }
+            catch(OperationCanceledException){ }
+            catch(Exception e)
+            {
+                if(gen==Generation&&visit==Flow.Visit)Error(Code(e));
+            }
+            finally{if(gen==Generation)processing=false;}
+        }
+        public Task Boot(bool playIntro,string restoreWallet=null)
+        {
+            if(processing)return Task.CompletedTask;
+            Flow.Go(Page.Boot,PanelState.Loading);
+            bool resume=!Live&&!string.IsNullOrEmpty(restoreWallet);
+            return Run(async h=>{
+                await h.Config();
+                if(resume)await Authenticate(h,restoreWallet);
+            },()=>{
+                Consent=resume;
+                if(resume)AfterLogin();
+                else Flow.Go(playIntro?Page.Intro:Page.Title);
+            });
+        }
+        public void Play()=>Flow.Go(Account!=null?Page.Home:Consent?Page.SignIn:Page.Notice);
+        public void Accept(){Consent=true;Flow.Go(Page.SignIn);}
+        public void IntroDone()=>Flow.Go(Flow.From==Page.Settings?Page.Settings:Page.Title);
+        static async Task Authenticate(IGameBackend h,string wallet)
+        {
+            var challenge=await h.Challenge(wallet);
+            await h.Verify(wallet,challenge.challenge,"dev:"+wallet+":"+challenge.challenge);
+            await h.Me();
+        }
+        public Task SignIn(string name)
+        {
+            if(!Consent)throw new InvalidOperationException("NOTICE_REQUIRED");
+            return Run(h=>Authenticate(h,(name??"").Trim().ToLowerInvariant()),AfterLogin);
+        }
+        void AfterLogin()
+        {
+            Replay=false;
+            Flow.Go(string.IsNullOrEmpty(Account.name)?Page.Setup:NeedsTutorial?Page.Tutorial:Page.Home);
+        }
+        public Task Profile(string name,string country,string avatar)=>Run(h=>h.SaveProfile(name,country,avatar),AfterLogin);
+        public void Tutorial()
+        {
+            if(InRoom||Account?.queued==true){OnError("ALREADY_IN_MATCH");return;}
+            Replay=!NeedsTutorial;Flow.Go(Page.Tutorial);
+        }
+        public void SaveLesson(int step)=>host.SaveLesson(step);
+        public Task CompleteTutorial()=>Run(h=>h.CompleteTutorial(),()=>Flow.Go(Page.Home));
+        public void SignOut()
+        {
+            if(processing)return;
+            Generation++;host.SignOut();Selected=null;Consent=false;
+            Flow.Go(Page.Boot);Flow.Go(Page.Title);
+        }
+        public Task Home()=>Run(async h=>{await h.Me();},()=>Flow.Go(Page.Home));
+        public void Go(Page page)
+        {
+            if((page==Page.Stake||page==Page.Queue||page==Page.Draft||page==Page.Payment)&&NeedsTutorial)
+                throw new InvalidOperationException("TUTORIAL_REQUIRED");
+            Flow.Go(page);
+        }
+        public void Tick(float seconds)
+        {
+            if(disposed)return;
+            host.Step(seconds);
+        }
+    }
+}

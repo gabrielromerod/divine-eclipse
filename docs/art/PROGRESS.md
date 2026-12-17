@@ -13,6 +13,11 @@ External operations for this pass include Git ref checks and local commits, Unit
 - Backend model and recovery journal added. MatchRun replays player input against a fresh test bank and ledger, then invokes the server finish routine. Timeline 6.7.0 is installed. Reopened Unity in a persistent foreground process after the first detached CLI session exited. Verification pending.
 - Implemented the mock wallet, queue, payment deadlines, draft, world projection, event de-duplication, simulated operator and match receipts in Assets/Scripts/Experience/Backend. Verifying against deterministic runs next.
 - Four Unity Edit Mode cases passed for restart equivalence, interrupted funding, refund and abandonment. See art/evidence/ui/recovery.jsonl. Bot wins are excluded from mock pantheon rankings, following MatchDirector.
+- Preparing an isolated Apple Silicon Python environment under art/.scratch/journey/voice for the local Kokoro narrator. Only synthesis dependencies and approved weights enter this cache.
+- Wrapped the HTTP and WebSocket clients in LiveBackend. Added guarded adapter replacement, sequenced resumption and browser socket transport. Live profile preferences fall back to local device storage for fields the server lacks.
+- Added the app page graph and guarded coordinator. Local Kokoro 0.9.4 synthesized a 4.15 s English test with the approved af_heart voice from f3ff3571 and no speech service.
+- Reviewed the Unity 6000.7 runtime panel and USS property documentation. Fetching only the unmodified Cinzel and Lato fonts and their SIL OFL notices for the client.
+- Seven Edit Mode tests pass, including both adapters' contract, every directed page pair and every match phase pair. See art/evidence/ui/flow.jsonl.
 
 ## Presentation polish · 2026-12-16
 
