@@ -125,6 +125,12 @@ namespace DivineEclipse.Experience
                 if(gen!=Generation)return;
                 if(Match.Abandoned)ExplainExit();
                 else if(Match.Terminal)FinishRoute();
+                else if(Match.Eliminated)
+                {
+                    TimeoutExit=false;
+                    Flow.Go(Page.Match);
+                    EndTick(0);
+                }
                 else Flow.Go(Page.Home);
             }
             catch(Exception e){if(gen==Generation){Alert?.Invoke(Code(e));Flow.Go(Page.Home);}}

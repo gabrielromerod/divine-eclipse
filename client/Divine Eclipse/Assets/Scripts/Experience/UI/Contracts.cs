@@ -16,6 +16,7 @@ namespace DivineEclipse.Experience
         string ContractText(string kind)
         {
             var rules=App.Rules;
+            if(App.Guided&&Has("preview."+kind))return T("preview."+kind,rules.altarSeconds);
             if(kind=="AltarOfFaith")return T("goal."+kind,
                 Show(rules.contracts.Single(x=>x.kind==kind).reward/rules.tickCap),rules.altarSeconds,rules.tickCap);
             return T(Has("goal."+kind)?"goal."+kind:"goal.unknown");
@@ -148,7 +149,7 @@ namespace DivineEclipse.Experience
                     Btn(row,"split.decline",()=>App.Respond(id,false),"half");
                     Btn(row,"split.agree",()=>App.Respond(id,true),"primary half");
                 }
-                LabelAt(content,T("split.finish"),"copy small quiet space");
+                LabelAt(content,T(App.Guided?"preview.split":"split.finish"),"copy small quiet space");
                 Focus(curtain);
             }
             Refresh(0);modalTick=Refresh;

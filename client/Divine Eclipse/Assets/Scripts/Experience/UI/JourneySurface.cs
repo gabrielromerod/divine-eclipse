@@ -84,6 +84,7 @@ namespace DivineEclipse.Experience
             page.pickingMode=PickingMode.Ignore;
             if(painters.TryGetValue(key,out var draw))draw();
             else if(key!=Page.Practice)Basic();
+            if(Presenter!=null)GuideDock();
             if(entering)Opened?.Invoke(key);
             if(!Modal)Focus(page,focused);
         }
@@ -203,13 +204,14 @@ namespace DivineEclipse.Experience
         }
         void ModeTag(VisualElement el)
         {
-            var label=LabelAt(el,T(App.Live?"mode.live":"mode.mock"),"kicker pill","mode");
+            var label=LabelAt(el,T(App.Guided?"mode.demo":App.Live?"mode.live":"mode.mock"),"kicker pill","mode");
             label.pickingMode=PickingMode.Position;
             label.RegisterCallback<PointerDownEvent>(_=>DebugTap());
         }
         void Footer(VisualElement parent)
         {
             var foot=Box(parent,"footer");
+            if(Presenter!=null){foot.style.height=62;return;}
             ModeTag(foot);
             LabelAt(foot,T("money.note"),"small quiet");
         }

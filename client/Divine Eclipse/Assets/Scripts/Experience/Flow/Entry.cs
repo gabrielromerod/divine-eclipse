@@ -269,6 +269,7 @@ namespace DivineEclipse.Experience
             }
             else if(Paid&&Match.Playing)
             {
+                if(readyTime==0)Flow.Show();
                 readyTime+=dt;
                 if(readyTime>1.2f)EnterArena();
             }

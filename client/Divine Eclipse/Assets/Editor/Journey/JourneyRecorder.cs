@@ -82,7 +82,7 @@ namespace DivineEclipse.Tools
             Application.runInBackground=true;
             QualitySettings.vSyncCount=0;Application.targetFrameRate=-1;
             Application.logMessageReceived+=Message;
-            host.Options.subtitles=true;host.Options.voice=1;
+            host.Options.temporary=true;host.Options.subtitles=true;host.Options.voice=1;
             layers=new Material(AssetDatabase.LoadAssetAtPath<Shader>("Assets/Editor/Journey/Proof.shader"));
             Texture(out scene);Texture(out play);Texture(out sheet);Texture(out image);
             pixels=new Texture2D(width,height,TextureFormat.RGB24,false);
@@ -90,6 +90,7 @@ namespace DivineEclipse.Tools
             host.BeforeDisplay=view=>{
                 lens=view.lens;lens.targetTexture=scene;
                 var screen=view.hud.GetComponent<PanelRenderer>();
+                if(hudPanel)Object.Destroy(hudPanel);
                 hudPanel=Object.Instantiate(screen.panelSettings);
                 Panel(hudPanel,play);screen.panelSettings=hudPanel;
                 if(view.hud.Root==null)throw new Exception("Missing practice panel");
@@ -212,6 +213,8 @@ namespace DivineEclipse.Tools
             App.SignIn("northstar").GetAwaiter().GetResult();
             if(!kind.StartsWith("training")&&kind!="tutorial")App.Account.tutorial=true;
             App.Profile("Northstar","PE","Zeus").GetAwaiter().GetResult();
+            if(kind.StartsWith("force")){yield return ScenarioPass();yield break;}
+            if(kind.StartsWith("demo")||kind.StartsWith("pilot")){yield return DemoPass();yield break;}
             if(kind.StartsWith("record")){yield return RecordPass();yield break;}
             if(kind.StartsWith("ending")){yield return EndPass();yield break;}
             if(kind.StartsWith("battle")){yield return BattlePass();yield break;}
