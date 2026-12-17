@@ -1,0 +1,2071 @@
+{
+  "parts": [
+    {
+      "id": "DE_Japanese_Outcrop",
+      "style": "Rock",
+      "boxes": [],
+      "triangles": 60
+    },
+    {
+      "id": "DE_Japanese_Hearth",
+      "style": "Smoke",
+      "boxes": [],
+      "triangles": 144
+    },
+    {
+      "id": "DE_Japanese_Swallow",
+      "style": "Flight",
+      "boxes": [],
+      "triangles": 48
+    },
+    {
+      "id": "DE_Japanese_Pennant",
+      "style": "Banner",
+      "boxes": [],
+      "triangles": 74
+    },
+    {
+      "id": "DE_Japanese_Standard",
+      "style": "Stone",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.6600000000000001,
+          "z": 0,
+          "w": 0.21,
+          "h": 3.92,
+          "d": 0.21
+        }
+      ],
+      "triangles": 108
+    },
+    {
+      "id": "DE_Japanese_Tenshu",
+      "style": "Stone",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0.34,
+          "z": 0,
+          "w": 8.02,
+          "h": 3.55,
+          "d": 6.94
+        },
+        {
+          "x": 0,
+          "y": 3.25,
+          "z": 0,
+          "w": 6.77,
+          "h": 2.69,
+          "d": 5.57
+        }
+      ],
+      "triangles": 12150
+    },
+    {
+      "id": "DE_Japanese_Machiya",
+      "style": "Stone",
+      "boxes": [
+        {
+          "x": 0,
+          "y": -0.22999999999999998,
+          "z": 0,
+          "w": 4.41,
+          "h": 5.2,
+          "d": 3.65
+        }
+      ],
+      "triangles": 2916
+    },
+    {
+      "id": "DE_Japanese_VermilionTorii",
+      "style": "Stone",
+      "boxes": [
+        {
+          "x": 2.65,
+          "y": 1.83,
+          "z": 0,
+          "w": 0.486,
+          "h": 4.61,
+          "d": 0.49
+        },
+        {
+          "x": -2.65,
+          "y": 1.83,
+          "z": 0,
+          "w": 0.486,
+          "h": 4.61,
+          "d": 0.49
+        }
+      ],
+      "triangles": 624
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "style": "Leaves",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 0.9999999999999999,
+          "z": 0,
+          "w": 0.63,
+          "h": 2.5999999999999996,
+          "d": 0.66
+        }
+      ],
+      "triangles": 628
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "style": "Leaves",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.25,
+          "z": 0,
+          "w": 0.59,
+          "h": 3.0999999999999996,
+          "d": 0.59
+        }
+      ],
+      "triangles": 556
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "style": "Leaves",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.6500000000000001,
+          "z": 0,
+          "w": 0.22,
+          "h": 3.9,
+          "d": 0.22
+        }
+      ],
+      "triangles": 248
+    },
+    {
+      "id": "DE_Japanese_BambooBrush0",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1984
+    },
+    {
+      "id": "DE_Japanese_SilverGrass1",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1984
+    },
+    {
+      "id": "DE_Japanese_BambooBrush2",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1304
+    },
+    {
+      "id": "DE_Japanese_SilverGrass3",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1384
+    },
+    {
+      "id": "DE_Japanese_BambooBrush4",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1984
+    },
+    {
+      "id": "DE_Japanese_SilverGrass5",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1984
+    },
+    {
+      "id": "DE_Japanese_KoiPondFord",
+      "style": "Horizon",
+      "boxes": [],
+      "triangles": 344
+    },
+    {
+      "id": "DE_Japanese_KoiPondBank",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 876
+    },
+    {
+      "id": "DE_Japanese_KoiPond",
+      "style": "Water",
+      "boxes": [],
+      "triangles": 952
+    },
+    {
+      "id": "DE_Japanese_Koi",
+      "style": "Koi",
+      "boxes": [],
+      "triangles": 776
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "style": "Pulse",
+      "boxes": [
+        {
+          "x": 0,
+          "y": 1.175,
+          "z": 0,
+          "w": 0.4,
+          "h": 2.9499999999999997,
+          "d": 0.4
+        }
+      ],
+      "triangles": 172
+    },
+    {
+      "id": "DE_Japanese_InlandSea",
+      "style": "Water",
+      "boxes": [],
+      "triangles": 216
+    },
+    {
+      "id": "DE_Japanese_PineIslands",
+      "style": "Horizon",
+      "boxes": [],
+      "triangles": 2852
+    },
+    {
+      "id": "DE_Japanese_Sedge0",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1440
+    },
+    {
+      "id": "DE_Japanese_Sedge1",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1440
+    },
+    {
+      "id": "DE_Japanese_Sedge2",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1440
+    },
+    {
+      "id": "DE_Japanese_Sedge3",
+      "style": "Grass",
+      "boxes": [],
+      "triangles": 1440
+    },
+    {
+      "id": "DE_Japanese_CherryDrift",
+      "style": "Blossom",
+      "boxes": [],
+      "triangles": 1116
+    }
+  ],
+  "spots": [
+    {
+      "id": "DE_Japanese_Tenshu",
+      "x": 56.79,
+      "y": 1.52,
+      "z": -1.72,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_VermilionTorii",
+      "x": 45,
+      "y": 0.0,
+      "z": 16,
+      "yaw": 63.435,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_VermilionTorii",
+      "x": 48.1,
+      "y": 0.0,
+      "z": 17.55,
+      "yaw": 63.435,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 49,
+      "y": 0.0,
+      "z": -39.53,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 49,
+      "y": 0.0,
+      "z": -44.47,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Standard",
+      "x": 69,
+      "y": 0.0,
+      "z": 18,
+      "yaw": 74,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Pennant",
+      "x": 68.8943,
+      "y": 1.89,
+      "z": 17.9697,
+      "yaw": 74,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Standard",
+      "x": 61,
+      "y": 0.408,
+      "z": 5,
+      "yaw": 48,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Pennant",
+      "x": 60.9183,
+      "y": 2.3205,
+      "z": 4.9264,
+      "yaw": 48,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 28.4958,
+      "y": 0.0,
+      "z": 18.5571,
+      "yaw": 13050.0,
+      "size": 0.8896
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 35.8476,
+      "y": 0.0,
+      "z": 24.5846,
+      "yaw": 13266.0,
+      "size": 0.7147
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 33.0027,
+      "y": 0.0,
+      "z": 18.3097,
+      "yaw": 13698.0,
+      "size": 0.6992
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 32.6914,
+      "y": 0.0,
+      "z": 27.8114,
+      "yaw": 13914.0,
+      "size": 0.8698
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 26.5029,
+      "y": 0.0,
+      "z": 20.5946,
+      "yaw": 14130.0,
+      "size": 0.6757
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 35.9409,
+      "y": 0.0,
+      "z": 21.7361,
+      "yaw": 14346.0,
+      "size": 0.6872
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 25.9144,
+      "y": 0.0,
+      "z": 23.3832,
+      "yaw": 15210.0,
+      "size": 0.6907
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 30.8557,
+      "y": 0.0,
+      "z": 17.902,
+      "yaw": 19314.0,
+      "size": 0.8808
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 34.5499,
+      "y": 0.0,
+      "z": 26.6617,
+      "yaw": 19530.0,
+      "size": 0.9528
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 34.9583,
+      "y": 0.0,
+      "z": 19.7841,
+      "yaw": 19962.0,
+      "size": 0.7322
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 30.2534,
+      "y": 0.0,
+      "z": 28.0451,
+      "yaw": 20178.0,
+      "size": 0.7055
+    },
+    {
+      "id": "DE_Japanese_BambooBrush0",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_SilverGrass1",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 61.8476,
+      "y": 0.0,
+      "z": -32.4154,
+      "yaw": 13266.0,
+      "size": 0.7361
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 52.3551,
+      "y": 0.0,
+      "z": -31.8941,
+      "yaw": 13482.0,
+      "size": 0.7305
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 59.0027,
+      "y": 0.0,
+      "z": -38.6903,
+      "yaw": 13698.0,
+      "size": 0.8141
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 58.6914,
+      "y": 0.0424,
+      "z": -29.1886,
+      "yaw": 13914.0,
+      "size": 0.7558
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 52.5029,
+      "y": 0.0,
+      "z": -36.4054,
+      "yaw": 14130.0,
+      "size": 0.7051
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 61.9409,
+      "y": 0.0,
+      "z": -35.2639,
+      "yaw": 14346.0,
+      "size": 0.9702
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 60.5499,
+      "y": 0.0,
+      "z": -30.3383,
+      "yaw": 19530.0,
+      "size": 0.9857
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 51.909,
+      "y": 0.0,
+      "z": -34.3023,
+      "yaw": 19746.0,
+      "size": 0.734
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 60.9583,
+      "y": 0.0,
+      "z": -37.2159,
+      "yaw": 19962.0,
+      "size": 0.772
+    },
+    {
+      "id": "DE_Japanese_BambooBrush2",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_SilverGrass3",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 44.3551,
+      "y": 0.6508,
+      "z": -3.8941,
+      "yaw": 13482.0,
+      "size": 0.858
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 51.0027,
+      "y": 1.52,
+      "z": -10.6903,
+      "yaw": 13698.0,
+      "size": 1.0421
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 46.2103,
+      "y": 0.7608,
+      "z": -1.7306,
+      "yaw": 14562.0,
+      "size": 0.9456
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 48.1733,
+      "y": 1.52,
+      "z": -11.0325,
+      "yaw": 14778.0,
+      "size": 0.7068
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 48.9367,
+      "y": 1.1502,
+      "z": -0.9004,
+      "yaw": 15642.0,
+      "size": 0.8849
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 44.092,
+      "y": 0.9381,
+      "z": -7.3861,
+      "yaw": 16938.0,
+      "size": 0.7194
+    },
+    {
+      "id": "DE_Japanese_Madake",
+      "x": 52.9583,
+      "y": 1.52,
+      "z": -9.2159,
+      "yaw": 19962.0,
+      "size": 0.7599
+    },
+    {
+      "id": "DE_Japanese_BambooBrush4",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_SilverGrass5",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Machiya",
+      "x": 34.8481,
+      "y": 0.0,
+      "z": -22.8861,
+      "yaw": -90,
+      "size": 0.8424
+    },
+    {
+      "id": "DE_Japanese_Hearth",
+      "x": 34.8481,
+      "y": 2.7969,
+      "z": -22.8861,
+      "yaw": 90,
+      "size": 0.8424
+    },
+    {
+      "id": "DE_Japanese_Machiya",
+      "x": 29.8892,
+      "y": 0.0,
+      "z": -17.9416,
+      "yaw": -75,
+      "size": 0.8913
+    },
+    {
+      "id": "DE_Japanese_Machiya",
+      "x": 47.5636,
+      "y": 1.3616,
+      "z": -18.0632,
+      "yaw": 30,
+      "size": 0.8186
+    },
+    {
+      "id": "DE_Japanese_Machiya",
+      "x": 48.6276,
+      "y": 0.0,
+      "z": -29.1384,
+      "yaw": 150,
+      "size": 0.8125
+    },
+    {
+      "id": "DE_Japanese_Hearth",
+      "x": 48.6276,
+      "y": 2.6976,
+      "z": -29.1384,
+      "yaw": 90,
+      "size": 0.8125
+    },
+    {
+      "id": "DE_Japanese_KoiPondFord",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_KoiPondBank",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_KoiPond",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Koi",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 68.5885,
+      "y": 0.0,
+      "z": 31.7508,
+      "yaw": 105.894,
+      "size": 0.8219
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 52.5926,
+      "y": 0.0,
+      "z": 12.7058,
+      "yaw": 261.963,
+      "size": 0.9733
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 48.7082,
+      "y": 0.0,
+      "z": 25.0076,
+      "yaw": 438.074,
+      "size": 0.9253
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 38.6519,
+      "y": 0.0,
+      "z": -2.4727,
+      "yaw": 395.731,
+      "size": 0.9516
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 72.9079,
+      "y": 0.0,
+      "z": 39.2729,
+      "yaw": 384.208,
+      "size": 0.9116
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 50.3125,
+      "y": 1.52,
+      "z": -13.1402,
+      "yaw": 157.223,
+      "size": 0.9153
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 35.5398,
+      "y": 0.0,
+      "z": -6.9528,
+      "yaw": 338.718,
+      "size": 0.9905
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 56.9877,
+      "y": 0.0,
+      "z": 12.5723,
+      "yaw": 317.334,
+      "size": 0.8158
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 52.8673,
+      "y": 0.0,
+      "z": 42.9471,
+      "yaw": 173.27,
+      "size": 0.8775
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 42.8409,
+      "y": 0.0,
+      "z": 31.7077,
+      "yaw": 280.605,
+      "size": 0.8544
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 42.0393,
+      "y": 0.0,
+      "z": 0.781,
+      "yaw": 148.772,
+      "size": 0.8423
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 37.5923,
+      "y": 0.0,
+      "z": 0.1837,
+      "yaw": 362.934,
+      "size": 0.9717
+    },
+    {
+      "id": "DE_Japanese_Toro",
+      "x": 48.0147,
+      "y": 0.3493,
+      "z": 2.1523,
+      "yaw": 156.618,
+      "size": 0.8716
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 74.0737,
+      "y": 0.0,
+      "z": -35.6548,
+      "yaw": 373.783,
+      "size": 0.863
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 62.7032,
+      "y": 0.0,
+      "z": -56.1512,
+      "yaw": 329.267,
+      "size": 0.9882
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 74.1662,
+      "y": 0.0,
+      "z": -51.9604,
+      "yaw": 311.948,
+      "size": 0.9744
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 64.8603,
+      "y": 0.0,
+      "z": -36.6674,
+      "yaw": 106.588,
+      "size": 0.7622
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 73.0299,
+      "y": 0.0,
+      "z": -62.7095,
+      "yaw": 398.832,
+      "size": 0.6763
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 62.4777,
+      "y": 0.0,
+      "z": -50.5278,
+      "yaw": 447.66,
+      "size": 0.685
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 75.2742,
+      "y": 0.0,
+      "z": -33.0337,
+      "yaw": 301.219,
+      "size": 0.9895
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 70.5066,
+      "y": 0.1712,
+      "z": -22.9182,
+      "yaw": 270.7,
+      "size": 1.1881
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 54.7886,
+      "y": 0.0,
+      "z": -47.9803,
+      "yaw": 298.369,
+      "size": 0.8283
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 73.4784,
+      "y": 0.0,
+      "z": -25.1741,
+      "yaw": 360.102,
+      "size": 1.053
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 72.5907,
+      "y": 0.0,
+      "z": -29.0617,
+      "yaw": 275.558,
+      "size": 1.0951
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 70.6469,
+      "y": 0.0,
+      "z": -56.0565,
+      "yaw": 90.498,
+      "size": 1.0135
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 76.2367,
+      "y": 0.0,
+      "z": -62.0778,
+      "yaw": 449.941,
+      "size": 1.0004
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 71.1351,
+      "y": 0.0,
+      "z": -38.0583,
+      "yaw": 351.848,
+      "size": 0.7593
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 55.3154,
+      "y": 0.0,
+      "z": -52.8918,
+      "yaw": 300.803,
+      "size": 0.997
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 75.9192,
+      "y": 0.0,
+      "z": -45.1406,
+      "yaw": 415.754,
+      "size": 1.219
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 64.9404,
+      "y": 0.0,
+      "z": -41.3383,
+      "yaw": 164.338,
+      "size": 0.7906
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 53.6139,
+      "y": 0.0,
+      "z": -50.2703,
+      "yaw": 226.69,
+      "size": 0.847
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 73.6292,
+      "y": 0.0,
+      "z": -46.5976,
+      "yaw": 342.849,
+      "size": 0.8418
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 73.3884,
+      "y": 0.0,
+      "z": -40.7326,
+      "yaw": 228.362,
+      "size": 0.7544
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 75.9242,
+      "y": 0.0,
+      "z": -38.1144,
+      "yaw": 366.454,
+      "size": 0.7468
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 58.0673,
+      "y": 0.0,
+      "z": -51.4213,
+      "yaw": 173.558,
+      "size": 0.9116
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 75.0985,
+      "y": 0.0,
+      "z": -58.9302,
+      "yaw": 168.14,
+      "size": 0.8313
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 53.7771,
+      "y": 0.0,
+      "z": -44.9696,
+      "yaw": 124.365,
+      "size": 0.6679
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 76.146,
+      "y": 0.0,
+      "z": -23.3523,
+      "yaw": 434.514,
+      "size": 0.9095
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 71.9324,
+      "y": 0.0,
+      "z": -33.0329,
+      "yaw": 255.185,
+      "size": 0.7517
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 70.2447,
+      "y": 0.0,
+      "z": -58.7646,
+      "yaw": 114.409,
+      "size": 1.0462
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 65.031,
+      "y": 0.0,
+      "z": -52.1626,
+      "yaw": 130.404,
+      "size": 1.0046
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 63.6099,
+      "y": 0.0,
+      "z": -60.0276,
+      "yaw": 304.159,
+      "size": 0.9738
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 76.0363,
+      "y": 0.0,
+      "z": -55.1654,
+      "yaw": 412.01,
+      "size": 1.1446
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 70.282,
+      "y": 0.0,
+      "z": -62.966,
+      "yaw": 93.802,
+      "size": 1.1229
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 58.9619,
+      "y": 0.0,
+      "z": -56.8408,
+      "yaw": 158.352,
+      "size": 0.6993
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 62.7046,
+      "y": 0.0,
+      "z": -39.8139,
+      "yaw": 336.236,
+      "size": 0.7338
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 58.6226,
+      "y": 0.0,
+      "z": -48.5088,
+      "yaw": 266.242,
+      "size": 0.701
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 73.2027,
+      "y": 0.0,
+      "z": -57.0776,
+      "yaw": 267.987,
+      "size": 1.0459
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 76.7706,
+      "y": 0.0,
+      "z": -30.5372,
+      "yaw": 335.243,
+      "size": 0.7396
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 62.0285,
+      "y": 0.0,
+      "z": -53.1853,
+      "yaw": 241.264,
+      "size": 0.9052
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 58.81,
+      "y": 0.0,
+      "z": -54.08,
+      "yaw": 108.241,
+      "size": 0.7535
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 75.8928,
+      "y": 0.0,
+      "z": -49.5553,
+      "yaw": 93.595,
+      "size": 0.6788
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 72.1414,
+      "y": 0.0,
+      "z": -43.2625,
+      "yaw": 252.091,
+      "size": 1.1404
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 64.4705,
+      "y": 0.0,
+      "z": -34.1718,
+      "yaw": 387.494,
+      "size": 0.642
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 75.7012,
+      "y": 0.0,
+      "z": -26.751,
+      "yaw": 344.634,
+      "size": 0.8893
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 70.2305,
+      "y": 0.0,
+      "z": -30.8154,
+      "yaw": 117.799,
+      "size": 0.65
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 63.0794,
+      "y": 0.0,
+      "z": -29.5881,
+      "yaw": 235.82,
+      "size": 0.8178
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 51.0079,
+      "y": 0.0,
+      "z": -48.359,
+      "yaw": 206.843,
+      "size": 0.7767
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 62.6468,
+      "y": 0.0,
+      "z": -48.0113,
+      "yaw": 199.449,
+      "size": 0.647
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 51.6629,
+      "y": 0.7715,
+      "z": -24.9878,
+      "yaw": 190.961,
+      "size": 0.8028
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 58.2881,
+      "y": 0.0,
+      "z": -45.8012,
+      "yaw": 169.879,
+      "size": 0.7867
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 57.004,
+      "y": 0.1071,
+      "z": 6.6736,
+      "yaw": 388.297,
+      "size": 0.7555
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 61.184,
+      "y": 0.0,
+      "z": 53.638,
+      "yaw": 209.079,
+      "size": 1.1274
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 35.6087,
+      "y": 0.0,
+      "z": -3.5014,
+      "yaw": 396.096,
+      "size": 1.0597
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 38.9296,
+      "y": 0.0,
+      "z": 2.6762,
+      "yaw": 104.205,
+      "size": 0.6747
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 72.6612,
+      "y": 0.361,
+      "z": -4.8929,
+      "yaw": 225.269,
+      "size": 1.0925
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 24.63,
+      "y": 0.0,
+      "z": -19.3645,
+      "yaw": 287.458,
+      "size": 1.0145
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 66.1172,
+      "y": 0.0,
+      "z": 25.2582,
+      "yaw": 125.121,
+      "size": 1.1217
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 70.3652,
+      "y": 0.0,
+      "z": 55.8682,
+      "yaw": 366.785,
+      "size": 0.808
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 61.3983,
+      "y": 0.0,
+      "z": 58.2461,
+      "yaw": 438.313,
+      "size": 0.7415
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 48.8541,
+      "y": 0.0232,
+      "z": 4.9824,
+      "yaw": 226.499,
+      "size": 1.0018
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 71.4243,
+      "y": 0.0,
+      "z": 61.1308,
+      "yaw": 222.085,
+      "size": 0.6871
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 47.0351,
+      "y": 0.0,
+      "z": 44.9612,
+      "yaw": 334.466,
+      "size": 1.0548
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 73.2515,
+      "y": 0.0,
+      "z": 8.1436,
+      "yaw": 295.485,
+      "size": 1.117
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 75.3932,
+      "y": 0.0,
+      "z": -3.0482,
+      "yaw": 207.868,
+      "size": 1.1097
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 75.6869,
+      "y": 0.0,
+      "z": 47.6956,
+      "yaw": 436.802,
+      "size": 1.0001
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 21.1005,
+      "y": 0.0,
+      "z": 15.1398,
+      "yaw": 384.78,
+      "size": 0.7589
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 63.5266,
+      "y": 0.0,
+      "z": 21.9006,
+      "yaw": 167.498,
+      "size": 1.2196
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 75.8775,
+      "y": 0.0252,
+      "z": -9.4817,
+      "yaw": 299.81,
+      "size": 1.055
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 75.4909,
+      "y": 0.0,
+      "z": 31.3969,
+      "yaw": 358.93,
+      "size": 0.6668
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 70.1486,
+      "y": 0.0,
+      "z": 47.492,
+      "yaw": 283.637,
+      "size": 0.9335
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 71.8207,
+      "y": 0.0,
+      "z": 53.2847,
+      "yaw": 291.535,
+      "size": 0.8011
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 50.4322,
+      "y": 0.0,
+      "z": 10.7214,
+      "yaw": 432.072,
+      "size": 1.146
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 74.1743,
+      "y": 0.0,
+      "z": 60.3816,
+      "yaw": 103.24,
+      "size": 1.1861
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 74.911,
+      "y": 0.0,
+      "z": 15.2061,
+      "yaw": 146.605,
+      "size": 0.9359
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 73.0383,
+      "y": 0.0,
+      "z": 4.4743,
+      "yaw": 424.316,
+      "size": 0.6443
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 72.1396,
+      "y": 0.0,
+      "z": -67.8959,
+      "yaw": 336.338,
+      "size": 1.202
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 38.6042,
+      "y": 0.0,
+      "z": 32.186,
+      "yaw": 197.754,
+      "size": 1.0421
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 73.2019,
+      "y": 0.0,
+      "z": 35.9245,
+      "yaw": 184.682,
+      "size": 0.7653
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 38.8262,
+      "y": 0.0,
+      "z": -26.8115,
+      "yaw": 187.934,
+      "size": 0.8698
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 21.1366,
+      "y": 0.0,
+      "z": 0.4422,
+      "yaw": 286.388,
+      "size": 1.2073
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 52.8846,
+      "y": 1.52,
+      "z": -16.3953,
+      "yaw": 358.264,
+      "size": 1.0224
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 76.276,
+      "y": 0.0,
+      "z": -18.1554,
+      "yaw": 266.35,
+      "size": 1.2053
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 61.4633,
+      "y": 0.0,
+      "z": 19.246,
+      "yaw": 358.709,
+      "size": 0.962
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 75.1421,
+      "y": 0.0,
+      "z": 55.755,
+      "yaw": 109.833,
+      "size": 0.6837
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 52.5581,
+      "y": 0.0,
+      "z": 38.3811,
+      "yaw": 269.42,
+      "size": 0.8958
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 27.7378,
+      "y": 0.0,
+      "z": -25.4355,
+      "yaw": 272.34,
+      "size": 1.2458
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 22.747,
+      "y": 0.0,
+      "z": 19.96,
+      "yaw": 135.198,
+      "size": 0.6897
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 74.1316,
+      "y": 0.0,
+      "z": 21.9594,
+      "yaw": 311.339,
+      "size": 0.9854
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 63.539,
+      "y": 1.52,
+      "z": -15.2598,
+      "yaw": 161.769,
+      "size": 0.9084
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 74.5874,
+      "y": 0.0,
+      "z": 28.6649,
+      "yaw": 91.241,
+      "size": 0.8349
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 76.5016,
+      "y": 0.0,
+      "z": 12.0718,
+      "yaw": 256.125,
+      "size": 0.6591
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 68.0155,
+      "y": 0.0,
+      "z": 39.0565,
+      "yaw": 408.48,
+      "size": 1.0328
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 47.2357,
+      "y": 0.0,
+      "z": -35.4155,
+      "yaw": 217.475,
+      "size": 0.8338
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 31.0915,
+      "y": 0.0,
+      "z": -27.018,
+      "yaw": 140.333,
+      "size": 0.9495
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 56.5944,
+      "y": 0.0,
+      "z": 42.0915,
+      "yaw": 327.867,
+      "size": 0.906
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 38.7635,
+      "y": 0.0,
+      "z": -5.7085,
+      "yaw": 261.497,
+      "size": 0.9975
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 55.2931,
+      "y": 0.0,
+      "z": 45.7615,
+      "yaw": 369.362,
+      "size": 1.2094
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 27.9825,
+      "y": 0.0,
+      "z": -11.3989,
+      "yaw": 441.686,
+      "size": 0.7697
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 41.0749,
+      "y": 0.0,
+      "z": 4.5559,
+      "yaw": 327.145,
+      "size": 0.8149
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 62.8488,
+      "y": 0.0,
+      "z": 28.1581,
+      "yaw": 187.591,
+      "size": 1.086
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 52.7054,
+      "y": 0.0215,
+      "z": 6.6602,
+      "yaw": 151.85,
+      "size": 0.8951
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 38.8261,
+      "y": 0.0,
+      "z": 21.6589,
+      "yaw": 115.251,
+      "size": 0.6604
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 24.154,
+      "y": 0.0,
+      "z": 16.8755,
+      "yaw": 273.105,
+      "size": 1.0822
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 22.2355,
+      "y": 0.0,
+      "z": -2.6465,
+      "yaw": 222.223,
+      "size": 0.8453
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 33,
+      "y": 0.0,
+      "z": 8.36,
+      "yaw": 153.989,
+      "size": 1.2554
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 59.9487,
+      "y": 1.52,
+      "z": -21.5914,
+      "yaw": 323.897,
+      "size": 1.0234
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 74.2281,
+      "y": 0.1391,
+      "z": -15.6672,
+      "yaw": 439.334,
+      "size": 0.9263
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 73.9755,
+      "y": 0.0,
+      "z": 67.8418,
+      "yaw": 150.217,
+      "size": 0.674
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 24.7105,
+      "y": 0.0,
+      "z": -16.2782,
+      "yaw": 219.229,
+      "size": 0.6872
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 68.8075,
+      "y": 0.0,
+      "z": 42.4907,
+      "yaw": 204.123,
+      "size": 1.2028
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 24.8747,
+      "y": 0.0,
+      "z": -22.1898,
+      "yaw": 201.382,
+      "size": 0.8388
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 53.6294,
+      "y": 1.52,
+      "z": -12.9775,
+      "yaw": 449.292,
+      "size": 0.9397
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 22.6505,
+      "y": 0.0,
+      "z": 12.6858,
+      "yaw": 278.326,
+      "size": 1.1919
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 75.5086,
+      "y": 0.0,
+      "z": 1.6752,
+      "yaw": 318.576,
+      "size": 1.132
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 45.8421,
+      "y": 0.0,
+      "z": 6.4263,
+      "yaw": 411.82,
+      "size": 0.9478
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 52.3452,
+      "y": 0.0,
+      "z": 45.6128,
+      "yaw": 365.263,
+      "size": 0.7299
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 68.4507,
+      "y": 0.0,
+      "z": 53.3947,
+      "yaw": 110.194,
+      "size": 0.9518
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 76.285,
+      "y": 0.0,
+      "z": 25.6222,
+      "yaw": 267.81,
+      "size": 0.8018
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 62.956,
+      "y": 1.52,
+      "z": -10.3729,
+      "yaw": 225.593,
+      "size": 1.0494
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 21.1235,
+      "y": 0.0,
+      "z": -13.8949,
+      "yaw": 223.341,
+      "size": 0.8103
+    },
+    {
+      "id": "DE_Japanese_RedPine",
+      "x": 73.0104,
+      "y": 0.0,
+      "z": 70.5468,
+      "yaw": 380.227,
+      "size": 0.6533
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 76.8687,
+      "y": 0.0,
+      "z": 65.6437,
+      "yaw": 118.29,
+      "size": 0.764
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 28.6316,
+      "y": 0.0,
+      "z": 14.299,
+      "yaw": 242.355,
+      "size": 0.9141
+    },
+    {
+      "id": "DE_Japanese_Sakura",
+      "x": 22.215,
+      "y": 0.0,
+      "z": 5.6055,
+      "yaw": 245.537,
+      "size": 0.6671
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 71.2868,
+      "y": 1.0441,
+      "z": -11.1354,
+      "yaw": 255.265,
+      "size": 0.624
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 57.1964,
+      "y": 0.0,
+      "z": 52.6321,
+      "yaw": 302.938,
+      "size": 0.6119
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 25.6828,
+      "y": 0.0,
+      "z": -2.6411,
+      "yaw": 425.308,
+      "size": 0.7088
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 76.4633,
+      "y": 0.0,
+      "z": 69.7451,
+      "yaw": 249.174,
+      "size": 0.5345
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 70.2423,
+      "y": 0.0,
+      "z": 28.1426,
+      "yaw": 187.265,
+      "size": 0.9789
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 75.091,
+      "y": 0.0,
+      "z": 44.0352,
+      "yaw": 191.475,
+      "size": 0.5785
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 69.6581,
+      "y": 0.0,
+      "z": 21.3779,
+      "yaw": 254.043,
+      "size": 0.7025
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 71.1979,
+      "y": 0.0986,
+      "z": 0.733,
+      "yaw": 337.279,
+      "size": 0.5857
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 53.0857,
+      "y": 0.0,
+      "z": 50.6322,
+      "yaw": 143.564,
+      "size": 0.7053
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 38.777,
+      "y": 0.0,
+      "z": 27.5337,
+      "yaw": 413.477,
+      "size": 0.598
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 71.2009,
+      "y": 0.0,
+      "z": 64.6545,
+      "yaw": 415.859,
+      "size": 0.8031
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 33.9982,
+      "y": 0.0,
+      "z": 31.1435,
+      "yaw": 125.869,
+      "size": 0.9147
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 76.2355,
+      "y": 0.0,
+      "z": 5.4406,
+      "yaw": 391.484,
+      "size": 0.6614
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 58.3283,
+      "y": 0.0,
+      "z": 48.2267,
+      "yaw": 401.966,
+      "size": 0.7019
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 75.9131,
+      "y": 0.0,
+      "z": 51.991,
+      "yaw": 147.59,
+      "size": 0.5847
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 48.4439,
+      "y": 0.0,
+      "z": 41.0379,
+      "yaw": 109.77,
+      "size": 0.9869
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 40.8611,
+      "y": 0.0,
+      "z": 37.6649,
+      "yaw": 423.527,
+      "size": 0.8545
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 72.0966,
+      "y": 0.2989,
+      "z": -19.2848,
+      "yaw": 406.071,
+      "size": 0.9991
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 46.9156,
+      "y": 0.0,
+      "z": 9.7251,
+      "yaw": 297.103,
+      "size": 0.6555
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 34.674,
+      "y": 0.0,
+      "z": 15.1636,
+      "yaw": 175.211,
+      "size": 0.5578
+    },
+    {
+      "id": "DE_Japanese_Outcrop",
+      "x": 42.2426,
+      "y": 0.0,
+      "z": 7.6387,
+      "yaw": 217.506,
+      "size": 0.6571
+    },
+    {
+      "id": "DE_Japanese_Swallow",
+      "x": 51.0,
+      "y": 6.5,
+      "z": 35.0,
+      "yaw": 113,
+      "size": 0.58
+    },
+    {
+      "id": "DE_Japanese_Swallow",
+      "x": 52.45,
+      "y": 6.73,
+      "z": 34.15,
+      "yaw": 116,
+      "size": 0.68
+    },
+    {
+      "id": "DE_Japanese_Swallow",
+      "x": 53.9,
+      "y": 6.96,
+      "z": 33.3,
+      "yaw": 119,
+      "size": 0.78
+    },
+    {
+      "id": "DE_Japanese_Swallow",
+      "x": 67.0,
+      "y": 8.02,
+      "z": -5.0,
+      "yaw": 113,
+      "size": 0.58
+    },
+    {
+      "id": "DE_Japanese_Swallow",
+      "x": 68.45,
+      "y": 8.2215,
+      "z": -5.85,
+      "yaw": 116,
+      "size": 0.68
+    },
+    {
+      "id": "DE_Japanese_Swallow",
+      "x": 69.9,
+      "y": 8.3121,
+      "z": -6.7,
+      "yaw": 119,
+      "size": 0.78
+    },
+    {
+      "id": "DE_Japanese_Swallow",
+      "x": 65.0,
+      "y": 6.5,
+      "z": -39.0,
+      "yaw": 113,
+      "size": 0.58
+    },
+    {
+      "id": "DE_Japanese_Swallow",
+      "x": 66.45,
+      "y": 6.73,
+      "z": -39.85,
+      "yaw": 116,
+      "size": 0.68
+    },
+    {
+      "id": "DE_Japanese_Swallow",
+      "x": 67.9,
+      "y": 6.96,
+      "z": -40.7,
+      "yaw": 119,
+      "size": 0.78
+    },
+    {
+      "id": "DE_Japanese_InlandSea",
+      "x": 80,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_PineIslands",
+      "x": 80,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Sedge0",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Sedge1",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Sedge2",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_Sedge3",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    },
+    {
+      "id": "DE_Japanese_CherryDrift",
+      "x": 0,
+      "y": 0.0,
+      "z": 0,
+      "yaw": 90,
+      "size": 1
+    }
+  ],
+  "gaps": [
+    {
+      "name": "Southern path toward Inca",
+      "left": 3,
+      "right": 4,
+      "x1": 45,
+      "z1": -42,
+      "x2": 53,
+      "z2": -42
+    }
+  ]
+}

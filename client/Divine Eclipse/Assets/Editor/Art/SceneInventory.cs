@@ -47,7 +47,12 @@ namespace DivineEclipse.Art
                 var mesh=skin?skin.sharedMesh:r.GetComponent<MeshFilter>().sharedMesh;
                 var ob=PrefabUtility.GetNearestPrefabInstanceRoot(r.gameObject);
                 string category;
-                if(skin)category="Champion";
+                if(skin && !r.GetComponentInParent<DivineEclipse.Visuals.PennantWind>())category="Champion";
+                else if(practice && r.name=="DE_Greek_StormShelf")
+                {
+                    category="Thunderhead";
+                    result.placedModules++;
+                }
                 else if(ob && modules.TryGetValue(ob.name,out var part))
                 {
                     category=part.kind;
@@ -88,7 +93,7 @@ namespace DivineEclipse.Art
                 {
                     result.activeRenderers++;
                     result.activeTriangles+=triangles;
-                    if(skin)result.characters+=triangles;
+                    if(category=="Champion")result.characters+=triangles;
                     else if(category=="Visual")result.indicators+=triangles;
                     else result.environment+=triangles;
                 }

@@ -421,7 +421,7 @@ def eclipse(reg):
     m.hoop((0,0,2.97),.96,.071,'gold',None,24,6)
     m.hoop((0,0,2.97),.77,.042,'light',None,24,6,normal=unit((1,1,.36)))
     m.orb((0,0,2.97),.41,'ink',None,10,6)
-    reg.asset('Armillary',m,'Pulse',(.88,2,.88),.83)
+    reg.asset('Armillary',m,'Orrery',(.88,2,.88),.83)
     for j in range(4):reg.put('Armillary',*world(j,15.89,15.89),45+90*j)
     m=Kit()
     for j in range(24):
