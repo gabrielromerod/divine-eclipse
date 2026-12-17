@@ -23,7 +23,7 @@ def digest(kind, entries):
     return h.hexdigest()
 
 
-def audit(path, room):
+def audit(path, room, android=None):
     db = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
     db.execute("BEGIN")
 
@@ -41,12 +41,16 @@ def audit(path, room):
         FROM match_players WHERE match_id=? ORDER BY place""")
     assert [p[3] for p in players] == [1, 2, 3, 4]
     assert {p[0] for p in players} == set(snap["Paid"]) == set(snap["Roster"])
-    assert len(set(snap["Bots"])) == 2
+    assert len(set(snap["Bots"])) == (1 if android else 2)
+    if android:
+        assert android in snap["Roster"] and android not in snap["Bots"]
+        assert all(name not in snap["Bots"] for name in snap["Roster"] if name.startswith(("qa-mac-", "qa-web-")))
     cash = defaultdict(int)
     totals = Counter()
     seen = set()
     ticks = Counter()
     received = Counter()
+    allocations = []
     moves = rows("""SELECT e.seq,e.event_id,e.type,e.entries,w.digest FROM ledger_events e
         LEFT JOIN ledger_witness w USING(match_id,seq,event_id)
         WHERE e.match_id=? ORDER BY seq""")
@@ -56,6 +60,11 @@ def audit(path, room):
         assert digest(kind, entries) == expected
         seen.add(identity)
         totals[kind] += 1
+        if kind == "credit_contract" and len(entries) > 1:
+            assert all(e["From"] == "contract-reserve" for e in entries)
+            assert len({e["To"] for e in entries}) == len(entries)
+            assert sum(e["Amount"] for e in entries) == 800_000
+            allocations.append(dict(seq=seq, id=identity, shares=[e["Amount"] for e in entries], digest=expected))
         for entry in entries:
             amount, src, dst = entry["Amount"], entry["From"], entry["To"]
             assert type(amount) is int and amount > 0 and src != dst
@@ -77,7 +86,9 @@ def audit(path, room):
     assert not rows("SELECT 1 FROM chain_transfers WHERE match_id=?")
     seats = []
     for who, champion, stake, place, payout in players:
-        assert received["earnings:" + who] == snap["Payouts"][who] == payout
+        # SettlementService sweeps earnings, remaining armor and protected refunds separately.
+        parts = {a: received[a + ":" + who] for a in ("earnings", "armor", "returned")}
+        assert sum(parts.values()) == snap["Payouts"][who] == payout
         assert snap["Places"][who] == place
         for kind in ("collect", "pay"):
             key = f"{kind}:{room}:{who}"
@@ -88,18 +99,29 @@ def audit(path, room):
             role = "macOS QA peer"
         if who.startswith("qa-web-"):
             role = "WebGL"
+        if android and who == android:
+            role = "Android emulator"
         inputs = dict(db.execute("""SELECT kind,count(*) FROM room_actions
             WHERE match_id=? AND actor=? GROUP BY kind""", (room, who)))
         if role != "bot":
             assert inputs.get("Input", 0) > 0 and inputs.get("Attack", 0) > 0
         seats.append(dict(champion=champion, role=role, place=place, stake=stake, payout=payout,
                           altarTicks=ticks["earnings:" + who], actions=inputs))
+        if android:
+            seats[-1]["payoutComponents"] = parts
+    assert sum(received.values()) == pot
+    if android:
+        assert {p["role"] for p in seats} == {"bot", "macOS QA peer", "WebGL", "Android emulator"}
+        assert all(p["actions"].get("Ability", 0) > 0 for p in seats if p["role"] != "bot")
     db.close()
-    return dict(room=room, mode=mode, difficulty=difficulty, state=state, anchored=False,
+    result = dict(room=room, mode=mode, difficulty=difficulty, state=state, anchored=False,
                 scope="Supplemental simulated rehearsal on one Mac. Excluded from phone acceptance.",
                 seconds=snap["Now"]-snap["Started"], pot=pot, reserve=reserve,
                 eventIds=len(seen), eventDigestsVerified=len(moves), events=totals,
                 accountsAtZero=len(cash), residue=sum(map(abs, cash.values())), seats=seats)
+    if allocations:
+        result["alliances"] = allocations
+    return result
 
 
 if __name__ == "__main__":

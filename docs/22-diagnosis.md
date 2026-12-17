@@ -19,7 +19,7 @@ The server passed 168 tests with two NU1903 advisories for System.Text.Json 11.0
 
 ## Environment
 
-The [toolchain inventory](references/sdk-versions.md) covers installed versions and integration sources. Android, iOS, WebGL and macOS modules are present on this Apple Silicon Mac with Xcode 27.3. The USB tree includes a Huawei MNA-LX9, but ADB lists no authorized device. No iPhone was listed. The initial Android build uses a disposable copy of the baseline. The initial inventory inspected no wallet. Later sign-in used only the [isolated browser](#phantom-browser-sign-in).
+The [toolchain inventory](references/sdk-versions.md) covers installed versions and integration sources. Android, iOS, WebGL and macOS modules are present on this Apple Silicon Mac with Xcode 27.3. The USB tree includes a Huawei MNA-LX9, but ADB lists no authorized physical device. No iPhone was listed. The initial Android build uses a disposable copy of the baseline. The initial inventory inspected no wallet. Later sign-in used only the [isolated browser](#phantom-browser-sign-in).
 
 ## Player builds
 
@@ -125,6 +125,35 @@ A Unity 6000.7.0f1 WebGL player and a native macOS player joined the same online
 | macOS · Amaterasu | [Stake](../art/evidence/online/crossplay/NativeStake.jpg) · [Draft](../art/evidence/online/crossplay/NativeDraft.jpg) · [Combat view](../art/evidence/online/crossplay/NativeMatch.jpg) · [Timing and movement](../art/evidence/online/crossplay/peer.txt) | [Second](../art/evidence/online/crossplay/NativeResult.jpg) · [1,203,266 simulated units](../art/evidence/online/crossplay/NativeSettlement.jpg) |
 
 The 553-second room `m2` used four 2,000,000-unit tickets and no stake. [Independent replay](../server/tools/online/check_local.py) verified all 55 event digests, four collections, one settlement and one payout per recipient. The [audit](../art/evidence/online/crossplay/audit.json) shows 6,849,997 paid and 1,150,003 reserved, including broken armor shares. Each of 15 ledger accounts closed at zero. Both clients showed **not anchored**. No token transfer, device acceptance or additional slot in the 20-match suite is claimed.
+
+## Android virtual rehearsal
+
+The [virtual device](../art/evidence/online/android-emulator/capture.json) ran the same signed ARM64 APK recorded in the [rehearsal manifest](../art/evidence/online/trio/builds.json). The isolated AOSP API 36 image ran on the Mac. ADB identified the image as an emulator. The Huawei exposed USB interfaces 255/255/0 and 8/6/80, with no debugging interface at 23:43 UTC. No phone account was opened. No Android wallet, phone performance or physical acceptance slot is claimed.
+
+The first connection timed out. The cause is unknown. A later attempt reached [online sign-in](../art/evidence/online/android-emulator/Account.jpg). The emulator showed the [intro](../art/evidence/online/android-emulator/Intro.jpg), [map lesson](../art/evidence/online/android-emulator/Lesson-06.jpg), [river question](../art/evidence/online/android-emulator/Lesson-07.jpg), [altar statement](../art/evidence/online/android-emulator/Receipt.jpg), [lesson 37](../art/evidence/online/android-emulator/TrainingDone.jpg) and [Home](../art/evidence/online/android-emulator/Home.jpg). During a subsequent Mac export Unity shut down the ADB server. The [wallet went offline](../art/evidence/online/android-emulator/Wallet.jpg), the reverse table was empty and the guest reported connection refused. Restoring just the game mapping returned HTTP 200 and [restored the session](../art/evidence/online/trio/Funded-Android.jpg).
+
+| Virtual sample | Presentation intervals | Mean FPS | P95 frame time | Peak PSS |
+| --- | ---: | ---: | ---: | ---: |
+| [Tutorial](../art/evidence/online/android-emulator/altar-telemetry.json) | 514 | 60.00 | 17.44 ms | 572,408 KiB |
+| [Preparation](../art/evidence/online/trio/PreparationMetrics.json) | 519 | 59.88 | 20.57 ms | 525,980 KiB |
+| [Combat](../art/evidence/online/trio/CombatMetrics.json) | 510 | 59.77 | 19.36 ms | 527,131 KiB |
+
+The [sampler](../client/Tools/android_metrics.py) merges overlapping SurfaceFlinger windows and excludes missing fences. Each sample covers about 8.5 seconds. The 25 °C battery reading is synthetic. A separate [capture check](../art/evidence/online/android-emulator/controller-sample.jpg) returned a 22-second H.264 recording after settlement. It exercised the relay for four seconds without an active match. See the [guard tests](../art/evidence/online/android-emulator/guard-tests.txt) and [device protocol](decisions/2026-12-17-online-device-qa.md).
+
+## Three Unity clients in one room
+
+Room `m3` ran for 400 seconds on the normal server clock. Three clients on one Mac joined the simulated queue within 95 ms. Each moved, used abilities and attacked. The [Mac fixture](../client/Tools/stage_peer.py) supplies test inputs in a [disposable project](../art/evidence/online/trio/fixture.json). The fourth seat was a normal Athena bot. No operator picked the result.
+
+| Seat | Draft and play | Payout in simulated base units |
+| --- | --- | ---: |
+| Android emulator · Inti | [Draft](../art/evidence/online/trio/Draft-Android.jpg) · [Combat](../art/evidence/online/trio/Combat-Android.jpg) · [Elimination](../art/evidence/online/trio/Held-Android.jpg) · [Watching Amaterasu](../art/evidence/online/trio/Spectator-Android.jpg) | [550,000](../art/evidence/online/trio/Cleared-Android.jpg) |
+| WebGL · Amaterasu | [Draft](../art/evidence/online/trio/Draft-Web.jpg) · [Combat](../art/evidence/online/trio/Combat-Web.jpg) · [Armor break](../art/evidence/online/trio/Duel-Web.jpg) | [1,209,999](../art/evidence/online/trio/Cleared-Web.jpg) |
+| macOS · Ra | [Draft](../art/evidence/online/trio/NativeDraft.jpg) · [Match](../art/evidence/online/trio/NativeMatch.jpg) · [Sequence 40](../art/evidence/online/trio/peer.txt) | [830,000](../art/evidence/online/trio/NativeSettlement.jpg) |
+| Bot · Athena | [Proposed equal shares](../art/evidence/online/trio/AllianceTerms-Web.jpg) · [Agreement](../art/evidence/online/trio/Agreed-Web.jpg) · [Inca altar](../art/evidence/online/trio/CrossRoad-Web.jpg) | [4,409,997](../art/evidence/online/trio/audit.json) |
+
+Inti kept seven ticks after elimination. Amaterasu earned one tick and half of Divine Alliance. Sequence 35 paid 400,000 to each partner. [Android](../art/evidence/online/trio/Paid-Android.jpg) and [WebGL](../art/evidence/online/trio/Paid-Web.jpg) returned to balances of 18.55 and 18.119999. [Every receipt](../art/evidence/online/trio/audit.json) matched the server. The first audit counted only earnings, omitting 1,500,000 in intact armor purchased by Athena. The [corrected audit](../server/tools/online/check_local.py) checks earnings, unbroken armor and protected returns. The server already included all three. The `m2` report remained byte-identical.
+
+One settlement paid 6,999,996 and reserved 1,000,004 from an 8,000,000 pot. All 40 IDs were unique, all 40 digests matched and all 15 accounts closed at zero. All three screens said **not anchored**. The [WebGL history](../art/evidence/online/trio/HistoryThree-Web.jpg) lacked times and the older champion on reload. These are diagnostics from a simulated rehearsal outside the 20 acceptance slots.
 
 ## Program verification
 

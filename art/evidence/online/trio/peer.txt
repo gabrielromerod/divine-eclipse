@@ -1,0 +1,9 @@
+2026-12-17T23:31:59.6999540Z StandaloneOSX 6000.7.0f1 Metal
+2026-12-17T23:32:01.7400210Z Test profile reached mandatory tutorial. Marking this QA fixture trained.
+2026-12-17T23:32:02.7518890Z ready
+2026-12-17T23:35:03.1536680Z m3 seats 4 non-bot participants 3
+2026-12-17T23:35:03.4939020Z paid simulated 2000000 as Ra
+2026-12-17T23:35:31.8444140Z moved 2.03 m
+2026-12-17T23:39:34.3840480Z Eliminated
+2026-12-17T23:39:34.3974550Z Match
+2026-12-17T23:42:07.7127530Z settled m3 place 3 payout 830000 sequence 40
