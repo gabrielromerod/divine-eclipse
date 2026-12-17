@@ -39,7 +39,7 @@ def bundle(name, inputs):
         ns, code = code.split('{', 1)
         if path.name == 'MatchCombat.Events.cs':
             # Unity has no IsExternalInit. This DTO is only used for notices.
-            code, count = re.subn(r'public sealed record CombatEvent\([^)]+\);', '', code)
+            code, count = re.subn(r'(?m)^[ \t]*public sealed record CombatEvent\([^)]+\);', '', code)
             assert count == 1
         if path.name == 'MatchCombat.cs':
             # Drive the original step loop from a replayable 30 Hz clock.

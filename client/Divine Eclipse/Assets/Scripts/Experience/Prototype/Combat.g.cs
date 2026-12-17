@@ -480,6 +480,6 @@ using DivineEclipse.Arena;
         }
     }
 
-    
+
 }
 #endregion

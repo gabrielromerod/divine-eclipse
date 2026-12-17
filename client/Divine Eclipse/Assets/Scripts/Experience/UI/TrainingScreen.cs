@@ -129,7 +129,7 @@ namespace DivineEclipse.Experience
         void TargetGuide(TrainingCourse step)
         {
             var guide=Box(page,"target-guide");
-            
+
             var guideTint=step.Key switch {
                 "altar"=>MapPalette.Purple,"secure" or "return"=>MapPalette.Green,
                 "exit"=>MapPalette.Red,_=>MapPalette.Gold
