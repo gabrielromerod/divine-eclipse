@@ -62,6 +62,9 @@ namespace Divine.Api.Endpoints
                 var user = http.Player(auth);
                 string wallet = user.Wallet;
                 if (request.Mode != null && user.Mode != request.Mode) throw new InvalidOperationException("MODE_MISMATCH");
+                // Older callers omit pieces. Check their default distribution before reserving a seat.
+                if (request.Pieces == null && request.Stake is >= 0 and <= Usdc.MaxEntryStake)
+                    ArmorTiers.Validate(ArmorCurve.PieceValues(request.Stake));
                 return director.Run(() =>
                 {
                     MatchEntry? entry = director.Enqueue(wallet, request.Stake, request.FillBots, user.Mode, request.Difficulty, request.Pieces);

@@ -1,0 +1,17 @@
+{
+    "engine": "6000.7.0f1",
+    "platform": "WebGL",
+    "artifact": "Build/JourneyWeb",
+    "result": "Succeeded",
+    "sha256": "e222c35c9bd9ea085c19dd3ce279eab86cc052676bb9a023f4822719a2007e8a",
+    "scenes": [
+        "Assets/Scenes/Menu.unity",
+        "Assets/Scenes/SunTrial.unity",
+        "Assets/Scenes/Arena_MVP.unity"
+    ],
+    "errors": 0,
+    "warnings": 7,
+    "bytes": 90284941,
+    "seconds": 276.999666,
+    "mockDefault": true
+}

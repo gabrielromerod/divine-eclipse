@@ -19,6 +19,8 @@ The [Huawei rehearsal](22-diagnosis.md#physical-android-rehearsal) covers the up
 | 11 | Altars, contracts, relic | Accept a public offer, stand on a purple altar, reach the orange pickup or hold the funded center alone for 20 s at minute 12. | [Contract acceptance](../art/evidence/ui/proof/battle-desktop.txt) · [Objective examples](../art/evidence/ui/proof/demo-desktop.txt) |
 | 12 | End | Watch after elimination or return Home. Review standings, armor returned, gross payout, net change, settlement and history. | [Endings](../art/evidence/ui/proof/ending-phone.txt) · [Tiebreak](../art/evidence/ui/proof/tie-tablet.txt) · [History](../art/evidence/ui/proof/record-desktop.txt) |
 
+During an online match, open the options panel to review what leaving would cost. If a credit, an armor break or a pickup changes the totals before the server accepts, [review the updated amounts](15-api-guide-for-unity.md#reviewed-departure) or cancel to keep playing. The match continues while the dialog is open. The [remote phone run](22-diagnosis.md#remote-android-settlement) shows how to recover a pending receipt after restarting the game.
+
 ## Map colors
 
 The minimap and the arena use the same legend. All amounts below are simulated test USDC.

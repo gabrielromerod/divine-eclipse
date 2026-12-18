@@ -17,6 +17,7 @@ namespace Divine.Tests.Chain
         public readonly Dictionary<string,int> Attempts=[];
         public readonly HashSet<string> Readbacks=[];
         public bool Unavailable,Corrupt,DropAfterLanding;
+        public Func<RollupJob,string>? Offer;
         public int Paid,Sent,Commits;
         public long[]? Net;
         public long[] Received=[2_000_000,2_000_000,2_000_000,2_000_000];
@@ -34,7 +35,7 @@ namespace Divine.Tests.Chain
                         Active=_room?.Delegated==true&&_log?.Sealed!=true?_log:null});
                 case "prepare":
                     bool offer=q.Op=="deposit"&&!q.Bot;
-                    return Task.FromResult(new RollupReply{Signature=offer?"":"sig-"+ ++_serial,Wire="private-fixture",Height=200});
+                    return Task.FromResult(new RollupReply{Signature=offer?"":"sig-"+ ++_serial,Wire=offer && Offer!=null ? Offer(q) : "private-fixture",Height=200});
                 case "evidence":
                     Readbacks.Add(call.Signature);
                     if(NoEvidence||!_confirmed.Contains(call.Signature))return Task.FromResult(new RollupReply{Status="missing"});

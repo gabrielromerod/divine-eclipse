@@ -38,6 +38,8 @@ The [dedicated-server content settings](../client/Divine%20Eclipse/ProjectSettin
 
 ## Approved integration · delegated ledger
 
+The [runtime clock](decisions/2026-12-17-online-clock-checkpoints.md) advances each elapsed room second before recording checkpoints. Recovery excludes server downtime. [API outage tests](22-diagnosis.md#simulated-play-while-proof-is-unavailable) verify that a simulated match pays once through the local ledger even when the external proof is delayed.
+
 1. Collect 2.00 test USDC per linked wallet. The Solana program holds the pot in custody on Devnet. Use [Circle’s verified Devnet mint](decisions/2026-12-16-wallet-usdc.md). All amounts are integer USDC base units.
 2. Delegate match state and the reward ledger to MagicBlock.
 3. Immediately record captures, reservations, altar ticks, contracts, secured loot, prizes, refunds and forfeits on the rollup. Show the resulting match balance live.

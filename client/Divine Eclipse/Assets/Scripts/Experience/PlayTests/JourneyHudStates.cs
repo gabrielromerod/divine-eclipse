@@ -144,6 +144,22 @@ namespace DivineEclipse.Experience.PlayTests
             Assert.That(app.CanAct,Is.True);
             Click("hud.options");Click("hud.abandon");Click("approve");
             Assert.That(requests,Is.EqualTo(1));
+            // The controller must show the authoritative correction without resending the exit.
+            surface.LeaveBattle=()=>app.Abandon().GetAwaiter().GetResult();
+            Click("hud.options");Click("hud.abandon");Click("approve");
+            Assert.That(app.Match.Abandoned,Is.False);
+            Assert.That(app.CanAct,Is.True);
+            yield return Capture("ExitConflict","approve","decline");
+            message=rootVisualElement.Q<Button>("approve").parent.parent.Q<Label>(className:"body");
+            Assert.That(message.text,Does.Contain("6.00 test USDC"));
+            Assert.That(message.text,Does.Not.Contain("0 pickups"));
+            app.Match.World.carrying=1;
+            surface.Tick(.2f);
+            Assert.That(message.text,Does.Contain("one pickup"));
+            app.Match.World.carrying=2;
+            surface.Tick(.2f);
+            Assert.That(message.text,Does.Contain("2 pickups"));
+            Click("decline");Assert.That(app.CanAct,Is.True);
         }
         void Click(string id)
         {

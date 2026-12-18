@@ -65,15 +65,28 @@ GET  /matches/m7/champions                              the 16 champions, who lo
 POST /matches/m7/pick  {"champion":"Ra"}                lock one of the 16; swaps pantheons with another player (409 CHAMPION_TAKEN, ALREADY_PICKED)
 POST /matches/m7/payment-intent                         -> {"reference","ticket","stake","amount"}
 POST /matches/m7/payment-confirm {"signature":"sim:<reference>"}   -> {"payment":"Collected","state":"..."}
-POST /matches/m7/leave                                  leave before or during the match
+POST /matches/m7/leave-reviewed                         check a voluntary cancellation or abandonment
+POST /matches/m7/leave                                  legacy exit without amount checks
 ```
 
 - `TREASURY_RESERVE` on a fresh payment intent means new Devnet entries are paused. Check the [reserve policy](decisions/2026-12-17-online-reserve.md). Keep any signed deposit pending until reconciled. Never change its mode or sign a substitute for a missing receipt.
-- Optional `pieces` selects the head, torso and leg tiers from `GET /config`. Supply three integer prices. Their sum must equal `stake` or the server rejects the request with `BAD_LOADOUT`.
+- `pieces` selects the head, torso and leg tiers from `GET /config`. Supply three integer prices whose sum equals `stake`. If omitted, the [default split](decisions/2026-12-17-online-queue-pricing.md) must itself consist of legal tiers. For a 1.00 torso item send `[0,1000000,0]`. Invalid selections return `BAD_LOADOUT` before joining either queue.
 - A room holds four. Players on different platforms can share a queue for the same mode. The first waiting player selects the bot difficulty (`easy`, `normal` or `hard`). The roster includes the bot flag and each bot’s `stakeReason`. A funded room cannot substitute simulated tickets. If there are too few eligible wallets, immediate fill returns `BOTS_UNAVAILABLE`. With `fillBots:true` the server fills empty seats at once; otherwise it waits, and after `BotFillSeconds` it starts with bots anyway.
 - Poll `GET /matches/{id}` once a second while the state is `Open` or `Funding`. It becomes `Preparation` when all four paid, or `Cancelled` after 60 s with refunds.
 - Pick **before** paying: the match starts the moment the last player pays and picking closes then.
 - Match states: `Open → Funding → Preparation (2 min) → Combat → SuddenDeath → Ending → Settled`, or `Cancelled`.
+
+### Reviewed departure
+
+Send `{"kind":"cancel"}` to cancel an unpaid seat in Funding. If payment has completed or the match has started, refresh the room. This request can never turn into an abandonment.
+
+During play, send the exact values in the confirmation to `POST /matches/{id}/leave-reviewed`. For example, a player who will lose 0.55 and keep up to 1.00 test USDC sends the following body.
+
+```json
+{"kind":"abandon","loss":550000,"protectedArmor":1000000,"ticket":2000000,"pickups":0}
+```
+
+Use integer base units for all amounts. Count unsecured pickups separately. The [server](../server/src/Divine.Api/Http/DepartureReview.cs) compares the review and applies the exit in one critical section. A 409 `EXIT_CHANGED` leaves the room unchanged. Refresh the roster, consume the latest balance and world updates and ask the player again if still alive. A combat death keeps its normal treatment. Never resend automatically or switch to the legacy HTTP or WebSocket exit. After a lost response, check the seat's `abandoned` flag before taking further action.
 
 ## 5. Playing over the WebSocket
 
@@ -90,7 +103,7 @@ Connect to `ws://<host>:5199/ws/matches/{id}` and send the first message at once
 | `Ability` | `slot` 1 to 3, `x`, `z` aim, `assist` |
 | `ForgeStart` | `purchaseId` (unique), `amount` to turn earnings into armor |
 | `ContractAccept`, `CoopPropose`, `CoopRespond` | Contract and split negotiation |
-| `Leave` | Abandon the match |
+| `Leave` | Legacy exit without an amount check. Unity uses [reviewed departure](#reviewed-departure). |
 
 The server sends `Welcome` first, then a **`Snapshot` 10 times a second**:
 
@@ -119,7 +132,7 @@ A nonempty `openMatchId` still occupies a queue seat. When `openMatchAbandoned` 
 
 A replacement `Resume` acquires a new socket lease. Wait for `Welcome` before showing a successful return. Reuse the prior event sequence. `RESUME_EXPIRED` means the 60-second window elapsed or the player already abandoned. Server downtime freezes deadlines. Use `match.now` with `phaseEndsAt` for a restored room. [Recovery](10-reconnection-and-failures.md) explains cancellation after more than ten minutes.
 
-`GET /matches/{id}/result` returns `payouts` for every seat and `rows` for the ranked players. Read each player's `place`, `wallet`, `champion`, `pantheon` and `payout`. Read `GET /matches/{id}/proof` for anchoring, pending amount, delay reason, ticket, settlement and payout evidence. A placement or a local balance alone cannot prove payment. [Recovery rules](10-reconnection-and-failures.md#settlement-delays) apply to delayed and held rooms. `GET /me` includes history with `endedAt`, champion, pantheon, mode, abandonment, place and payout. An abandoned seat or a cancelled room has place zero in history. The [exit fixture](22-diagnosis.md#physical-voluntary-exit) has four payouts and three ranked seats. Use `rows[].place` for shared positions. Match end and wallet confirmation are separate milestones.
+`GET /matches/{id}/result` returns `payouts` for every seat and `rows` for the ranked players. Read each player's `place`, `wallet`, `champion`, `pantheon` and `payout`. Read `GET /matches/{id}/proof` for anchoring, pending amount, delay reason, ticket, settlement and payout evidence. `pendingAmount` applies to funded seats only. Simulated matches report zero pending wallet units even when an [outage delays the proof](decisions/2026-12-17-online-clock-checkpoints.md). A placement or a local balance alone cannot prove payment. [Recovery rules](10-reconnection-and-failures.md#settlement-delays) apply to delayed and held rooms. `GET /me` includes history with `endedAt`, champion, pantheon, mode, abandonment, place and payout. An abandoned seat or a cancelled room has place zero in history. The [exit fixture](22-diagnosis.md#physical-voluntary-exit) has four payouts and three ranked seats. Use `rows[].place` for shared positions. Match end and wallet confirmation are separate milestones.
 
 While the server awaits a result, `NOT_ENDED` means keep waiting. The player checks `GET /matches/{id}/settlement` after the result and re-reads the wallet. See the [simulated loopback test](../art/evidence/ui/live-api.txt).
 

@@ -169,13 +169,18 @@ namespace DivineEclipse.Experience
         {
             await Gate(Calls.LeaveQueue());User.queued=false;User.queuedAt=0;
         }
-        public async Task Leave(string id)
+        public async Task Leave(string id,DepartureReview review)
         {
-            var r=await Match(id);
+            if(review==null||Current.Id!=id)throw new InvalidOperationException("WRONG_STATE");
             if(Current.Terminal||Current.Eliminated||Current.Abandoned)return;
-            if(Current.Phase!=Phase.Funding&&!Current.Playing)throw new InvalidOperationException("WRONG_STATE");
-            await Gate(Calls.Leave(id));
-            if(r.state!="Funding")
+            try {await Gate(Calls.Leave(id,review));}
+            catch(ApiException e) when(e.Code=="EXIT_CHANGED")
+            {
+                // Refresh the roster. The live stream continues to supply balances and items.
+                if(!disposed&&Current.Id==id)await Match(id);
+                throw;
+            }
+            if(review.kind=="abandon")
             {
                 Current.Abandoned=true;
                 await Ledger(id,Current.Sequence);

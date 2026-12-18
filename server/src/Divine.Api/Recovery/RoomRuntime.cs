@@ -65,6 +65,24 @@ namespace Divine.Api.Recovery
             if (m.Result != null) return;
             long previous = m.Now;
             m.Timeline!.Observe(actual);
+            // The operator clock can advance by several minutes in one call. A late timer can also
+            // cross an objective deadline. Apply each elapsed room second in its original order.
+            // Resume has already removed server downtime from the logical time.
+            long until = m.Now;
+            while (m.Live && until - previous > 1)
+            {
+                m.Timeline.Replay(previous + 1);
+                Tick(e, previous);
+                previous = m.Now;
+            }
+            if (m.Result != null) return;
+            m.Timeline.Replay(until);
+            Tick(e, previous);
+        }
+
+        private void Tick(MatchEntry e, long previous)
+        {
+            var m = e.Match;
             if (m.Live)
             {
                 var expired = e.Connections.Due(m.Now).Intersect(m.Alive).ToArray();

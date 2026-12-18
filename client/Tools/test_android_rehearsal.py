@@ -44,6 +44,35 @@ class RelayTests(TestCase):
         with patch('android_relay.monotonic', return_value=105):
             self.assertFalse(relay.take_delay())
 
+    @patch("http.client.HTTPConnection")
+    def test_exit_delay_is_player_only_and_simulated(self, connect):
+        relay = object.__new__(UsbRelay)
+        relay._delay_lock = threading.Lock()
+        relay._exit_expiry = 0
+        relay.exit_window = {}
+        response = connect.return_value.getresponse.return_value
+        response.status = 200
+        request = b"POST /matches/m9/leave-reviewed HTTP/1.1\r\n"
+        for cfg in (b'{"modes":["solana","simulated"],"ledger":"local"}',
+                    b'{"modes":["simulated"],"ledger":"magicblock"}'):
+            response.read.return_value = cfg
+            with self.assertRaises(RuntimeError):
+                relay.delay_next_exit()
+            self.assertFalse(relay.take_exit(request))
+        response.read.return_value = b'{"modes":["simulated"],"ledger":"local"}'
+        with patch("android_relay.monotonic",return_value=3):
+            relay.delay_next_exit()
+        with patch("android_relay.monotonic",return_value=15):
+            self.assertFalse(relay.take_exit(request))
+        relay.delay_next_exit()
+        for other in (b"payment-confirm",b"leave",b"leave-reviewed?retry=1",b"proof"):
+            self.assertFalse(relay.take_exit(request.replace(b"leave-reviewed",other)))
+        self.assertTrue(relay.take_exit(request))
+        self.assertFalse(relay.take_exit(request))
+        with self.assertRaises(RuntimeError):
+            relay.delay_next_exit()
+        self.assertEqual(list(relay.exit_window),["receivedMs"])
+
     def test_game_only_rehearsal_restores_relay_on_exception(self):
         device,relay = Mock(),Mock()
         with self.assertRaises(RuntimeError):

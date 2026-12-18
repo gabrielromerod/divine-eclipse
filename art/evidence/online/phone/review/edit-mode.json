@@ -1,0 +1,556 @@
+{
+  "summary": {
+    "total": 109,
+    "passed": 109,
+    "failed": 0,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "tests": [
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Wallet)",
+      "status": "Passed",
+      "duration": 0.1336192
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Altar)",
+      "status": "Passed",
+      "duration": 0.0712985
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Delivery)",
+      "status": "Passed",
+      "duration": 0.0119944
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Alliance)",
+      "status": "Passed",
+      "duration": 0.0211483
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Explorer)",
+      "status": "Passed",
+      "duration": 0.0120395
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Guardian)",
+      "status": "Passed",
+      "duration": 0.0071129
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(ChampionHunt)",
+      "status": "Passed",
+      "duration": 0.0147173
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Loot)",
+      "status": "Passed",
+      "duration": 0.0233546
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Forge)",
+      "status": "Passed",
+      "duration": 0.0338993
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Break)",
+      "status": "Passed",
+      "duration": 0.0240143
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Warning)",
+      "status": "Passed",
+      "duration": 0.032605
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Eclipse)",
+      "status": "Passed",
+      "duration": 0.0214925
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Relic)",
+      "status": "Passed",
+      "duration": 0.106736
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Forfeit)",
+      "status": "Passed",
+      "duration": 0.0350542
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Expiry)",
+      "status": "Passed",
+      "duration": 0.258339
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Drop)",
+      "status": "Passed",
+      "duration": 0.0296144
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(SuddenDeath)",
+      "status": "Passed",
+      "duration": 0.2391384
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Victory)",
+      "status": "Passed",
+      "duration": 0.0074549
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Settlement)",
+      "status": "Passed",
+      "duration": 0.0082561
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EachChapterHasAReachableEnding(Rankings)",
+      "status": "Passed",
+      "duration": 0.0090963
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(Normal)",
+      "status": "Passed",
+      "duration": 0.0078792
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(Unreachable)",
+      "status": "Passed",
+      "duration": 0.0010872
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(UpdateRequired)",
+      "status": "Passed",
+      "duration": 0.0008709
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(Maintenance)",
+      "status": "Passed",
+      "duration": 0.0017527
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(BadSignature)",
+      "status": "Passed",
+      "duration": 0.0024295
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(ExpiredChallenge)",
+      "status": "Passed",
+      "duration": 0.0059211
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(FaucetFailure)",
+      "status": "Passed",
+      "duration": 0.0005551
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(NeedsSol)",
+      "status": "Passed",
+      "duration": 0.0004409
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(QueueTimeout)",
+      "status": "Passed",
+      "duration": 0.0004995
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(ChampionTaken)",
+      "status": "Passed",
+      "duration": 0.0006143
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(PaymentRejected)",
+      "status": "Passed",
+      "duration": 0.0005982
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(PaymentExpired)",
+      "status": "Passed",
+      "duration": 0.0010831
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(Disconnect)",
+      "status": "Passed",
+      "duration": 0.0249126
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(Reconnected)",
+      "status": "Passed",
+      "duration": 0.0239492
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(ResumeExpired)",
+      "status": "Passed",
+      "duration": 0.2468265
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(Abandonment)",
+      "status": "Passed",
+      "duration": 0.0232274
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(Cancelled)",
+      "status": "Passed",
+      "duration": 0.0010756
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(Duplicate)",
+      "status": "Passed",
+      "duration": 0.0242274
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(SettlementDelayed)",
+      "status": "Passed",
+      "duration": 0.6200112
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.EveryForcedConditionIsIsolated(SettlementFailed)",
+      "status": "Passed",
+      "duration": 0.6261595
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.GuidedEliminationBeforeExpiryKeepsTheCombatResult",
+      "status": "Passed",
+      "duration": 0.2632638
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.GuidedExpiryRespectsTheBoundary(59)",
+      "status": "Passed",
+      "duration": 0.2452239
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.GuidedExpiryRespectsTheBoundary(60)",
+      "status": "Passed",
+      "duration": 0.240671
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.GuidedExpiryRespectsTheBoundary(61)",
+      "status": "Passed",
+      "duration": 0.2433998
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DemoTests.HandoverDoesNotRewindOrReplayAnAltarCredit",
+      "status": "Passed",
+      "duration": 0.0987705
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DurabilityTests.CrashOnPayoutCanOnlyPayOnce(False)",
+      "status": "Passed",
+      "duration": 1.3561302
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DurabilityTests.CrashOnPayoutCanOnlyPayOnce(True)",
+      "status": "Passed",
+      "duration": 0.6735956
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DurabilityTests.FailedFrameAndAdapterChangesNeverRepeatOrAbandonPayment",
+      "status": "Passed",
+      "duration": 0.0971287
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DurabilityTests.JournalRejectsCorruptionAndNeverReplacesAnUnreadableIdentity",
+      "status": "Passed",
+      "duration": 0.0041824
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.DurabilityTests.RetryConfigurationKeepsFirstLaunchAndTutorialGate",
+      "status": "Passed",
+      "duration": 0.0015543
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.EntryTests.ConfigPreviewAgreesWithPrototypeInBaseUnits",
+      "status": "Passed",
+      "duration": 0.0012351
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.EntryTests.DevnetIntentsRejectUnexpectedNetworkMintAndTotal",
+      "status": "Passed",
+      "duration": 0.0009976
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.EntryTests.DraftTimeoutCannotSpend",
+      "status": "Passed",
+      "duration": 0.0008323
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.EntryTests.ExpandedRosterAndCustomArmorReplay",
+      "status": "Passed",
+      "duration": 0.0105474
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.EntryTests.FollowAssignmentAfterRestartAndRejectDuplicatePayment",
+      "status": "Passed",
+      "duration": 0.0303774
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.EntryTests.ForgeAndEntryExplainTheBalanceThatCanActuallyBeSpent",
+      "status": "Passed",
+      "duration": 0.0019887
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.EntryTests.LockedAndExpired",
+      "status": "Passed",
+      "duration": 0.0025811
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.EntryTests.SimulatedIntentRetainsNullChain",
+      "status": "Passed",
+      "duration": 0.0033918
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.EntryTests.WalletLimitsAndQueueTimeout",
+      "status": "Passed",
+      "duration": 0.0050103
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.FlowTests.AdaptersHaveTheSameSurface",
+      "status": "Passed",
+      "duration": 5.67e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.FlowTests.AllPagesAreReachableAndRejectionsAreAtomic",
+      "status": "Passed",
+      "duration": 0.0454791
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.FlowTests.EveryMatchTransition",
+      "status": "Passed",
+      "duration": 0.0012975
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.JourneyTests.AbandonmentReturnsIntactStakeWithoutTicket",
+      "status": "Passed",
+      "duration": 1.1797376
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.JourneyTests.AForfeitAppearsExactlyOnceInTheItemizedPayout(0L)",
+      "status": "Passed",
+      "duration": 0.0014137
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.JourneyTests.AForfeitAppearsExactlyOnceInTheItemizedPayout(150000L)",
+      "status": "Passed",
+      "duration": 0.0008737
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.JourneyTests.EveryoneLeavingShowsTheRefundApartFromProtectedArmor",
+      "status": "Passed",
+      "duration": 0.0011444
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.JourneyTests.FullJourneyAndSettlementAreIdempotent",
+      "status": "Passed",
+      "duration": 3.3870771
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.JourneyTests.InterruptedFundingNeverCharges",
+      "status": "Passed",
+      "duration": 0.0118208
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.JourneyTests.LatePaymentShowsOneRefundAndNoNetWin",
+      "status": "Passed",
+      "duration": 0.0010869
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.JourneyTests.RefundOnce",
+      "status": "Passed",
+      "duration": 0.0076285
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Origin(\"localhost:5199\",\"http://localhost:5199\")",
+      "status": "Passed",
+      "duration": 0.0016119
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Origin(\"http://127.0.0.1:5199/\",\"http://127.0.0.1:5199\")",
+      "status": "Passed",
+      "duration": 0.0002168
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Origin(\"HTTPS://TEST.invalid/\",\"https://test.invalid\")",
+      "status": "Passed",
+      "duration": 2.45e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Origin(\"play.invalid\",\"https://play.invalid\")",
+      "status": "Passed",
+      "duration": 1.58e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Reject(\"http://play.invalid\")",
+      "status": "Passed",
+      "duration": 0.0001757
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Reject(\"http://127.0.0.1.invalid:5199\")",
+      "status": "Passed",
+      "duration": 2.33e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Reject(\"http://localhost@play.invalid\")",
+      "status": "Passed",
+      "duration": 2.75e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Reject(\"https://admin@play.invalid\")",
+      "status": "Passed",
+      "duration": 2.42e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Reject(\"https://play.invalid/operator\")",
+      "status": "Passed",
+      "duration": 2.08e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Reject(\"https://play.invalid/?api=123\")",
+      "status": "Passed",
+      "duration": 1.91e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Reject(\"https://play.invalid/#fragment\")",
+      "status": "Passed",
+      "duration": 2.05e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineTransportTests.Reject(\"file:///tmp/api\")",
+      "status": "Passed",
+      "duration": 2.19e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineWalletTests.BrowserGuidanceDistinguishesMissingExtensionFromDisabledServer",
+      "status": "Passed",
+      "duration": 7.73e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineWalletTests.DetachedAndMwaPayloadsRequireTheSameChallenge",
+      "status": "Passed",
+      "duration": 0.0146911
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineWalletTests.HistoryRestoresOlderHeroesAndDoesNotKeepAWithdrawnOutcome",
+      "status": "Passed",
+      "duration": 0.0010392
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineWalletTests.ReviewNeverFinalizesFromLocalMoneyOrUnverifiedLinks",
+      "status": "Passed",
+      "duration": 0.000439
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineWalletTests.TiedChampionsKeepTheirServerRank",
+      "status": "Passed",
+      "duration": 9.2e-05
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.OnlineWalletTests.TwoSignaturesBindThePdaAccountsPriceAndExpiration",
+      "status": "Passed",
+      "duration": 0.2096932
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.CancelAndRetryStatusCannotDuplicateRefundOrPayout",
+      "status": "Passed",
+      "duration": 0.0070229
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.DelayedReviewKeepsPlayingUntilASecondConfirmation",
+      "status": "Passed",
+      "duration": 0.0071786
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.DepartureWireValuesAreSnapshotIntegers",
+      "status": "Passed",
+      "duration": 0.0066833
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.FundingReviewCannotAbandonAPaidSeat",
+      "status": "Passed",
+      "duration": 0.0065689
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.HomeChecksTheReturnWithoutOfferingAnotherLife",
+      "status": "Passed",
+      "duration": 1.1591827
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.LastDuelReachesDefeatAndPreservesEarnings",
+      "status": "Passed",
+      "duration": 0.6310549
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.LeavePreservesOnlyIntactEntryArmor",
+      "status": "Passed",
+      "duration": 1.1519723
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.LeavingEstimateTracksArmorBreaksAndATickWhileTheMenuIsOpen",
+      "status": "Passed",
+      "duration": 0.0065216
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.LedgerRestoresProtectedArmorBeforePaymentWithoutDoubleCountingIt",
+      "status": "Passed",
+      "duration": 0.006132
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.OrdinaryDisconnectNeverImpliesForfeit(59)",
+      "status": "Passed",
+      "duration": 0.268144
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.OrdinaryDisconnectNeverImpliesForfeit(60)",
+      "status": "Passed",
+      "duration": 0.2724653
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.OrdinaryDisconnectNeverImpliesForfeit(61)",
+      "status": "Passed",
+      "duration": 0.2767001
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.OrdinaryDisconnectNeverImpliesForfeit(65)",
+      "status": "Passed",
+      "duration": 0.2991339
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.ProfileRestoresExitAndOffersTheFinalReceiptOnlyOnce",
+      "status": "Passed",
+      "duration": 0.0140588
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.ServerIssuedContractAndAgreementChecks",
+      "status": "Passed",
+      "duration": 0.4127482
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.SpectatorExitDoesNotBecomeAnAbandonment(False)",
+      "status": "Passed",
+      "duration": 0.6468563
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.RecoveryTests.SpectatorExitDoesNotBecomeAnAbandonment(True)",
+      "status": "Passed",
+      "duration": 0.6386296
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.TrainingTests.AltarPaysOnlyAfterEachCompleteIntervalAndPausesOffSite",
+      "status": "Passed",
+      "duration": 0.0036808
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.TrainingTests.CannotAdvanceWithoutSolvingOrThreeFailures",
+      "status": "Passed",
+      "duration": 0.0007704
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.TrainingTests.CompleteCourseAfterRestartAtEachLesson",
+      "status": "Passed",
+      "duration": 0.0206804
+    },
+    {
+      "fullName": "DivineEclipse.Experience.Tests.TrainingTests.TrainingHasACaptionAndAudioForEveryAction",
+      "status": "Passed",
+      "duration": 0.0045794
+    }
+  ]
+}

@@ -13,11 +13,11 @@ namespace Divine.Tests.Api
     {
         private readonly Ed25519PrivateKeyParameters key = new(new SecureRandom());
         public string Address => Base58.Encode(key.GeneratePublicKey().GetEncoded());
-        public string Sign(string message)
+        public string Sign(string message) => SignBytes(Encoding.UTF8.GetBytes(message));
+        public string SignBytes(byte[] data)
         {
             var signer = new Ed25519Signer();
             signer.Init(true, key);
-            byte[] data = Encoding.UTF8.GetBytes(message);
             signer.BlockUpdate(data, 0, data.Length);
             return Base58.Encode(signer.GenerateSignature());
         }

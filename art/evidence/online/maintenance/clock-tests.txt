@@ -1,0 +1,11 @@
+Isolated ASP.NET API, real SQLite, in-memory IRollup. No network, signatures or tokens.
+Before the timing fix, short and long outages each ended in held CHECKPOINT_CHANGED_1.
+After the timing fix, outage and room restoration checks
+Passed!  - Failed:     0, Passed:     8, Skipped:     0, Total:     8, Duration: 688 ms - Divine.Tests.dll (net10.0)
+The simulated proof still reported a previously paid balance as pending.
+Expected pending token units 0. Actual before the change 18480000 in each case.
+After both fixes, full server suite including JumpMatchesEverySecondWithAnInterveningExpiry,
+LocalSettlementSurvivesOutageAndDoesNotPayAgainAfterRecovery(false/true) and ShortOutageThenAutomaticPayment
+Passed!  - Failed:     0, Passed:   269, Skipped:     0, Total:   269, Duration: 6 s - Divine.Tests.dll (net10.0)
+api-clock-debug Build succeeded., 0 Warning(s), 0 Error(s)
+lab-clock-debug Build succeeded., 0 Warning(s), 0 Error(s)

@@ -143,18 +143,23 @@ namespace DivineEclipse.Experience
             if(App.Match.Eliminated)Btn(box,"go.home",()=>App.Go(Page.Home));
             else Btn(box,"hud.abandon",ConfirmDeparture,"outline");
         }
-        void ConfirmDeparture()
+        void ConfirmDeparture()=>ReviewDeparture(false);
+        void ReviewDeparture(bool changed)
         {
             var seen=App.ExitEstimate;
-            string Message()=>T("hud.risk",Show(seen.loss),Show(seen.protectedArmor),Show(seen.ticket),seen.pickups);
+            string Message()
+            {
+                var drop=seen.pickups==0?"":" "+(seen.pickups==1?T("hud.riskOne"):T("hud.riskMany",seen.pickups));
+                return T("hud.risk",Show(seen.loss),Show(seen.protectedArmor),Show(seen.ticket),drop);
+            }
             void Confirm()
             {
                 if(!App.CanAct)return;
                 // An event can land between the last rendered frame and a tap.
-                if(!seen.Equals(App.ExitEstimate)){ConfirmDeparture();return;}
+                if(!seen.Equals(App.ExitEstimate)){ReviewDeparture(true);return;}
                 LeaveBattle?.Invoke();
             }
-            var warning=Ask(T("hud.abandonQuestion"),Message(),T("hud.abandon"),Confirm);
+            var warning=Ask(T(changed?"hud.reviewAgain":"hud.abandonQuestion"),Message(),T("hud.abandon"),Confirm);
             modalTick=_=>
             {
                 if(!App.CanAct){CloseModal();return;}

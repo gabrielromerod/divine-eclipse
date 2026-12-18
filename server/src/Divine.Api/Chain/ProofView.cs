@@ -19,7 +19,7 @@ namespace Divine.Api.Chain
             bool anchored=proof?.Status=="confirmed"&&terminal!=null;
             return new {
                 status=proof?.Status??"local",anchored,
-                reason=proof?.Reason??"",pendingAmount=proof!=null&&!anchored?pending:0,
+                reason=proof?.Reason??"",pendingAmount=proof?.Mode=="solana"&&!anchored?pending:0,
                 ledgerAddress=proof?.Ledger??"",roomAddress=proof?.Room??"",
                 ledgerUrl=anchored?Link(terminal!.Signature,true):"",
                 ticket=ticket?.Signature??"",ticketUrl=Link(ticket?.Signature??""),

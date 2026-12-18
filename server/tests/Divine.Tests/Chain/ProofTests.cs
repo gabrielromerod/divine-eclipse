@@ -14,6 +14,10 @@ namespace Divine.Tests.Chain
             rig.Er.Unavailable=true;
             await rig.Step();
             Assert.Equal("delayed",rig.Status.Status);
+            var delay = new ProofView(rig.Store, rig.Jobs, rig.Transfers).Describe("m1", "north", 350_001);
+            var response = System.Text.Json.JsonSerializer.SerializeToElement(delay);
+            Assert.Equal(350_001, response.GetProperty("pendingAmount").GetInt64());
+            Assert.False(response.GetProperty("anchored").GetBoolean());
             Assert.True(rig.Status.RetryAt>rig.Now);
             Assert.Equal(0,rig.Er.Paid);
             rig.Er.Unavailable=false;await rig.Drain();

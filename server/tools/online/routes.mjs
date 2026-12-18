@@ -8,7 +8,7 @@ const rules = {
   ],
   POST: [
     /^\/(?:auth\/(?:challenge|verify)|me\/faucet|queue)$/,
-    /^\/matches\/m\d+\/(?:armor\/buy|leave|loadout|payment-(?:confirm|intent)|pick)$/,
+    /^\/matches\/m\d+\/(?:armor\/buy|leave(?:-reviewed)?|loadout|payment-(?:confirm|intent)|pick)$/,
     /^\/matches\/m\d+\/contracts\/c\d+\/(?:accept|coop\/(?:propose|respond))$/,
   ],
   PUT: [/^\/me\/profile$/],

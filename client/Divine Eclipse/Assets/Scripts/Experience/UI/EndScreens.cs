@@ -41,8 +41,9 @@ namespace DivineEclipse.Experience
             RegisterTick(_=>{
                 long seconds=App.ResumeLeft;
                 clock.text=T(App.Rejoining||Flow.Busy?"rejoin.wait":"rejoin.left",Timer(seconds));
-                note.text=Flow.State==PanelState.Error&&Flow.Message!="RESUME_EXPIRED"?Describe(Flow.Message):
-                    T(App.Live?(seconds==0?"online.rejoinWait":"online.rejoin"):App.ForcedExpiry?"rejoin.risk":seconds==0?"rejoin.expired":"rejoin.safe");
+                note.text=App.Live&&seconds==0?T("online.rejoinWait"):
+                    Flow.State==PanelState.Error&&Flow.Message!="RESUME_EXPIRED"?Describe(Flow.Message):
+                    T(App.Live?"online.rejoin":App.ForcedExpiry?"rejoin.risk":seconds==0?"rejoin.expired":"rejoin.safe");
                 Meter(progress,(float)seconds/Math.Max(1,App.Rules.reconnectSeconds));
                 retry.SetEnabled(!Flow.Busy&&!App.Rejoining&&!App.ForcedExpiry);
                 away.SetEnabled(!Flow.Busy&&!App.Rejoining);

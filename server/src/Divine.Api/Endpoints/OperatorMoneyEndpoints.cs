@@ -36,9 +36,12 @@ namespace Divine.Api.Endpoints
                 http.RequireOperator(config);
                 if (clock is not ManualClock manual) throw new InvalidOperationException("CLOCK_NOT_MANUAL");
                 if (request.Seconds <= 0) throw new ArgumentOutOfRangeException(nameof(request));
-                manual.Advance(request.Seconds);
-                director.Run(() => { director.Tick(); return 0; });
-                return Results.Ok(new { now = clock.NowSeconds });
+                return director.Run(() =>
+                {
+                    manual.Advance(request.Seconds);
+                    director.Tick();
+                    return Results.Ok(new { now = clock.NowSeconds });
+                });
             });
         }
     }

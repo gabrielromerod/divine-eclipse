@@ -11,6 +11,7 @@ The server enforces the grace period and restores local match state using [SQLit
 - A player has 60 seconds to reconnect.
 - During combat, the character remains on the map and vulnerable. During preparation, the no-elimination rule still applies.
 - On reconnection, restore the authoritative match state.
+- Unity [checks a voluntary exit with the server](decisions/2026-12-17-online-exit-review.md). If the forfeiture, protected stake, ticket or carried loot changed after confirmation, the request fails and the player can review the new amounts. A rejected request causes no forfeit. This check never changes the 60-second deadline.
 - A temporary disconnect grants no automatic refund. Preserve credits during the reconnect window.
 - Leaving voluntarily or failing to reconnect within 60 seconds constitutes abandonment. Eliminate the player immediately in combat or at combat start if abandonment occurs during preparation.
 - Abandonment forfeits every credited match reward, including altar ticks, contracts and secured loot. The ticket is not refunded. Under the [paid armor decision](decisions/2026-12-16-paid-armor.md), the player keeps their intact paid armor, capped at the original stake. Unsecured loot drops on the map. Combat elimination alone preserves earnings.

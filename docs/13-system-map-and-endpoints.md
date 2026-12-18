@@ -82,7 +82,7 @@ The client calls these. The caller must hold a session token unless noted.
 | `POST /auth/verify` | Finish login. No token needed. | Challenge, wallet signature | Session token, expiry | `BAD_SIGNATURE`, `CHALLENGE_EXPIRED` |
 | `GET /me` | Profile | None | Wallet, balance, wins, queue, `openMatchId`, `openMatchAbandoned` and match history | `UNAUTHORIZED` |
 | `GET /config` | Current rules | None | `rulesVersion`, `modes`, `ledger`, cluster, treasury, mint, program, caps and timings | None |
-| `POST /queue` | Join matchmaking | `mode`, `stake`, optional `pieces` in head, torso, legs order, `fillBots`, `difficulty` | `queued` or `matched` with `matchId` | `ALREADY_IN_MATCH`, `STAKE_OUT_OF_RANGE`, `BAD_LOADOUT` |
+| `POST /queue` | Join matchmaking | `mode`, `stake`, `pieces` in head, torso, legs order ([optional for legal equal splits](decisions/2026-12-17-online-queue-pricing.md)), `fillBots`, `difficulty` | `queued` or `matched` with `matchId` | `ALREADY_IN_MATCH`, `STAKE_OUT_OF_RANGE`, `BAD_LOADOUT` |
 | `DELETE /queue` | Leave matchmaking | None | Confirmation | `NOT_QUEUED` |
 | `GET /stake-quote` | Preview a stake | Stake amount | Durability, piece values, cap | `STAKE_OUT_OF_RANGE` |
 | `GET /matches/{id}` | Match status | None | State, roster, deadlines | `NOT_FOUND`, `FORBIDDEN` |
@@ -92,7 +92,8 @@ The client calls these. The caller must hold a session token unless noted.
 | `POST /matches/{id}/armor/buy` | Buy armor at a village or sanctuary | `purchaseId`, `amount` | New armor and earnings | `NOT_AT_SHOP`, `BALANCE_SHORT`, `CAP_REACHED` |
 | `POST /matches/{id}/payment-intent` | Lock the loadout and request a quote | Signed-in seat | Reference, deadline, amount and optional `chain` object with state and countersigned wire when offered | `WRONG_STATE`, `STAKE_OUT_OF_RANGE`, `TREASURY_RESERVE` |
 | `POST /matches/{id}/payment-confirm` | Report a signed payment | `signedTransaction` or player `signature` | 202 pending or 200 collected | `PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH` |
-| `POST /matches/{id}/leave` | Leave | None | Refund before start, abandonment after | `WRONG_STATE` |
+| `POST /matches/{id}/leave-reviewed` | [Unity exit](15-api-guide-for-unity.md#reviewed-departure) | `kind` and, for abandonment, `loss`, `protectedArmor`, `ticket`, `pickups` | State after cancellation or abandonment | `EXIT_CHANGED` |
+| `POST /matches/{id}/leave` | Legacy exit without amount review | None | Refund before start, abandonment after | `WRONG_STATE` |
 | `GET /matches/{id}/ledger` | Audit view | After `seq` | Event records | `FORBIDDEN` |
 | `GET /matches/{id}/result` | Standings and payouts | None | Places, prizes, forfeits, armor returned | `NOT_ENDED` |
 | `GET /matches/{id}/settlement` | Local allocation | None | Per-wallet amounts and reserve | `NOT_SETTLED` |
@@ -118,7 +119,7 @@ One connection per player during a match. The server owns all outcomes.
 | `ContractAccept` | Take a public or personal contract | Eligibility, active limit |
 | `CoopPropose`, `CoopRespond` | Offer and answer a split in 10% steps | Sums to 100%, all parties agree |
 | `Ack` | Last `seq` processed | None |
-| `Leave` | Voluntary exit | Starts abandonment |
+| `Leave` | Legacy voluntary exit | Starts abandonment without an amount review |
 
 ### Server to client
 

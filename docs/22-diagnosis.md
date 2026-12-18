@@ -23,13 +23,15 @@ The [toolchain inventory](references/sdk-versions.md) covers installed versions 
 
 ## Player builds
 
+The [reviewed exit](decisions/2026-12-17-online-exit-review.md) passed [266 server tests](../art/evidence/online/phone/review/api-tests.txt), [109 Unity Edit Mode tests](../art/evidence/online/phone/review/edit-mode.json) and [three Play Mode tests](../art/evidence/online/phone/review/play-mode.json). A changed amount reopened the decision at [phone](../art/evidence/online/phone/review/ExitConflict-1560.png), [tablet](../art/evidence/online/phone/review/ExitConflict-960.png) and [desktop](../art/evidence/online/phone/review/ExitConflict-1280.png) sizes. These captures use the mock adapter. The [English audit](../art/evidence/ui/strings.json) checked 1,398 entries and 563 literal references. The reconnect panel prioritizes the server check when the local counter reaches zero.
+
 The [exit warning](decisions/2026-12-17-online-exit-warning.md) passed [106 Edit Mode tests](../art/evidence/online/phone/warning/edit-mode.jsonl) and [three Play Mode layout tests](../art/evidence/online/phone/warning/play-mode.json). The checks cover an armor break during the prompt and an update just before a tap.
 
-The [exit and recovery revision](decisions/2026-12-17-online-abandoned-seats.md) passed [260 server tests](../art/evidence/online/phone/exit/profile-tests.txt) and [105 Unity Edit Mode tests](../art/evidence/online/phone/exit/edit-mode.jsonl). The [string audit](../art/evidence/ui/strings.json) checked 1,394 English entries. Home now uses an authenticated per-seat flag for players who have left. Opening a pending exit reloads the protected amount from the ledger. This also works after the original game process has closed.
+The [exit and recovery revision](decisions/2026-12-17-online-abandoned-seats.md) passed [260 server tests](../art/evidence/online/phone/exit/profile-tests.txt) and [105 Unity Edit Mode tests](../art/evidence/online/phone/exit/edit-mode.jsonl). That revision checked 1,394 English entries. Home now uses an authenticated per-seat flag for players who have left. Opening a pending exit reloads the protected amount from the ledger. This also works after the original game process has closed.
 
 The [mobile earnings fix](decisions/2026-12-17-mobile-earnings.md) separates an entry shortfall from a Forge shortfall and labels the whole altar contract. All [102 Unity Edit Mode tests](../art/evidence/online/phone/updated/edit-mode.jsonl) passed after this change. The [UI audit](../art/evidence/ui/strings.json) includes the updated English labels.
 
-All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `db7429cb3c08ddefb44f10eda8ef6ec87b00be6ee766ce01f8af85c7ed26fd0c`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
+All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `f84692bb9dd4a582b364574a52a013cc69b825c066e2caaa3676555811fb1f46`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
 
 | Platform | Unity errors / warnings | Release verification |
 | --- | --- | --- |
@@ -53,6 +55,12 @@ Build with `DivineEclipse.Tools.JourneyBuild.Android` in Android batch mode. Kee
 [Android baseline](../art/evidence/online/baseline/android.txt) covers the APK built from the starting revision. [Editor captures](art/online-visuals.md) show the revised training map and draft. The wallet animation fixture injects phase names for visual checks. It cannot prove a signature.
 
 ## Recovery checks
+
+### Simulated play while proof is unavailable
+
+[HTTP regressions](../server/tests/Divine.Tests/Api/SimulatedOutageTests.cs) ran against the dual-mode API, SQLite and an in-memory receipt adapter with its outbound worker disabled. In both trials the four simulated wallets settled locally during an outage. The API returned no rollup link or pending token amount until recovery. A short failure retried automatically. At 900 seconds the second room entered a hold and alerted the operator. A player could not release it. After authorized release, verification resumed without adding another credit, win or history record.
+
+The first run exposed two issues. A 120-second manual jump skipped three checkpoints. The delayed proof also listed an already credited local payout as pending. The [clock change](decisions/2026-12-17-online-clock-checkpoints.md) preserved every checkpoint and kept pending token amounts specific to funded seats. A comparison of one 121-second jump against 121 individual ticks matched checkpoint times, event counts, event IDs and a 60-second expiry. [269 server tests](../art/evidence/online/maintenance/clock-tests.txt) passed. These are isolated regressions and supply no Devnet receipts.
 
 [Two network clients](../art/evidence/online/process-restart.json) moved in a four-seat simulated room. The [probe](../server/tools/restart_probe.mjs) disconnected one client, terminated its private API with SIGKILL and opened the same SQLite file in a new process. It compared the entire prior event prefix, ticket count, position and wallet balance after both clients returned. The [clock and corruption tests](../server/tests/Divine.Tests/RoomRestoreTests.cs) verify an expired socket lease, 41 seconds left after a 19-second absence, a fresh 60 seconds for connected players, restoration at exactly 600 seconds and cancellation after 601 seconds or an event mismatch. No cancellation counts as a completed acceptance match.
 
@@ -292,7 +300,7 @@ The local API applied migration 6 to a backed-up schema 5 database. The [compari
 
 [Seven host tests and LiteSVM](../art/evidence/online/ledger-program.txt) passed against the [Anchor program](../programs/README.md). The in-memory test executes the SBF binary and SPL token transfers. A negative regression reproduced a one-unit seat swap in a cancellation. The fixed program refunds unequal seats exactly, rejects a retained reserve and leaves the unpaid seat untouched. Duplicate payment and settlement attempts fail. A wrong fourth destination rolls back the other transfers. Simulated attestation leaves all test token balances unchanged. Rust and JavaScript agree on both mode-specific journal hashes. The test supplies signer flags, a stand-in for the Magic executable check and a returned-journal fixture. It does not execute a real MagicBlock commit.
 
-At finalized Devnet slot 534263327 on December 18 at 02:00 UTC the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. The next rent query returned 1,057,678,675 lamports for 410,621 bytes of program data with no extra allocation. The exact-refund build is 410,880 bytes. Devnet reported 1,058,461,475 lamports for a 410,925-byte program data account and 2,116,477,475 for twice the code capacity. Recalculate before any deployment. No deployment, funded seats or live ER receipts yet.
+At finalized Devnet slot 534271864 on December 18 at 02:34 UTC the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. The next rent query returned 1,057,678,675 lamports for 410,621 bytes of program data with no extra allocation. The exact-refund build is 410,880 bytes. Devnet reported 1,058,461,475 lamports for a 410,925-byte program data account and 2,116,477,475 for twice the code capacity. Recalculate before any deployment. No deployment, funded seats or live ER receipts yet.
 
 ### Recorded ledgers in LiteSVM
 
@@ -315,6 +323,10 @@ The [program identity check](../server/tools/chain/program-identity.mjs) compare
 The isolated billing harness and the [read-only phone audit](../server/tools/chain/audit-phone.mjs) share [one verifier](decisions/2026-12-17-online-evidence.md). It checks the four actual ticket amounts including stakes, replays event digests, validates each checkpoint and payout, and requires zero token movement on a simulated attestation. The [offline results](../art/evidence/online/receipt-audit.txt) cover eight captured local ledgers, 88 altered ledgers, 49 invalid proof variants and 18 inconsistent database projections. All three unanchored rehearsal rooms were rejected as proof. No Devnet verification is implied by these fixtures.
 
 ## Admission and test wallets
+
+The [signed HTTP tests](../server/tests/Divine.Tests/Api/SignedSeatTests.cs) used four disposable Ed25519 identities. Each signed a login challenge. The API rejected signatures from the wrong seat and accepted retries of both supported confirmation formats. The tests covered one completed room and one funding timeout with two paid seats. After a lost settlement response the SQLite queue showed one payment per recipient. Receipts came from a [test adapter](../server/tests/Divine.Tests/Chain/MemoryRollup.cs) with no RPC. These results do not count as Devnet matches.
+
+A 1.00 stake without explicit slot prices initially joined the queue and then failed at payment. Both modes now [validate the split before seating](decisions/2026-12-17-online-queue-pricing.md). The [273 server tests](../art/evidence/online/maintenance/signed-http.txt) passed and the API and MatchLab compiled without warnings.
 
 [232 server tests](../art/evidence/online/reserve-tests.txt) passed after the [reserve check](decisions/2026-12-17-online-reserve.md). The [tests](../server/tests/Divine.Tests/Chain/TreasuryTests.cs) cover four human identities, insufficient SOL or test USDC, a held deposit, subsequent rooms, stale observations and a failed refresh. The prior check ran only during bot selection.
 

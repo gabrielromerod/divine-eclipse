@@ -2,6 +2,19 @@ using System;
 
 namespace DivineEclipse.Net
 {
+    // A snapshot of the consequences shown to a player, never a source of credited amounts.
+    [Serializable] public sealed class DepartureReview
+    {
+        public string kind;
+        public long loss,protectedArmor,ticket;
+        public int pickups;
+
+        public static DepartureReview Cancel()=>new DepartureReview{kind="cancel"};
+        public static DepartureReview Abandon((long loss,long protectedArmor,long ticket,int pickups) shown)
+            =>new DepartureReview{kind="abandon",loss=shown.loss,protectedArmor=shown.protectedArmor,
+                ticket=shown.ticket,pickups=shown.pickups};
+    }
+
     // What the realtime channel sends. Field names match the server exactly.
     [Serializable] public sealed class Typed { public string type, code; }
 

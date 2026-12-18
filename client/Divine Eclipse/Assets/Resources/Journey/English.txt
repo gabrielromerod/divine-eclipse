@@ -103,6 +103,7 @@ error.STAKE_OUT_OF_RANGE	Enter an amount within the displayed stake range.
 error.RATE_LIMITED	Too many attempts. Please wait a minute.
 error.CHAMPION_TAKEN	A rival locked that champion first. Pick another.
 error.ALREADY_PICKED	Your champion is already locked.
+error.EXIT_CHANGED	The match changed. Review your current status before leaving.
 error.WRONG_STATE	The match has moved on. Refresh your status to continue.
 error.PAYMENT_REJECTED	Your signature was declined. You have not been charged.
 error.PAYMENT_EXPIRED	The funding deadline passed. Check the refund below.
@@ -614,7 +615,9 @@ hud.unpaused	The match keeps running while this panel is open.
 hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Aim with Q, E and R or drag a skill. On a controller use the left stick, X, the bumpers and Y.
 hud.abandon	Abandon match
 hud.abandonQuestion	Leave your champion behind?
-hud.risk	The match continues. If you leave now, other players share {0} in earnings and excess armor. You drop {3} pickups. Up to {1} of intact armor can return. Your {2} ticket stays spent.
+hud.risk	The match continues. Other players split your {0} in earnings and excess armor. You get back up to {1} in intact armor at settlement. Your {2} ticket is nonrefundable.{3}
+hud.riskOne	You drop one pickup.
+hud.riskMany	You drop {0} pickups.
 hud.purse	Match ledger
 hud.unsettled	Provisional earnings
 hud.gear	Current armor value
@@ -701,7 +704,8 @@ hud.dropped	Carried loot dropped on the map.
 hud.posted	{0}   ·   {1}
 hud.rivalRelic	A rival captured the center relic.
 hud.unlock	Lv {0}
-hud.restored	Reconnected. The match continued while you were away.
+hud.reviewAgain	Review updated totals
+hud.restored	Reconnected. Your match is up to date.
 rejoin.kicker	CONNECTION INTERRUPTED
 rejoin.try	Reconnect now
 rejoin.home	Check from Home
