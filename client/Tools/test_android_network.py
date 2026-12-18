@@ -3,7 +3,7 @@ from unittest import TestCase
 from unittest.mock import Mock, patch
 from android_relay import outage, secure_gateway
 from android_target import Device
-from android_run import use_gateway, allow_outage
+from android_run import use_gateway, allow_outage, enter_endpoint
 
 
 class PhoneNetworkTest(TestCase):
@@ -37,6 +37,31 @@ class PhoneNetworkTest(TestCase):
             return "1"
         device.shell.side_effect = shell
         return device
+
+    def test_loopback_only_for_local_handset_with_owned_relay(self):
+        d = self.device()
+        args = Mock(target="handset",secure_origin=None)
+        relay = Mock(port=31000)
+        with self.assertRaises(RuntimeError):
+            enter_endpoint(d,args,False,relay)
+        d.mapped.return_value = True
+        for target in ("D04","D01","virtual","baseline"):
+            with self.assertRaises(RuntimeError):
+                enter_endpoint(d,Mock(target=target),False,relay)
+        with self.assertRaises(RuntimeError):
+            enter_endpoint(d,args,False,None)
+        d.shell.assert_not_called()
+        enter_endpoint(d,args,False,relay)
+        d.mapped.assert_called_with(31000)
+        d.shell.assert_called_with("input text http://127.0.0.1:5199")
+
+    def test_endpoint_aborts_on_focus_change(self):
+        d = self.device()
+        d.focus.side_effect = [True,False]
+        d.mapped.return_value = True
+        with self.assertRaisesRegex(RuntimeError,"Focus changed"):
+            enter_endpoint(d,Mock(target="handset",secure_origin=None),False,Mock(port=31000))
+        d.shell.assert_called_once_with("input keyevent KEYCODE_MOVE_END")
 
     def test_restore_after_capture_stops(self):
         d = self.device()
