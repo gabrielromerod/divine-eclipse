@@ -23,7 +23,7 @@ def require(value, reason):
 
 def test_args():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", choices=["D01", "D02", "D03", "D04", "D05", "D06", "virtual"])
+    parser.add_argument("target", choices=["baseline","handset","D01", "D02", "D03", "D04", "D05", "D06", "virtual"])
     parser.add_argument("folder", type=Path, help="New private evidence folder outside the repository")
     parser.add_argument("--install", type=Path, help="Install a verified release APK if this build is missing")
     parser.add_argument("--launch", action="store_true")
@@ -68,7 +68,12 @@ class Device:
         expected = report["sha256"]
         require(report["signatureVerified"] and report["package"]==PACKAGE and report["architecture"]=="arm64-v8a",
                 "Build report does not match")
-        if self.installed()!=expected and args.install:
+        installed = self.installed()
+        if args.target == "baseline":
+            # The original scanned ARM64 APK is only for a first install. Never downgrade an existing release.
+            expected = "22536873b52521c1cee0f893c730ff496fa62b9a91957769be85b699aef064f8"
+            require(not installed or installed == expected, "A different version is already installed")
+        if installed!=expected and args.install:
             require(sha256(args.install.read_bytes()).hexdigest()==expected,"APK checksum failed")
             # -r keeps local data. Never uninstall or allow a downgrade or mismatched signing key.
             require("Success" in self.call("install","-r",str(args.install),timeout=180), "Installation failed")
@@ -101,8 +106,10 @@ class Device:
         changed = self.reverse(port)
         try:
             if not self.virtual:
-                require("USB powered: true" in self.shell("dumpsys battery"),"Connect the charging cable")
-                self.shell(f"settings put global stay_on_while_plugged_in {usb|2}")
+                # A wired Huawei can expose the debugger on USB while charging as AC.
+                battery = self.shell("dumpsys battery")
+                require(re.search(r"(?m)^\s*(?:USB|AC) powered: true\s*$",battery), "Connect the charging cable")
+                self.shell(f"settings put global stay_on_while_plugged_in {usb|3}")
             yield
         finally:
             if not self.virtual:

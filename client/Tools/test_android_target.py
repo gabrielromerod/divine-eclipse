@@ -52,3 +52,24 @@ class GuardTest(TestCase):
             d.installed()
         d.shell = lambda cmd: "package:/data/app/scope/exact/base.apk" if cmd.startswith("pm ") else "abcd base.apk"
         self.assertEqual(d.installed(), "abcd")
+
+    def test_wired_huawei_reports_ac_and_restores_the_original_setting(self):
+        d = object.__new__(Device)
+        d.virtual = False
+        d.reverse = lambda port: False
+        for supply in ("USB", "AC", "Wireless"):
+            writes = []
+            def shell(cmd):
+                if "dumpsys" in cmd:
+                    return "    "+supply+" powered: true\n    status: 5"
+                if "get global" in cmd:
+                    return "4"
+                writes.append(cmd)
+            d.shell = shell
+            rejected = supply == "Wireless"
+            with self.assertRaises(RuntimeError):
+                with d.connected():
+                    self.assertFalse(rejected)
+                    raise RuntimeError("Interruption")
+            self.assertTrue(writes[-1].endswith(" 4"))
+            self.assertEqual(any(c.endswith(" 7") for c in writes), not rejected)
