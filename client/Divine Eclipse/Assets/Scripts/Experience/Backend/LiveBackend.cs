@@ -94,9 +94,7 @@ namespace DivineEclipse.Experience
                 User.balance=money.balance;
                 User.testSol=money.lamports/1000000000d;
             }
-            User.queued=row.queued;User.openMatchId=row.openMatchId;
-            if(!row.queued)User.queuedAt=0;else if(User.queuedAt==0)User.queuedAt=Now;
-            User.MergeHistory(row.history,PaymentMode);
+            User.RefreshLobby(row,PaymentMode,Now);
             return User;
         }
         public async Task SaveProfile(string name,string country,string avatar)

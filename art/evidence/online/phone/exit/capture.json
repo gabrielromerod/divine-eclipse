@@ -1,0 +1,23 @@
+{
+  "scenario": "handset",
+  "physical": true,
+  "apkSha256": "6c3ca2e2fa4e2d7e176c7cd3dc2d3c4f126df23d6c2d0f3380fc8c55eb1911e3",
+  "startUtcMillis": 1797557767078,
+  "route": "usb",
+  "endUtcMillis": 1797557985572,
+  "report": {
+    "framesWithInterval": 8504,
+    "secondsObserved": 143.417,
+    "missingOrDisjointWindows": 2,
+    "meanPresentedFPS": 59.3,
+    "p95FrameMs": 16.7,
+    "peakPssKiB": 824964,
+    "batteryCelsius": [
+      28.0,
+      28.0
+    ],
+    "memorySamples": 27,
+    "temperatureSamples": 27
+  },
+  "segments": 0
+}

@@ -130,6 +130,7 @@ namespace DivineEclipse.Experience
                 if(InRoom)
                 {
                     await h.Match(Account.openMatchId);
+                    if(Live&&Match.Abandoned&&!Match.Terminal)await h.Ledger(Match.Id,Match.Sequence);
                     Stake=Mine?.stake??Account.queueStake;
                     if(Match.Phase==Phase.Funding&&!Paid)await h.Champions(Match.Id);
                     if(Match.Terminal&&Match.Result==null)Selected=await h.Result(Match.Id);

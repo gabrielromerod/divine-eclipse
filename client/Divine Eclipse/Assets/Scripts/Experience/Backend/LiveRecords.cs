@@ -51,6 +51,7 @@ namespace DivineEclipse.Experience
             var v=View(id);
             var raw=await Gate(Api.Get<string>(Route(id,"ledger?after="+v.Seq)));
             foreach(var row in JArray.Parse(raw))AddEntry(id,row,false);
+            if(Current.Id==id&&Current.Abandoned)Current.Preserved=v.ProtectedAtExit;
             return v.Rows.Where(r=>r.seq>after).ToList();
         }
         public async Task<List<Receipt>> History()

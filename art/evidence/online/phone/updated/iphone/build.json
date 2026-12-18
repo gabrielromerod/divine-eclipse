@@ -1,0 +1,17 @@
+{
+    "engine": "6000.7.0f1",
+    "platform": "iOS",
+    "artifact": "Build/iOS",
+    "result": "Succeeded",
+    "sha256": "50fc3938844ba83e472ce7abad35033bddda29c9ce96c8ac5c619ba0d0f78790",
+    "scenes": [
+        "Assets/Scenes/Menu.unity",
+        "Assets/Scenes/SunTrial.unity",
+        "Assets/Scenes/Arena_MVP.unity"
+    ],
+    "errors": 0,
+    "warnings": 8,
+    "bytes": 2017302235,
+    "seconds": 29.514028999999997,
+    "mockDefault": true
+}

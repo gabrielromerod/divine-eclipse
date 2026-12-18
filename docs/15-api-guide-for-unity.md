@@ -48,7 +48,7 @@ The challenge lasts 5 minutes, works once and is tied to that wallet. Wrong keys
 | Call | Use |
 | --- | --- |
 | `GET /config` | Rules version, ticket, stake and armor limits |
-| `GET /me` | Balance, wins, queue state, open match, match history |
+| `GET /me` | Balance, wins, queue state, `openMatchId`, `openMatchAbandoned`, match history |
 | `POST /me/faucet` | Grants 20 test USDC when the balance is below 20 |
 | `GET /stake-quote?amount=3000000` | Durability and piece values for a stake |
 | `GET /rankings/pantheons` | Wins by pantheon, as a bare JSON list |
@@ -115,9 +115,11 @@ Use the last `Snapshot.step` as `tick` on attack and ability messages. Aim track
 
 ## 6. Results
 
+A nonempty `openMatchId` still occupies a queue seat. When `openMatchAbandoned` is true, show **Check settlement**. Fetch the ledger to reconstruct the forfeit and protected armor after sign-in. An armor transfer to `returned:<wallet>` records a pending return. A confirmed wallet credit depends on settlement. Once the room closes, refresh `/me` and open the result from history.
+
 A replacement `Resume` acquires a new socket lease. Wait for `Welcome` before showing a successful return. Reuse the prior event sequence. `RESUME_EXPIRED` means the 60-second window elapsed or the player already abandoned. Server downtime freezes deadlines. Use `match.now` with `phaseEndsAt` for a restored room. [Recovery](10-reconnection-and-failures.md) explains cancellation after more than ten minutes.
 
-`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends, plus `rows`: one line per place with `place`, `wallet`, `champion`, `pantheon` and `payout`. Read `GET /matches/{id}/proof` for anchoring, pending amount, delay reason, ticket, settlement and payout evidence. A placement or a local balance alone cannot prove payment. [Recovery rules](10-reconnection-and-failures.md#settlement-delays) apply to delayed and held rooms. `GET /me` includes history with `endedAt`, champion, pantheon, mode, abandonment, place and payout. A cancelled room has place zero. Use `rows[].place` for shared positions. Match end and wallet confirmation are separate milestones.
+`GET /matches/{id}/result` returns `payouts` for every seat and `rows` for the ranked players. Read each player's `place`, `wallet`, `champion`, `pantheon` and `payout`. Read `GET /matches/{id}/proof` for anchoring, pending amount, delay reason, ticket, settlement and payout evidence. A placement or a local balance alone cannot prove payment. [Recovery rules](10-reconnection-and-failures.md#settlement-delays) apply to delayed and held rooms. `GET /me` includes history with `endedAt`, champion, pantheon, mode, abandonment, place and payout. An abandoned seat or a cancelled room has place zero in history. The [exit fixture](22-diagnosis.md#physical-voluntary-exit) has four payouts and three ranked seats. Use `rows[].place` for shared positions. Match end and wallet confirmation are separate milestones.
 
 While the server awaits a result, `NOT_ENDED` means keep waiting. The player checks `GET /matches/{id}/settlement` after the result and re-reads the wallet. See the [simulated loopback test](../art/evidence/ui/live-api.txt).
 

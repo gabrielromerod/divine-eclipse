@@ -17,18 +17,23 @@ namespace Divine.Api.Endpoints
                 var user = http.Player(auth);
                 string wallet = user.Wallet;
                 long balance = custody.WalletBalance(wallet);
-                return director.Run(() => Results.Ok(new
+                return director.Run(() =>
                 {
-                    wallet,
-                    mode = user.Mode,
-                    balance,
-                    name = profiles.Info(wallet).Name,
-                    country = profiles.Info(wallet).Country,
-                    wins = profiles.Wins(wallet),
-                    queued = director.IsQueued(wallet),
-                    openMatchId = director.OpenMatchOf(wallet),
-                    history = MatchViews.History(director, wallet),
-                }));
+                    string? openMatchId = director.OpenMatchOf(wallet);
+                    return Results.Ok(new
+                    {
+                        wallet,
+                        mode = user.Mode,
+                        balance,
+                        name = profiles.Info(wallet).Name,
+                        country = profiles.Info(wallet).Country,
+                        wins = profiles.Wins(wallet),
+                        queued = director.IsQueued(wallet),
+                        openMatchId,
+                        openMatchAbandoned = openMatchId != null && director.Get(openMatchId).Match.HasAbandoned(wallet),
+                        history = MatchViews.History(director, wallet),
+                    });
+                });
             });
 
             // Sign-up details: a nickname of 2 to 20 characters and a country from the public list.

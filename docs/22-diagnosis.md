@@ -23,9 +23,11 @@ The [toolchain inventory](references/sdk-versions.md) covers installed versions 
 
 ## Player builds
 
+The [exit and recovery revision](decisions/2026-12-17-online-abandoned-seats.md) passed [260 server tests](../art/evidence/online/phone/exit/profile-tests.txt) and [105 Unity Edit Mode tests](../art/evidence/online/phone/exit/edit-mode.jsonl). The [string audit](../art/evidence/ui/strings.json) checked 1,394 English entries. Home now uses an authenticated per-seat flag for players who have left. Opening a pending exit reloads the protected amount from the ledger. This also works after the original game process has closed.
+
 The [mobile earnings fix](decisions/2026-12-17-mobile-earnings.md) separates an entry shortfall from a Forge shortfall and labels the whole altar contract. All [102 Unity Edit Mode tests](../art/evidence/online/phone/updated/edit-mode.jsonl) passed after this change. The [UI audit](../art/evidence/ui/strings.json) includes the updated English labels.
 
-All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `336bf55d55f47d8344179344324012078c56b6b7fefd66fcf692caba95472703`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
+All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `45102a6bffd5949b44415970efbabc7f6591554fe27e77284bb0a4441a914ff5`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
 
 | Platform | Unity errors / warnings | Release verification |
 | --- | --- | --- |
@@ -170,7 +172,7 @@ These screenshots use [the first upgrade](../art/evidence/online/phone/after/bui
 
 ### Mobile earnings check
 
-The [updated APK](../art/evidence/online/phone/updated/index.json) restored the test profile, then joined the simulated queue from the Huawei on [Mobile at 30 FPS](../art/evidence/online/phone/updated/Mobile30.jpg). At zero provisional earnings the [Forge](../art/evidence/online/phone/updated/Insufficient.jpg) tells the player to earn more during the match.
+The [earnings APK](../art/evidence/online/phone/updated/index.json) restored the test profile, then joined the simulated queue from the Huawei on [Mobile at 30 FPS](../art/evidence/online/phone/updated/Mobile30.jpg). At zero provisional earnings the [Forge](../art/evidence/online/phone/updated/Insufficient.jpg) tells the player to earn more during the match.
 
 | Observation in room m5 | Huawei · Amaterasu | WebGL · Ra |
 | --- | --- | --- |
@@ -182,7 +184,7 @@ At the Japanese sanctuary, the [light plate](../art/evidence/online/phone/update
 
 ### Physical three-client rehearsal
 
-The [Huawei](../art/evidence/online/phone/m5/index.json), [WebGL player](../art/evidence/online/web/build.json) and [native Mac QA player](../art/evidence/online/phone/m5/native-check.json) shared room m5 with one normal bot for 558 seconds. Android used USB reverse. The web and native players ran on the same Mac. The [Mac fixture](../art/evidence/online/phone/m5/fixture.json) marked its disposable profile trained and drove inputs in a separate build. The [peer trace](../art/evidence/online/phone/m5/peer.txt) records that shortcut. The three clients sent movement, attack and ability inputs to server revision `1d5651fa`.
+The [Huawei](../art/evidence/online/phone/m5/index.json), [WebGL player](../art/evidence/online/phone/updated/web/build.json) and [native Mac QA player](../art/evidence/online/phone/m5/native-check.json) shared room m5 with one normal bot for 558 seconds. Android used USB reverse. The web and native players ran on the same Mac. The [Mac fixture](../art/evidence/online/phone/m5/fixture.json) marked its disposable profile trained and drove inputs in a separate build. The [peer trace](../art/evidence/online/phone/m5/peer.txt) records that shortcut. The three clients sent movement, attack and ability inputs to server revision `1d5651fa`.
 
 | Seat | Combat | Results | Simulated payout in base units |
 | --- | --- | --- | ---: |
@@ -204,6 +206,14 @@ The [local audit](../art/evidence/online/phone/m6/audit.json) verified 34 event 
 The original [Resume button](../art/evidence/online/phone/m6/HomeAfterSettlement.jpg) could only reopen the exit notice or refresh the balance. The [verifier fix](decisions/2026-12-17-online-abandoned-seats.md) checks all four payments separately from the three standings. The [offline tests](../server/tools/chain/audit-run.test.mjs) reused this journal with synthetic chain evidence, rejecting seven altered reports and twelve corrupted database projections.
 
 [Phone telemetry](../art/evidence/online/phone/m6/capture.json) included the post-exit screen. It covered 14,972 frame intervals over 252.012 seconds with three disjoint windows. Mean presentation was 59.41 FPS, the 95th percentile was 16.70 ms, peak PSS was 846,569 KiB and battery temperature was 28 °C across 45 samples. Gameplay ended for Ra before the 225-second match finished.
+
+### Exit after a cold start
+
+The [next physical build](../art/evidence/online/phone/exit/index.json) changed the stake to a [1.00 test USDC helmet](../art/evidence/online/phone/exit/ExitStake.jpg). Room m7 exposed a second timing issue. The [warning](../art/evidence/online/phone/exit/Warning.jpg) was accurate when opened. While it remained open, a rival broke all three pieces and Ra earned a tick. The [exit response](../art/evidence/online/phone/exit/ExitAction.jpg) reflected the actual loss of 0.05 with no armor left to return. The estimate on this build needed to follow changes while the dialog remained open.
+
+[Home](../art/evidence/online/phone/exit/ExitBanner.jpg) offered **Check settlement**. After a [verified process stop](../art/evidence/online/phone/exit/relaunch.json), the game showed [connection loss](../art/evidence/online/phone/exit/ExitRestored.jpg) during a build on the Mac. USB forwarding was missing. Restoring it through the single controller brought back the [server connection](../art/evidence/online/phone/exit/AfterRestore.jpg). Signing in again recovered [the pending state](../art/evidence/online/phone/exit/RestoredAgain.jpg) and [the exact previous loss](../art/evidence/online/phone/exit/ReturnCheck.jpg). This is a local rehearsal. It cannot prove an intact armor return or a radio disconnect.
+
+[Presentation measurements](../art/evidence/online/phone/exit/capture.json) cover entry through the first exit, with 8,504 intervals across 143.417 seconds, two disjoint windows, 59.30 FPS on average, 16.70 ms at the 95th percentile, 824,964 KiB peak PSS and a battery reading of 28 °C over 27 samples.
 
 ## Android virtual rehearsal
 
@@ -244,7 +254,7 @@ The local API applied migration 6 to a backed-up schema 5 database. The [compari
 
 [Seven host tests and LiteSVM](../art/evidence/online/ledger-program.txt) passed against the [Anchor program](../programs/README.md). The in-memory test executes the SBF binary and SPL token transfers. A negative regression reproduced a one-unit seat swap in a cancellation. The fixed program refunds unequal seats exactly, rejects a retained reserve and leaves the unpaid seat untouched. Duplicate payment and settlement attempts fail. A wrong fourth destination rolls back the other transfers. Simulated attestation leaves all test token balances unchanged. Rust and JavaScript agree on both mode-specific journal hashes. The test supplies signer flags, a stand-in for the Magic executable check and a returned-journal fixture. It does not execute a real MagicBlock commit.
 
-At the last predeployment check the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. The next rent query returned 1,057,678,675 lamports for 410,621 bytes of program data with no extra allocation. The exact-refund build is 410,880 bytes. Devnet reported 1,058,461,475 lamports for a 410,925-byte program data account and 2,116,477,475 for twice the code capacity. Recalculate before any deployment. No deployment, funded seats or live ER receipts yet.
+At finalized Devnet slot 534256951 on December 18 at 01:35 UTC the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. The next rent query returned 1,057,678,675 lamports for 410,621 bytes of program data with no extra allocation. The exact-refund build is 410,880 bytes. Devnet reported 1,058,461,475 lamports for a 410,925-byte program data account and 2,116,477,475 for twice the code capacity. Recalculate before any deployment. No deployment, funded seats or live ER receipts yet.
 
 ## Verified worker
 

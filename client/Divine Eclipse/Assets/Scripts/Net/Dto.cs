@@ -79,7 +79,7 @@ namespace DivineEclipse.Net
         public string wallet, openMatchId, name, country,mode;
         public long balance;
         public int wins;
-        public bool queued;
+        public bool queued,openMatchAbandoned;
         public HistoryRow[] history;
     }
 

@@ -165,6 +165,7 @@ setup.kicker	YOUR CHAMPION
 home.wins	{0} wins
 home.welcome	Welcome, {0}
 home.active	Match {0} is open
+home.left	You left match {0}. Settlement is pending.
 home.result	Match {0} has ended
 home.queue	Searching for opponents
 home.view	View results
@@ -715,7 +716,8 @@ fallen.safe	You keep your {0} in provisional earnings. Final prizes and armor ar
 fallen.spectate	Watch the survivors or leave spectator view. Either choice preserves your earnings.
 fallen.exit	Leave spectator view
 abandon.kicker	FORFEITURE
-abandon.timeout	The guided reconnect window expired.
+abandon.timeout	The reconnect window expired.
+abandon.protected	Armor protected for settlement
 abandon.exit	Your champion left the match.
 abandon.rules	Eligible players share your earnings and any armor above your original stake. You lose the ticket. Intact armor can return up to your stake.
 abandon.wait	The return is part of one final settlement. Check Home or match history after the battle.

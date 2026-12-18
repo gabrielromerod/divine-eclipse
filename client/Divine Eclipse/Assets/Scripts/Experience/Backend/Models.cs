@@ -15,10 +15,24 @@ namespace DivineEclipse.Experience
         [NonSerialized] public LeaderRow[] leaders;
         [NonSerialized] public CountryTop[] countries;
         public int wins,lesson,serial;
-        public bool queued,tutorial;
+        public bool queued,tutorial,openMatchAbandoned;
         public List<Receipt> history=new List<Receipt>();
         public List<Activity> activity=new List<Activity>();
         public RunJournal run;
+        // An exited seat still occupies the room until the other players finish.
+        // Preserve its receipt when a refresh changes the room from open to history.
+        public void RefreshLobby(MeReply row,string mode,long now)
+        {
+            string previous=openMatchId;
+            MergeHistory(row.history,mode);
+            queued=row.queued;
+            openMatchId=row.openMatchId;
+            openMatchAbandoned=!string.IsNullOrEmpty(openMatchId)&&row.openMatchAbandoned;
+            if(!queued)queuedAt=0;else if(queuedAt==0)queuedAt=now;
+            if(!string.IsNullOrEmpty(previous)&&string.IsNullOrEmpty(openMatchId)&&
+                history.Any(r=>r.id==previous&&r.reason=="ABANDONED"))
+                pendingResult=previous;
+        }
         // Keep detailed proofs during a refresh. Invalidate an outcome superseded by a refund.
         public void MergeHistory(HistoryRow[] summaries,string mode)
         {

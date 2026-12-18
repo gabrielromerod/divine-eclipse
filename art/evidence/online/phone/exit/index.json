@@ -1,0 +1,113 @@
+{
+  "physical": true,
+  "device": "Huawei MNA-LX9",
+  "androidAPI": 31,
+  "game": "com.divineeclipse.game",
+  "apkSha256": "6c3ca2e2fa4e2d7e176c7cd3dc2d3c4f126df23d6c2d0f3380fc8c55eb1911e3",
+  "width": 1890,
+  "height": 854,
+  "frames": [
+    {
+      "image": "Before.jpg",
+      "originalSha256": "96bbdcf7c291c8562c371a871c4905aa0c42d7963e3d4aa88cf771549eba201e",
+      "utcMillis": 1797557815233,
+      "sha256": "d33e34e0ef762d7c9d0541b1a9bc5970bf88521e6d0dd898df435e52389cecf8"
+    },
+    {
+      "image": "ExitStake.jpg",
+      "originalSha256": "f8c94fe087b4efcb3ddf7a944568195593909abf943c468d728196a3f1099c26",
+      "utcMillis": 1797557817509,
+      "sha256": "353254df7ec990592d6eae9601054d2aad81fbadca6ba44c662e6a84ed03a8c4"
+    },
+    {
+      "image": "Pick.jpg",
+      "originalSha256": "336c02c6eb636d1eee8d8eb7699b880e0e22999455cb0e9e0e666d1a7650e8bc",
+      "utcMillis": 1797557826695,
+      "sha256": "f04246ec020e754474058b37d897a3784e8be2b1ba0b6979e7de9995fcc20b52"
+    },
+    {
+      "image": "Review.jpg",
+      "originalSha256": "ebcf2b533c02384617352d48b6cdf78fec2750d8902cbc4ce54db0a8d32ed741",
+      "utcMillis": 1797557834579,
+      "sha256": "55755ead582e68c36133aaa095c54877a50a7f261b8d675f949aaf9c3ad7e2ca"
+    },
+    {
+      "image": "Spawn.jpg",
+      "originalSha256": "da2a60b6fb6e3d46e8691781d91adfa770f5a9fd994784accbb0dd59fcde6e3f",
+      "utcMillis": 1797557847570,
+      "sha256": "6fc175072632227798c606818ff8f56de139012b6da2630dbbeef65530778b97"
+    },
+    {
+      "image": "Arrive.jpg",
+      "originalSha256": "f3ff8aeca420b4deb9b6429516cf89a099c2f39636f7959758c58ce6c3fcd4db",
+      "utcMillis": 1797557869273,
+      "sha256": "cceebb157ad20f47697f8b754d27e9c92cc19f3ea74c6961943646d56b445ae1"
+    },
+    {
+      "image": "Holding.jpg",
+      "originalSha256": "c6d7dba80cd89e83e9acd54a450621633cccf00ed8a08777128d80ae79194854",
+      "utcMillis": 1797557938608,
+      "sha256": "190e43f1e9bb24d1a3f4225491f600a95dd7a56c101ba608f898268c2b57c617"
+    },
+    {
+      "image": "Earned.jpg",
+      "originalSha256": "772b5fd0364b6ba425bbaf7109f9b91834831bd2d37fe963d34688ebefd8ce26",
+      "utcMillis": 1797557951782,
+      "sha256": "610306affdbb16b961310ff8ab5ca1ba300fa327c5a4d769500d164b8ea3df66"
+    },
+    {
+      "image": "Warning.jpg",
+      "originalSha256": "edd27c5012dc22b0a220a1cb5a1e04d244866c37d588c84c1aa99058dfc22f82",
+      "utcMillis": 1797557954343,
+      "sha256": "f4c0b33241e10fc1681d4b987dcdb176fdeafb6a2adcf3ce5f59d51440065bcf"
+    },
+    {
+      "image": "ExitAction.jpg",
+      "originalSha256": "b7a4865c7c01be5c3c923673749c6062bd0b32282488d3485299c82070cbfc9c",
+      "utcMillis": 1797557968197,
+      "sha256": "827ad6ddc8c3354ecb0cc209eaf08218f618bc3b717290b07e883fd52af4f165"
+    },
+    {
+      "image": "ExitBanner.jpg",
+      "originalSha256": "11185bd306b0f70f106c0d969427c6756e5a26d9e8fb9e35c8f619e65ead6956",
+      "utcMillis": 1797557978658,
+      "sha256": "22c4e60f74a0629c2b5395f3a1a26bead6e54847db8105c16a20f97c0d33cef5"
+    },
+    {
+      "image": "AfterCold.jpg",
+      "originalSha256": "391233e08f6a7b77866149e6f331a73d39c438bd2026108b619f7cd018e18fca",
+      "utcMillis": 1797557998907,
+      "sha256": "82002248c788cd02aab8dba58183a1699b0dcf5e35c984d6d90f30cfdce62ce7"
+    },
+    {
+      "image": "ExitRestored.jpg",
+      "originalSha256": "52bf5800119c294f6c007bb811fc05f78e032d2bbbbbd061d2f7969da5128310",
+      "utcMillis": 1797558026427,
+      "sha256": "a6a743d48ab7dea4ad8cdb896161a313baa0b7dac3ef4cbe49d9da16db04afe7"
+    },
+    {
+      "image": "AfterRestore.jpg",
+      "originalSha256": "ff645012ea6aa3fb50a064df8cf25e49384f738cdb2c1c956835c33fcb8d92aa",
+      "utcMillis": 1797558043561,
+      "sha256": "e3d93dace566c363436e9fa65b7b98794ddc9f31f0bbfed41acd4c0b29fa8750"
+    },
+    {
+      "image": "RestoredAgain.jpg",
+      "originalSha256": "95d056170dd60f8020de2fbf6c8395fae046103ebeaaff091c2cfc0f49f5a861",
+      "utcMillis": 1797558090392,
+      "sha256": "cb5a7606ef4a89ffda59ad7f3487634e92b110214952c2e407dbae500771a4cc"
+    },
+    {
+      "image": "ReturnCheck.jpg",
+      "originalSha256": "5a9970b94bc8c366f8c1d43270326b53b57dc02e7bbb63a197bac7a06887c889",
+      "utcMillis": 1797558098378,
+      "sha256": "62188692bee0975eea27ecfd3cb91cdb2bed52a3e8ab961e6491f0b29e64c328"
+    },
+    {
+      "image": "PendingAfterRelogin.jpg",
+      "originalSha256": "ba1f441a90722267cee0b3031d42d9291a6f50bcfed88479ca9baa22dce9bd55",
+      "utcMillis": 1797558146371,
+      "sha256": "b9e4a7fad1f69a4989bea8c0a9f4fa76794792b6c9a929b2cf27e97ee39992f4"
+    }
+  ]
+}

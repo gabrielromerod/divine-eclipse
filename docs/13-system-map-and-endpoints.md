@@ -80,7 +80,7 @@ The client calls these. The caller must hold a session token unless noted.
 | --- | --- | --- | --- | --- |
 | `POST /auth/challenge` | Start wallet login. No token needed. | Wallet address | One-time challenge text, expiry | `RATE_LIMITED` |
 | `POST /auth/verify` | Finish login. No token needed. | Challenge, wallet signature | Session token, expiry | `BAD_SIGNATURE`, `CHALLENGE_EXPIRED` |
-| `GET /me` | Profile | None | Wallet, pantheon score, open match | `UNAUTHORIZED` |
+| `GET /me` | Profile | None | Wallet, balance, wins, queue, `openMatchId`, `openMatchAbandoned` and match history | `UNAUTHORIZED` |
 | `GET /config` | Current rules | None | `rulesVersion`, `modes`, `ledger`, cluster, treasury, mint, program, caps and timings | None |
 | `POST /queue` | Join matchmaking | `mode`, `stake`, optional `pieces` in head, torso, legs order, `fillBots`, `difficulty` | `queued` or `matched` with `matchId` | `ALREADY_IN_MATCH`, `STAKE_OUT_OF_RANGE`, `BAD_LOADOUT` |
 | `DELETE /queue` | Leave matchmaking | None | Confirmation | `NOT_QUEUED` |

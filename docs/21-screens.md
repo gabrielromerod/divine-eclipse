@@ -8,7 +8,7 @@ The [screen map](diagrams/screens.excalidraw) uses the original Spanish labels b
 | Servidor | Built | Type the server address | `GET /config` |
 | Billetera / Login | Built | Phantom signs the challenge; simulated mode takes a name | `/auth/challenge`, `/auth/verify` |
 | Apodo y país | Built | First time only | `PUT /me/profile`, `GET /countries` |
-| Inicio | Built | Balance, wins, play, wallet and history links | `GET /me` |
+| Inicio | Built | Balance, wins, play, wallet, history and [status after leaving](15-api-guide-for-unity.md#6-results) | `GET /me` |
 | Perfil y estadísticas | New | Matches, wins, podiums, USDC won, last ten matches | `GET /me/stats` |
 | Rankings | New | Pantheons, best players and countries | `GET /rankings/pantheons`, `/rankings/players`, `/rankings/countries` |
 | Mis fondos | New | Balances, how to add USDC, Devnet faucets | RPC balances |
