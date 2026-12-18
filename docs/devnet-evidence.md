@@ -2,6 +2,8 @@
 
 This handoff covers two WebGL rooms on macOS with the Phantom desktop extension. Only Solana Devnet test tokens are in scope. The [native Mac app](../art/evidence/online/mac/check.json) uses simulation. The [earlier test matrix](22-diagnosis.md#four-seat-network-acceptance) is historical.
 
+**Last checked December 18, 2026 at 06:06 UTC.** A read-only query at finalized Devnet slot 534325005 found 0 SOL, 20.00 test USDC and no executable at the reserved program address. The only treasury transaction returned was the Circle transfer below.
+
 ## Verified
 
 | Check | Evidence |

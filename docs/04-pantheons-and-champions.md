@@ -102,7 +102,7 @@ These initial values are approved for implementation and playtesting. Final bala
 
 ## Provisional abilities for local practice
 
-These 36 specials are adjustable playtest proposals for the [local arena](decisions/2026-12-16-arena-practice.md). The competitive MVP roster stays at four. The [Inspector settings](../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) also control the durations, target shapes and creature balance. Class stats above determine each basic attack. Neith fires an arrow at the Assassin range.
+These 36 specials are adjustable playtest proposals for the [local arena](decisions/2026-12-16-arena-practice.md). The [online draft](decisions/2026-12-17-online-rules.md) offers all 16 champions across four seats. The additional kits still need competitive balance testing. The [Inspector settings](../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) also control the durations, target shapes and creature balance. Class stats above determine each basic attack. Neith fires an arrow at the Assassin range.
 
 Ground targeting reaches 12 m. Circles use a 3 m radius, or 5 m for an Ultimate. A dash advances up to 6 m through open terrain. A trap waits up to 6 seconds. Group effects help nearby allies during preparation and always allow the caster to benefit in range. After minute 5 they can help only the caster.
 

@@ -33,7 +33,7 @@ The `dev:` signature is the stand-in for a real wallet signature. For a server i
 
 ### Signing in with a real Solana wallet
 
-Start the server with the setting `Wallet=solana` and `Ledger=magicblock` after the [Devnet setup](../programs/README.md). This adds a second queue to the same endpoint. For `mode: "solana"` the server accepts only signed Devnet challenges.
+[Browser login has been verified](22-diagnosis.md#phantom-browser-sign-in). A funded queue still needs the [Devnet deployment and match checks](devnet-evidence.md). Start the server with the setting `Wallet=solana` and `Ledger=magicblock` after the [Devnet setup](../programs/README.md). This adds a second queue to the same endpoint. For `mode: "solana"` the server accepts only signed Devnet challenges.
 
 - `wallet` is the wallet's public key in base58 (32 bytes, 43 or 44 characters).
 - `challenge` is the exact text the server returned. Sign its UTF-8 bytes with the wallet's message signing (`signMessage` in the Solana Unity SDK), with no prefix and no added characters.

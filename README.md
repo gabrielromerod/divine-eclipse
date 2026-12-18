@@ -95,7 +95,7 @@ flowchart LR
 
 ## Project status
 
-**Playable offline and on a simulated multiplayer server · [Devnet evidence](docs/devnet-evidence.md)**
+**Playable offline and on a simulated multiplayer server** · [Verified and missing](docs/README.md#release-status) · [Devnet evidence](docs/devnet-evidence.md)
 
 Open [Menu](docs/17-client-states-and-screens.md#first-match) to play a four-seat match against three bots without a server. [The walkthrough](docs/16-gameplay-script.md) covers controls, objectives and payouts. **The offline game simulates test USDC with no real value.**
 
@@ -130,7 +130,7 @@ Open [Menu](docs/17-client-states-and-screens.md#first-match) to play a four-sea
 
 The [Circle faucet transfer](https://explorer.solana.com/tx/2skx12hEvyT1waNr3HWYHHfqni4vCdSSwEdtUpgqqTZMM7mR2HAJfcCYgX3tmvH8xFdyP51HnDzzNKVSeqjNYnkK?cluster=devnet) delivered **20.00 test USDC**. [Phantom authentication](docs/22-diagnosis.md#phantom-browser-sign-in) signed a message. No ticket was paid during sign-in.
 
-**0 of 2 [funded rooms](docs/devnet-evidence.md#match-receipts) are verified.** On-chain tickets, winner payouts and cancellation refunds remain unverified. Local multiplayer and the offline tutorial simulate these amounts. All test tokens have no monetary value.
+**0 of 2 [funded WebGL rooms](docs/devnet-evidence.md#match-receipts) verified.** The [shared deployment wallet](docs/devnet-evidence.md#deployment) still needs Devnet SOL. W01 must prove a paid match and winner payout. W02 must prove the return of a paid ticket when a room is cancelled during funding. Leaving an active match follows the [forfeit rules](docs/10-reconnection-and-failures.md#disconnections). All test tokens have no monetary value.
 
 ## Get started
 

@@ -104,10 +104,10 @@ The match lifecycle is **Open → Funding → Delegating → Preparation → Com
 | Reconnecting | `Resume` with last applied sequence, replay and a fresh snapshot. The retry clock cannot authorize a forfeit. |
 | Abandoned | Confirmed `leave-reviewed`, server expiry or guided expiry. Read the forfeit, protected stake and dropped loot from the match and statement. |
 | Eliminated | Snapshot and placement. Watch follows a survivor. Leaving spectator view detaches without sending `Leave`. |
-| SuddenDeath | Phase change and configured timer. Explain survivor ordering by damage and wait for a result. |
+| SuddenDeath | Phase change and configured timer. [Surviving players](../server/src/Divine.Combat/Match/MatchCombat.Events.cs) rank by health percentage, damage dealt, then kills. Wait for server results. |
 | Victory, Defeat | `MatchEnded` or `Result` selects the corresponding presentation. |
 | Results | Standings, prizes, armor return, forfeit shares, provisional payout and net change from `Result` and `Ledger`. |
-| Settlement | `Settlement`, then `Acknowledge`. Pending, delayed, failed and retry cases never send another entry. The transaction link remains unavailable. |
+| Settlement | `Settlement`, then `Acknowledge`. Pending, delayed, failed and retry cases never send another entry. The offline mock has no Explorer link. The [online proof panel](../client/Divine%20Eclipse/Assets/Scripts/Experience/UI/ProofPanel.cs) displays verified links when the server supplies them. |
 | Cancelled | Cancellation state and matching refund entries. No placement. |
 | History, Detail | `History` restores the champion and date. `Result` supplies the selected match's server-assigned places, including ties. `Ledger` preserves [event times and refund details](decisions/2026-12-17-online-history.md). |
 | Activity | `Ledger` plus observed wallet events. Filters preserve timestamps, event IDs and signed test amounts where supplied. |

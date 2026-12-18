@@ -1,8 +1,8 @@
 # 16 · Gameplay script and what works today
 
-Start with [Menu](17-client-states-and-screens.md#first-match). **Local simulation** runs without a service. To test **Dev server**, follow [Switch to LiveBackend](17-client-states-and-screens.md#switch-to-livebackend) first. The default server and local simulation use simulated balances. The [optional phone wallet](17-wallet-and-solana-sdk.md) uses Devnet. All paths use test USDC with no real value. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are [approved](decisions/2026-12-17-online-rules.md).
+Start with [Menu](17-client-states-and-screens.md#first-match). **Local simulation** runs without a service. To test **Dev server**, follow [Switch to LiveBackend](17-client-states-and-screens.md#switch-to-livebackend) first. The default server and local simulation use simulated balances. The [WebGL sign-in](22-diagnosis.md#phantom-browser-sign-in) used Phantom on Devnet. Native Mac play uses simulation. All paths use test USDC with no real value. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are [approved](decisions/2026-12-17-online-rules.md).
 
-The [Huawei rehearsal](22-diagnosis.md#physical-android-rehearsal) covers the upgraded game, the 37-step tutorial, wallet loading and selection using the simulated queue. A [three-client match](22-diagnosis.md#physical-three-client-rehearsal) on the local server covers the altar split, a Forge purchase and settlement with one bot. The [Unity gallery](../art/evidence/ui/index.html) covers the current screens. The [loopback run](../art/evidence/ui/live-api.txt) uses one Unity client, three bots and a disposable service on the same Mac.
+The [Huawei rehearsal](22-diagnosis.md#physical-android-rehearsal) covers the upgraded game, the 37-step tutorial, wallet loading and selection using the simulated queue. A [three-client match](22-diagnosis.md#physical-three-client-rehearsal) on the local server covers the altar split, a Forge purchase and settlement with one bot. The [Unity gallery](../art/evidence/ui/index.html) covers the current screens. The [loopback run](../art/evidence/online/unity-network.txt) uses one Unity client, three bots and a disposable service on the same Mac.
 
 | # | Step | What the player does | Evidence |
 | --- | --- | --- | --- |
@@ -51,11 +51,15 @@ Open the [local review page](../art/evidence/online/bots/index.html) from a chec
 
 From `landing-gods/`, run `npm ci` with the committed lockfile. The [package scripts](../landing-gods/package.json) provide `npm run dev` for development, `npm run build` for production output and `npm run preview` to inspect that build locally.
 
+## Verified server behavior
+
+- [Automatic contract completion and standings](../server/tests/Divine.Tests/OnlineRuleTests.cs) cover Divine Alliance partners meeting at one altar, survivor ranking and tied prizes.
+- [Server recovery](22-diagnosis.md#recovery-checks) restores a match from SQLite, checks the stored economic events and preserves reconnect windows. The [Unity Menu run](../art/evidence/online/unity-network.txt) rejoined over WebSocket and settled once.
+
 ## What is not built or not checked
 
-- The walkthrough uses simulated funds. Phone authorization and Devnet transfers need a device test. [WebGL sign-in](22-diagnosis.md#phantom-browser-sign-in) reached profile setup. The [program](../programs/README.md) restricts deposits and settlement from the server treasury. Live MagicBlock and token receipts are pending.
-- [Guided previews](17-client-states-and-screens.md#guided-demos) cover future rules. Divine Alliance completes when everyone in the agreed split meets at one altar. The server ranks survivors and pools tied prizes automatically.
-- A new client process can restore a local mock match. A dropped socket can rejoin the running service. [Server replay](22-diagnosis.md#recovery-checks) restores rooms and checks all stored economic events.
+- [W01 and W02](devnet-evidence.md#match-receipts) still need a funded payout and a cancellation refund. Simulated receipts prove neither.
+- [Guided previews](17-client-states-and-screens.md#guided-demos) also show rules and scenarios outside the current server rotation.
 - The armor ring shows piece count. The champion mesh does not change with purchased armor.
 - The three layout sets are Unity render targets. The [Huawei rehearsal](22-diagnosis.md#physical-four-seat-recovery) includes measured Android frame intervals, memory and battery temperature. Other devices and a broader human playtest remain open.
 

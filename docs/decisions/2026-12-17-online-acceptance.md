@@ -1,5 +1,7 @@
 # Twenty distinct matches · December 17, 2026
 
+> **Superseded for release acceptance.** The [two WebGL rooms](2026-12-17-online-web-release.md) replace this allocation. The [recorded runs](../22-diagnosis.md#four-seat-network-acceptance) remain regression evidence.
+
 ## Context
 
 The first local batch produced eight usable journals. Counting all eight would displace one of the three funded bot difficulties. USB reverse can also leave gameplay connected when the phone's cellular radio drops.
