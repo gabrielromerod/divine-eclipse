@@ -96,6 +96,6 @@ export class Player {
   }
   report() {
     return {seat:this.me,frames:this.frames,resumes:this.joins,steps:this.steps,orders:this.orders,errors:this.errors,
-      observedLedgerEvents:this.events.size};
+      observedLedgerEvents:this.events.size,...(this.travelStats?{movement:this.travelStats}:{})};
   }
 }

@@ -16,36 +16,44 @@ builder.Configuration.AddInMemoryCollection(new Dictionary<string,string?>
 {
     ["Database"]=new Microsoft.Data.Sqlite.SqliteConnectionStringBuilder { DataSource=args[2] }.ToString(),
     ["Ledger"]=lab==null?"local":"magicblock", ["Wallet"]=lab==null?"simulated":"solana", ["BotFillSeconds"]=lab==null?"6":"0", ["ZeroBotStakes"]="true",
-    ["SeedDemo"]="false", ["Clock"]="manual", ["OperatorFixtures"]="false"
+    ["SeedDemo"]="false", ["Clock"]=lab==null?"manual":"system", ["OperatorFixtures"]="false"
 });
 builder.WebHost.UseUrls("http://127.0.0.1:"+port);
 builder.Logging.SetMinimumLevel(LogLevel.Warning);
 builder.Services.AddDivine();
-foreach (var s in builder.Services.Where(s => s.ServiceType == typeof(IHostedService) &&
-    (s.ImplementationType == typeof(TickService) || s.ImplementationType == typeof(CombatLoop))).ToList())
-    builder.Services.Remove(s);
-builder.Services.AddSingleton<IClock>(new ManualClock(DateTimeOffset.UtcNow.ToUnixTimeSeconds()));
-builder.Services.AddHostedService<FastClock>();
-if(lab!=null){
+if (lab == null)
+{
+    // Accelerate only unanchored local simulations. The network lab uses the actual server loops.
+    foreach (var s in builder.Services.Where(s => s.ServiceType == typeof(IHostedService) &&
+        (s.ImplementationType == typeof(TickService) || s.ImplementationType == typeof(CombatLoop))).ToList())
+        builder.Services.Remove(s);
+    builder.Services.AddSingleton<IClock>(new ManualClock(DateTimeOffset.UtcNow.ToUnixTimeSeconds()));
+    builder.Services.AddHostedService<FastClock>();
+}
+else
+{
     builder.Services.AddSingleton(lab);
     builder.Services.AddHostedService<LabEvidence>();
 }
 var app = builder.Build();
+if (lab != null && app.Services.GetRequiredService<IClock>() is not Divine.Api.Infrastructure.SystemClock)
+    throw new InvalidOperationException("SYSTEM_CLOCK_REQUIRED");
 app.UseMiddleware<ErrorMiddleware>();
-if(lab?.Bots!=true){
-app.MapAuth();
-app.MapPublic();
-app.MapPlayer();
-app.MapMatches();
-app.MapChampions();
-app.MapArmor();
-app.MapCatalog();
-app.MapRankings();
-app.MapShop();
-app.MapStats();
-app.MapPayments();
-app.MapProofs();
-app.MapPlay();
-app.MapRealtime();
+if (lab?.Bots != true)
+{
+    app.MapAuth();
+    app.MapPublic();
+    app.MapPlayer();
+    app.MapMatches();
+    app.MapChampions();
+    app.MapArmor();
+    app.MapCatalog();
+    app.MapRankings();
+    app.MapShop();
+    app.MapStats();
+    app.MapPayments();
+    app.MapProofs();
+    app.MapPlay();
+    app.MapRealtime();
 }
 await app.RunAsync();

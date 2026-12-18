@@ -29,7 +29,7 @@ namespace Divine.MatchLab
                     var e=director.Get("m1");
                     var payouts=transfers.Room(e.Id);
                     return JsonSerializer.Serialize(new {
-                        mode=e.Mode,difficulty=lab.Difficulty,bots=lab.Bots,
+                        mode=e.Mode,difficulty=lab.Difficulty,bots=lab.Bots,clock=clock.GetType().Name,
                         status=proof.Status,reason=proof.Reason,modeKey=proof.Key,
                         room=MatchViews.Describe(e),ledger=MatchViews.Ledger(e,0),
                         balances=e.Ledger.Snapshot(),receipt=e.Match.Result==null?null:MatchViews.Outcome(e),
