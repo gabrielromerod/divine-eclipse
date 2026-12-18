@@ -56,6 +56,14 @@ namespace Divine.Combat
                     var offset = delta.Length < range*.64f ? Here - delta.Unit * 3 : foe.position - delta.Unit * range*.78f;
                     Set("kite",offset + side * .8f); break;
             }
+            // Keep a fighting stance inside a visible camp. Otherwise a ranged bot can
+            // repeatedly draw the guard over its leash and restore all of its health.
+            if (foe.Hero) return;
+            var offsetFromCamp = destination - foe.Home.point;
+            float margin = Math.Max(1f, hero.Speed * (delay + 1) * Game.Clock.Step);
+            float limit = Math.Max(0, foe.Creature.leash - margin);
+            if (offsetFromCamp.Length > limit)
+                Set(intent, foe.Home.point + offsetFromCamp.Unit * limit);
         }
 
         private int Support(bool threat)
