@@ -178,6 +178,21 @@ The [updated APK](../art/evidence/online/phone/updated/index.json) restored the 
 
 At the Japanese sanctuary, the [light plate](../art/evidence/online/phone/updated/BeforePurchase.jpg) was affordable. A [single purchase](../art/evidence/online/phone/updated/PlatePurchased.jpg) moved 250,000 base units from earnings into armor. The balance fell to 0.05 and equipped armor rose from 0.50 to 0.75. All amounts in this rehearsal are simulated test USDC.
 
+### Physical three-client rehearsal
+
+The [Huawei](../art/evidence/online/phone/m5/index.json), [WebGL player](../art/evidence/online/web/build.json) and [native Mac QA player](../art/evidence/online/phone/m5/native-check.json) shared room m5 with one normal bot for 558 seconds. Android used USB reverse. The web and native players ran on the same Mac. The [Mac fixture](../art/evidence/online/phone/m5/fixture.json) marked its disposable profile trained and drove inputs in a separate build. The [peer trace](../art/evidence/online/phone/m5/peer.txt) records that shortcut. The three clients sent movement, attack and ability inputs to server revision `1d5651fa`.
+
+| Seat | Combat | Results | Simulated payout in base units |
+| --- | --- | --- | ---: |
+| Pachamama · bot | Server | [First](../art/evidence/online/phone/m5/Results.jpg) | 3,774,999 |
+| Zeus · Mac | [Fight](../art/evidence/online/phone/m5/NativeMatch.jpg) | [Second](../art/evidence/online/phone/m5/NativeResult.jpg) | 1,531,186 |
+| Amaterasu · Huawei | [Fight](../art/evidence/online/phone/m5/Melee.jpg) | [Third](../art/evidence/online/phone/m5/Settled.jpg) | 774,999 |
+| Ra · WebGL | [Fight](../art/evidence/online/phone/m5/Melee-Web.jpg) | [Fourth](../art/evidence/online/phone/m5/Settled-Web.jpg) | 943,814 |
+
+The [independent replay](../art/evidence/online/phone/m5/audit.json) verified all 45 event digests. Payouts of 7,024,998 plus the closing reserve of 975,002 accounted for all 8,000,000 units. All 15 accounts closed at zero. This used the local ledger and made no token transfers. D03 still requires MagicBlock evidence.
+
+[Huawei telemetry](../art/evidence/online/phone/m5/metrics.json) covered 16,534 presentation intervals over 554.325 seconds with seven disjoint windows. The Mobile preset at 30 FPS averaged 29.83 FPS with a 50.11 ms 95th percentile frame interval. Peak PSS was 836,661 KiB and the battery ranged from 28 to 29 °C over 101 readings. The [60 FPS setting](../art/evidence/online/phone/m5/Restore60.jpg) was restored.
+
 ## Android virtual rehearsal
 
 The [virtual device](../art/evidence/online/android-emulator/capture.json) ran the same signed ARM64 APK recorded in the [rehearsal manifest](../art/evidence/online/trio/builds.json). The isolated AOSP API 36 image ran on the Mac. ADB identified the image as an emulator. The Huawei exposed USB interfaces 255/255/0 and 8/6/80, with no debugging interface at 23:43 UTC. No phone account was opened. No Android wallet, phone performance or physical acceptance slot is claimed.

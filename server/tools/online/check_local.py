@@ -25,8 +25,8 @@ def digest(kind, entries):
 
 
 def audit(path, room, android=None, trial=None):
-    assert trial is None or (trial in {"reconnect", "phone"} and android)
-    android_role = "Android phone" if trial == "phone" else "Android emulator"
+    assert trial is None or (trial in {"reconnect", "phone", "cross-phone"} and android)
+    android_role = "Android phone" if trial in {"phone","cross-phone"} else "Android emulator"
     with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
         return replay(db, room, android, trial, android_role)
@@ -48,7 +48,7 @@ def replay(db, room, android, trial, android_role):
         FROM match_players WHERE match_id=? ORDER BY place""")
     assert [p[3] for p in players] == [1, 2, 3, 4]
     assert {p[0] for p in players} == set(snap["Paid"]) == set(snap["Roster"])
-    assert len(set(snap["Bots"])) == (3 if trial else 1 if android else 2)
+    assert len(set(snap["Bots"])) == (3 if trial in {"reconnect","phone"} else 1 if android else 2)
     if android:
         assert android in snap["Roster"] and android not in snap["Bots"]
         assert all(name not in snap["Bots"] for name in snap["Roster"] if name.startswith(("qa-mac-", "qa-web-")))
@@ -119,7 +119,7 @@ def replay(db, room, android, trial, android_role):
     assert sum(received.values()) == pot
     if android:
         roles = {"bot", android_role}
-        if not trial:
+        if not trial or trial == "cross-phone":
             roles.update({"macOS QA peer", "WebGL"})
         assert {p["role"] for p in seats} == roles
         assert all(p["actions"].get("Ability", 0) > 0 for p in seats if p["role"] != "bot")
@@ -129,7 +129,7 @@ def replay(db, room, android, trial, android_role):
                 eventIds=len(seen), eventDigestsVerified=len(moves), events=totals,
                 accountsAtZero=len(cash), residue=sum(map(abs, cash.values())), seats=seats)
     if trial:
-        if trial == "phone":
+        if trial in {"phone", "cross-phone"}:
             result["scope"] = "Supplemental physical rehearsal. Local ledger only. Excluded from MagicBlock acceptance."
         times = rows("SELECT recorded_at FROM ledger_events WHERE match_id=? ORDER BY seq")
         assert times == sorted(times) and times[0][0] > 0

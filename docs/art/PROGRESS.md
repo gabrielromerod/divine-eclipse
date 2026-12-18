@@ -187,6 +187,10 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - The mobile guard stopped capture when focus changed during simulated alias entry, before joining any room. No non-game frame saved. Reopen only the verified Divine Eclipse activity, then check focus before continuing.
 - The native player, WebGL and the Huawei are in m5 on local simulation with one normal bot. All three sent movement, attacks and abilities. The new phone Forge warning is visible, the shared altar total is labeled and personal rewards have reached 0.20. At 01:06:23 UTC public Devnet slot 534249747 still showed zero lamports, one USDC funding receipt and no deployment.
 - Verified the new Forge and shared contract labels on MNA-LX9. Amaterasu earned six 50,000-unit ticks, Ra earned two. Both clients showed 400,000 total. m5 ledger event 21 moved 250,000 from Amaterasu’s earnings to armor once. See art/evidence/online/phone/updated/index.json.
+- m5 exposed a support bot alternating between Inca minor camps. Reproduce the loop in a separate Release-mode in-memory fixture before changing tactics. Leave online.db and the active Debug host on the original simulation until settlement.
+- Before the fix, three of four Pachamama starts failed with 17 resets in 75 seconds and no clears. Test a camp-relative attack position using visible information. Add Divine.Combat to the solution to keep Debug and Release configurations aligned. See docs/decisions/2026-12-17-online-camp-tactics.md.
+- Room m5 closed with 45 verified events and 15 zero accounts. Mobile averaged 29.83 FPS over 554.325 s. Closed the isolated browser, Mac peer and local WebGL gateway, restored 60 FPS and removed rehearsal reverse. First four camp checks passed. Test support and mage at 24 starts before rotating the local host.
+- Published [physical cross-play evidence](../22-diagnosis.md#physical-three-client-rehearsal) for m5. Replays of m2, m3 and m4 still match. The audit rejects m4 as cross-play. All 31 bot checks passed, including 24 camp starts. Next run the full suite and compare recordings before replacing the local server.
 
 ## Unity player journey · 2026-12-16
 

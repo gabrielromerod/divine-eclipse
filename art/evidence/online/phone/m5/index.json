@@ -1,0 +1,101 @@
+{
+  "physical": true,
+  "device": "Huawei MNA-LX9",
+  "androidAPI": 31,
+  "game": "com.divineeclipse.game",
+  "apkSha256": "6f836395f40e451764608c2cf1f4ea3e589127b870962817ff50583543e1d8f9",
+  "width": 1890,
+  "height": 854,
+  "frames": [
+    {
+      "image": "Stake.jpg",
+      "originalSha256": "6fd58cb5ab6d02acfa8af888cae5fbd2f00bff271c3f2415f896c86303f679c6",
+      "utcMillis": 1797555845568,
+      "sha256": "3e7d97d78d330e6e83f9b0894dbf38fa636c73dd4c1cd5a3bb1bfadda226e5a0"
+    },
+    {
+      "image": "Queue.jpg",
+      "originalSha256": "8e7b183a052e0c9c17ec2b218b50c3243b6256b49ac8d872f38317fbe658197c",
+      "utcMillis": 1797555861366,
+      "sha256": "cce2de683f79e7e2902abbba69ca98ba9b085d04586adf9eb9cb6420fe33d800"
+    },
+    {
+      "image": "Choose.jpg",
+      "originalSha256": "4030003b47af09fb9f52308679b307611c4c3843c4c55e32bf7c92a8ea1a38b5",
+      "utcMillis": 1797555885882,
+      "sha256": "1601137245c783eaad4b43c2c2f82284dac386b327730223cbddc984960a3f05"
+    },
+    {
+      "image": "Review.jpg",
+      "originalSha256": "04b2de6ea9dc7e5de38fc6da0c544f2ecabc2ccd3229cee961b737d2a74b3b01",
+      "utcMillis": 1797555894508,
+      "sha256": "3f8a7aa594b517ff90be4b9e969f9a88d2a4d49a13fc92c2801ad9896f41868c"
+    },
+    {
+      "image": "Entering.jpg",
+      "originalSha256": "5c0802ef0a498b14c700c9d65783b209c1d1146765e39c5f1dd19dce3a7e95f7",
+      "utcMillis": 1797555907156,
+      "sha256": "3e48059e1abc932c6aca3a224054ef9200d31862aa2e73253fdf4a45af4c7e23"
+    },
+    {
+      "image": "Fight.jpg",
+      "originalSha256": "4e11d651f773315508f9d0d8f39abbe6dc334515ea81ad0e8bf2f4620573f3bb",
+      "utcMillis": 1797555918350,
+      "sha256": "d599d8960753e0e25485f46712779cdbb1f044c631a3d23eb52719e599d81e72"
+    },
+    {
+      "image": "Shrine.jpg",
+      "originalSha256": "97fce58270810e4d3d837764a72ae18b60dcd1697bad9cfa1a8972225342a002",
+      "utcMillis": 1797555960802,
+      "sha256": "ffb5f199064f935cd0387aa1febff396ee2b8c2e5735206c62c5ec85a7a7b635"
+    },
+    {
+      "image": "Melee.jpg",
+      "originalSha256": "e2e37db318bb87ffa0fb02fbae916d6682fe0b03f8c00f4c67e666209a151b1a",
+      "utcMillis": 1797556246538,
+      "sha256": "596cf43147da2956adc40260ac237c986214db558a87f9de1776bebc7c48a411"
+    },
+    {
+      "image": "AfterStrike.jpg",
+      "originalSha256": "ae44ab8463fb0a94844cea19c4e3c28f27af5553af459d61a640adbb27beff97",
+      "utcMillis": 1797556311402,
+      "sha256": "a77275220ae763bf7506ac53689c63decfc9761226e22a10b5b1dc9d50e8083b"
+    },
+    {
+      "image": "Spectator.jpg",
+      "originalSha256": "d07a5e04dd0ef3ddc92f2e6aee0a54ff163eea008c5db2eb3692c10493a3f07d",
+      "utcMillis": 1797556320363,
+      "sha256": "fb3b265960b0409a71342b0b9d02286dcfd7699ebd79614aa009656690a90ea5"
+    },
+    {
+      "image": "Finish.jpg",
+      "originalSha256": "43f3b8ff0ca54491a76d50d674e7f11b48aacb6a006a882bdd8fdf33040947c4",
+      "utcMillis": 1797556473439,
+      "sha256": "1346bb59f6f11d2aad22bd39be83de76e858ca96bf8b41e00521488c2aabf1b2"
+    },
+    {
+      "image": "Results.jpg",
+      "originalSha256": "774eefea99012d648cf15ec6bb5ac2644d018d217e2a7ae6f219c9f4a3111855",
+      "utcMillis": 1797556485002,
+      "sha256": "1e99017e002ad1f8e6ab22f90db88177ec20b347c9d805bdbe884dc2396488d5"
+    },
+    {
+      "image": "Settled.jpg",
+      "originalSha256": "2e405a325c23f3c13ebdb3d13cc045aeb0d6c929440dc30921d2092dd86b2dd8",
+      "utcMillis": 1797556499242,
+      "sha256": "17e4581aa48885e2044777d8a0f999b2092ab26b6671cd22a1799bae5992fd47"
+    },
+    {
+      "image": "Home.jpg",
+      "originalSha256": "3af4b0607a00860cf71902d45bb96a5fff70793edaadf15d4f78756874660df5",
+      "utcMillis": 1797556508937,
+      "sha256": "006cf0bfa591bfbaaded5b760267a9f30259cd4ac1705c71f766b0c90c5266b6"
+    },
+    {
+      "image": "Restore60.jpg",
+      "originalSha256": "6a3f2f6fdb09112ca039c8d415ab6ec31b86f4b28158d1715ee3896b3ac3997a",
+      "utcMillis": 1797556526958,
+      "sha256": "4b4cb023baa8772734b4cf6bf90d753c868c9917f628427ab8d6e9a654b428e6"
+    }
+  ]
+}
