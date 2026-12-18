@@ -108,22 +108,11 @@ class UsbRelay(socketserver.ThreadingTCPServer):
 def secure_gateway(origin):
     """Check the configured player gateway. Do not send a bearer or follow a redirect."""
     import http.client
-    import json
+    from android_preflight import read_config
     import re
     if not isinstance(origin,str) or not re.fullmatch(r"https://[a-z0-9-]{1,63}\.trycloudflare\.com",origin):
         raise ValueError("Use the current HTTPS player gateway")
-    conn = http.client.HTTPSConnection(origin[8:], timeout=6)
-    try:
-        conn.request("GET", "/config")
-        response = conn.getresponse()
-        if response.status!=200:
-            raise RuntimeError("Player gateway unavailable")
-        cfg = json.loads(response.read(65536))
-        if ("simulated" not in cfg.get("modes",[]) or cfg.get("ticket")!=2_000_000 or
-                cfg.get("rulesVersion")!="2026-12-17-online" or cfg.get("cluster") not in {None,"devnet"}):
-            raise RuntimeError("Wrong game gateway")
-    finally:
-        conn.close()
+    return read_config(http.client.HTTPSConnection(origin[8:], timeout=6))
 
 
 def _settings(device):

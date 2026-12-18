@@ -129,6 +129,10 @@ The [Devnet lab safeguards](../art/evidence/online/lab.md) passed offline. A09â€
 
 [Seven offline allocation and budget tests](../art/evidence/online/maintenance/acceptance.txt) enforce the funded cohorts, attacker credit, forfeit split and phone identity checks. [Seventeen Android tool tests](../art/evidence/online/maintenance/phone-guard.txt) include checks for USB routing and restoration after a failed airplane-mode capture. No physical network setting changed during these tests. D04 requires the actual HTTPS and WSS gateway and a server-observed reconnect. The [USB rehearsal](#physical-four-seat-recovery) cannot fill this slot.
 
+### Phone admission
+
+The [controller](decisions/2026-12-17-online-phone-preflight.md) refused the running local-ledger API for all five USB acceptance routes before any phone access. The D04 test used a mocked HTTPS gateway and refused a change to local accounting before entering the address. [Preflight evidence](../art/evidence/online/maintenance/phone-preflight.json) covers 32 Android tool tests and 27 offline Node tests. No D slot was started or counted.
+
 ## Combat recovery through settlement
 
 In a [four-seat combat run](../art/evidence/online/complete-restart.json), one of the two network clients disconnected before SIGKILL. The first recovered frame was step 3,659 after the last observed step 3,651. Both clients resumed. The original 13 entries and four tickets were preserved. Automatic settlement closed all 15 accounts, with 56 distinct events and one payout event. The separate [armor regression run](../art/evidence/online/recovered-armor.json) restored step 3,663 after observing 3,653 and settled 50 events. These are simulated fault tests, outside the 20 scheduled matches.
