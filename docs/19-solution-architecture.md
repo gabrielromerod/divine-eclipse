@@ -13,8 +13,8 @@ The money system and the game meet at one small boundary. The money side hands t
 | Layer | Class | One job | State |
 | --- | --- | --- | --- |
 | Client | [`WalletHost`](17-wallet-and-solana-sdk.md#wallet-initialization) | Reuse the SDK instance or create a persistent Devnet host with wallet options | Implemented in Unity |
-| Client | `SolanaWallet` | Connect the wallet app and ask it to sign | Built. Phantom untested |
-| Client | `TicketPayment` | Build the USDC transfer the wallet signs | Built, never run for real |
+| Client | `SolanaWallet` and `BrowserWallet` | Request signatures from the player's wallet | [Phantom authentication verified in WebGL](22-diagnosis.md#phantom-browser-sign-in). Phone approvals deferred. |
+| Client | [`TicketPayment`](../client/Divine%20Eclipse/Assets/Scripts/Chain/TicketPayment.cs) | Validate the server's deposit message before approval | [Offline checks](22-diagnosis.md#unity-online-client) passed. Funded receipt pending. |
 | Client | `Session` | Sign in and keep the token | Built |
 | API | `AuthEndpoints` | Challenge and verify | Built |
 | API | `PaymentEndpoints` | Payment intent and confirmation | Built |
@@ -25,14 +25,14 @@ The money system and the game meet at one small boundary. The money side hands t
 | Core | `EconomyState` | Pot, accounts and ledger entries | Built |
 | Core | `SettlementService` | Turn final standings into payouts and the reserve | Built |
 | Core | `IGameEngine` | Funded match boundary | Implemented |
-| Core | `RefundPolicy` | Cancelled match: refund tickets and stakes | Partly built, inside the match |
+| Core | [`MatchCloser`](../server/src/Divine.Core/Match/MatchCloser.cs) | Cancel the match and return paid tickets and stakes | [Verified offline](22-diagnosis.md#cancellation-after-a-provisional-result) |
 | Adapter | `SolanaChainPayments` | Confirm a ticket on chain | Built |
 | Adapter | `ChainCustody` | Collect and queue payouts | Built |
 | Adapter | `ChainTransferLog` | Durable payout queue | Built |
-| Adapter | `PayoutRunner` and `PayoutWorker` | Sign and send queued payouts | Built, off by default |
+| Adapter | [`PayoutWorker`](../server/src/Divine.Api/Composition/PayoutWorker.cs) and [`RollupRunner`](../server/src/Divine.Api/Chain/RollupRunner.cs) | Verify the returned ledger and submit one atomic settlement through the serialized sender | [Tested offline](22-diagnosis.md#verified-worker). Disabled with the local ledger. |
 | Adapter | `PayoutKey` and `TokenAddress` | Custody key and token accounts | Built |
 | Adapter | `MatchStore` | Persist roster, clock, actions and results | Implemented for the online server |
-| Later | `VaultProgram` (Anchor) | Hold the pot in a program instead of the treasury | Planned |
+| Program | [`divine-ledger` (Anchor)](../programs/README.md) | Record deposits, delegate the journal and enforce a single distribution from the treasury | Compiled and [tested locally](22-diagnosis.md#program-verification). Devnet deployment pending. |
 
 ## Dependency rule
 
@@ -40,4 +40,4 @@ The money system and the game meet at one small boundary. The money side hands t
 
 ## Remaining verification
 
-Confirm the four Devnet tickets, committed ledger and received payouts against token balances. [§22](22-diagnosis.md) separates local proofs from chain and device evidence.
+[W01 and W02](devnet-evidence.md#match-receipts) require Devnet deposits, a verified payout and a pre-match refund with matching token balances. [§22](22-diagnosis.md) separates local proofs from chain and device evidence.

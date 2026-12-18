@@ -6,10 +6,10 @@ All token amounts are **Devnet test USDC**. One unit in the API is one millionth
 
 | Match mode | Entry and custody | Ledger and payment |
 | --- | --- | --- |
-| `simulated` | Development sign-in and a simulated balance. No token transfers. | SQLite closes the pot. The judge configuration also records a simulated journal on MagicBlock. The local test configuration skips the anchor. |
+| `simulated` | Development sign-in and a simulated balance. No token transfers. | SQLite closes the pot. The judge configuration can request a simulated MagicBlock journal. The [verified local runs](22-diagnosis.md#four-seat-network-acceptance) used SQLite alone. |
 | `solana` | Each human signs in and pays from Phantom. Each bot uses its own server test wallet. The treasury holds the tickets and stakes. | The worker verifies the returned ledger, closes the match once and sends all funded payouts in a single program transaction. Deployment and funded play still need [Devnet evidence](22-diagnosis.md#devnet-operations). |
 
-A room has one mode. A missing wallet or a low treasury cannot convert a funded seat to a simulated one. Native desktop offers simulated play. The Android and browser wallet paths still need end-to-end testing.
+A room has one mode. A missing wallet or a low treasury cannot convert a funded seat to a simulated one. Native desktop offers simulated play. [WebGL on macOS](devnet-evidence.md#verified) passed the wallet challenge. A successful login moves no tokens.
 
 ```mermaid
 flowchart TD
@@ -70,4 +70,4 @@ Players keep their own keys in their wallets. Only the server has the Devnet cus
 
 ## What is missing to close the cycle
 
-The [operation log](22-diagnosis.md#devnet-operations) tracks funding and deployment. External acceptance still requires verified wallet approvals, MagicBlock commitments, returned state, funded settlements and refunds. Local tests and the simulated rehearsal cannot establish those results.
+The [treasury and deployment payer](devnet-evidence.md#deployment) received 20.00 test USDC and still needs test SOL. [W01](devnet-evidence.md#match-receipts) must prove all four deposits, the MagicBlock checkpoints and return, pot closure and winner payout. W02 must show a paid entry refunded after cancellation during funding. [The offline refund exercise](22-diagnosis.md#cancellation-after-a-provisional-result) tested the worker and receipt updates with disposable accounts.

@@ -10,6 +10,7 @@ Source: design doc §3 · [Spanish original](source/Divine_Eclipse.es.md)
 | Visual style | Stylized 3D |
 | Camera | Isometric |
 | Platforms | Android and iOS. The [online release](22-diagnosis.md#player-builds) also targets WebGL and native macOS. |
+| Online prototype | [Four seats, one per pantheon, with 16 champions available](09-mvp-scope.md#prototype-coverage) |
 | Players (full game) | 12 players, 3 per pantheon |
 | Characters (full game) | 16 characters, 4 per pantheon |
 | Assignment | Random, balanced across pantheons, with a mix of classes and no duplicate characters |

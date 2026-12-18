@@ -4,13 +4,18 @@ This section tracks implementation, balance, integration, and validation work th
 
 Source: design doc §11 · [Spanish original](source/Divine_Eclipse.es.md)
 
-The [server prototype](16-gameplay-script.md) implements a four-seat match with a simulated wallet by default. The [MVP acceptance checklist](09-mvp-scope.md#mvp-acceptance-criteria) remains open.
+## Current release blockers
+
+The [release checklist](09-mvp-scope.md#mvp-acceptance-criteria) separates the completed simulation and sign-in tests from the two funded rooms. [Devnet evidence](devnet-evidence.md) records the balance check, addresses and public receipts.
+
+1. Fund the shared treasury and deployer with **2 Devnet SOL**. It already holds 20.00 test USDC. Verify the reviewed program after deployment.
+2. **W01** needs a completed four-seat WebGL match, ticket receipts, the MagicBlock journal and checkpoints, undelegation and the winner's confirmed wallet credit.
+3. **W02** needs a paid entry followed by cancellation during funding and a confirmed refund. The usual [forfeit rules](10-reconnection-and-failures.md#disconnections) still apply once play has begun.
 
 ## Server follow-up
 
-- Verify the [approved online rules](decisions/2026-12-17-online-rules.md), including two-minute preparation, contract-funded caches, 16 picks and per-slot pricing. Eclipse start remains at minute 5. See [baseline failures](22-diagnosis.md).
-- Complete [the client journey](17-client-states-and-screens.md) on two computers, a fresh Android test wallet and a signed iPhone. The [Huawei cross-play test](22-diagnosis.md#physical-three-client-rehearsal) used the local ledger with both other clients on one Mac. [Local recovery checks](22-diagnosis.md#recovery-checks) cover process restart and disconnect expiry.
-- Test the contract and split controls with human teammates. Test willing partners reaching the same altar after agreeing on the split. Validate the operator console separately from its API.
+- The [approved online rules](decisions/2026-12-17-online-rules.md) cover two-minute preparation, contract-funded armor caches, 16 picks and per-slot pricing. Repeat the [simulated checks](22-diagnosis.md#unity-online-client) with human players on separate computers.
+- [Divine Alliance completes automatically](../server/src/Divine.Combat/World/WorldRules.Contracts.cs) at a shared altar. Playtest split negotiation and simultaneous arrival with teammates. The operator API exists. The [console](14-screens-operator-console-and-fakes.md) remains a proposal.
 - Move tutorial completion and portrait choice into the shared profile when its API supports them. Until then the Live adapter stores these fields locally and the queue gate is client-side.
 
 ## Arena practice · December 16, 2026
@@ -33,14 +38,12 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 ## Security and integration
 
 - Validate the [30 Hz authoritative fight](../server/src/Divine.Combat/Match/MatchCombat.cs) under latency and packet loss. Check prediction, interpolation, abandonment and recovery.
-- Run the [Phantom connection check](17-wallet-and-solana-sdk.md#check-a-phone-connection) on Android and iOS. Verify first login and reconnection after sign-out with the runtime wallet options. The [offline wallet checks](22-diagnosis.md#phone-wallet-protocol) exercise serialization and callbacks. They cannot validate the installed Phantom app or its approval prompts.
-- Validate the [Devnet program and wallet adapters](22-diagnosis.md#program-verification) in [the 13 anchored matches](decisions/2026-12-17-online-acceptance.md). Verify SDK ticket payments, custody, live ledger credits, altar ticks, forfeits, 30-second checkpoints and one Devnet wallet settlement after undelegation.
-- Repeat the [offline cancellation and refund checks](22-diagnosis.md#cancellation-after-a-provisional-result) on Devnet. Verify retries, idempotency and USDC conservation. Validate protections against objective manipulation, duplicate payments, and collusion, including coordinated abandonment.
-- Complete the [six Android acceptance scenarios](22-diagnosis.md#four-seat-network-acceptance) on MagicBlock. The [Android build and unsigned iPhone build](22-diagnosis.md#player-builds) passed. The iPhone still needs signing, installation and tests on hardware.
+- Compare each [Devnet transfer](18-money-flow.md) with the matched ledger event, amount, signature and wallet balance. The [offline refund checks](22-diagnosis.md#cancellation-after-a-provisional-result) cover receipt correction and duplicate prevention. Both funded rooms still require independent verification.
+- Validate protections against objective manipulation, duplicate payments and collusion, including coordinated abandonment.
 
 ## Playtesting and release
 
-- Run at least 20 complete test matches with four simultaneous players. Acceptance requires zero critical settlement errors, zero duplicate payments, and correct pot closure.
+- The [historical test matrix](22-diagnosis.md#four-seat-network-acceptance) was replaced by the [two WebGL rooms](decisions/2026-12-17-online-web-release.md). Further device testing is deferred. [Huawei multiplayer and restart](22-diagnosis.md#server-restart-on-the-huawei) used simulated funds. Funded Android play, a signed iPhone build and hardware verification remain untested.
 - Measure performance on supported devices against the 60 FPS target and in 30 FPS mode. Measure network stability and assess combat balance, XP, objectives, and the economy.
 - Adjust initial parameters using test evidence. Changes to core decisions require consensus.
 - Evaluate distribution and regulatory requirements before considering an economy with real monetary value. The hackathon build will use only test USDC on Devnet. Real-money mainnet play is a future target.
@@ -48,8 +51,8 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 
 ## Wallet economy questions
 
-- Test the [approved fallback and paused altar intervals](decisions/2026-12-17-online-rules.md). Everyone abandoning returns intact armor first, then divides the rest in proportion to entries.
-- If a participant later abandons after another player forfeits, when should the ledger finalize the eligible recipient list? The final split must exclude all who abandoned.
+- [Rule tests](22-diagnosis.md#rule-checks) cover paused altar intervals and the final participant leaving. Verify the same outcomes against funded receipts when testing those scenarios.
+- The [forfeit service](../server/src/Divine.Core/Economy/ForfeitService.cs) splits each forfeit among the other eligible players at that time. A recipient who later abandons forfeits their earnings too. Check sequential departures against the final funded receipt.
 
 ## Paid armor questions
 
@@ -57,7 +60,7 @@ The [paid armor decision](decisions/2026-12-16-paid-armor.md) is approved. These
 
 - Which hit zone maps to the head, torso and legs pieces?
 - Are the constants right: 20.00 USDC cap, 100 base durability, 200 maximum gain, 6.00 USDC curve midpoint, and 70/20/10 split? Tune them in playtests.
-- Does a fixed 2.00 USDC ticket plus an optional stake still fit the 8.00 USDC MVP budget tables?
+- The [8.00 test USDC split](07-economy.md#server-prototype) covers four tickets. Stakes are accounted for separately. Verify both sources in rooms that use armor.
 - How should the server detect two accounts that feed each other through armor breaks?
 
 ## Training prototype
@@ -70,9 +73,9 @@ Editor checks covered movement, pickup, delivery, pause, timeout, restart, and C
 
 ## Art integration questions
 
-- The [server caches](07-economy.md#server-prototype) have armor values. Local practice keeps the props visual only. Their funding is still under review.
+- The [server caches](07-economy.md#server-prototype) have armor values. Local practice keeps the props visual only. The [approved rule](decisions/2026-12-17-online-rules.md) draws each claim from the contract budget.
 - Neith’s Divine Arrow uses a bow animation at the [Assassin basic range of 2.5 m](04-pantheons-and-champions.md#base-stats-by-class). No exception to the range is approved. Review individual shapes and durations in playtesting.
-- The Guardian display object is for the [Guardian contract](07-economy.md#divine-contracts). Objective selection and verification remain open. Additional champion art does not expand [MVP eligibility](09-mvp-scope.md).
+- The Guardian display object is for the [Guardian contract](07-economy.md#divine-contracts). Objective selection and verification remain open. The [current draft](09-mvp-scope.md#prototype-coverage) includes all 16 champions.
 
 ## Questions raised during translation
 

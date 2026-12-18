@@ -36,7 +36,7 @@ See the [iPhone callback decision](decisions/2026-12-17-online-ios-returns.md) a
 
 Use the [player gateway](15-api-guide-for-unity.md#remote-player-gateway) in a top-level HTTPS page or on loopback. The [Web bridge](../client/Divine%20Eclipse/Assets/WebGLTemplates/Eclipse/phantom.js) checks the injected Phantom provider and the active account for each prompt. [Unity](../client/Divine%20Eclipse/Assets/Scripts/Chain/BrowserWallet.cs) consumes the response once. Account changes, rejected signatures or a modified serialized message invalidate the request. The wallet signs the deposit. Only the server broadcasts it.
 
-For acceptance use only a new, isolated test profile, a verified extension and the dedicated Devnet account. Verify Testnet Mode, the project challenge, the expected program, treasury, signer, mint and exact ticket plus stake before approval. Record public receipts in the [diagnosis](22-diagnosis.md). Native desktop builds use simulated entry.
+For acceptance use only a new, isolated test profile, a verified extension and the dedicated Devnet account. Verify Testnet Mode, the project challenge, the expected program, treasury, signer, mint and exact ticket plus stake before approval. Record public receipts in [Devnet evidence](devnet-evidence.md#match-receipts) and the [operation log](22-diagnosis.md#devnet-operations). Native desktop builds use simulated entry.
 
 ## Check a phone connection
 
@@ -59,4 +59,4 @@ The Solana Unity SDK by MagicBlock is installed as an embedded package at `clien
 ## Limits
 
 - [Anchored payouts](10-reconnection-and-failures.md#settlement-delays) require a verified journal and a closed pot. The [original treasury proposal](decisions/2026-12-17-interim-devnet-treasury.md) predates the [deposit decision](decisions/2026-12-17-online-client.md).
-- **WebGL sign-in verified.** The [isolated browser test](22-diagnosis.md#phantom-browser-sign-in) reached profile setup with a signed Devnet challenge. Phone sign-in and funded transactions still need verification. Native desktop uses simulated mode.
+- **WebGL sign-in verified.** The [isolated browser test](22-diagnosis.md#phantom-browser-sign-in) reached profile setup with a signed Devnet challenge. The [two WebGL rooms](devnet-evidence.md#match-receipts) still need funded transactions. Native desktop uses simulated mode. Phone approvals are deferred.
