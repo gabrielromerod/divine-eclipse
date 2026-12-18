@@ -1,5 +1,6 @@
 """Replay one completed local simulated match, without reading any key or session table."""
 from collections import Counter, defaultdict
+from contextlib import closing
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -23,9 +24,15 @@ def digest(kind, entries):
     return h.hexdigest()
 
 
-def audit(path, room, android=None):
-    db = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
-    db.execute("BEGIN")
+def audit(path, room, android=None, trial=None):
+    assert trial is None or (trial in {"reconnect", "phone"} and android)
+    android_role = "Android phone" if trial == "phone" else "Android emulator"
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        return replay(db, room, android, trial, android_role)
+
+
+def replay(db, room, android, trial, android_role):
 
     def rows(query):
         return db.execute(query, (room,)).fetchall()
@@ -41,7 +48,7 @@ def audit(path, room, android=None):
         FROM match_players WHERE match_id=? ORDER BY place""")
     assert [p[3] for p in players] == [1, 2, 3, 4]
     assert {p[0] for p in players} == set(snap["Paid"]) == set(snap["Roster"])
-    assert len(set(snap["Bots"])) == (1 if android else 2)
+    assert len(set(snap["Bots"])) == (3 if trial else 1 if android else 2)
     if android:
         assert android in snap["Roster"] and android not in snap["Bots"]
         assert all(name not in snap["Bots"] for name in snap["Roster"] if name.startswith(("qa-mac-", "qa-web-")))
@@ -100,7 +107,7 @@ def audit(path, room, android=None):
         if who.startswith("qa-web-"):
             role = "WebGL"
         if android and who == android:
-            role = "Android emulator"
+            role = android_role
         inputs = dict(db.execute("""SELECT kind,count(*) FROM room_actions
             WHERE match_id=? AND actor=? GROUP BY kind""", (room, who)))
         if role != "bot":
@@ -111,14 +118,24 @@ def audit(path, room, android=None):
             seats[-1]["payoutComponents"] = parts
     assert sum(received.values()) == pot
     if android:
-        assert {p["role"] for p in seats} == {"bot", "macOS QA peer", "WebGL", "Android emulator"}
+        roles = {"bot", android_role}
+        if not trial:
+            roles.update({"macOS QA peer", "WebGL"})
+        assert {p["role"] for p in seats} == roles
         assert all(p["actions"].get("Ability", 0) > 0 for p in seats if p["role"] != "bot")
-    db.close()
     result = dict(room=room, mode=mode, difficulty=difficulty, state=state, anchored=False,
                 scope="Supplemental simulated rehearsal on one Mac. Excluded from phone acceptance.",
                 seconds=snap["Now"]-snap["Started"], pot=pot, reserve=reserve,
                 eventIds=len(seen), eventDigestsVerified=len(moves), events=totals,
                 accountsAtZero=len(cash), residue=sum(map(abs, cash.values())), seats=seats)
+    if trial:
+        if trial == "phone":
+            result["scope"] = "Supplemental physical rehearsal. Local ledger only. Excluded from MagicBlock acceptance."
+        times = rows("SELECT recorded_at FROM ledger_events WHERE match_id=? ORDER BY seq")
+        assert times == sorted(times) and times[0][0] > 0
+        ended, = rows("SELECT ended_at FROM matches WHERE id=?")[0]
+        assert ended >= times[-1][0]
+        result.update(firstEventUtc=times[0][0], lastEventUtc=times[-1][0], endedAtUtc=ended)
     if allocations:
         result["alliances"] = allocations
     return result
