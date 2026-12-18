@@ -751,6 +751,156 @@
       ],
       "reserve": 1925000,
       "unassigned": 0
+    },
+    {
+      "id": "gateway",
+      "mode": "simulated",
+      "events": 62,
+      "writes": 16,
+      "root": "a6b791062644759cd6b53aaef5ee30a64ffd84478f483f013ce96ca2249ded60",
+      "largestWireBytes": {
+        "open": 471,
+        "write": 527,
+        "settle": 321
+      },
+      "peakComputeUnits": {
+        "open": 16907,
+        "write": 11657,
+        "settle": 11661
+      },
+      "rejections": {
+        "WrongSequence": 16,
+        "AlreadyClosed": 2,
+        "InvalidProof": 1
+      },
+      "deposits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paid": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reserve": 0,
+      "unassigned": 0
+    },
+    {
+      "id": "gateway",
+      "mode": "solana",
+      "events": 62,
+      "writes": 16,
+      "root": "54f0f0b83ed9df426c211eb3d347a66b24e354483a25b5157a9f9336ca898a9c",
+      "largestWireBytes": {
+        "open": 471,
+        "deposit": 457,
+        "write": 671,
+        "settle": 592
+      },
+      "peakComputeUnits": {
+        "open": 15407,
+        "deposit": 22814,
+        "write": 8979,
+        "settle": 44306
+      },
+      "rejections": {
+        "DuplicatePayment": 4,
+        "WrongSequence": 16,
+        "AlreadyClosed": 2,
+        "InvalidProof": 1
+      },
+      "deposits": [
+        3000000,
+        2000000,
+        2000000,
+        2000000
+      ],
+      "paid": [
+        1000000,
+        1400000,
+        1866522,
+        3383476
+      ],
+      "reserve": 1350002,
+      "unassigned": 0
+    },
+    {
+      "id": "m9",
+      "mode": "simulated",
+      "events": 73,
+      "writes": 19,
+      "root": "ea638fc962554c7c6aa279259b05d2169947607b463cee285906d03cf76ff304",
+      "largestWireBytes": {
+        "open": 471,
+        "write": 527,
+        "settle": 321
+      },
+      "peakComputeUnits": {
+        "open": 22907,
+        "write": 17685,
+        "settle": 17661
+      },
+      "rejections": {
+        "WrongSequence": 19,
+        "AlreadyClosed": 2,
+        "InvalidProof": 1
+      },
+      "deposits": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "paid": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reserve": 0,
+      "unassigned": 0
+    },
+    {
+      "id": "m9",
+      "mode": "solana",
+      "events": 73,
+      "writes": 19,
+      "root": "6d21bf7a9d6d85d060bf52abc021fa5c607d304df7313d9fcb73715995e69170",
+      "largestWireBytes": {
+        "open": 471,
+        "deposit": 457,
+        "write": 671,
+        "settle": 592
+      },
+      "peakComputeUnits": {
+        "open": 15407,
+        "deposit": 22814,
+        "write": 8979,
+        "settle": 44306
+      },
+      "rejections": {
+        "DuplicatePayment": 4,
+        "WrongSequence": 19,
+        "AlreadyClosed": 2,
+        "InvalidProof": 1
+      },
+      "deposits": [
+        3000000,
+        2000000,
+        3000000,
+        2000000
+      ],
+      "paid": [
+        1000000,
+        1192298,
+        1689188,
+        4318512
+      ],
+      "reserve": 1800002,
+      "unassigned": 0
     }
   ]
 }

@@ -261,6 +261,19 @@ The Huawei used the same signed player as m8. A new isolated simulated API on lo
 - The [exit prompt](../art/evidence/online/phone/gateway/Before.jpg) rose from 0.50 to [0.55](../art/evidence/online/phone/gateway/Changed.jpg). In the [last frames](../art/evidence/online/phone/gateway/exit-frames.jpg) another tick raised it to 0.60 before dismissal. The [receipt](../art/evidence/online/phone/gateway/Exit.jpg) matched. Each other seat received 200,000 base units. The timing exposed a risk if confirmation arrives after another credit.
 - Ra [signed in again](../art/evidence/online/phone/gateway/Reauthenticated.jpg) after a full app restart. The [pending receipt](../art/evidence/online/phone/gateway/PendingCredit.jpg) kept the intact stake. [Results](../art/evidence/online/phone/gateway/Results.jpg) led to [one settlement](../art/evidence/online/phone/gateway/Settlement.jpg) and [18.00 remaining](../art/evidence/online/phone/gateway/Home.jpg) from 20.00 less the 3.00 entry plus 1.00 returned. After 375 seconds, 62 unique event digests matched. Payouts of 7,649,998 and the reserve of 1,350,002 closed all 17 accounts at zero.
 
+### Reviewed exit on Android
+
+The Huawei ran the [signed Android player](../art/evidence/online/android/build.json) with three easy bots. Room m9 used the local bank. [Before entry](../art/evidence/online/phone/m9/Previous.jpg) Ra had 10.249998 simulated test USDC. Ra and Raijin each staked 1.00 in addition to four 2.00 tickets. The [stake log and HTTP outcomes](../art/evidence/online/phone/m9/review.json) agree with the [73-event replay](../art/evidence/online/phone/m9/audit.json).
+
+| Review | What happened |
+| --- | --- |
+| [0.60](../art/evidence/online/phone/m9/Before.jpg) | A one-use [USB delay](decisions/2026-12-17-online-exit-review.md) held the submitted exit for 8,005 ms. An altar tick landed during the wait. The server rejected the outdated amount with HTTP 409. |
+| [0.65](../art/evidence/online/phone/m9/Fresh.jpg) | The next confirmation crossed a fourth tick and returned a second 409. Neither rejection produced a departure. |
+| [0.70](../art/evidence/online/phone/m9/Exit.jpg) | One HTTP 200, one departure and [one forfeit](../art/evidence/online/phone/m9/Confirmed.jpg). Four ticks contributed 200,000 units and excess armor contributed 500,000. The other players received 233,334, 233,333 and 233,333 units. |
+| [Settlement](../art/evidence/online/phone/m9/Settlement.jpg) | The [activity log](../art/evidence/online/phone/m9/Activity.jpg) shows one 1.00 return. The balance rose from [7.249998 pending](../art/evidence/online/phone/m9/Pending.jpg) to [8.249998](../art/evidence/online/phone/m9/Home.jpg). The ticket stayed spent. |
+
+The room ended after 553 s. The four payouts totaled 8,199,998 units. The closing reserve of 1,800,002 accounted for the rest of the 10,000,000 pot. All 17 accounts closed at zero. The [46.97 s silent phone recording](../art/evidence/online/phone/m9/review.mp4) covers the exit. The [21 stills](../art/evidence/online/phone/m9/index.json) also include entry and settlement. [Device sampling](../art/evidence/online/phone/m9/capture.json) covered 165.738 s through exit with two gaps. Mean presentation was 59.29 FPS with 16.70 ms p95, 835,679 KiB peak PSS and 29 °C battery readings. The receipt correctly said **Not anchored**. This rehearsal does not count toward D05.
+
 ## Android virtual rehearsal
 
 The [virtual device](../art/evidence/online/android-emulator/capture.json) ran the same signed ARM64 APK recorded in the [rehearsal manifest](../art/evidence/online/trio/builds.json). The isolated AOSP API 36 image ran on the Mac. ADB identified the image as an emulator. The Huawei exposed USB interfaces 255/255/0 and 8/6/80, with no debugging interface at 23:43 UTC. No phone account was opened. No Android wallet, phone performance or physical acceptance slot is claimed.
@@ -304,9 +317,9 @@ At finalized Devnet slot 534278467 on December 18 at 03:00 UTC the treasury held
 
 ### Recorded ledgers in LiteSVM
 
-The [SBF regression](../server/tools/chain/journals.test.mjs) replays A01–A08 and phone rooms m6 and m7. Each mode processed 484 events in 126 batches. [Per-case results](../art/evidence/online/maintenance/journals.json) record transaction sizes, compute units and each player’s transfers. The largest transaction measured 671 bytes and the most expensive settlement used 48,806 compute units.
+The [SBF regression](../server/tools/chain/journals.test.mjs) replays A01–A08, phone rooms m6, m7 and m9, and the remote phone room. Each mode processed 619 events in 161 batches. [Per-case results](../art/evidence/online/maintenance/journals.json) record transaction sizes, compute units and each player’s transfers. The largest transaction measured 671 bytes and the most expensive settlement used 48,806 compute units.
 
-Simulated rooms moved no tokens. In the synthetic funded cases, m6 returned 1,000,000 units to the departing player and m7 returned zero. Every pot closed. The program rejected 40 duplicate payments, 252 repeated event batches, 20 incorrect roots and 40 premature or repeated settlements with the expected Anchor errors. This test disables signature checks, uses synthetic accounts and supplies the delegation and return flags. It exercises the ledger binary and SPL transfers locally. It provides no proof of network execution or additional acceptance matches.
+Simulated rooms moved no tokens. In the synthetic funded cases, m6 and m9 returned 1,000,000 units each to the departing player and m7 returned zero. Every pot closed. The program rejected 48 duplicate payments, 322 repeated event batches, 24 incorrect roots and 48 premature or repeated settlements with the expected Anchor errors. This test disables signature checks, uses synthetic accounts and supplies the delegation and return flags. It exercises the ledger binary and SPL transfers locally. It provides no proof of network execution or additional acceptance matches.
 
 ## Verified worker
 

@@ -256,6 +256,7 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - m9 settled with 73 checked events. Raijin also staked 1.00, so four entries total 10,000,000 units, including two stakes. Validate by summing every seat before comparing credits and the reserve. Restart only the idle 5199 service on the latest Release build. Cross-check all nine settled rooms before resuming device verification.
 - Extend offline SBF replay to the secured gateway match and m9. Check both ledger modes with the same binary, simulate no-token attestations, and compare the first 20 cases against the previous output. This cannot fill Devnet slots.
 - Five altered simulated receipts held until release against corrected evidence. 279/279 Release tests passed, both executables built cleanly. The restarted loopback server matches schema 6 and the approved config. Nine saved rooms closed at zero. Rechecked the recorded remote journal and A01–A07. [Receipt checks](../../art/evidence/online/maintenance/attest.txt).
+- m9 verified against 21 phone stills, the continuous exit recording, timestamps and HTTP responses. 409, 409, 200 produced one leave. 700,000 units split 233,334 / 233,333 / 233,333 and 1,000,000 returned. [Evidence](../22-diagnosis.md#reviewed-exit-on-android). All 17 accounts closed at zero. The [local SBF replay](../../art/evidence/online/maintenance/journals.json) passed 12 journals in each mode, with no Devnet credit.
 
 ## Unity player journey · 2026-12-16
 

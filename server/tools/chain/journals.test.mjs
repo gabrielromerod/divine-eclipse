@@ -110,7 +110,7 @@ function run(id,mode){
     deposits:result.received,paid:result.amounts,reserve:result.reserve,unassigned:sum(result.received)-sum(result.amounts)-result.reserve};
 }
 
-const cases=['A01','A02','A03','A04','A05','A06','A07','A08','m6','m7'];
+const cases=['A01','A02','A03','A04','A05','A06','A07','A08','m6','m7','gateway','m9'];
 const runs=cases.flatMap(id=>['simulated','solana'].map(mode=>run(id,mode)));
 console.log(JSON.stringify({scope:'Offline LiteSVM only. Synthetic accounts, no signature checks, injected ER flags. No Devnet or acceptance credit.',
   sha256,runs},null,2));

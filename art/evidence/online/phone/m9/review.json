@@ -1,0 +1,79 @@
+{
+  "scope": "Local simulated rehearsal with one physical Huawei. No wallet, ER or D05 credit.",
+  "room": "m9",
+  "mode": "simulated",
+  "anchored": false,
+  "ticks": [
+    [
+      11,
+      1797562509
+    ],
+    [
+      12,
+      1797562524
+    ],
+    [
+      17,
+      1797562539
+    ],
+    [
+      21,
+      1797562554
+    ]
+  ],
+  "quoteReviewMs": {
+    "receivedMs": 1797562535544,
+    "resumedMs": 1797562543549
+  },
+  "leaveReviewedHttp": [
+    409,
+    409,
+    200
+  ],
+  "leaveActions": 1,
+  "leaveAt": 1797562564,
+  "botStakes": [
+    [
+      "bot-m9-1",
+      0,
+      "weighted-easy"
+    ],
+    [
+      "bot-m9-2",
+      1000000,
+      "weighted-easy"
+    ],
+    [
+      "bot-m9-3",
+      0,
+      "weighted-easy"
+    ]
+  ],
+  "forfeitSeq": 26,
+  "forfeitAt": 1797562565,
+  "forfeit": 700000,
+  "fromEarnings": 200000,
+  "fromExtraArmor": 500000,
+  "redistributedInSeatOrder": [
+    233334,
+    233333,
+    233333
+  ],
+  "protected": 1000000,
+  "entry": 3000000,
+  "observedPhoneBalances": {
+    "Previous": 10249998,
+    "Pending": 7249998,
+    "Home": 8249998
+  },
+  "video": {
+    "width": 1200,
+    "height": 542,
+    "duration": "46.966667",
+    "nb_frames": "1409",
+    "sha256": "236df24b2e7cb598fe07c9c48f455a5babc9e8c06cadca4d6011832304dba8aa",
+    "sourceFrames": 1406,
+    "sourceSha256": "a985b75e2aa7a710ab0d4e80d5675c421428d7c83055aa6c8aad637be6737ccc",
+    "processing": "Silent phone recording. Full interval at 30 FPS, scaled to width 1200."
+  }
+}
