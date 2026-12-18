@@ -45,7 +45,13 @@ export async function disposableTickets(snapshot,roster,bots=null,zeroStake=fals
       if(interrupted&&!existsSync('available')){
         trace('outage');return {error:'CHAIN_UNAVAILABLE'};
       }
-      return vm.inspect(q);
+      const state=vm.inspect(q);
+      // Change the reply only. Preserve the actual VM checkpoint for the operator's recheck.
+      if(interrupted&&existsSync('wrong-checkpoint')&&!existsSync('corrected-checkpoint')){
+        assert.ok(state.committed&&state.committed.index>0);
+        state.committed.root='00'.repeat(32);
+      }
+      return state;
     }
     assert.ok(['open','deposit','delegate','write','checkpoint','return','settle'].includes(q.op));
     const label=tag(q.op,vm.transaction(q).serializeMessage());
