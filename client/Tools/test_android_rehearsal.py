@@ -51,4 +51,4 @@ class RelayTests(TestCase):
                 raise RuntimeError("disconnect")
         relay.interrupt.assert_called_once()
         relay.restore.assert_called_once()
-        device.shell.assert_called_once_with("settings get global airplane_mode_on")
+        device.shell.assert_not_called()

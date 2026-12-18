@@ -14,13 +14,18 @@ from android_metrics import Monitor, summary
 from android_record import Recording
 from android_host_video import HostRecording
 from android_training import advance, ACTIONS
-from android_relay import UsbRelay, outage
+from android_relay import UsbRelay, outage, secure_gateway
 
 
 def run(args):
     folder = args.folder.resolve()
     require(Path(__file__).resolve().parents[2] not in folder.parents and not folder.exists(),
             "Use a new private output folder outside the repo")
+    remote = args.target=="D04"
+    if remote:
+        secure_gateway(args.secure_origin)
+    else:
+        require(args.secure_origin is None,"Only D04 uses the secure-origin option")
     os.umask(0o077)
     device = Device(args)
     apk = device.prepare(args)
@@ -31,8 +36,9 @@ def run(args):
     samples = []
     next_poll = 0
     with ExitStack() as stack:
-        relay = stack.enter_context(closing(UsbRelay())) if args.target in {"D04", "virtual", "handset"} else None
-        port = relay.port if relay else 5199
+        relay = stack.enter_context(closing(UsbRelay())) if args.target in {"virtual", "handset"} else None
+        port = None if remote else relay.port if relay else 5199
+        info["route"] = "https-wss" if remote else "usb"
         stack.enter_context(device.connected(port))
         if args.launch:
             device.launch()
@@ -90,12 +96,14 @@ def run(args):
                         enabled = False
                     elif op=="status":
                         print(json.dumps({"reverse": device.mapped(port), **summary(samples)}), flush=True)
-                    elif op=="restore":
+                    elif op=="restore" and not remote:
                         # Unity can shut down ADB on build exit. Never replace a different mapping.
                         print("Restored" if device.reverse(port) else "Already mapped",flush=True)
                     elif not device.focus():
                         print("Game must be in the foreground",flush=True)
                         continue
+                    elif op=="endpoint" and remote and not rest:
+                        device.shell("input text "+args.secure_origin)
                     elif op=="latency" and args.target=="handset" and not rest:
                         relay.delay_next_response()
                     elif op=="measure":
@@ -119,9 +127,11 @@ def run(args):
                     elif op in {"tap","swipe"} and len(rest)==(2 if op=="tap" else 5) and all(
                             re.fullmatch("[0-9]{1,4}",n) for n in rest):
                         device.shell("input "+op+" "+" ".join(rest))
-                    elif op=="outage" and relay and len(rest)==1 and rest[0].isdecimal() and 2<=int(rest[0])<=30:
-                        with outage(device, relay, airplane=args.target=="D04"):
-                            note("cut",airplane=args.target=="D04")
+                    elif op=="outage" and (remote or relay) and len(rest)==1 and rest[0].isdecimal() and 2<=int(rest[0])<=30:
+                        if remote:
+                            secure_gateway(args.secure_origin)
+                        with outage(device, relay, airplane=remote):
+                            note("cut",airplane=remote)
                             deadline = monotonic()+int(rest[0])
                             capture_at = monotonic()+1.25
                             while monotonic()<deadline:

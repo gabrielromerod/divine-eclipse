@@ -7,6 +7,7 @@ import {resolve} from 'node:path';
 import {existsSync,openSync,mkdirSync,readFileSync,writeFileSync,lstatSync} from 'node:fs';
 import {until} from '../online/network.mjs';
 import {headlessIdentities,players} from './headless-players.mjs';
+import {labType} from './acceptance.mjs';
 import {verifyLab} from './verify-lab.mjs';
 import {ata,treasury,check,mint,program} from './layout.mjs';
 import {base,guard,funds} from './rpc.mjs';
@@ -15,8 +16,7 @@ import {unpackAccount} from '@solana/spl-token';
 const [command,id,level]=process.argv.slice(2);
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const dir=resolve(root,'secrets/lab');
-const bot=id==='A13'||id==='A14';
-const type=bot?'bots':'players';
+let type,bot;
 const folder=resolve(dir,id||'');
 const path=name=>resolve(folder,name);
 const report=path('report.json');
@@ -65,7 +65,9 @@ async function execute(){
   }
 }
 async function main(){
-  check(['plan','run','verify'].includes(command)&&/^A(09|1[0-4])$/.test(id)&&['easy','normal','hard'].includes(level));
+  check(process.argv.length===5&&['plan','run','verify'].includes(command));
+  type=labType(id,level);
+  bot=type==='bots';
   process.umask(0o077);
   const secrets=resolve(root,'secrets');
   check(lstatSync(secrets).isDirectory()&&!(lstatSync(secrets).mode&0o077));

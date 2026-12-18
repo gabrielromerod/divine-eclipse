@@ -11,7 +11,7 @@ os.umask(0o077)
 if len(sys.argv) not in {3, 4} or sys.argv[1] not in {"deployment", "supply"} or sys.argv[2] not in {"check", "plan", "run", "verify"}:
     raise SystemExit("Choose deployment or supply and check, plan, run or verify")
 supply = sys.argv[1] == "supply"
-if (supply and (len(sys.argv) != 4 or not re.fullmatch(r"bots-first|A09|A1[0-4]|D0[125]", sys.argv[3]))) or (not supply and len(sys.argv) != 3):
+if (supply and (len(sys.argv) != 4 or not re.fullmatch(r"bots-first|A09|A1[0-5]|D0[126]", sys.argv[3]))) or (not supply and len(sys.argv) != 3):
     raise SystemExit("Use a known supply batch only for supply")
 if not (here / (sys.argv[1]+".mjs")).is_file():
     raise SystemExit("Missing operation")

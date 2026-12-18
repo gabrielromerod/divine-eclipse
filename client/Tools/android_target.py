@@ -27,6 +27,7 @@ def test_args():
     parser.add_argument("folder", type=Path, help="New private evidence folder outside the repository")
     parser.add_argument("--install", type=Path, help="Install a verified release APK if this build is missing")
     parser.add_argument("--launch", action="store_true")
+    parser.add_argument("--secure-origin", help="D04 only. HTTPS player gateway, no trailing slash")
     parser.add_argument("--adb", default=os.environ.get("ADB","adb"))
     return parser.parse_args()
 
@@ -92,6 +93,7 @@ class Device:
         return bool(rows)
 
     def reverse(self, port=5199):
+        require(port is not None, "Do not forward D04 over USB")
         if self.mapped(port):
             return False
         self.call("reverse","--no-rebind","tcp:5199",f"tcp:{port}")
@@ -103,7 +105,9 @@ class Device:
         before = self.shell("settings get global stay_on_while_plugged_in")
         require(before.isdecimal() or before=="null","Unknown display setting")
         usb = int(before) if before!="null" else 0
-        changed = self.reverse(port)
+        if port is None:
+            require(not self.virtual and not self.mapped(None), "D04 requires a physical phone without USB forwarding")
+        changed = port is not None and self.reverse(port)
         try:
             if not self.virtual:
                 # A wired Huawei can expose the debugger on USB while charging as AC.
