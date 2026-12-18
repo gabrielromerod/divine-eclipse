@@ -23,11 +23,19 @@ namespace DivineEclipse.Experience
             var previous=row.proof;
             try
             {
-                await host.Proof(row);
-                if(gen!=Generation||visit!=Flow.Visit||row!=Selected)return;
-                if(row.proof?.status!=previous?.status||row.proof?.reason!=previous?.reason||
-                   row.proof?.ticket!=previous?.ticket||row.proof?.payout!=previous?.payout)
-                    Flow.Show();
+                var latest=await host.Proof(row);
+                if(gen!=Generation||visit!=Flow.Visit||row!=Selected||processing)return;
+                bool cancelled=latest.state=="Cancelled"&&row.state!="Cancelled";
+                bool changed=latest!=row||latest.proof?.status!=previous?.status||latest.proof?.reason!=previous?.reason||
+                    latest.proof?.ticket!=previous?.ticket||latest.proof?.payout!=previous?.payout;
+                Selected=row=latest;
+                if(cancelled&&Flow.Here is Page.Results or Page.Settlement)
+                    Flow.Go(Page.Cancelled);
+                else if(changed)
+                {
+                    if(!row.complete&&Flow.Here==Page.Settlement)Flow.Show(PanelState.Error,"NOT_SETTLED");
+                    else Flow.Show();
+                }
                 if(row.complete&&Flow.Here==Page.Settlement)host.Acknowledge(row.id);
             }
             catch(Exception e)

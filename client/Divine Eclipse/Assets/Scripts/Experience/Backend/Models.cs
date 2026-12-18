@@ -43,6 +43,7 @@ namespace DivineEclipse.Experience
                 if(item.mode!=mode)throw new InvalidOperationException("MODE_MISMATCH");
                 if(!previous.TryGetValue(item.id,out var r)||r.state!=item.state||r.payout!=item.payout)
                 {
+                    if(r?.proof?.anchored==true||r?.state=="Cancelled"&&item.state!="Cancelled")continue;
                     if(r!=null)history.Remove(r);
                     previous[item.id]=r=new Receipt{id=item.id,state=item.state,payout=item.payout,mode=mode,
                         complete=mode=="simulated"};
@@ -52,9 +53,28 @@ namespace DivineEclipse.Experience
                 if(item.endedAt>0)r.time=item.endedAt;
                 if(!string.IsNullOrEmpty(item.champion))r.champion=item.champion;
                 if(!string.IsNullOrEmpty(item.pantheon))r.pantheon=item.pantheon;
-                if(item.abandoned)r.reason="ABANDONED";
+                if(item.abandoned&&r.state!="Cancelled")r.reason="ABANDONED";
             }
             history=history.OrderByDescending(r=>r.time).ToList();
+        }
+        public void RecordReviewedRefund(Receipt r,string version)
+        {
+            // A post-close cancellation preserves the original ledger. Only the transfer
+            // queue has a new ID. A normal cancellation already has its own refund row.
+            if(r.mode!="solana"||r.state!="Cancelled"||r.reason!="SERVER_FAILURE"||r.refund<=0||
+               r.proof?.anchored!=true||r.proof.transferId!=r.id+":payout:"+wallet||
+               activity.Any(a=>a.matchId==r.id&&a.type=="refund"))return;
+            Record(new Activity{eventId=r.proof.transferId,matchId=r.id,type="refund",amount=r.refund,
+                actor=wallet,time=r.time,rules_version=version});
+        }
+        public string DisplayType(Activity row)
+        {
+            if(row.type is not ("settlement" or "refund"))return row.type;
+            var r=history.FirstOrDefault(x=>x.id==row.matchId);
+            if(r?.mode!="solana")return row.type;
+            if(row.type=="settlement"&&r.state=="Cancelled")return "voided";
+            if(r.complete)return row.type;
+            return row.type=="settlement"?"provisional":"pendingRefund";
         }
         public void Record(Activity e)
         {
@@ -145,6 +165,23 @@ namespace DivineEclipse.Experience
             if(!Allows(Phase,value)&&!(authoritativeSnapshot&&!Terminal&&value>Phase))
                 throw new InvalidOperationException("WRONG_STATE");
             Phase=value;
+        }
+        public void InstallResult(Receipt r)
+        {
+            if(r==null||r.id!=Id||r.state is not ("Settled" or "Cancelled"))
+                throw new InvalidOperationException("BAD_RESPONSE");
+            ReceiptProof.Protect(Result,r);
+            if(Phase==Phase.Settled&&r.state=="Cancelled")
+            {
+                if(Result?.mode!="solana"||Result.complete||r.proof==null||
+                   Result.price>0&&(r.price!=Result.price||r.stake!=Result.stake)||
+                   r.refund!=r.price+r.stake||r.payout!=r.refund)
+                    throw new InvalidOperationException("WRONG_STATE");
+                r.reason="SERVER_FAILURE";
+                Phase=Phase.Cancelled;
+            }
+            else Transition(Enum.Parse<Phase>(r.state),true);
+            Result=r;
         }
         public void Notice(EventRow row)
         {

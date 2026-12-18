@@ -53,9 +53,9 @@ namespace DivineEclipse.Experience
             Add(Page.Abandoned,Page.Home,Page.Results,Page.Cancelled);
             Add(Page.Eliminated,Page.Match,Page.Home,Page.Defeat,Page.Reconnecting,Page.Cancelled,Page.Results);
             Add(Page.Victory,Page.Results);Add(Page.Defeat,Page.Results);
-            Add(Page.Results,Page.Home,Page.Settlement,Page.Activity);
+            Add(Page.Results,Page.Home,Page.Settlement,Page.Activity,Page.Cancelled);
             Add(Page.Cancelled,Page.Home,Page.Settlement,Page.Activity);
-            Add(Page.Settlement,Page.Home,Page.Activity,Page.History,Page.Results);
+            Add(Page.Settlement,Page.Home,Page.Activity,Page.History,Page.Results,Page.Cancelled);
             Add(Page.History,Page.Home,Page.Detail,Page.Activity);
             Add(Page.Detail,Page.History,Page.Activity,Page.Settlement,Page.Home);
             Add(Page.Activity,Page.Home,Page.Detail,Page.History,Page.Wallet,Page.Settlement,Page.Results,Page.Cancelled);

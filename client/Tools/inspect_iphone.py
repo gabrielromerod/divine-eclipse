@@ -43,6 +43,17 @@ def inspect(report, log, project, xcode, product):
         raise ValueError("Wallet callback, package or transport mismatch")
     if (product / "embedded.mobileprovision").exists():
         raise ValueError("Expected an unsigned QA build")
+    # Check what IL2CPP selected, since editor tests do not define UNITY_IOS player symbols.
+    fragments = project / "Il2CppOutputProject/Source/il2cppOutput"
+    sources = b"\n".join(p.read_bytes() for p in fragments.glob("DivineEclipse.Experience*.cpp"))
+    operations = ("Login", "Receive", "SignMessage", "SignTicket", "Logout")
+    if (b"WalletHost_Create_m" not in sources or b"PhantomSession__ctor_m" not in sources or
+            any(("PhantomSession_"+op+"_m").encode() not in sources for op in operations) or
+            b"SolanaWalletAdapter__ctor_m" in sources):
+        raise ValueError("iPhone player does not select the reviewed Phantom return handler")
+    metadata = Path("Data/Managed/Metadata/global-metadata.dat")
+    if digest(product / metadata) != digest(project / metadata):
+        raise ValueError("iPhone player metadata differs from the Unity export")
     hashes = {}
     for part in [product / info["CFBundleExecutable"], product / "Frameworks/UnityFramework.framework/UnityFramework"]:
         if subprocess.check_output(["lipo", "-archs", str(part)], text=True).strip() != "arm64":
@@ -53,6 +64,8 @@ def inspect(report, log, project, xcode, product):
             "sdk": info["DTSDKName"], "bundle": info["CFBundleIdentifier"], "minOS": info["MinimumOSVersion"],
             "applicationCallback": "divineeclipse", "unrestrictedTransport": False, "binaryHashes": hashes,
             "unityWarnings": build["warnings"], "importOrCompilerErrors": 0, "codeSigningAllowed": False,
+            "walletAdapter": "PhantomSession", "compiledReturnMethods": list(operations),
+            "unityMetadataSha256": digest(project / metadata),
             "provisioned": False, "installed": False, "deviceTested": False}
 
 

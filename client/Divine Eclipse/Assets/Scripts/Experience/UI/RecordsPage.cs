@@ -22,7 +22,7 @@ namespace DivineEclipse.Experience
             var time=DateTimeOffset.FromUnixTimeSeconds(seconds).UtcDateTime;
             return T("log.time",time);
         }
-        static string TypeOf(Activity row)=>T(Has("event."+row.type)?"event."+row.type:"event.other");
+        static string ActivityKey(string type)=>Has("event."+type)?"event."+type:"event.other";
         bool Waiting(VisualElement c)
         {
             if(Flow.Busy){LabelAt(c,T("state.loading"),"gold");Pulse(c);return true;}
@@ -62,7 +62,13 @@ namespace DivineEclipse.Experience
                 var result=Box(b,"gap");
                 LabelAt(result,r.state=="Cancelled"?T("history.cancelled"):r.reason=="ABANDONED"?T("history.abandon"):
                     r.place==0?Rank(0):T("ending.rank",r.place,App.Rules.roomSize),"small right");
-                LabelAt(result,Show(r.payout),"money strong body right");
+                if(r.mode=="solana"&&!r.complete)
+                {
+                    LabelAt(result,Show(r.payout),"gold strong body right");
+                    LabelAt(result,T(r.proof==null?"ending.settle":r.state=="Cancelled"?
+                        "event.pendingRefund":"event.provisional"),"small right quiet");
+                }
+                else LabelAt(result,Show(r.payout),"money strong body right");
                 LabelAt(b,T("common.arrow"),"gap h2 gold");
             }
         }
@@ -121,11 +127,13 @@ namespace DivineEclipse.Experience
                     var row=Box(list,"row receipt-row");
                     var detail=Box(row,"half");
                     var line=Box(detail,"row");
-                    LabelAt(line,TypeOf(item),"body strong");
+                    var kind=App.Account.DisplayType(item);
+                    LabelAt(line,T(ActivityKey(kind)),"body strong");
                     if(!string.IsNullOrEmpty(item.matchId))LabelAt(line,T("common.match",item.matchId),"small gold gap");
                     LabelAt(detail,T("log.entry",item.eventId),"micro quiet copy");
                     var state=Box(row,"gap");
-                    LabelAt(state,Delta(item.amount),item.amount>=0?"money right body strong":"warning right body strong");
+                    if(kind!=item.type)LabelAt(state,Show(item.amount),"quiet right body");
+                    else LabelAt(state,Delta(item.amount),item.amount>=0?"money right body strong":"warning right body strong");
                     LabelAt(state,Moment(item.time),"quiet micro right");
                 }
                 if(list.childCount==0)
@@ -157,6 +165,8 @@ namespace DivineEclipse.Experience
             LabelAt(right,T("profile.record"),"kicker break");
             var bio=Scroll(right);
             if(user.totals!=null)ServerStats(bio,user.totals);
+            if(user.history.Any(r=>r.mode=="solana"&&!r.complete))
+                LabelAt(bio,T("profile.unconfirmed"),"small gold copy break");
             if(stats==null||stats.matches==0||Flow.State==PanelState.Empty)
             {
                 LabelAt(bio,T("profile.first"),"body copy break");

@@ -10,8 +10,8 @@ namespace DivineEclipse.Experience.Tests
     public sealed class OnlineWalletTests
     {
         // Public signatures from throwaway offline accounts. Blockhash zero, expiry 55, no usable transaction.
-        const string Player="osJmsWjpr3meQnKnbW18SPQTucKVaJc769mMkdaBiwh";
-        const string Wire="AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADIvEaw4y9s/le5lYnvnxoU10TmSZTnvTZakkZ2d1Aj/nV3euxZorPkH12fxgPrU5OCjGHTde/lMurRf1aBMnYOAgEDCAwBmVEJXY/aWEVSXXFxhG3aqG6smhzHRgimlj8tezUILL6lhHjT4NdeKIjtbdSNGXnD6hO+RiwnOXfZrp8QB2lXaCzGZPySmmy2c/dYKv5K2SXzjiyOtYMTtUyXtHAHYlHk2vYQoHaajbegUVawxGoC+3D9fbyDNw2eHlZVuEKX2yXIRhFTmWzQ3sv5x3BF0AuursrPV7l7gVtOKMS43U47RCyzkSFX8TqTPQE0KC0DK1/+zQGi2/G3eQYI3wAup4ZW6c1rOpIKI+tBIy/KedE4plCXrBnYKEG0c+3wYD7mBt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEGBwABAgUEAwcZ8iPGiVLh8rYCwMYtAAAAAAA3AAAAAAAAAA==";
+        internal const string Player="osJmsWjpr3meQnKnbW18SPQTucKVaJc769mMkdaBiwh";
+        internal const string Wire="AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADIvEaw4y9s/le5lYnvnxoU10TmSZTnvTZakkZ2d1Aj/nV3euxZorPkH12fxgPrU5OCjGHTde/lMurRf1aBMnYOAgEDCAwBmVEJXY/aWEVSXXFxhG3aqG6smhzHRgimlj8tezUILL6lhHjT4NdeKIjtbdSNGXnD6hO+RiwnOXfZrp8QB2lXaCzGZPySmmy2c/dYKv5K2SXzjiyOtYMTtUyXtHAHYlHk2vYQoHaajbegUVawxGoC+3D9fbyDNw2eHlZVuEKX2yXIRhFTmWzQ3sv5x3BF0AuursrPV7l7gVtOKMS43U47RCyzkSFX8TqTPQE0KC0DK1/+zQGi2/G3eQYI3wAup4ZW6c1rOpIKI+tBIy/KedE4plCXrBnYKEG0c+3wYD7mBt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEGBwABAgUEAwcZ8iPGiVLh8rYCwMYtAAAAAAA3AAAAAAAAAA==";
         const string Signer="41fYkijsezibZtsdBnSihnGqezq2Ft5poGJZr1hSZYqW";
         const string Program="A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9";
         static ConfigReply Config()=>new ConfigReply{mint=ChainBalances.DevnetUsdc,cluster="devnet",ledger="magicblock",

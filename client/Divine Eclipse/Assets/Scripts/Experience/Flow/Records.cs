@@ -15,7 +15,8 @@ namespace DivineEclipse.Experience
         public readonly long? earnings,net;
         public Career(Account user,int size)
         {
-            var ranked=user.history.Where(m=>m.state=="Settled").ToArray();
+            var ranked=user.history.Where(m=>m.state=="Settled"&&
+                (m.mode!="solana"||m.complete&&m.proof?.anchored==true)).ToArray();
             matches=ranked.Length;wins=user.wins;
             places=Enumerable.Range(1,size).Select(place=>ranked.Count(m=>m.place==place)).ToArray();
             payouts=ranked.Sum(m=>m.payout);
@@ -65,13 +66,25 @@ namespace DivineEclipse.Experience
                     case Page.Activity:
                         if(LogMatch==null)await h.History();
                         await h.Ledger(LogMatch,0);
+                        if(DevnetWallet)
+                        {
+                            foreach(var stub in h.User.history.Where(r=>!r.complete&&
+                                (LogMatch==null||r.id==LogMatch)).ToArray())
+                            {
+                                var detail=await h.Result(stub.id);
+                                if(Selected?.id==stub.id)Selected=detail;
+                            }
+                        }
                         empty=!Transactions.Any();break;
                     case Page.Profile:
                         var history=await h.History();
                         // GET /me omits armor and entry debits. Resolve each missing
                         // receipt once before deriving statistics from the ledger.
-                        foreach(var stub in history.Where(r=>!r.breakdown).ToArray())
-                            await h.Result(stub.id);
+                        foreach(var stub in history.ToArray())
+                        {
+                            if(!stub.breakdown)await h.Result(stub.id);
+                            else if(DevnetWallet&&!stub.complete)await h.Proof(stub);
+                        }
                         Stats=new Career(h.User,h.Rules.roomSize);
                         empty=Stats.matches==0;break;
                     case Page.Rankings:
@@ -85,6 +98,7 @@ namespace DivineEclipse.Experience
         public void LeaveLog()
         {
             var next=ReturnAfterLog;
+            if(Selected?.state=="Cancelled"&&next is Page.Results or Page.Settlement)next=Page.Cancelled;
             if(!Flow.Allows(next))next=Page.Home;
             if(next==Page.Detail||next==Page.Wallet||next==Page.History)Go(next);
             else Flow.Go(next);

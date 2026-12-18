@@ -108,7 +108,12 @@ namespace DivineEclipse.Experience
         static string MoneyIf(bool known,long amount)=>known?Show(amount):T("money.unknown");
         void SummaryMoney(VisualElement column,Receipt r)
         {
-            if(r.state=="Cancelled"){Pair(column,"event.refund",Show(r.refund),"money");return;}
+            bool waiting=r.mode=="solana"&&!r.complete;
+            if(r.state=="Cancelled")
+            {
+                Pair(column,waiting?"event.pendingRefund":"event.refund",Show(r.refund),waiting?"gold":"money");
+                return;
+            }
             Pair(column,"ending.prize",MoneyIf(r.breakdown,r.prize));
             Pair(column,"ending.gear",MoneyIf(r.breakdown,r.returned));
             Pair(column,"event.forfeitShare",MoneyIf(r.breakdown,r.share));
@@ -116,9 +121,9 @@ namespace DivineEclipse.Experience
             if(r.forfeit>0)Pair(column,"event.forfeit",Delta(-r.forfeit),"warning small");
             Pair(column,r.OtherActivity<0?"ending.spent":"ending.other",MoneyIf(r.breakdown,r.OtherActivity));
             Box(column,"line");
-            Pair(column,"ending.credit",Show(r.payout),"money small");
+            Pair(column,waiting?"event.provisional":"ending.credit",Show(r.payout),waiting?"gold small":"money small");
             Pair(column,"ending.debit",MoneyIf(r.breakdown,r.price+r.stake));
-            Pair(column,"ending.net",r.breakdown?Delta(r.Net):T("money.unknown"),r.Net<0?"warning small":"gold small");
+            Pair(column,waiting?"ending.expected":"ending.net",r.breakdown?Delta(r.Net):T("money.unknown"),r.Net<0?"warning small":"gold small");
         }
         void Places(VisualElement p,Receipt r)
         {
@@ -152,9 +157,9 @@ namespace DivineEclipse.Experience
             var place=Box(row,"half card");
             LabelAt(place,T("ending.order"),"kicker break");
             Places(Scroll(place),r);
-            LabelAt(place,T("ending.provisional"),"small copy quiet space");
+            if(!r.complete)LabelAt(place,T("ending.provisional"),"small copy quiet space");
             var balance=Box(row,"half card");
-            LabelAt(balance,T("ending.account"),"kicker break");
+            LabelAt(balance,T(r.complete?"history.summary":"ending.account"),"kicker break");
             var totals=Scroll(balance);
             SummaryMoney(totals,r);
             Evidence(totals,r);
@@ -172,7 +177,7 @@ namespace DivineEclipse.Experience
             LabelAt(body,T(note),"body copy break");
             Pair(body,"stake.ticket",MoneyIf(r.breakdown,r.price));
             Pair(body,"event.stake",MoneyIf(r.breakdown,r.stake));
-            Pair(body,"event.refund",Show(r.refund),"money");
+            Pair(body,r.complete?"event.refund":"event.pendingRefund",Show(r.refund),r.complete?"money":"gold");
             if(r.complete)LabelAt(body,T(r.refund>0?"cancel.paid":"cancel.free"),"copy small quiet space break");
             Evidence(body,r);
             Btn(body,"ending.settle",()=>_=App.Settle(),"primary");

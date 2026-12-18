@@ -22,7 +22,21 @@ namespace DivineEclipse.Experience
             string sig=url.Substring(Explorer.Length,url.Length-Explorer.Length-Rollup.Length);
             return Transaction(sig,true)==url?sig:null;
         }
-        public static void Apply(Receipt r,ProofReply proof)
+        // A held result may become a refund, even if the amount happens to be unchanged.
+        public static bool NeedsRefresh(Receipt r,ProofReply p)=>r.mode=="solana"&&p!=null&&
+            (p.anchored||p.pendingAmount!=r.payout||p.status!=r.proof?.status||
+             p.reason!=r.proof?.reason||p.ticket!=r.proof?.ticket);
+        public static void Protect(Receipt prior,Receipt next)
+        {
+            if(prior==null)return;
+            if(prior.id!=next.id||prior.mode!=next.mode||
+               prior.state=="Cancelled"&&next.state!="Cancelled"||
+               prior.proof?.anchored==true&&
+               (next.proof?.anchored!=true||prior.transaction!=next.transaction||
+                prior.state!=next.state||prior.payout!=next.payout))
+                throw new InvalidOperationException("BAD_RESPONSE");
+        }
+        public static void Apply(Receipt r,ProofReply proof,string wallet=null)
         {
             bool funded=r.mode=="solana";
             bool Link(string s,string url)=>string.IsNullOrEmpty(s)?string.IsNullOrEmpty(url):Transaction(s)!=null&&Transaction(s)==url;
@@ -31,7 +45,12 @@ namespace DivineEclipse.Experience
                 !Link(proof.settlement,proof.settlementUrl)||
                 proof.anchored!=(proof.status=="confirmed")||
                 proof.anchored&&(LedgerSignature(proof.ledgerUrl)==null||string.IsNullOrEmpty(proof.settlement))||
+                proof.anchored&&proof.pendingAmount!=0||
+                !string.IsNullOrEmpty(proof.payout)&&(!proof.anchored||r.payout==0)||
                 funded&&proof.anchored&&r.payout>0&&proof.payout!=proof.settlement||
+                funded&&r.state=="Cancelled"&&(r.refund!=r.payout||r.refund!=r.price+r.stake)||
+                funded&&wallet!=null&&(proof.anchored&&r.payout>0||!string.IsNullOrEmpty(proof.transferId))&&
+                    proof.transferId!=r.id+":payout:"+wallet||
                 funded&&!proof.anchored&&proof.pendingAmount!=r.payout||
                 !funded&&(!string.IsNullOrEmpty(proof.ticket)||!string.IsNullOrEmpty(proof.payout)))
                 throw new InvalidOperationException("BAD_RESPONSE");
@@ -42,14 +61,17 @@ namespace DivineEclipse.Experience
     }
     public sealed partial class LiveBackend
     {
-        public async Task Proof(Receipt receipt)
+        public async Task<Receipt> Proof(Receipt receipt)
         {
             if(receipt.mode!=PaymentMode)throw new InvalidOperationException("MODE_MISMATCH");
-            ReceiptProof.Apply(receipt,await Gate(Calls.Proof(receipt.id)));
+            var proof=await Gate(Calls.Proof(receipt.id));
+            if(ReceiptProof.NeedsRefresh(receipt,proof))return await Outcome(receipt.id,"settlement",proof);
+            ReceiptProof.Apply(receipt,proof,User.wallet);
+            return receipt;
         }
     }
     public sealed partial class MockBackend
     {
-        public Task Proof(Receipt receipt)=>Task.CompletedTask;
+        public Task<Receipt> Proof(Receipt receipt)=>Task.FromResult(receipt);
     }
 }
