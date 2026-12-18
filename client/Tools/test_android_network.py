@@ -3,9 +3,25 @@ from unittest import TestCase
 from unittest.mock import Mock, patch
 from android_relay import outage, secure_gateway
 from android_target import Device
+from android_run import use_gateway, allow_outage
 
 
 class PhoneNetworkTest(TestCase):
+    @patch("android_run.secure_gateway")
+    def test_remote_rehearsal_cannot_toggle_radios(self, verify):
+        origin="https://lab.trycloudflare.com"
+        self.assertTrue(use_gateway(Mock(target="handset",secure_origin=origin)))
+        verify.assert_called_once_with(origin)
+        self.assertFalse(allow_outage("handset",True,None))
+        self.assertFalse(allow_outage("handset",True,Mock()))
+        self.assertTrue(allow_outage("D04",True,None))
+        self.assertFalse(allow_outage("D04",True,Mock()))
+        self.assertFalse(use_gateway(Mock(target="handset",secure_origin=None)))
+        self.assertTrue(allow_outage("handset",False,Mock()))
+        for label in ["virtual","D01","D02","D03","D05","D06","baseline"]:
+            with self.assertRaises(RuntimeError):
+                use_gateway(Mock(target=label,secure_origin=origin))
+
     def device(self):
         device = Mock(virtual=False)
         device.focus.return_value = True

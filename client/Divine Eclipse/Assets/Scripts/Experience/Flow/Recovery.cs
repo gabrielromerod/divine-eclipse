@@ -23,6 +23,14 @@ namespace DivineEclipse.Experience
         public bool ForcedExpiry=>Guided&&Scenario==Scenario.ResumeExpired;
         public bool WaitingOnHost=>Live&&(Match.Phase==Phase.Ending||Match.Phase==Phase.Settling);
         public long ProtectedStake=>Math.Min(Mine?.stake??0,Match.Armor);
+        public (long loss,long protectedArmor,long ticket,int pickups) ExitEstimate
+        {
+            get
+            {
+                long intact=ProtectedStake;
+                return (Match.Earnings+Match.Armor-intact,intact,Rules.ticket,Match.World?.carrying??0);
+            }
+        }
         int held;
         long gear;
         void ResetEnd()

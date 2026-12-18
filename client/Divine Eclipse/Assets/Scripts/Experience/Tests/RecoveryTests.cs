@@ -48,6 +48,22 @@ namespace DivineEclipse.Experience.Tests
             app.Force(Scenario.Disconnect);Advance();app.Force(Scenario.Reconnected);Advance();
             PageIs(Page.Match);
         }
+        [Test] public void LeavingEstimateTracksArmorBreaksAndATickWhileTheMenuIsOpen()
+        {
+            // Keep initial stake, ledger and combat untouched. Drive the displayed snapshot.
+            app.Match.Armor=app.Mine.stake+500_000;
+            app.Match.Earnings=0;
+            var start=app.ExitEstimate;
+            Assert.That(start.loss,Is.EqualTo(500_000));
+            Assert.That(start.protectedArmor,Is.EqualTo(app.Mine.stake));
+            app.Match.Armor=0;
+            app.Match.Earnings=50_000;
+            var updated=app.ExitEstimate;
+            Assert.That(updated.loss,Is.EqualTo(50_000));
+            Assert.That(updated.protectedArmor,Is.Zero);
+            Assert.That(updated.ticket,Is.EqualTo(start.ticket));
+            Assert.That(app.CanAct,Is.True);
+        }
         [Test] public void HomeChecksTheReturnWithoutOfferingAnotherLife()
         {
             Assert.That(app.CheckingExit,Is.False);

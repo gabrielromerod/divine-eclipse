@@ -27,7 +27,7 @@ def test_args():
     parser.add_argument("folder", type=Path, help="New private evidence folder outside the repository")
     parser.add_argument("--install", type=Path, help="Install a verified release APK if this build is missing")
     parser.add_argument("--launch", action="store_true")
-    parser.add_argument("--secure-origin", help="D04 only. HTTPS player gateway, no trailing slash")
+    parser.add_argument("--secure-origin", help="D04 or handset rehearsal. HTTPS player gateway without a trailing slash")
     parser.add_argument("--adb", default=os.environ.get("ADB","adb"))
     return parser.parse_args()
 
@@ -106,7 +106,7 @@ class Device:
         require(before.isdecimal() or before=="null","Unknown display setting")
         usb = int(before) if before!="null" else 0
         if port is None:
-            require(not self.virtual and not self.mapped(None), "D04 requires a physical phone without USB forwarding")
+            require(not self.virtual and not self.mapped(None), "Use a physical phone without USB forwarding for remote access")
         changed = port is not None and self.reverse(port)
         try:
             if not self.virtual:

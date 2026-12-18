@@ -17,15 +17,24 @@ from android_training import advance, ACTIONS
 from android_relay import UsbRelay, outage, secure_gateway
 
 
+def use_gateway(args):
+    remote = args.target=="D04" or (args.target=="handset" and args.secure_origin is not None)
+    if remote:
+        secure_gateway(args.secure_origin)
+    else:
+        require(args.secure_origin is None,"Secure origin is restricted to D04 and phone rehearsals")
+    return remote
+
+
+def allow_outage(target, remote, relay):
+    return (target=="D04" and remote and relay is None) or (not remote and relay is not None)
+
+
 def run(args):
     folder = args.folder.resolve()
     require(Path(__file__).resolve().parents[2] not in folder.parents and not folder.exists(),
             "Use a new private output folder outside the repo")
-    remote = args.target=="D04"
-    if remote:
-        secure_gateway(args.secure_origin)
-    else:
-        require(args.secure_origin is None,"Only D04 uses the secure-origin option")
+    remote = use_gateway(args)
     os.umask(0o077)
     device = Device(args)
     apk = device.prepare(args)
@@ -36,7 +45,7 @@ def run(args):
     samples = []
     next_poll = 0
     with ExitStack() as stack:
-        relay = stack.enter_context(closing(UsbRelay())) if args.target in {"virtual", "handset"} else None
+        relay = stack.enter_context(closing(UsbRelay())) if not remote and args.target in {"virtual", "handset"} else None
         port = None if remote else relay.port if relay else 5199
         info["route"] = "https-wss" if remote else "usb"
         stack.enter_context(device.connected(port))
@@ -103,8 +112,13 @@ def run(args):
                         print("Game must be in the foreground",flush=True)
                         continue
                     elif op=="endpoint" and remote and not rest:
+                        # Only after the operator has focused the game's address field.
+                        require(not device.mapped(None), "Remove USB forwarding before remote play")
+                        device.shell("input keyevent KEYCODE_MOVE_END")
+                        device.shell("input keyevent " + " ".join(["KEYCODE_DEL"]*96))
+                        require(device.focus(), "Focus changed")
                         device.shell("input text "+args.secure_origin)
-                    elif op=="latency" and args.target=="handset" and not rest:
+                    elif op=="latency" and args.target=="handset" and relay is not None and not rest:
                         relay.delay_next_response()
                     elif op=="measure":
                         enabled = True
@@ -127,7 +141,7 @@ def run(args):
                     elif op in {"tap","swipe"} and len(rest)==(2 if op=="tap" else 5) and all(
                             re.fullmatch("[0-9]{1,4}",n) for n in rest):
                         device.shell("input "+op+" "+" ".join(rest))
-                    elif op=="outage" and (remote or relay) and len(rest)==1 and rest[0].isdecimal() and 2<=int(rest[0])<=30:
+                    elif op=="outage" and allow_outage(args.target,remote,relay) and len(rest)==1 and rest[0].isdecimal() and 2<=int(rest[0])<=30:
                         if remote:
                             secure_gateway(args.secure_origin)
                         with outage(device, relay, airplane=remote):

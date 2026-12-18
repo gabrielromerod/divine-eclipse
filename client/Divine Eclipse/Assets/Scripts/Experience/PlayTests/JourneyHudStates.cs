@@ -116,6 +116,34 @@ namespace DivineEclipse.Experience.PlayTests
             yield return Capture("Payment-confirmed","pay.enter");
             Assert.That(app.Account.balance,Is.EqualTo(12000000));
             Assert.That(app.Match.Playing,Is.True);
+            surface.FieldGame=app.Match.Simulation;
+            app.EnterArena();app.ShowArena();
+            Assert.That(app.Flow.Here,Is.EqualTo(Page.Match));
+            Assert.That(app.CanAct,Is.True);
+            app.Match.Armor=app.Mine.stake+500_000;app.Match.Earnings=0;
+            simulate.FrameUpdate();
+            Click("hud.options");
+            Click("hud.abandon");
+            var message=rootVisualElement.Q<Button>("approve").parent.parent.Q<Label>(className:"body");
+            Assert.That(message.text,Does.Contain("0.50 test USDC"));
+            yield return Capture("ExitBefore","approve","decline");
+            app.Match.Armor=0;app.Match.Earnings=50_000;
+            yield return Capture("ExitAfterBreak","approve","decline");
+            Assert.That(message.text,Does.Contain("0.05 test USDC"));
+            Assert.That(message.text,Does.Not.Contain("0.50 test USDC"));
+            // Simulate a ledger delta reaching the model between drawing and tapping.
+            int requests=0;
+            surface.LeaveBattle=()=>requests++;
+            app.Match.Earnings=100_000;
+            Click("approve");
+            Assert.That(requests,Is.Zero);
+            message=rootVisualElement.Q<Button>("approve").parent.parent.Q<Label>(className:"body");
+            Assert.That(message.text,Does.Contain("0.10 test USDC"));
+            yield return Capture("ExitRecheck","approve","decline");
+            Click("decline");
+            Assert.That(app.CanAct,Is.True);
+            Click("hud.options");Click("hud.abandon");Click("approve");
+            Assert.That(requests,Is.EqualTo(1));
         }
         void Click(string id)
         {
