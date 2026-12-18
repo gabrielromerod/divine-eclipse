@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {hash,addresses} from './layout.mjs';
 import {replay} from './audit-book.mjs';
+import {select} from './audit-phone.mjs';
 import {plan,verifyState,explorer} from './audit-plan.mjs';
 import bs58 from 'bs58';
 
@@ -65,6 +66,12 @@ for(const edit of [
   x=>{x.receipt.standings[0]=x.receipt.rows[0].wallet=departure.wallet;x.receipt.rows[0].payout=x.receipt.payouts[departure.wallet]}
 ])assert.throws(()=>replay(change(exit,edit)));
 checkDatabase(trial('simulated',exit));
+select('D05',exit,departure.wallet);
+const broken=JSON.parse(readFileSync(new URL('../../../art/evidence/online/phone/m7/audit.json',import.meta.url))).exitJournal;
+const index=broken.room.players.findIndex(s=>s.abandoned);
+assert.equal(replay(broken).due[index],0);
+assert.throws(()=>select('D05',broken,broken.room.players[index].wallet));
+console.log('A fully broken armor exit cannot qualify as a return of intact stake.');
 console.log('One phone exit reconciled as four paid seats and three ranked seats. Seven false reports refused.');
 for(const mode of ['simulated','solana']){
   const r=trial(mode),a=plan(r),root=a.roots.at(-1),zero=[0,0,0,0];

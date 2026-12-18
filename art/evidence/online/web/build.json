@@ -3,7 +3,7 @@
     "platform": "WebGL",
     "artifact": "Build/JourneyWeb",
     "result": "Succeeded",
-    "sha256": "b67e70f1e9edbed688dab21d159f8351a3972abf409753a1c9945669be9e49af",
+    "sha256": "e222c35c9bd9ea085c19dd3ce279eab86cc052676bb9a023f4822719a2007e8a",
     "scenes": [
         "Assets/Scenes/Menu.unity",
         "Assets/Scenes/SunTrial.unity",
@@ -11,7 +11,7 @@
     ],
     "errors": 0,
     "warnings": 7,
-    "bytes": 90253553,
-    "seconds": 273.83396899999997,
+    "bytes": 90284941,
+    "seconds": 276.999666,
     "mockDefault": true
 }

@@ -614,7 +614,7 @@ hud.unpaused	The match keeps running while this panel is open.
 hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Aim with Q, E and R or drag a skill. On a controller use the left stick, X, the bumpers and Y.
 hud.abandon	Abandon match
 hud.abandonQuestion	Leave your champion behind?
-hud.risk	Eligible players share {0} in earnings and excess armor. You drop {3} carried pickups. Up to {1} of intact armor can return. Your {2} ticket stays spent.
+hud.risk	The match continues. If you leave now, other players share {0} in earnings and excess armor. You drop {3} pickups. Up to {1} of intact armor can return. Your {2} ticket stays spent.
 hud.purse	Match ledger
 hud.unsettled	Provisional earnings
 hud.gear	Current armor value

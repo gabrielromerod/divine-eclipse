@@ -163,14 +163,15 @@ namespace DivineEclipse.Experience
             Focus(curtain);
             return box;
         }
-        public void Ask(string title,string body,string yes,Action act)
+        public Label Ask(string title,string body,string yes,Action act)
         {
             var box=ModalBox(title);box.style.maxWidth=640;
-            LabelAt(box,body,"body copy break");
+            var message=LabelAt(box,body,"body copy break");
             var row=Box(box,"row");
             ButtonAt(row,"decline",T("go.cancel"),()=>CloseModal(),"half");
             ButtonAt(row,"approve",yes,()=>{CloseModal();act();},"primary half");
             Focus(curtain,"decline");
+            return message;
         }
         public static void Classes(VisualElement element,string css)
         {

@@ -23,11 +23,13 @@ The [toolchain inventory](references/sdk-versions.md) covers installed versions 
 
 ## Player builds
 
+The [exit warning](decisions/2026-12-17-online-exit-warning.md) passed [106 Edit Mode tests](../art/evidence/online/phone/warning/edit-mode.jsonl) and [three Play Mode layout tests](../art/evidence/online/phone/warning/play-mode.json). The checks cover an armor break during the prompt and an update just before a tap.
+
 The [exit and recovery revision](decisions/2026-12-17-online-abandoned-seats.md) passed [260 server tests](../art/evidence/online/phone/exit/profile-tests.txt) and [105 Unity Edit Mode tests](../art/evidence/online/phone/exit/edit-mode.jsonl). The [string audit](../art/evidence/ui/strings.json) checked 1,394 English entries. Home now uses an authenticated per-seat flag for players who have left. Opening a pending exit reloads the protected amount from the ledger. This also works after the original game process has closed.
 
 The [mobile earnings fix](decisions/2026-12-17-mobile-earnings.md) separates an entry shortfall from a Forge shortfall and labels the whole altar contract. All [102 Unity Edit Mode tests](../art/evidence/online/phone/updated/edit-mode.jsonl) passed after this change. The [UI audit](../art/evidence/ui/strings.json) includes the updated English labels.
 
-All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `45102a6bffd5949b44415970efbabc7f6591554fe27e77284bb0a4441a914ff5`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
+All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `db7429cb3c08ddefb44f10eda8ef6ec87b00be6ee766ce01f8af85c7ed26fd0c`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
 
 | Platform | Unity errors / warnings | Release verification |
 | --- | --- | --- |
@@ -215,6 +217,12 @@ The [next physical build](../art/evidence/online/phone/exit/index.json) changed 
 
 [Presentation measurements](../art/evidence/online/phone/exit/capture.json) cover entry through the first exit, with 8,504 intervals across 143.417 seconds, two disjoint windows, 59.30 FPS on average, 16.70 ms at the 95th percentile, 824,964 KiB peak PSS and a battery reading of 28 °C over 27 samples.
 
+The [m7 ledger](../art/evidence/online/phone/m7/audit.json) reconciled 66 events in 470 seconds. Three breaks paid 116,667, 116,666 and 816,667 base units to the attacker. The 50,000-unit forfeit split into 16,667, 16,667 and 16,666. The [results](../art/evidence/online/phone/m7/Results.jpg) showed three places. The [exit receipt](../art/evidence/online/phone/m7/Settlement.jpg) returned zero. Payouts of 9,075,000 and the reserve of 1,925,000 accounted for all 11,000,000 units. All 16 accounts closed at zero. The [acceptance regression](../server/tools/chain/audit-run.test.mjs) rejects this run for D05 because no paid armor remained.
+
+### Live exit estimate
+
+The [previous prompt](../art/evidence/online/phone/warning/warn-before.png) still quoted 0.50 test USDC after a simulated break and tick. The [comparison](../art/evidence/online/phone/warning/dialogReview.png) shows three layouts at opening, after the break and after a new change at confirmation. The last change requires another tap. No leave request was sent with an unseen estimate. [Play Mode results and frame index](../art/evidence/online/phone/warning/play-mode.json) separate this UI test from the physical matches.
+
 ## Android virtual rehearsal
 
 The [virtual device](../art/evidence/online/android-emulator/capture.json) ran the same signed ARM64 APK recorded in the [rehearsal manifest](../art/evidence/online/trio/builds.json). The isolated AOSP API 36 image ran on the Mac. ADB identified the image as an emulator. The Huawei exposed USB interfaces 255/255/0 and 8/6/80, with no debugging interface at 23:43 UTC. No phone account was opened. No Android wallet, phone performance or physical acceptance slot is claimed.
@@ -254,7 +262,13 @@ The local API applied migration 6 to a backed-up schema 5 database. The [compari
 
 [Seven host tests and LiteSVM](../art/evidence/online/ledger-program.txt) passed against the [Anchor program](../programs/README.md). The in-memory test executes the SBF binary and SPL token transfers. A negative regression reproduced a one-unit seat swap in a cancellation. The fixed program refunds unequal seats exactly, rejects a retained reserve and leaves the unpaid seat untouched. Duplicate payment and settlement attempts fail. A wrong fourth destination rolls back the other transfers. Simulated attestation leaves all test token balances unchanged. Rust and JavaScript agree on both mode-specific journal hashes. The test supplies signer flags, a stand-in for the Magic executable check and a returned-journal fixture. It does not execute a real MagicBlock commit.
 
-At finalized Devnet slot 534256951 on December 18 at 01:35 UTC the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. The next rent query returned 1,057,678,675 lamports for 410,621 bytes of program data with no extra allocation. The exact-refund build is 410,880 bytes. Devnet reported 1,058,461,475 lamports for a 410,925-byte program data account and 2,116,477,475 for twice the code capacity. Recalculate before any deployment. No deployment, funded seats or live ER receipts yet.
+At finalized Devnet slot 534263327 on December 18 at 02:00 UTC the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. The next rent query returned 1,057,678,675 lamports for 410,621 bytes of program data with no extra allocation. The exact-refund build is 410,880 bytes. Devnet reported 1,058,461,475 lamports for a 410,925-byte program data account and 2,116,477,475 for twice the code capacity. Recalculate before any deployment. No deployment, funded seats or live ER receipts yet.
+
+### Recorded ledgers in LiteSVM
+
+The [SBF regression](../server/tools/chain/journals.test.mjs) replays A01–A08 and phone rooms m6 and m7. Each mode processed 484 events in 126 batches. [Per-case results](../art/evidence/online/maintenance/journals.json) record transaction sizes, compute units and each player’s transfers. The largest transaction measured 671 bytes and the most expensive settlement used 48,806 compute units.
+
+Simulated rooms moved no tokens. In the synthetic funded cases, m6 returned 1,000,000 units to the departing player and m7 returned zero. Every pot closed. The program rejected 40 duplicate payments, 252 repeated event batches, 20 incorrect roots and 40 premature or repeated settlements with the expected Anchor errors. This test disables signature checks, uses synthetic accounts and supplies the delegation and return flags. It exercises the ledger binary and SPL transfers locally. It provides no proof of network execution or additional acceptance matches.
 
 ## Verified worker
 

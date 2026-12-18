@@ -141,8 +141,28 @@ namespace DivineEclipse.Experience
             if(App.Match.Phase==Phase.SuddenDeath)LabelAt(box,T("ending.tie"),"small copy gold break");
             Btn(box,"go.resume",()=>CloseModal(),"primary");
             if(App.Match.Eliminated)Btn(box,"go.home",()=>App.Go(Page.Home));
-            else Btn(box,"hud.abandon",()=>Ask(T("hud.abandonQuestion"),T("hud.risk",Show(App.Match.Earnings+App.Match.Armor-App.ProtectedStake),
-                Show(App.ProtectedStake),Show(App.Rules.ticket),App.Match.World?.carrying??0),T("hud.abandon"),()=>LeaveBattle?.Invoke()),"outline");
+            else Btn(box,"hud.abandon",ConfirmDeparture,"outline");
+        }
+        void ConfirmDeparture()
+        {
+            var seen=App.ExitEstimate;
+            string Message()=>T("hud.risk",Show(seen.loss),Show(seen.protectedArmor),Show(seen.ticket),seen.pickups);
+            void Confirm()
+            {
+                if(!App.CanAct)return;
+                // An event can land between the last rendered frame and a tap.
+                if(!seen.Equals(App.ExitEstimate)){ConfirmDeparture();return;}
+                LeaveBattle?.Invoke();
+            }
+            var warning=Ask(T("hud.abandonQuestion"),Message(),T("hud.abandon"),Confirm);
+            modalTick=_=>
+            {
+                if(!App.CanAct){CloseModal();return;}
+                var current=App.ExitEstimate;
+                if(current.Equals(seen))return;
+                seen=current;
+                warning.text=Message();
+            };
         }
         void Earnings()
         {

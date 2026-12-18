@@ -1,0 +1,29 @@
+{
+  "physical": true,
+  "device": "Huawei MNA-LX9",
+  "androidAPI": 31,
+  "game": "com.divineeclipse.game",
+  "apkSha256": "6c3ca2e2fa4e2d7e176c7cd3dc2d3c4f126df23d6c2d0f3380fc8c55eb1911e3",
+  "width": 1890,
+  "height": 854,
+  "frames": [
+    {
+      "image": "Results.jpg",
+      "originalSha256": "d49517f1eba0441f93e67c8d5a9a81e83525cc15ddd010ace5520f45ca38a1fa",
+      "utcMillis": 1797558321282,
+      "sha256": "6b652faf472f66b7aeeb4e9bcb5bf0ab606d23c4c12f478c4c244b0af1520677"
+    },
+    {
+      "image": "Settlement.jpg",
+      "originalSha256": "796a28de0b060fbb48211bc55587f3d7bf383578290805167480fc338cc84eba",
+      "utcMillis": 1797558330112,
+      "sha256": "925ab84e6cfae0a5ac8ceed200f9e299c9732c4bb1fc1f65212d1399db5a1f52"
+    },
+    {
+      "image": "Home.jpg",
+      "originalSha256": "e58bc8dc9557b39b7a6a3746af30a4c4f10a8c207382eb4074f403fd9642bd9c",
+      "utcMillis": 1797558339676,
+      "sha256": "187105cc3b41562f5b0b715f788656e6a81484c804247e94cabbd5dd56e31db0"
+    }
+  ]
+}
