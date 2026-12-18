@@ -1,5 +1,7 @@
 # Android testing and cross-play evidence · December 17, 2026
 
+> The [approved allocation](2026-12-17-online-acceptance.md) supersedes the relay instructions for D04. Pass `--secure-origin https://<assigned-host>.trycloudflare.com` and use `endpoint` in the focused server-address field. Verify the HTTPS origin in the game and the WSS connection at the gateway. D04 refuses USB forwarding. Only start `outage` during combat. Check the server observed the disconnect and return.
+
 ## Context
 
 An Android emulator can test a signed player when USB debugging is unavailable. Its temperatures and frame times do not measure the phone. Airplane mode can leave USB sockets active. Unity can restart ADB even during a Mac build.

@@ -1,5 +1,7 @@
 # Independent match receipts · December 17, 2026
 
+> The [approved allocation](2026-12-17-online-acceptance.md) extends the lab through A15. The current phone command also takes the phone's public player ID after the room ID. Append the browser player's public ID for D02 and D03. Never pass a secret or session token.
+
 ## Context
 
 The original network lab assumed four tickets with zero armor and checked transfer status. A paid phone match can include armor. A simulated judge room must prove a journal with no token movement. A link or a successful transaction alone cannot prove who received each amount.

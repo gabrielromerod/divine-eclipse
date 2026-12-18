@@ -21,7 +21,7 @@ The [offline Unity journey](17-client-states-and-screens.md) includes onboarding
 
 ## MVP acceptance criteria
 
-- [ ] Complete at least 20 end-to-end test matches with four simultaneous players and zero critical settlement errors.
+- [ ] Complete the [20 distinct four-seat matches](decisions/2026-12-17-online-acceptance.md) with zero critical settlement errors, no duplicate payments and zero remaining in every pot. [Seven local slots passed](22-diagnosis.md#four-seat-network-acceptance). Thirteen anchored slots remain.
 - [ ] Validate the 60 FPS target on supported devices and verify the 30 FPS mode.
 - [ ] Demonstrate the game on Android and iOS with builds and tests on both systems.
 - [ ] Verify reconnection within 60 seconds and abandonment when the window expires.

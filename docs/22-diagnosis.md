@@ -80,7 +80,7 @@ Two independent HTTP and WebSocket players and two server bots [finished a local
 
 ## Four-seat network acceptance
 
-Eight of the fourteen automated slots ran through HTTP, WebSocket and SQLite on the [isolated host](../server/tools/MatchLab/Program.cs) using the [simulated runner](../server/tools/online/simulated.mjs). Each simulated match ran at 10× wall speed with 30 simulation steps per match second. The first client disconnected and rejoined in A01, A04 and A07. Four seats finished, every client received the last event, each event ID was unique and every account closed at zero. A05 tested 4,000,000 extra units in paid armor. All amounts below are base units. No Devnet or phone run counts toward this table.
+**7 of 20 acceptance matches passed.** The [allocation](decisions/2026-12-17-online-acceptance.md) counts A01–A07. A08 is supplemental. All eight local matches ran through HTTP, WebSocket and SQLite on the [isolated host](../server/tools/MatchLab/Program.cs) using the [simulated runner](../server/tools/online/simulated.mjs). Each simulated match ran at 10× wall speed with 30 simulation steps per match second. The first client disconnected and rejoined in A01, A04 and A07. Four seats finished, every client received the last event, each event ID was unique and every account closed at zero. A05 tested 4,000,000 extra units in paid armor. All amounts below are base units. No Devnet or phone run counts toward this table.
 
 | Run | Network clients + bots | Difficulty | Events | Collected | Paid | Reserve |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -91,11 +91,13 @@ Eight of the fourteen automated slots ran through HTTP, WebSocket and SQLite on 
 | [A05](../art/evidence/online/automated/A05.json) | 2 + 2 | Easy | 38 | 12,000,000 | 10,599,996 | 1,400,004 |
 | [A06](../art/evidence/online/automated/A06.json) | 1 + 3 | Hard | 38 | 8,000,000 | 6,999,996 | 1,000,004 |
 | [A07](../art/evidence/online/automated/A07.json) | 3 + 1 | Normal | 45 | 8,000,000 | 6,999,996 | 1,000,004 |
-| [A08](../art/evidence/online/automated/A08.json) | 4 + 0 | Easy | 39 | 8,000,000 | 6,999,996 | 1,000,004 |
+| Extra [A08](../art/evidence/online/automated/A08.json) | 4 + 0 | Easy | 39 | 8,000,000 | 6,999,996 | 1,000,004 |
 
 An independent forced restart caught a shared-array bug after cache awards. The [entry armor fix](decisions/2026-12-17-entry-armor.md) and [test](../server/tests/Divine.Tests/LoadoutSnapshotTests.cs) preceded all eight runs above. 207 tests passed. Unity compiled the matching snapshot with zero errors.
 
-The [Devnet lab safeguards](../art/evidence/online/lab.md) passed offline. A09–A12 reserve four runs for separately authenticated clients with a forced reconnect. A13–A14 reserve two for four server-funded test bots. The standalone executable checks a fresh database, a loopback address and a test-only environment. Its bot seed has no route or reference in the demo server. These slots have no network results yet.
+The [Devnet lab safeguards](../art/evidence/online/lab.md) passed offline. A09–A12 reserve four runs for separately authenticated clients with a forced reconnect. A13–A15 reserve three for four server-funded test bots, one per difficulty. The standalone executable checks a fresh database, a loopback address and a test-only environment. Its bot seed has no route or reference in the demo server. These slots have no network results yet.
+
+[Seven offline allocation and budget tests](../art/evidence/online/maintenance/acceptance.txt) enforce the funded cohorts, attacker credit, forfeit split and phone identity checks. [Seventeen Android tool tests](../art/evidence/online/maintenance/phone-guard.txt) include checks for USB routing and restoration after a failed airplane-mode capture. No physical network setting changed during these tests. D04 requires the actual HTTPS and WSS gateway and a server-observed reconnect. The [USB rehearsal](#physical-four-seat-recovery) cannot fill this slot.
 
 ## Combat recovery through settlement
 
@@ -244,7 +246,7 @@ From `server/tools/chain/` run `python3 -B ops.py deployment check` for a read-o
 
 A `plan` writes the operation IDs and purposes. Before `run`, review the plan and record it here. A `verify` reads prior evidence without submitting. The [sender tests](../art/evidence/online/maintenance/recovery.txt) cover lost replies, late signatures, expiry, changed responses and the wrong network. Preserve the entire private journal through any interruption. Check the chain and account state before recovering a signed operation. A stale or ambiguous operation needs investigation.
 
-The [supply plan](../server/tools/chain/supply-plan.mjs) funds four server bots first. After a settled room it can move unused test USDC from the previous server-controlled cohort to fund the next. A09–A12 use four network identities. A13–A14 use four server bots. Only D01, D02 and D05 use phone tickets. Their top-ups pass through the first funded bot. Phantom wallets are never sources for rebalancing. D02 includes one test USDC of armor. The simulator never requests top-ups. [Budget tests](../art/evidence/online/maintenance/supply.txt) and [database guards](../art/evidence/online/maintenance/custody.txt) cover the reserve and unpaid rooms.
+The [supply plan](../server/tools/chain/supply-plan.mjs) funds four server bots first. After a settled room it can move unused test USDC from the previous server-controlled cohort to fund the next. A09–A12 use four network identities. A13–A15 use four server bots. Only D01, D02 and D06 use Devnet phone tickets. D02 also includes the isolated browser wallet. Their top-ups pass through the first funded bot. Phantom wallets are never sources for rebalancing. D02 includes one test USDC of armor. The simulator never requests top-ups. [Budget tests](../art/evidence/online/maintenance/supply.txt) and [database guards](../art/evidence/online/maintenance/custody.txt) cover the reserve and unpaid rooms.
 
 Use only private lab databases below `server/secrets/` and keep the initial API defaults empty. The guard also checks both default `divine.db` paths. It cannot see databases that were moved, deleted or hosted elsewhere. Reconcile those separately before allowing any new funding. Twenty test USDC can fund sequential groups if enough returns to the server. Stop if the next four tickets or fees would no longer be covered. Never assume the pending faucet request succeeded.
 

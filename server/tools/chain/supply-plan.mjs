@@ -4,17 +4,18 @@ import {PublicKey,SystemProgram} from '@solana/web3.js';
 import {createAssociatedTokenAccountIdempotentInstruction,createTransferCheckedInstruction} from '@solana/spl-token';
 import {ata,mint,check,treasury} from './layout.mjs';
 
+import {slot} from './acceptance.mjs';
+
 const ticket=2_000_000;
 export const minReserve=4*ticket;
-const automated=/^A(09|1[0-4])$/;
-const realPhone=/^D0[125]$/;
 export function spec(id){
-  check(automated.test(id)||realPhone.test(id)||id==='bots-first','BAD_BATCH_ID');
-  const clients=automated.test(id)&&Number(id.slice(1))<=12;
-  return {clients,phone:realPhone.test(id),armor:id==='D02'};
+  if(id==='bots-first')return {clients:false,phone:false,armor:false,web:false};
+  const {type,mode,web}=slot(id);
+  check(mode==='solana','BAD_BATCH_ID');
+  return {clients:type==='players',phone:type==='phone',armor:id==='D02',web};
 }
 export function plan(id,inventory,ataRent){
-  const {clients,phone,armor}=spec(id);
+  const {clients,phone,armor,web}=spec(id);
   check(Number.isSafeInteger(ataRent)&&ataRent>0&&ataRent<5_000_000);
   check(inventory.length>=9&&new Set(inventory.map(a=>a.address)).size===inventory.length);
   for(const w of inventory){
@@ -28,7 +29,7 @@ export function plan(id,inventory,ataRent){
   check(vault.publicKey.equals(treasury)&&vault.name==='treasury'&&vault.exists,'TREASURY_MISMATCH');
   const names=['bot1','bot2','bot3','bot4','headless1','headless2','headless3','headless4'];
   if(phone)names.push('android');
-  if(id==='D01')names.push('browser');
+  if(web)names.push('browser');
   check(rest.length===names.length&&rest.every((w,i)=>w.name===names[i]),'WRONG_COHORT');
   const distributor=rest[0];
   const forPhones=rest.slice(8).reduce((total,w)=>total+Math.max(0,ticket+
@@ -36,7 +37,7 @@ export function plan(id,inventory,ataRent){
   const feesForPhones=rest.slice(8).reduce((total,w)=>total+Math.max(0,2_000_000-w.lamports),0);
   const ordered=rest.map(w=>{
     const bot=w.name.startsWith('bot'),network=w.name.startsWith('headless');
-    const botsNeeded=id==='D01'?2:phone?3:4;
+    const botsNeeded=web?2:phone?3:4;
     const active=clients?network:bot&&Number(w.name.at(-1))<=botsNeeded;
     const wallet=!bot&&!network;
     const target=wallet?(w.name==='android'&&armor?ticket+1_000_000:ticket):active?ticket:0;

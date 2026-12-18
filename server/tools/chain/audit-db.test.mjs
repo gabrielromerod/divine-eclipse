@@ -50,8 +50,9 @@ export function checkDatabase(r){
     [id,j[1],'complete',j[4]],...j[5]?[[id,j[1]+':base','landed',j[5]]]:[]]));
   const record=fromDb(db,id);
   assert.deepEqual(plan(record),a);
-  select(a.sim?'D03':'D02',record);
-  assert.throws(()=>select(a.sim?'D02':'D03',record));
+  const [phone,web]=a.q.players;
+  select(a.sim?'D03':'D01',record,phone,web);
+  assert.throws(()=>select(a.sim?'D01':'D03',record,phone,web));
   if(!a.sim)assert.throws(()=>compareLab(record,record,null,true,'hard'));
   const alterations=[
     "DELETE FROM chain_attempts WHERE op_id='return:base'", "UPDATE chain_rooms SET anchor_root='bad'",

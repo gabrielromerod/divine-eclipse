@@ -16,7 +16,7 @@ function group(id){
   const names=['treasury','bot1','bot2','bot3','bot4','headless1','headless2','headless3','headless4'];
   if(spec(id).phone){
     names.push('android');
-    if(id==='D01')names.push('browser');
+    if(spec(id).web)names.push('browser');
   }
   return names.map(name=>{
     const publicKey=account(name).publicKey;
@@ -24,7 +24,7 @@ function group(id){
     if(name==='browser')check(String(publicKey)==='12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H');
     if(name==='android'){
       const ready=read(join(privateDir,'android-ready.json'));
-      check(ready.address===String(publicKey)&&ready.devnet&&ready.freshInstall,'PHONE_IDENTITY');
+      check(ready.address===String(publicKey)&&ready.devnet===true&&ready.freshInstall===true,'PHONE_IDENTITY');
     }
     return {name,publicKey,address:String(publicKey)};
   });

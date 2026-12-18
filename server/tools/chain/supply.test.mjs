@@ -59,22 +59,31 @@ test('four server bots first, four network seats next, then bot matches. Preserv
   assert.equal(apply('A12',p).rows.length,0);
   assert.equal(apply('A13',p).rows.length,8);
   assert.equal(apply('A14',p).remaining,12_000_000);
+  assert.equal(apply('A15',p).remaining,12_000_000);
 });
 
 test('D01 and D02 route the exact shortfall through bot1 and allow only one test USDC of armor',()=>{
   const p=state(11);
   apply('bots-first',p.slice(0,9));
-  const first=apply('D01',p);
+  const first=apply('D01',p.slice(0,10));
   assert.equal(first.remaining,12_000_000);
-  assert.ok(first.rows.slice(-2).every(r=>r.source===p[1].address&&r.wallet));
-  for(const w of [p[1],p[2],p[9],p[10]])assert.equal(w.lamports,2_000_000);
+  assert.equal(first.rows.at(-1).source,p[1].address);
+  assert.deepEqual(p.slice(1,5).map(w=>w.units),[2_000_000,2_000_000,2_000_000,0]);
+  assert.equal(p[9].units,2_000_000);
+  assert.equal(p[10].units,0);
   p[9].units=0;
-  assert.throws(()=>plan('D02',p.slice(0,10),rent),/INSUFFICIENT_FUNDS/);
-  p[1].units+=1_000_000; // One test USDC returned to a server participant via a completed match.
-  const second=apply('D02',p.slice(0,10));
-  assert.equal(second.remaining,8_000_000);
+  p[0].units=10_999_999;
+  assert.throws(()=>plan('D02',p,rent),/INSUFFICIENT_FUNDS/);
+  p[0].units=12_000_000;
+  const second=apply('D02',p);
+  assert.equal(second.remaining,9_000_000);
+  assert.ok(second.rows.slice(-2).every(r=>r.source===p[1].address&&r.wallet));
+  for(const w of [p[1],p[2],p[9],p[10]])assert.equal(w.lamports,2_000_000);
   assert.equal(p[9].units,3_000_000);
-  assert.equal(apply('D05',p.slice(0,10)).rows.length,0);
+  assert.equal(p[10].units,2_000_000);
+  assert.throws(()=>plan('D06',p.slice(0,10),rent),/INSUFFICIENT_FUNDS/);
+  p[1].units+=1_000_000; // Test USDC returned to a server participant from a completed room.
+  assert.equal(apply('D06',p.slice(0,10)).remaining,8_000_000);
 });
 test('refuse a reserve one unit short, insufficient fees and wrong cohort or input',()=>{
   const p=state();p[0].units=15_999_999;
@@ -82,9 +91,9 @@ test('refuse a reserve one unit short, insufficient fees and wrong cohort or inp
   p[0].units++;p[0].lamports=80_000_000;
   assert.throws(()=>plan('A09',p,rent),/INSUFFICIENT_FUNDS/);
   assert.throws(()=>plan('D02',state(),rent),/WRONG_COHORT/);
-  for(const id of ['D03','D04','D06','../A09','A08','A15','mainnet'])assert.throws(()=>spec(id));
+  for(const id of ['D03','D04','D05','../A09','A08','A16','mainnet'])assert.throws(()=>spec(id));
   const changed=state();changed[2]=changed[1];
   assert.throws(()=>plan('A09',changed,rent));
-  const r=plan('D01',state(11),rent).rows.at(-1);
+  const r=plan('D01',state(10),rent).rows.at(-1);
   assert.throws(()=>funding('D01',{...r,units:-1}),/NO_PLAYER_DEBITS/);
 });
