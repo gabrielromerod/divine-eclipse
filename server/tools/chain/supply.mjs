@@ -15,10 +15,9 @@ const first='bots-first';
 const encode=u=>JSON.stringify(u.map(({publicKey,...rest})=>rest));
 function group(id){
   const names=['treasury','bot1','bot2','bot3','bot4','headless1','headless2','headless3','headless4'];
-  if(spec(id).phone){
-    names.push('android');
-    if(spec(id).web)names.push('browser');
-  }
+  const {phone,web}=spec(id);
+  if(phone)names.push('android');
+  if(web)names.push('browser');
   return names.map(name=>{
     const publicKey=account(name).publicKey;
     if(name==='treasury')check(publicKey.equals(treasury),'TREASURY_MISMATCH');

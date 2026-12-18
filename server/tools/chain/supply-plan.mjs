@@ -10,6 +10,7 @@ const ticket=2_000_000;
 export const minReserve=4*ticket;
 export function spec(id){
   if(id==='bots-first')return {clients:false,phone:false,armor:false,web:false};
+  if(id==='W01'||id==='W02')return {clients:false,phone:false,armor:false,web:true};
   const {type,mode,web}=slot(id);
   check(mode==='solana','BAD_BATCH_ID');
   return {clients:type==='players',phone:type==='phone',armor:id==='D02',web};
@@ -32,23 +33,23 @@ export function plan(id,inventory,ataRent){
   if(web)names.push('browser');
   check(rest.length===names.length&&rest.every((w,i)=>w.name===names[i]),'WRONG_COHORT');
   const distributor=rest[0];
-  const forPhones=rest.slice(8).reduce((total,w)=>total+Math.max(0,ticket+
+  const forWallets=rest.slice(8).reduce((total,w)=>total+Math.max(0,ticket+
     (armor&&w.name==='android'?1_000_000:0)-w.units),0);
-  const feesForPhones=rest.slice(8).reduce((total,w)=>total+Math.max(0,2_000_000-w.lamports),0);
+  const feesForWallets=rest.slice(8).reduce((total,w)=>total+Math.max(0,2_000_000-w.lamports),0);
   const ordered=rest.map(w=>{
     const bot=w.name.startsWith('bot'),network=w.name.startsWith('headless');
-    const botsNeeded=web?2:phone?3:4;
+    const botsNeeded=4-Number(web)-Number(phone);
     const active=clients?network:bot&&Number(w.name.at(-1))<=botsNeeded;
     const wallet=!bot&&!network;
     const target=wallet?(w.name==='android'&&armor?ticket+1_000_000:ticket):active?ticket:0;
-    const through=w===distributor?forPhones:0;
-    const feeThrough=w===distributor?feesForPhones:0;
+    const through=w===distributor?forWallets:0;
+    const feeThrough=w===distributor?feesForWallets:0;
     const units=wallet?Math.max(target-w.units,0):target+through-w.units;
     const lamports=target>0?Math.max(0,2_000_000+feeThrough-w.lamports):0;
     return {name:w.name,address:w.address,before:w.units,beforeSol:w.lamports,units,lamports,
       create:!w.exists&&units>0,wallet,source:wallet?distributor.address:vault.address};
   }).filter(r=>r.units||r.lamports);
-  // Collect unused server balances first. Phone funding follows both server cohorts.
+  // Collect unused server balances first. Wallet funding follows the server cohorts.
   ordered.sort((a,b)=>Number(a.wallet)-Number(b.wallet)||Number(b.units<0)-Number(a.units<0));
   let free=vault.units,lamports=vault.lamports;
   for(const row of ordered){

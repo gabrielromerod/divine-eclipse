@@ -49,6 +49,27 @@ function apply(id,people){
   assert.equal(people.reduce((s,w)=>s+w.units,0),original);
   return next;
 }
+test('two browser rooms use only the dedicated Phantom identity and three bots',()=>{
+  const players=state();
+  apply('bots-first',players);
+  players.push({...accounts.at(-1)});
+  const first=apply('W01',players);
+  assert.equal(first.remaining,12_000_000);
+  assert.equal(first.rows.at(-1).source,players[1].address);
+  assert.equal(first.rows.at(-1).name,'browser');
+  assert.equal(first.rows.at(-1).units,2_000_000);
+  assert.deepEqual(players.slice(1,5).map(w=>w.units),[2_000_000,2_000_000,2_000_000,0]);
+  assert.equal(players.at(-1).lamports,2_000_000);
+  // Return the first room's 8 test USDC to the seats and the reserve before a new quote.
+  players[0].units+=800_000;
+  players[1].units=3_000_000;players[2].units=2_000_000;players[3].units=1_000_000;
+  players.at(-1).units=1_200_000;
+  const next=apply('W02',players);
+  assert.equal(next.rows.at(-1).units,800_000);
+  assert.equal(next.remaining,12_000_000);
+  assert.throws(()=>plan('W01',state(10),rent),/WRONG_COHORT/);
+  assert.throws(()=>spec('W03'));
+});
 test('four server bots first, four network seats next, then bot matches. Preserve one full room',()=>{
   const p=state();
   assert.equal(apply('bots-first',p).rows.length,4);
