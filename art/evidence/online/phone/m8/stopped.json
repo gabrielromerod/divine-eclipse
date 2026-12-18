@@ -1,0 +1,29 @@
+{
+  "room": "m8",
+  "mode": "simulated",
+  "phase": "Combat",
+  "savedUtc": 1797559472,
+  "recovery": null,
+  "step": 3729,
+  "elapsed": 124,
+  "reconnectSeconds": null,
+  "checkpoints": [
+    30,
+    60,
+    90,
+    120
+  ],
+  "checkpointEvents": [
+    9,
+    9,
+    12,
+    15
+  ],
+  "eventCount": 18,
+  "eventSha256": "4006d3af7e853547429dcce84e623f6a8f135e70bfb08c668eab897452140da5",
+  "inputEnd": 17021,
+  "phoneCommands": 63,
+  "playerAbandoned": false,
+  "signal": "SIGKILL",
+  "observedStopUtc": 1797559472
+}

@@ -223,6 +223,26 @@ The [m7 ledger](../art/evidence/online/phone/m7/audit.json) reconciled 66 events
 
 The [previous prompt](../art/evidence/online/phone/warning/warn-before.png) still quoted 0.50 test USDC after a simulated break and tick. The [comparison](../art/evidence/online/phone/warning/dialogReview.png) shows three layouts at opening, after the break and after a new change at confirmation. The last change requires another tap. No leave request was sent with an unseen estimate. [Play Mode results and frame index](../art/evidence/online/phone/warning/play-mode.json) separate this UI test from the physical matches.
 
+### Server restart on the Huawei
+
+Room m8 paired [Ra](../art/evidence/online/phone/m8/Pick.jpg) with three easy bots on the local server. The phone paid a [2.00 ticket and 1.00 stake](../art/evidence/online/phone/m8/Review.jpg) in simulated units. A [0.50 estimate](../art/evidence/online/phone/m8/BeforeTick.jpg) became [0.55](../art/evidence/online/phone/m8/Updated.jpg) without reopening the dialog. The protected 1.00 stayed the same. Cancel returned to the [arena](../art/evidence/online/phone/m8/Playing.jpg).
+
+[Phone video · 54.9 seconds](../art/evidence/online/phone/m8/restart.mp4) · [27 reviewed frames](../art/evidence/online/phone/m8/index.json) · [read-only probe](../server/tools/online/restart_probe.py). The silent video uses selected intervals from a continuous 149.8-second recording. It omits waiting and potential phone overlays. Use the saved times for duration.
+
+| Check | Measured result |
+| --- | --- |
+| [SIGKILL](../art/evidence/online/phone/m8/stopped.json) | Combat at 124 seconds, step 3,729. Four checkpoints and 18 events were durable. |
+| [Phone countdown](../art/evidence/online/phone/m8/BeyondMinute.jpg) | The local estimate reached zero during downtime. It cannot authorize a forfeit. |
+| [Restored SQLite file](../art/evidence/online/phone/m8/restored.json) | The new process resumed at the same step and elapsed time after 74 seconds offline. The ordered event hash and all checkpoint counts matched. The connected seat got a fresh 60 seconds. |
+| [Reconnected](../art/evidence/online/phone/m8/BackOnline.jpg) | The next [altar credit](../art/evidence/online/phone/m8/PlayingAgain.jpg) raised Ra’s provisional balance to 0.15. After the restart the server accepted 144 movement inputs, seven attacks, six abilities and one contract acceptance. |
+| [Divine Alliance](../art/evidence/online/phone/m8/AllianceSplit.jpg) | Raijin and Inti locked equal shares. Event 36 paid each 400,000 units. Ra was outside the agreement. |
+| [Final journal](../art/evidence/online/phone/m8/audit.json) | 401 seconds of play, 47 verified events, four collections, one distribution, one payout event, zero forfeits. Payouts of 7,749,998 and reserve of 1,250,002 sum to 9,000,000 units. All 15 accounts closed at zero. |
+| [Second place](../art/evidence/online/phone/m8/Results.jpg) | [Settlement](../art/evidence/online/phone/m8/Settlement.jpg) credited 909,999 once. [Home](../art/evidence/online/phone/m8/Home.jpg) showed 10.249998 after starting at 12.339999 and paying 3.00. |
+
+The host recorder rotated just as capture stopped. The empty follow-up segment closed the controller and dropped USB forwarding. The same game [rejoined again](../art/evidence/online/phone/m8/Resumed.jpg). The [final probe](../art/evidence/online/phone/m8/finished.json) checked the original 18 events again. The [recording change](decisions/2026-12-17-android-recording.md) removes this rotation and separates file failures from the connection. [22 controller tests](../client/Tools/test_android_video.py) passed across the Android test suite.
+
+The [first sample](../art/evidence/online/phone/m8/initial-capture.json) covered 219.524 seconds at 59.35 presented FPS. The [second](../art/evidence/online/phone/m8/capture.json) covered 250.048 seconds at 59.41. Both had 16.70 ms p95 frame time and 28 °C battery readings. Peak PSS was 836,152 KiB. These windows include a reconnect screen and gaps. This simulated run earns no D06 credit.
+
 ## Android virtual rehearsal
 
 The [virtual device](../art/evidence/online/android-emulator/capture.json) ran the same signed ARM64 APK recorded in the [rehearsal manifest](../art/evidence/online/trio/builds.json). The isolated AOSP API 36 image ran on the Mac. ADB identified the image as an emulator. The Huawei exposed USB interfaces 255/255/0 and 8/6/80, with no debugging interface at 23:43 UTC. No phone account was opened. No Android wallet, phone performance or physical acceptance slot is claimed.
