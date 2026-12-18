@@ -8,6 +8,7 @@ import {existsSync,openSync,mkdirSync,readFileSync,writeFileSync,lstatSync} from
 import {until} from '../online/network.mjs';
 import {headlessIdentities,players} from './headless-players.mjs';
 import {labType} from './acceptance.mjs';
+import {stamp,checkStamp,directory} from './lab-build.mjs';
 import {verifyLab} from './verify-lab.mjs';
 import {ata,treasury,check,mint,program} from './layout.mjs';
 import {base,guard,funds} from './rpc.mjs';
@@ -43,8 +44,8 @@ async function execute(){
   const listener=createServer().listen(0,'127.0.0.1');await once(listener,'listening');
   const port=listener.address().port;listener.close();
   const log=openSync(path('private.log'),'wx',0o600);
-  save(path('started.json'),{id,level,utc:new Date(),type});
-  const dll='tools/MatchLab/bin/Debug/net10.0/Divine.MatchLab.dll';
+  save(path('started.json'),{id,level,utc:new Date(),type,build:stamp()});
+  const dll=directory+'/Divine.MatchLab.dll';
   const child=spawn('dotnet',[dll,'isolated-devnet',String(port),path('room.db'),type,level,report],{
     cwd:root,env:{PATH:process.env.PATH,DOTNET_ROOT:process.env.DOTNET_ROOT,DOTNET_CLI_HOME:process.env.DOTNET_CLI_HOME,
       DIVINE_LAB:'devnet-only'},stdio:['ignore',log,log]});
@@ -85,10 +86,13 @@ async function main(){
     await execute();
   }
   const result=read(report);
-  check(result.bots===bot&&result.difficulty===level);
+  const start=read(path('started.json'));
+  check(start.id===id&&start.type===type&&start.level===level);
+  checkStamp(start.build);
+  check(result.bots===bot&&result.difficulty===level&&result.clock==='SystemClock');
   const clients=bot?null:read(path('clients.json'));
   const verification=await verifyLab(result,path('room.db'),clients,bot,level);
-  const reviewed={id,clients,...verification};
+  const reviewed={id,build:start.build,clients,...verification};
   if(!existsSync(path('verified.json')))save(path('verified.json'),reviewed);
   else check(JSON.stringify(read(path('verified.json')))===JSON.stringify(reviewed));
   console.log(id,'confirmed with zero residue');

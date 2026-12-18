@@ -25,7 +25,7 @@ The [server prototype](16-gameplay-script.md) implements a four-seat match with 
 
 The following tasks concern the competitive game. [Local practice](06-match-flow.md#local-arena-practice) keeps combat, exploration and progression in memory. Contract, loot and sanctuary objects have no settlement behavior.
 
-- Compare the four server champions with the approved stats, abilities, XP and hitboxes. Balance the other twelve separately for full-game play.
+- Balance the [sixteen selectable champions](decisions/2026-12-17-sixteen-champion-pick.md) in network matches. Compare targeting, timing, XP and hitboxes with the approved values.
 - Test regional events, path closures and safe-zone transitions with networked players.
 - Verify all six contract types against the implemented subset, including issuance, reservations, expiry, splits and relic funding.
 - Reuse the server’s integer accounting and rounding tests when validating the Devnet adapters.
@@ -36,7 +36,7 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 - Run the [Phantom connection check](17-wallet-and-solana-sdk.md#check-a-phone-connection) on Android and iOS. Verify first login and reconnection after sign-out with the runtime wallet options. The simulated integration test does not exercise either phone adapter.
 - Validate the [Devnet program and wallet adapters](22-diagnosis.md#program-verification) in [the 13 anchored matches](decisions/2026-12-17-online-acceptance.md). Verify SDK ticket payments, custody, live ledger credits, altar ticks, forfeits, 30-second checkpoints and one Devnet wallet settlement after undelegation.
 - Test cancellations, retries, idempotency, and USDC conservation. Validate protections against objective manipulation, duplicate payments, and collusion, including coordinated abandonment.
-- Build and test on Android and iOS.
+- Complete the [six Android acceptance scenarios](22-diagnosis.md#four-seat-network-acceptance) on MagicBlock. The [Android build and unsigned iPhone build](22-diagnosis.md#player-builds) passed. The iPhone still needs signing, installation and tests on hardware.
 
 ## Playtesting and release
 

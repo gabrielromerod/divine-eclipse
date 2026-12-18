@@ -1,0 +1,114 @@
+{
+  "scope": "Offline only. MatchLab, two in-memory VMs, disposable signers. No Devnet or acceptance credit.",
+  "level": "normal",
+  "kind": "players",
+  "build": {
+    "clock": "system",
+    "programSha256": "98c91ad549b0f33455b91c3117b06a4f918bdc54cc117e4d2bf7698c2efe12f7",
+    "dlls": {
+      "MatchLab": "f7c0ed87d34866a95c9d26a0048949c2597e0bbb8c1708d3a369d9c75c65a40b",
+      "Api": "1bc6096a28eccfab83ae02d1a997f547e57ef83489b7dfa8a02c10c4f0436a69",
+      "Core": "54cba76e202e0d229820d668688c9455247bb895d159e50e845fb00b89c11b04",
+      "Combat": "7351b5ff3767dcd0d6d93bbd3d9dbab550b91bc406bcdac1039e95fd2ac034fa",
+      "Persistence": "c5be3431f8ad677ec2a12cac3db2a3ead6a4c20c469860b168faf771b07889d4",
+      "Solana": "4c84fc42b03b337e7ff80d8427704494f0293ce8dee83fb2c2acc9512b87e838"
+    }
+  },
+  "configStatus": 200,
+  "operatorStatus": 404,
+  "checkpointOffsetsSeconds": [
+    0,
+    30,
+    61,
+    91,
+    120,
+    151,
+    180,
+    210,
+    241,
+    270,
+    300,
+    330,
+    360,
+    390,
+    421,
+    450,
+    480,
+    510,
+    540,
+    570,
+    601,
+    630,
+    660,
+    691,
+    720,
+    750
+  ],
+  "network": [
+    {
+      "seat": 0,
+      "frames": 8002,
+      "resumes": 2,
+      "steps": 24050,
+      "orders": 8689,
+      "errors": [],
+      "observedLedgerEvents": 50
+    },
+    {
+      "seat": 1,
+      "frames": 8022,
+      "resumes": 1,
+      "steps": 24050,
+      "orders": 2600,
+      "errors": [],
+      "observedLedgerEvents": 50
+    },
+    {
+      "seat": 2,
+      "frames": 8021,
+      "resumes": 1,
+      "steps": 24050,
+      "orders": 2650,
+      "errors": [],
+      "observedLedgerEvents": 50
+    },
+    {
+      "seat": 3,
+      "frames": 8020,
+      "resumes": 1,
+      "steps": 24050,
+      "orders": 8326,
+      "errors": [],
+      "observedLedgerEvents": 50
+    }
+  ],
+  "releaseRejectedSyntheticWires": true,
+  "events": 50,
+  "checkpoints": 26,
+  "deposits": 4,
+  "lostSettlementReplies": 1,
+  "settlements": 1,
+  "receipts": 4,
+  "incoming": [
+    2000000,
+    2000000,
+    2000000,
+    2000000
+  ],
+  "payout": [
+    2428330,
+    881667,
+    1655000,
+    2034999
+  ],
+  "reserve": 1000004,
+  "accounts": 16,
+  "residue": 0,
+  "stakes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "decisions": []
+}

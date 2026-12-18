@@ -129,6 +129,33 @@ The [Devnet lab safeguards](../art/evidence/online/lab.md) passed offline. A09â€
 
 [Seven offline allocation and budget tests](../art/evidence/online/maintenance/acceptance.txt) enforce the funded cohorts, attacker credit, forfeit split and phone identity checks. [Seventeen Android tool tests](../art/evidence/online/maintenance/phone-guard.txt) include checks for USB routing and restoration after a failed airplane-mode capture. No physical network setting changed during these tests. D04 requires the actual HTTPS and WSS gateway and a server-observed reconnect. The [USB rehearsal](#physical-four-seat-recovery) cannot fill this slot.
 
+### Independent slot checks
+
+[The 20-slot ledger report](../art/evidence/online/acceptance.json) replays the seven allocated local journals. It accounts for **345 events** and **60,000,000 simulated base units** paid in, with zero left over in each room. All 13 network slots lack an audited MagicBlock receipt. None of the handset rehearsals or private VM runs appear in these totals.
+
+Run `node server/tools/chain/acceptance-report.mjs` from the root. The [read-only report](../server/tools/chain/acceptance-report.mjs) checks the saved local proof and known slot records. After a successful network audit, pass `--devnet` to verify the original receipts again. The tool checks for reused program addresses and signatures, including between the automated and handset groups. Compare physical proof separately for each D slot.
+
+### Standalone match clock
+
+[Ten checkpoints in the baseline](../art/evidence/online/maintenance/lab-before.json) spanned 135 wall seconds. A funded test runner accelerated combat after collecting four seats. The [timing correction](decisions/2026-12-17-online-lab-clock.md) keeps the regular tick service and combat loop for both network paths. Unanchored simulation can still advance ten game seconds per wall second. The public API and game settings were unchanged.
+
+The [first four-client run](../art/evidence/online/maintenance/lab-players-before-route.json) used the regular game clock. The worker completed 26 checkpoints over 750 seconds from first to last. The four clients saw 50 events. The VM settled once after a lost reply. All accounts closed at zero.
+
+Two surviving clients made few decisions late in that run. The [saved commands](../art/evidence/online/maintenance/lab-actions-before.json) show a 144.73-second stop and 141.37 seconds moving on a fixed bearing without an attack or ability input. These intervals measure commands. They cannot prove the players' positions.
+
+The [navigation tests](../server/tools/online/headless.test.mjs) cover 143 static sites, including safe approaches to the two closed Inca passes. They also exercise concealed targets, return to the safe zone, sanctuary delivery, a blocked route and holding the relic. The [steering decision](decisions/2026-12-17-online-test-routes.md) applies only to automated clients.
+
+### Two crashes with outstanding credits
+
+In the [isolated restart test](../art/evidence/online/maintenance/restart-vm.json) the four HTTP clients used disposable keys. A second signer and a zero blockhash kept the envelopes unusable on Devnet. The release verifier rejected them. The [test host](decisions/2026-12-17-online-vm-restart.md) checked their signatures before the offline VMs executed them without signature verification.
+
+| Kill point | Observation after the restart |
+| --- | --- |
+| Combat, two seconds after one player lost connection | The match clock stayed at 122 and the first ten event digests matched. The absent player retained 58 seconds. The three interrupted players received 60 seconds each. All four reconnected. |
+| The VM had applied the transfer and the API had received no reply | All four transfers were pending on disk. Recovery found the signed job, matched the original tickets, ledger and payout IDs, and closed all four payments with one settlement. |
+
+The test advanced the phase clock manually. The worker replayed 31 checkpoints and reconciled 27 events. The four clients checked their results and receipts against the database. Four tickets and one stake contributed 9,000,000 test units. Payouts totaled 8,200,000 and the reserve received 800,000. The residual was zero. This exercises recovery only. Physical D06 still needs a Devnet transaction, a MagicBlock receipt and phone evidence.
+
 ### Phone admission
 
 The [controller](decisions/2026-12-17-online-phone-preflight.md) refused the running local-ledger API for all five USB acceptance routes before any phone access. The D04 test used a mocked HTTPS gateway and refused a change to local accounting before entering the address. [Preflight evidence](../art/evidence/online/maintenance/phone-preflight.json) covers 32 Android tool tests and 27 offline Node tests. No D slot was started or counted.

@@ -1,14 +1,15 @@
 // Public local-only proof. Network and handset evidence require their own independent checks.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {slots} from './acceptance.mjs';
 import {replay,sum} from './audit-book.mjs';
 import {hash} from './layout.mjs';
 
 const source='b5ae7ff8549fcd64be2507f102b5d674f3a62b12';
 const directory=new URL('../../../art/evidence/online/',import.meta.url);
-const ids=new Set();
-function readSlot({id,mode}){
+function readSlot({id,mode},ids){
   const path='automated/'+id+'.json';
   const content=readFileSync(new URL(path,directory));
   const r=JSON.parse(content), n=Number(id.slice(1))-1;
@@ -35,9 +36,14 @@ function readSlot({id,mode}){
     events:a.events.length,pot:r.pot,reserve:a.reserve,residue,
     participants:players.map((p,i)=>({alias:p.wallet,entry:a.incoming[i],payout:a.due[i]}))};
 }
-const local=slots.filter(s=>s.type==='local').map(readSlot);
-const network=slots.filter(s=>s.anchored).map(s=>s.id);
-assert.equal(local.length,7);assert.equal(network.length,13);
-console.log(JSON.stringify({scope:'Local ledger only. All units are simulated. Excludes supplemental A08.',
-  sourceCommit:source,lab:'server/tools/MatchLab',driver:'server/tools/online/simulated.mjs',local,
-  requiresSeparateAnchoredVerification:network},null,2));
+export function localProof(){
+  const ids=new Set();
+  const local=slots.filter(s=>s.type==='local').map(row=>readSlot(row,ids));
+  const network=slots.filter(s=>s.anchored).map(s=>s.id);
+  assert.equal(local.length,7);assert.equal(network.length,13);
+  return {scope:'Local ledger only. All units are simulated. Excludes supplemental A08.',
+    sourceCommit:source,lab:'server/tools/MatchLab',driver:'server/tools/online/simulated.mjs',local,
+    requiresSeparateAnchoredVerification:network};
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))
+  console.log(JSON.stringify(localProof(),null,2));

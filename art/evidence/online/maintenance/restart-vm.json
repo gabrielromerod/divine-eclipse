@@ -1,0 +1,333 @@
+{
+  "scope": "Loopback only. Four disposable player keys and a substitute second signer. Manual clock, local VM replay without signature checks. No Devnet or acceptance credit.",
+  "restarts": [
+    {
+      "phase": "Combat",
+      "before": {
+        "state": "Combat",
+        "recovery": null,
+        "members": [
+          58,
+          null,
+          null,
+          null
+        ],
+        "steps": 63,
+        "clock": 122,
+        "expired": 0,
+        "ticketFingerprint": "7576da6e1478f94a85c437a9c0c04fb9f121e044ff9bab9a47123dc38934a9ca",
+        "events": 10,
+        "journalFingerprint": "50439b4a11f9321b204dbceb73f4ff7e3498bffc37489ef5943c5a3f9b4ec6b5",
+        "transferFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "paid": 0,
+        "queued": 0,
+        "settlementFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "job": null
+      },
+      "after": {
+        "state": "Combat",
+        "recovery": "restored",
+        "members": [
+          58,
+          60,
+          60,
+          60
+        ],
+        "steps": 67,
+        "clock": 122,
+        "expired": 0,
+        "ticketFingerprint": "7576da6e1478f94a85c437a9c0c04fb9f121e044ff9bab9a47123dc38934a9ca",
+        "events": 10,
+        "journalFingerprint": "50439b4a11f9321b204dbceb73f4ff7e3498bffc37489ef5943c5a3f9b4ec6b5",
+        "transferFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "paid": 0,
+        "queued": 0,
+        "settlementFingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "job": null
+      },
+      "resumes": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "phase": "Settled",
+      "before": {
+        "state": "Settled",
+        "recovery": "restored",
+        "members": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "steps": 88,
+        "clock": 1083,
+        "expired": 0,
+        "ticketFingerprint": "7576da6e1478f94a85c437a9c0c04fb9f121e044ff9bab9a47123dc38934a9ca",
+        "events": 27,
+        "journalFingerprint": "8c1ecb6f7d8c9026c0790b01292beca1e8523f507eb316c4fc3bc2dadc87d239",
+        "transferFingerprint": "27a9ba101284066226ca98d0a890132e5a0a265264ddbdadf6cc4d0e5f503880",
+        "paid": 0,
+        "queued": 4,
+        "settlementFingerprint": "90ce17859791d4949932843ae7d6bc5f8778f2540ff534f0f191d1fa120cd5d8",
+        "job": "signed"
+      },
+      "after": {
+        "state": "Settled",
+        "recovery": "restored",
+        "members": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "steps": 88,
+        "clock": 1083,
+        "expired": 0,
+        "ticketFingerprint": "7576da6e1478f94a85c437a9c0c04fb9f121e044ff9bab9a47123dc38934a9ca",
+        "events": 27,
+        "journalFingerprint": "8c1ecb6f7d8c9026c0790b01292beca1e8523f507eb316c4fc3bc2dadc87d239",
+        "transferFingerprint": "27a9ba101284066226ca98d0a890132e5a0a265264ddbdadf6cc4d0e5f503880",
+        "paid": 4,
+        "queued": 4,
+        "settlementFingerprint": "90ce17859791d4949932843ae7d6bc5f8778f2540ff534f0f191d1fa120cd5d8",
+        "job": "complete"
+      }
+    }
+  ],
+  "confirmedClientReceipts": 4,
+  "releaseVerifierRejectedAllTestEnvelopes": true,
+  "players": [
+    {
+      "seat": 0,
+      "frames": 29,
+      "resumes": 2,
+      "steps": 88,
+      "orders": 32,
+      "errors": [],
+      "observedLedgerEvents": 27,
+      "movement": {
+        "stuckRecoveries": 0,
+        "detours": 2,
+        "maxNoProgressSeconds": 0.1,
+        "maxInactiveSeconds": 0.7
+      }
+    },
+    {
+      "seat": 1,
+      "frames": 27,
+      "resumes": 2,
+      "steps": 88,
+      "orders": 30,
+      "errors": [],
+      "observedLedgerEvents": 27,
+      "movement": {
+        "stuckRecoveries": 0,
+        "detours": 2,
+        "maxNoProgressSeconds": 0.4,
+        "maxInactiveSeconds": 0.6
+      }
+    },
+    {
+      "seat": 2,
+      "frames": 26,
+      "resumes": 2,
+      "steps": 88,
+      "orders": 29,
+      "errors": [],
+      "observedLedgerEvents": 27,
+      "movement": {
+        "stuckRecoveries": 0,
+        "detours": 2,
+        "maxNoProgressSeconds": 0.1,
+        "maxInactiveSeconds": 0.4
+      }
+    },
+    {
+      "seat": 3,
+      "frames": 24,
+      "resumes": 2,
+      "steps": 88,
+      "orders": 27,
+      "errors": [],
+      "observedLedgerEvents": 27,
+      "movement": {
+        "stuckRecoveries": 0,
+        "detours": 2,
+        "maxNoProgressSeconds": 0.1,
+        "maxInactiveSeconds": 0.4
+      }
+    }
+  ],
+  "deposits": 4,
+  "retries": 8,
+  "checkpoints": [
+    {
+      "index": 1,
+      "elapsed": 30,
+      "sequence": 9
+    },
+    {
+      "index": 2,
+      "elapsed": 60,
+      "sequence": 9
+    },
+    {
+      "index": 3,
+      "elapsed": 90,
+      "sequence": 10
+    },
+    {
+      "index": 4,
+      "elapsed": 120,
+      "sequence": 10
+    },
+    {
+      "index": 5,
+      "elapsed": 150,
+      "sequence": 10
+    },
+    {
+      "index": 6,
+      "elapsed": 180,
+      "sequence": 11
+    },
+    {
+      "index": 7,
+      "elapsed": 210,
+      "sequence": 11
+    },
+    {
+      "index": 8,
+      "elapsed": 240,
+      "sequence": 11
+    },
+    {
+      "index": 9,
+      "elapsed": 270,
+      "sequence": 13
+    },
+    {
+      "index": 10,
+      "elapsed": 300,
+      "sequence": 13
+    },
+    {
+      "index": 11,
+      "elapsed": 330,
+      "sequence": 13
+    },
+    {
+      "index": 12,
+      "elapsed": 360,
+      "sequence": 15
+    },
+    {
+      "index": 13,
+      "elapsed": 390,
+      "sequence": 15
+    },
+    {
+      "index": 14,
+      "elapsed": 420,
+      "sequence": 15
+    },
+    {
+      "index": 15,
+      "elapsed": 450,
+      "sequence": 17
+    },
+    {
+      "index": 16,
+      "elapsed": 480,
+      "sequence": 17
+    },
+    {
+      "index": 17,
+      "elapsed": 510,
+      "sequence": 17
+    },
+    {
+      "index": 18,
+      "elapsed": 540,
+      "sequence": 19
+    },
+    {
+      "index": 19,
+      "elapsed": 570,
+      "sequence": 19
+    },
+    {
+      "index": 20,
+      "elapsed": 600,
+      "sequence": 19
+    },
+    {
+      "index": 21,
+      "elapsed": 630,
+      "sequence": 21
+    },
+    {
+      "index": 22,
+      "elapsed": 660,
+      "sequence": 21
+    },
+    {
+      "index": 23,
+      "elapsed": 690,
+      "sequence": 21
+    },
+    {
+      "index": 24,
+      "elapsed": 720,
+      "sequence": 23
+    },
+    {
+      "index": 25,
+      "elapsed": 750,
+      "sequence": 23
+    },
+    {
+      "index": 26,
+      "elapsed": 780,
+      "sequence": 23
+    },
+    {
+      "index": 27,
+      "elapsed": 810,
+      "sequence": 24
+    },
+    {
+      "index": 28,
+      "elapsed": 840,
+      "sequence": 24
+    },
+    {
+      "index": 29,
+      "elapsed": 870,
+      "sequence": 24
+    },
+    {
+      "index": 30,
+      "elapsed": 900,
+      "sequence": 24
+    },
+    {
+      "index": 31,
+      "elapsed": 930,
+      "sequence": 24
+    }
+  ],
+  "events": 27,
+  "writes": 13,
+  "lostSettlementReplies": 1,
+  "settlements": 1,
+  "transfers": 4,
+  "stake": 1000000,
+  "paid": 8200000,
+  "reserve": 800000,
+  "residual": 0
+}

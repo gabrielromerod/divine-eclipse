@@ -75,7 +75,9 @@ async function main(args){
     if(previous!==target)check(JSON.parse(readFileSync(previous,'utf8')).result.modeKey!==report.modeKey);
   }
   const verification=await verifyRun(report);
+  const seat=wallet=>report.room.players.findIndex(p=>p.wallet===wallet);
   const output={id:scenario,cluster:'devnet',scope:'ledger only',program:program.toString(),
+    phoneSeat:seat(phone),webSeat:policy.web?seat(browser):null,
     treasury:treasury.toString(),result:report,verification};
   if(existsSync(target))assert.deepEqual(JSON.parse(readFileSync(target,'utf8')),output);
   else writeFileSync(target,JSON.stringify(output,null,2)+'\n',{mode:0o600,flag:'wx'});

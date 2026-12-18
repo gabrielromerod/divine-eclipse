@@ -9,6 +9,7 @@ import {Player,until} from '../online/network.mjs';
 import {decide} from '../online/headless.mjs';
 import {program,treasury,mint,addresses} from './layout.mjs';
 import {verify} from './transactions.mjs';
+import {clientReceipts} from './seat-receipts.mjs';
 
 export function headlessIdentities(){
   return Array.from({length:4},(_,i)=>{
@@ -104,6 +105,7 @@ export async function players(base,level,keys) {
     await until(()=>users.every(u=>u.events.size===ledger.length),'Incomplete ledger replay');
     for(const u of users)for(const e of ledger)assert.equal(u.events.get(e.seq),e.eventId);
     assert.equal(p.joins,2);
-    return {tickets,clients:users.map(u=>u.report())};
+    const observed=await clientReceipts(users,tickets);
+    return {tickets,observed,clients:users.map(u=>u.report())};
   }finally{for(const p of users)await p.close();}
 }

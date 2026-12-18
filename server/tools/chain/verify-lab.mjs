@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import {extract} from './audit-db.mjs';
 import {verifyRun} from './verify-run.mjs';
+import {checkObserved} from './seat-receipts.mjs';
 
 export function compareLab(result,db,clients,bot,level){
   assert.equal(db.mode,'solana');assert.equal(result.mode,db.mode);
@@ -23,10 +24,12 @@ export function compareLab(result,db,clients,bot,level){
   if(bot){assert.equal(clients,null);return;}
   assert.equal(clients.clients.length,4);
   assert.equal(clients.tickets.length,4);
+  assert.equal(clients.observed.length,4);
   assert.equal(new Set(clients.clients.map(c=>c.seat)).size,4);
   for(const [i,c] of clients.clients.entries()){
     const seat=db.room.players[c.seat];
     assert.equal(db.payments.find(p=>p.wallet===seat.wallet).signature,clients.tickets[i]);
+    checkObserved(clients.observed[i],db,seat.wallet);
     assert.equal(c.observedLedgerEvents,db.ledger.length);assert.equal(c.resumes,i===0?2:1);
     assert.ok(c.frames>0&&c.steps>0&&c.orders>0);
   }

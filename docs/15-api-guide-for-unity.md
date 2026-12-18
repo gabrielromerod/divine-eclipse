@@ -144,6 +144,10 @@ Failures return `{"code":"...","message":"..."}` with a stable code (list in [§
 
 `POST /operator/...` calls drive a match by hand with the `X-Operator-Key` header (the value in `.env`). Run `dotnet test` from `server/` to exercise the whole flow, including four players over HTTP and WebSocket.
 
+The [isolated test executable](../server/tools/MatchLab/Program.cs) is separate from the player API. Its local simulation can run at ten times normal speed. Both funded test paths use the standard game clock. The four [network clients](../server/tools/chain/headless-players.mjs) resume over WebSocket and compare their final messages with `/settlement` and `/proof` on the same room. The private four-bot process exposes no player or operator routes.
+
+Use [the offline recovery checks](22-diagnosis.md#two-crashes-with-outstanding-credits) for interrupted transfers. A recorded [acceptance receipt](22-diagnosis.md#independent-slot-checks) requires its own evidence. The offline VMs cannot issue one.
+
 ## Catalogs, armor screen, stats and logs
 
 - `GET /catalog/armor` lists the 12 armor pieces (three per pantheon: id, pantheon, piece, name, lore). `GET /catalog/plates` lists the 16 shop plates named by pantheon, with price. Both are public.
