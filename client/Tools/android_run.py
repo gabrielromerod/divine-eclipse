@@ -30,6 +30,23 @@ def allow_outage(target, remote, relay):
     return (target=="D04" and remote and relay is None) or (not remote and relay is not None)
 
 
+def enter_endpoint(device, args, remote, relay):
+    """Use only after focusing the game's server field. Never accept typed input from the controller."""
+    require(device.focus(), "Game must be in the foreground")
+    if remote:
+        require(use_gateway(args) and relay is None and not device.mapped(None), "Invalid remote route")
+        address = args.secure_origin
+    else:
+        require(args.target=="handset" and not args.secure_origin and relay is not None
+                and device.mapped(relay.port), "Missing handset relay")
+        address = "http://127.0.0.1:5199"
+    device.shell("input keyevent KEYCODE_MOVE_END")
+    require(device.focus(), "Focus changed")
+    device.shell("input keyevent " + " ".join(["KEYCODE_DEL"]*96))
+    require(device.focus(), "Focus changed")
+    device.shell("input text "+address)
+
+
 def run(args):
     folder = args.folder.resolve()
     require(Path(__file__).resolve().parents[2] not in folder.parents and not folder.exists(),
@@ -111,13 +128,8 @@ def run(args):
                     elif not device.focus():
                         print("Game must be in the foreground",flush=True)
                         continue
-                    elif op=="endpoint" and remote and not rest:
-                        # Only after the operator has focused the game's address field.
-                        require(not device.mapped(None), "Remove USB forwarding before remote play")
-                        device.shell("input keyevent KEYCODE_MOVE_END")
-                        device.shell("input keyevent " + " ".join(["KEYCODE_DEL"]*96))
-                        require(device.focus(), "Focus changed")
-                        device.shell("input text "+args.secure_origin)
+                    elif not rest and ((op=="endpoint" and remote) or (op=="loopback" and not remote)):
+                        enter_endpoint(device,args,remote,relay)
                     elif op=="latency" and args.target=="handset" and relay is not None and not rest:
                         relay.delay_next_response()
                     elif op=="measure":
