@@ -4,7 +4,7 @@ This section follows a competitive match from ticket payment through the final s
 
 Source: design doc §6 · [Spanish original](source/Divine_Eclipse.es.md)
 
-The timeline reflects the [current server](16-gameplay-script.md). The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) still require consensus. The original preparation lasted five minutes.
+The timeline reflects the [current server](16-gameplay-script.md). The [approved rules](decisions/2026-12-17-online-rules.md) give players two minutes to prepare and fund the caches from the contract budget. The original preparation lasted five minutes.
 
 ```mermaid
 flowchart TD

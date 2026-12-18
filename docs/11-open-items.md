@@ -34,7 +34,7 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 
 - Validate the [30 Hz authoritative fight](../server/src/Divine.Combat/Match/MatchCombat.cs) under latency and packet loss. Check prediction, interpolation, abandonment and recovery.
 - Run the [Phantom connection check](17-wallet-and-solana-sdk.md#check-a-phone-connection) on Android and iOS. Verify first login and reconnection after sign-out with the runtime wallet options. The simulated integration test does not exercise either phone adapter.
-- Implement the [wallet decision](decisions/2026-12-16-wallet-usdc.md). Verify SDK ticket payments, custody, live ledger credits, altar ticks, forfeits, 30-second checkpoints and one Devnet wallet settlement after undelegation.
+- Validate the [Devnet program and wallet adapters](22-diagnosis.md#program-verification) in [the 13 anchored matches](decisions/2026-12-17-online-acceptance.md). Verify SDK ticket payments, custody, live ledger credits, altar ticks, forfeits, 30-second checkpoints and one Devnet wallet settlement after undelegation.
 - Test cancellations, retries, idempotency, and USDC conservation. Validate protections against objective manipulation, duplicate payments, and collusion, including coordinated abandonment.
 - Build and test on Android and iOS.
 

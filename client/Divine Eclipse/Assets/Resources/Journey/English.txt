@@ -650,7 +650,7 @@ book.accept	Accept
 book.joined	Accepted
 book.done	Completed
 book.expired	Expired
-book.ticks	{0}   ·   {1}/{2} ticks   ·   {3} paid
+book.ticks	{0}   ·   {1}/{2} ticks   ·   {3} across all players
 book.count	{0}   ·   {1} accepted
 book.none	No active contracts. Watch for the next offer.
 book.noPrivate	No personal offers. The prototype issues public contracts automatically.
@@ -685,6 +685,7 @@ forge.cap	{0}  /  {1}
 forge.ready	You’re in reach of a forge.
 forge.full	Armor cap
 forge.short	Need earnings
+forge.earn	Earn more in this match. The Forge only spends provisional earnings.
 forge.empty	No plates available.
 forge.buy	Buy   ·   {0}
 plate.plate-s	Light plate

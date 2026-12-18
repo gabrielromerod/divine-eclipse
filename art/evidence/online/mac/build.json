@@ -3,7 +3,7 @@
     "platform": "StandaloneOSX",
     "artifact": "Build/Journey/Divine Eclipse.app",
     "result": "Succeeded",
-    "sha256": "1dd0286fee31bc768d1877a4fe27003d3d8b81c4514cd17f99f7abff89e84106",
+    "sha256": "2c8af646af0bacc82d5ae0c40a049039a6fd06593da4f3ff08cc32f16da5ccfd",
     "scenes": [
         "Assets/Scenes/Menu.unity",
         "Assets/Scenes/SunTrial.unity",
@@ -11,7 +11,7 @@
     ],
     "errors": 0,
     "warnings": 4,
-    "bytes": 314967751,
-    "seconds": 17.564481999999998,
+    "bytes": 314967831,
+    "seconds": 12.818985,
     "mockDefault": true
 }

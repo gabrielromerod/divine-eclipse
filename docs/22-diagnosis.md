@@ -23,7 +23,9 @@ The [toolchain inventory](references/sdk-versions.md) covers installed versions 
 
 ## Player builds
 
-All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `29e36969a4e9602bed1b97a17c09f81cd99c696de2e0031e6fd2deba103da26f`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
+The [mobile earnings fix](decisions/2026-12-17-mobile-earnings.md) separates an entry shortfall from a Forge shortfall and labels the whole altar contract. All [102 Unity Edit Mode tests](../art/evidence/online/phone/updated/edit-mode.jsonl) passed after this change. The [UI audit](../art/evidence/ui/strings.json) includes the updated English labels.
+
+All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `336bf55d55f47d8344179344324012078c56b6b7fefd66fcf692caba95472703`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
 
 | Platform | Unity errors / warnings | Release verification |
 | --- | --- | --- |
@@ -80,7 +82,7 @@ Two independent HTTP and WebSocket players and two server bots [finished a local
 
 ## Four-seat network acceptance
 
-**7 of 20 acceptance matches passed.** The [allocation](decisions/2026-12-17-online-acceptance.md) counts A01–A07. A08 is supplemental. All eight local matches ran through HTTP, WebSocket and SQLite on the [isolated host](../server/tools/MatchLab/Program.cs) using the [simulated runner](../server/tools/online/simulated.mjs). Each simulated match ran at 10× wall speed with 30 simulation steps per match second. The first client disconnected and rejoined in A01, A04 and A07. Four seats finished, every client received the last event, each event ID was unique and every account closed at zero. A05 tested 4,000,000 extra units in paid armor. All amounts below are base units. No Devnet or phone run counts toward this table.
+**7 of 20 acceptance matches passed.** The [allocation](decisions/2026-12-17-online-acceptance.md) counts A01–A07. The [local proof](../art/evidence/online/automated/local-proof.json) records the source commit, file digests, participants and final balances. [Replay it](../server/tools/chain/local-proof.mjs) with Node from the project root. A08 is supplemental. All eight local matches ran through HTTP, WebSocket and SQLite on the [isolated host](../server/tools/MatchLab/Program.cs) using the [simulated runner](../server/tools/online/simulated.mjs). Each simulated match ran at 10× wall speed with 30 simulation steps per match second. The first client disconnected and rejoined in A01, A04 and A07. Four seats finished, every client received the last event, each event ID was unique and every account closed at zero. A05 tested 4,000,000 extra units in paid armor. All amounts below are base units. No Devnet or phone run counts toward this table.
 
 | Run | Network clients + bots | Difficulty | Events | Collected | Paid | Reserve |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -136,7 +138,7 @@ The phone had Phantom 26.48.0 installed and previously launched. The signing cer
 
 ## Physical Android rehearsal
 
-A Huawei MNA-LX9 ran both [the original APK](../art/evidence/online/phone/before/index.json) and [the release APK](../art/evidence/online/phone/after/index.json) at 1,890 × 854 in landscape. Each index records the device-reported APK digest and the capture time and source and published checksums for every reviewed still. The signing certificate matched across builds. Android retained the original mock profile, simulated balance and [cancelled room](../art/evidence/online/phone/after/Upgrade.jpg) during the upgrade. A separate development identity used **Play online** through USB for the release rehearsal.
+A Huawei MNA-LX9 ran both [the original APK](../art/evidence/online/phone/before/index.json) and [the first release upgrade](../art/evidence/online/phone/after/index.json) at 1,890 × 854 in landscape. Each index records the device-reported APK digest and the capture time and source and published checksums for every reviewed still. The signing certificate matched across builds. Android retained the original mock profile, simulated balance and [cancelled room](../art/evidence/online/phone/after/Upgrade.jpg) during the upgrade. A separate development identity used **Play online** through USB for the release rehearsal.
 
 | Physical check | Original | Updated |
 | --- | --- | --- |
@@ -162,7 +164,19 @@ The Huawei [entered m4](../art/evidence/online/phone/m4/Confirmed.jpg) with Zeus
 - [Elimination](../art/evidence/online/phone/m4/Eliminated.jpg) preserved 0.15. [Third place](../art/evidence/online/phone/m4/Summary.jpg) paid 0.34. Unclaimed contracts and loot returned another 0.05 and 0.025. [Settlement](../art/evidence/online/phone/m4/Paid.jpg) returned 0.565 to the simulated balance, leaving [18.565](../art/evidence/online/phone/m4/Balance.jpg). [History](../art/evidence/online/phone/m4/History.jpg) shows the recorded end time of 00:42:34 UTC. Four payouts totaled 6,699,999 base units and the final reserve received 1,300,001, accounting for all 8,000,000.
 - [SurfaceFlinger and device telemetry](../art/evidence/online/phone/m4/capture.json) sampled 20,868 intervals over 351.002 seconds with 16 disjoint windows. Mean presentation was 59.45 FPS. The 95th percentile was 16.70 ms. Peak PSS was 864,254 KiB and battery temperature was 29 °C across 64 readings. Sampling spanned payment through the result screen. These measurements cover one device and one rehearsal.
 
-Two UI findings follow from this run. The [Forge warning](../art/evidence/online/phone/m4/PriorHint.jpg) directed the player to the faucet even though only match earnings can buy plates. The [altar card](../art/evidence/online/phone/m4/AllTicks.jpg) needed a clearer distinction between the total distributed to all participants and the player's own earnings.
+These screenshots use [the first upgrade](../art/evidence/online/phone/after/build.json) from [the earlier inputs](../art/evidence/online/phone/after/inputs.json). Two UI findings follow from this run. The [Forge warning](../art/evidence/online/phone/m4/PriorHint.jpg) directed the player to the faucet even though only match earnings can buy plates. The [altar card](../art/evidence/online/phone/m4/AllTicks.jpg) needed a clearer distinction between the total distributed to all participants and the player's own earnings.
+
+### Mobile earnings check
+
+The [updated APK](../art/evidence/online/phone/updated/index.json) restored the test profile, then joined the simulated queue from the Huawei on [Mobile at 30 FPS](../art/evidence/online/phone/updated/Mobile30.jpg). At zero provisional earnings the [Forge](../art/evidence/online/phone/updated/Insufficient.jpg) tells the player to earn more during the match.
+
+| Observation in room m5 | Huawei · Amaterasu | WebGL · Ra |
+| --- | --- | --- |
+| Seven ticks for the contract | [0.35 across all players](../art/evidence/online/phone/updated/Shared.jpg) | [0.35 across all players](../art/evidence/online/phone/updated/Split-Web.jpg) |
+| Completed contract | [0.40 total](../art/evidence/online/phone/updated/ContractTotal.jpg) | [0.40 total](../art/evidence/online/phone/updated/Full-Web.jpg) |
+| Individual provisional earnings | [0.30 from six ticks](../art/evidence/online/phone/updated/Personal.jpg) | [0.10 from two ticks](../art/evidence/online/phone/updated/Personal-Web.jpg) |
+
+At the Japanese sanctuary, the [light plate](../art/evidence/online/phone/updated/BeforePurchase.jpg) was affordable. A [single purchase](../art/evidence/online/phone/updated/PlatePurchased.jpg) moved 250,000 base units from earnings into armor. The balance fell to 0.05 and equipped armor rose from 0.50 to 0.75. All amounts in this rehearsal are simulated test USDC.
 
 ## Android virtual rehearsal
 
@@ -225,7 +239,7 @@ The isolated billing harness and the [read-only phone audit](../server/tools/cha
 
 The test-only browser profile completed Phantom onboarding after explicit acceptance of its terms on December 17. The [network control](../art/evidence/online/web/Devnet.png) shows Solana Devnet selected. External traffic was blocked during setup. The only imported identity was the project test address `12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H`. The user’s browser profile was never opened. No wallet signature, payment or payout was requested during setup.
 
-At 00:33 UTC on December 18, finalized Devnet slot 534241389 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
+At 01:06 UTC on December 18, finalized Devnet slot 534249747 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
 
 ## Phantom browser sign-in
 

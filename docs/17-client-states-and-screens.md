@@ -165,6 +165,8 @@ Live uses player-visible data only. Store the tutorial and portrait preferences 
 
 ## Verification results
 
+The [Forge warning](decisions/2026-12-17-mobile-earnings.md) refers to provisional earnings during play. A shortfall at entry refers to the ticket and stake. The altar card reports the contract total across all players. The HUD balance belongs to the current player.
+
 The [physical Android rehearsal](22-diagnosis.md#physical-android-rehearsal) covers all 37 training steps, the map, the simulated wallet and champion draft on a Huawei MNA-LX9. Mobile Phantom approval and Devnet settlement remain unverified.
 
 The [online client check](22-diagnosis.md#unity-online-client) covers selection from 16 champions, custom armor, simulated payment, reconnect, settlement, stats and rankings. The [two-platform rehearsal](22-diagnosis.md#webgl-and-native-rehearsal) and [browser wallet check](22-diagnosis.md#phantom-browser-sign-in) cover the release branch. The gallery and earlier build evidence below predate these changes.
