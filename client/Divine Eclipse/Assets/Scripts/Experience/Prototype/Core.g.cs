@@ -750,11 +750,13 @@ using System.Linq;
             {
                 Draw draw = entry.Draws[wallet];
                 result.Payouts.TryGetValue(wallet, out long payout);
-                return new SeatRecord(wallet, draw.Champion, draw.Pantheon, match.StakeOf(wallet), match.PlaceOf(wallet), payout);
+                int place = standings.Contains(wallet) ? match.PlaceOf(wallet) : 0;
+                return new SeatRecord(wallet, draw.Champion, draw.Pantheon, match.StakeOf(wallet), place, payout);
             }).OrderBy(s => s.Place).ToList();
 
             long pot = seats.Sum(s => s.Payout) + result.PlatformReserve;
-            return new MatchRecord(entry.Id, match.State.ToString(), pot, result.PlatformReserve, endedAt, seats);
+            entry.MarkEnded(endedAt);
+            return new MatchRecord(entry.Id, match.State.ToString(), pot, result.PlatformReserve, entry.EndedAt, seats);
         }
     }
 }
@@ -833,11 +835,15 @@ using System.Collections.Generic;
         public string Type { get; }
         public IReadOnlyList<LedgerEntry> Entries { get; }
 
-        public LedgerEvent(string eventId, string type, IReadOnlyList<LedgerEntry> entries)
+        // Storage metadata in UTC seconds. Zero for simulations without a clock and pre-v6 rows.
+        public long RecordedAt { get; }
+
+        public LedgerEvent(string eventId, string type, IReadOnlyList<LedgerEntry> entries, long recordedAt = 0)
         {
             EventId = eventId;
             Type = type;
             Entries = entries;
+            RecordedAt = recordedAt;
         }
     }
 }
@@ -2035,6 +2041,12 @@ using System.Collections.Generic;
         public string Id { get; }
         public string Mode { get; }
         public string Difficulty { get; }
+        public long EndedAt { get; private set; }
+
+        public void MarkEnded(long seconds)
+        {
+            if (Match.Result != null && EndedAt == 0) EndedAt = seconds;
+        }
         public Dictionary<string, string> StakeReasons { get; } = new Dictionary<string, string>();
         public IReadOnlyList<string> Bots { get; }
         public SeatConnections Connections { get; } = new SeatConnections();

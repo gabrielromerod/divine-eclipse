@@ -9,7 +9,13 @@ namespace DivineEclipse.Net
     [Serializable] public sealed class FaucetReply { public long balance; }
     [Serializable] public sealed class QueueReply { public string status, matchId; }
 
-    [Serializable] public sealed class HistoryRow { public string id, state,mode; public int place; public long payout; }
+    [Serializable] public sealed class HistoryRow
+    {
+        public string id,state,mode,champion,pantheon;
+        public int place;
+        public long payout,endedAt;
+        public bool abandoned;
+    }
 
     [Serializable] public sealed class ChampionRow { public string champion, pantheon, takenBy; public bool mine, pantheonMine; }
 

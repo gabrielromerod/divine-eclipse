@@ -19,6 +19,29 @@ namespace DivineEclipse.Experience
         public List<Receipt> history=new List<Receipt>();
         public List<Activity> activity=new List<Activity>();
         public RunJournal run;
+        // Keep detailed proofs during a refresh. Invalidate an outcome superseded by a refund.
+        public void MergeHistory(HistoryRow[] summaries,string mode)
+        {
+            if(summaries==null)return;
+            var previous=history.ToDictionary(r=>r.id);
+            foreach(var item in summaries)
+            {
+                if(item.mode!=mode)throw new InvalidOperationException("MODE_MISMATCH");
+                if(!previous.TryGetValue(item.id,out var r)||r.state!=item.state||r.payout!=item.payout)
+                {
+                    if(r!=null)history.Remove(r);
+                    previous[item.id]=r=new Receipt{id=item.id,state=item.state,payout=item.payout,mode=mode,
+                        complete=mode=="simulated"};
+                    history.Insert(0,r);
+                }
+                r.place=item.place;
+                if(item.endedAt>0)r.time=item.endedAt;
+                if(!string.IsNullOrEmpty(item.champion))r.champion=item.champion;
+                if(!string.IsNullOrEmpty(item.pantheon))r.pantheon=item.pantheon;
+                if(item.abandoned)r.reason="ABANDONED";
+            }
+            history=history.OrderByDescending(r=>r.time).ToList();
+        }
         public void Record(Activity e)
         {
             if(!activity.Any(row=>row.eventId==e.eventId && row.matchId==e.matchId)) activity.Add(e);
@@ -38,6 +61,18 @@ namespace DivineEclipse.Experience
         public string[] standings=Array.Empty<string>(),heroes=Array.Empty<string>();
         public long[] prizes=Array.Empty<long>(),payouts=Array.Empty<long>();
         public int place;
+        public int[] places=Array.Empty<int>();
+        public int RankAt(int index)=>places!=null&&index<places.Length&&places[index]>0?places[index]:index+1;
+        public void SetPlaces(string wallet,int[] ranks)
+        {
+            if(ranks==null||ranks.Length!=standings.Length)throw new InvalidOperationException("BAD_RESPONSE");
+            for(int i=0;i<ranks.Length;i++)
+                if(ranks[i]!=i+1&&(i==0||ranks[i]!=ranks[i-1]))
+                    throw new InvalidOperationException("BAD_RESPONSE");
+            places=ranks;
+            int index=Array.IndexOf(standings,wallet);
+            place=index<0?0:RankAt(index);
+        }
         public long time,price,stake,payout,returned,share,prize,refund,forfeit;
         // Payout is already net of any forfeit. When presenting the deduction
         // on its own line, restore the pre-forfeit credits in the subtotal.

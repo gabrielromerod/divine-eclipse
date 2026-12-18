@@ -19,18 +19,18 @@ The server passed 168 tests with two NU1903 advisories for System.Text.Json 11.0
 
 ## Environment
 
-The [toolchain inventory](references/sdk-versions.md) covers installed versions and integration sources. Android, iOS, WebGL and macOS modules are present on this Apple Silicon Mac with Xcode 27.3. The USB tree includes a Huawei MNA-LX9, but ADB lists no authorized physical device. No iPhone was listed. The initial Android build uses a disposable copy of the baseline. The initial inventory inspected no wallet. Later sign-in used only the [isolated browser](#phantom-browser-sign-in).
+The [toolchain inventory](references/sdk-versions.md) covers installed versions and integration sources. Android, iOS, WebGL and macOS modules are present on this Apple Silicon Mac with Xcode 27.3. At baseline, the Huawei MNA-LX9 exposed no ADB interface. Its owner authorized USB debugging at 00:02 UTC on December 18. Android API 31, ARM64 and wired power were verified. No iPhone was listed. The initial Android build uses a disposable copy of the baseline. The initial inventory inspected no wallet. Later sign-in used only the [isolated browser](#phantom-browser-sign-in).
 
 ## Player builds
 
-All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `ac5f8823a5c3bd4befe5ea22a646495281c49133a468e1fa6d5cbd1cf99ef9ab`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
+All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `29e36969a4e9602bed1b97a17c09f81cd99c696de2e0031e6fd2deba103da26f`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
 
 | Platform | Unity errors / warnings | Release verification |
 | --- | --- | --- |
 | Android ARM64 | 0 / 8 | [APK signature, SDK and package](../art/evidence/online/android/build.json) · [1,369 entries](../art/evidence/online/android/scan.txt) |
-| WebGL | 0 / 6 | [WebAssembly artifact](../art/evidence/online/web/check.json) · [11 entries including Brotli](../art/evidence/online/web/scan.txt) |
-| macOS | 0 / 3 | [Native player](../art/evidence/online/mac/check.json) · [248 entries](../art/evidence/online/mac/scan.txt) |
-| iPhone | 0 / 45 | [Unity export](../art/evidence/online/iphone/build.json) · [Xcode device build](../art/evidence/online/iphone/check.json) · [47 entries](../art/evidence/online/iphone/scan.txt) |
+| WebGL | 0 / 7 | [WebAssembly artifact](../art/evidence/online/web/check.json) · [11 entries including Brotli](../art/evidence/online/web/scan.txt) |
+| macOS | 0 / 4 | [Native player](../art/evidence/online/mac/check.json) · [248 entries](../art/evidence/online/mac/scan.txt) |
+| iPhone | 0 / 8 | [Unity export](../art/evidence/online/iphone/build.json) · [Xcode device build](../art/evidence/online/iphone/check.json) · [47 entries](../art/evidence/online/iphone/scan.txt) |
 
 Xcode 27.3 compiled the Unity framework and player in Release for generic ARM64 iOS, minimum iOS 16.0. The [product check](../client/Tools/inspect_iphone.py) confirms the registered `divineeclipse` callback, bundle ID and transport settings. Signing and provisioning were disabled. Xcode reported device-discovery and simulator plug-in warnings. No signed iPhone installation, wallet callback or iPhone prompt has been verified.
 
@@ -126,6 +126,12 @@ A Unity 6000.7.0f1 WebGL player and a native macOS player joined the same online
 
 The 553-second room `m2` used four 2,000,000-unit tickets and no stake. [Independent replay](../server/tools/online/check_local.py) verified all 55 event digests, four collections, one settlement and one payout per recipient. The [audit](../art/evidence/online/crossplay/audit.json) shows 6,849,997 paid and 1,150,003 reserved, including broken armor shares. Each of 15 ledger accounts closed at zero. Both clients showed **not anchored**. No token transfer, device acceptance or additional slot in the 20-match suite is claimed.
 
+## Physical Android preparation
+
+The Huawei MNA-LX9 initially exposed media transfer and mass storage. USB debugging became available on December 18 at 00:02 UTC. The device reports API 31 and ARM64. Both inspected game APKs use the same signing certificate. The installer timed out in the shell during the [original install](../art/evidence/online/baseline/android.txt). The Huawei confirmation remained available. The installed bytes matched the original SHA-256 after confirmation.
+
+The phone had Phantom 26.48.0 installed and previously launched. The signing certificate matched [Phantom’s official domain](https://phantom.com/.well-known/assetlinks.json). A check restricted to setup controls found Testnet and search controls instead of a fresh installation. Wallet work stopped before import, interaction with any account or signing. Keep the existing installation untouched. A separate fresh mobile wallet is required for the funded scenarios.
+
 ## Android virtual rehearsal
 
 The [virtual device](../art/evidence/online/android-emulator/capture.json) ran the same signed ARM64 APK recorded in the [rehearsal manifest](../art/evidence/online/trio/builds.json). The isolated AOSP API 36 image ran on the Mac. ADB identified the image as an emulator. The Huawei exposed USB interfaces 255/255/0 and 8/6/80, with no debugging interface at 23:43 UTC. No phone account was opened. No Android wallet, phone performance or physical acceptance slot is claimed.
@@ -155,6 +161,12 @@ Inti kept seven ticks after elimination. Amaterasu earned one tick and half of D
 
 One settlement paid 6,999,996 and reserved 1,000,004 from an 8,000,000 pot. All 40 IDs were unique, all 40 digests matched and all 15 accounts closed at zero. All three screens said **not anchored**. The [WebGL history](../art/evidence/online/trio/HistoryThree-Web.jpg) lacked times and the older champion on reload. These are diagnostics from a simulated rehearsal outside the 20 acceptance slots.
 
+## History and receipt recovery
+
+The [history regression](decisions/2026-12-17-online-history.md) failed in the first four focused tests. After the fix, [235 .NET tests](../art/evidence/online/history/server.txt) and [101 Unity tests](../art/evidence/online/history/edit-mode.jsonl) passed. [Migration tests](../server/tests/Divine.Tests/HistoryClockTests.cs) check duplicate handling, re-opening and digest stability. The [socket test](../server/tests/Divine.Tests/Api/ApiRealtimeTests.cs) compares the timestamp with the HTTP ledger. A cancelled room has zero placement after recovery.
+
+The local API applied migration 6 to a backed-up schema 5 database. The [comparison](../art/evidence/online/history/migration.json) matched all original columns in 149 event rows, 149 witnesses, 45 balances, 12 seats, 24 custody operations, three snapshots and three results. Both prior replay reports remained identical. The migration keeps old transaction times unknown. These checks cover server persistence and Unity data handling. The release APK matched the on-device SHA-256 after an in-place upgrade. The Huawei retained its original mock profile, balance and cancelled entry. Online replay is a separate check.
+
 ## Program verification
 
 [Seven host tests and LiteSVM](../art/evidence/online/ledger-program.txt) passed against the [Anchor program](../programs/README.md). The in-memory test executes the SBF binary and SPL token transfers. A negative regression reproduced a one-unit seat swap in a cancellation. The fixed program refunds unequal seats exactly, rejects a retained reserve and leaves the unpaid seat untouched. Duplicate payment and settlement attempts fail. A wrong fourth destination rolls back the other transfers. Simulated attestation leaves all test token balances unchanged. Rust and JavaScript agree on both mode-specific journal hashes. The test supplies signer flags, a stand-in for the Magic executable check and a returned-journal fixture. It does not execute a real MagicBlock commit.
@@ -179,7 +191,7 @@ The [program identity check](../server/tools/chain/program-identity.mjs) compare
 
 The test-only browser profile completed Phantom onboarding after explicit acceptance of its terms on December 17. The [network control](../art/evidence/online/web/Devnet.png) shows Solana Devnet selected. External traffic was blocked during setup. The only imported identity was the project test address `12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H`. The user’s browser profile was never opened. No wallet signature, payment or payout was requested during setup.
 
-At 23:11 UTC the handset still exposed no ADB interface. Finalized Devnet slot 534220869 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
+At 00:03 UTC on December 18, finalized Devnet slot 534233953 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
 
 ## Phantom browser sign-in
 

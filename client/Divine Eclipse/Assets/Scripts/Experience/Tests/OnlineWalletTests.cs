@@ -22,6 +22,51 @@ namespace DivineEclipse.Experience.Tests
                 mint=ChainBalances.DevnetUsdc,cluster="devnet",program=Program,treasury=Signer,
                 room="6tCbwsGxy3X2hagqZtpfeSRWK7PLA9T5KufREUTQMVe1",matchKey="b1310e3ddf2dc7a0b463eb98a222375f6584d3c6ba43e103af3d55f9d2c7335f",wire=Wire}
         };
+        [Test]public void BrowserGuidanceDistinguishesMissingExtensionFromDisabledServer()
+        {
+            const UnityEngine.RuntimePlatform web=UnityEngine.RuntimePlatform.WebGLPlayer;
+            Assert.AreEqual("online.disabled",JourneySurface.WalletHint(web,false,false));
+            Assert.AreEqual("online.browser",JourneySurface.WalletHint(web,true,false));
+            Assert.AreEqual("online.unverified",JourneySurface.WalletHint(web,true,true));
+            Assert.AreEqual("online.desktop",JourneySurface.WalletHint(UnityEngine.RuntimePlatform.OSXPlayer,true,false));
+        }
+
+        [Test]public void HistoryRestoresOlderHeroesAndDoesNotKeepAWithdrawnOutcome()
+        {
+            var a=new Account{wallet="sun"};
+            var rows=new[]{
+                new HistoryRow{id="m1",mode="simulated",champion="Inti",pantheon="Inca",place=3,
+                    payout=910000,endedAt=1797548085,state="Settled"},
+                new HistoryRow{id="m2",mode="simulated",champion="Ra",pantheon="Egyptian",place=1,
+                    payout=3300000,endedAt=1797550927,state="Settled"}
+            };
+            a.MergeHistory(rows,"simulated");
+            var first=a.history[0];
+            first.breakdown=true;
+            a.MergeHistory(rows.Reverse().ToArray(),"simulated");
+            Assert.That(a.history.Count,Is.EqualTo(2));
+            Assert.AreSame(first,a.history[0]);
+            Assert.AreEqual("Inti",a.history[1].champion);
+            Assert.AreEqual("Inca",a.history[1].pantheon);
+            Assert.AreEqual(1797548085L,a.history[1].time);
+            rows[1].state="Cancelled";rows[1].payout=2000000;rows[1].place=0;
+            a.MergeHistory(rows,"simulated");
+            Assert.AreEqual("Cancelled",a.history[0].state);
+            Assert.IsFalse(a.history[0].breakdown);
+            Assert.AreEqual(0,a.history[0].place);
+            Assert.Throws<InvalidOperationException>(()=>a.MergeHistory(rows,"solana"));
+        }
+
+        [Test]public void TiedChampionsKeepTheirServerRank()
+        {
+            var result=new Receipt{standings=new[]{"one","two","three","four"}};
+            result.SetPlaces("two",new[]{1,1,3,4});
+            Assert.AreEqual(1,result.place);
+            Assert.AreEqual(1,result.RankAt(1));
+            Assert.AreEqual(3,result.RankAt(2));
+            Assert.Throws<InvalidOperationException>(()=>result.SetPlaces("one",new[]{1,1,2,3}));
+        }
+
         [Test]public void TwoSignaturesBindThePdaAccountsPriceAndExpiration()
         {
             var c=Config();var q=Quote();

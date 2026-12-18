@@ -28,13 +28,17 @@ CREATE TABLE bot_decisions(match_id TEXT NOT NULL,step INTEGER NOT NULL,seat INT
   difficulty TEXT NOT NULL,role TEXT NOT NULL,intent TEXT NOT NULL,target INTEGER NOT NULL,slot INTEGER NOT NULL,
   x REAL NOT NULL,z REAL NOT NULL,health REAL NOT NULL,PRIMARY KEY(match_id,step,seat));";
 
+        // Old events have no trusted wall-clock time. Zero means unavailable.
+        private const string EventTime =
+            "ALTER TABLE ledger_events ADD COLUMN recorded_at INTEGER NOT NULL DEFAULT 0 CHECK(recorded_at >= 0);";
+
         public static void Run(SqliteDatabase db)
         {
             db.Execute("PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;");
             db.InTransaction(() =>
             {
                 db.Execute("CREATE TABLE IF NOT EXISTS schema_versions(version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)");
-                string[] migrations = { Schema.CreateAll, Replay, FundingModes, Decisions, ProofSchema.Create };
+                string[] migrations = { Schema.CreateAll, Replay, FundingModes, Decisions, ProofSchema.Create, EventTime };
                 int current = Convert.ToInt32(db.Scalar("SELECT COALESCE(MAX(version),0) FROM schema_versions"));
                 if (current > migrations.Length) throw new InvalidOperationException("DATABASE_NEWER_THAN_SERVER");
                 for (int i = current; i < migrations.Length; i++)

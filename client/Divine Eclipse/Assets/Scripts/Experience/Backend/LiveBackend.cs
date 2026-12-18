@@ -50,7 +50,8 @@ namespace DivineEclipse.Experience
                c.armorTiers==null||!c.armorTiers.SequenceEqual(new long[]{0,1000000,3000000,5000000}))
                 throw new InvalidOperationException("RULES_MISMATCH");
             r.anchors=c.ledger=="magicblock";
-            r.devnetAvailable=c.modes.Contains("solana")&&Chain.TicketPayment.Trusted(c)&&Chain.SolanaWallet.Available;
+            r.serverOffersDevnet=c.modes.Contains("solana");
+            r.devnetAvailable=r.serverOffersDevnet&&Chain.TicketPayment.Trusted(c)&&Chain.SolanaWallet.Available;
             r.devnetWallet=Rules?.devnetWallet==true;
             if(r.devnetWallet&&!r.devnetAvailable)throw new InvalidOperationException("RULES_MISMATCH");
             r.difficulty=Rules?.difficulty??"normal";r.armorTiers=c.armorTiers;
@@ -95,9 +96,7 @@ namespace DivineEclipse.Experience
             }
             User.queued=row.queued;User.openMatchId=row.openMatchId;
             if(!row.queued)User.queuedAt=0;else if(User.queuedAt==0)User.queuedAt=Now;
-            foreach(var item in row.history??Array.Empty<HistoryRow>())
-                if(!User.history.Any(h=>h.id==item.id))
-                    User.history.Insert(0,new Receipt{id=item.id,state=item.state,place=item.place,payout=item.payout,mode=item.mode,complete=item.mode=="simulated"});
+            User.MergeHistory(row.history,PaymentMode);
             return User;
         }
         public async Task SaveProfile(string name,string country,string avatar)

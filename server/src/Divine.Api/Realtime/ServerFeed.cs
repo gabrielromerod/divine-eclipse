@@ -63,7 +63,7 @@ namespace Divine.Api.Realtime
             for (; _seq < events.Count; _seq++)
             {
                 LedgerEvent e = events[_seq];
-                messages.Add(new { type = "LedgerEvent", seq = _seq + 1, eventId = e.EventId, kind = e.Type,
+                messages.Add(new { type = "LedgerEvent", seq = _seq + 1, eventId = e.EventId, kind = e.Type, recordedAt = e.RecordedAt,
                     entries = e.Entries.Select(x => new { x.From, x.To, x.Amount }) });
                 touched |= e.Entries.Any(x => x.From.EndsWith(":" + _wallet) || x.To.EndsWith(":" + _wallet));
             }

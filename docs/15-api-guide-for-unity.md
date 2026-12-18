@@ -101,7 +101,9 @@ The server sends `Welcome` first, then a **`Snapshot` 10 times a second**:
 - `events`: new combat and objective events, each with a growing `n`. Process each `n` once.
 - `zone`: the closing Eclipse radius.
 
-Other messages: `BalanceChanged` (live earnings), `PhaseChanged`, `LedgerEvent`, contract, loot and relic events, and `MatchEnded` with the standings and your payout. Coordinates are metres on the arena ground; x and z are the horizontal axes.
+`LedgerEvent.recordedAt` and the HTTP ledger's `recordedAt` use UTC Unix seconds. Old entries without a known time return zero. Display them as unavailable. Never replace the original timestamp with the reconnect time.
+
+Other messages include `BalanceChanged` (live earnings), `PhaseChanged`, `LedgerEvent`, contract, loot and relic events, and `MatchEnded` with the standings and your payout. Coordinates are metres on the arena ground; x and z are the horizontal axes.
 
 Walking over loot picks it up and entering a sanctuary secures it. Use **Contracts** to accept an offer or negotiate a split. The current world checks can also accept Altar of Faith and Lost Relic on contact. Stay alone at the center to capture the funded relic.
 
@@ -115,7 +117,7 @@ Use the last `Snapshot.step` as `tick` on attack and ability messages. Aim track
 
 A replacement `Resume` acquires a new socket lease. Wait for `Welcome` before showing a successful return. Reuse the prior event sequence. `RESUME_EXPIRED` means the 60-second window elapsed or the player already abandoned. Server downtime freezes deadlines. Use `match.now` with `phaseEndsAt` for a restored room. [Recovery](10-reconnection-and-failures.md) explains cancellation after more than ten minutes.
 
-`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends, plus `rows`: one line per place with `place`, `wallet`, `champion`, `pantheon` and `payout`. Read `GET /matches/{id}/proof` for anchoring, pending amount, delay reason, ticket, settlement and payout evidence. A placement or a local balance alone cannot prove payment. [Recovery rules](10-reconnection-and-failures.md#settlement-delays) apply to delayed and held rooms. `GET /me` includes history.
+`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends, plus `rows`: one line per place with `place`, `wallet`, `champion`, `pantheon` and `payout`. Read `GET /matches/{id}/proof` for anchoring, pending amount, delay reason, ticket, settlement and payout evidence. A placement or a local balance alone cannot prove payment. [Recovery rules](10-reconnection-and-failures.md#settlement-delays) apply to delayed and held rooms. `GET /me` includes history with `endedAt`, champion, pantheon, mode, abandonment, place and payout. A cancelled room has place zero. Use `rows[].place` for shared positions. Match end and wallet confirmation are separate milestones.
 
 While the server awaits a result, `NOT_ENDED` means keep waiting. The player checks `GET /matches/{id}/settlement` after the result and re-reads the wallet. See the [simulated loopback test](../art/evidence/ui/live-api.txt).
 

@@ -1347,6 +1347,8 @@ online.mode	CHOOSE A QUEUE
 online.simulated	Simulated
 online.solana	Phantom · Devnet
 online.disabled	This server offers simulated play only. No wallet is required.
+online.browser	Open the Phantom extension in this browser, select Solana Devnet in Testnet Mode and reconnect.
+online.unverified	The wallet or Devnet configuration could not be verified. Reconnect or choose simulated play.
 online.desktop	The desktop app uses the simulated queue. Phantom is available in supported browsers and mobile builds.
 online.loadout	ARMOR   /   CHOOSE A PRICE PER PIECE
 online.armorInfo	Prices are in test USDC. Keep any piece at zero to enter without it. You can still change your gear before requesting payment.

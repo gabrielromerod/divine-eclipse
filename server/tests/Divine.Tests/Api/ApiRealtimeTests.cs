@@ -47,7 +47,12 @@ namespace Divine.Tests.Api
             var welcome = await zeus.Until("Welcome");
             Assert.Equal("zeus", welcome.GetProperty("you").GetString());
             Assert.Equal("Preparation", welcome.GetProperty("match").GetProperty("state").GetString());
-            Assert.Equal(1, (await zeus.Until("LedgerEvent")).GetProperty("seq").GetInt32());
+            var first = await zeus.Until("LedgerEvent");
+            Assert.Equal(1, first.GetProperty("seq").GetInt32());
+            var rows = await ApiRig.Json(await t.Players["zeus"].GetAsync($"/matches/{t.MatchId}/ledger"));
+            long at = first.GetProperty("recordedAt").GetInt64();
+            Assert.True(at > 0);
+            Assert.Equal(at, rows[0].GetProperty("recordedAt").GetInt64());
         }
 
         [Fact]

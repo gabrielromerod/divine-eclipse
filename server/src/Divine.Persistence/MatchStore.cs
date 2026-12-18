@@ -11,6 +11,11 @@ namespace Divine.Persistence
 
         public IEnumerable<(RoomSnapshot Snapshot, long Saved)> All()=>SnapshotGuard.Read(db);
 
+        // A provisional outcome can exist before verification admits it to player statistics.
+        public long EndedAt(string id) => Convert.ToInt64(db.Scalar(
+            @"SELECT COALESCE((SELECT ended_at FROM matches WHERE id=$i),
+                (SELECT saved_at FROM room_snapshots WHERE id=$i AND state IN ('Settled','Cancelled')),0)", ("$i",id)));
+
         public void Bind(MatchEntry e)
         {
             db.Execute("INSERT OR IGNORE INTO room_modes(id,mode,difficulty) VALUES($id,$m,$d)",

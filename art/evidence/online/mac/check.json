@@ -1,12 +1,12 @@
 {
   "engine": "6000.7.0f1",
   "target": "StandaloneOSX",
-  "sha256": "72df7dcb4a7118a3345f8420cf92b8a109c07f9fca23b31b90a8eb4b7c241ff2",
+  "sha256": "1dd0286fee31bc768d1877a4fe27003d3d8b81c4514cd17f99f7abff89e84106",
   "rebuiltLibrary": false,
-  "uniqueProjectImports": 5,
-  "matchedImports": 5,
+  "uniqueProjectImports": 6,
+  "matchedImports": 6,
   "importOrCompilerErrors": 0,
-  "buildWarnings": 3,
+  "buildWarnings": 4,
   "prologueShaderPrograms": {
     "GaussianDepthOfField": 12,
     "Bloom": 16,

@@ -109,7 +109,7 @@ The match lifecycle is **Open → Funding → Delegating → Preparation → Com
 | Results | Standings, prizes, armor return, forfeit shares, provisional payout and net change from `Result` and `Ledger`. |
 | Settlement | `Settlement`, then `Acknowledge`. Pending, delayed, failed and retry cases never send another entry. The transaction link remains unavailable. |
 | Cancelled | Cancellation state and matching refund entries. No placement. |
-| History, Detail | `History` and the selected `Result` and `Ledger`. |
+| History, Detail | `History` restores the champion and date. `Result` supplies the selected match's server-assigned places, including ties. `Ledger` preserves [event times and refund details](decisions/2026-12-17-online-history.md). |
 | Activity | `Ledger` plus observed wallet events. Filters preserve timestamps, event IDs and signed test amounts where supplied. |
 | Profile | `Me`, lifetime stats where available and history. Edit returns to Setup. |
 | Rankings | `Rankings` for pantheon scores. Live also lists player and country rankings. Offline rankings reflect local records only. |
@@ -155,7 +155,7 @@ Open **Developer tools** on the title screen or Home while using Mock. Choose **
 
 1. Follow the [local service setup](15-api-guide-for-unity.md#1-start-the-server). Verify the base URL serves `GET /config`. Use the development service only. Keep its operator key outside the player.
 2. Finish or leave the current room or queue and close any guided session. Choose **Play online** at the title or open the online settings. Enter the loopback or HTTPS address and select **Connect to server**. The saved address contains no credentials.
-3. Choose **Simulated** or, on a supported platform with a trusted Devnet configuration, **Phantom · Devnet**. [Wallet setup](17-wallet-and-solana-sdk.md#the-flow) explains the two paths. Local mock balances stay separate.
+3. Choose **Simulated** or, on a supported platform with a trusted Devnet configuration, **Phantom · Devnet**. [Wallet setup](17-wallet-and-solana-sdk.md#the-flow) explains the two paths. Local mock balances stay separate. WebGL explains when the extension is missing. On a simulated-only server no extension is needed. An unverified Devnet configuration keeps payment disabled.
 4. Confirm the configuration, country list and shop load. Fill a bot room, pick, pay once, watch for `Welcome` and a usable `Snapshot`, move, then reconnect with the last sequence. Compare the result, ledger, settlement and refreshed wallet. Multi-survivor matches finish automatically. Inspect the anchoring status and pending amount.
 5. Sign out when done. Choose **Mock** in Developer tools or restore the asset default. Never commit a private endpoint, token or player data.
 

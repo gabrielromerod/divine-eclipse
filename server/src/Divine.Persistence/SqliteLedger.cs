@@ -9,7 +9,7 @@ namespace Divine.Persistence
     /// <summary>
     /// The match ledger in SQLite. Every event applies all or nothing inside one transaction,
     /// a repeated event ID is ignored, and no account except external can go negative.
-    /// The MagicBlock rollup replaces this class later behind the same port.
+    /// The rollup worker reads the same ordered ledger. Recording times never enter the economic digest.
     /// </summary>
     public sealed class SqliteLedger : ILedgerPort
     {
@@ -23,9 +23,9 @@ namespace Divine.Persistence
         }
 
         public IReadOnlyList<LedgerEvent> Events => _db
-            .Query("SELECT event_id, type, entries FROM ledger_events WHERE match_id = $m ORDER BY seq", ("$m", _matchId))
+            .Query("SELECT event_id, type, entries, recorded_at FROM ledger_events WHERE match_id = $m ORDER BY seq", ("$m", _matchId))
             .Select(r => new LedgerEvent((string)r[0]!, (string)r[1]!,
-                JsonSerializer.Deserialize<List<LedgerEntry>>((string)r[2]!)!))
+                JsonSerializer.Deserialize<List<LedgerEntry>>((string)r[2]!)!, (long)r[3]!))
             .ToList();
 
         public long Balance(string account) =>
@@ -73,7 +73,7 @@ namespace Divine.Persistence
         {
             long seq = Convert.ToInt64(_db.Scalar(
                 "SELECT COUNT(*) FROM ledger_events WHERE match_id = $m", ("$m", _matchId))) + 1;
-            _db.Execute("INSERT INTO ledger_events (match_id, event_id, seq, type, entries) VALUES ($m, $e, $s, $t, $j)",
+            _db.Execute("INSERT INTO ledger_events (match_id, event_id, seq, type, entries, recorded_at) VALUES ($m, $e, $s, $t, $j, unixepoch())",
                 ("$m", _matchId), ("$e", ledgerEvent.EventId), ("$s", seq), ("$t", ledgerEvent.Type),
                 ("$j", JsonSerializer.Serialize(ledgerEvent.Entries)));
             var proof=EventProof.From(ledgerEvent);

@@ -1,0 +1,2 @@
+dotnet test --no-restore
+Passed!  - Failed:     0, Passed:   235, Skipped:     0, Total:   235, Duration: 6 s - Divine.Tests.dll (net10.0)

@@ -110,6 +110,7 @@ namespace DivineEclipse.Experience
             Pair(column,"ending.prize",MoneyIf(r.breakdown,r.prize));
             Pair(column,"ending.gear",MoneyIf(r.breakdown,r.returned));
             Pair(column,"event.forfeitShare",MoneyIf(r.breakdown,r.share));
+            if(r.refund>0)Pair(column,"event.refund",Show(r.refund));
             if(r.forfeit>0)Pair(column,"event.forfeit",Delta(-r.forfeit),"warning small");
             Pair(column,r.OtherActivity<0?"ending.spent":"ending.other",MoneyIf(r.breakdown,r.OtherActivity));
             Box(column,"line");
@@ -126,7 +127,7 @@ namespace DivineEclipse.Experience
                 bool me=wallet==App.Account.wallet;
                 string hero=r.heroes?.ElementAtOrDefault(i);
                 var row=Box(p,"row place-row"+(me?" local-rank":""));
-                LabelAt(row,Rank(i+1),"small gold gap");
+                LabelAt(row,Rank(r.RankAt(i)),"small gold gap");
                 if(hero!=null)Picture(row,Art.Portrait(hero),"fit result-icon");
                 var who=Box(row,"half gap");
                 LabelAt(who,hero!=null?HeroName(hero):Ellipsis(wallet,5),"strong small");

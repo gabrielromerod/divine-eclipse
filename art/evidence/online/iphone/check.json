@@ -11,9 +11,9 @@
   "unrestrictedTransport": false,
   "binaryHashes": {
     "DivineEclipse": "4605c3c9077c35fb85155b38f817341e0e9c8431db92ac0782f57a3eaed4622d",
-    "UnityFramework": "07ba23811a71af428c987bf8cc5cbf5d9ec6d6f1f1b2cf3a27c293eb8b365ec1"
+    "UnityFramework": "8a0d249ec02b73454e126b9c5b0c007ee0ce29ecfbe1955329218bf32e09ce19"
   },
-  "unityWarnings": 45,
+  "unityWarnings": 8,
   "importOrCompilerErrors": 0,
   "codeSigningAllowed": false,
   "provisioned": false,

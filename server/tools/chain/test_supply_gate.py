@@ -15,7 +15,7 @@ class MaintenanceTests(TestCase):
             with sqlite3.connect(root/"room.db") as db:
                 self.assertFalse(allow(root,"A09"))
                 db.executescript("""
-                    CREATE TABLE schema_versions(version); INSERT INTO schema_versions VALUES(5);
+                    CREATE TABLE schema_versions(version); INSERT INTO schema_versions VALUES(6);
                     CREATE TABLE chain_rooms(id,mode,status); INSERT INTO chain_rooms VALUES(1,'solana','held');
                     CREATE TABLE room_snapshots(id,mode,state); INSERT INTO room_snapshots VALUES(1,'solana','Combat');
                     CREATE TABLE chain_transfers(match_id,status,signature);
@@ -33,6 +33,9 @@ class MaintenanceTests(TestCase):
                 db.execute("UPDATE chain_transfers SET status='paid',signature='test'")
                 db.commit()
                 self.assertTrue(allow(root,"A09"))
+                db.execute("UPDATE schema_versions SET version=5")
+                db.commit()
+                self.assertFalse(allow(root,"A09"))
 
     def test_cannot_switch_past_a_partial_operation(self):
         with TemporaryDirectory() as folder:

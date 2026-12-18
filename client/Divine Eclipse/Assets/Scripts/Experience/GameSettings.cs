@@ -27,7 +27,7 @@ namespace DivineEclipse.Experience
     [Serializable] public sealed class RuleSet
     {
         public string rulesVersion;
-        [NonSerialized] public bool devnetWallet,devnetAvailable,anchors;
+        [NonSerialized] public bool devnetWallet,devnetAvailable,serverOffersDevnet,anchors;
         [NonSerialized] public string difficulty="normal";
         [NonSerialized] public long[] armorTiers;
         public long ticket, maxEntryStake, maxArmor, faucet, drop, cache;

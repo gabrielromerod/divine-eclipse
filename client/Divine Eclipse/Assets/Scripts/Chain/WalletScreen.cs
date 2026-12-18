@@ -11,7 +11,7 @@ namespace DivineEclipse.Experience
             LabelAt(body,T("devnet.today"),"copy break");
             LabelAt(body,T("devnet.safe"),"small quiet copy break");
             if(!SolanaWallet.Available)
-                LabelAt(body,Describe("PHONE_REQUIRED"),"copy warning");
+                LabelAt(body,T(WalletHint(UnityEngine.Application.platform,App.Rules.serverOffersDevnet,false)),"copy warning");
             else
                 Btn(body,"devnet.connect",()=>_=App.SignIn(null),"primary").SetEnabled(!Flow.Busy);
         }
