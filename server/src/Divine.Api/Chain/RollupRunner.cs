@@ -41,6 +41,7 @@ namespace Divine.Api.Chain
             if(f.Funded && !f.Ended && f.Room.Paid.Length==0 && f.Job("open")==null && !funds.CanStart(f.Id))
                 throw new IOException("TREASURY_RESERVE");
             var net=await chain.Request(new("inspect",f.For("open")),stop);
+            f.VerifyRoom(net.Room);
             if(p.Room=="" && net.Table!=""){
                 proofs.Save(p with {Room=net.Table,Ledger=net.Ledger});
                 return;
@@ -55,7 +56,6 @@ namespace Divine.Api.Chain
                 if(pending!=null||f.Job("open")?.State=="complete")throw new IOException("ROOM_UNAVAILABLE");
                 await pump.Prepare(f,"open",f.For("open"),stop);return;
             }
-            if(!f.Funded && net.Room.Received.Any(x=>x!=0))throw new InvalidDataException("SIMULATED_DEPOSIT");
             if(pending!=null && net.Committed is not {Owned:true,Sealed:true})
                 throw new InvalidDataException("UNVERIFIED_RETURN");
             if(f.Funded&&p.CancelRequested&&!net.Room.Closed&&f.Room.State!=MatchState.Cancelled)

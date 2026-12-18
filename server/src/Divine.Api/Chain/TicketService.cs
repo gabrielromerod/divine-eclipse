@@ -47,8 +47,8 @@ namespace Divine.Api.Chain
                 signature=signed.Signature;
             }
             else if(job.State is "failed" or "expired")throw new InvalidOperationException("PAYMENT_EXPIRED");
-            else if(input.Signature?.Length>0&&input.Signature!=signature)
-                throw new InvalidOperationException("PAYMENT_MISMATCH");
+            else if(job.State=="planned")throw new InvalidOperationException("PAYMENT_NOT_FOUND");
+            else TicketWire.CheckRetry(wallet,signature,job.Wire,input.SignedTransaction,input.Signature);
             bool paid=e.Match.Paid.Contains(wallet);
             return Results.Json(new {payment=paid?"Collected":"Pending",state=e.Match.State.ToString(),signature},
                 statusCode:paid?200:202);
