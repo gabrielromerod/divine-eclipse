@@ -30,7 +30,8 @@ export class Player {
     const res=await fetch(this.base+path,{headers,method:method??(body?'POST':'GET'),redirect:'error',
       body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(23000)});
     const obj=await res.json();
-    if(!res.ok)throw Error(path+' '+res.status+' '+String(obj.code).slice(0,48));
+    if(!res.ok)throw Object.assign(Error(path+' '+res.status+' '+String(obj.code).slice(0,48)),
+      {status:res.status,code:obj.code});
     return obj;
   }
 
