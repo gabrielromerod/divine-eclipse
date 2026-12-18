@@ -38,7 +38,18 @@ namespace Divine.Core
 
         public void Join(string player, long stake, long[]? pieces = null) => _entry.Join(player, stake, pieces);
 
-        public void StartMatch() => _entry.StartMatch();
+        public void StartMatch(IReadOnlyList<string>? roster = null)
+        {
+            // Funding order varies with network latency. All remainder ties use seat order.
+            if (roster != null) _state.Players.Sort((a, b) => Index(roster, a).CompareTo(Index(roster, b)));
+            _entry.StartMatch();
+        }
+
+        private static int Index(IReadOnlyList<string> order, string wallet)
+        {
+            for (int i = 0; i < order.Count; i++) if (order[i] == wallet) return i;
+            throw new System.InvalidOperationException("NOT_IN_ROSTER");
+        }
 
         public void CreditEarning(string sourceId, string bucket, string player, long amount) =>
             _rewards.Credit(sourceId, bucket, player, amount);
@@ -60,7 +71,8 @@ namespace Divine.Core
 
         public void Forfeit(string player) => _forfeit.Forfeit(player);
 
-        public Settlement Settle(IReadOnlyList<string> placements) => _settlement.Settle(placements);
+        public Settlement Settle(IReadOnlyList<string> placements, System.Func<string, int>? place = null) =>
+            _settlement.Settle(placements, place);
 
         public Settlement Cancel() => _cancellation.Cancel();
 

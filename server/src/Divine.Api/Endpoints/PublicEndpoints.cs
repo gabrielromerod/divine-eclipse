@@ -5,21 +5,35 @@ namespace Divine.Api.Endpoints
     /// <summary>Rules and rankings anyone may read.</summary>
     public static class PublicEndpoints
     {
-        public const string RulesVersion = "2026-12-16";
+        public const string RulesVersion = "2026-12-17-online";
 
         public static void MapPublic(this IEndpointRouteBuilder app)
         {
-            app.MapGet("/config", (Divine.Api.Composition.ChainGate gate) => Results.Ok(new
+            app.MapGet("/config", (Divine.Api.Composition.ChainGate gate, IConfiguration config) => Results.Ok(new
             {
                 // "solana" means players sign in and pay with a real Devnet wallet; "simulated" is the test bank.
-                walletMode = gate.Chain == null ? "simulated" : "solana",
+                walletMode = "simulated",
+                modes = gate.Chain == null ? new[] { "simulated" } : new[] { "simulated", "solana" },
+                treasury = gate.Chain?.Treasury, mint = gate.Chain?.Mint,
                 cluster = gate.Chain?.Cluster,
+                ledger=config["Ledger"]=="magicblock"?"magicblock":"local",
+                program=gate.Receipts?Chain.DevnetBridge.ProgramId:"",
+                checkpointSeconds=CheckpointLog.EverySeconds,
                 rulesVersion = RulesVersion,
                 ticket = Usdc.Ticket,
+                altarSeconds = ContractRules.AltarSeconds,
+                altarTick = ContractRules.AltarTick,
+                tickCap = ContractRules.AltarMaxTicks,
+                negotiationSeconds = ContractRules.SplitSeconds,
+                reconnectSeconds = SeatConnections.Grace,
+                maxLagMs = Divine.Combat.AimHistory.LimitMs,
+                difficulties = new[] { "easy", "normal", "hard" },
+                armorTiers = ArmorTiers.Values,
                 maxEntryStake = Usdc.MaxEntryStake,
                 maxArmor = Usdc.MaxArmor,
                 curve = new { baseDurability = ArmorCurve.BaseDurability, maxGain = ArmorCurve.MaxGain, midpoint = ArmorCurve.Midpoint },
                 roomSize = MatchDirector.RoomSize,
+                botFillSeconds = config.GetValue<int>("BotFillSeconds"),
                 fundingSeconds = MatchTiming.FundingSeconds,
                 preparationSeconds = MatchTiming.PreparationSeconds,
                 combatEndSeconds = MatchTiming.CombatEndSeconds,

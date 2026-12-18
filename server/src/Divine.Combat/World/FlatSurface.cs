@@ -5,8 +5,8 @@ using DivineEclipse.Arena;
 namespace Divine.Combat
 {
     /// <summary>
-    /// The server's ground: an open square with no scenery. Walls and rocks the Unity scene adds are
-    /// visual only for now, so the server keeps every unit inside the arena edge.
+    /// Open ground for the offline replay and geometry-independent rule fixtures.
+    /// Network games pass ServerSurface from GameEngine.
     /// </summary>
     public sealed class FlatSurface : IArenaSurface
     {

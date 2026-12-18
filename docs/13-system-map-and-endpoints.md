@@ -80,9 +80,9 @@ The client calls these. The caller must hold a session token unless noted.
 | --- | --- | --- | --- | --- |
 | `POST /auth/challenge` | Start wallet login. No token needed. | Wallet address | One-time challenge text, expiry | `RATE_LIMITED` |
 | `POST /auth/verify` | Finish login. No token needed. | Challenge, wallet signature | Session token, expiry | `BAD_SIGNATURE`, `CHALLENGE_EXPIRED` |
-| `GET /me` | Profile | None | Wallet, pantheon score, open match | `UNAUTHORIZED` |
-| `GET /config` | Current rules | None | `rules_version`, curve constants, caps, timings | None |
-| `POST /queue` | Join matchmaking | Stake amount | Queue ticket | `ALREADY_IN_MATCH`, `STAKE_OUT_OF_RANGE` |
+| `GET /me` | Profile | None | Wallet, balance, wins, queue, `openMatchId`, `openMatchAbandoned` and match history | `UNAUTHORIZED` |
+| `GET /config` | Current rules | None | `rulesVersion`, `modes`, `ledger`, cluster, treasury, mint, program, caps and timings | None |
+| `POST /queue` | Join matchmaking | `mode`, `stake`, `pieces` in head, torso, legs order ([optional for legal equal splits](decisions/2026-12-17-online-queue-pricing.md)), `fillBots`, `difficulty` | `queued` or `matched` with `matchId` | `ALREADY_IN_MATCH`, `STAKE_OUT_OF_RANGE`, `BAD_LOADOUT` |
 | `DELETE /queue` | Leave matchmaking | None | Confirmation | `NOT_QUEUED` |
 | `GET /stake-quote` | Preview a stake | Stake amount | Durability, piece values, cap | `STAKE_OUT_OF_RANGE` |
 | `GET /matches/{id}` | Match status | None | State, roster, deadlines | `NOT_FOUND`, `FORBIDDEN` |
@@ -90,12 +90,14 @@ The client calls these. The caller must hold a session token unless noted.
 | `POST /matches/{id}/pick` | Lock a champion while the match is open or being paid | `champion` name | Same view as above | `CHAMPION_TAKEN`, `ALREADY_PICKED`, `CHAMPION_NOT_FOUND`, `WRONG_STATE` |
 | `GET /matches/{id}/shop` | What is for sale and whether you can buy now | None | `atShop`, `earnings`, `armor`, items with `canBuy` and `why`, and shop `locations` | `FORBIDDEN` |
 | `POST /matches/{id}/armor/buy` | Buy armor at a village or sanctuary | `purchaseId`, `amount` | New armor and earnings | `NOT_AT_SHOP`, `BALANCE_SHORT`, `CAP_REACHED` |
-| `POST /matches/{id}/payment-intent` | Get the transaction to sign | Stake amount | Unsigned transaction for ticket and stake, deadline | `WRONG_STATE`, `STAKE_OUT_OF_RANGE` |
-| `POST /matches/{id}/payment-confirm` | Report a signed payment | Transaction signature | Confirmed or pending | `PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH` |
-| `POST /matches/{id}/leave` | Leave | None | Refund before start, abandonment after | `WRONG_STATE` |
+| `POST /matches/{id}/payment-intent` | Lock the loadout and request a quote | Signed-in seat | Reference, deadline, amount and optional `chain` object with state and countersigned wire when offered | `WRONG_STATE`, `STAKE_OUT_OF_RANGE`, `TREASURY_RESERVE` |
+| `POST /matches/{id}/payment-confirm` | Report a signed payment | `signedTransaction` or player `signature`, [same proof on retry](decisions/2026-12-17-online-payment-retries.md) | 202 pending or 200 collected | `PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH` |
+| `POST /matches/{id}/leave-reviewed` | [Unity exit](15-api-guide-for-unity.md#reviewed-departure) | `kind` and, for abandonment, `loss`, `protectedArmor`, `ticket`, `pickups` | State after cancellation or abandonment | `EXIT_CHANGED` |
+| `POST /matches/{id}/leave` | Legacy exit without amount review | None | Refund before start, abandonment after | `WRONG_STATE` |
 | `GET /matches/{id}/ledger` | Audit view | After `seq` | Event records | `FORBIDDEN` |
 | `GET /matches/{id}/result` | Standings and payouts | None | Places, prizes, forfeits, armor returned | `NOT_ENDED` |
-| `GET /matches/{id}/settlement` | Payout proof | None | Settlement signature, per-wallet amounts | `NOT_SETTLED` |
+| `GET /matches/{id}/settlement` | Local allocation | None | Per-wallet amounts and reserve | `NOT_SETTLED` |
+| `GET /matches/{id}/proof` | Settlement progress | Session | Status, pending amount, reason, ticket, ER, settlement and wallet proof links | `FORBIDDEN` |
 | `GET /rankings/pantheons` | Global score | None | Wins by pantheon | None |
 
 The client reports a payment signature, but the server and program verify it on chain. A client claim never counts as payment.
@@ -117,7 +119,7 @@ One connection per player during a match. The server owns all outcomes.
 | `ContractAccept` | Take a public or personal contract | Eligibility, active limit |
 | `CoopPropose`, `CoopRespond` | Offer and answer a split in 10% steps | Sums to 100%, all parties agree |
 | `Ack` | Last `seq` processed | None |
-| `Leave` | Voluntary exit | Starts abandonment |
+| `Leave` | Legacy voluntary exit | Starts abandonment without an amount review |
 
 ### Server to client
 
@@ -220,11 +222,11 @@ The ports in [§12](12-interface-contracts.md) cover sections 4 to 6 above. The 
 
 ## 10. Implementation status
 
-The [.NET 10 server](../server/src/Divine.Api/Program.cs) uses simulated signatures, wallet custody and ledger balances. The [combat simulation](../server/src/Divine.Combat/Match/MatchCombat.cs) is authoritative. The [test project](../server/tests/Divine.Tests) covers API and game rules. Devnet acceptance, restart recovery and cross-computer validation remain open.
+The [.NET 10 server](../server/src/Divine.Api/Program.cs) uses simulated signatures, wallet custody and ledger balances. The [combat simulation](../server/src/Divine.Combat/Match/MatchCombat.cs) is authoritative. The [test project](../server/tests/Divine.Tests) covers API and game rules. Two local clients passed [restart recovery](22-diagnosis.md#recovery-checks). Devnet acceptance and cross-device validation remain open.
 
-**HTTP (section 4).** The [client guide](15-api-guide-for-unity.md) covers login, profile, queue, champion picks, payments, shop and results. Additional routes include `POST /matches/{id}/armor/buy`, `GET /matches/{id}/contracts`, `POST .../contracts/{cid}/accept`, `POST .../contracts/{cid}/coop/propose` and `/coop/respond`, `GET /matches/{id}/loot`, `/relic` and `/checkpoints`. `GET /me` includes the match history. Payment uses a reference from `payment-intent` that `payment-confirm` must sign (`PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH`). Login challenges are limited to 10 per wallet per minute (`RATE_LIMITED`) and expire (`CHALLENGE_EXPIRED`).
+**HTTP (section 4).** The [client guide](15-api-guide-for-unity.md) covers login, profile, queue, champion picks, payments, shop and results. Additional routes include `POST /matches/{id}/armor/buy`, `GET /matches/{id}/contracts`, `POST .../contracts/{cid}/accept`, `POST .../contracts/{cid}/coop/propose` and `/coop/respond`, `GET /matches/{id}/loot`, `/relic` and `/checkpoints`. `GET /me` includes match history with champion, pantheon, abandonment, mode and `endedAt`. History and result timestamps are Unix seconds. HTTP and WebSocket events expose the same `recordedAt` field, with zero for an unknown time. See the [history decision](decisions/2026-12-17-online-history.md). Simulated payments echo the intent reference with a `sim:` prefix. Devnet players sign the offered deposit and the server verifies the signature before broadcast (`PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH`). Login challenges are limited to 10 per wallet per minute (`RATE_LIMITED`) and expire (`CHALLENGE_EXPIRED`).
 
-**Ledger instructions (section 6).** All are built as idempotent core rules: `join_match`, `refund_before_start`, `start_match`, `reserve_contract`, `release_reserve`, `credit_altar_tick`, `credit_contract`, `lock_coop_split`, `secure_loot`, `drop_loot`, `fund_relic`, `credit_relic`, `buy_armor`, `break_armor`, `eliminate_player`, `forfeit`, `checkpoint`, `end_match`, `settle_match` and `cancel_match`. `lock_coop_split` and `drop_loot` change state only, because they move no money. The checkpoint stores a snapshot. The MagicBlock adapter will commit it to Solana.
+**Ledger instructions (section 6).** All are built as idempotent core rules: `join_match`, `refund_before_start`, `start_match`, `reserve_contract`, `release_reserve`, `credit_altar_tick`, `credit_contract`, `lock_coop_split`, `secure_loot`, `drop_loot`, `fund_relic`, `credit_relic`, `buy_armor`, `break_armor`, `eliminate_player`, `forfeit`, `checkpoint`, `end_match`, `settle_match` and `cancel_match`. `lock_coop_split` and `drop_loot` change state only, because they move no money. The server snapshots the ledger every 30 seconds. The [Anchor instructions](../programs/README.md) are `open_room`, `deposit`, `delegate_room`, `write_events`, `checkpoint`, `settle` and `attest_simulation`. The [worker](../server/src/Divine.Api/Chain/RollupRunner.cs) drives the journal and settlement. Live evidence remains [pending](22-diagnosis.md#verified-worker).
 
 **Objectives.** [World rules](../server/src/Divine.Combat/World/WorldRules.cs) check positions once per second for caches, loot, sanctuaries, altars and relics. Operator routes can also drive test scenarios. The [Unity HUD](17-client-states-and-screens.md#screen-to-backend-map) accepts contracts and negotiates Divine Alliance splits. Finishing the Alliance still requires an operator on this server.
 

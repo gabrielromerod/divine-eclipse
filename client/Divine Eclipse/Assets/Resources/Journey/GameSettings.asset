@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: GameSettings
   m_EditorClassIdentifier: DivineEclipse.Experience::DivineEclipse.Experience.GameSettings
   backend: 0
-  address: http://localhost:5199
+  address: http://127.0.0.1:5199
   delayMilliseconds: 325

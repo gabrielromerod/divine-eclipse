@@ -3,7 +3,7 @@ subtitle	WAR OF THE PANTHEONS
 game.brand	DIVINE   /   ECLIPSE
 world	THE ECLIPSE SANCTUARY
 mode.mock	LOCAL SIMULATION
-mode.live	DEV SERVER
+mode.live	ONLINE   ·   SIMULATED
 mode.demo	GUIDED DEMO
 money.note	Devnet test USDC  ·  No real value
 money.amount	{0} test USDC
@@ -103,6 +103,7 @@ error.STAKE_OUT_OF_RANGE	Enter an amount within the displayed stake range.
 error.RATE_LIMITED	Too many attempts. Please wait a minute.
 error.CHAMPION_TAKEN	A rival locked that champion first. Pick another.
 error.ALREADY_PICKED	Your champion is already locked.
+error.EXIT_CHANGED	The match changed. Review your current status before leaving.
 error.WRONG_STATE	The match has moved on. Refresh your status to continue.
 error.PAYMENT_REJECTED	Your signature was declined. You have not been charged.
 error.PAYMENT_EXPIRED	The funding deadline passed. Check the refund below.
@@ -129,7 +130,7 @@ error.CAP_REACHED	The purchase would exceed the armor cap.
 error.NOT_AT_SHOP	Stand near a village or regional sanctuary to buy armor.
 error.NOT_ENDED	The result is still pending.
 error.NOT_FOUND	This match is no longer available.
-error.BAD_ADDRESS	Enter a valid HTTP or HTTPS game server address.
+error.BAD_ADDRESS	Enter an HTTPS server address or use HTTP on localhost.
 error.UNSUPPORTED	This feature is unavailable on this server.
 error.HTTP_ERROR	The server could not finish the request.
 error.BAD_RESPONSE	The server sent an unreadable response. Reconnect to refresh the match.
@@ -141,18 +142,19 @@ error.FORBIDDEN	This account cannot join the selected match.
 error.CODE	{0}  ·  {1}
 notice.kicker	TEST FUNDS ONLY
 notice.lead	Play with simulated funds. Nothing here can be cashed out.
-notice.today	All balances in this build use simulated Devnet test USDC with no real value. This mode never connects to a wallet app.
-notice.future	FUTURE WALLET DESIGN
-notice.risk	A future version would draw the ticket and armor stake from your own wallet. Rewards would be paid once after settlement. You could gain money or lose your entire entry.
+notice.today	In this queue, the server tracks test USDC in a simulated wallet. Nothing has real value and no tokens move between wallets.
+notice.future	ENTRY AND RISK
+notice.risk	Your ticket funds the pot. Broken armor is at risk. Leaving forfeits earnings. In a future real-money version, you could lose your entire entry.
 notice.action	I understand
 signin.kicker	DEVELOPMENT WALLET
 signin.wallet	Wallet name
 signin.hint	Choose a name to create or resume a test wallet on this device.
 signin.server	Sign in to the development server with a test identity.
+devnet.safe	Check that Phantom shows Solana Devnet. Never enter a private key or recovery phrase here.
 signin.safe	Use a nickname. Never enter a private key or recovery phrase.
 signin.go	Sign in
 signin.sdk	Connect wallet
-signin.future	This mode uses development identities. Connecting a wallet requires a Devnet server and a phone with a wallet app.
+signin.future	Choose Play online to find a Devnet server. Phantom needs a supported mobile device or browser.
 signin.prompt	3–64 characters
 setup.name	Nickname
 setup.country	Country
@@ -164,6 +166,7 @@ setup.kicker	YOUR CHAMPION
 home.wins	{0} wins
 home.welcome	Welcome, {0}
 home.active	Match {0} is open
+home.left	You left match {0}. Settlement is pending.
 home.result	Match {0} has ended
 home.queue	Searching for opponents
 home.view	View results
@@ -306,7 +309,7 @@ step.welcome	Enter the training grounds
 voice.training.welcome	The eclipse is gathering over four realms. Here, you command Zeus. You can train at no cost, while we follow a reward from your first objective to your wallet.
 do.welcome	Begin
 step.funds	Which funds can you use today?
-voice.training.funds	This build uses simulated Devnet test USDC. It has no real value. You cannot deposit, withdraw, or earn real money here. Choose the test wallet to continue.
+voice.training.funds	In training, the wallet is simulated. Online, you can choose simulation or sign with Phantom on Solana Devnet. All test funds have no real value. Choose the training wallet to continue.
 do.funds	Devnet test USDC
 wrong.funds	Real funds
 step.future	What could you lose in a future match?
@@ -320,14 +323,14 @@ wrong.pot	Creature kills
 step.stake	Preview a training stake
 voice.training.stake	A stake buys protection. Three pieces absorb damage, with diminishing returns as you spend more. Intact value can come back at settlement. Preview the stake shown here.
 do.stake	Equip training armor
-step.map	Open the field map
+step.map	Read the field map
 voice.training.map	Read the arena before you move. Select the map to see the four regions around the Eclipse Sanctuary. Your starting point is just north of the center.
-do.map	Open map
+do.map	Explore the map
 step.olympus	Select the northern realm
 voice.training.olympus	Olympus rises in the north. Marked storm clouds can strike you off the trail. Watch the lightning warning and take the road. Find Olympus on the map.
 do.olympus	Olympus
 wrong.olympus	Egypt
-step.desert	Find the western river
+step.desert	Which realm has the western river?
 voice.training.desert	The river cuts through the Egyptian desert to the west. Sand slows you away from roads. Reeds can hide a champion from enemy targeting. Find the desert.
 do.desert	Egypt
 wrong.desert	Japan
@@ -372,7 +375,7 @@ step.accept	Accept Altar of Faith
 voice.training.accept	Open contracts have a shared budget and an expiry time. Accept Altar of Faith. Follow the purple ring to earn a series of small credits.
 do.accept	Accept contract
 step.altar	Hold the purple ring for two credits
-voice.training.altar	Stand inside the purple circle. Watch your provisional earnings change. The first credit arrives on contact. Hold for another tick. If you step away, paid ticks stay credited.
+voice.training.altar	Stand inside the purple circle. Every fifteen seconds of control earns five cents in test USDC. Hold for two credits. Stepping away pauses the timer. Your paid ticks stay credited.
 do.altar	Hold altar
 step.ledger	Inspect your provisional credits
 voice.training.ledger	Open the activity log. Each altar credit has a unique event identifier. Repeating a message cannot pay it twice. These funds are still inside the match.
@@ -384,11 +387,11 @@ step.secure	Reach the green sanctuary
 voice.training.secure	Deliver the bounty to the green sanctuary to secure it. If you fall or leave before delivery, the bounty drops and someone else can pick it up.
 do.secure	Secure loot
 step.lost	Select the Lost Relic objective
-voice.training.lost	The orange marker is the Lost Relic. In the current prototype, reaching it completes the contract. The center relic is different. Select the orange objective.
+voice.training.lost	The orange marker is the Lost Relic. Carry it to a sanctuary to complete the contract. The center relic is different. Select the orange objective.
 do.lost	Lost Relic
 wrong.lost	Center relic
 step.alliance	Choose a cooperative split
-voice.training.alliance	An alliance can divide a contract. Players propose shares in ten percent steps and must agree before the offer expires. Completion currently needs an operator. Pick a valid split.
+voice.training.alliance	An alliance can divide a contract. Players propose shares in ten percent steps and must agree before the offer expires. Stand together at the same altar to finish. Pick a valid split.
 do.alliance	60 / 40
 wrong.alliance	65 / 35
 step.trade	Select an armor purchase
@@ -418,7 +421,7 @@ voice.training.leave	Combat elimination preserves your earnings. Abandoning forf
 do.leave	Combat elimination
 wrong.leave	Abandoning
 step.disconnect	Choose a safe response to a lost connection
-voice.training.disconnect	If the connection drops, try to resume. A lost connection alone does not count as leaving this prototype. A verified match cancellation refunds the ticket and armor stake.
+voice.training.disconnect	If your connection drops, return within sixty seconds. Missing the deadline counts as leaving. Server downtime pauses that clock. A verified cancellation before settlement refunds your ticket and armor stake.
 do.disconnect	Reconnect
 wrong.disconnect	Leave permanently
 step.settle	Compare your net wallet change
@@ -498,7 +501,7 @@ wallet.sol	Preview only. A connected wallet would need test SOL for network fees
 wallet.received	Added {0} to your test wallet.
 wallet.limit	The faucet becomes available below {0}.
 wallet.grant	Get {0}
-wallet.risk	This build uses simulated funds. In a future mainnet match, entry and armor would come from your own wallet. A loss could cost both.
+wallet.risk	Simulated funds stay in this queue. In a future mainnet match, a loss could cost both your ticket and your armor stake.
 wallet.recent	Recent activity
 wallet.none	No entries yet. Request test funds to add your first transaction.
 wallet.begin	Choose an armor stake
@@ -533,6 +536,9 @@ event.forfeitShare	Forfeit share
 event.prize	Final prize
 event.refund	Refund
 event.settlement	Settlement
+event.voided	Voided credit
+event.provisional	Provisional payout
+event.pendingRefund	Pending refund
 event.faucet	Test faucet
 event.cache	Cache armor
 event.relic	Final relic
@@ -581,7 +587,7 @@ load.waiting	Arena ready   ·   Waiting for match
 load.ready	Arena ready   ·   Match ready
 load.percent	Arena assets   ·   {0}%
 tip.0	Carry each {0} bounty to a green sanctuary. Falling or abandoning first drops it.
-tip.1	An active purple altar pays {0} on contact, then every {1} seconds while held.
+tip.1	An active purple altar pays {0} every {1} seconds of control.
 tip.2	Preparation lasts {0}. While its health floor holds, no champion can fall below 1 HP.
 tip.3	Camps and bosses grant XP or temporary powers. They never pay test USDC.
 tip.4	Losing a fight preserves secured earnings. Leaving while alive forfeits them, with no ticket refund.
@@ -612,7 +618,9 @@ hud.unpaused	The match keeps running while this panel is open.
 hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Aim with Q, E and R or drag a skill. On a controller use the left stick, X, the bumpers and Y.
 hud.abandon	Abandon match
 hud.abandonQuestion	Leave your champion behind?
-hud.risk	Eligible players share {0} in earnings and excess armor. You drop {3} carried pickups. Up to {1} of intact armor can return. Your {2} ticket stays spent.
+hud.risk	The match continues. Other players split your {0} in earnings and excess armor. You get back up to {1} in intact armor at settlement. Your {2} ticket is nonrefundable.{3}
+hud.riskOne	You drop one pickup.
+hud.riskMany	You drop {0} pickups.
 hud.purse	Match ledger
 hud.unsettled	Provisional earnings
 hud.gear	Current armor value
@@ -635,9 +643,9 @@ name.DivineAlliance	Divine Alliance
 name.Explorer	Explorer
 name.Guardian	Guardian
 name.ChampionHunt	Champion Hunt
-goal.AltarOfFaith	Stand on purple for {0} on arrival and every {1} s. Up to {2} payments across this contract.
-goal.LostRelic	Reach the orange marker to recover the Lost Relic.
-goal.DivineAlliance	Agree on a split before completing a cooperative objective.
+goal.AltarOfFaith	Earn {0} per {1} s on purple. Leaving pauses the clock. Up to {2} payments per contract.
+goal.LostRelic	Carry the orange Lost Relic to a sanctuary.
+goal.DivineAlliance	Agree on a split and stand together at one altar.
 goal.Explorer	Discover the assigned locations.
 goal.Guardian	Protect the marked objective.
 goal.ChampionHunt	Eliminate the assigned rival in combat.
@@ -649,7 +657,7 @@ book.accept	Accept
 book.joined	Accepted
 book.done	Completed
 book.expired	Expired
-book.ticks	{0}   ·   {1}/{2} ticks   ·   {3} paid
+book.ticks	{0}   ·   {1}/{2} ticks   ·   {3} across all players
 book.count	{0}   ·   {1} accepted
 book.none	No active contracts. Watch for the next offer.
 book.noPrivate	No personal offers. The prototype issues public contracts automatically.
@@ -669,7 +677,7 @@ split.part	{0}%   ·   {1}
 split.less	−10%
 split.more	+10%
 split.send	Propose split
-split.finish	Everyone in the split must agree. The current prototype requires an operator to complete the objective.
+split.finish	Everyone in the split must agree. Then meet at the same altar.
 error.SPLIT_INVALID	Include yourself and a partner. Use positive shares in steps of 10% that add up to 100%.
 error.NOT_ACCEPTED	A partner must accept the contract first.
 forge.shop	Forge
@@ -684,6 +692,7 @@ forge.cap	{0}  /  {1}
 forge.ready	You’re in reach of a forge.
 forge.full	Armor cap
 forge.short	Need earnings
+forge.earn	Earn more in this match. The Forge only spends provisional earnings.
 forge.empty	No plates available.
 forge.buy	Buy   ·   {0}
 plate.plate-s	Light plate
@@ -698,7 +707,8 @@ hud.dropped	Carried loot dropped on the map.
 hud.posted	{0}   ·   {1}
 hud.rivalRelic	A rival captured the center relic.
 hud.unlock	Lv {0}
-hud.restored	Reconnected. The match continued while you were away.
+hud.reviewAgain	Review updated totals
+hud.restored	Reconnected. Your match is up to date.
 rejoin.kicker	CONNECTION INTERRUPTED
 rejoin.try	Reconnect now
 rejoin.home	Check from Home
@@ -713,7 +723,8 @@ fallen.safe	You keep your {0} in provisional earnings. Final prizes and armor ar
 fallen.spectate	Watch the survivors or leave spectator view. Either choice preserves your earnings.
 fallen.exit	Leave spectator view
 abandon.kicker	FORFEITURE
-abandon.timeout	The guided reconnect window expired.
+abandon.timeout	The reconnect window expired.
+abandon.protected	Armor protected for settlement
 abandon.exit	Your champion left the match.
 abandon.rules	Eligible players share your earnings and any armor above your original stake. You lose the ticket. Intact armor can return up to your stake.
 abandon.wait	The return is part of one final settlement. Check Home or match history after the battle.
@@ -738,11 +749,12 @@ ending.spent	Other spending
 ending.credit	Payout
 ending.debit	Ticket and stake
 ending.net	Wallet change
+ending.expected	Expected change
 ending.none	Standings are unavailable for this match.
 ending.settle	Check settlement
 cancel.kicker	ENTRY REVERSED
 cancel.wait	We’re waiting for a cancellation receipt.
-cancel.failure	The simulated server reported a verified failure. Cancellation rules apply. There is no abandonment penalty.
+cancel.failure	The server reported a verified failure. Cancellation rules apply. There is no abandonment penalty.
 cancel.expired	Funding expired before all entries were confirmed.
 cancel.early	The entry was cancelled before payment.
 cancel.host	The host cancelled this match. Only confirmed refund entries appear below.
@@ -755,7 +767,7 @@ settle.failed	Couldn’t verify the receipt
 settle.retry	Check again without paying again. Your result stays in history.
 settle.complete	Settlement confirmed
 settle.amount	{0} returned to your test balance.
-settle.bank	This build records a simulated wallet transfer. No real funds moved. An explorer link will be available when a chain receipt exists.
+settle.bank	The server credited your simulated balance. You can review the entries in Transactions.
 settle.link	Transaction link unavailable
 settle.empty	No settlement receipt is available yet.
 log.all	ALL ACTIVITY
@@ -787,6 +799,7 @@ profile.wins	Wins
 profile.favorite	Favorite champion
 profile.faith	Favorite pantheon
 profile.earned	Earnings after purchases
+profile.unconfirmed	Unconfirmed matches are excluded from your totals. Check their status in History.
 profile.placements	Placements   ·   finishes at each rank
 ranking.global	GLOBAL PANTHEON SCORE
 ranking.guide	GUIDED SCOREBOARD
@@ -807,7 +820,7 @@ bookpage.5	Camps and bosses
 bookpage.6	Armor
 bookpage.7	Leaving a match
 topic.wallet	What a ticket buys
-codex.wallet	Each of {1} players pays {0} to enter. Together those tickets fund a {2} pot. Your armor stake stays separate. This build simulates the wallet with Devnet test USDC. You cannot withdraw it.
+codex.wallet	Each of {1} players pays {0} to enter, funding a {2} pot. Armor stakes are separate. Simulated play uses a test balance. Phantom matches use test USDC on Solana Devnet. Neither has real value.
 topic.pot	Follow the pot
 codex.pot	Tickets set aside {0} for contracts, {1} for loot, {2} for final prizes and {3} for the platform reserve. Players share a limited pool. One credit cannot be paid twice.
 topic.credits	Where earnings come from
@@ -823,7 +836,7 @@ codex.ticks	Moving away stops new payments. You keep earlier credits unless you 
 codex.orange	This is separate from the Final Eclipse relic.
 codex.futurecontract	This objective is part of the design and can be previewed in the guide.
 topic.contractDesign	Planned contract changes
-codex.contractDesign	The design calls for altar payments at {0} s intervals and carrying the Lost Relic to a sanctuary. The guide also demonstrates a {1} s deadline for accepting a proposed split. These differ from ordinary prototype matches.
+codex.contractDesign	Altar control pays every {0} s. Carry the Lost Relic to a sanctuary. All partners have {1} s to agree to an alliance split. Meet at the same altar.
 topic.altars	Read the purple rings
 codex.altars	Each realm has a regional altar. Check the contract board before crossing the ring. While the contract is active, stand inside to collect its remaining ticks.
 topic.loot	Bounty waves
@@ -841,7 +854,7 @@ codex.combat	Eliminations and armor damage are now possible. Watch regional warn
 topic.final	Closing ground
 codex.final	At {0}, the central objective becomes the focus. The ring eventually shrinks to {1} m. Damage outside it increases. Stay mobile and time your return.
 topic.sudden	Sudden death
-codex.sudden	Survivors have up to {0} more seconds. {1} The offline simulation completes the result automatically. A live room may wait for an operator.
+codex.sudden	Survivors have up to {0} more seconds. {1} Exact ties share places and split the prizes.
 topic.north	North   /   Olympus
 codex.north	Stick to the paths near storm clouds. A charged patch off the trail costs {0:0%} of maximum health each second. A lightning strike during a regional event costs {1:0%}. Watch the warning.
 topic.east	East   /   Japanese shrines
@@ -984,7 +997,7 @@ bridge.done	{0}\nPayout   {1}
 bridge.center	Hold the center alone. Capture progress   {0} s
 bridge.cache	Reach a square gold cache first for armor.
 bridge.altar	Stand on an active purple altar to earn test USDC.
-bridge.find	Reach the Lost Relic at the orange marker.
+bridge.find	Collect the orange relic and carry it to a sanctuary.
 bridge.goal	Bring gold pickups to a green sanctuary. Buy armor at pink villages.
 bridge.captured	The center relic has been claimed.
 trial.tag	WAR OF THE PANTHEONS
@@ -1244,8 +1257,9 @@ status.Abandoned	FORFEIT SUMMARY
 status.Cancelled	REFUND STATUS
 hud.operator	Awaiting the host’s final result
 hud.waitResult	The battle has ended. You can wait here or check your match from Home. Returning Home after battle doesn’t forfeit your earnings.
+error.TREASURY_RESERVE	New Devnet entries are paused while the server checks its test funds. No ticket has been charged.
 error.TREASURY_NOT_SET	The server has no Devnet treasury address. Contact the operator.
-error.PHONE_REQUIRED	Connecting Phantom requires the Android or iOS build. On desktop, use a simulated server or the offline mode.
+error.PHONE_REQUIRED	Use Phantom on Android, iPhone or in a supported browser. The desktop app uses simulated play.
 error.WALLET_CONNECT	Open your wallet, select Solana Devnet and approve the connection.
 error.WALLET_TIMEOUT	Your wallet did not respond. Open it on Devnet and try again.
 error.USE_DEVNET_FAUCET	Request test USDC from the Circle faucet on Solana Devnet.
@@ -1253,13 +1267,13 @@ error.BAD_LOADOUT	Choose one available tier for each armor slot.
 devnet.lead	Solana Devnet wallet
 devnet.today	Use test USDC only. Switch your wallet to Solana Devnet. Your keys stay in the wallet app, where you approve sign-in and payment. These test tokens have no real value.
 devnet.connect	Connect with Phantom
-devnet.balance	{0:0.####} test SOL available for fees
+devnet.balance	{0:0.#########} test SOL available for fees
 devnet.faucet	The faucet buttons copy your public address. Paste it into the site and select Solana Devnet. You need test SOL and test USDC.
 devnet.sol	Get test SOL
 devnet.copy	Copy wallet address
 devnet.usdc	Get test USDC
 devnet.refresh	Refresh balances
-devnet.settlement	This is the server result. Check your Devnet wallet separately for a confirmed transfer of test USDC.
+devnet.settlement	Review the confirmed transaction in the Solana Devnet explorer. This build uses test USDC only.
 draft.assigned	Keep assignment
 draft.heading	DIVINE ECLIPSE    /    MATCH
 draft.pantheons	One champion per pantheon. Choosing another pantheon swaps assignments until a rival locks it.
@@ -1324,3 +1338,66 @@ plate.inca-plate-l	Golden Breastplate of Cusco
 plate.inca-plate-xl	Aegis of Inti
 gear.none	No damage absorption
 draft.inspect	Compare abilities
+atlas.altar	Altar
+atlas.shrine	Sanctuary
+atlas.road	Trail
+eclipse.connecting	Connecting to Phantom
+eclipse.signing	Waiting for your signature
+eclipse.confirming	Confirming on Solana Devnet
+eclipse.signIn	Signing in
+eclipse.review	Review the request in your wallet before you approve it.
+eclipse.wait	Keep this screen open while we check your wallet.
+online.heading	Online play
+online.join	Play online
+online.play	Play on this server
+online.address	Game server
+online.connectInfo	Join the same server as your friends. You can play with a simulated balance or use Phantom on supported devices.
+online.secure	Use an HTTPS address. A local server can use HTTP on localhost or 127.0.0.1.
+online.connect	Connect to server
+online.offline	Switch to local practice
+online.mode	CHOOSE A QUEUE
+online.simulated	Simulated
+online.solana	Phantom · Devnet
+online.disabled	This server offers simulated play only. No wallet is required.
+online.browser	Open the Phantom extension in this browser, select Solana Devnet in Testnet Mode and reconnect.
+online.unverified	The wallet or Devnet configuration could not be verified. Reconnect or choose simulated play.
+online.desktop	The desktop app uses the simulated queue. Phantom is available in supported browsers and mobile builds.
+online.loadout	ARMOR   /   CHOOSE A PRICE PER PIECE
+online.armorInfo	Prices are in test USDC. Keep any piece at zero to enter without it. You can still change your gear before requesting payment.
+online.bots	BOT DIFFICULTY
+online.botRule	The first player in the queue sets bot difficulty. A full human room needs no bots.
+online.easy	Easy
+online.normal	Normal
+online.hard	Hard
+online.authorize	Sign for {0} in Phantom
+online.rejoin	Reconnect before time runs out to keep your earnings. The server pauses this clock during an outage.
+online.rejoinWait	Checking your place with the server. A server outage never counts as abandonment.
+proof.ticket	Ticket   ·   {0}   ↗
+proof.payout	Payout   ·   {0}   ↗
+proof.settlement	Settlement   ·   {0}   ↗
+proof.rollup	MagicBlock ledger   ·   {0}   ↗
+proof.copy	Copy
+proof.copied	Public signature copied.
+proof.simulated	Simulated match. No test USDC moved between wallets.
+proof.local	NOT ANCHORED
+proof.checking	Checking the MagicBlock record…
+proof.pending	Settlement delayed   ·   {0} pending
+proof.wait	Waiting for the match ledger and the Devnet transaction to be verified.
+proof.held	An operator is reviewing the ledger. Your payout is on hold until the records agree.
+proof.delayed	Verification is taking longer than expected. The server will check again automatically.
+proof.reason	Verification status   /   {0}
+proof.atomic	One transaction paid the whole room. The payout and settlement links share its signature.
+eclipse.preparing	Checking your Devnet ticket
+eclipse.verifying	Verifying the signed challenge
+error.QUOTE_LOCKED	The requested payment already includes your armor. Your loadout is locked.
+error.SOL_NEEDED	You need test SOL for the transaction fee. Open Wallet to get test SOL.
+error.DEVNET_UNAVAILABLE	Could not verify your balance on Solana Devnet. Reconnect and try again.
+error.WALLET_BUSY	Complete the open request in Phantom before starting another.
+error.BOTS_UNAVAILABLE	No funded test bots are available. Wait for other players or choose the simulated queue.
+error.MODE_MISMATCH	The account and the room use different queues. Sign out and select the correct queue.
+error.MODE_UNAVAILABLE	That queue is unavailable on this server.
+error.WALLET_MODE	Use a nickname in the simulated queue. Connect through Phantom for Devnet.
+error.PAYMENT_PENDING	We are still checking your payment. Retry to check the same signature.
+error.SESSION_REPLACED	This account opened the match on another device.
+online.risk	Approve only the listed amount in Phantom on Solana Devnet. The first request locks your armor selection. Leaving after play begins forfeits match earnings.
+error.BAD_WALLET	Use a valid nickname in the simulated queue or connect Phantom for Devnet.

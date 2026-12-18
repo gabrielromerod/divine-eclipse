@@ -1,0 +1,16 @@
+Release server checks on macOS, 2026-12-17. Test host uses isolated databases and no external token transfers.
+Passed!  - Failed:     0, Passed:   206, Skipped:     0, Total:   206, Duration: 6 s - Divine.Tests.dll (net10.0)
+C# and JavaScript expected roots match the SBF vectors in ledger-program.txt.
+open bytes 471
+deposit bytes 457
+delegate bytes 467
+write bytes 973
+checkpoint bytes 351
+return bytes 351
+settle bytes 592
+Wrong mode, repeated event, wrong signature and ordering guards passed.
+Refusal before any transaction: PROGRAM_UNAVAILABLE
+{"status":"completed","id":"012010fbec414b0486222e39ca2e17f0","failed":false,"errors":[],"compilationFailed":false,"generation":6,"updatedUtc":"2026-12-17T21:39:49.7681320Z"}
+
+{'rulesVersion': '2026-12-17-online', 'walletMode': 'simulated', 'modes': ['simulated'], 'cluster': None, 'ticket': 2000000, 'roomSize': 4, 'preparationSeconds': 120, 'altarSeconds': 15}
+schema 5 integrity ok

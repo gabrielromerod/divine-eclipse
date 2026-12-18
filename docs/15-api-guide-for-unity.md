@@ -7,13 +7,21 @@ Use this guide for the current prototype. The [Live adapter](17-client-states-an
 1. Install the .NET 10 SDK.
 2. If `server/.env` does not exist, copy [the example](../server/.env.example) there. For same-machine tests set `DIVINE_HOST=127.0.0.1`. It sets `DIVINE_HOST`, `DIVINE_PORT` (5199), `OperatorKey` and `BotFillSeconds`.
 3. From `server/` run `dotnet run --project src/Divine.Api --no-launch-profile`.
-4. For a same-machine test use `http://localhost:5199`. For a trusted LAN, bind to the server’s LAN address and enter `http://<server IP>:5199` on the other computer. Cross-computer play still needs verification.
+4. Use `http://127.0.0.1:5199` on the same computer or through Android USB port reversal. Use HTTPS and WSS on other machines. Keep operator endpoints private.
 
-Open [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) and press **Play**. At the title screen press F8 or tap **LOCAL SIMULATION** five times. Enter the server address in Developer tools, select **Live adapter**, then sign in. On first use set a nickname, country and portrait and complete training. In Wallet select **Get 20.00 test USDC**, choose a stake, then **Play now with bots** for a bot match. The default server uses development signatures and a SQLite bank.
+Open [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) and press **Play**. Choose **Play online**, check the address, connect and choose **Simulated** for a local server. On first use set a nickname, country and portrait and complete training. In Wallet select **Get 20.00 test USDC**, choose a stake, then **Play now with bots** for a bot match. The default server uses development signatures and a SQLite bank.
+
+### Remote player gateway
+
+Keep the API bound to `127.0.0.1`. From the repository root with Node 24, run `node server/tools/online/gateway.mjs "client/Divine Eclipse/Build/JourneyWeb"` to serve the compiled player, HTTP and WebSocket together at `http://127.0.0.1:8174`. Omit the build path for API access alone. The API port defaults to 5199. Override it with `DE_API_PORT`.
+
+To open a temporary public test URL, run `node server/tools/online/tunnel.mjs "client/Divine Eclipse/Build/JourneyWeb"` with [cloudflared installed](references/sdk-versions.md). This starts its own gateway on an ephemeral port. Share the printed HTTPS URL with testers. Web uses that origin. Native players enter the same URL. Ctrl+C ends the tunnel. Use a fresh address after a restart.
+
+The [gateway](../server/tools/online/gateway.mjs) checks the assigned host and browser origin, limits bodies to 16 KiB and [lists the permitted player routes](../server/tools/online/routes.mjs). Never expose port 5199, the operator API, the test host or signing tools. A [Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) is temporary and has no uptime guarantee. Use a disposable database and development identities for public simulated tests.
 
 ## 2. Sign in
 
-Every call after sign-in sends `Authorization: Bearer <token>`. Wallet names are lower-case, 3 letters or more.
+Every call after sign-in sends `Authorization: Bearer <token>`. Send `mode` on challenge, verification and queue requests. `/config.modes` lists the choices. A session cannot switch modes. Simulated aliases use letters, digits, periods, underscores or hyphens and cannot be a Solana address or start with `bot-`.
 
 ```text
 POST /auth/challenge   {"wallet":"renzo"}                       -> {"challenge":"..."}
@@ -25,22 +33,22 @@ The `dev:` signature is the stand-in for a real wallet signature. For a server i
 
 ### Signing in with a real Solana wallet
 
-Start the server with the setting `Wallet=solana` (in `server/.env` or as an environment variable). The server then refuses the `dev:` signature and checks real ones:
+Start the server with the setting `Wallet=solana` and `Ledger=magicblock` after the [Devnet setup](../programs/README.md). This adds a second queue to the same endpoint. For `mode: "solana"` the server accepts only signed Devnet challenges.
 
 - `wallet` is the wallet's public key in base58 (32 bytes, 43 or 44 characters).
 - `challenge` is the exact text the server returned. Sign its UTF-8 bytes with the wallet's message signing (`signMessage` in the Solana Unity SDK), with no prefix and no added characters.
 - `signature` is the 64-byte ed25519 result in base58.
 
-When `Wallet=solana` the payment intent also returns `chain` with the treasury, the mint and the cluster. Send a USDC transfer of `amount` from the player's wallet to that treasury, wait for Devnet to confirm it, then call `payment-confirm` with the transaction signature (base58) instead of `sim:...`. The server answers `PAYMENT_NOT_FOUND` (404) while the node does not show it yet, so retry after a couple of seconds, and `PAYMENT_MISMATCH` (409) when the amount, payer or signature is wrong or already used. `/me` then shows the wallet's on-chain USDC balance and `/me/faucet` answers `USE_DEVNET_FAUCET`.
+In a Solana room check the `chain` fields against `GET /config`. Wait for an `offered` intent. [Validate](../client/Divine%20Eclipse/Assets/Scripts/Chain/TicketPayment.cs) the payer, treasury, mint, program, seat, token accounts, amount, expiry, match and server signature before asking Phantom to sign that deposit. Submit the base58 player signature to `payment-confirm`. The server reconstructs and broadcasts the transaction. Do not send a second transfer. Repeat confirmation with the same signature after a 202 `Pending` response. Only 200 `Collected` counts. A stale offer can return `PAYMENT_EXPIRED`. [Confirmation retries](decisions/2026-12-17-online-payment-retries.md) must use the original signature or the same signed transaction. Sending both requires agreement. Missing or changed proof returns `PAYMENT_MISMATCH`, including after collection. Use the [official Devnet faucets](17-wallet-and-solana-sdk.md#the-flow) for test funds.
 
-The challenge lasts 5 minutes, works once and is tied to that wallet. Wrong keys, changed text and malformed values all return `401`. The simulated wallet names such as `renzo` only work while `Wallet` is not `solana`.
+The challenge lasts 5 minutes, works once and is tied to that wallet. Wrong keys, changed text and malformed values all return `401`. A simulated name such as `renzo` stays in the simulated economy even when Devnet is available.
 
 ## 3. Player and menu calls
 
 | Call | Use |
 | --- | --- |
 | `GET /config` | Rules version, ticket, stake and armor limits |
-| `GET /me` | Balance, wins, queue state, open match, match history |
+| `GET /me` | Balance, wins, queue state, `openMatchId`, `openMatchAbandoned`, match history |
 | `POST /me/faucet` | Grants 20 test USDC when the balance is below 20 |
 | `GET /stake-quote?amount=3000000` | Durability and piece values for a stake |
 | `GET /rankings/pantheons` | Wins by pantheon, as a bare JSON list |
@@ -50,20 +58,35 @@ All amounts are integer USDC base units: **1 USDC = 1,000,000**.
 ## 4. From queue to match
 
 ```text
-POST /queue   {"stake":3000000,"fillBots":false}     -> {"status":"queued"} or {"status":"matched","matchId":"m7"}
+POST /queue   {"stake":3000000,"pieces":[3000000,0,0],"fillBots":false,"mode":"simulated","difficulty":"normal"}     -> {"status":"queued"} or {"status":"matched","matchId":"m7"}
 DELETE /queue                                           leave the queue
 GET  /matches/m7                                        state and the four players (paid or not)
 GET  /matches/m7/champions                              the 16 champions, who locked each pantheon, yours
 POST /matches/m7/pick  {"champion":"Ra"}                lock one of the 16; swaps pantheons with another player (409 CHAMPION_TAKEN, ALREADY_PICKED)
 POST /matches/m7/payment-intent                         -> {"reference","ticket","stake","amount"}
 POST /matches/m7/payment-confirm {"signature":"sim:<reference>"}   -> {"payment":"Collected","state":"..."}
-POST /matches/m7/leave                                  leave before or during the match
+POST /matches/m7/leave-reviewed                         check a voluntary cancellation or abandonment
+POST /matches/m7/leave                                  legacy exit without amount checks
 ```
 
-- A room holds four. With `fillBots:true` the server fills empty seats at once; otherwise it waits, and after `BotFillSeconds` it starts with bots anyway.
+- `TREASURY_RESERVE` on a fresh payment intent means new Devnet entries are paused. Check the [reserve policy](decisions/2026-12-17-online-reserve.md). The [headless lab](decisions/2026-12-17-online-quote-readiness.md) allows a short grace period while the server gets its first observation. Keep any signed deposit pending until reconciled. Never change its mode or sign a substitute for a missing receipt.
+- `pieces` selects the head, torso and leg tiers from `GET /config`. Supply three integer prices whose sum equals `stake`. If omitted, the [default split](decisions/2026-12-17-online-queue-pricing.md) must itself consist of legal tiers. For a 1.00 torso item send `[0,1000000,0]`. Invalid selections return `BAD_LOADOUT` before joining either queue.
+- A room holds four. Players on different platforms can share a queue for the same mode. The first waiting player selects the bot difficulty (`easy`, `normal` or `hard`). The roster includes the bot flag and each bot’s `stakeReason`. A funded room cannot substitute simulated tickets. If there are too few eligible wallets, immediate fill returns `BOTS_UNAVAILABLE`. With `fillBots:true` the server fills empty seats at once; otherwise it waits, and after `BotFillSeconds` it starts with bots anyway.
 - Poll `GET /matches/{id}` once a second while the state is `Open` or `Funding`. It becomes `Preparation` when all four paid, or `Cancelled` after 60 s with refunds.
 - Pick **before** paying: the match starts the moment the last player pays and picking closes then.
 - Match states: `Open → Funding → Preparation (2 min) → Combat → SuddenDeath → Ending → Settled`, or `Cancelled`.
+
+### Reviewed departure
+
+Send `{"kind":"cancel"}` to cancel an unpaid seat in Funding. If payment has completed or the match has started, refresh the room. This request can never turn into an abandonment.
+
+During play, send the exact values in the confirmation to `POST /matches/{id}/leave-reviewed`. For example, a player who will lose 0.55 and keep up to 1.00 test USDC sends the following body.
+
+```json
+{"kind":"abandon","loss":550000,"protectedArmor":1000000,"ticket":2000000,"pickups":0}
+```
+
+Use integer base units for all amounts. Count unsecured pickups separately. The [server](../server/src/Divine.Api/Http/DepartureReview.cs) compares the review and applies the exit in one critical section. A 409 `EXIT_CHANGED` leaves the room unchanged. Refresh the roster, consume the latest balance and world updates and ask the player again if still alive. A combat death keeps its normal treatment. Never resend automatically or switch to the legacy HTTP or WebSocket exit. After a lost response, check the seat's `abandoned` flag before taking further action.
 
 ## 5. Playing over the WebSocket
 
@@ -80,7 +103,7 @@ Connect to `ws://<host>:5199/ws/matches/{id}` and send the first message at once
 | `Ability` | `slot` 1 to 3, `x`, `z` aim, `assist` |
 | `ForgeStart` | `purchaseId` (unique), `amount` to turn earnings into armor |
 | `ContractAccept`, `CoopPropose`, `CoopRespond` | Contract and split negotiation |
-| `Leave` | Abandon the match |
+| `Leave` | Legacy exit without an amount check. Unity uses [reviewed departure](#reviewed-departure). |
 
 The server sends `Welcome` first, then a **`Snapshot` 10 times a second**:
 
@@ -91,9 +114,13 @@ The server sends `Welcome` first, then a **`Snapshot` 10 times a second**:
 - `events`: new combat and objective events, each with a growing `n`. Process each `n` once.
 - `zone`: the closing Eclipse radius.
 
-Other messages: `BalanceChanged` (live earnings), `PhaseChanged`, `LedgerEvent`, contract, loot and relic events, and `MatchEnded` with the standings and your payout. Coordinates are metres on the arena ground; x and z are the horizontal axes.
+`LedgerEvent.recordedAt` and the HTTP ledger's `recordedAt` use UTC Unix seconds. Old entries without a known time return zero. Display them as unavailable. Never replace the original timestamp with the reconnect time.
+
+Other messages include `BalanceChanged` (live earnings), `PhaseChanged`, `LedgerEvent`, contract, loot and relic events, and `MatchEnded` with the standings and your payout. Coordinates are metres on the arena ground; x and z are the horizontal axes.
 
 Walking over loot picks it up and entering a sanctuary secures it. Use **Contracts** to accept an offer or negotiate a split. The current world checks can also accept Altar of Faith and Lost Relic on contact. Stay alone at the center to capture the funded relic.
+
+Use the last `Snapshot.step` as `tick` on attack and ability messages. Aim tracking uses at most six observed steps (200 ms). The target must still be visible and the cast must obey the current range, line of sight and cooldown. A `masked` unit has no position, health or animation data. Hide it immediately until a later unmasked sample.
 
 ## 5b. Shop
 
@@ -101,7 +128,13 @@ Walking over loot picks it up and entering a sanctuary secures it. Use **Contrac
 
 ## 6. Results
 
-`GET /matches/{id}/result` returns places, payouts and armor returned once the match ends, plus `rows`: one line per place with `place`, `wallet`, `champion`, `pantheon` and `payout`. With `Wallet=solana` the winnings of a real wallet are queued and then sent from the server's custody key; `GET /operator/transfers` (operator key) lists each transfer with its status `pending`, `sending` or `paid`, its signature and the last error. `GET /me` then shows it in `history`.
+A nonempty `openMatchId` still occupies a queue seat. When `openMatchAbandoned` is true, show **Check settlement**. Fetch the ledger to reconstruct the forfeit and protected armor after sign-in. An armor transfer to `returned:<wallet>` records a pending return. A confirmed wallet credit depends on settlement. Once the room closes, refresh `/me` and open the result from history.
+
+A replacement `Resume` acquires a new socket lease. Wait for `Welcome` before showing a successful return. Reuse the prior event sequence. `RESUME_EXPIRED` means the 60-second window elapsed or the player already abandoned. Server downtime freezes deadlines. Use `match.now` with `phaseEndsAt` for a restored room. [Recovery](10-reconnection-and-failures.md) explains cancellation after more than ten minutes.
+
+`GET /matches/{id}/result` returns `payouts` for every seat and `rows` for the ranked players. Read each player's `place`, `wallet`, `champion`, `pantheon` and `payout`. Read `GET /matches/{id}/proof` for anchoring, pending amount, delay reason, ticket, settlement and payout evidence. `pendingAmount` applies to funded seats only. Simulated matches report zero pending wallet units even when an [outage delays the proof](decisions/2026-12-17-online-clock-checkpoints.md). A placement or a local balance alone cannot prove payment. [Recovery rules](10-reconnection-and-failures.md#settlement-delays) apply to delayed and held rooms. `GET /me` includes history with `endedAt`, champion, pantheon, mode, abandonment, place and payout. An abandoned seat or a cancelled room has place zero in history. The [exit fixture](22-diagnosis.md#physical-voluntary-exit) has four payouts and three ranked seats. Use `rows[].place` for shared positions. Match end and wallet confirmation are separate milestones.
+
+For a funded receipt, read the proof before fetching the final outcome. A [review](decisions/2026-12-17-online-receipt-refresh.md) can replace an earlier WebSocket result. A change in amount, ticket, status or reason triggers a fresh settlement and ledger read. At confirmation, require zero pending units. For a positive transfer, the ID must be `{id}:payout:{wallet}` for the signed-in player and the payout signature must match the settlement. A zero credit has no individual payout signature. See [the operator exercise](22-diagnosis.md#cancellation-after-a-provisional-result).
 
 While the server awaits a result, `NOT_ENDED` means keep waiting. The player checks `GET /matches/{id}/settlement` after the result and re-reads the wallet. See the [simulated loopback test](../art/evidence/ui/live-api.txt).
 
@@ -112,6 +145,10 @@ Failures return `{"code":"...","message":"..."}` with a stable code (list in [§
 ## 8. Test the server without Unity
 
 `POST /operator/...` calls drive a match by hand with the `X-Operator-Key` header (the value in `.env`). Run `dotnet test` from `server/` to exercise the whole flow, including four players over HTTP and WebSocket.
+
+The [isolated test executable](../server/tools/MatchLab/Program.cs) is separate from the player API. Its local simulation can run at ten times normal speed. Both funded test paths use the standard game clock. The four [network clients](../server/tools/chain/headless-players.mjs) resume over WebSocket and compare their final messages with `/settlement` and `/proof` on the same room. The private four-bot process exposes no player or operator routes.
+
+Use [the offline recovery checks](22-diagnosis.md#two-crashes-with-outstanding-credits) for interrupted transfers. A recorded [acceptance receipt](22-diagnosis.md#independent-slot-checks) requires its own evidence. The offline VMs cannot issue one.
 
 ## Catalogs, armor screen, stats and logs
 

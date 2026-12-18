@@ -1,0 +1,106 @@
+{
+  "room": "m8",
+  "mode": "simulated",
+  "difficulty": "easy",
+  "state": "Settled",
+  "anchored": false,
+  "scope": "Supplemental physical rehearsal. Local ledger only. Excluded from MagicBlock acceptance.",
+  "seconds": 401,
+  "pot": 9000000,
+  "reserve": 1250002,
+  "eventIds": 47,
+  "eventDigestsVerified": 47,
+  "events": {
+    "join": 4,
+    "start": 1,
+    "grant_armor": 4,
+    "secure_loot": 6,
+    "reserve_contract": 3,
+    "credit_altar_tick": 8,
+    "break_armor": 12,
+    "buy_armor": 5,
+    "credit_contract": 2,
+    "settle_distribute": 1,
+    "settle_payout": 1
+  },
+  "accountsAtZero": 15,
+  "residue": 0,
+  "seats": [
+    {
+      "champion": "Inti",
+      "role": "bot",
+      "place": 1,
+      "stake": 0,
+      "payout": 4534999,
+      "altarTicks": 1,
+      "actions": {},
+      "payoutComponents": {
+        "earnings": 4534999,
+        "armor": 0,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Ra",
+      "role": "Android phone",
+      "place": 2,
+      "stake": 1000000,
+      "payout": 909999,
+      "altarTicks": 3,
+      "actions": {
+        "Ability": 8,
+        "Attack": 9,
+        "ContractAccept": 1,
+        "Input": 203,
+        "Stop": 2
+      },
+      "payoutComponents": {
+        "earnings": 909999,
+        "armor": 0,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Raijin",
+      "role": "bot",
+      "place": 3,
+      "stake": 0,
+      "payout": 1262692,
+      "altarTicks": 4,
+      "actions": {},
+      "payoutComponents": {
+        "earnings": 1262692,
+        "armor": 0,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Ares",
+      "role": "bot",
+      "place": 4,
+      "stake": 0,
+      "payout": 1042308,
+      "altarTicks": 0,
+      "actions": {},
+      "payoutComponents": {
+        "earnings": 1042308,
+        "armor": 0,
+        "returned": 0
+      }
+    }
+  ],
+  "firstEventUtc": 1797559348,
+  "lastEventUtc": 1797559823,
+  "endedAtUtc": 1797559823,
+  "alliances": [
+    {
+      "seq": 36,
+      "id": "m8:complete:c3",
+      "shares": [
+        400000,
+        400000
+      ],
+      "digest": "9cd369d9c579efc0826906dbe1346fa4d54d548d15ac66b8458a43e5b48ce32d"
+    }
+  ]
+}

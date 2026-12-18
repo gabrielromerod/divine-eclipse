@@ -1,0 +1,152 @@
+{
+  "scope": "Ledger checks only. Separately review physical recordings, device metrics and scenario evidence.",
+  "allocated": 20,
+  "verifiedLedgers": 7,
+  "verifiedAutomatic": 7,
+  "verifiedAnchored": 0,
+  "verifiedPhoneLedgers": 0,
+  "localSource": "b5ae7ff8549fcd64be2507f102b5d674f3a62b12",
+  "runs": [
+    {
+      "id": "A01",
+      "mode": "simulated",
+      "type": "local",
+      "status": "verified local",
+      "events": 56,
+      "pot": 8000000,
+      "residue": 0
+    },
+    {
+      "id": "A02",
+      "mode": "simulated",
+      "type": "local",
+      "status": "verified local",
+      "events": 54,
+      "pot": 8000000,
+      "residue": 0
+    },
+    {
+      "id": "A03",
+      "mode": "simulated",
+      "type": "local",
+      "status": "verified local",
+      "events": 53,
+      "pot": 8000000,
+      "residue": 0
+    },
+    {
+      "id": "A04",
+      "mode": "simulated",
+      "type": "local",
+      "status": "verified local",
+      "events": 50,
+      "pot": 8000000,
+      "residue": 0
+    },
+    {
+      "id": "A05",
+      "mode": "simulated",
+      "type": "local",
+      "status": "verified local",
+      "events": 41,
+      "pot": 12000000,
+      "residue": 0
+    },
+    {
+      "id": "A06",
+      "mode": "simulated",
+      "type": "local",
+      "status": "verified local",
+      "events": 58,
+      "pot": 8000000,
+      "residue": 0
+    },
+    {
+      "id": "A07",
+      "mode": "simulated",
+      "type": "local",
+      "status": "verified local",
+      "events": 33,
+      "pot": 8000000,
+      "residue": 0
+    },
+    {
+      "id": "A09",
+      "mode": "solana",
+      "type": "players",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "A10",
+      "mode": "solana",
+      "type": "players",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "A11",
+      "mode": "solana",
+      "type": "players",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "A12",
+      "mode": "solana",
+      "type": "players",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "A13",
+      "mode": "solana",
+      "type": "bots",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "A14",
+      "mode": "solana",
+      "type": "bots",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "A15",
+      "mode": "solana",
+      "type": "bots",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "D01",
+      "mode": "solana",
+      "type": "phone",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "D02",
+      "mode": "solana",
+      "type": "phone",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "D06",
+      "mode": "solana",
+      "type": "phone",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "D03",
+      "mode": "simulated",
+      "type": "phone",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "D04",
+      "mode": "simulated",
+      "type": "phone",
+      "status": "awaiting MagicBlock receipt"
+    },
+    {
+      "id": "D05",
+      "mode": "simulated",
+      "type": "phone",
+      "status": "awaiting MagicBlock receipt"
+    }
+  ]
+}

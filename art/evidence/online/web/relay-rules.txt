@@ -1,0 +1,12 @@
+✔ only explicitly public player routes reach the API (0.607708ms)
+✔ the player file allowlist excludes secrets, source and traversal (0.1735ms)
+✔ the tunnel host is explicit and cross-site upgrades are forbidden (0.158ms)
+✔ a loopback origin gets just the player request and the gateway blocks redirects (21.10625ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.032125

@@ -6,9 +6,11 @@ Source: design doc §8 · [Spanish original](source/Divine_Eclipse.es.md)
 
 ## Current implementation
 
-The Unity [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) defaults to an offline four-player simulation. The [shared backend interface](17-client-states-and-screens.md#screen-to-backend-map) also supports the [.NET 10 API](../server/src/Divine.Api/Program.cs) through LiveBackend. HTTP handles login, matchmaking, champion selection and payment confirmation. The server simulates wallets by default. With `Wallet=solana`, the [Unity wallet adapter](17-wallet-and-solana-sdk.md#wallet-initialization) asks a phone wallet to sign the challenge and Devnet payment. The [interim treasury](decisions/2026-12-17-interim-devnet-treasury.md) receives test USDC. The [connected client](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/LiveFeed.cs) sends commands over WebSocket and mirrors server snapshots in Arena_MVP. The [combat server](../server/src/Divine.Combat) runs the fight at 30 Hz. [World rules](../server/src/Divine.Combat/World/WorldRules.cs) check objective positions once per second.
+The [program and wire format](../programs/README.md) compile and pass [local SBPFv3 checks](22-diagnosis.md#program-verification). The [two-VM replay](22-diagnosis.md#delegation-replay) tests the public delegation program, schedule requests and ownership return with synthetic accounts. Devnet deployment and live validator verification are pending.
 
-[SQLite adapters](../server/src/Divine.Persistence) store profiles, sessions, simulated funds and ledger records. Active fights remain in memory. A stored ledger alone cannot restore a match after a restart. See the [API guide](15-api-guide-for-unity.md) and [remaining checks](16-gameplay-script.md#what-is-not-built-or-not-checked).
+The Unity [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) defaults to an offline four-player simulation. The [shared backend interface](17-client-states-and-screens.md#screen-to-backend-map) also supports the [.NET 10 API](../server/src/Divine.Api/Program.cs) through LiveBackend. HTTP handles login, matchmaking, champion selection and payment confirmation. The server simulates wallets by default. With `Wallet=solana`, the [Unity wallet adapter](17-wallet-and-solana-sdk.md#wallet-initialization) asks a phone wallet to sign the challenge and Devnet payment. The [interim treasury](decisions/2026-12-17-interim-devnet-treasury.md) receives test USDC. The [connected client](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/LiveFeed.cs) sends commands over WebSocket and mirrors server snapshots in Arena_MVP. The [combat server](../server/src/Divine.Combat) runs the fight at 30 Hz. [World rules](../server/src/Divine.Combat/World/WorldRules.cs) check most objectives once per second and altar control every step. Online movement uses the [scene export](22-diagnosis.md#navigation-and-visibility). The server computes visibility, masks unseen rivals, and limits aim compensation to six ticks.
+
+[SQLite adapters](../server/src/Divine.Persistence) store profiles, sessions, simulated funds and ledger records. [Recovery](20-database.md#versioned-migrations-and-recovery) replays ordered actions, restores clock offsets and checks event order and balances before a fight can resume. See the [API guide](15-api-guide-for-unity.md) and [remaining checks](16-gameplay-script.md#what-is-not-built-or-not-checked).
 
 Opening Arena_MVP directly starts [local practice](06-match-flow.md#local-arena-practice). It has no stake or payouts. The [landing page](16-gameplay-script.md#landing-page) has a separate entry demo.
 
@@ -35,6 +37,12 @@ The [dedicated-server content settings](../client/Divine%20Eclipse/ProjectSettin
 - MagicBlock records verifiable economic events independently of rendering and simulation rates.
 
 ## Approved integration · delegated ledger
+
+In simulated mode the local bank closes the pot. MagicBlock can attest the event history with a simulated flag. The server [checks all four token slots](decisions/2026-12-17-online-attestation.md) for zero deposits, zero payouts and a zero reserve. A mismatch holds the proof while the local result remains available.
+
+An unavailable [validator identity](decisions/2026-12-17-online-validator-outage.md) blocks the next rollup operation while local play continues. The worker retries after a service failure. An explicit identity conflict holds settlement for review.
+
+The [runtime clock](decisions/2026-12-17-online-clock-checkpoints.md) advances each elapsed room second before recording checkpoints. Recovery excludes server downtime. [API outage tests](22-diagnosis.md#simulated-play-while-proof-is-unavailable) verify that a simulated match pays once through the local ledger even when the external proof is delayed.
 
 1. Collect 2.00 test USDC per linked wallet. The Solana program holds the pot in custody on Devnet. Use [Circle’s verified Devnet mint](decisions/2026-12-16-wallet-usdc.md). All amounts are integer USDC base units.
 2. Delegate match state and the reward ledger to MagicBlock.

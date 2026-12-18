@@ -134,7 +134,10 @@
 .instruction.field .body { font-size: 18px; }
 .instruction.field .h3 { font-size: 21px; }
 .field-readout { position: absolute; left: 17px; top: 119px; background-color: var(--shade); padding: 9px 12px; border-radius: 7px; }
-.training-map {position: absolute; right: 2%; top: 50%; translate: 0 -50%; width: 430px; height: 430px;}
+.training-map {position: absolute; right: 6%; top: 53%; translate: 0 -50%; width: 498px; height: 498px;
+    background-color: var(--shade); border-color: var(--gold); border-width: 2px; }
+.compact-screen .training-map { right: 3%; width: 420px; height: 420px; }
+.map-dot { width: 11px; height: 11px; margin-right: 7px; border-radius: 6px; }
 .button.map-realm { position: absolute; translate: -50% -50%; margin: 0; padding: 4px 6px; font-size: 17px; border-radius: 4px; }
 .training-log {position: absolute; right: 4%; top: 51%; translate: 0 -50%; width: 37%; max-width: 420px; padding: 18px 20px;}
 .target-guide { position: absolute; width: 84px; align-items: center; }
@@ -154,14 +157,6 @@
 .compact-screen .field-readout .micro { font-size: 14px; }
 
 .metric { min-height: 36px; }
-.button.draft { height: 400px; flex-direction: column; justify-content: center; align-items: center;
-    padding: 8px; border-width: 1px; border-top-width: 4px; margin: 0 6px; background-color: rgba(8,10,29,.87); }
-.button.draft.picked {background-color: rgba(69,48,68,.89); border-color: var(--gold);}
-.draft-god { width: 100%; height: 192px; }
-.compact-screen .button.draft { margin: 0 3px; padding: 5px; }
-.compact-screen .button.draft .h3 { font-size: 21px; }
-.compact-screen .button.draft .small { font-size: 16px; }
-
 .wallet-columns > .card { height: 96%; padding: 16px 22px; }
 .wallet-columns { flex-basis: 0; min-height: 0; }
 .wallet-columns .metric { min-height: 31px; }
@@ -247,3 +242,47 @@
 .end-mark { position: absolute; top: 29%; bottom: 29%; left: 0; right: 0; }
 .end-mark .title-logo {font-size: 84px; color: #ffe1ac; text-shadow: 0px 4px 8px rgba(11,9,21,.86);}
 .end-mark .banner {color: #f4cc89; font-size: 23px;}
+
+/* The lobby owns its full safe area. The live clock, Back and skip stay
+   within the composition instead of shrinking a second practice panel. */
+.draft-hall { flex-direction: row; justify-content: space-between; padding: 24px; }
+.draft-roll { width: 41%; max-width: 620px; }
+.draft-roll .display { font-size: 28px; -unity-text-align: middle-right; }
+.draft-grid { margin: 16px 0; }
+.draft-column { height: 100%; }
+.draft-heading { letter-spacing: 2px; font-size: 17px; margin-bottom: 7px; }
+.button.draft-card { padding: 0; background-color: #211e36; border-color: rgba(237,202,140,.43); overflow: hidden; justify-content: flex-end; align-items: stretch; }
+.button.draft-card:focus, .button.draft-card:hover { border-color: var(--paper); }
+.button.draft-card.picked { border-width: 2px; border-color: var(--gold); }
+.draft-label { color: var(--paper); background-color: rgba(6,7,23,.9); -unity-text-align: middle-center; font-size: 17px; height: 26px; }
+.picked .draft-label { background-color: var(--gold); color: var(--ink); }
+.draft-owner { position: absolute; left: 0; top: 0; right: 0; font-size: 14px; -unity-text-align: middle-center; background-color: rgba(10,8,23,.92); white-space: normal; }
+.draft-shrine { position: absolute; left: 56%; top: 51%; width: 720px; height: 720px; translate: -50% -50%; }
+.draft-sun { position: absolute; left: 14%; width: 72%; top: 2%; height: 72%; }
+.draft-figure { position: absolute; left: 6%; top: 5%; width: 88%; height: 88%; }
+.draft-orbit { position: absolute; left: 18%; top: 6%; width: 64%; height: 64%; }
+.draft-details { width: 30%; max-width: 430px; padding: 20px 24px; background-color: rgba(9,10,26,.94); border-top-width: 2px; border-top-color: var(--gold); border-bottom-left-radius: 20px; }
+.draft-emblem { width: 48px; height: 48px; }
+.draft-name { font-size: 38px; color: var(--gold); margin: 10px 0; }
+.draft-kit { justify-content: space-around; margin: 10px 0; }
+.draft-kit .action { min-height: 76px; border-top-color: var(--line); border-top-width: 1px; padding-top: 7px; }
+.draft-kit .glyph { width: 56px; height: 56px; margin-right: 12px; flex-shrink: 0; }
+.draft-kit .grow { flex-basis: 0; }
+.draft-kit .bold { -unity-font-definition: url("Fonts/Lato-Bold.ttf"); font-size: 19px; white-space: normal; }
+.draft-kit .small { font-size: 16px; white-space: normal; color: var(--muted); }
+.draft-kit .key { display: none; }
+.draft-feedback { position: absolute; left: 50%; top: 14px; translate: -50% 0; padding: 7px 14px; background-color: var(--shade); }
+.compact-screen .draft-hall { padding: 14px; }
+.compact-screen .draft-details { width: 32%; padding: 12px 14px; }
+.compact-screen .draft-roll .display { font-size: 22px; }
+.compact-screen .draft-label, .compact-screen .draft-heading { font-size: 15px; letter-spacing: 0; }
+.compact-screen .button.draft-card { margin-left: 2px; margin-right: 2px; }
+.compact-screen #choose-Pachamama .draft-label { font-size: 14px; }
+.compact-screen .draft-name { font-size: 32px; }
+.compact-screen .draft-emblem { width: 35px; height: 35px; }
+.compact-screen .draft-details .strong { font-size: 17px; }
+.compact-screen .draft-shrine { width: 560px; height: 560px; left: 54%; }
+.compact-screen .draft-kit .glyph { width: 46px; height: 46px; }
+
+.wallet-eclipse { background-color: var(--ink); }
+.wallet-lens { width: 302px; height: 302px; margin-bottom: 30px; }

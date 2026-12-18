@@ -1,0 +1,239 @@
+{
+  "physical": true,
+  "device": "Huawei MNA-LX9",
+  "androidAPI": 31,
+  "game": "com.divineeclipse.game",
+  "apkSha256": "87ed4e9d95c333b0a0f4a021193d942650cf40b6b9efc02f30d9e967ef7ab7a2",
+  "width": 1890,
+  "height": 854,
+  "frames": [
+    {
+      "image": "RemoteStart.jpg",
+      "originalSha256": "43ca97e81e5b1d3c1c4e11933df3d946b9de9666af0874bd21dc2404dc9aa32b",
+      "utcMillis": 1797560054178,
+      "sha256": "3e29d813d6455db0044a68f100da0147283bb5a490ab596d4b76d720c9dc58f6"
+    },
+    {
+      "image": "RemoteNotice.jpg",
+      "originalSha256": "b8c3685496bbe0adb0332054e07a8bf62e97cffdc6d1ba9dc175e361b3d2b126",
+      "utcMillis": 1797560062642,
+      "sha256": "5c7f01888b0e033b7973e7dc346764c325821044d89515418c8605a46bba683b"
+    },
+    {
+      "image": "RemoteProfile.jpg",
+      "originalSha256": "2be5bedc600933864441bd4dbbe413decaf1256eedc115c0b5cace032cff876b",
+      "utcMillis": 1797560092702,
+      "sha256": "b5d338d6e387f267d7f3735a878cd792ae199f94c9efffcdc187154b16303b66"
+    },
+    {
+      "image": "Begin.jpg",
+      "originalSha256": "142b901599a84ab6c7569cfa1b5197a3eea750c39a8fd961e2b203fde79dd92c",
+      "utcMillis": 1797560104120,
+      "sha256": "5014caf544b6dd4d585b0ce52a586d1d0d509a392ff7518737986633491dbac7"
+    },
+    {
+      "image": "Movement.jpg",
+      "originalSha256": "79d0cc321a7dbab4708a318031b519fc6efbef51d00e1f846b4a37f59e8034d6",
+      "utcMillis": 1797560202542,
+      "sha256": "bc5735c92ee686ddc31bddf1b103535225522ad76d081ef52de62b5c0876bce1"
+    },
+    {
+      "image": "Cache.jpg",
+      "originalSha256": "279938e4c5934076905e8bd82d387bbfd5d35be0d2d5551c49a65f55aaf658ca",
+      "utcMillis": 1797560211540,
+      "sha256": "2a9fb0b29efe9282d9e484eda58be835d6d26240cf93c783759530d84cb8b008"
+    },
+    {
+      "image": "Basic.jpg",
+      "originalSha256": "00d4543617472856846f7d3ee274454c18bc022bfdbe2b78118c26e1c4fe7149",
+      "utcMillis": 1797560231571,
+      "sha256": "1a96ae82955920cdbaa9d2a80ea3a2a5ae368a5fd4f700a19e0f5c01f660d6a8"
+    },
+    {
+      "image": "Storm.jpg",
+      "originalSha256": "3e312f45834c5aeb8545d92f3b6f1bc60f951ac74c61209f4e00e466fef62c5b",
+      "utcMillis": 1797560239119,
+      "sha256": "b58c2fc4fc690f066c9887a96364eade72ce8fa66bd8a31b6c27c3c6e5e13d0d"
+    },
+    {
+      "image": "Second.jpg",
+      "originalSha256": "20eec2346e36748d200367dc686922f41744224941860523648256fae9ae61b0",
+      "utcMillis": 1797560250755,
+      "sha256": "cfc061d20543d64ff64685a03b35a9202538b85eecca8537f9b4b75319833155"
+    },
+    {
+      "image": "Ultimate.jpg",
+      "originalSha256": "e9a36c46aa476f64c04007c330cc1ca3fe11fbd81ff6e513d6b176b8c19842ff",
+      "utcMillis": 1797560259152,
+      "sha256": "e1f5710382bc890fe0b4b62a9e9ac866e34c90a20da81f21923712c105bedfff"
+    },
+    {
+      "image": "Rival.jpg",
+      "originalSha256": "3ab7fcb74489452c1b7811c6fe2caf8fbf4b6235826397ca87b7c2c3cd2dcc89",
+      "utcMillis": 1797560273031,
+      "sha256": "b47fd98cc03d07a42a0c366e1583fc41602d13061d8b9624b66b96dd6a6dae6a"
+    },
+    {
+      "image": "FirstHold.jpg",
+      "originalSha256": "9702c1fc16252b1333371b406a4d0febc12be17357c4bf6b92992d40cf9b172d",
+      "utcMillis": 1797560344743,
+      "sha256": "f75f4e2cd4b069d420f69bb3ca19495dbe715636c03c0da411ed3affbfc49efe"
+    },
+    {
+      "image": "SecondHold.jpg",
+      "originalSha256": "db5ea05372e5ea3e1344026bacea0e8e66b3b4570efb4b0341a15565e07d974b",
+      "utcMillis": 1797560358675,
+      "sha256": "dec0624cc4f637cbc83c9ad2555d065eacaacabbfe8f9351b8a6d0dcadc806cc"
+    },
+    {
+      "image": "Carry.jpg",
+      "originalSha256": "24979902957c7ddbaf8b8adb6d6248d9f5d0190457df7370f05705b00eb46b1d",
+      "utcMillis": 1797560382618,
+      "sha256": "75c48c2cc2b0de9967bc8f884a7beabee1f0b04db2b3cca276828d048632df55"
+    },
+    {
+      "image": "Delivery.jpg",
+      "originalSha256": "d91c332a753d9283d2abc3fb5ef31a6e2b72297bf16b3222be21d828f9ee3d2a",
+      "utcMillis": 1797560405037,
+      "sha256": "285593b1d78d06038412395afff429e1e9dda096fedf62447c5353f8b98d5737"
+    },
+    {
+      "image": "Outside.jpg",
+      "originalSha256": "05c2c4f4501c0af42bca14caba58f6da247baa137b2876b0b00e5fd1dc61fc79",
+      "utcMillis": 1797560462552,
+      "sha256": "07049bb2ca99cf8c16c1a8fb04070deeb9bb95a9c84d9ca658a340fd3e66f650"
+    },
+    {
+      "image": "Inside.jpg",
+      "originalSha256": "726a19c457b771c43743e818e4c2a3acadd6836e70b1ec371b46939455bac56f",
+      "utcMillis": 1797560471907,
+      "sha256": "106098f5b345365f2077dad6e5131ce1e1a1e8bf4f4391de14befe1078bf3275"
+    },
+    {
+      "image": "TermsReview.jpg",
+      "originalSha256": "3aa50e4ca5a2fdf41cb6d34fdcce8423607bf392f962a25b0325d48f70083d48",
+      "utcMillis": 1797560538274,
+      "sha256": "d064cd3c0a17d84238a0a3deb7100c173a112ce5aca1e0b26e55529e752f9157"
+    },
+    {
+      "image": "TrainingHome.jpg",
+      "originalSha256": "9a7728fd0109357fe8bdf7bb037b723ae99a3c1f9bb7c7f452dbfe02c8dd4540",
+      "utcMillis": 1797560545759,
+      "sha256": "215670af1a5903e5ac7c8b950d7ee3aaaba07c43288fdc7d1910b3d9fff6dd6c"
+    },
+    {
+      "image": "Wallet.jpg",
+      "originalSha256": "259d429b93a207cbca2e7aa3cb80160bf4b6b24a81ecae51d8a966d7520dd694",
+      "utcMillis": 1797560555355,
+      "sha256": "b440abb43e0535dd2eee266bcb41d1363339a4a28e7cb5a54c29b5ddf501d45d"
+    },
+    {
+      "image": "SimulatedCredit.jpg",
+      "originalSha256": "212fe2263d72d26f35d8dbd91818b8c5964e24a11865bd0b6532080f887e71f5",
+      "utcMillis": 1797560564688,
+      "sha256": "cebd98ac582f39243f7360566ca480b20ef27f58a9381c85728c032d9a6bd9c7"
+    },
+    {
+      "image": "Stake.jpg",
+      "originalSha256": "7a5bf371de915681d42734c63e1e1b766f1af3473af96b64b737164d18ada7b4",
+      "utcMillis": 1797560573815,
+      "sha256": "14c506f7dcb7a925d8a48831c81aa80f1622ada8bf08b2db161c98ef16913c72"
+    },
+    {
+      "image": "Draft.jpg",
+      "originalSha256": "035ed0bdf18fe3543d8c7c2986bfd9ba63b0b153752d77442d223b338cb8703a",
+      "utcMillis": 1797560599304,
+      "sha256": "a5423f7fd91b218acfce6e13fbfd2e0b9c26f36e10d8c44f1f3655f6d5d0884b"
+    },
+    {
+      "image": "Payment.jpg",
+      "originalSha256": "045adfcb84bd1ca2d5259b23cf32dffc3a8fba5c8d817ee9641291b119a6729b",
+      "utcMillis": 1797560610125,
+      "sha256": "ba1516ee4c1880787b6abab6427acb90d8ebd877ac71e6af4854281e1061b25a"
+    },
+    {
+      "image": "Join.jpg",
+      "originalSha256": "7d2f45d18692dd79b43ceb941d7379b85b43aab821aadebb381a6ed5c65e2963",
+      "utcMillis": 1797560633039,
+      "sha256": "4f5828f517003bfb14e194a822f4e2c34dfe5d39705e219766654e165c4e357e"
+    },
+    {
+      "image": "Arrive.jpg",
+      "originalSha256": "20acd31aec9ac386b48525da7e7c30133b42c8c322dd0485d039da693f2405cd",
+      "utcMillis": 1797560658013,
+      "sha256": "bfa8e05c6e53deb1683eabf73b0078cb10bf4b70b577b1573871aa47f8091883"
+    },
+    {
+      "image": "Before.jpg",
+      "originalSha256": "ca0cdf41118420964e5f1c64dcbb29192107a1713196a949f02cdfcce64a0821",
+      "utcMillis": 1797560679860,
+      "sha256": "4fbf22044302f2c60191b9bb4e19a70a6723345e661c4e8a7c12f001e8358560"
+    },
+    {
+      "image": "Changed.jpg",
+      "originalSha256": "7f6c82056fe38ee1117cd7432bd6162f2c52942332d26fa806f9d802e228ca4a",
+      "utcMillis": 1797560737619,
+      "sha256": "3a169ee23c55b6a344d7b56af72c374b34fc02639ec1a653f593f049beff57a5"
+    },
+    {
+      "image": "Exit.jpg",
+      "originalSha256": "166035216951aab6675ac2906f3c4ce7b3496e499e276b363e2c5665265e340c",
+      "utcMillis": 1797560740260,
+      "sha256": "3cff90572613bdbe58544001bd3a5fffa13ce53c47a39feb4e658914414d730d"
+    },
+    {
+      "image": "ReturnHeld.jpg",
+      "originalSha256": "1984d82c5586941065dfbe1aadc6f9ca1013ee2071fc727bfec74547902fb64e",
+      "utcMillis": 1797560759259,
+      "sha256": "4945dcae6a91347f0797c9af391e3da743c1611fafef2f841d303a322f13e3a4"
+    },
+    {
+      "image": "Reauthenticated.jpg",
+      "originalSha256": "7abeb459ddbd3e3c7346da9fe3650e48b4c8a871ff994ca1fa0f0d68d8f12921",
+      "utcMillis": 1797560824523,
+      "sha256": "da59e7ad6c7267a83edc6a95c0c647bae36aecd25bbc3cc92947ed3e93cd62ee"
+    },
+    {
+      "image": "PendingCredit.jpg",
+      "originalSha256": "8699a4013a289fb59621acdd87f878e68774113eb6436c71eccbfe93dce15d43",
+      "utcMillis": 1797560833787,
+      "sha256": "d49e4137edc297b9044b5a5629afac73aea78a6d23f6bc9fc098adf66382c1fa"
+    },
+    {
+      "image": "Awaiting.jpg",
+      "originalSha256": "19c3b754984a8273b61b8d18c0f812a6253603ee02b5fc6acb83f593cff413d3",
+      "utcMillis": 1797560974045,
+      "sha256": "f134ce7517888247cf86bdb5740f672849fa3ae4e6dfd6dc2afce08ededd4f14"
+    },
+    {
+      "image": "Results.jpg",
+      "originalSha256": "066936427f8a82bd4f841c372df60e73b67184503ac0e6e5e494ea1b11bd3825",
+      "utcMillis": 1797561025403,
+      "sha256": "34e6e612f2e384151f44c88f6150b7eaa03292486a28ddf2a8e5799df5250da7"
+    },
+    {
+      "image": "Settlement.jpg",
+      "originalSha256": "e67d2f050c6eae80bdfb3e1bf5aedbfc6152149ed2f85bfb0fa2f52b58742c37",
+      "utcMillis": 1797561033704,
+      "sha256": "ae56c6d0c1516ec887d21a4793038c4aee80c1d992a3d5420d09f6a5699af8a6"
+    },
+    {
+      "image": "Home.jpg",
+      "originalSha256": "234ef3616a23f4724b3bb7258d8661afae9a63525324687759ee6b82629d8c27",
+      "utcMillis": 1797561040944,
+      "sha256": "0affb25087fca7d523f803203e3567154774ce64cbc04705334c3743944bf333"
+    },
+    {
+      "image": "RestoreField.jpg",
+      "originalSha256": "36d1fd89c84b6ce5f1548ad1205cdccde0443451117c676888b566490ff040da",
+      "utcMillis": 1797561092077,
+      "sha256": "7811805776abbadf1c66bf1b969b31cff859e244798422392ae1630c56f3bfa5"
+    },
+    {
+      "image": "ConnectedBack.jpg",
+      "originalSha256": "180a29b825c94a51ca54688084c8dc5d881f453716130f47c6879453e4793aa6",
+      "utcMillis": 1797561099487,
+      "sha256": "121fbadc292a86a3394c66c860527159893ab57a51e79c7a7b5f3cd4eaeb8d73"
+    }
+  ]
+}

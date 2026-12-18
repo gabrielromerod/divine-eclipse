@@ -5,26 +5,38 @@ How a player signs in with a real Solana wallet on Devnet, which screen comes ne
 ## Who holds what
 
 - The player's wallet app holds the player's private key and asks for approval. Unity uses the public address and signed responses. Never enter a private key or recovery phrase in the game.
-- The server verifies the player's signature. Only the optional server payout service needs its own custody key. See [server ownership](../server/AGENTS.md).
+- The server signs the proposed deposit, verifies the returning player signature and submits the transaction. The server holds the Devnet treasury key outside Unity. The [program](../programs/README.md) controls custody for each funded match.
 - Use test SOL and test USDC on Solana Devnet only. Neither token has monetary value. The [wallet app decision](decisions/2026-12-17-wallet-app-only.md) removed the earlier in-game test wallet.
 
 ## The flow
 
-Menu defaults to offline simulation. To use [Live](17-client-states-and-screens.md#switch-to-livebackend), press F8 or tap the mode label five times, enter the server address and select **Live adapter**. The server advertises `walletMode` in `GET /config`.
+Menu starts offline. Choose **Play online**, enter the API base address and choose **Connect to server**. The client reads `modes`, `ledger`, `cluster`, `mint`, `program` and `treasury` from `GET /config`. It enables funded entry only for the trusted Devnet deployment on a supported platform.
 
 | Step | Screen | What happens |
 | --- | --- | --- |
-| 1 | Sign in | In `simulated` mode, enter a development name. In `solana` mode, select **Connect with Phantom** on a phone. The connection waits up to 90 seconds. |
+| 1 | Sign in | In `simulated` mode, enter a development name. In `solana` mode, select **Connect with Phantom** on a phone or in a supported desktop browser. The connection waits up to 90 seconds. |
 | 2 | Wallet approval | The wallet signs the challenge. The server verifies it and opens the session. |
 | 3 | Profile | Choose a nickname, country and portrait. Complete the tutorial before queueing. |
 | 4 | Home → Wallet | Read the balance and copy the address. In Solana mode, the [SOL](https://faucet.solana.com) and [USDC](https://faucet.circle.com) faucet buttons copy the public address and open the corresponding site. Select Solana Devnet there. |
-| 5 | Payment | Review ticket and armor. In Solana mode the wallet approves a test USDC transfer to the configured Devnet treasury. The client reuses the signature for confirmation retries. |
+| 5 | Payment | Review ticket and armor. The [deposit checker](../client/Divine%20Eclipse/Assets/Scripts/Chain/TicketPayment.cs) verifies the complete two-signer message before approval. Unity submits only the player's signature and reuses it for retries. |
+| 6 | Results and settlement | Show the ledger status. The same atomic transfer can prove settlement and payout. Link to receipts only when available. Show the pending amount and reason for delays and holds. |
+
+A held receipt may be replaced by a cancellation. Check **History** for the revised outcome. **Activity** labels the old provisional amount as voided. A confirmed refund has a separate transfer ID. The [receipt checks](decisions/2026-12-17-online-receipt-refresh.md) require a match between the expected wallet, the payout and the confirmed settlement. A delay alone does not require the player to sign another ticket.
 
 ## Wallet initialization
 
-On Android and iOS, [`SolanaWallet.ConnectPhoneApp()`](../client/Divine%20Eclipse/Assets/Scripts/Chain/SolanaWallet.cs) calls [`WalletHost.Ensure()`](../client/Divine%20Eclipse/Assets/Scripts/Chain/WalletHost.cs) before `LoginWalletAdapter()`. It reuses an existing `Web3.Instance`. When none exists, it creates a `Solana Web3` object that survives scene changes and selects `RpcCluster.DevNet`.
+On phones, [SolanaWallet](../client/Divine%20Eclipse/Assets/Scripts/Chain/SolanaWallet.cs) uses [WalletHost.Create](../client/Divine%20Eclipse/Assets/Scripts/Chain/WalletHost.cs). A cold launch requires a fresh wallet connection. The game checks the Devnet genesis before reading test balances and verifies the signed challenge against the connected public key.
 
-The new host sets `solanaWalletAdapterOptions` in code. It supplies the mobile app name `Divine Eclipse` and initializes the WebGL and Phantom options. This prevents a missing Inspector configuration from leaving the options null during login. The phone check still applies to WebGL and desktop builds.
+- Android selects the Phantom package through Mobile Wallet Adapter. The SDK host survives scene changes. The authorization cache is in memory. Either a detached signature or a response containing the exact challenge and its signature can authenticate the player.
+- On iPhone, [PhantomSession](../client/Divine%20Eclipse/Assets/Scripts/Chain/PhantomSession.cs) uses the SDK to form and encrypt Phantom v1 requests. The app URL is `divineeclipse://app`. Each callback uses the same scheme and a unique path for one connection, message or transaction. An old response cannot complete a new request. The session stays in memory and closes on sign-out or timeout.
+
+See the [iPhone callback decision](decisions/2026-12-17-online-ios-returns.md) and [offline tests](22-diagnosis.md#phone-wallet-protocol). A custom scheme alone does not establish app ownership. The game checks the account and signed bytes after return.
+
+## Browser connection
+
+Use the [player gateway](15-api-guide-for-unity.md#remote-player-gateway) in a top-level HTTPS page or on loopback. The [Web bridge](../client/Divine%20Eclipse/Assets/WebGLTemplates/Eclipse/phantom.js) checks the injected Phantom provider and the active account for each prompt. [Unity](../client/Divine%20Eclipse/Assets/Scripts/Chain/BrowserWallet.cs) consumes the response once. Account changes, rejected signatures or a modified serialized message invalidate the request. The wallet signs the deposit. Only the server broadcasts it.
+
+For acceptance use only a new, isolated test profile, a verified extension and the dedicated Devnet account. Verify Testnet Mode, the project challenge, the expected program, treasury, signer, mint and exact ticket plus stake before approval. Record public receipts in the [diagnosis](22-diagnosis.md). Native desktop builds use simulated entry.
 
 ## Check a phone connection
 
@@ -32,7 +44,7 @@ Use a phone build with Phantom set to Devnet and a reachable [Solana-mode server
 
 | Connection error | What to check |
 | --- | --- |
-| `PHONE_REQUIRED` | Use Android or iOS for Phantom. In the Editor, choose offline simulation or a simulated server. |
+| `PHONE_REQUIRED` | Use Android, iOS or a supported browser with Phantom. In the Editor, choose offline simulation or a simulated server. |
 | `WALLET_TIMEOUT` | The wallet did not respond within 90 seconds. Open Phantom on Devnet and retry. |
 | `WALLET_CONNECT` | The adapter failed or returned no account. Check the selected account and approve the connection when prompted. |
 
@@ -46,6 +58,5 @@ The Solana Unity SDK by MagicBlock is installed as an embedded package at `clien
 
 ## Limits
 
-- With `PayoutKeyFile` configured, the server can send queued Devnet payouts. Operators track transfers separately. A match result alone does not confirm a wallet transfer.
-- The [interim treasury](decisions/2026-12-17-interim-devnet-treasury.md) stands in for planned program custody.
-- **Phone verification is pending.** Phantom uses Android Mobile Wallet Adapter or iOS deep links. The Editor explains the phone requirement. The [local integration test](../art/evidence/ui/live-api.txt) uses simulated signatures and balances. Web3Auth sign-in is not connected.
+- [Anchored payouts](10-reconnection-and-failures.md#settlement-delays) require a verified journal and a closed pot. The [original treasury proposal](decisions/2026-12-17-interim-devnet-treasury.md) predates the [deposit decision](decisions/2026-12-17-online-client.md).
+- **WebGL sign-in verified.** The [isolated browser test](22-diagnosis.md#phantom-browser-sign-in) reached profile setup with a signed Devnet challenge. Phone sign-in and funded transactions still need verification. Native desktop uses simulated mode.

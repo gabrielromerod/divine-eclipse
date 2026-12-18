@@ -1,0 +1,5 @@
+champion,clip,frames,humanBones,minInward,maxUp,maxWristBendDeg,peakPlantGapMm,peakPoleGapMm
+Horus,Idle,73,22,0.9015,-0.0513,0.90,0.00170,0.00000
+Horus,Run,19,22,0.8026,0.0732,3.26,0.00519,0.00000
+Raijin,Idle,73,22,0.9702,-0.0782,0.79,0.00176,0.00000
+Raijin,Run,19,22,0.9703,-0.0294,3.21,0.00566,0.00000

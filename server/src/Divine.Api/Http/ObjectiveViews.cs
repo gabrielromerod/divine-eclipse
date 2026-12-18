@@ -17,6 +17,8 @@ namespace Divine.Api.Http
             expiresAt = c.ExpiresAt,
             ticksPaid = c.TicksPaid,
             accepted = c.Accepted,
+            carrier = c.Carrier,
+            proposalEndsAt = c.ProposalEndsAt,
             proposal = c.Proposal,
             agreed = c.Agreed,
             lockedSplit = c.LockedSplit,

@@ -1,0 +1,38 @@
+[
+  {
+    "seat": 0,
+    "champion": "Amaterasu",
+    "inputs": 8001,
+    "attacksAndAbilities": 680,
+    "abruptReversals": 169,
+    "longestUninterruptedStopSeconds": 144.73,
+    "longestFixedDirectionSeconds": 1.77
+  },
+  {
+    "seat": 1,
+    "champion": "Horus",
+    "inputs": 2524,
+    "attacksAndAbilities": 74,
+    "abruptReversals": 9,
+    "longestUninterruptedStopSeconds": 52.13,
+    "longestFixedDirectionSeconds": 8.8
+  },
+  {
+    "seat": 2,
+    "champion": "Ares",
+    "inputs": 2606,
+    "attacksAndAbilities": 42,
+    "abruptReversals": 2,
+    "longestUninterruptedStopSeconds": 54,
+    "longestFixedDirectionSeconds": 55.8
+  },
+  {
+    "seat": 3,
+    "champion": "Pachamama",
+    "inputs": 8012,
+    "attacksAndAbilities": 308,
+    "abruptReversals": 273,
+    "longestUninterruptedStopSeconds": 55.33,
+    "longestFixedDirectionSeconds": 141.37
+  }
+]

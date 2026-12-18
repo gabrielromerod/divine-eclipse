@@ -1,0 +1,9 @@
+2026-12-18T01:03:38.3361460Z StandaloneOSX 6000.7.0f1 Metal
+2026-12-18T01:03:39.7687410Z Test profile reached mandatory tutorial. Marking this QA fixture trained.
+2026-12-18T01:03:40.2367300Z ready
+2026-12-18T01:04:36.7769740Z m5 seats 4 non-bot participants 3
+2026-12-18T01:04:37.0332140Z paid simulated 2000000 as Zeus
+2026-12-18T01:05:07.7673130Z moved 2.01 m
+2026-12-18T01:14:21.8580350Z Eliminated
+2026-12-18T01:14:21.9054690Z Match
+2026-12-18T01:14:23.2029150Z settled m5 place 2 payout 1531186 sequence 45

@@ -1,0 +1,32 @@
+{
+  "room": "m8",
+  "mode": "simulated",
+  "phase": "Combat",
+  "savedUtc": 1797559546,
+  "recovery": "restored",
+  "step": 3729,
+  "elapsed": 124,
+  "reconnectSeconds": 60,
+  "checkpoints": [
+    30,
+    60,
+    90,
+    120
+  ],
+  "checkpointEvents": [
+    9,
+    9,
+    12,
+    15
+  ],
+  "eventCount": 18,
+  "eventSha256": "4006d3af7e853547429dcce84e623f6a8f135e70bfb08c668eab897452140da5",
+  "inputEnd": 17111,
+  "phoneCommands": 64,
+  "playerAbandoned": false,
+  "ledgerPrefixMatches": true,
+  "checkpointsMatch": true,
+  "restoredAtStep": 3729,
+  "frozenSeconds": 74,
+  "phoneCommandsAfterRestore": {}
+}

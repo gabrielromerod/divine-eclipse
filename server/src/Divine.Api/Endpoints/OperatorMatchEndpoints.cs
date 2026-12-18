@@ -35,6 +35,7 @@ namespace Divine.Api.Endpoints
                 return director.Run(() =>
                 {
                     MatchEntry entry = director.Get(id);
+                    if(entry.Mode=="solana")throw new InvalidOperationException("FORBIDDEN");
                     director.Complete(entry);
                     return Results.Ok(MatchViews.Outcome(entry));
                 });
@@ -62,6 +63,7 @@ namespace Divine.Api.Endpoints
                 return director.Run(() =>
                 {
                     MatchEntry entry = director.Get(id);
+                    if(entry.Mode=="solana")throw new InvalidOperationException("FORBIDDEN");
                     action(entry, body);
                     return Results.Ok(MatchViews.Describe(entry));
                 });

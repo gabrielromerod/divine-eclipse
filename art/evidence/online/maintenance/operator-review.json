@@ -1,0 +1,38 @@
+{
+  "scope": "Disposable VMs with test signing authority and manual phase clock. No Devnet or acceptance credit.",
+  "provisional": [
+    2800000,
+    1800000,
+    1800000,
+    1800000
+  ],
+  "alerts": [
+    "ANCHOR_MISMATCH_9",
+    "OPERATOR_RELEASE",
+    "ANCHOR_MISMATCH_9",
+    "OPERATOR_CANCEL"
+  ],
+  "settlementsBeforeResolution": 0,
+  "refunds": [
+    3000000,
+    2000000,
+    2000000,
+    2000000
+  ],
+  "finalState": "Cancelled",
+  "events": 27,
+  "root": "c1d0b50113bdddf968e77bc5ec3872d14a93bb40124e53c48614292f50925556",
+  "settlements": 1,
+  "reserve": 0,
+  "residue": 0,
+  "checkpoints": 31,
+  "lostSettlementReplies": 1,
+  "verifiedClientHistories": 4,
+  "careerTotals": {
+    "competitiveMatches": 0,
+    "profileWins": 0,
+    "pantheonWins": 0,
+    "paidEarnings": 0,
+    "rankedSeats": 0
+  }
+}

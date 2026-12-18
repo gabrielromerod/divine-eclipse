@@ -41,6 +41,7 @@ namespace DivineEclipse.Net
             {
                 request.downloadHandler = new DownloadHandlerBuffer();
                 request.timeout = 15;
+                request.redirectLimit = 0;
                 if (!string.IsNullOrEmpty(Token)) request.SetRequestHeader("Authorization", "Bearer " + Token);
                 try { await request.SendWebRequest(); }
                 catch (Exception) when (request.result != UnityWebRequest.Result.Success && request.isDone)

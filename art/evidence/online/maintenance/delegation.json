@@ -1,0 +1,353 @@
+{
+  "scope": "Local only. No signatures, real tokens or validator. CPI probe replaces the native scheduler. No acceptance credit.",
+  "sha256": "98c91ad549b0f33455b91c3117b06a4f918bdc54cc117e4d2bf7698c2efe12f7",
+  "dlpHash": "8ec3eb6ada13b8796710f30c180bc732bbfc6283454469b8e16c7422155fb467",
+  "receiverHash": "d6baaadfa16df93e129eb398ad5409e182eeb1a98af9f1f37a6893e4bb7192d7",
+  "runs": [
+    {
+      "mode": "simulated",
+      "room": "m9",
+      "rows": 73,
+      "commits": [
+        {
+          "index": 1,
+          "events": 9,
+          "finish": false,
+          "prepareCost": 58954,
+          "finalizeCost": 39669
+        },
+        {
+          "index": 2,
+          "events": 9,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 3,
+          "events": 10,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 4,
+          "events": 12,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 5,
+          "events": 21,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 6,
+          "events": 32,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 7,
+          "events": 38,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 8,
+          "events": 40,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 9,
+          "events": 41,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 10,
+          "events": 42,
+          "finish": false,
+          "prepareCost": 58954,
+          "finalizeCost": 39669
+        },
+        {
+          "index": 11,
+          "events": 47,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 12,
+          "events": 48,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 13,
+          "events": 51,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 14,
+          "events": 51,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 15,
+          "events": 51,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 16,
+          "events": 62,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 17,
+          "events": 65,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 18,
+          "events": 68,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 19,
+          "events": 73,
+          "finish": true,
+          "units": 1190
+        }
+      ],
+      "returnUnits": 80496,
+      "maxUnits": {
+        "open": 22886,
+        "delegate": 71631,
+        "write": 17628,
+        "checkpoint": 28761,
+        "return": 28981,
+        "settle": 17706
+      },
+      "rejected": [
+        "invalid delegation record",
+        "second delegation",
+        "skipped checkpoint",
+        "wrong vault",
+        "before ownership returned",
+        "duplicate settlement"
+      ],
+      "root": "ea638fc962554c7c6aa279259b05d2169947607b463cee285906d03cf76ff304",
+      "received": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "payouts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "reserve": 0,
+      "residual": 0
+    },
+    {
+      "mode": "solana",
+      "room": "m9",
+      "rows": 73,
+      "commits": [
+        {
+          "index": 1,
+          "events": 9,
+          "finish": false,
+          "prepareCost": 49954,
+          "finalizeCost": 30669
+        },
+        {
+          "index": 2,
+          "events": 9,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 3,
+          "events": 10,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 4,
+          "events": 12,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 5,
+          "events": 21,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 6,
+          "events": 32,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 7,
+          "events": 38,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 8,
+          "events": 40,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 9,
+          "events": 41,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 10,
+          "events": 42,
+          "finish": false,
+          "prepareCost": 49954,
+          "finalizeCost": 30669
+        },
+        {
+          "index": 11,
+          "events": 47,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 12,
+          "events": 48,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 13,
+          "events": 51,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 14,
+          "events": 51,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 15,
+          "events": 51,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 16,
+          "events": 62,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 17,
+          "events": 65,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 18,
+          "events": 68,
+          "finish": false,
+          "units": 1191
+        },
+        {
+          "index": 19,
+          "events": 73,
+          "finish": true,
+          "units": 1190
+        }
+      ],
+      "returnUnits": 62496,
+      "maxUnits": {
+        "open": 15386,
+        "deposit": 22782,
+        "delegate": 47631,
+        "write": 8945,
+        "checkpoint": 19761,
+        "return": 19981,
+        "settle": 44320
+      },
+      "rejected": [
+        "invalid delegation record",
+        "second delegation",
+        "skipped checkpoint",
+        "wrong vault",
+        "before ownership returned",
+        "duplicate settlement"
+      ],
+      "root": "6d21bf7a9d6d85d060bf52abc021fa5c607d304df7313d9fcb73715995e69170",
+      "received": [
+        3000000,
+        2000000,
+        3000000,
+        2000000
+      ],
+      "payouts": [
+        1000000,
+        1192298,
+        1689188,
+        4318512
+      ],
+      "reserve": 1800002,
+      "residual": 0
+    }
+  ],
+  "stress": [
+    {
+      "mode": "simulated",
+      "syntheticIntervals": 14,
+      "totalCommits": 33,
+      "modeledFees": 8000000,
+      "unusedBeforeSettlement": 4000000,
+      "afterSettlement": 0,
+      "residual": 0,
+      "payouts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "root": "ea638fc962554c7c6aa279259b05d2169947607b463cee285906d03cf76ff304"
+    },
+    {
+      "mode": "solana",
+      "syntheticIntervals": 14,
+      "totalCommits": 33,
+      "modeledFees": 8000000,
+      "unusedBeforeSettlement": 4000000,
+      "afterSettlement": 0,
+      "residual": 0,
+      "payouts": [
+        1000000,
+        1192298,
+        1689188,
+        4318512
+      ],
+      "root": "6d21bf7a9d6d85d060bf52abc021fa5c607d304df7313d9fcb73715995e69170"
+    }
+  ]
+}

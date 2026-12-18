@@ -1,0 +1,71 @@
+{
+  "physical": true,
+  "device": "Huawei MNA-LX9",
+  "androidAPI": 31,
+  "game": "com.divineeclipse.game",
+  "apkSha256": "6f836395f40e451764608c2cf1f4ea3e589127b870962817ff50583543e1d8f9",
+  "width": 1890,
+  "height": 854,
+  "frames": [
+    {
+      "image": "Preserved.jpg",
+      "originalSha256": "0a534cf404da2d6eb334cbbfa68187125df69723421ac21788b0ce8c216ec488",
+      "utcMillis": 1797555633004,
+      "sha256": "fbaa8b273545e030cd6c1af59601a3ae68d999abf733701170fd2569f773ca7f"
+    },
+    {
+      "image": "Mobile30.jpg",
+      "originalSha256": "82bbb75700001eb2aab1f1cb5ad36415cfc4e8c59d9a00b2497c3a0178f6fe6c",
+      "utcMillis": 1797555646367,
+      "sha256": "6db1a96261d1bde9c94f2c4d9aee99cdcf51969eb044f8206ccc0f623ea83155"
+    },
+    {
+      "image": "Mode.jpg",
+      "originalSha256": "5d34f2aeb225c8abe964afd6df2e093db39bd0c4d897c98bb3b6df5bddf03e18",
+      "utcMillis": 1797555664927,
+      "sha256": "71d01e62832cee8330d7bd9af8971c8ca374387deecc94db9f8ebf865557fdef"
+    },
+    {
+      "image": "Insufficient.jpg",
+      "originalSha256": "0593442e47c8d0e5792fbe6c1661908204ba9b6a1ee5fc77b5a5ec4cc5414532",
+      "utcMillis": 1797555968415,
+      "sha256": "45a75e7693ec11ffc7d1b20c1ed2069ce71ff7e076d7586a538bc45b7ff36bc7"
+    },
+    {
+      "image": "BeforePurchase.jpg",
+      "originalSha256": "1ceb93960b1f12dfc245fdb22dab6fe2933f82a78a10c8d2f25a07ea3db60bfe",
+      "utcMillis": 1797556179347,
+      "sha256": "faba439754898079150bc3337bb0213b2416d59726c356948f120c7f0cb2bb28"
+    },
+    {
+      "image": "PlatePurchased.jpg",
+      "originalSha256": "4adfa3e6c68f71dd2e23e59cb4101e0148fb9f381976047179f6b8190c122078",
+      "utcMillis": 1797556188653,
+      "sha256": "a72daaf670a9954afc0c448adda2ecac1489792a24ac72881d1159aead6c651b"
+    },
+    {
+      "image": "FirstOffer.jpg",
+      "originalSha256": "ea329d8926d76659327d8a027ff914ae47a3a7de95d0320d724447be15846032",
+      "utcMillis": 1797556016988,
+      "sha256": "6fe360483adaf35acc0ece9ebc01641254a5d9c83eeb07cc42656a6a5a799732"
+    },
+    {
+      "image": "Shared.jpg",
+      "originalSha256": "18127bff353b306ea0bfadc073665c563af231da07879ea081719797b470122e",
+      "utcMillis": 1797556133414,
+      "sha256": "ad71b81599d4e3ad0e8d2335bf91b0416e80928543da3d63c5c8cbff1eadbbaf"
+    },
+    {
+      "image": "ContractTotal.jpg",
+      "originalSha256": "d90ce1ea4a8173e49f4c251f1e4a3f101fd5ee3b5927349d162db105478a8d0c",
+      "utcMillis": 1797556144931,
+      "sha256": "d5efba92d0f5a6b5f8f2509e6317384d1c1e542094399f6b7f841c0591fe574b"
+    },
+    {
+      "image": "Personal.jpg",
+      "originalSha256": "4048fbd7867d52b759c984a36e988f496549a9f9622cf4aade702f7d62543c14",
+      "utcMillis": 1797556148176,
+      "sha256": "08c5e3b4cbd136d6741ceda772fd021ea80240f3871b70f80f325a229cc8b0b8"
+    }
+  ]
+}

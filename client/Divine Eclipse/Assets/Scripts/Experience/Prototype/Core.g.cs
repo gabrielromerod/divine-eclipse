@@ -62,7 +62,7 @@ using System.Linq;
 
     /// <summary>
     /// The four tiers every armor slot offers. The value of the chosen tier is what the player puts at risk on that
-    /// slot, so three slots at the top tier equal the 15 USDC cap. Proposed rule, pending team consensus.
+    /// slot, so three slots at the top tier equal the 15 USDC cap. Approved per-slot pricing.
     /// </summary>
     public static class ArmorTiers
     {
@@ -333,7 +333,7 @@ using System.Collections.Generic;
             if (!_state.Post($"join:{player}", "join", entries)) return;
             _state.Players.Add(player);
             _state.Stake[player] = stake;
-            _state.Pieces[player] = pieces ?? ArmorCurve.PieceValues(stake);
+            _state.Pieces[player] = pieces == null ? ArmorCurve.PieceValues(stake) : (long[])pieces.Clone();
         }
 
         /// <summary>Divide the pot 50/10/30/10 into contracts, loot, Ascension and reserve.</summary>
@@ -373,7 +373,6 @@ using System.Collections.Generic;
             if (_state.Abandoned.Contains(player)) return;
 
             List<string> recipients = _state.Eligible(except: player);
-            if (recipients.Count == 0) throw new InvalidOperationException("NO_ELIGIBLE_RECIPIENTS");
 
             long armor = _state.Ledger.Balance(Accounts.Armor(player));
             long returned = Math.Min(armor, _state.Stake[player]);
@@ -386,7 +385,7 @@ using System.Collections.Generic;
             Add(entries, Accounts.Earnings(player), Accounts.Forfeit, earnings);
             ShareEqually(entries, excess + earnings, recipients);
 
-            if (entries.Count == 0 || _state.Post($"forfeit:{player}", "forfeit", entries))
+            if (_state.Post($"forfeit:{player}", "forfeit", entries))
             {
                 _state.Abandoned.Add(player);
                 _state.Pieces[player] = new long[3];
@@ -395,7 +394,7 @@ using System.Collections.Generic;
 
         private static void ShareEqually(List<LedgerEntry> entries, long pool, List<string> recipients)
         {
-            if (pool == 0) return;
+            if (pool == 0 || recipients.Count == 0) return;
             long[] shares = LargestRemainder.SplitEqually(pool, recipients.Count);
             for (int i = 0; i < recipients.Count; i++)
                 Add(entries, Accounts.Forfeit, Accounts.Earnings(recipients[i]), shares[i]);
@@ -450,7 +449,18 @@ using System.Collections.Generic;
 
         public void Join(string player, long stake, long[]? pieces = null) => _entry.Join(player, stake, pieces);
 
-        public void StartMatch() => _entry.StartMatch();
+        public void StartMatch(IReadOnlyList<string>? roster = null)
+        {
+            // Funding order varies with network latency. All remainder ties use seat order.
+            if (roster != null) _state.Players.Sort((a, b) => Index(roster, a).CompareTo(Index(roster, b)));
+            _entry.StartMatch();
+        }
+
+        private static int Index(IReadOnlyList<string> order, string wallet)
+        {
+            for (int i = 0; i < order.Count; i++) if (order[i] == wallet) return i;
+            throw new System.InvalidOperationException("NOT_IN_ROSTER");
+        }
 
         public void CreditEarning(string sourceId, string bucket, string player, long amount) =>
             _rewards.Credit(sourceId, bucket, player, amount);
@@ -472,7 +482,8 @@ using System.Collections.Generic;
 
         public void Forfeit(string player) => _forfeit.Forfeit(player);
 
-        public Settlement Settle(IReadOnlyList<string> placements) => _settlement.Settle(placements);
+        public Settlement Settle(IReadOnlyList<string> placements, System.Func<string, int>? place = null) =>
+            _settlement.Settle(placements, place);
 
         public Settlement Cancel() => _cancellation.Cancel();
 
@@ -541,12 +552,12 @@ using System.Linq;
         public SettlementService(EconomyState state) { _state = state; }
 
         /// <param name="placements">The top finishers in order, up to three.</param>
-        public Settlement Settle(IReadOnlyList<string> placements)
+        public Settlement Settle(IReadOnlyList<string> placements, Func<string, int>? place = null)
         {
             List<string> eligible = _state.Eligible();
-            if (eligible.Count == 0) throw new InvalidOperationException("NO_ELIGIBLE_RECIPIENTS");
+            if (eligible.Count == 0) return EveryoneLeft();
 
-            var entries = PrizeEntries(placements);
+            var entries = PrizeEntries(placements, place);
             entries.AddRange(UnclaimedEntries(Accounts.Contracts, eligible));
             entries.AddRange(UnclaimedEntries(Accounts.Loot, eligible));
             if (entries.Count > 0) _state.Post("settle:distribute", "settle_distribute", entries);
@@ -556,7 +567,7 @@ using System.Linq;
             return result;
         }
 
-        private List<LedgerEntry> PrizeEntries(IReadOnlyList<string> placements)
+        private List<LedgerEntry> PrizeEntries(IReadOnlyList<string> placements, Func<string, int>? place)
         {
             var entries = new List<LedgerEntry>();
             long fund = _state.Ledger.Balance(Accounts.Ascension);
@@ -564,9 +575,18 @@ using System.Linq;
 
             long[] weights = PrizeWeights.Take(Math.Min(3, placements.Count)).ToArray();
             long[] prizes = LargestRemainder.Split(fund, weights);
-            for (int i = 0; i < prizes.Length; i++)
-                if (prizes[i] > 0)
-                    entries.Add(new LedgerEntry(Accounts.Ascension, Accounts.Earnings(placements[i]), prizes[i]));
+            int offset = 0;
+            while (offset < prizes.Length)
+            {
+                int end = offset + 1;
+                while (place != null && end < placements.Count && place(placements[end]) == place(placements[offset])) end++;
+                long pool = prizes.Skip(offset).Take(end - offset).Sum();
+                var shares = LargestRemainder.SplitEqually(pool, end - offset);
+                for (int i = offset; i < end; i++)
+                    if (shares[i - offset] > 0)
+                        entries.Add(new LedgerEntry(Accounts.Ascension, Accounts.Earnings(placements[i]), shares[i - offset]));
+                offset = end;
+            }
             return entries;
         }
 
@@ -580,6 +600,28 @@ using System.Linq;
             for (int i = 0; i < eligible.Count; i++)
                 if (shares[i] > 0) entries.Add(new LedgerEntry(bucket, Accounts.Earnings(eligible[i]), shares[i]));
             return entries;
+        }
+
+        // Each intact stake was already set aside under returned:<wallet>. Pool everything else.
+        private Settlement EveryoneLeft()
+        {
+            var entries = new List<LedgerEntry>();
+            long total = 0;
+            var protectedAccounts = new HashSet<string>(_state.Players.Select(Accounts.Returned));
+            foreach (var pair in _state.Ledger.Snapshot().OrderBy(p => p.Key, StringComparer.Ordinal))
+            {
+                if (pair.Key == Accounts.External || protectedAccounts.Contains(pair.Key) || pair.Value <= 0) continue;
+                if (pair.Key != Accounts.Pot) entries.Add(new LedgerEntry(pair.Key, Accounts.Pot, pair.Value));
+                total += pair.Value;
+            }
+            long[] weights = _state.Players.Select(p => Usdc.Ticket + _state.Stake[p]).ToArray();
+            var refunds = LargestRemainder.Split(total, weights);
+            for (int i = 0; i < refunds.Length; i++)
+                if (refunds[i] > 0) entries.Add(new LedgerEntry(Accounts.Pot, Accounts.Returned(_state.Players[i]), refunds[i]));
+            _state.Post("settle:all-abandoned", "refund_all_abandoned", entries);
+            var result = PayEveryone();
+            _state.AssertClosed();
+            return result;
         }
 
         private Settlement PayEveryone()
@@ -706,14 +748,15 @@ using System.Linq;
             IReadOnlyList<string> standings = match.FinalStandings;
             var seats = match.Roster.Select(wallet =>
             {
-                int index = standings.ToList().IndexOf(wallet);
                 Draw draw = entry.Draws[wallet];
                 result.Payouts.TryGetValue(wallet, out long payout);
-                return new SeatRecord(wallet, draw.Champion, draw.Pantheon, match.StakeOf(wallet), index < 0 ? standings.Count + 1 : index + 1, payout);
+                int place = standings.Contains(wallet) ? match.PlaceOf(wallet) : 0;
+                return new SeatRecord(wallet, draw.Champion, draw.Pantheon, match.StakeOf(wallet), place, payout);
             }).OrderBy(s => s.Place).ToList();
 
             long pot = seats.Sum(s => s.Payout) + result.PlatformReserve;
-            return new MatchRecord(entry.Id, match.State.ToString(), pot, result.PlatformReserve, endedAt, seats);
+            entry.MarkEnded(endedAt);
+            return new MatchRecord(entry.Id, match.State.ToString(), pot, result.PlatformReserve, entry.EndedAt, seats);
         }
     }
 }
@@ -792,11 +835,15 @@ using System.Collections.Generic;
         public string Type { get; }
         public IReadOnlyList<LedgerEntry> Entries { get; }
 
-        public LedgerEvent(string eventId, string type, IReadOnlyList<LedgerEntry> entries)
+        // Storage metadata in UTC seconds. Zero for simulations without a clock and pre-v6 rows.
+        public long RecordedAt { get; }
+
+        public LedgerEvent(string eventId, string type, IReadOnlyList<LedgerEntry> entries, long recordedAt = 0)
         {
             EventId = eventId;
             Type = type;
             Entries = entries;
+            RecordedAt = recordedAt;
         }
     }
 }
@@ -871,6 +918,7 @@ using System;
 namespace Divine.Core
 {
 using System.Collections.Generic;
+using System.Linq;
     /// <summary>The actions players and the server perform while a match is being played.</summary>
     public sealed partial class Match
     {
@@ -922,7 +970,8 @@ using System.Collections.Generic;
         public void Abandon(string player)
         {
             Guard.Require(IsPlaying, "WRONG_STATE");
-            if (_standings.HasAbandoned(player)) return;
+            Guard.Require(_roster.Contains(player), "NOT_IN_ROSTER");
+            if (_standings.IsOut(player)) return;
             Economy.Forfeit(player);
             _standings.MarkAbandoned(player);
             Objectives.PlayerOut(player);
@@ -931,11 +980,99 @@ using System.Collections.Generic;
             CheckForWinner();
         }
 
+        /// <summary>Resolve one simulation step as a group, before testing for a winner.</summary>
+        public void EliminateTogether(IReadOnlyDictionary<string, string?> victims, System.Func<string, double> damage)
+        {
+            Guard.Require(InCombat, "NOT_COMBAT");
+            var active = _standings.Alive;
+            foreach (var group in active.Where(victims.ContainsKey).GroupBy(damage).OrderBy(g => g.Key))
+            {
+                string first = group.First();
+                foreach (var victim in group.Reverse())
+                {
+                    if (first != victim) _standings.Tie(first, victim);
+                    Economy.Eliminate(victim, victims[victim]);
+                    _standings.MarkEliminated(victim);
+                    Objectives.PlayerOut(victim);
+                }
+            }
+            CheckForWinner();
+        }
+
+        public void Tie(string first, string next) => _standings.Tie(first, next);
+
         public void SetTiebreak(IReadOnlyList<string> survivorsBestFirst) => _standings.SetTiebreak(survivorsBestFirst);
 
         private void CheckForWinner()
         {
             if (InCombat && _standings.Alive.Count <= 1) State = MatchState.Ending;
+        }
+    }
+}
+#endregion
+
+#region src/Divine.Core/Match/Match.Recovery.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Collections.Generic;
+using System.Linq;
+    public sealed partial class Match
+    {
+        public MatchTime? Timeline => _clock as MatchTime;
+        public long Now => _clock.NowSeconds;
+        public bool Live => IsPlaying;
+
+        // A single clock edge can expire all remaining humans. Decide the winner after the batch.
+        public void ExpireTogether(IReadOnlyCollection<string> expired)
+        {
+            if (!IsPlaying) return;
+            foreach (var wallet in _roster.Players.Where(expired.Contains))
+            {
+                if (_standings.IsOut(wallet)) continue;
+                Economy.Forfeit(wallet);
+                _standings.MarkAbandoned(wallet);
+                Objectives.PlayerOut(wallet);
+                if (InCombat) _standings.MarkEliminated(wallet);
+            }
+            CheckForWinner();
+        }
+
+        public void RestoreClosed(MatchState state, Settlement result, IReadOnlyList<string> standings,
+            IReadOnlyDictionary<string, int> places, IEnumerable<string> abandoned)
+        {
+            Guard.Require(state == MatchState.Settled || state == MatchState.Cancelled, "BAD_CHECKPOINT");
+            foreach (var wallet in abandoned) _standings.MarkAbandoned(wallet);
+            foreach (var wallet in standings)
+                if (places.TryGetValue(wallet, out int rank) && rank > 0 && rank <= standings.Count)
+                    _standings.Tie(standings[rank - 1], wallet);
+            State = state;
+            _closer.Restore(result, standings);
+        }
+    }
+}
+#endregion
+
+#region src/Divine.Core/Match/Match.Refund.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Collections.Generic;
+    public sealed partial class Match
+    {
+        // Server recovery only. The caller reconciles the atomic settlement signature before entering.
+        public void RefundUnsettled(string? lateSeat)
+        {
+            Guard.Require(State == MatchState.Cancelled || State == MatchState.Settled, "WRONG_STATE");
+            if (lateSeat != null)
+            {
+                Guard.Require(State == MatchState.Cancelled && _roster.Contains(lateSeat), "BAD_LATE_RECEIPT");
+                _roster.MarkPaid(lateSeat);
+            }
+            var refunds = new Dictionary<string,long>();
+            foreach (string wallet in Paid) refunds[wallet] = Usdc.Ticket + StakeOf(wallet);
+            _closer.Restore(new Settlement(refunds, 0), new List<string>());
+            State = MatchState.Cancelled;
         }
     }
 }
@@ -983,6 +1120,9 @@ using System.Collections.Generic;
         public IReadOnlyList<string> Alive => _standings.Alive;
         public long Elapsed => _phases.Elapsed(_clock.NowSeconds);
         public long PhaseEndsAt => _phases.EndsAt(State);
+        public bool HasAbandoned(string player) => _standings.HasAbandoned(player);
+        public bool CanFinish => State == MatchState.Ending && (Alive.Count <= 1 || _standings.Ranked);
+        public int PlaceOf(string player) => _standings.Place(player, FinalStandings);
         public long StakeOf(string player) => _roster.StakeOf(player);
 
         /// <summary>The value on each armor slot of a player.</summary>
@@ -1021,9 +1161,10 @@ using System.Collections.Generic;
 
         private void BeginPreparation()
         {
-            Economy.StartMatch();
+            Economy.StartMatch(Roster);
             State = MatchState.Preparation;
             _phases.StartMatch(_clock.NowSeconds);
+            Timeline?.Started();
         }
 
         /// <summary>Advance the phase and the objectives from the clock. Safe to repeat.</summary>
@@ -1101,11 +1242,13 @@ using System.Collections.Generic;
         /// <summary>The outcome of the last close, or null while the match is still open.</summary>
         public MatchOutcome? Last { get; private set; }
 
+        public void Restore(Settlement result, IReadOnlyList<string> order) => Last = new MatchOutcome(result, order);
+
         public MatchOutcome Settle()
         {
             List<string> standings = _standings.Build();
             _objectives.CloseOut();
-            Settlement result = _economy.Settle(standings.GetRange(0, Math.Min(3, standings.Count)));
+            Settlement result = _economy.Settle(standings, w => _standings.Place(w, standings));
             PayWallets(result);
             return Last = new MatchOutcome(result, standings);
         }
@@ -1162,6 +1305,30 @@ namespace Divine.Core
 }
 #endregion
 
+#region src/Divine.Core/Match/MatchResult.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Collections.Generic;
+using System.Linq;
+    public sealed class MatchResult
+    {
+        public IReadOnlyList<string> Standings { get; }
+        public IReadOnlyList<LedgerEvent> Events { get; }
+        public IReadOnlyList<string> Abandoned { get; }
+
+        public MatchResult(MatchEntry room)
+        {
+            var game = room.Match;
+            Guard.Require(game.Result != null, "NOT_ENDED");
+            Standings = game.FinalStandings;
+            Events = room.Ledger.Events;
+            Abandoned = game.Roster.Where(game.HasAbandoned).ToArray();
+        }
+    }
+}
+#endregion
+
 #region src/Divine.Core/Match/MatchRoster.cs
 #nullable enable
 namespace Divine.Core
@@ -1192,11 +1359,11 @@ using System.Collections.Generic;
 
         /// <summary>The value on each slot: the chosen loadout, or the stake spread evenly when none was chosen.</summary>
         public long[] PiecesOf(string player) =>
-            _pieces.TryGetValue(player, out long[]? chosen) ? chosen : ArmorCurve.PieceValues(_stakes[player]);
+            _pieces.TryGetValue(player, out long[]? chosen) ? (long[])chosen.Clone() : ArmorCurve.PieceValues(_stakes[player]);
 
         public void SetLoadout(string player, long[] pieces)
         {
-            _pieces[player] = pieces;
+            _pieces[player] = (long[])pieces.Clone();
             _stakes[player] = pieces[0] + pieces[1] + pieces[2];
         }
 
@@ -1227,6 +1394,18 @@ using System.Linq;
         private readonly HashSet<string> _abandoned = new HashSet<string>();
         private IReadOnlyList<string>? _tiebreak;
 
+        private readonly Dictionary<string, string> _tiedWith = new Dictionary<string, string>();
+        public bool Ranked => _tiebreak != null;
+
+        public void Tie(string first, string next) => _tiedWith[next] = first;
+
+        public int Place(string wallet, IReadOnlyList<string> order)
+        {
+            if (_tiedWith.TryGetValue(wallet, out string? first)) wallet = first;
+            for (int i = 0; i < order.Count; i++) if (order[i] == wallet) return i + 1;
+            return order.Count + 1;
+        }
+
         public MatchStandings(MatchRoster roster) { _roster = roster; }
 
         public IReadOnlyList<string> Alive =>
@@ -1251,7 +1430,12 @@ using System.Linq;
         }
 
         /// <summary>Required when several players survive to the end. Order is best first.</summary>
-        public void SetTiebreak(IReadOnlyList<string> survivorsBestFirst) => _tiebreak = survivorsBestFirst;
+        public void SetTiebreak(IReadOnlyList<string> survivorsBestFirst)
+        {
+            var live = Alive;
+            Guard.Require(live.Count == survivorsBestFirst.Count && live.All(survivorsBestFirst.Contains), "BAD_STANDINGS");
+            _tiebreak = survivorsBestFirst.ToList();
+        }
 
         /// <summary>Survivors first, then the eliminated from last out to first out. Abandoned players are unplaced.</summary>
         public List<string> Build()
@@ -1272,6 +1456,25 @@ using System.Linq;
 }
 #endregion
 
+#region src/Divine.Core/Match/MatchStart.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Linq;
+    public sealed class MatchStart
+    {
+        public MatchEntry Room { get; }
+        public string MatchId => Room.Id;
+        public long Pot => Room.Match.Roster.Sum(w => Usdc.Ticket + Room.Match.StakeOf(w));
+        public MatchStart(MatchEntry room)
+        {
+            Guard.Require(room.Match.Roster.Count > 0 && room.Match.Paid.Count == room.Match.Roster.Count, "NOT_FUNDED");
+            Room = room;
+        }
+    }
+}
+#endregion
+
 #region src/Divine.Core/Match/MatchState.cs
 #nullable enable
 namespace Divine.Core
@@ -1280,6 +1483,33 @@ namespace Divine.Core
     public enum MatchState
     {
         Open, Funding, Preparation, Combat, SuddenDeath, Ending, Settled, Cancelled
+    }
+}
+#endregion
+
+#region src/Divine.Core/Match/MatchTime.cs
+#nullable enable
+namespace Divine.Core
+{
+
+    /// <summary>Room-local seconds. Sample the live source or replay exact previously sampled instants.</summary>
+    public sealed class MatchTime : IClock
+    {
+        private long _offset;
+        public long NowSeconds { get; private set; }
+        public long FundingAt { get; }
+        public long StartedAt { get; private set; }
+
+        public MatchTime(long createdAt) { FundingAt = NowSeconds = createdAt; }
+        public void Started() => StartedAt = NowSeconds;
+        public void Replay(long logical) => NowSeconds = logical;
+        public void Resume(long logical, long actual)
+        {
+            NowSeconds = logical;
+            _offset = actual - logical;
+        }
+
+        public void Observe(long actual) => NowSeconds = System.Math.Max(NowSeconds, actual - _offset);
     }
 }
 #endregion
@@ -1360,6 +1590,60 @@ namespace Divine.Core
 }
 #endregion
 
+#region src/Divine.Core/Match/SeatConnections.cs
+#nullable enable
+namespace Divine.Core
+{
+using System;
+using System.Collections.Generic;
+using System.Linq;
+    /// <summary>Each socket has a lease. An old socket cannot disconnect or control its replacement.</summary>
+    public sealed class SeatConnections
+    {
+        public const int Grace = 60;
+        private long _next;
+        private readonly Dictionary<string, long> _leases = new Dictionary<string, long>();
+        private readonly Dictionary<string, long> _deadlines = new Dictionary<string, long>();
+
+        public long Attach(string wallet, long now)
+        {
+            Guard.Require(!_deadlines.TryGetValue(wallet, out var end) || now < end, "RESUME_EXPIRED");
+            _deadlines.Remove(wallet);
+            return _leases[wallet] = ++_next;
+        }
+
+        public bool Owns(string wallet, long lease) => _leases.TryGetValue(wallet, out var latest) && latest == lease;
+
+        public bool Detach(string wallet, long lease, long now, bool startGrace = true)
+        {
+            if (!Owns(wallet, lease)) return false;
+            _leases.Remove(wallet);
+            if (startGrace) _deadlines[wallet] = now + Grace;
+            return true;
+        }
+
+        public void AwaitFirstConnection(IEnumerable<string> humans, long now)
+        {
+            foreach (var wallet in humans)
+                if (!_leases.ContainsKey(wallet) && !_deadlines.ContainsKey(wallet)) _deadlines.Add(wallet, now + Grace);
+        }
+
+        public Dictionary<string, long> Remaining(long now) =>
+            _deadlines.ToDictionary(p => p.Key, p => Math.Max(0, p.Value - now));
+
+        public void Restart(IEnumerable<string> humans, IReadOnlyDictionary<string, long> remaining, long now)
+        {
+            _leases.Clear();
+            _deadlines.Clear();
+            foreach (string wallet in humans)
+                _deadlines[wallet] = now + (remaining.TryGetValue(wallet, out var left) ? Math.Min(Grace, Math.Max(0, left)) : Grace);
+        }
+
+        public IReadOnlyList<string> Due(long now) => _deadlines.Where(p => p.Value <= now).Select(p => p.Key).ToList();
+    }
+}
+#endregion
+
 #region src/Divine.Core/Matchmaking/BotRoster.cs
 #nullable enable
 namespace Divine.Core
@@ -1380,6 +1664,49 @@ using System.Collections.Generic;
             var names = new List<string>();
             for (int i = 1; i <= count; i++) names.Add($"{Prefix}{matchId}-{i}");
             return names;
+        }
+    }
+}
+#endregion
+
+#region src/Divine.Core/Matchmaking/BotStake.cs
+#nullable enable
+namespace Divine.Core
+{
+using System;
+using System.Collections.Generic;
+using System.Linq;
+    /// <summary>Choose a tier using a reproducible draw. A reserve check may only lower the stake.</summary>
+    public static class BotStake
+    {
+        public static (long amount, string reason) Choose(IReadOnlyList<long> prices, string difficulty, long humanMax,
+            bool automated, int roll, long wallet, long reserve, long nextMatch)
+        {
+            if (automated) return (0, "test-zero");
+            if (humanMax == 0) return (0, "humans-zero");
+            var allowed = prices.Where(p => p >= 0 && p <= humanMax && p <= Usdc.MaxEntryStake)
+                .Append(0L).Distinct().OrderBy(v => v).ToArray();
+            if (allowed.Length == 1) return (0, "human-cap");
+            int n = allowed.Length;
+            var weights = Enumerable.Range(0, n).Select(i =>
+                difficulty == "easy" ? (n - i) * (n - i) : difficulty == "hard" ? (i + 1) * (i + 1) : 1).ToArray();
+            int draw = (roll & int.MaxValue) % weights.Sum();
+            int k = 0;
+            while (draw >= weights[k]) draw -= weights[k++];
+            long picked = allowed[k];
+            if (picked > 0 && wallet < picked + 2 * Usdc.Ticket) return (0, "wallet-reserve");
+            if (picked > 0 && reserve < nextMatch + picked) return (0, "treasury-reserve");
+            return (picked, "weighted-" + difficulty);
+        }
+
+        // All choices are made of three actual per-slot prices.
+        public static long[] Pieces(long amount)
+        {
+            var tiers = ArmorTiers.Values;
+            foreach (var body in tiers.Reverse())
+                foreach (var head in tiers)
+                    if (tiers.Contains(amount - body - head)) return new[] { head, body, amount - body - head };
+            throw new InvalidOperationException("BAD_BOT_STAKE");
         }
     }
 }
@@ -1487,6 +1814,132 @@ using System.Linq;
 }
 #endregion
 
+#region src/Divine.Core/Matchmaking/MatchDirector.Queue.cs
+#nullable enable
+namespace Divine.Core
+{
+using System;
+using System.Collections.Generic;
+using System.Linq;
+    public sealed partial class MatchDirector
+    {
+        public IBotSeats? Seats { get; set; }
+
+        public MatchEntry? Enqueue(string wallet, long stake, bool withBots = false,
+            string mode = "simulated", string difficulty = "normal", long[]? pieces = null)
+        {
+            Guard.Require(mode == "simulated" || mode == "solana", "BAD_MODE");
+            Guard.Require(difficulty == "easy" || difficulty == "normal" || difficulty == "hard", "BAD_DIFFICULTY");
+            if (stake < 0 || stake > Usdc.MaxEntryStake) throw new ArgumentOutOfRangeException(nameof(stake));
+            if (IsQueued(wallet) || OpenMatchOf(wallet) != null) throw new InvalidOperationException("ALREADY_IN_MATCH");
+            var chosen = new QueueSeat(wallet,stake,pieces);
+            if (withBots)
+                return Create(new List<QueueSeat> { chosen }, mode, difficulty);
+            string key = mode;
+            if (!_queues.TryGetValue(key, out var queue)) _queues[key] = queue = new MatchQueue(RoomSize);
+            string level = queue.Difficulty;
+            var room = queue.Add(chosen, _clock.NowSeconds, difficulty);
+            return room == null ? null : Create(room, mode, level);
+        }
+
+        public void LeaveQueue(string wallet)
+        {
+            var queue = _queues.Values.FirstOrDefault(q => q.Contains(wallet));
+            if (queue == null) throw new InvalidOperationException("NOT_QUEUED");
+            queue.Remove(wallet);
+        }
+
+        private MatchEntry Create(List<QueueSeat> room, string mode, string difficulty)
+        {
+            string id = "m" + (_counter + 1);
+            int missing = RoomSize - room.Count;
+            var bots = mode == "simulated" ? BotRoster.Names(id, missing) : ChainSeats(missing);
+            if (bots.Count > 0 && mode == "simulated" && _faucet == null) throw new InvalidOperationException("BOTS_UNAVAILABLE");
+            foreach (string bot in bots) room.Add(new QueueSeat(bot, 0));
+            Guard.Require(room.Select(p => p.Wallet).Distinct().Count() == RoomSize, "BAD_ROSTER");
+            ILedgerPort ledger = _ledgerFor(id);
+            var match = new Match(id, RoomSize, _store == null ? _clock : new MatchTime(_clock.NowSeconds), _custody, ledger);
+            foreach (var player in room) match.Join(player.Wallet, player.Stake);
+            foreach (var player in room) if (player.Pieces != null) match.SetLoadout(player.Wallet, player.Pieces);
+            var draws = ChampionDraw.For(room.Select(p => p.Wallet).ToList(), ++_counter * 7919);
+            var entry = new MatchEntry(id, match, ledger, draws, mode, bots, difficulty);
+            _matches[id] = entry;
+            _store?.Attach(entry);
+            foreach (var player in room) _openMatchOf[player.Wallet] = id;
+            if (Seats == null && mode == "simulated")
+            {
+                foreach (var bot in bots)
+                {
+                    _faucet!.Grant(bot, Usdc.Ticket, "offline bot ticket");
+                    match.Pay(bot);
+                }
+            }
+            return entry;
+        }
+
+        private List<string> ChainSeats(int count)
+        {
+            if (count == 0) return new List<string>();
+            var wallets = Seats?.Available(RoomSize) ?? new List<string>();
+            var free = wallets.Where(w => OpenMatchOf(w) == null && !IsQueued(w)).Take(count).ToList();
+            Guard.Require(free.Count == count, "BOTS_UNAVAILABLE");
+            return free;
+        }
+
+        private void FillStaleRoom()
+        {
+            if (_botFillSeconds <= 0 || _faucet == null) return;
+            foreach (var pair in _queues)
+            {
+                string level = pair.Value.Difficulty;
+                if (pair.Key == "solana" && pair.Value.Count > 0)
+                {
+                    try { ChainSeats(RoomSize - pair.Value.Count); }
+                    catch (InvalidOperationException e) when (e.Message == "BOTS_UNAVAILABLE") { continue; }
+                }
+                var room = pair.Value.TakeIfWaitedLongerThan(_botFillSeconds, _clock.NowSeconds);
+                if (room != null) Create(room, pair.Key, level);
+            }
+        }
+    }
+}
+#endregion
+
+#region src/Divine.Core/Matchmaking/MatchDirector.Storage.cs
+#nullable enable
+namespace Divine.Core
+{
+using System;
+using System.Linq;
+    public sealed partial class MatchDirector
+    {
+        private IMatchStore? _store;
+
+        public void UseStore(IMatchStore store) => _store = store;
+
+        public void Restore(MatchEntry entry)
+        {
+            _matches.Add(entry.Id, entry);
+            if (!IsLive(entry)) _recorded.Add(entry.Id);
+            else foreach (string wallet in entry.Match.Roster) _openMatchOf[wallet] = entry.Id;
+            _store?.Attach(entry);
+        }
+
+        private T Execute<T>(Func<T> action)
+        {
+            if (_store == null) return action();
+            return _store.Execute(() =>
+            {
+                T output = action();
+                foreach (var entry in _matches.Values.Where(e => e.Match.State == MatchState.Cancelled))
+                    if (_recorded.Add(entry.Id)) _history?.Record(MatchRecorder.Build(entry, _clock.NowSeconds));
+                return output;
+            }, _matches.Values);
+        }
+    }
+}
+#endregion
+
 #region src/Divine.Core/Matchmaking/MatchDirector.cs
 #nullable enable
 namespace Divine.Core
@@ -1499,7 +1952,7 @@ using System.Linq;
     /// advances every match on the clock and records wins.
     /// MVP rule: a fixed room of four, filled by the first four players in the queue.
     /// </summary>
-    public sealed class MatchDirector
+    public sealed partial class MatchDirector
     {
         public const int RoomSize = 4;
 
@@ -1510,7 +1963,7 @@ using System.Linq;
         private readonly IFaucet? _faucet;
         private readonly IMatchHistory? _history;
         private readonly long _botFillSeconds;
-        private readonly MatchQueue _queue = new MatchQueue(RoomSize);
+        private readonly Dictionary<string, MatchQueue> _queues = new Dictionary<string, MatchQueue>();
         private readonly Dictionary<string, MatchEntry> _matches = new Dictionary<string, MatchEntry>();
         private readonly Dictionary<string, string> _openMatchOf = new Dictionary<string, string>();
         private readonly HashSet<string> _recorded = new HashSet<string>();
@@ -1533,12 +1986,12 @@ using System.Linq;
         /// <summary>Everything that touches matches runs under this lock, so requests never interleave.</summary>
         public T Run<T>(Func<T> action)
         {
-            lock (_gate) return action();
+            lock (_gate) return Execute(action);
         }
 
         public IReadOnlyCollection<MatchEntry> Matches => _matches.Values.ToList();
 
-        public bool IsQueued(string wallet) => _queue.Contains(wallet);
+        public bool IsQueued(string wallet) => _queues.Values.Any(q => q.Contains(wallet));
 
         public string? OpenMatchOf(string wallet) =>
             _openMatchOf.TryGetValue(wallet, out string? id) && IsLive(_matches[id]) ? id : null;
@@ -1546,79 +1999,27 @@ using System.Linq;
         public MatchEntry Get(string id) =>
             _matches.TryGetValue(id, out MatchEntry? entry) ? entry : throw new InvalidOperationException("NOT_FOUND");
 
-        /// <summary>Join the queue. When four are waiting, a match opens and goes to funding.</summary>
-        public MatchEntry? Enqueue(string wallet, long stake, bool withBots = false)
-        {
-            if (stake < 0 || stake > Usdc.MaxEntryStake) throw new ArgumentOutOfRangeException(nameof(stake));
-            if (IsQueued(wallet) || OpenMatchOf(wallet) != null) throw new InvalidOperationException("ALREADY_IN_MATCH");
-
-            if (withBots) return Create(new List<KeyValuePair<string, long>> { new KeyValuePair<string, long>(wallet, stake) });
-            var room = _queue.Add(wallet, stake, _clock.NowSeconds);
-            return room == null ? null : Create(room);
-        }
-
-        public void LeaveQueue(string wallet)
-        {
-            if (!IsQueued(wallet)) throw new InvalidOperationException("NOT_QUEUED");
-            _queue.Remove(wallet);
-        }
-
-        private MatchEntry Create(List<KeyValuePair<string, long>> room)
-        {
-            string id = "m" + (++_counter);
-            var bots = BotRoster.Names(id, RoomSize - room.Count);
-            foreach (string bot in bots) room.Add(new KeyValuePair<string, long>(bot, room[0].Value));
-            ILedgerPort ledger = _ledgerFor(id);
-            var match = new Match(id, RoomSize, _clock, _custody, ledger);
-            foreach (var player in room) match.Join(player.Key, player.Value);
-
-            var draws = ChampionDraw.For(room.Select(p => p.Key).ToList(), _counter * 7919);
-            var entry = new MatchEntry(id, match, ledger, draws);
-            _matches[id] = entry;
-            foreach (var player in room) _openMatchOf[player.Key] = id;
-            PayForBots(match, bots, room[0].Value);
-            return entry;
-        }
-
         /// <summary>Advance every match on the clock and settle the ones that have a clear winner.</summary>
         public void Tick()
         {
             FillStaleRoom();
             foreach (MatchEntry entry in _matches.Values.ToList())
             {
-                entry.Match.Tick();
-                if (entry.Match.State == MatchState.Ending && entry.Match.Alive.Count <= 1) Complete(entry);
+                if (_store != null) _store.Advance(entry, _clock.NowSeconds);
+                else entry.Match.Tick();
+                if (entry.Match.CanFinish) Complete(entry);
             }
-        }
-
-        private void PayForBots(Match match, List<string> bots, long stake)
-        {
-            if (bots.Count == 0) return;
-            if (_faucet == null) throw new InvalidOperationException("BOTS_UNAVAILABLE");
-            foreach (string bot in bots)
-            {
-                _faucet.Grant(bot, Usdc.Ticket + stake, "bot ticket");
-                match.Pay(bot);
-            }
-        }
-
-        /// <summary>Players who waited too long start anyway, with bots in the empty seats.</summary>
-        private void FillStaleRoom()
-        {
-            if (_botFillSeconds <= 0 || _faucet == null) return;
-            var room = _queue.TakeIfWaitedLongerThan(_botFillSeconds, _clock.NowSeconds);
-            if (room != null) Create(room);
         }
 
         /// <summary>Settle a finished match and record the win. Safe to repeat.</summary>
         public Settlement Complete(MatchEntry entry)
         {
             Settlement result = entry.Match.Finish();
-            if (_recorded.Add(entry.Id) && entry.Match.FinalStandings.Count > 0 && !BotRoster.IsBot(entry.Match.FinalStandings[0]))
-            {
-                string winner = entry.Match.FinalStandings[0];
-                _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);
-            }
+            // A Devnet result stays provisional until the verified payout worker confirms it.
+            if (entry.Mode == "solana") return result;
+            if (_recorded.Add(entry.Id))
+                foreach (var winner in entry.Match.FinalStandings.Where(w => entry.Match.PlaceOf(w) == 1 && !entry.Bots.Contains(w)))
+                    _profiles.RecordWin(winner, entry.Draws[winner].Pantheon);
             _history?.Record(MatchRecorder.Build(entry, _clock.NowSeconds));
             return result;
         }
@@ -1638,13 +2039,30 @@ using System.Collections.Generic;
     public sealed class MatchEntry
     {
         public string Id { get; }
+        public string Mode { get; }
+        public string Difficulty { get; }
+        public long EndedAt { get; private set; }
+
+        public void MarkEnded(long seconds)
+        {
+            if (Match.Result != null && EndedAt == 0) EndedAt = seconds;
+        }
+        public Dictionary<string, string> StakeReasons { get; } = new Dictionary<string, string>();
+        public IReadOnlyList<string> Bots { get; }
+        public SeatConnections Connections { get; } = new SeatConnections();
+        public System.Action<string,string,string>? Journal { get; set; }
+        public void Record(string wallet, string action, string args) => Journal?.Invoke(wallet, action, args);
         public Match Match { get; }
         public ILedgerPort Ledger { get; }
         public ChampionPicks Picks { get; }
         public IReadOnlyDictionary<string, Draw> Draws => Picks.Current;
 
-        public MatchEntry(string id, Match match, ILedgerPort ledger, IReadOnlyDictionary<string, Draw> draws)
+        public MatchEntry(string id, Match match, ILedgerPort ledger, IReadOnlyDictionary<string, Draw> draws,
+            string mode = "simulated", IReadOnlyList<string>? bots = null, string difficulty = "normal")
         {
+            Mode = mode;
+            Difficulty = difficulty;
+            Bots = bots ?? System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(match.Roster, BotRoster.IsBot));
             Id = id;
             Match = match;
             Ledger = ledger;
@@ -1682,40 +2100,65 @@ using System.Linq;
 
         private sealed class Waiter
         {
-            public string Wallet = "";
-            public long Stake;
+            public QueueSeat Seat = null!;
             public long Since;
+            public string Difficulty = "normal";
         }
 
         public MatchQueue(int roomSize) { _roomSize = roomSize; }
 
-        public bool Contains(string wallet) => _waiting.Any(w => w.Wallet == wallet);
+        public string Difficulty => _waiting.Count == 0 ? "normal" : _waiting[0].Difficulty;
+        public int Count => _waiting.Count;
+        public bool Contains(string wallet) => _waiting.Any(w => w.Seat.Wallet == wallet);
 
         /// <summary>Adds a player. Returns a full room when enough are waiting, otherwise null.</summary>
-        public List<KeyValuePair<string, long>>? Add(string wallet, long stake, long now)
+        public List<QueueSeat>? Add(QueueSeat seat, long now, string difficulty = "normal")
         {
-            _waiting.Add(new Waiter { Wallet = wallet, Stake = stake, Since = now });
+            _waiting.Add(new Waiter { Seat = seat, Since = now, Difficulty = difficulty });
             if (_waiting.Count < _roomSize) return null;
             return Take(_roomSize);
         }
 
         public void Remove(string wallet)
         {
-            if (_waiting.RemoveAll(w => w.Wallet == wallet) == 0) throw new InvalidOperationException("NOT_QUEUED");
+            if (_waiting.RemoveAll(w => w.Seat.Wallet == wallet) == 0) throw new InvalidOperationException("NOT_QUEUED");
         }
 
         /// <summary>Everyone waiting once the longest wait reaches the limit, else nothing.</summary>
-        public List<KeyValuePair<string, long>>? TakeIfWaitedLongerThan(long seconds, long now)
+        public List<QueueSeat>? TakeIfWaitedLongerThan(long seconds, long now)
         {
             if (_waiting.Count == 0 || now - _waiting[0].Since < seconds) return null;
             return Take(_waiting.Count);
         }
 
-        private List<KeyValuePair<string, long>> Take(int count)
+        private List<QueueSeat> Take(int count)
         {
-            var room = _waiting.Take(count).Select(w => new KeyValuePair<string, long>(w.Wallet, w.Stake)).ToList();
+            var room = _waiting.Take(count).Select(w => w.Seat).ToList();
             _waiting.RemoveRange(0, count);
             return room;
+        }
+    }
+}
+#endregion
+
+#region src/Divine.Core/Matchmaking/QueueSeat.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Linq;
+    internal sealed class QueueSeat
+    {
+        public string Wallet {get;}
+        public long Stake {get;}
+        public long[]? Pieces {get;}
+
+        public QueueSeat(string wallet,long stake,long[]? pieces=null)
+        {
+            Wallet=wallet;Stake=stake;
+            if(pieces==null)return;
+            ArmorTiers.Validate(pieces);
+            Guard.Require(pieces.Sum()==stake,"BAD_LOADOUT");
+            Pieces=(long[])pieces.Clone();
         }
     }
 }
@@ -1871,6 +2314,8 @@ using System.Collections.Generic;
     /// <summary>Approved amounts and timings for contracts (docs/07-economy.md).</summary>
     public static class ContractRules
     {
+        public const int AltarSeconds = 15;
+        public const int SplitSeconds = 30;
         public const long AltarTick = 50_000;
         public const int AltarMaxTicks = 8;
         public const long LifeSeconds = 180;
@@ -1895,6 +2340,8 @@ using System.Collections.Generic;
         public long ExpiresAt { get; }
         public ContractState State { get; internal set; } = ContractState.Active;
         public long Paid { get; internal set; }
+        public long ProposalEndsAt { get; internal set; }
+        public string? Carrier { get; internal set; }
         public int TicksPaid { get; internal set; }
         public List<string> Accepted { get; } = new List<string>();
         public Dictionary<string, int> Proposal { get; internal set; } = new Dictionary<string, int>();
@@ -2089,16 +2536,30 @@ using System.Linq;
     {
         private readonly ContractBook _book;
 
-        public CoopNegotiation(ContractBook book) { _book = book; }
+        private readonly Func<long> _now;
+        public CoopNegotiation(ContractBook book, Func<long> now) { _book = book; _now = now; }
+
+        public void Expire()
+        {
+            foreach (var contract in _book.All)
+                if (contract.LockedSplit.Count == 0 && contract.Proposal.Count > 0 && _now() >= contract.ProposalEndsAt)
+                {
+                    contract.Proposal.Clear();
+                    contract.Agreed.Clear();
+                }
+        }
 
         public void Propose(string id, string proposer, IReadOnlyDictionary<string, int> shares)
         {
             Contract contract = Open(id);
-            if (!shares.ContainsKey(proposer)) throw new InvalidOperationException("FORBIDDEN");
-            if (shares.Count < 2 || shares.Values.Any(s => s <= 0 || s % 10 != 0) || shares.Values.Sum() != 100)
+            Expire();
+            Guard.Require(contract.Proposal.Count == 0, "SPLIT_PENDING");
+            if (shares == null || !shares.ContainsKey(proposer)) throw new InvalidOperationException("FORBIDDEN");
+            if (shares.Count < 2 || shares.Values.Any(s => s <= 0 || s > 100 || s % 10 != 0) || shares.Values.Sum() != 100)
                 throw new InvalidOperationException("SPLIT_INVALID");
             if (shares.Keys.Any(p => !contract.Accepted.Contains(p))) throw new InvalidOperationException("NOT_ACCEPTED");
 
+            contract.ProposalEndsAt = Math.Min(contract.ExpiresAt, _now() + ContractRules.SplitSeconds);
             contract.Proposal = shares.ToDictionary(p => p.Key, p => p.Value);
             contract.Agreed.Clear();
             contract.Agreed.Add(proposer);
@@ -2107,6 +2568,7 @@ using System.Linq;
         public CoopOutcome Respond(string id, string player, bool agree)
         {
             Contract contract = Open(id);
+            Guard.Require(contract.ProposalEndsAt == 0 || _now() < contract.ProposalEndsAt, "SPLIT_EXPIRED");
             if (!contract.Proposal.ContainsKey(player)) throw new InvalidOperationException("FORBIDDEN");
             if (!agree)
             {
@@ -2125,7 +2587,7 @@ using System.Linq;
         {
             Contract contract = _book.Get(id);
             Guard.Require(contract.Kind == ContractKind.DivineAlliance, "WRONG_STATE");
-            Guard.Require(contract.State == ContractState.Active && contract.LockedSplit.Count == 0, "WRONG_STATE");
+            Guard.Require(contract.State == ContractState.Active && _now() < contract.ExpiresAt && contract.LockedSplit.Count == 0, "WRONG_STATE");
             return contract;
         }
     }
@@ -2258,7 +2720,7 @@ using System.Collections.Generic;
             _match = match;
             _book = new ContractBook(economy);
             _payouts = new ContractPayouts(economy, _book, match.RosterOrder);
-            _coop = new CoopNegotiation(_book);
+            _coop = new CoopNegotiation(_book, match.Now);
             _loot = new LootBook(economy);
             _caches = new CacheBook(economy);
             _relic = new RelicBook(economy, _loot);
@@ -2284,6 +2746,16 @@ using System.Collections.Generic;
         public void AltarTick(string id, string player, int tick) { Playing(); _payouts.AltarTick(id, player, tick, _match.Now()); }
 
         public void Complete(string id, string player) { Playing(); _payouts.Complete(id, player, _match.Now()); }
+
+        public void CarryRelic(string id, string player)
+        {
+            Playing();
+            Acting(player);
+            var c = _book.Get(id);
+            Guard.Require(c.State == ContractState.Active && c.Kind == ContractKind.LostRelic &&
+                c.Carrier == null && c.Accepted.Contains(player) && c.ExpiresAt > _match.Now(), "WRONG_STATE");
+            c.Carrier = player;
+        }
 
         public void ProposeSplit(string id, string proposer, IReadOnlyDictionary<string, int> shares)
         {
@@ -2314,6 +2786,7 @@ using System.Collections.Generic;
         /// <summary>The player was eliminated or abandoned: unsecured loot returns to the map.</summary>
         public void PlayerOut(string player)
         {
+            foreach (var c in _book.All) if (c.Carrier == player) c.Carrier = null;
             _loot.DropCarriedBy(player);
             if (_relic.State == RelicState.Funded) _relic.Interrupt();
         }
@@ -2321,6 +2794,7 @@ using System.Collections.Generic;
         /// <summary>Issues a contract every 90 s until minute 12, expires old ones and funds the relic.</summary>
         public void Tick()
         {
+            _coop.Expire();
             long elapsed = _match.Elapsed();
             long start = _match.Now() - elapsed;
             for (; _nextSlot <= elapsed && _nextSlot < ContractRules.IssueUntilSeconds; _nextSlot += ContractRules.IssueEverySeconds)
@@ -2435,6 +2909,19 @@ using System.Collections.Generic;
 }
 #endregion
 
+#region src/Divine.Core/Ports/IBotSeats.cs
+#nullable enable
+namespace Divine.Core
+{
+using System.Collections.Generic;
+    public interface IBotSeats
+    {
+        List<string> Available(int count);
+        void OnHumanPayments(MatchEntry room);
+    }
+}
+#endregion
+
 #region src/Divine.Core/Ports/IClock.cs
 #nullable enable
 namespace Divine.Core
@@ -2482,6 +2969,21 @@ namespace Divine.Core
     {
         /// <summary>Credit the wallet and return its new balance. Every grant is recorded.</summary>
         long Grant(string wallet, long amount, string note);
+    }
+}
+#endregion
+
+#region src/Divine.Core/Ports/IGameEngine.cs
+#nullable enable
+namespace Divine.Core
+{
+
+    /// <summary>Only funded rooms can enter combat. Wallets and transports are outside the engine.</summary>
+    public interface IGameEngine
+    {
+        void Start(MatchStart match);
+        void AdvanceStep();
+        MatchResult? Result { get; }
     }
 }
 #endregion
@@ -2538,6 +3040,22 @@ using System.Collections.Generic;
 
         /// <summary>The player's latest matches, newest first.</summary>
         IReadOnlyList<MatchRecord> Recent(string wallet, int take);
+    }
+}
+#endregion
+
+#region src/Divine.Core/Ports/IMatchStore.cs
+#nullable enable
+namespace Divine.Core
+{
+using System;
+using System.Collections.Generic;
+    /// <summary>Make a director operation atomic with the roster, clock and economic side effects.</summary>
+    public interface IMatchStore
+    {
+        T Execute<T>(Func<T> action, IEnumerable<MatchEntry> rooms);
+        void Attach(MatchEntry entry);
+        void Advance(MatchEntry entry, long actual);
     }
 }
 #endregion

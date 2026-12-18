@@ -1,0 +1,13 @@
+✔ lost reply reconciles on a fresh read and cannot resubmit (26.763875ms)
+✔ absent receipt checks chain first and retries the identical wire (31.867167ms)
+✔ never sign for a different cluster or send after expiry (21.141666ms)
+✔ failed, changed and disappearing receipts block rather than pay again (39.318333ms)
+✔ late observed signature is checked again after block expiry (21.143792ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.567583

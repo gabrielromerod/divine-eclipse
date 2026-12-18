@@ -1,8 +1,8 @@
 # 16 · Gameplay script and what works today
 
-Start with [Menu](17-client-states-and-screens.md#first-match). **Local simulation** runs without a service. To test **Dev server**, follow [Switch to LiveBackend](17-client-states-and-screens.md#switch-to-livebackend) first. The default server and local simulation use simulated balances. The [optional phone wallet](17-wallet-and-solana-sdk.md) uses Devnet. All paths use test USDC with no real value. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are implemented pending team agreement.
+Start with [Menu](17-client-states-and-screens.md#first-match). **Local simulation** runs without a service. To test **Dev server**, follow [Switch to LiveBackend](17-client-states-and-screens.md#switch-to-livebackend) first. The default server and local simulation use simulated balances. The [optional phone wallet](17-wallet-and-solana-sdk.md) uses Devnet. All paths use test USDC with no real value. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are [approved](decisions/2026-12-17-online-rules.md).
 
-The team’s earlier four-player tests exercise the server. The [Unity gallery](../art/evidence/ui/index.html) covers the current screens. The [loopback run](../art/evidence/ui/live-api.txt) uses one Unity client, three bots and a disposable service on the same Mac.
+The [Huawei rehearsal](22-diagnosis.md#physical-android-rehearsal) covers the upgraded game, the 37-step tutorial, wallet loading and selection using the simulated queue. A [three-client match](22-diagnosis.md#physical-three-client-rehearsal) on the local server covers the altar split, a Forge purchase and settlement with one bot. The [Unity gallery](../art/evidence/ui/index.html) covers the current screens. The [loopback run](../art/evidence/ui/live-api.txt) uses one Unity client, three bots and a disposable service on the same Mac.
 
 | # | Step | What the player does | Evidence |
 | --- | --- | --- | --- |
@@ -12,12 +12,14 @@ The team’s earlier four-player tests exercise the server. The [Unity gallery](
 | 4 | Stake and queue | Choose 0 to 15 test USDC, then wait or fill with bots. | [Wallet and queue](../art/evidence/ui/proof/control-phone.txt). Earlier server checks used four humans and one human with bots. |
 | 5 | Champion pick | Choose from [16 champions](decisions/2026-12-17-sixteen-champion-pick.md) or keep the assignment. A lock reserves the entire pantheon. | [Draft and loadout](../art/evidence/ui/live-api.txt) · [Tested controls](../art/evidence/ui/proof/control-desktop.txt) |
 | 6 | Payment | Optionally select **Customize armor**, then **Review total**. Confirm 2 test USDC plus stake within the shared 60 s deadline. Unfunded rooms cancel and refund. | [Payment and cancellation](../art/evidence/ui/proof/control-tablet.txt) |
-| 7 | Preparation, 2:00 down to 0 | Race to a cache for 0.50 test USDC of armor. Carry bounty loot and use the forge in a village or sanctuary. No eliminations. Paid armor starts absorbing hits in combat. | [Match controls](../art/evidence/ui/proof/battle-phone.txt). Earlier cache and shop checks used four players. |
+| 7 | Preparation, 2:00 down to 0 | Race to a cache for 0.50 test USDC of armor. Secure carried loot at a sanctuary. Spend only [provisional match earnings](decisions/2026-12-17-mobile-earnings.md) at a village or sanctuary forge. No eliminations. Paid armor starts absorbing hits in combat. | [Match controls](../art/evidence/ui/proof/battle-phone.txt). Earlier cache and shop checks used four players. |
 | 8 | Bounty waves | Look for two gold-colored drops every minute from minute 1 to minute 4. Deliver carried loot to a sanctuary. | [Tutorial delivery](../art/evidence/ui/tablet/Tutorial-secure.jpg) · [Guided example](../art/evidence/ui/proof/demo-tablet.txt) |
 | 9 | Fight | Move, use basic attacks and fire Q, E and R. Check armor damage and provisional earnings. | [Ordinary first place](../art/evidence/ui/proof/fight-desktop.txt). In the earlier four-player test a hit reduced durability from 315 to 240 while health stayed full. |
 | 10 | Eclipse | Stay inside the safe zone as it shrinks from minute 5. Look for regional warnings. | [Guided warnings and boundary](../art/evidence/ui/proof/demo-phone.txt) |
 | 11 | Altars, contracts, relic | Accept a public offer, stand on a purple altar, reach the orange pickup or hold the funded center alone for 20 s at minute 12. | [Contract acceptance](../art/evidence/ui/proof/battle-desktop.txt) · [Objective examples](../art/evidence/ui/proof/demo-desktop.txt) |
 | 12 | End | Watch after elimination or return Home. Review standings, armor returned, gross payout, net change, settlement and history. | [Endings](../art/evidence/ui/proof/ending-phone.txt) · [Tiebreak](../art/evidence/ui/proof/tie-tablet.txt) · [History](../art/evidence/ui/proof/record-desktop.txt) |
+
+During an online match, open the options panel to review what leaving would cost. If a credit, an armor break or a pickup changes the totals before the server accepts, [review the updated amounts](15-api-guide-for-unity.md#reviewed-departure) or cancel to keep playing. The match continues while the dialog is open. The [remote phone run](22-diagnosis.md#remote-android-settlement) shows how to recover a pending receipt after restarting the game.
 
 ## Map colors
 
@@ -29,8 +31,8 @@ The minimap and the arena use the same legend. All amounts below are simulated t
 | Gold (diamond) | Armor cache | Four near the center. The first player to arrive gets 0.50 USDC of armor, even with no stake. It equips armor directly |
 | Green | Sanctuary | Secures carried loot. Also a shop |
 | Pink | Village | A shop, in each region |
-| Purple | Altar | While an Altar of Faith contract is open, standing on it earns 0.05 USDC every 5 s, up to 8 times |
-| Orange | Lost relic point | Reaching it completes the Lost Relic contract |
+| Purple | Altar | While an Altar of Faith contract is open, holding it alone earns 0.05 test USDC every 15 s of control, up to 8 times |
+| Orange | Lost relic point | Carry it to a sanctuary to complete the Lost Relic contract |
 | Red (big ring) | Central relic | Appears at minute 12. Hold it alone for 20 s to win the relic fund |
 | Red (dot) | Rival champion in sight | Can be attacked. Its armor breaks into your earnings |
 | Cyan (dot) | Allied champion | Pantheon teammate, harmless during preparation |
@@ -38,6 +40,10 @@ The minimap and the arena use the same legend. All amounts below are simulated t
 | Gray | Creatures | Camps, buffs and bosses, who give XP and never USDC |
 
 Shops accept only provisional earnings. Prices are light 0.25, reinforced 0.50, heavy 1.00 and divine 2.00 USDC.
+
+## Review a server match
+
+Open the [local review page](../art/evidence/online/bots/index.html) from a checkout. Select a difficulty and search for a decision such as `retreat` or `deliver`. The map interpolates server samples. The panel reports HP, the last orders and verified ledger counts. These [calibration matches](22-diagnosis.md#bot-calibration) used local simulated funds.
 
 ## Landing page
 
@@ -47,10 +53,10 @@ From `landing-gods/`, run `npm ci` with the committed lockfile. The [package scr
 
 ## What is not built or not checked
 
-- The walkthrough uses simulated funds. Phone authorization and Devnet transfers need a device test. Program custody and MagicBlock settlement remain planned.
-- [Guided previews](17-client-states-and-screens.md#guided-demos) cover future rules. The current server still needs operator completion for Divine Alliance and some multi-survivor finishes.
-- A new client process can restore a local mock match. A dropped socket can rejoin the running service. The server cannot reconstruct active combat from SQLite after its own restart.
+- The walkthrough uses simulated funds. Phone authorization and Devnet transfers need a device test. [WebGL sign-in](22-diagnosis.md#phantom-browser-sign-in) reached profile setup. The [program](../programs/README.md) restricts deposits and settlement from the server treasury. Live MagicBlock and token receipts are pending.
+- [Guided previews](17-client-states-and-screens.md#guided-demos) cover future rules. Divine Alliance completes when everyone in the agreed split meets at one altar. The server ranks survivors and pools tied prizes automatically.
+- A new client process can restore a local mock match. A dropped socket can rejoin the running service. [Server replay](22-diagnosis.md#recovery-checks) restores rooms and checks all stored economic events.
 - The armor ring shows piece count. The champion mesh does not change with purchased armor.
-- The three layout sets are Unity render targets. Physical mobile performance, two-computer multiplayer and a broad human playtest are still open.
+- The three layout sets are Unity render targets. The [Huawei rehearsal](22-diagnosis.md#physical-four-seat-recovery) includes measured Android frame intervals, memory and battery temperature. Other devices and a broader human playtest remain open.
 
 [Screen map and adapter checklist](17-client-states-and-screens.md) · [Unity API](15-api-guide-for-unity.md) · [Documentation index](README.md)

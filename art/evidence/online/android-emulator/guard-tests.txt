@@ -1,0 +1,12 @@
+test_sensors (test_android_metrics.StatsTest.test_sensors) ... ok
+test_surface (test_android_metrics.StatsTest.test_surface) ... ok
+test_windowing (test_android_metrics.StatsTest.test_windowing) ... ok
+test_ignore_other_apps (test_android_target.GuardTest.test_ignore_other_apps) ... ok
+test_only_read_package_digest (test_android_target.GuardTest.test_only_read_package_digest) ... ok
+test_preserve_port_owners (test_android_target.GuardTest.test_preserve_port_owners) ... ok
+test_reverse_after_build (test_android_target.GuardTest.test_reverse_after_build) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

@@ -35,6 +35,7 @@ app.MapShop();
 app.MapCatalog(); app.MapArmor(); app.MapRankings();
 app.MapStats();
 app.MapPayments();
+app.MapProofs();
 app.MapPlay();
 app.MapOperatorMoney();
 app.MapOperatorMatches();

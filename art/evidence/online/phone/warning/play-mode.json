@@ -1,0 +1,60 @@
+{
+  "scope": "Unity Editor Play Mode. Synthetic balance changes during a live dialog.",
+  "before": {
+    "summary": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "tests": [
+      {
+        "fullName": "DivineEclipse.Experience.PlayTests.JourneyHudStates.Phone",
+        "status": "Failed",
+        "duration": 2.7807478,
+        "message": "  Expected: String containing \"0.05 test USDC\"\n  But was:  \"Eligible players share 0.50 test USDC in earnings and excess armor. You drop 0 carried pickups. Up to 6.00 test USDC of intact armor can return. Your 2.00 test USDC ticket stays spent.\"\n"
+      }
+    ]
+  },
+  "after": {
+    "summary": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "tests": [
+      {
+        "fullName": "DivineEclipse.Experience.PlayTests.JourneyHudStates.Desktop",
+        "status": "Passed",
+        "duration": 1.6056309,
+        "message": null
+      },
+      {
+        "fullName": "DivineEclipse.Experience.PlayTests.JourneyHudStates.Phone",
+        "status": "Passed",
+        "duration": 0.8160618,
+        "message": null
+      },
+      {
+        "fullName": "DivineEclipse.Experience.PlayTests.JourneyHudStates.Tablet",
+        "status": "Passed",
+        "duration": 0.6233126,
+        "message": null
+      }
+    ]
+  },
+  "captures": [
+    "ExitAfterBreak-1280.png",
+    "ExitAfterBreak-1560.png",
+    "ExitAfterBreak-960.png",
+    "ExitBefore-1280.png",
+    "ExitBefore-1560.png",
+    "ExitBefore-960.png",
+    "ExitRecheck-1280.png",
+    "ExitRecheck-1560.png",
+    "ExitRecheck-960.png"
+  ]
+}

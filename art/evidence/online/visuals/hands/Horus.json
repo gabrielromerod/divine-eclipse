@@ -1,0 +1,82 @@
+{
+  "before": {
+    "Idle": {
+      "handSamples": 146,
+      "minInward": 0.0142,
+      "maxPalmZ": 0.3256,
+      "maxWristDeg": 13.62,
+      "maxAxisBendDeg": 31.057
+    },
+    "Run": {
+      "handSamples": 38,
+      "minInward": -0.094,
+      "maxPalmZ": 0.9999,
+      "maxWristDeg": 27.371,
+      "maxAxisBendDeg": 21.832
+    }
+  },
+  "after": {
+    "Idle": {
+      "handSamples": 146,
+      "minInward": 0.9016,
+      "maxPalmZ": -0.0506,
+      "maxWristDeg": 0.799,
+      "maxAxisBendDeg": 0.79
+    },
+    "Run": {
+      "handSamples": 38,
+      "minInward": 0.8026,
+      "maxPalmZ": 0.0732,
+      "maxWristDeg": 3.37,
+      "maxAxisBendDeg": 3.259
+    }
+  },
+  "motion": {
+    "Idle": {
+      "frames": 73,
+      "seconds": 2.4,
+      "loopJointGapMm": 0.0,
+      "stanceSlideMm": null,
+      "reachOverflowMm": 0,
+      "maxSocketTurn": [
+        0.27,
+        37,
+        "RightHand"
+      ],
+      "maxSignRotationDeg": 0.271,
+      "peakTurnFrame": 2
+    },
+    "Run": {
+      "frames": 19,
+      "seconds": 0.6,
+      "loopJointGapMm": 0.0,
+      "stanceSlideMm": 0.0128,
+      "reachOverflowMm": 0,
+      "maxSocketTurn": [
+        11.56,
+        5,
+        "LeftSign"
+      ],
+      "maxSignRotationDeg": 5.217,
+      "peakTurnFrame": 6
+    }
+  },
+  "geometry": {
+    "Idle": {
+      "deepest": [
+        1,
+        "RightFoot",
+        -0.0
+      ],
+      "groups": {}
+    },
+    "Run": {
+      "deepest": [
+        1,
+        "LeftFoot",
+        0.0
+      ],
+      "groups": {}
+    }
+  }
+}

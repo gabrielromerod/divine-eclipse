@@ -131,6 +131,7 @@ namespace DivineEclipse.Experience
             Sync();
             var game=run.Game;
             var receipt=run.Statement.Receipt(game.FinalStandings.ToArray(),game.Result.Payouts,game.State.ToString(),run.Bank.NowSeconds);
+            receipt.SetPlaces(User.wallet,receipt.standings.Select(game.PlaceOf).ToArray());
             receipt.heroes=receipt.standings.Select(w=>run.Entry.Draws[w].Champion).ToArray();
             receipt.champion=run.Entry.Draws[User.wallet].Champion;
             receipt.pantheon=run.Entry.Draws[User.wallet].Pantheon;

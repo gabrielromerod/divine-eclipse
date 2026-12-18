@@ -13,7 +13,8 @@ namespace Divine.Combat
             Objectives o = match.Objectives;
             return new
             {
-                loot = o.Loot.Where(d => (d.State == LootState.OnMap && fight.World.IsVisible(d)) || d.State == LootState.Carried).Select(d =>
+                loot = o.Loot.Where(d => (d.State == LootState.OnMap && fight.World.IsVisible(d)) ||
+                    (d.State == LootState.Carried && fight.VisibleTo(fight.IndexOf(wallet),fight.IndexOf(d.Carrier)))).Select(d =>
                 {
                     var at = d.State == LootState.Carried ? Carrier(fight, d) : map.LootAt(d.Id);
                     return new { id = d.Id, x = At(at?.x), z = At(at?.z), carried = d.State == LootState.Carried, mine = d.Carrier == wallet };
@@ -27,7 +28,8 @@ namespace Divine.Combat
                 atShop = AtShop(fight, wallet),
                 altars = map.Altars.Select(s => new { x = s.Point.x, z = s.Point.z, r = s.Radius }).ToArray(),
                 sanctuaries = map.Sanctuaries.Select(s => new { x = s.Point.x, z = s.Point.z, r = s.Radius }).ToArray(),
-                lostRelic = new { x = map.LostRelic?.Point.x ?? 0, z = map.LostRelic?.Point.z ?? 0, active = Open(match, ContractKind.LostRelic) },
+                lostRelic = new { x = map.LostRelic?.Point.x ?? 0, z = map.LostRelic?.Point.z ?? 0, active = o.ContractsFor(wallet).Any(c => c.State == ContractState.Active && c.Kind == ContractKind.LostRelic && c.Carrier == null),
+                    mine = o.ContractsFor(wallet).Any(c => c.Carrier == wallet && c.State == ContractState.Active) },
                 altarOpen = Open(match, ContractKind.AltarOfFaith),
                 relic = new
                 {

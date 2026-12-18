@@ -3,6 +3,7 @@
   "references": [
     "DivineEclipse.Experience",
     "DivineEclipse.Arena",
+    "com.solana.unity_sdk",
     "UnityEngine.TestRunner",
     "UnityEditor.TestRunner"
   ],
@@ -11,7 +12,10 @@
   ],
   "overrideReferences": true,
   "precompiledReferences": [
-    "nunit.framework.dll"
+    "nunit.framework.dll",
+    "Solana.Unity.Wallet.dll",
+    "Solana.Unity.Rpc.dll",
+    "Chaos.NaCl.dll"
   ],
   "defineConstraints": [
     "UNITY_INCLUDE_TESTS"

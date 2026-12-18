@@ -6,7 +6,7 @@ Source: design doc §9 · [Spanish original](source/Divine_Eclipse.es.md)
 
 ## Prototype coverage
 
-The [offline Unity journey](17-client-states-and-screens.md) includes onboarding, local bot matches and saved receipts. The [connected prototype](16-gameplay-script.md) supports four seats, bot fill, champion picks, server-authoritative combat and simulated accounting. The [sixteen-character practice roster](06-match-flow.md#local-arena-practice) is separate. Prototype tests do not establish Devnet custody, rollup settlement or mobile acceptance. The checklist below retains the full acceptance requirements.
+The [offline Unity journey](17-client-states-and-screens.md) includes onboarding, local bot matches and saved receipts. The [connected prototype](16-gameplay-script.md) supports four seats, bot fill, champion picks, server-authoritative combat and simulated accounting. The [sixteen-character practice roster](06-match-flow.md#local-arena-practice) is separate. Prototype tests do not establish Devnet custody, rollup settlement or mobile acceptance. The [Huawei rehearsal](22-diagnosis.md#physical-android-rehearsal) reached the online simulated queue after all 37 lessons. The six phone scenarios require MagicBlock, including the simulated rooms.
 
 ## Planned scope
 
@@ -21,7 +21,7 @@ The [offline Unity journey](17-client-states-and-screens.md) includes onboarding
 
 ## MVP acceptance criteria
 
-- [ ] Complete at least 20 end-to-end test matches with four simultaneous players and zero critical settlement errors.
+- [ ] Complete the [20 distinct four-seat matches](decisions/2026-12-17-online-acceptance.md) with zero critical settlement errors, no duplicate payments and zero remaining in every pot. [Seven local slots passed](22-diagnosis.md#four-seat-network-acceptance). Thirteen anchored slots remain.
 - [ ] Validate the 60 FPS target on supported devices and verify the 30 FPS mode.
 - [ ] Demonstrate the game on Android and iOS with builds and tests on both systems.
 - [ ] Verify reconnection within 60 seconds and abandonment when the window expires.

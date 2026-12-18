@@ -1,0 +1,8 @@
+{
+  "disposable": true,
+  "releasePlayer": false,
+  "injectedFiles": {
+    "MenuController.cs": "39019d51b0e1db5d7dbf9f154c5497aa1827d35dbf60d6ead04868be61b3e69a",
+    "OnlinePeer.cs": "3483286e8a53cbcdbd5e310b65c74e7867458baf0fba7e1de82f3732159465ab"
+  }
+}

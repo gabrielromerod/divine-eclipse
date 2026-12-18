@@ -1,0 +1,237 @@
+{
+  "zone": "Inca",
+  "secondsPerStart": 75,
+  "testHz": 30,
+  "before": [
+    "Failed Divine.Tests.BotLeashTests.SupportClearsOrLeavesTheTwoCamps(x: 30, z: -58) [394 ms]",
+    "Longest uninterrupted chase 75s, 17 health resets, 0 clears",
+    "Failed Divine.Tests.BotLeashTests.SupportClearsOrLeavesTheTwoCamps(x: 29, z: -65) [379 ms]",
+    "Longest uninterrupted chase 75s, 17 health resets, 0 clears",
+    "Failed Divine.Tests.BotLeashTests.SupportClearsOrLeavesTheTwoCamps(x: 37, z: -56) [412 ms]",
+    "Longest uninterrupted chase 75s, 17 health resets, 0 clears",
+    "Failed!  - Failed:     3, Passed:     1, Skipped:     0, Total:     4, Duration: 1 s - Divine.Tests.dll (net10.0)"
+  ],
+  "after": [
+    {
+      "champion": "Inti",
+      "level": "easy",
+      "x": 29,
+      "z": -65,
+      "longest": 8,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Inti",
+      "level": "easy",
+      "x": 30,
+      "z": -58,
+      "longest": 8,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Inti",
+      "level": "easy",
+      "x": 37,
+      "z": -56,
+      "longest": 7,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Inti",
+      "level": "easy",
+      "x": 41,
+      "z": -47,
+      "longest": 4,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Inti",
+      "level": "hard",
+      "x": 29,
+      "z": -65,
+      "longest": 8,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Inti",
+      "level": "hard",
+      "x": 30,
+      "z": -58,
+      "longest": 8,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Inti",
+      "level": "hard",
+      "x": 37,
+      "z": -56,
+      "longest": 7,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Inti",
+      "level": "hard",
+      "x": 41,
+      "z": -47,
+      "longest": 3,
+      "resets": 0,
+      "clears": 7
+    },
+    {
+      "champion": "Inti",
+      "level": "normal",
+      "x": 29,
+      "z": -65,
+      "longest": 8,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Inti",
+      "level": "normal",
+      "x": 30,
+      "z": -58,
+      "longest": 7,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Inti",
+      "level": "normal",
+      "x": 37,
+      "z": -56,
+      "longest": 7,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Inti",
+      "level": "normal",
+      "x": 41,
+      "z": -47,
+      "longest": 4,
+      "resets": 0,
+      "clears": 7
+    },
+    {
+      "champion": "Pachamama",
+      "level": "easy",
+      "x": 29,
+      "z": -65,
+      "longest": 11,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Pachamama",
+      "level": "easy",
+      "x": 30,
+      "z": -58,
+      "longest": 11,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Pachamama",
+      "level": "easy",
+      "x": 37,
+      "z": -56,
+      "longest": 11,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Pachamama",
+      "level": "easy",
+      "x": 41,
+      "z": -47,
+      "longest": 7,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Pachamama",
+      "level": "hard",
+      "x": 29,
+      "z": -65,
+      "longest": 10,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Pachamama",
+      "level": "hard",
+      "x": 30,
+      "z": -58,
+      "longest": 10,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Pachamama",
+      "level": "hard",
+      "x": 37,
+      "z": -56,
+      "longest": 10,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Pachamama",
+      "level": "hard",
+      "x": 41,
+      "z": -47,
+      "longest": 7,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Pachamama",
+      "level": "normal",
+      "x": 29,
+      "z": -65,
+      "longest": 11,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Pachamama",
+      "level": "normal",
+      "x": 30,
+      "z": -58,
+      "longest": 11,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Pachamama",
+      "level": "normal",
+      "x": 37,
+      "z": -56,
+      "longest": 11,
+      "resets": 0,
+      "clears": 6
+    },
+    {
+      "champion": "Pachamama",
+      "level": "normal",
+      "x": 41,
+      "z": -47,
+      "longest": 8,
+      "resets": 0,
+      "clears": 6
+    }
+  ],
+  "counters": {
+    "longest": "Consecutive seconds targeting either of the two minor camps",
+    "resets": "Increases in health of either guardian",
+    "clears": "Champion clears of all camps during the sample"
+  }
+}

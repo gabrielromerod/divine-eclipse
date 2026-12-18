@@ -9,7 +9,13 @@ namespace DivineEclipse.Net
     [Serializable] public sealed class FaucetReply { public long balance; }
     [Serializable] public sealed class QueueReply { public string status, matchId; }
 
-    [Serializable] public sealed class HistoryRow { public string id, state; public int place; public long payout; }
+    [Serializable] public sealed class HistoryRow
+    {
+        public string id,state,mode,champion,pantheon;
+        public int place;
+        public long payout,endedAt;
+        public bool abandoned;
+    }
 
     [Serializable] public sealed class ChampionRow { public string champion, pantheon, takenBy; public bool mine, pantheonMine; }
 
@@ -70,10 +76,10 @@ namespace DivineEclipse.Net
 
     [Serializable] public sealed class MeReply
     {
-        public string wallet, openMatchId, name, country;
+        public string wallet, openMatchId, name, country,mode;
         public long balance;
         public int wins;
-        public bool queued;
+        public bool queued,openMatchAbandoned;
         public HistoryRow[] history;
     }
 
@@ -81,7 +87,11 @@ namespace DivineEclipse.Net
 
     [Serializable] public sealed class ConfigReply
     {
-        public string rulesVersion, walletMode, cluster;
+        public string rulesVersion, walletMode, cluster, treasury, mint, ledger, program;
+        public string[] modes,difficulties;
+        public long[] armorTiers;
+        public int checkpointSeconds,altarSeconds,tickCap,negotiationSeconds,reconnectSeconds,maxLagMs,botFillSeconds;
+        public long altarTick;
         public long ticket, maxEntryStake, maxArmor;
         public int roomSize, fundingSeconds, preparationSeconds, combatEndSeconds, suddenDeathSeconds;
         public CurveReply curve;
@@ -91,19 +101,31 @@ namespace DivineEclipse.Net
 
     [Serializable] public sealed class PlayerRow
     {
-        public string wallet, champion, pantheon;
+        public string wallet, champion, pantheon,stakeReason;
+        public bool bot,abandoned;
         public long stake;
         public bool paid, alive;
     }
 
     [Serializable] public sealed class MatchReply
     {
-        public string id, state;
-        public long phaseEndsAt;
+        public string id, state, mode, difficulty;
+        public long now,phaseEndsAt;
         public PlayerRow[] players;
     }
 
-    [Serializable] public sealed class ChainInfo { public string treasury, mint, cluster; }
+    [Serializable] public sealed class ChainInfo
+    {
+        public string treasury,mint,cluster,program,room,matchKey,state,wire,signature;
+        public int seat;
+        public long until;
+    }
+    [Serializable] public sealed class ProofReply
+    {
+        public string status,reason,ledgerUrl,ticket,ticketUrl,settlement,settlementUrl,payout,payoutUrl,transferId;
+        public bool anchored;
+        public long pendingAmount;
+    }
     [Serializable] public sealed class IntentReply { public long amount, ticket, stake, deadline; public string reference; public ChainInfo chain; }
-    [Serializable] public sealed class PayReply { public string payment, state; }
+    [Serializable] public sealed class PayReply { public string payment, state,signature; }
 }

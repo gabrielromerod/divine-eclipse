@@ -9,11 +9,8 @@ namespace Divine.Tests.Api
     public class ApiChainPaymentTests
     {
         private const string Treasury = "Treasury1111111111111111111111111111111111";
-        private static readonly string[] Wallets =
-        {
-            "Aaaa1111111111111111111111111111111111111111", "Bbbb1111111111111111111111111111111111111111",
-            "Cccc1111111111111111111111111111111111111111", "Dddd1111111111111111111111111111111111111111",
-        };
+        private static readonly TestWallet[] Identities = Enumerable.Range(0,4).Select(_ => new TestWallet()).ToArray();
+        private static readonly string[] Wallets = Identities.Select(v => v.Address).ToArray();
 
         private sealed class FakeChain : IChainPayments
         {
@@ -34,7 +31,7 @@ namespace Divine.Tests.Api
             string match = "";
             foreach (string wallet in Wallets)
             {
-                players[wallet] = await rig.Login(wallet);
+                players[wallet] = await Identities.Single(w => w.Address == wallet).Login(rig);
                 var body = await ApiRig.Json(await players[wallet].PostAsJsonAsync("/queue", new { stake = 0 }));
                 if (body.TryGetProperty("matchId", out var id) && id.ValueKind == System.Text.Json.JsonValueKind.String) match = id.GetString()!;
             }

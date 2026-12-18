@@ -1,0 +1,241 @@
+{
+  "match": "m4",
+  "scope": "One game-only USB interruption. No airplane mode. Local simulated match only.",
+  "samples": 369,
+  "initialJoin": [
+    {
+      "observedAt": 1797554196609,
+      "state": "Preparation",
+      "time": 1797554196,
+      "steps": 2,
+      "savedAt": 1797554196,
+      "grace": 59,
+      "out": false,
+      "events": 5
+    },
+    {
+      "observedAt": 1797554197626,
+      "state": "Preparation",
+      "time": 1797554197,
+      "steps": 32,
+      "savedAt": 1797554197,
+      "grace": 58,
+      "out": false,
+      "events": 9
+    }
+  ],
+  "interruptedMillis": 1797554323845,
+  "restoredMillis": 1797554332828,
+  "durationMillis": 8983,
+  "windows": [
+    {
+      "observedAt": 1797554323539,
+      "state": "Combat",
+      "time": 1797554323,
+      "steps": 3810,
+      "savedAt": 1797554323,
+      "grace": null,
+      "out": false,
+      "events": 12
+    },
+    {
+      "observedAt": 1797554324053,
+      "state": "Combat",
+      "time": 1797554323,
+      "steps": 3826,
+      "savedAt": 1797554324,
+      "grace": 60,
+      "out": false,
+      "events": 12
+    },
+    {
+      "observedAt": 1797554324568,
+      "state": "Combat",
+      "time": 1797554324,
+      "steps": 3841,
+      "savedAt": 1797554324,
+      "grace": 59,
+      "out": false,
+      "events": 12
+    },
+    {
+      "observedAt": 1797554325592,
+      "state": "Combat",
+      "time": 1797554325,
+      "steps": 3871,
+      "savedAt": 1797554325,
+      "grace": 58,
+      "out": false,
+      "events": 12
+    },
+    {
+      "observedAt": 1797554326626,
+      "state": "Combat",
+      "time": 1797554326,
+      "steps": 3902,
+      "savedAt": 1797554326,
+      "grace": 57,
+      "out": false,
+      "events": 12
+    },
+    {
+      "observedAt": 1797554327661,
+      "state": "Combat",
+      "time": 1797554327,
+      "steps": 3934,
+      "savedAt": 1797554327,
+      "grace": 56,
+      "out": false,
+      "events": 15
+    },
+    {
+      "observedAt": 1797554328688,
+      "state": "Combat",
+      "time": 1797554328,
+      "steps": 3964,
+      "savedAt": 1797554328,
+      "grace": 55,
+      "out": false,
+      "events": 15
+    },
+    {
+      "observedAt": 1797554329718,
+      "state": "Combat",
+      "time": 1797554329,
+      "steps": 3995,
+      "savedAt": 1797554329,
+      "grace": 54,
+      "out": false,
+      "events": 15
+    },
+    {
+      "observedAt": 1797554330749,
+      "state": "Combat",
+      "time": 1797554330,
+      "steps": 4026,
+      "savedAt": 1797554330,
+      "grace": 53,
+      "out": false,
+      "events": 15
+    },
+    {
+      "observedAt": 1797554331779,
+      "state": "Combat",
+      "time": 1797554331,
+      "steps": 4057,
+      "savedAt": 1797554331,
+      "grace": 52,
+      "out": false,
+      "events": 15
+    },
+    {
+      "observedAt": 1797554332551,
+      "state": "Combat",
+      "time": 1797554332,
+      "steps": 4080,
+      "savedAt": 1797554332,
+      "grace": 51,
+      "out": false,
+      "events": 15
+    },
+    {
+      "observedAt": 1797554333580,
+      "state": "Combat",
+      "time": 1797554333,
+      "steps": 4111,
+      "savedAt": 1797554333,
+      "grace": 50,
+      "out": false,
+      "events": 15
+    },
+    {
+      "observedAt": 1797554334097,
+      "state": "Combat",
+      "time": 1797554333,
+      "steps": 4127,
+      "savedAt": 1797554334,
+      "grace": null,
+      "out": false,
+      "events": 15
+    }
+  ],
+  "actionsAfterRecovery": {
+    "Ability": 3,
+    "Attack": 2,
+    "ContractAccept": 1,
+    "Input": 243
+  },
+  "abandoned": false,
+  "first": {
+    "observedAt": 1797554190020,
+    "state": "Funding",
+    "time": 1797554189,
+    "steps": 0,
+    "savedAt": 1797554190,
+    "grace": null,
+    "out": false,
+    "events": 0
+  },
+  "last": {
+    "observedAt": 1797554554756,
+    "state": "Settled",
+    "time": 1797554554,
+    "steps": 10715,
+    "savedAt": 1797554554,
+    "grace": null,
+    "out": false,
+    "events": 52
+  },
+  "fundedBalance": 20000000,
+  "settledBalance": 18565000,
+  "credits": [
+    {
+      "seq": 22,
+      "atUtc": 1797554421,
+      "id": "m4:altar:c1:2",
+      "type": "credit_altar_tick",
+      "source": "contract-reserve",
+      "baseUnits": 50000
+    },
+    {
+      "seq": 25,
+      "atUtc": 1797554436,
+      "id": "m4:altar:c1:5",
+      "type": "credit_altar_tick",
+      "source": "contract-reserve",
+      "baseUnits": 50000
+    },
+    {
+      "seq": 28,
+      "atUtc": 1797554451,
+      "id": "m4:altar:c1:8",
+      "type": "credit_altar_tick",
+      "source": "contract-reserve",
+      "baseUnits": 50000
+    },
+    {
+      "seq": 51,
+      "atUtc": 1797554554,
+      "id": "m4:settle:distribute",
+      "type": "settle_distribute",
+      "source": "ascension",
+      "baseUnits": 340000
+    },
+    {
+      "seq": 51,
+      "atUtc": 1797554554,
+      "id": "m4:settle:distribute",
+      "type": "settle_distribute",
+      "source": "contracts",
+      "baseUnits": 50000
+    },
+    {
+      "seq": 51,
+      "atUtc": 1797554554,
+      "id": "m4:settle:distribute",
+      "type": "settle_distribute",
+      "source": "loot",
+      "baseUnits": 25000
+    }
+  ]
+}

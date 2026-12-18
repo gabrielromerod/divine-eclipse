@@ -1,0 +1,8 @@
+baseline rules simulated 4 2000000 120
+simulated ticket 2000000 Collected Funding
+simulated ticket 2000000 Collected Preparation
+WS true frames 14 movement [ 2, 12.4, 0 ] [ 41, 5.25, 0 ]
+WS true frames 14 movement [ 2, -12.4, 0 ] [ 41, -5.25, 0 ]
+resume after 62s disconnected, welcome true expected expired
+multi-survivor state after match deadline SuddenDeath
+same SQLite, restart NOT_FOUND expected restored match

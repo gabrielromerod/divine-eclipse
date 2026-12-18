@@ -1,60 +1,73 @@
-# Money flow, from entry to payout
+# From entry to payout
 
-This page maps every movement of USDC in the current build, who signs it, which endpoint carries it, and what is still missing. Amounts are in USDC base units (1 USDC = 1,000,000). The cluster is Devnet, and the coins are test coins.
+All token amounts are **Devnet test USDC**. One unit in the API is one millionth of a test USDC. The four-seat server uses integers throughout. See the [economy](07-economy.md), [wallet path](17-wallet-and-solana-sdk.md) and [current evidence](22-diagnosis.md).
+
+## Two ways to play
+
+| Match mode | Entry and custody | Ledger and payment |
+| --- | --- | --- |
+| `simulated` | Development sign-in and a simulated balance. No token transfers. | SQLite closes the pot. The judge configuration also records a simulated journal on MagicBlock. The local test configuration skips the anchor. |
+| `solana` | Each human signs in and pays from Phantom. Each bot uses its own server test wallet. The treasury holds the tickets and stakes. | The worker verifies the returned ledger, closes the match once and sends all funded payouts in a single program transaction. Deployment and funded play still need [Devnet evidence](22-diagnosis.md#devnet-operations). |
+
+A room has one mode. A missing wallet or a low treasury cannot convert a funded seat to a simulated one. Native desktop offers simulated play. The Android and browser wallet paths still need end-to-end testing.
 
 ```mermaid
-flowchart LR
-    W["Player wallet<br/>Phantom"] -->|"1. signs 2.00 + armor stake"| T["Treasury<br/>server custody"]
-    T -->|"2. server confirms on chain"| M["Match pot"]
-    M --> L["Game ledger<br/>(server, no chain)"]
-    L -->|"3. contracts, loot, armor, prizes"| L
-    L -->|"4. settlement JSON"| S["payouts + reserve"]
-    S -->|"5. queued, signed by custody key"| P["Payout worker"]
-    P -->|"6. USDC transfer"| W
-    S -->|"reserve stays"| T
+flowchart TD
+    P["Player or bot<br/>2.00 plus armor"] -->|Signed deposit| T["Treasury test USDC account"]
+    T -->|Receipt per seat| S[".NET match and SQLite event log"]
+    M["Simulated entry<br/>No tokens"] --> S
+    S -->|Event IDs and mode| E["Delegated MagicBlock journal"]
+    E -->|30 second commits| C["Solana Devnet checkpoints"]
+    C -->|Sealed return| V{"Entries agree and pot is zero?"}
+    V -->|Funded and verified| A["One settlement transaction"]
+    V -->|Simulated and verified| D["Record anchor only"]
+    V -->|No| H["Retry or hold payouts"]
+    A --> W["Players receive net amounts"]
+    A --> R["Reserve stays in treasury"]
+    classDef base fill:#201B40,stroke:#D3A960,color:#FFF2D9
+    classDef pause fill:#541E32,stroke:#DF8798,color:#FFF2D9
+    class T,S,E,C,V,A,D,W,R,P,M base
+    class H pause
 ```
 
 ## The steps
 
-| # | Step | Who signs | Carried by | Status |
-| --- | --- | --- | --- | --- |
-| 0 | Fund the wallet with USDC and a little SOL | Player, in the wallet app | Wallet app (buy) or faucets on Devnet | Outside the game |
-| 1 | Sign in with the wallet | Player's wallet | `POST /auth/challenge`, `POST /auth/verify` | Server done and tested. Phantom on a phone untested |
-| 2 | Quote the armor stake | Nobody | `GET /stake-quote`, `POST /matches/{id}/pick` | Done |
-| 3 | Pay ticket plus stake to the treasury | Player's wallet | `POST /matches/{id}/payment-intent`, then `payment-confirm` | Server confirms by chain balances and accepts each signature once. Never run with a real transfer |
-| 4 | Play: contracts, loot, shop, armor breaks | Nobody. The server moves ledger entries | `GET /matches/{id}/ledger`, `/shop`, `/contracts` | Done, simulated ledger, no chain involved |
-| 5 | Close the pot and compute who gets what | Server | `GET /matches/{id}/settlement` | Done. The pot closes at exactly zero |
-| 6 | Queue one payout per winner and refund | Server custody key | `chain_transfers` table, `GET /operator/transfers` | Done and tested with a fake chain |
-| 7 | Send the transfer on Devnet | Custody key | `PayoutWorker` every 5 seconds | Written. Off until `PayoutKeyFile` is set. Never sent for real |
+| Step | Who acts | What the player or operator can check |
+| --- | --- | --- |
+| Sign in | The player signs a one-use challenge with Phantom or a development identity in simulated mode. | `GET /config`, `POST /auth/challenge`, `POST /auth/verify`. The Devnet cluster, test mint and treasury come from the server. |
+| Choose a loadout | The player picks a champion and armor. The server validates the three prices and [available funds](decisions/2026-12-17-online-reserve.md). | `GET /stake-quote`, `POST /matches/{id}/pick` and `/loadout`. A zero stake still costs a 2,000,000-unit ticket. |
+| Pay | The treasury countersigns an expiring quote. The player signs the exact deposit. Only the private worker submits it. | `POST /matches/{id}/payment-intent` and `/payment-confirm`. A [checked SPL transfer](../programs/divine-ledger/src/seats.rs) between the two associated accounts and the seat receipt succeed together. A pending response still needs confirmation. |
+| Play | The authoritative server records transfers by event ID. The worker writes the ordered journal and commits every 30 seconds. | `GET /matches/{id}/ledger?after=0`, `/checkpoints` and `/proof`. Rewards, armor, forfeits and refund entries are provisional. No per-tick wallet transaction occurs. |
+| Close | The server computes payouts and the reserve. The worker checks event order, checkpoint receipts, undelegation, balances and transfer IDs. | `GET /matches/{id}/result` and `/settlement` give the accounting outcome. `/proof` separately reports the chain status and pending amount. |
+| Settle | The server custody key signs the [program settlement](../programs/divine-ledger/src/settlement.rs). | Each positive payout goes to the recorded player's associated token account. A shared transaction signature is expected. Each recipient keeps a distinct durable transfer ID. A credit becomes final when the transaction confirms. |
 
 ## The output contract
 
-The game ledger hands the chain exactly this. Everything inside the match stays on the server, so the chain only sees entry and exit.
+For example, four tickets with zero stake produce 8,000,000 units. This illustrative subset of [the response](../server/src/Divine.Api/Http/MatchViews.cs) sums to 7,200,000 in payouts and 800,000 in reserve.
 
 ```json
 {
   "id": "match-id",
   "state": "Settled",
+  "mode": "solana",
   "standings": ["walletA", "walletB", "walletC", "walletD"],
-  "payouts": { "walletA": 2650000, "walletB": 1840000, "walletC": 1500000, "walletD": 2210000 },
+  "payouts": { "walletA": 2650000, "walletB": 1840000, "walletC": 1500000, "walletD": 1210000 },
   "platformReserve": 800000
 }
 ```
 
-The payouts and the reserve add up to the pot (8,000,000 in the four-player build). Each payout gets a unique transfer ID (`match_id` and wallet), so a retry never pays twice.
+The separate [proof response](../server/src/Divine.Api/Chain/ProofView.cs) gives the ticket, the anchor link for a verified match, the settlement and the caller's payout. A match with local evidence only stays unanchored. A simulated journal never authorizes token movement.
+
+## Delays and cancellation
+
+During a rollup outage, play continues on the durable server ledger. The worker retries with backoff and reconciles each attempt against the on-chain receipts. It requires a verified event history and returned journal before token settlement. It cannot pay from local records alone.
+
+A mismatch or 15 minutes without verification places the room on hold. An operator checks `GET /operator/settlements/alerts` and can request `POST /operator/settlements/{id}/release` or `/cancel`. Release repeats verification. Resolve an ambiguous settlement signature before cancellation. A fully unpaid cancellation returns each confirmed deposit with zero platform reserve under [§10](10-reconnection-and-failures.md).
 
 ## Who holds which key
 
-- Each player's key stays in their own wallet app. The game and the server never see it.
-- The server needs its own **custody key** to send payouts. It is created with `dotnet run --project server/src/Divine.Api -- new-payout-key server/payout-key.key.json`, which prints only the public address. The file is ignored by git.
-- The address the team pasted from Phantom is public. It can receive tickets, but nothing can send from it without that wallet's key. For payouts, the custody key's address is the treasury instead.
-- This is an interim design. The plan in [architecture](08-architecture.md) moves custody to a program. See the [interim treasury decision](decisions/2026-12-17-interim-devnet-treasury.md).
+Players keep their own keys in their wallets. Only the server has the Devnet custody key. The treasury address belongs to that key. Keep all lab keypairs, passwords and the program key in the ignored `server/secrets/` directory. No client file should supply a treasury, mint or private key. See the [program instructions](../programs/README.md) and [recovery decision](decisions/2026-12-17-online-reconciliation.md).
 
 ## What is missing to close the cycle
 
-1. Create the custody key and fund its address with Devnet SOL and Devnet USDC.
-2. Set `PayoutKeyFile` in `server/.env`. This makes the key's address the treasury.
-3. Prove Phantom: connect, sign in, and sign the ticket transfer on a phone.
-4. Run one real match: four tickets in, payouts out, and compare the balances with `/operator/transfers`.
-5. Persist match state in the database. Today a match lives in memory.
-6. Refunds on a cancelled match: the code queues them like payouts, but they have not been tried on chain.
+The [operation log](22-diagnosis.md#devnet-operations) tracks funding and deployment. External acceptance still requires verified wallet approvals, MagicBlock commitments, returned state, funded settlements and refunds. Local tests and the simulated rehearsal cannot establish those results.

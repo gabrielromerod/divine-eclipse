@@ -1,0 +1,1 @@
+{"mode":"simulated","room":"m1","seats":4,"networkClients":2,"offlineBeforeCrash":1,"termination":"SIGKILL","prior":{"tick":3641,"x":7.08,"z":0},"first":{"tick":3649,"x":7.08,"z":0},"phase":"Combat","ledgerPrefix":10,"tickets":4,"duplicates":0,"clientBalance":18000000,"restoredClients":2}

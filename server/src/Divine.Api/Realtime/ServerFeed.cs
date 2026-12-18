@@ -43,7 +43,7 @@ namespace Divine.Api.Realtime
             match = MatchViews.Describe(entry),
             you = _wallet,
             champion = entry.Draws[_wallet].Champion,
-            armor = entry.Match.Economy.ArmorValue(_wallet),
+            armor = entry.Match.Paid.Contains(_wallet) ? entry.Match.Economy.ArmorValue(_wallet) : 0,
             earnings = entry.Ledger.Balance(Accounts.Earnings(_wallet)),
             lastSeq = _seq,
         };
@@ -63,7 +63,7 @@ namespace Divine.Api.Realtime
             for (; _seq < events.Count; _seq++)
             {
                 LedgerEvent e = events[_seq];
-                messages.Add(new { type = "LedgerEvent", seq = _seq + 1, eventId = e.EventId, kind = e.Type,
+                messages.Add(new { type = "LedgerEvent", seq = _seq + 1, eventId = e.EventId, kind = e.Type, recordedAt = e.RecordedAt,
                     entries = e.Entries.Select(x => new { x.From, x.To, x.Amount }) });
                 touched |= e.Entries.Any(x => x.From.EndsWith(":" + _wallet) || x.To.EndsWith(":" + _wallet));
             }
@@ -82,7 +82,7 @@ namespace Divine.Api.Realtime
         {
             foreach (Contract c in entry.Match.Objectives.ContractsFor(_wallet))
             {
-                string now = $"{c.State}|{c.Accepted.Count}|{c.Proposal.Count}|{c.Agreed.Count}|{c.LockedSplit.Count}|{c.TicksPaid}";
+                string now = $"{c.State}|{c.Accepted.Count}|{c.Carrier}|{c.ProposalEndsAt}|{c.Proposal.Count}|{c.Agreed.Count}|{c.LockedSplit.Count}|{c.TicksPaid}";
                 if (!_contracts.TryGetValue(c.Id, out string? before)) messages.Add(new { type = "ContractOffered", contract = ObjectiveViews.Contract(c) });
                 else if (before != now) messages.Add(new { type = ContractEvent(c), contract = ObjectiveViews.Contract(c) });
                 _contracts[c.Id] = now;

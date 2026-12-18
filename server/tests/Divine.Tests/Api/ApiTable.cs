@@ -9,13 +9,14 @@ namespace Divine.Tests.Api
         public static readonly string[] Names = { "zeus", "pacha", "ra", "inti" };
         private static readonly long[] Stakes = { 3_000_000, 15_000_000, 0, 0 };
 
-        public ApiRig Rig { get; } = new ApiRig();
+        private ApiTable(bool mixedHost) => Rig = new ApiRig(mixedHost ? "solana" : null);
+        public ApiRig Rig { get; }
         public Dictionary<string, HttpClient> Players { get; } = new Dictionary<string, HttpClient>();
         public string MatchId { get; private set; } = "";
 
-        public static async Task<ApiTable> SeatFour(long wallet = 30_000_000)
+        public static async Task<ApiTable> SeatFour(long wallet = 30_000_000, bool mixedHost = false)
         {
-            var table = new ApiTable();
+            var table = new ApiTable(mixedHost);
             for (int i = 0; i < 4; i++)
             {
                 await table.Rig.Grant(Names[i], wallet);

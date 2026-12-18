@@ -1,0 +1,2 @@
+dotnet test --no-restore (10.0.405), release rules batch
+Passed!  - Failed:     0, Passed:   173, Skipped:     0, Total:   173, Duration: 3 s - Divine.Tests.dll (net10.0)

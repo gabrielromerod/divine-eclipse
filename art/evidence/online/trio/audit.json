@@ -1,0 +1,111 @@
+{
+  "room": "m3",
+  "mode": "simulated",
+  "difficulty": "normal",
+  "state": "Settled",
+  "anchored": false,
+  "scope": "Supplemental simulated rehearsal on one Mac. Excluded from phone acceptance.",
+  "seconds": 400,
+  "pot": 8000000,
+  "reserve": 1000004,
+  "eventIds": 40,
+  "eventDigestsVerified": 40,
+  "events": {
+    "join": 4,
+    "start": 1,
+    "grant_armor": 4,
+    "reserve_contract": 3,
+    "credit_altar_tick": 8,
+    "secure_loot": 2,
+    "break_armor": 12,
+    "credit_contract": 2,
+    "buy_armor": 2,
+    "settle_distribute": 1,
+    "settle_payout": 1
+  },
+  "accountsAtZero": 15,
+  "residue": 0,
+  "seats": [
+    {
+      "champion": "Athena",
+      "role": "bot",
+      "place": 1,
+      "stake": 0,
+      "payout": 4409997,
+      "altarTicks": 0,
+      "actions": {},
+      "payoutComponents": {
+        "earnings": 2909997,
+        "armor": 1500000,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Amaterasu",
+      "role": "WebGL",
+      "place": 2,
+      "stake": 0,
+      "payout": 1209999,
+      "altarTicks": 1,
+      "actions": {
+        "Ability": 10,
+        "Attack": 11,
+        "ContractAccept": 2,
+        "CoopRespond": 1,
+        "Input": 22
+      },
+      "payoutComponents": {
+        "earnings": 1209999,
+        "armor": 0,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Ra",
+      "role": "macOS QA peer",
+      "place": 3,
+      "stake": 0,
+      "payout": 830000,
+      "altarTicks": 0,
+      "actions": {
+        "Ability": 81,
+        "Attack": 81,
+        "Input": 2
+      },
+      "payoutComponents": {
+        "earnings": 830000,
+        "armor": 0,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Inti",
+      "role": "Android emulator",
+      "place": 4,
+      "stake": 0,
+      "payout": 550000,
+      "altarTicks": 7,
+      "actions": {
+        "Ability": 2,
+        "Attack": 2,
+        "Input": 39
+      },
+      "payoutComponents": {
+        "earnings": 550000,
+        "armor": 0,
+        "returned": 0
+      }
+    }
+  ],
+  "alliances": [
+    {
+      "seq": 35,
+      "id": "m3:complete:c3",
+      "shares": [
+        400000,
+        400000
+      ],
+      "digest": "223bd6c7cb1f9606add239babe810c7485fc63d0c86e5a2268ad1a3519f0f328"
+    }
+  ]
+}

@@ -8,9 +8,9 @@ The [server prototype](16-gameplay-script.md) implements a four-seat match with 
 
 ## Server follow-up
 
-- Obtain team consensus on the [two-minute preparation and contract-funded armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md). Keep the eclipse start at minute 5.
-- Verify [the client journey](17-client-states-and-screens.md) on two computers and physical mobile devices. The loopback test covers reconnect to the same running process. Rebuilding an active fight after a server restart and enforcing the planned [disconnect window](10-reconnection-and-failures.md) still need server work.
-- Test the contract and split controls with human teammates. The prototype still needs an operator to complete Divine Alliance. Validate the operator console separately from its API.
+- Verify the [approved online rules](decisions/2026-12-17-online-rules.md), including two-minute preparation, contract-funded caches, 16 picks and per-slot pricing. Eclipse start remains at minute 5. See [baseline failures](22-diagnosis.md).
+- Complete [the client journey](17-client-states-and-screens.md) on two computers, a fresh Android test wallet and a signed iPhone. The [Huawei cross-play test](22-diagnosis.md#physical-three-client-rehearsal) used the local ledger with both other clients on one Mac. [Local recovery checks](22-diagnosis.md#recovery-checks) cover process restart and disconnect expiry.
+- Test the contract and split controls with human teammates. Test willing partners reaching the same altar after agreeing on the split. Validate the operator console separately from its API.
 - Move tutorial completion and portrait choice into the shared profile when its API supports them. Until then the Live adapter stores these fields locally and the queue gate is client-side.
 
 ## Arena practice · December 16, 2026
@@ -25,7 +25,7 @@ The [server prototype](16-gameplay-script.md) implements a four-seat match with 
 
 The following tasks concern the competitive game. [Local practice](06-match-flow.md#local-arena-practice) keeps combat, exploration and progression in memory. Contract, loot and sanctuary objects have no settlement behavior.
 
-- Compare the four server champions with the approved stats, abilities, XP and hitboxes. Balance the other twelve separately for full-game play.
+- Balance the [sixteen selectable champions](decisions/2026-12-17-sixteen-champion-pick.md) in network matches. Compare targeting, timing, XP and hitboxes with the approved values.
 - Test regional events, path closures and safe-zone transitions with networked players.
 - Verify all six contract types against the implemented subset, including issuance, reservations, expiry, splits and relic funding.
 - Reuse the server’s integer accounting and rounding tests when validating the Devnet adapters.
@@ -33,10 +33,10 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 ## Security and integration
 
 - Validate the [30 Hz authoritative fight](../server/src/Divine.Combat/Match/MatchCombat.cs) under latency and packet loss. Check prediction, interpolation, abandonment and recovery.
-- Run the [Phantom connection check](17-wallet-and-solana-sdk.md#check-a-phone-connection) on Android and iOS. Verify first login and reconnection after sign-out with the runtime wallet options. The simulated integration test does not exercise either phone adapter.
-- Implement the [wallet decision](decisions/2026-12-16-wallet-usdc.md). Verify SDK ticket payments, custody, live ledger credits, altar ticks, forfeits, 30-second checkpoints and one Devnet wallet settlement after undelegation.
-- Test cancellations, retries, idempotency, and USDC conservation. Validate protections against objective manipulation, duplicate payments, and collusion, including coordinated abandonment.
-- Build and test on Android and iOS.
+- Run the [Phantom connection check](17-wallet-and-solana-sdk.md#check-a-phone-connection) on Android and iOS. Verify first login and reconnection after sign-out with the runtime wallet options. The [offline wallet checks](22-diagnosis.md#phone-wallet-protocol) exercise serialization and callbacks. They cannot validate the installed Phantom app or its approval prompts.
+- Validate the [Devnet program and wallet adapters](22-diagnosis.md#program-verification) in [the 13 anchored matches](decisions/2026-12-17-online-acceptance.md). Verify SDK ticket payments, custody, live ledger credits, altar ticks, forfeits, 30-second checkpoints and one Devnet wallet settlement after undelegation.
+- Repeat the [offline cancellation and refund checks](22-diagnosis.md#cancellation-after-a-provisional-result) on Devnet. Verify retries, idempotency and USDC conservation. Validate protections against objective manipulation, duplicate payments, and collusion, including coordinated abandonment.
+- Complete the [six Android acceptance scenarios](22-diagnosis.md#four-seat-network-acceptance) on MagicBlock. The [Android build and unsigned iPhone build](22-diagnosis.md#player-builds) passed. The iPhone still needs signing, installation and tests on hardware.
 
 ## Playtesting and release
 
@@ -48,8 +48,7 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 
 ## Wallet economy questions
 
-- If everyone abandons, who receives forfeited USDC? No recipient or fallback has been approved.
-- If control breaks partway through a 15-second altar interval, does the unfinished interval pause or restart? Paid ticks always stand.
+- Test the [approved fallback and paused altar intervals](decisions/2026-12-17-online-rules.md). Everyone abandoning returns intact armor first, then divides the rest in proportion to entries.
 - If a participant later abandons after another player forfeits, when should the ledger finalize the eligible recipient list? The final split must exclude all who abandoned.
 
 ## Paid armor questions
@@ -79,11 +78,11 @@ Editor checks covered movement, pickup, delivery, pause, timeout, restart, and C
 
 These notes flag ambiguities in the source. They do not change the design.
 
-- **Standings.** [§6](06-match-flow.md) orders survivors after sudden death. How should simultaneous eliminations be ranked, including a final elimination that leaves no survivor?
+- [Standings](decisions/2026-12-17-online-rules.md) use total damage for simultaneous eliminations. Test exact ties with all four seats.
 - **Relic funding.** [§6](06-match-flow.md) and [§7](07-economy.md#the-final-eclipse-and-pot-closure) protect active contract reserves at minute 12. Does carried but unsecured loot count as available, and can later expirations increase the relic reward?
 - **Reserved USDC.** [§7](07-economy.md#divine-contracts) reserves the full reward at issue. [§8](08-architecture.md) couples credit with a budget reduction. How should the ledger represent both steps so the same amount is deducted only once?
-- **Settlement boundary.** [§8](08-architecture.md) schedules settlement at match end. [§10](10-reconnection-and-failures.md) preserves amounts already settled on cancellation. At what exact point does a credit become final if settlement is interrupted?
-- **Token custody on MagicBlock.** [Research](decisions/2026-12-17-magicblock-token-research.md) finds the Ephemeral SPL Token program and hosted API usable on Devnet with the same test USDC mint. Should the team reverse "Ephemeral SPL Token remains out of scope", and does the vault have to belong to our own program?
+- [Settlement finality](decisions/2026-12-17-online-ledger.md) requires confirmed settlement. Verify reconciliation on Devnet.
+- [Treasury custody](decisions/2026-12-17-online-modes.md) stays on Devnet with the server custody key. Ephemeral SPL Token custody remains outside this release.
 
 ---
 

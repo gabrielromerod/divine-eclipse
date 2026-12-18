@@ -8,7 +8,11 @@ namespace Divine.Api.Realtime
         /// <summary>The realtime channel: <c>/ws/matches/{id}</c>, one connection per player per match.</summary>
         public static void MapRealtime(this WebApplication app)
         {
-            app.UseWebSockets();
+            app.UseWebSockets(new WebSocketOptions
+            {
+                KeepAliveInterval = TimeSpan.FromSeconds(5),
+                KeepAliveTimeout = TimeSpan.FromSeconds(8)
+            });
             app.Map("/ws/matches/{id}", async (string id, HttpContext http, AuthService auth, MatchDirector director, CombatHub hub) =>
             {
                 if (!http.WebSockets.IsWebSocketRequest)

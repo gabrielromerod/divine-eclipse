@@ -1,0 +1,48 @@
+{
+  "scope": "Offline only. MatchLab, two in-memory VMs, disposable signers. No Devnet or acceptance credit.",
+  "level": "normal",
+  "labSha256": "bf9546ff27da8fa470543268e851d36e491963c55334cec716cf8918050866e5",
+  "apiSha256": "1bc6096a28eccfab83ae02d1a997f547e57ef83489b7dfa8a02c10c4f0436a69",
+  "publicEndpointStatus": 404,
+  "events": 56,
+  "checkpoints": 10,
+  "deposits": 4,
+  "lostSettlementReplies": 1,
+  "settlements": 1,
+  "receipts": 4,
+  "incoming": [
+    2000000,
+    2000000,
+    2000000,
+    2000000
+  ],
+  "payout": [
+    3429998,
+    1529999,
+    400000,
+    1465000
+  ],
+  "reserve": 1175003,
+  "accounts": 15,
+  "residue": 0,
+  "stakes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "decisions": 543,
+  "checkpointOffsetsSeconds": [
+    0,
+    15,
+    31,
+    45,
+    60,
+    76,
+    90,
+    105,
+    121,
+    135
+  ],
+  "clock": "ManualClock, two game seconds per wall second. Baseline before the fix."
+}

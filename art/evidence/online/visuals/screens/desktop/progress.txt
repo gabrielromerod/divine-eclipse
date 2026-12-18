@@ -1,0 +1,32 @@
+Starting
+initialized 1280x720 at 10
+fx 0 Rise 0.520
+fx 0 Touch 0.390
+fx 3 Touch 0.390
+still 10 Draft-Poseidon
+fx 10 Touch 0.390
+fx 13 Touch 0.390
+fx 16 Touch 0.390
+fx 19 Touch 0.390
+still 26 Draft-Horus
+fx 26 Touch 0.390
+fx 29 Touch 0.390
+fx 32 Touch 0.390
+fx 35 Touch 0.390
+fx 38 Touch 0.390
+still 45 Draft-Raijin
+fx 45 Touch 0.390
+fx 48 Touch 0.390
+fx 51 Touch 0.390
+fx 54 Touch 0.390
+fx 57 Touch 0.390
+still 64 Draft-Pachamama
+Inspected 16 champion previews.
+fx 64 Touch 0.390
+still 68 Draft-back
+fx 68 Touch 0.390
+fx 68 Touch 0.390
+still 72 Stage-connecting
+still 76 Stage-signing
+still 80 Stage-confirming
+PASS

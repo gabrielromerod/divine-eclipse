@@ -1,0 +1,25 @@
+{
+  "scenario": "handset",
+  "physical": true,
+  "apkSha256": "6268d741eb120569e846450e560173cabe4a1fe1cd13a0cdbddde266570d288f",
+  "startUtcMillis": 1797554125753,
+  "endUtcMillis": 1797554652466,
+  "report": {
+    "framesWithInterval": 20868,
+    "secondsObserved": 351.002,
+    "missingOrDisjointWindows": 16,
+    "meanPresentedFPS": 59.45,
+    "p95FrameMs": 16.7,
+    "peakPssKiB": 864254,
+    "batteryCelsius": [
+      29.0,
+      29.0
+    ],
+    "memorySamples": 64,
+    "temperatureSamples": 64
+  },
+  "segments": 0,
+  "room": "m4",
+  "sampleStartUtcMs": 1797554195649,
+  "sampleStopUtcMs": 1797554566419
+}

@@ -1,0 +1,210 @@
+{
+  "scope": "Loopback only. Four disposable player keys and a substitute second signer. Manual clock, local VM replay without signature checks. No Devnet or acceptance credit.",
+  "releaseVerifierRejectedAllTestEnvelopes": true,
+  "players": [
+    {
+      "seat": 0,
+      "frames": 28,
+      "resumes": 2,
+      "steps": 83,
+      "orders": 31,
+      "errors": [],
+      "observedLedgerEvents": 27
+    },
+    {
+      "seat": 1,
+      "frames": 28,
+      "resumes": 1,
+      "steps": 83,
+      "orders": 30,
+      "errors": [],
+      "observedLedgerEvents": 27
+    },
+    {
+      "seat": 2,
+      "frames": 27,
+      "resumes": 1,
+      "steps": 83,
+      "orders": 29,
+      "errors": [],
+      "observedLedgerEvents": 27
+    },
+    {
+      "seat": 3,
+      "frames": 26,
+      "resumes": 1,
+      "steps": 83,
+      "orders": 28,
+      "errors": [],
+      "observedLedgerEvents": 27
+    }
+  ],
+  "deposits": 4,
+  "retries": 8,
+  "checkpoints": [
+    {
+      "index": 1,
+      "elapsed": 30,
+      "sequence": 9
+    },
+    {
+      "index": 2,
+      "elapsed": 60,
+      "sequence": 9
+    },
+    {
+      "index": 3,
+      "elapsed": 90,
+      "sequence": 10
+    },
+    {
+      "index": 4,
+      "elapsed": 120,
+      "sequence": 10
+    },
+    {
+      "index": 5,
+      "elapsed": 150,
+      "sequence": 10
+    },
+    {
+      "index": 6,
+      "elapsed": 180,
+      "sequence": 11
+    },
+    {
+      "index": 7,
+      "elapsed": 210,
+      "sequence": 11
+    },
+    {
+      "index": 8,
+      "elapsed": 240,
+      "sequence": 11
+    },
+    {
+      "index": 9,
+      "elapsed": 270,
+      "sequence": 13
+    },
+    {
+      "index": 10,
+      "elapsed": 300,
+      "sequence": 13
+    },
+    {
+      "index": 11,
+      "elapsed": 330,
+      "sequence": 13
+    },
+    {
+      "index": 12,
+      "elapsed": 360,
+      "sequence": 15
+    },
+    {
+      "index": 13,
+      "elapsed": 390,
+      "sequence": 15
+    },
+    {
+      "index": 14,
+      "elapsed": 420,
+      "sequence": 15
+    },
+    {
+      "index": 15,
+      "elapsed": 450,
+      "sequence": 17
+    },
+    {
+      "index": 16,
+      "elapsed": 480,
+      "sequence": 17
+    },
+    {
+      "index": 17,
+      "elapsed": 510,
+      "sequence": 17
+    },
+    {
+      "index": 18,
+      "elapsed": 540,
+      "sequence": 19
+    },
+    {
+      "index": 19,
+      "elapsed": 570,
+      "sequence": 19
+    },
+    {
+      "index": 20,
+      "elapsed": 600,
+      "sequence": 19
+    },
+    {
+      "index": 21,
+      "elapsed": 630,
+      "sequence": 21
+    },
+    {
+      "index": 22,
+      "elapsed": 660,
+      "sequence": 21
+    },
+    {
+      "index": 23,
+      "elapsed": 690,
+      "sequence": 21
+    },
+    {
+      "index": 24,
+      "elapsed": 720,
+      "sequence": 23
+    },
+    {
+      "index": 25,
+      "elapsed": 750,
+      "sequence": 23
+    },
+    {
+      "index": 26,
+      "elapsed": 780,
+      "sequence": 23
+    },
+    {
+      "index": 27,
+      "elapsed": 810,
+      "sequence": 24
+    },
+    {
+      "index": 28,
+      "elapsed": 840,
+      "sequence": 24
+    },
+    {
+      "index": 29,
+      "elapsed": 870,
+      "sequence": 24
+    },
+    {
+      "index": 30,
+      "elapsed": 900,
+      "sequence": 24
+    },
+    {
+      "index": 31,
+      "elapsed": 930,
+      "sequence": 24
+    }
+  ],
+  "events": 27,
+  "writes": 13,
+  "lostSettlementReplies": 1,
+  "settlements": 1,
+  "transfers": 4,
+  "stake": 1000000,
+  "paid": 8200000,
+  "reserve": 800000,
+  "residual": 0
+}

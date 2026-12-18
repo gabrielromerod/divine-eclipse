@@ -12,7 +12,7 @@ In a browser, select **Play** on the loading page to activate audio. Keep the sa
 
 1. The [opening film](../art/renders/cinematic/contact-sheet.jpg) plays once. After three seconds **Skip intro** becomes available. Choose **Play** on the title screen, accept the test-funds notice and sign in with a development name. Never enter a secret or seed phrase.
 2. Choose a nickname, country and portrait. Complete the interactive tutorial. The sample wallet is free and separate. Replay from Home or Settings. **Practice** opens the original free arena with all 16 champions. [Sun Trial](../client/Divine%20Eclipse/Assets/Scenes/SunTrial.unity) is a separate short game.
-3. On Home, open **Wallet** and request test funds. Choose an armor stake, then **Find a match** to wait for seats or **Play now with bots** for immediate bot fill. In the mock, three bots fill the other seats. Choose among [16 champions](decisions/2026-12-17-sixteen-champion-pick.md) or keep your assignment. Use **Customize armor** to change the initial split by slot, then **Review total**. Selection and payment share one deadline. Both the expanded roster and [slot pricing](decisions/2026-12-17-armor-items-per-slot.md) await team consensus.
+3. On Home, open **Wallet** and request test funds. Choose an armor stake, then **Find a match** to wait for seats or **Play now with bots** for immediate bot fill. In the mock, three bots fill the other seats. Choose among [16 champions](decisions/2026-12-17-sixteen-champion-pick.md) or keep your assignment. Use **Customize armor** to change the initial split by slot, then **Review total**. Selection and payment share one deadline. The expanded roster and [slot pricing](decisions/2026-12-17-armor-items-per-slot.md) are [approved](decisions/2026-12-17-online-rules.md).
 4. Review the ticket and stake together. Approve one simulated payment. Watch the champion reveal while the client opens the arena. Movement, combat, contracts, armor and the remaining players determine the result.
 5. Select **View results**. Compare the provisional total with the net wallet change after ticket and stake. **Check settlement** retrieves the final receipt. From Home use **History** for that match, **Wallet** for activity, **Profile** for career statistics and **Rankings** for the pantheon table.
 
@@ -90,7 +90,7 @@ The match lifecycle is **Open → Funding → Delegating → Preparation → Com
 | Intro | [Unity Timeline](../client/Divine%20Eclipse/Assets/Resources/Journey/TheFirstEclipse.playable), Menu audio, camera and Arena_MVP actors. First-view preference is local. |
 | Title | Local animated art. Play starts consent. Settings and Credits work before sign-in. |
 | Notice | Local acknowledgement required before signing in. |
-| SignIn | `Challenge` and `Verify` with a development identity. In Solana mode, **Connect with Phantom** requests a Devnet signature on a supported phone. Retry expired challenges and rejected signatures. |
+| SignIn | `Challenge` and `Verify` with a development identity. In Solana mode, **Connect with Phantom** requests a Devnet signature on a supported phone or in WebGL with the Phantom extension. Retry expired challenges and rejected signatures. |
 | Setup | `SaveProfile`. Country list from configuration. Live stores avatar and tutorial progress on the device per address and wallet. |
 | Tutorial | `SaveLesson` and `CompleteTutorial`. The player completes an action or answers a question at each step. A fallback appears after repeated failures. Both adapters enforce the tutorial gate in the client. |
 | Home | `Me`, `Match`, `Result` and the current queue, room or unacknowledged result. A saved ID alone cannot determine whether the player can fight. |
@@ -102,14 +102,14 @@ The match lifecycle is **Open → Funding → Delegating → Preparation → Com
 | Loading | `Resume`, local scene load progress, placed actors and first usable world state. A waiting label replaces unknown progress. |
 | Match | `Welcome`, `Snapshot`, `PhaseChanged`, `BalanceChanged`, `LedgerEvent`, contract, loot, relic and forge messages. `Input`, `Attack`, `Ability`, `ContractAccept`, `CoopPropose`, `CoopRespond`, `Shop`, `ForgeStart`, `ForgeCancel`. |
 | Reconnecting | `Resume` with last applied sequence, replay and a fresh snapshot. The retry clock cannot authorize a forfeit. |
-| Abandoned | Confirmed `Leave` or guided expiry. Read the forfeit, protected stake and dropped loot from the match and statement. |
+| Abandoned | Confirmed `leave-reviewed`, server expiry or guided expiry. Read the forfeit, protected stake and dropped loot from the match and statement. |
 | Eliminated | Snapshot and placement. Watch follows a survivor. Leaving spectator view detaches without sending `Leave`. |
 | SuddenDeath | Phase change and configured timer. Explain survivor ordering by damage and wait for a result. |
 | Victory, Defeat | `MatchEnded` or `Result` selects the corresponding presentation. |
 | Results | Standings, prizes, armor return, forfeit shares, provisional payout and net change from `Result` and `Ledger`. |
 | Settlement | `Settlement`, then `Acknowledge`. Pending, delayed, failed and retry cases never send another entry. The transaction link remains unavailable. |
 | Cancelled | Cancellation state and matching refund entries. No placement. |
-| History, Detail | `History` and the selected `Result` and `Ledger`. |
+| History, Detail | `History` restores the champion and date. `Result` supplies the selected match's server-assigned places, including ties. `Ledger` preserves [event times and refund details](decisions/2026-12-17-online-history.md). |
 | Activity | `Ledger` plus observed wallet events. Filters preserve timestamps, event IDs and signed test amounts where supplied. |
 | Profile | `Me`, lifetime stats where available and history. Edit returns to Setup. |
 | Rankings | `Rankings` for pantheon scores. Live also lists player and country rankings. Offline rankings reflect local records only. |
@@ -125,7 +125,7 @@ The wallet records entry and settlement in integer base units. A provisional cre
 
 | Source | Prototype behavior |
 | --- | --- |
-| Public contracts | Altar of Faith pays on contact with a five-second gap between eligible ticks. Lost Relic pays at the marked pickup. Players can negotiate Divine Alliance, but the server needs an operator to complete it. |
+| Public contracts | Hold a purple altar alone for 15 seconds per 0.05 test USDC tick. Interrupted control pauses the interval. All holders share the contract's eight-tick cap. Deliver the Lost Relic to a sanctuary. Divine Alliance completes when every living participant in the locked split meets at the same altar. |
 | Bounty loot | Carry a pickup to a green sanctuary. Unsecured loot can drop or go into the final relic fund. |
 | Armor | Paid pieces distribute credits when broken. A kill has no fixed bounty. Shopping spends provisional earnings. A cache equips armor directly. |
 | The Final Eclipse | Hold the funded relic alone at the center. Its value depends on what remains. |
@@ -136,36 +136,46 @@ Compare your payout with ticket **plus** armor stake. Armor returned, a cancella
 
 ## Match recovery
 
-- **Simulation.** [MatchRun](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/MatchRun.cs) runs a generated C# snapshot of the local server rules. It reuses the original 30 Hz combat, bots, map objectives, armor and treasury functions with a replayable clock. The paid prototype follows the server's open movement surface. Free practice retains the detailed collision and path system.
+- **Simulation.** [MatchRun](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/MatchRun.cs) runs a generated C# snapshot of the local server rules. It reuses the original 30 Hz combat, bots, map objectives, armor and treasury functions with a replayable clock. The server uses [arena geometry and visibility checks](22-diagnosis.md#navigation-and-visibility). Free practice remains local.
 - **Persistence.** [JournalStore](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/JournalStore.cs) stores a checksummed file and previous generation per development wallet under `Application.persistentDataPath/Journey/offline`. It saves the profile, lesson and gate, wallet, queue, draw, payment reference, command history, receipts and match digest. Active combat checkpoints approximately every two seconds. Discrete economic actions, lost focus, pause and clean shutdown also trigger saves. A hard kill can lose input since the last completed write. The Web template enables automatic file synchronization with IndexedDB. The [fallback](../client/Divine%20Eclipse/Assets/Plugins/WebGL/JourneySync.jslib) flushes writes if the host does not enable automatic synchronization.
 - **Recovery.** Sign in with the same name on the same device. The client verifies the journal, reconstructs the saved simulation, checks its digest and advances through missed ticks before presenting the room. The backup handles a damaged current file. Unusable saves and incompatible simulations fail visibly. Browser storage belongs to that browser and origin. Clearing site data removes local saves. These files provide crash recovery and cannot establish ownership or payment.
 - **Leaving.** Voluntary abandonment during play forfeits match earnings. Intact armor can return up to the initial stake. The ticket is lost and unsecured loot drops. Leaving after combat elimination keeps secured earnings. A verified cancellation follows the [refund rules](10-reconnection-and-failures.md).
-- **Disconnecting.** A champion remains vulnerable. The 60-second overlay is a retry window. Under this server revision, even a later return can resume an eligible match. The disconnected player can also have been eliminated or the match may have finished. Only the expiry demo forces abandonment at the documented time limit.
-- **Completion.** At the time limit, multiple survivors are ordered by the original combat routine. The offline adapter then simulates the operator's finish action once. Live waits for the host to publish a result. The client never receives an operator key. A closed ledger, one receipt per room and acknowledgement prevent duplicate awards.
+- **Before leaving.** The [confirmation](22-diagnosis.md#live-exit-estimate) follows current earnings, intact armor, stake, ticket and carried loot. A change between frames and the confirmation tap requires another review. The [server compares the same amounts](15-api-guide-for-unity.md#reviewed-departure) before acting. If an update arrives in transit, Unity shows [Review updated totals](../art/evidence/online/phone/review/ExitConflict-1560.png). Only a new confirmation sends a new request.
+- **Checking a return.** After leaving, a player sees the amount protected for settlement. The profile keeps the match ID occupied and distinguishes it from a resumable match. **Check settlement** reloads the exit notice during play. After the match ends the player can review the receipt. The [phone rehearsal](22-diagnosis.md#physical-voluntary-exit) reproduces a partial forfeit and full return of intact paid armor.
+- **Disconnecting.** An online champion remains vulnerable. The server enforces a 60-second return window. Expiry forfeits earnings. During downtime the clock pauses. Recovery restores remaining grace for a disconnected player and grants connected players a new window. [§10](10-reconnection-and-failures.md) covers long outages and refunds. The offline journal follows its own replay clock.
+- **Completion.** Both the local match and the server resolve multiple survivors automatically. The live client waits for the host result. A result and a wallet credit have different meanings. The [settlement screen](18-money-flow.md#the-output-contract) reports proof, retry and payment status. Keep operator keys out of the client.
+
+### A result changes during review
+
+A provisional Solana result on **Results** or **Settlement** can change to **Cancelled**. On **Match detail**, the receipt updates in place. The [poller](../client/Divine%20Eclipse/Assets/Scripts/Experience/Flow/ProofPolling.cs) checks the current screen visit before changing the view. A delayed response cannot navigate away from a different page. Activity separates a voided provisional payment from the verified refund. Pending amounts stay outside the profile's confirmed totals. Simulated results count even if anchoring is delayed. See [the decision](decisions/2026-12-17-online-receipt-refresh.md) and [test results](22-diagnosis.md#cancellation-after-a-provisional-result).
 
 ## Guided demos
 
 Open **Developer tools** on the title screen or Home while using Mock. Choose **Guided demo · Choose a chapter**. The [20 chapters](../client/Divine%20Eclipse/Assets/Scripts/Experience/Guidance) run with a temporary account. **Take control** clears held inputs and retains the current state. **Autoplay** continues from there. **Chapters** starts a fresh example. **End test session** returns to the selected adapter. An active ordinary room or queue blocks adapter changes.
 
-- Start with **Wallet to arena** for the full sequence. Use **Altar of Faith** to show a planned 15-second tick and **Lost Relic** for the planned delivery. **Divine Alliance** demonstrates the agreement timer and completion. Explorer, Guardian and Champion Hunt are preview contracts.
-- **At the forge** demonstrates a four-second channel and interruption. Regular purchases are immediate. The relic preview demonstrates progress reset. **Missed reconnect** shows the planned expiry on an accelerated clock. **Sudden death** and **Settlement retry** show intermediate phases and simulated failures.
+- Start with **Wallet to arena** for the full sequence. Use **Altar of Faith** to show a 15-second tick and **Lost Relic** for sanctuary delivery. **Divine Alliance** demonstrates the agreement timer and completion. Explorer, Guardian and Champion Hunt are preview contracts.
+- **At the forge** demonstrates a four-second channel and interruption. Regular purchases are immediate. The relic preview demonstrates progress reset. **Missed reconnect** shows the expiry on an accelerated clock. **Sudden death** and **Settlement retry** show intermediate phases and simulated failures.
 - For an isolated failure, select a [scenario](../client/Divine%20Eclipse/Assets/Scripts/Experience/GameSettings.cs) in Developer tools. The [scenario proof](../art/evidence/ui/proof/force-desktop.txt) covers 19 forced cases across boot, signatures, funding, connectivity, abandonment, duplication, cancellation and settlement. These cases cannot change a normal account or the API.
 
 ## Switch to LiveBackend
 
 1. Follow the [local service setup](15-api-guide-for-unity.md#1-start-the-server). Verify the base URL serves `GET /config`. Use the development service only. Keep its operator key outside the player.
-2. Finish or cancel any pending room or queue. End a guided session. At the title screen open Developer tools, enter the API base URL and select **Live adapter**. Alternatively, choose **Live** in [GameSettings.asset](../client/Divine%20Eclipse/Assets/Resources/Journey/GameSettings.asset) before entering Play Mode. The runtime selector changes a session copy of that asset.
-3. Check for **DEV SERVER**. Sign in again with a development wallet. Mock balances and history stay local. The default server uses development challenges and simulated balances in SQLite. For `walletMode=solana`, use the [phone sign-in instructions](17-wallet-and-solana-sdk.md#the-flow).
-4. Confirm the configuration, country list and shop load. Fill a bot room, pick, pay once, watch for `Welcome` and a usable `Snapshot`, move, then reconnect with the last sequence. Compare the result, ledger, settlement and refreshed wallet. An operator may have to finish a multi-survivor room separately.
+2. Finish or leave the current room or queue and close any guided session. Choose **Play online** at the title or open the online settings. Enter the loopback or HTTPS address and select **Connect to server**. The saved address contains no credentials.
+3. Choose **Simulated** or, on a supported platform with a trusted Devnet configuration, **Phantom · Devnet**. [Wallet setup](17-wallet-and-solana-sdk.md#the-flow) explains the two paths. Local mock balances stay separate. WebGL explains when the extension is missing. On a simulated-only server no extension is needed. An unverified Devnet configuration keeps payment disabled.
+4. Confirm the configuration, country list and shop load. Fill a bot room, pick, pay once, watch for `Welcome` and a usable `Snapshot`, move, then reconnect with the last sequence. Compare the result, ledger, settlement and refreshed wallet. Multi-survivor matches finish automatically. Inspect the anchoring status and pending amount.
 5. Sign out when done. Choose **Mock** in Developer tools or restore the asset default. Never commit a private endpoint, token or player data.
 
-[LiveBackend](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/LiveBackend.cs) wraps the existing [HTTP and WebSocket clients](../client/Divine%20Eclipse/Assets/Scripts/Net). The [API guide](15-api-guide-for-unity.md) lists routes and payloads. Configuration supplies published times, prices, limits and durability. The local [rules](../client/Divine%20Eclipse/Assets/Resources/Journey/Rules.json) and [simulation](../client/Divine%20Eclipse/Assets/Resources/Journey/Simulation.json) supply the mock and describe the encounter and contract fields absent from today's endpoint. A mismatch in a checked quote blocks the queue. The [short preparation and cache decision](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) still awaits consensus.
+[LiveBackend](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/LiveBackend.cs) wraps the existing [HTTP and WebSocket clients](../client/Divine%20Eclipse/Assets/Scripts/Net). The [API guide](15-api-guide-for-unity.md) lists routes and payloads. Configuration supplies published times, prices, limits and durability. The local [rules](../client/Divine%20Eclipse/Assets/Resources/Journey/Rules.json) and [simulation](../client/Divine%20Eclipse/Assets/Resources/Journey/Simulation.json) supply the mock and describe the encounter and contract fields absent from today's endpoint. A mismatch in a checked quote blocks the queue. Use the [approved two-minute preparation and cache rules](decisions/2026-12-17-online-rules.md).
 
 Live uses player-visible data only. Store the tutorial and portrait preferences locally until the profile service provides fields for them. The player API does not supply a complete wallet history, operator transfer details or a server-side onboarding gate. Show unavailable details honestly. Refer to [§13](13-system-map-and-endpoints.md) for planned capabilities.
 
 ## Verification results
 
-The [merged client check](../art/evidence/ui/live-api.txt) covers selection from 16 champions, custom armor, simulated payment, reconnect, settlement, stats and rankings. The gallery and build evidence below predate the roster and wallet integration.
+The [Forge warning](decisions/2026-12-17-mobile-earnings.md) refers to provisional earnings during play. A shortfall at entry refers to the ticket and stake. The altar card reports the contract total across all players. The HUD balance belongs to the current player.
+
+The [physical Android rehearsal](22-diagnosis.md#physical-android-rehearsal) covers all 37 training steps, the map, the simulated wallet and champion draft on a Huawei MNA-LX9. A [physical cross-play test](22-diagnosis.md#physical-three-client-rehearsal) reached simulated results and settlement with WebGL and a Mac QA player. Mobile Phantom approval and Devnet settlement remain unverified.
+
+The [online client check](22-diagnosis.md#unity-online-client) covers selection from 16 champions, custom armor, simulated payment, reconnect, settlement, stats and rankings. The [two-platform rehearsal](22-diagnosis.md#webgl-and-native-rehearsal) and [browser wallet check](22-diagnosis.md#phantom-browser-sign-in) cover the release branch. The gallery and earlier build evidence below predate these changes.
 
 These checks use Unity 6000.7.0f1 on a Mac. The player profile, money, room and timing in a scripted test are disposable.
 
@@ -220,12 +230,13 @@ mkdir -p "$project/Logs"
 "$editor" -batchmode -quit -projectPath "$project" -buildTarget StandaloneOSX \
   -logFile "$project/Logs/JourneyMac.log" -executeMethod DivineEclipse.Tools.JourneyBuild.Mac
 python3 client/Tools/inspect_build.py mac "$project" Logs/JourneyMac.log
+npm ci --ignore-scripts --prefix server/tools/chain
 "$editor" -batchmode -quit -projectPath "$project" -buildTarget WebGL \
   -logFile "$project/Logs/JourneyWeb.log" -executeMethod DivineEclipse.Tools.JourneyBuild.Web
 python3 client/Tools/inspect_build.py web "$project" Logs/JourneyWeb.log
 ```
 
-Open `client/Divine Eclipse/Build/Journey/Divine Eclipse.app` to play on Mac. For Web, run `python3 client/Tools/preview_web.py` at the repository root. Open [the local player](http://127.0.0.1:8173/) and press **Play**. Use Ctrl+C to stop. The [preview server](../client/Tools/preview_web.py) only serves the selected build on loopback and sets headers for its compressed files. Build products stay out of Git.
+Open `client/Divine Eclipse/Build/Journey/Divine Eclipse.app` to play on Mac. For Web, run `python3 client/Tools/preview_web.py` at the repository root. Open [the local player](http://127.0.0.1:8173/) and press **Play**. Use Ctrl+C to stop. The [preview server](../client/Tools/preview_web.py) only serves the selected build on loopback and sets headers for its compressed files. Build products stay out of Git. Use the [player gateway](15-api-guide-for-unity.md#remote-player-gateway) for online browser play. The Web postprocessor checks the pinned browser bundle. When building from a separate copy, set `DE_SOLANA_WEB3` to the absolute path of `server/tools/chain/node_modules/@solana/web3.js`.
 
 To profile the Mobile preset from a clean Git revision, run `python3 client/Tools/probe_player.py "$editor"` from the repository root. The [runner](../client/Tools/probe_player.py) puts its separate Mac player, three timed samples and 12 screenshots under `art/.scratch/journey/player/`. It reuses completed samples for the same revision and driver. The [browser verification guide](../art/evidence/ui/browser/README.md#repeat-the-touch-path) gives the touch replay command.
 

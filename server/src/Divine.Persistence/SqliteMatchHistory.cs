@@ -21,7 +21,7 @@ namespace Divine.Persistence
             {
                 _db.Execute("INSERT INTO match_players (match_id, wallet, champion, pantheon, stake, place, payout) VALUES ($m, $w, $c, $p, $s, $l, $y)",
                     ("$m", record.Id), ("$w", seat.Wallet), ("$c", seat.Champion), ("$p", seat.Pantheon), ("$s", seat.Stake), ("$l", seat.Place), ("$y", seat.Payout));
-                AddToTotals(seat);
+                if (record.State == "Settled") AddToTotals(seat);
             }
             return 0;
         });

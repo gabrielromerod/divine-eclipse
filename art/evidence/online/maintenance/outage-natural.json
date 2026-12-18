@@ -1,0 +1,174 @@
+{
+  "scope": "Offline test only. Release API, private HTTP/WS, simulated wallets, two local VMs. No Devnet, signatures, tokens or acceptance credit.",
+  "clock": "system with one reconnect",
+  "events": 41,
+  "checkpoints": [
+    {
+      "number": 1,
+      "elapsed": 30,
+      "events": 9
+    },
+    {
+      "number": 2,
+      "elapsed": 60,
+      "events": 9
+    },
+    {
+      "number": 3,
+      "elapsed": 90,
+      "events": 12
+    },
+    {
+      "number": 4,
+      "elapsed": 120,
+      "events": 14
+    },
+    {
+      "number": 5,
+      "elapsed": 150,
+      "events": 20
+    },
+    {
+      "number": 6,
+      "elapsed": 180,
+      "events": 28
+    },
+    {
+      "number": 7,
+      "elapsed": 210,
+      "events": 31
+    },
+    {
+      "number": 8,
+      "elapsed": 240,
+      "events": 32
+    },
+    {
+      "number": 9,
+      "elapsed": 270,
+      "events": 35
+    },
+    {
+      "number": 10,
+      "elapsed": 300,
+      "events": 35
+    },
+    {
+      "number": 11,
+      "elapsed": 330,
+      "events": 35
+    },
+    {
+      "number": 12,
+      "elapsed": 360,
+      "events": 36
+    },
+    {
+      "number": 13,
+      "elapsed": 390,
+      "events": 36
+    },
+    {
+      "number": 14,
+      "elapsed": 420,
+      "events": 36
+    }
+  ],
+  "root": "f915509affda2ddd9b81b117458b4560d3cf2f6bf4d6cdaf3883263cb3068ab9",
+  "clients": [
+    {
+      "seat": 0,
+      "frames": 4448,
+      "resumes": 2,
+      "steps": 13379,
+      "orders": 4581,
+      "errors": [],
+      "observedLedgerEvents": 41
+    },
+    {
+      "seat": 1,
+      "frames": 4466,
+      "resumes": 1,
+      "steps": 13379,
+      "orders": 4580,
+      "errors": [],
+      "observedLedgerEvents": 41
+    },
+    {
+      "seat": 2,
+      "frames": 4465,
+      "resumes": 1,
+      "steps": 13379,
+      "orders": 1974,
+      "errors": [],
+      "observedLedgerEvents": 41
+    },
+    {
+      "seat": 3,
+      "frames": 4464,
+      "resumes": 1,
+      "steps": 13379,
+      "orders": 2588,
+      "errors": [],
+      "observedLedgerEvents": 41
+    }
+  ],
+  "beforeRecovery": {
+    "status": "delayed",
+    "reason": "PROGRAM_UNAVAILABLE",
+    "anchored": false,
+    "pendingAmount": 0
+  },
+  "afterRecovery": {
+    "verifiedInFixture": true,
+    "tokensMoved": 0,
+    "settlementRetriesApplied": 0,
+    "balancesUnchanged": true
+  },
+  "attemptsWhileDown": 6,
+  "lostReplies": 1,
+  "instructions": [
+    "open",
+    "delegate",
+    "write",
+    "write",
+    "write",
+    "checkpoint",
+    "checkpoint",
+    "write",
+    "write",
+    "write",
+    "checkpoint",
+    "write",
+    "checkpoint",
+    "write",
+    "write",
+    "write",
+    "checkpoint",
+    "write",
+    "write",
+    "write",
+    "checkpoint",
+    "write",
+    "checkpoint",
+    "write",
+    "checkpoint",
+    "write",
+    "write",
+    "checkpoint",
+    "checkpoint",
+    "checkpoint",
+    "write",
+    "checkpoint",
+    "checkpoint",
+    "checkpoint",
+    "write",
+    "write",
+    "return",
+    "settle"
+  ],
+  "accounts": 15,
+  "residual": 0,
+  "paid": 6999996,
+  "reserve": 1000004
+}

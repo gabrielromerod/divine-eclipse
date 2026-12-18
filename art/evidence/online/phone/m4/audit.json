@@ -1,0 +1,106 @@
+{
+  "room": "m4",
+  "mode": "simulated",
+  "difficulty": "normal",
+  "state": "Settled",
+  "anchored": false,
+  "scope": "Supplemental physical rehearsal. Local ledger only. Excluded from MagicBlock acceptance.",
+  "seconds": 359,
+  "pot": 8000000,
+  "reserve": 1300001,
+  "eventIds": 52,
+  "eventDigestsVerified": 52,
+  "events": {
+    "join": 4,
+    "start": 1,
+    "grant_armor": 4,
+    "secure_loot": 7,
+    "reserve_contract": 3,
+    "break_armor": 15,
+    "buy_armor": 6,
+    "credit_altar_tick": 8,
+    "credit_contract": 2,
+    "settle_distribute": 1,
+    "settle_payout": 1
+  },
+  "accountsAtZero": 15,
+  "residue": 0,
+  "seats": [
+    {
+      "champion": "Amaterasu",
+      "role": "bot",
+      "place": 1,
+      "stake": 0,
+      "payout": 4312272,
+      "altarTicks": 2,
+      "actions": {},
+      "payoutComponents": {
+        "earnings": 3312272,
+        "armor": 1000000,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Ra",
+      "role": "bot",
+      "place": 2,
+      "stake": 0,
+      "payout": 1004999,
+      "altarTicks": 3,
+      "actions": {},
+      "payoutComponents": {
+        "earnings": 1004999,
+        "armor": 0,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Zeus",
+      "role": "Android phone",
+      "place": 3,
+      "stake": 0,
+      "payout": 565000,
+      "altarTicks": 3,
+      "actions": {
+        "Ability": 6,
+        "Attack": 6,
+        "ContractAccept": 1,
+        "Input": 347,
+        "Stop": 1
+      },
+      "payoutComponents": {
+        "earnings": 565000,
+        "armor": 0,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Viracocha",
+      "role": "bot",
+      "place": 4,
+      "stake": 0,
+      "payout": 817728,
+      "altarTicks": 0,
+      "actions": {},
+      "payoutComponents": {
+        "earnings": 817728,
+        "armor": 0,
+        "returned": 0
+      }
+    }
+  ],
+  "firstEventUtc": 1797554196,
+  "lastEventUtc": 1797554554,
+  "endedAtUtc": 1797554554,
+  "alliances": [
+    {
+      "seq": 34,
+      "id": "m4:complete:c3",
+      "shares": [
+        400000,
+        400000
+      ],
+      "digest": "93bc79814312d75c0e2ed4c9e8f631de8e66188e8fb1a2a7b6fdd7052cdecdf2"
+    }
+  ]
+}

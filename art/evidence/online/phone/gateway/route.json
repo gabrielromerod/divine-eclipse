@@ -1,0 +1,137 @@
+{
+  "utcSeconds": 1797560652,
+  "room": "m1",
+  "mode": "simulated",
+  "phase": "Preparation",
+  "step": 1042,
+  "actions": {
+    "Ability": 1,
+    "Attack": 1,
+    "Input": 39
+  },
+  "originSha256": "905d2277ffa26a2411a7565fa233d7d3272b03581cd4d495cf8899331e9b03d0",
+  "urlLength": 62,
+  "playerFieldCaptureSha256": "320fe6b5f82d44f389760bb82a813f3ccc4079fc8a599319b250cc22547f2cba",
+  "configuredWithHttps": true,
+  "connection": "Cloudflare connector to player gateway to private loopback API",
+  "establishedLinksChecked": true,
+  "telemetry": "game-only ADB controller",
+  "eligibleForD04": false,
+  "http": [
+    {
+      "method": "POST",
+      "route": "/auth/challenge",
+      "status": 200,
+      "elapsedMs": 11
+    },
+    {
+      "method": "POST",
+      "route": "/auth/verify",
+      "status": 200,
+      "elapsedMs": 3
+    },
+    {
+      "method": "POST",
+      "route": "/me/faucet",
+      "status": 200,
+      "elapsedMs": 2
+    },
+    {
+      "method": "POST",
+      "route": "/queue",
+      "status": 200,
+      "elapsedMs": 19
+    },
+    {
+      "method": "POST",
+      "route": "/matches/m1/pick",
+      "status": 200,
+      "elapsedMs": 1
+    },
+    {
+      "method": "POST",
+      "route": "/matches/m1/payment-intent",
+      "status": 200,
+      "elapsedMs": 1
+    },
+    {
+      "method": "POST",
+      "route": "/matches/m1/payment-confirm",
+      "status": 200,
+      "elapsedMs": 12
+    },
+    {
+      "method": "POST",
+      "route": "/matches/m1/leave",
+      "status": 200,
+      "elapsedMs": 1
+    },
+    {
+      "method": "POST",
+      "route": "/auth/challenge",
+      "status": 200,
+      "elapsedMs": 0
+    },
+    {
+      "method": "POST",
+      "route": "/auth/verify",
+      "status": 200,
+      "elapsedMs": 0
+    }
+  ],
+  "finalActions": {
+    "Ability": 1,
+    "Attack": 1,
+    "Input": 60,
+    "Leave": 1,
+    "Stop": 1
+  },
+  "processRestart": {
+    "room": "m1",
+    "phase": "Combat",
+    "apkSha256": "87ed4e9d95c333b0a0f4a021193d942650cf40b6b9efc02f30d9e967ef7ab7a2",
+    "gameProcessStopped": true,
+    "utcMillis": 1797560774920
+  },
+  "exitWindow": [
+    {
+      "seq": 12,
+      "kind": "credit_altar_tick",
+      "utcSeconds": 1797560722,
+      "amounts": [
+        50000
+      ]
+    },
+    {
+      "seq": 13,
+      "kind": "secure_loot",
+      "utcSeconds": 1797560732,
+      "amounts": [
+        100000
+      ]
+    },
+    {
+      "seq": 14,
+      "kind": "credit_altar_tick",
+      "utcSeconds": 1797560737,
+      "amounts": [
+        50000
+      ]
+    },
+    {
+      "seq": 15,
+      "kind": "forfeit",
+      "utcSeconds": 1797560738,
+      "amounts": [
+        1000000,
+        500000,
+        100000,
+        200000,
+        200000,
+        200000
+      ]
+    }
+  ],
+  "exitStep": 3624,
+  "exitUtcSeconds": 1797560737
+}

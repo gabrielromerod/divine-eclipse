@@ -1,0 +1,35 @@
+{
+  "scope": "Admission checks only. No ADB, wallet, signing or network match.",
+  "endpoint": "http://127.0.0.1:5199/config",
+  "rules": {
+    "rulesVersion": "2026-12-17-online",
+    "roomSize": 4,
+    "ticket": 2000000,
+    "checkpointSeconds": 30,
+    "preparationSeconds": 120,
+    "combatEndSeconds": 900,
+    "suddenDeathSeconds": 60,
+    "altarSeconds": 15,
+    "altarTick": 50000,
+    "tickCap": 8,
+    "fundingSeconds": 60,
+    "reconnectSeconds": 60,
+    "maxLagMs": 200
+  },
+  "observedLedger": "local",
+  "beforeDeviceAccess": {
+    "D01": "local ledger rejected",
+    "D02": "local ledger rejected",
+    "D03": "local ledger rejected",
+    "D05": "local ledger rejected",
+    "D06": "local ledger rejected"
+  },
+  "simulatedPolicy": [
+    "D03",
+    "D04",
+    "D05"
+  ],
+  "D04": "HTTPS gateway mocked. Admitted MagicBlock config then rejected local change before phone input.",
+  "androidTests": 32,
+  "offlineNodeTests": 27
+}

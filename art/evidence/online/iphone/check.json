@@ -1,0 +1,22 @@
+{
+  "target": "generic/platform=iOS",
+  "configuration": "Release",
+  "build": "Succeeded",
+  "engine": "6000.7.0f1",
+  "xcode": "Xcode 27.3",
+  "sdk": "iphoneos27.3",
+  "bundle": "com.divineeclipse.game",
+  "minOS": "16.0",
+  "applicationCallback": "divineeclipse",
+  "unrestrictedTransport": false,
+  "binaryHashes": {
+    "DivineEclipse": "4605c3c9077c35fb85155b38f817341e0e9c8431db92ac0782f57a3eaed4622d",
+    "UnityFramework": "31e29c91fd0a6943f8b21643d097395542ec99ea9988d627ac75920aafa2566e"
+  },
+  "unityWarnings": 8,
+  "importOrCompilerErrors": 0,
+  "codeSigningAllowed": false,
+  "provisioned": false,
+  "installed": false,
+  "deviceTested": false
+}

@@ -16,11 +16,11 @@ namespace Divine.Api.Endpoints
     {
         public static void MapPayments(this IEndpointRouteBuilder app)
         {
-            app.MapPost("/matches/{id}/payment-intent", (string id, HttpContext http, AuthService auth, MatchDirector director, ChainGate gate) =>
+            app.MapPost("/matches/{id}/payment-intent", (string id, HttpContext http, AuthService auth, MatchDirector director, ChainGate gate, Chain.TicketService tickets) =>
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, wallet) =>
                 {
                     if (entry.Match.State != MatchState.Funding) throw new InvalidOperationException("WRONG_STATE");
-                    if (gate.Pays(wallet) && gate.Chain!.Treasury.Length == 0) throw new InvalidOperationException("TREASURY_NOT_SET");
+                    if (entry.Mode == "solana" && gate.Chain!.Treasury.Length == 0) throw new InvalidOperationException("TREASURY_NOT_SET");
                     long stake = entry.Match.StakeOf(wallet);
                     long amount = Usdc.Ticket + stake;
                     return Results.Ok(new
@@ -30,17 +30,18 @@ namespace Divine.Api.Endpoints
                         stake,
                         reference = SimulatedPayment.Reference(entry.Id, wallet, amount),
                         deadline = entry.Match.PhaseEndsAt,
-                        chain = gate.Pays(wallet)
-                            ? new { treasury = gate.Chain!.Treasury, mint = gate.Chain.Mint, cluster = gate.Chain.Cluster } : null,
+                        chain = entry.Mode == "solana"
+                            ? (gate.Receipts ? tickets.Intent(entry,wallet) : new { treasury = gate.Chain!.Treasury, mint = gate.Chain.Mint, cluster = gate.Chain.Cluster }) : null,
                     });
                 }));
 
             app.MapPost("/matches/{id}/payment-confirm", (string id, PaymentConfirmRequest body, HttpContext http,
-                AuthService auth, MatchDirector director, ChainGate gate, ChainPaymentLog log, ILogger<ChainPaymentLog> logger) =>
+                AuthService auth, MatchDirector director, ChainGate gate, ChainPaymentLog log, ILogger<ChainPaymentLog> logger, Chain.TicketService tickets) =>
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, wallet) =>
                 {
                     long amount = Usdc.Ticket + entry.Match.StakeOf(wallet);
-                    if (gate.Pays(wallet)) ConfirmOnChain(gate.Chain!, log, entry.Id, wallet, amount, body.Signature);
+                    if (entry.Mode=="solana" && gate.Receipts)return tickets.Confirm(entry,wallet,body);
+                    if (entry.Mode == "solana") ConfirmOnChain(gate.Chain!, log, entry.Id, wallet, amount, body.Signature);
                     else SimulatedPayment.Verify(SimulatedPayment.Reference(entry.Id, wallet, amount), body.Signature);
 
                     CollectStatus status = entry.Match.Pay(wallet);
@@ -48,6 +49,7 @@ namespace Divine.Api.Endpoints
                     // A wallet that was never funded is the same refusal: nothing was collected.
                     if (status == CollectStatus.InsufficientFunds || status == CollectStatus.UnknownWallet)
                         throw new InvalidOperationException("BALANCE_SHORT");
+                    director.Seats?.OnHumanPayments(entry);
                     return Results.Ok(new { payment = status.ToString(), state = entry.Match.State.ToString() });
                 }));
         }

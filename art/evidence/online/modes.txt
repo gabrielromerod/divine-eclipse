@@ -1,0 +1,4 @@
+Passed!  - Failed:     0, Passed:   180, Skipped:     0, Total:   180, Duration: 3 s - Divine.Tests.dll (net10.0)
+{'rulesVersion': '2026-12-17-online', 'walletMode': 'simulated', 'modes': ['simulated'], 'cluster': None, 'ticket': 2000000, 'roomSize': 4, 'preparationSeconds': 120, 'altarSeconds': 15}
+schema 3 integrity ok
+{"status":"completed","id":"80475d7ea0d542668ba6fa9d36107139","failed":false,"errors":[],"compilationFailed":false,"generation":3,"updatedUtc":"2026-12-17T21:05:39.7586360Z"}

@@ -1,0 +1,9 @@
+Before the new route, four initial review tests returned HTTP 404.
+After the change, the full .NET 10 Release suite includes
+TickInTransitRequiresNewReviewAndRetryPaysOnce
+EveryFieldMustMatchAndAnUnrelatedSeatCannotExit
+CarriedLootInvalidatesOldReviewAndDropsOnlyOnAcceptance
+CombatEliminationBeforeConfirmationNeverForfeits
+CancelCannotTurnIntoAbandonmentAfterPayment
+UnpaidCancellationPreservesExistingFullRefund
+Passed!  - Failed:     0, Passed:   266, Skipped:     0, Total:   266, Duration: 6 s - Divine.Tests.dll (net10.0)

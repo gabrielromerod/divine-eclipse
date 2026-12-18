@@ -1,28 +1,50 @@
+using System;
+using System.Threading.Tasks;
 using Solana.Unity.SDK;
 using UnityEngine;
 
 namespace DivineEclipse.Chain
 {
-    /// <summary>
-    /// Creates the one SDK object the Solana wallet needs, pointed at Devnet, and keeps it between scenes.
-    /// The SDK normally gets its wallet options from the editor; here they are set in code, or the login fails
-    /// with a null reference.
-    /// </summary>
     static class WalletHost
     {
-        public static void Ensure()
+#if UNITY_IOS && !UNITY_EDITOR
+        public static PhantomSession Create()=>new PhantomSession(Application.OpenURL);
+#else
+        // Android sessions live in memory only. A cold launch needs a new wallet connection.
+        sealed class MemoryCache : IMwaAuthCache
         {
-            if (Web3.Instance != null) return;
-            var host = new GameObject("Solana Web3");
-            Object.DontDestroyOnLoad(host);
-            var web3 = host.AddComponent<Web3>();
-            web3.rpcCluster = RpcCluster.DevNet;
-            web3.solanaWalletAdapterOptions = new SolanaWalletAdapterOptions
-            {
-                solanaMobileWalletAdapterOptions = new SolanaMobileWalletAdapterOptions { name = "Divine Eclipse" },
-                solanaWalletAdapterWebGLOptions = new SolanaWalletAdapterWebGLOptions(),
-                phantomWalletOptions = new PhantomWalletOptions(),
-            };
+            string token;
+            public Task<string> Get()=>Task.FromResult(token);
+            public Task Set(string value){if(!string.IsNullOrEmpty(value))token=value;return Task.CompletedTask;}
+            public Task Clear(){token=null;return Task.CompletedTask;}
         }
+        // The system chooser must not substitute another installed wallet.
+        sealed class PhantomPackage : IMwaWalletSelectionCache
+        {
+            public Task<string> GetSelectedWalletPackage()=>Task.FromResult("app.phantom");
+            public Task SetSelectedWalletPackage(string packageName)=>Task.CompletedTask;
+            public Task ClearSelectedWalletPackage()=>Task.CompletedTask;
+        }
+        const string Site="https://github.com/gabrielromerod/divine-eclipse";
+        public static SolanaWalletAdapter Create()
+        {
+            if(Web3.Instance==null)
+            {
+                var host=new GameObject("Solana Web3");
+                UnityEngine.Object.DontDestroyOnLoad(host);
+                host.AddComponent<Web3>();
+            }
+            var web3=Web3.Instance;
+            web3.rpcCluster=RpcCluster.DevNet;
+            web3.autoConnectOnStartup=false;
+            var options=web3.solanaWalletAdapterOptions=new SolanaWalletAdapterOptions
+            {
+                solanaMobileWalletAdapterOptions=new SolanaMobileWalletAdapterOptions
+                    { name="Divine Eclipse",identityUri=Site,iconUri="/favicon.ico",keepConnectionAlive=false },
+                solanaWalletAdapterWebGLOptions=new SolanaWalletAdapterWebGLOptions()
+            };
+            return new SolanaWalletAdapter(options,RpcCluster.DevNet,authCache:new MemoryCache(),walletSelectionCache:new PhantomPackage());
+        }
+#endif
     }
 }

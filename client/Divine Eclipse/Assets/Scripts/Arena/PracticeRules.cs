@@ -20,6 +20,7 @@ namespace DivineEclipse.Arena
         public int[] thresholds={0,100,250,450,700};
         public float levelBonus=.1f;
         public int discovery=40, elimination=100, minor=20, firstBuff=30, boss=120;
+        public int contract=120, secureLoot=30;
         public float buffReduction=.15f, buffSeconds=60, respawn=90, blessingSeconds=90;
         public float strength=.10f, healing=.10f, vitality=.10f, resistance=.10f;
     }
@@ -58,7 +59,10 @@ namespace DivineEclipse.Arena
         public double PreparationSeconds=>c.preparation;
         public double DurationSeconds=>c.duration;
         public bool Combat=>MatchSeconds>=c.preparation;
-        public bool Finished=>MatchSeconds>=c.duration;
+        long overtime;
+        // Only a funded match opts into sudden death. Local practice keeps its original time limit.
+        public void AllowOvertime(long seconds)=>overtime=Math.Max(0,seconds);
+        public bool Finished=>MatchSeconds>=c.duration+overtime;
         public int Tier { get; private set; }
         public float Radius { get; private set; }
         public float EclipseRate { get; private set; }
@@ -92,6 +96,8 @@ namespace DivineEclipse.Arena
             float t=next==Tier?0:(float)Math.Clamp((minute-c.minutes[Tier])/(c.minutes[next]-c.minutes[Tier]),0,1);
             Radius=c.radius[Tier]+(c.radius[next]-c.radius[Tier])*t;
             EclipseRate=Combat?c.eclipseDamage[Tier]+(c.eclipseDamage[next]-c.eclipseDamage[Tier])*t:0;
+            if(overtime>0 && MatchSeconds>c.duration)
+                EclipseRate*=1+(float)((MatchSeconds-c.duration)/overtime);
         }
     }
 

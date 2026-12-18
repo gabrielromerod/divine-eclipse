@@ -1,0 +1,19 @@
+(node:36848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+✔ twenty unique slots, ten per mode, thirteen anchored and seven local (0.869333ms)
+✔ D02 requires the phone stake, web seat and actual credit to another seat (0.187167ms)
+✔ D05 requires intact armor, full earnings, exact proportions and final return (0.830792ms)
+✔ D01 and D06 require Solana. D03 and D04 require simulated players (0.083292ms)
+bigint: Failed to load bindings, pure JS will be used (try npm run rebuild?)
+✔ four server bots first, four network seats next, then bot matches. Preserve one full room (39.057584ms)
+✔ D01 and D02 route the exact shortfall through bot1 and allow only one test USDC of armor (14.707583ms)
+✔ refuse a reserve one unit short, insufficient fees and wrong cohort or input (0.25675ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.363416

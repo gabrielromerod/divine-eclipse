@@ -1,0 +1,5 @@
+{"result":"641 x 641, 4 cells/m, 355573 walkable, 85460 elevated, 27853 sight blockers, 2 closures on 746 cells.","diagnostics":[],"compileMs":282,"executeMs":2670,"assemblyName":"PipelineRunScript_ExportSurface_a3b64cbc446a489dae9f387a6d367451"}
+Passed!  - Failed:     0, Passed:   187, Skipped:     0, Total:   187, Duration: 4 s - Divine.Tests.dll (net10.0)
+{"status":"completed","id":"c1e3486b18bb499b9666eef5f582158a","failed":false,"errors":[],"compilationFailed":false,"generation":4,"updatedUtc":"2026-12-17T21:11:03.5590960Z"}
+9bdd000f1810e436b20e8d34f80e4dab4e0a98448aa98d289a2fd0a3b4a5006d  server/data/navigation.bin.gz
+f0bfa9a1a177587fc6b02f00cbe6157cc766131cbd8f95cea77cea740eecad70  server/data/layout.json

@@ -1,0 +1,101 @@
+{
+  "scope": "Offline test only. Release API, private HTTP/WS, simulated wallets, two local VMs. No Devnet, signatures, tokens or acceptance credit.",
+  "clock": "manual phase advance and three operator eliminations",
+  "events": 22,
+  "checkpoints": [
+    {
+      "number": 1,
+      "elapsed": 30,
+      "events": 9
+    },
+    {
+      "number": 2,
+      "elapsed": 60,
+      "events": 9
+    },
+    {
+      "number": 3,
+      "elapsed": 90,
+      "events": 10
+    },
+    {
+      "number": 4,
+      "elapsed": 120,
+      "events": 10
+    }
+  ],
+  "root": "2ae45e30b7570aeaf79b4e002db4798e6be22f99e865f09d31c1c704adf278c5",
+  "clients": [
+    {
+      "seat": 0,
+      "frames": 23,
+      "resumes": 1,
+      "steps": 68,
+      "orders": 24,
+      "errors": [],
+      "observedLedgerEvents": 22
+    },
+    {
+      "seat": 1,
+      "frames": 22,
+      "resumes": 1,
+      "steps": 68,
+      "orders": 23,
+      "errors": [],
+      "observedLedgerEvents": 22
+    },
+    {
+      "seat": 2,
+      "frames": 21,
+      "resumes": 1,
+      "steps": 68,
+      "orders": 22,
+      "errors": [],
+      "observedLedgerEvents": 22
+    },
+    {
+      "seat": 3,
+      "frames": 20,
+      "resumes": 1,
+      "steps": 68,
+      "orders": 21,
+      "errors": [],
+      "observedLedgerEvents": 22
+    }
+  ],
+  "beforeRecovery": {
+    "status": "delayed",
+    "reason": "PROGRAM_UNAVAILABLE",
+    "anchored": false,
+    "pendingAmount": 0
+  },
+  "afterRecovery": {
+    "verifiedInFixture": true,
+    "tokensMoved": 0,
+    "settlementRetriesApplied": 0,
+    "balancesUnchanged": true
+  },
+  "attemptsWhileDown": 3,
+  "lostReplies": 1,
+  "instructions": [
+    "open",
+    "delegate",
+    "write",
+    "write",
+    "write",
+    "checkpoint",
+    "checkpoint",
+    "write",
+    "checkpoint",
+    "checkpoint",
+    "write",
+    "write",
+    "write",
+    "return",
+    "settle"
+  ],
+  "accounts": 15,
+  "residual": 0,
+  "paid": 7049997,
+  "reserve": 950003
+}

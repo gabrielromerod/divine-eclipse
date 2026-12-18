@@ -2,6 +2,19 @@ using System;
 
 namespace DivineEclipse.Net
 {
+    // A snapshot of the consequences shown to a player, never a source of credited amounts.
+    [Serializable] public sealed class DepartureReview
+    {
+        public string kind;
+        public long loss,protectedArmor,ticket;
+        public int pickups;
+
+        public static DepartureReview Cancel()=>new DepartureReview{kind="cancel"};
+        public static DepartureReview Abandon((long loss,long protectedArmor,long ticket,int pickups) shown)
+            =>new DepartureReview{kind="abandon",loss=shown.loss,protectedArmor=shown.protectedArmor,
+                ticket=shown.ticket,pickups=shown.pickups};
+    }
+
     // What the realtime channel sends. Field names match the server exactly.
     [Serializable] public sealed class Typed { public string type, code; }
 
@@ -9,7 +22,7 @@ namespace DivineEclipse.Net
     {
         public int id, slot, level, team;
         public string name;
-        public bool hero, alive, hidden;
+        public bool hero, alive, hidden, masked, moving;
         public float x, z, dx, dz, hp, max, shield;
     }
 
@@ -31,7 +44,7 @@ namespace DivineEclipse.Net
     [Serializable] public sealed class ZoneRow { public float radius, rate; public int tier; }
 
     [Serializable] public sealed class LootRow { public string id; public float x, z; public bool carried, mine; }
-    [Serializable] public sealed class SpotRow { public float x, z, r; public bool active; }
+    [Serializable] public sealed class SpotRow { public float x, z, r; public bool active, mine; }
     [Serializable] public sealed class CacheRow { public string id; public float x, z; public bool taken, mine; public long value; }
     [Serializable] public sealed class RelicRow { public float x, z, r, progress; public string state; public long fund; }
 
@@ -49,6 +62,7 @@ namespace DivineEclipse.Net
 
     [Serializable] public sealed class SnapshotMessage
     {
+        public long step;
         public double seconds;
         public ZoneRow zone;
         public UnitRow[] units;

@@ -1,0 +1,21 @@
+{
+  "scenario": "Supplemental physical cross-play on the local ledger",
+  "physical": true,
+  "apkSha256": "6f836395f40e451764608c2cf1f4ea3e589127b870962817ff50583543e1d8f9",
+  "startUtcMillis": 1797555759678,
+  "endUtcMillis": 1797556533160,
+  "report": {
+    "framesWithInterval": 16534,
+    "secondsObserved": 554.325,
+    "missingOrDisjointWindows": 7,
+    "meanPresentedFPS": 29.83,
+    "p95FrameMs": 50.11,
+    "peakPssKiB": 836661,
+    "batteryCelsius": [
+      28.0,
+      29.0
+    ],
+    "memorySamples": 101,
+    "temperatureSamples": 101
+  }
+}

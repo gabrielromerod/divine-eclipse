@@ -1,0 +1,299 @@
+{
+  "scope": "Offline only. MatchLab, two in-memory VMs, disposable signers. No Devnet or acceptance credit.",
+  "level": "normal",
+  "kind": "bots",
+  "build": {
+    "clock": "system",
+    "programSha256": "98c91ad549b0f33455b91c3117b06a4f918bdc54cc117e4d2bf7698c2efe12f7",
+    "dlls": {
+      "MatchLab": "f7c0ed87d34866a95c9d26a0048949c2597e0bbb8c1708d3a369d9c75c65a40b",
+      "Api": "1bc6096a28eccfab83ae02d1a997f547e57ef83489b7dfa8a02c10c4f0436a69",
+      "Core": "54cba76e202e0d229820d668688c9455247bb895d159e50e845fb00b89c11b04",
+      "Combat": "7351b5ff3767dcd0d6d93bbd3d9dbab550b91bc406bcdac1039e95fd2ac034fa",
+      "Persistence": "c5be3431f8ad677ec2a12cac3db2a3ead6a4c20c469860b168faf771b07889d4",
+      "Solana": "4c84fc42b03b337e7ff80d8427704494f0293ce8dee83fb2c2acc9512b87e838"
+    }
+  },
+  "actions": [],
+  "configStatus": 404,
+  "operatorStatus": 404,
+  "checkpointOffsetsSeconds": [
+    0,
+    30,
+    61,
+    90,
+    120,
+    150,
+    180,
+    210,
+    241,
+    270,
+    300
+  ],
+  "network": [],
+  "confirmedClientReceipts": 0,
+  "releaseRejectedSyntheticWires": null,
+  "events": 51,
+  "checkpoints": 11,
+  "deposits": 4,
+  "lostSettlementReplies": 1,
+  "settlements": 1,
+  "receipts": 4,
+  "incoming": [
+    2000000,
+    2000000,
+    2000000,
+    2000000
+  ],
+  "payout": [
+    425000,
+    490000,
+    4054999,
+    1979999
+  ],
+  "reserve": 1050002,
+  "accounts": 15,
+  "residue": 0,
+  "stakes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "decisions": [
+    {
+      "seat": 0,
+      "role": "Assassin",
+      "intent": "altar",
+      "n": 9
+    },
+    {
+      "seat": 0,
+      "role": "Assassin",
+      "intent": "cache",
+      "n": 1
+    },
+    {
+      "seat": 0,
+      "role": "Assassin",
+      "intent": "camp",
+      "n": 4
+    },
+    {
+      "seat": 0,
+      "role": "Assassin",
+      "intent": "flank",
+      "n": 38
+    },
+    {
+      "seat": 0,
+      "role": "Assassin",
+      "intent": "patrol",
+      "n": 10
+    },
+    {
+      "seat": 0,
+      "role": "Assassin",
+      "intent": "retreat",
+      "n": 8
+    },
+    {
+      "seat": 0,
+      "role": "Assassin",
+      "intent": "seek-sight",
+      "n": 4
+    },
+    {
+      "seat": 1,
+      "role": "Assassin",
+      "intent": "altar",
+      "n": 11
+    },
+    {
+      "seat": 1,
+      "role": "Assassin",
+      "intent": "cache",
+      "n": 1
+    },
+    {
+      "seat": 1,
+      "role": "Assassin",
+      "intent": "camp",
+      "n": 14
+    },
+    {
+      "seat": 1,
+      "role": "Assassin",
+      "intent": "deliver",
+      "n": 5
+    },
+    {
+      "seat": 1,
+      "role": "Assassin",
+      "intent": "flank",
+      "n": 56
+    },
+    {
+      "seat": 1,
+      "role": "Assassin",
+      "intent": "loot",
+      "n": 8
+    },
+    {
+      "seat": 1,
+      "role": "Assassin",
+      "intent": "lost-relic",
+      "n": 1
+    },
+    {
+      "seat": 1,
+      "role": "Assassin",
+      "intent": "patrol",
+      "n": 9
+    },
+    {
+      "seat": 1,
+      "role": "Assassin",
+      "intent": "retreat",
+      "n": 24
+    },
+    {
+      "seat": 1,
+      "role": "Assassin",
+      "intent": "seek-sight",
+      "n": 1
+    },
+    {
+      "seat": 1,
+      "role": "Assassin",
+      "intent": "shop",
+      "n": 4
+    },
+    {
+      "seat": 2,
+      "role": "Support",
+      "intent": "alliance",
+      "n": 2
+    },
+    {
+      "seat": 2,
+      "role": "Support",
+      "intent": "altar",
+      "n": 15
+    },
+    {
+      "seat": 2,
+      "role": "Support",
+      "intent": "cache",
+      "n": 1
+    },
+    {
+      "seat": 2,
+      "role": "Support",
+      "intent": "camp",
+      "n": 10
+    },
+    {
+      "seat": 2,
+      "role": "Support",
+      "intent": "deliver",
+      "n": 3
+    },
+    {
+      "seat": 2,
+      "role": "Support",
+      "intent": "loot",
+      "n": 4
+    },
+    {
+      "seat": 2,
+      "role": "Support",
+      "intent": "patrol",
+      "n": 17
+    },
+    {
+      "seat": 2,
+      "role": "Support",
+      "intent": "protect",
+      "n": 113
+    },
+    {
+      "seat": 2,
+      "role": "Support",
+      "intent": "seek-sight",
+      "n": 3
+    },
+    {
+      "seat": 2,
+      "role": "Support",
+      "intent": "shop",
+      "n": 1
+    },
+    {
+      "seat": 3,
+      "role": "Tank",
+      "intent": "alliance",
+      "n": 2
+    },
+    {
+      "seat": 3,
+      "role": "Tank",
+      "intent": "altar",
+      "n": 14
+    },
+    {
+      "seat": 3,
+      "role": "Tank",
+      "intent": "cache",
+      "n": 1
+    },
+    {
+      "seat": 3,
+      "role": "Tank",
+      "intent": "camp",
+      "n": 9
+    },
+    {
+      "seat": 3,
+      "role": "Tank",
+      "intent": "deliver",
+      "n": 4
+    },
+    {
+      "seat": 3,
+      "role": "Tank",
+      "intent": "engage",
+      "n": 74
+    },
+    {
+      "seat": 3,
+      "role": "Tank",
+      "intent": "loot",
+      "n": 3
+    },
+    {
+      "seat": 3,
+      "role": "Tank",
+      "intent": "patrol",
+      "n": 19
+    },
+    {
+      "seat": 3,
+      "role": "Tank",
+      "intent": "retreat",
+      "n": 15
+    },
+    {
+      "seat": 3,
+      "role": "Tank",
+      "intent": "seek-sight",
+      "n": 1
+    },
+    {
+      "seat": 3,
+      "role": "Tank",
+      "intent": "shop",
+      "n": 1
+    }
+  ]
+}

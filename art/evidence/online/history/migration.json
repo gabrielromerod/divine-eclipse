@@ -1,0 +1,15 @@
+{
+  "source": 5,
+  "version": 6,
+  "integrity": "ok",
+  "identicalRows": {
+    "ledger_events": 149,
+    "matches": 3,
+    "ledger_witness": 149,
+    "ledger_balances": 45,
+    "match_players": 12,
+    "custody_ops": 24,
+    "room_snapshots": 3
+  },
+  "legacyTimestamp": 0
+}

@@ -1,0 +1,27 @@
+{
+  "engine": "6000.7.0f1",
+  "target": "StandaloneOSX",
+  "sha256": "2c8af646af0bacc82d5ae0c40a049039a6fd06593da4f3ff08cc32f16da5ccfd",
+  "rebuiltLibrary": false,
+  "uniqueProjectImports": 5,
+  "matchedImports": 5,
+  "importOrCompilerErrors": 0,
+  "buildWarnings": 4,
+  "prologueShaderPrograms": {
+    "GaussianDepthOfField": 12,
+    "Bloom": 16,
+    "UberPost": 145
+  },
+  "checks": {
+    "successfulExit": true,
+    "buildMethodCompleted": true,
+    "expectedScenesOpened": true,
+    "targetMatches": true,
+    "success": true,
+    "defaultMock": true,
+    "verifiedBinary": true
+  },
+  "cloudTokenUnavailable": true,
+  "servicesUnlinked": true,
+  "nativeSymbolsSkipped": true
+}

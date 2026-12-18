@@ -13,7 +13,7 @@ namespace DivineEclipse.Tools
     // Web target to keep the development Editor on its existing platform.
     public static class JourneyBuild
     {
-        const string Proof="../../art/evidence/ui/";
+        static string Proof=>Environment.GetEnvironmentVariable("DE_BUILD_PROOF")??"../../art/evidence/ui/";
         [Serializable] sealed class Result
         {
             public string engine,platform,artifact,result,sha256;
@@ -25,6 +25,19 @@ namespace DivineEclipse.Tools
         }
         public static void Mac()=>Build(BuildTarget.StandaloneOSX,"mac","Build/Journey/Divine Eclipse.app");
         public static void Web()=>Build(BuildTarget.WebGL,"web","Build/JourneyWeb");
+        public static void Android()
+        {
+            // Unity's transport switch has no per-host support. The Android manifest
+            // and ServerAddress restrict cleartext connections to local USB testing.
+            var previous=PlayerSettings.insecureHttpOption;
+            try
+            {
+                PlayerSettings.insecureHttpOption=InsecureHttpOption.AlwaysAllowed;
+                Build(BuildTarget.Android,"android","Build/DivineEclipse.apk");
+            }
+            finally{PlayerSettings.insecureHttpOption=previous;}
+        }
+        public static void IPhone()=>Build(BuildTarget.iOS,"iphone","Build/iOS");
         public static void VerifyRestarts()=>Debug.Log(RelaunchProof.Verify());
         static void Build(BuildTarget target,string key,string destination)
         {
@@ -62,13 +75,18 @@ namespace DivineEclipse.Tools
             };
             if(summary.result==BuildResult.Succeeded&&summary.totalErrors==0)
             {
-                var folder=target==BuildTarget.StandaloneOSX?destination+"/Contents/MacOS":destination+"/Build";
-                var binary=Directory.GetFiles(folder,target==BuildTarget.StandaloneOSX?"*":"*.wasm*")
-                    .OrderByDescending(f=>new FileInfo(f).Length).First();
+                var binary=target switch
+                {
+                    BuildTarget.Android=>destination,
+                    BuildTarget.iOS=>Path.Combine(destination,"Unity-iPhone.xcodeproj/project.pbxproj"),
+                    BuildTarget.StandaloneOSX=>Directory.GetFiles(destination+"/Contents/MacOS")
+                        .OrderByDescending(f=>new FileInfo(f).Length).First(),
+                    _=>Directory.GetFiles(destination+"/Build","*.wasm*").OrderByDescending(f=>new FileInfo(f).Length).First()
+                };
                 using var hasher=SHA256.Create();
                 using var stream=File.OpenRead(binary);
                 result.sha256=BitConverter.ToString(hasher.ComputeHash(stream)).Replace("-","").ToLowerInvariant();
-                File.WriteAllText(Proof+key+"-build.json",JsonUtility.ToJson(result,true)+"\n");
+                File.WriteAllText(Path.Combine(Proof,key+"-build.json"),JsonUtility.ToJson(result,true)+"\n");
             }
             else throw new InvalidOperationException(JsonUtility.ToJson(result));
             Debug.Log("Journey build passed "+key);

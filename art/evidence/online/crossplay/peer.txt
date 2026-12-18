@@ -1,0 +1,9 @@
+2026-12-17T22:44:40.8061460Z StandaloneOSX 6000.7.0f1 Metal
+2026-12-17T22:44:43.1253670Z Test profile reached mandatory tutorial. Marking this QA fixture trained.
+2026-12-17T22:44:44.9959330Z ready
+2026-12-17T22:45:10.6316130Z m2 seats 4 non-bot participants 2
+2026-12-17T22:45:10.8897580Z paid simulated 2000000 as Amaterasu
+2026-12-17T22:45:36.0061760Z moved 2.03 m
+2026-12-17T22:54:44.3562540Z Eliminated
+2026-12-17T22:54:44.3785070Z Match
+2026-12-17T22:54:45.5627620Z settled m2 place 2 payout 1203266 sequence 55

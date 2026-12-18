@@ -1,0 +1,847 @@
+{
+  "mode": "simulated",
+  "anchor": "local",
+  "id": "m8",
+  "level": "easy",
+  "clients": [
+    {
+      "seat": 0,
+      "frames": 292,
+      "resumes": 1,
+      "steps": 8750,
+      "orders": 350,
+      "errors": [],
+      "observedLedgerEvents": 39
+    },
+    {
+      "seat": 1,
+      "frames": 291,
+      "resumes": 1,
+      "steps": 8750,
+      "orders": 357,
+      "errors": [],
+      "observedLedgerEvents": 39
+    },
+    {
+      "seat": 2,
+      "frames": 290,
+      "resumes": 1,
+      "steps": 8750,
+      "orders": 151,
+      "errors": [],
+      "observedLedgerEvents": 39
+    },
+    {
+      "seat": 3,
+      "frames": 289,
+      "resumes": 1,
+      "steps": 8750,
+      "orders": 290,
+      "errors": [],
+      "observedLedgerEvents": 39
+    }
+  ],
+  "pot": 8000000,
+  "entryValues": [
+    {
+      "wallet": "guest-7-0",
+      "stake": 0
+    },
+    {
+      "wallet": "guest-7-1",
+      "stake": 0
+    },
+    {
+      "wallet": "guest-7-2",
+      "stake": 0
+    },
+    {
+      "wallet": "guest-7-3",
+      "stake": 0
+    }
+  ],
+  "ledger": [
+    {
+      "seq": 1,
+      "eventId": "m8:join:guest-7-0",
+      "type": "join",
+      "entries": [
+        {
+          "from": "external",
+          "to": "pot",
+          "amount": 2000000
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "eventId": "m8:join:guest-7-1",
+      "type": "join",
+      "entries": [
+        {
+          "from": "external",
+          "to": "pot",
+          "amount": 2000000
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "eventId": "m8:join:guest-7-2",
+      "type": "join",
+      "entries": [
+        {
+          "from": "external",
+          "to": "pot",
+          "amount": 2000000
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "eventId": "m8:join:guest-7-3",
+      "type": "join",
+      "entries": [
+        {
+          "from": "external",
+          "to": "pot",
+          "amount": 2000000
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "eventId": "m8:start",
+      "type": "start",
+      "entries": [
+        {
+          "from": "pot",
+          "to": "contracts",
+          "amount": 4000000
+        },
+        {
+          "from": "pot",
+          "to": "loot",
+          "amount": 800000
+        },
+        {
+          "from": "pot",
+          "to": "ascension",
+          "amount": 2400000
+        },
+        {
+          "from": "pot",
+          "to": "reserve",
+          "amount": 800000
+        }
+      ]
+    },
+    {
+      "seq": 6,
+      "eventId": "m8:cache:c4",
+      "type": "grant_armor",
+      "entries": [
+        {
+          "from": "contracts",
+          "to": "armor:guest-7-0",
+          "amount": 500000
+        }
+      ]
+    },
+    {
+      "seq": 7,
+      "eventId": "m8:cache:c2",
+      "type": "grant_armor",
+      "entries": [
+        {
+          "from": "contracts",
+          "to": "armor:guest-7-1",
+          "amount": 500000
+        }
+      ]
+    },
+    {
+      "seq": 8,
+      "eventId": "m8:cache:c1",
+      "type": "grant_armor",
+      "entries": [
+        {
+          "from": "contracts",
+          "to": "armor:guest-7-2",
+          "amount": 500000
+        }
+      ]
+    },
+    {
+      "seq": 9,
+      "eventId": "m8:cache:c3",
+      "type": "grant_armor",
+      "entries": [
+        {
+          "from": "contracts",
+          "to": "armor:guest-7-3",
+          "amount": 500000
+        }
+      ]
+    },
+    {
+      "seq": 10,
+      "eventId": "m8:loot:l1",
+      "type": "secure_loot",
+      "entries": [
+        {
+          "from": "loot",
+          "to": "earnings:guest-7-2",
+          "amount": 100000
+        }
+      ]
+    },
+    {
+      "seq": 11,
+      "eventId": "m8:loot:l2",
+      "type": "secure_loot",
+      "entries": [
+        {
+          "from": "loot",
+          "to": "earnings:guest-7-3",
+          "amount": 100000
+        }
+      ]
+    },
+    {
+      "seq": 12,
+      "eventId": "m8:reserve:c1",
+      "type": "reserve_contract",
+      "entries": [
+        {
+          "from": "contracts",
+          "to": "contract-reserve",
+          "amount": 400000
+        }
+      ]
+    },
+    {
+      "seq": 13,
+      "eventId": "m8:altar:c1:1",
+      "type": "credit_altar_tick",
+      "entries": [
+        {
+          "from": "contract-reserve",
+          "to": "earnings:guest-7-2",
+          "amount": 50000
+        }
+      ]
+    },
+    {
+      "seq": 14,
+      "eventId": "m8:altar:c1:2",
+      "type": "credit_altar_tick",
+      "entries": [
+        {
+          "from": "contract-reserve",
+          "to": "earnings:guest-7-0",
+          "amount": 50000
+        }
+      ]
+    },
+    {
+      "seq": 15,
+      "eventId": "m8:break:guest-7-2:Head:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-2",
+          "to": "earnings:guest-7-3",
+          "amount": 116667
+        },
+        {
+          "from": "armor:guest-7-2",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-2",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 16,
+      "eventId": "m8:break:guest-7-2:Torso:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-2",
+          "to": "earnings:guest-7-3",
+          "amount": 116667
+        },
+        {
+          "from": "armor:guest-7-2",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-2",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 17,
+      "eventId": "m8:break:guest-7-2:Legs:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-2",
+          "to": "earnings:guest-7-3",
+          "amount": 116666
+        },
+        {
+          "from": "armor:guest-7-2",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-2",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 18,
+      "eventId": "m8:loot:l4",
+      "type": "secure_loot",
+      "entries": [
+        {
+          "from": "loot",
+          "to": "earnings:guest-7-1",
+          "amount": 100000
+        }
+      ]
+    },
+    {
+      "seq": 19,
+      "eventId": "m8:break:guest-7-3:Head:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-3",
+          "to": "earnings:guest-7-2",
+          "amount": 116667
+        },
+        {
+          "from": "armor:guest-7-3",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-3",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 20,
+      "eventId": "m8:break:guest-7-3:Torso:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-3",
+          "to": "earnings:guest-7-2",
+          "amount": 116667
+        },
+        {
+          "from": "armor:guest-7-3",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-3",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 21,
+      "eventId": "m8:break:guest-7-3:Legs:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-3",
+          "to": "earnings:guest-7-2",
+          "amount": 116666
+        },
+        {
+          "from": "armor:guest-7-3",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-3",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 22,
+      "eventId": "m8:break:guest-7-1:Head:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-1",
+          "to": "earnings:guest-7-0",
+          "amount": 116667
+        },
+        {
+          "from": "armor:guest-7-1",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-1",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 23,
+      "eventId": "m8:break:guest-7-1:Torso:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-1",
+          "to": "earnings:guest-7-0",
+          "amount": 116667
+        },
+        {
+          "from": "armor:guest-7-1",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-1",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 24,
+      "eventId": "m8:break:guest-7-1:Legs:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-1",
+          "to": "earnings:guest-7-0",
+          "amount": 116666
+        },
+        {
+          "from": "armor:guest-7-1",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-1",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 25,
+      "eventId": "m8:altar:c1:3",
+      "type": "credit_altar_tick",
+      "entries": [
+        {
+          "from": "contract-reserve",
+          "to": "earnings:guest-7-3",
+          "amount": 50000
+        }
+      ]
+    },
+    {
+      "seq": 26,
+      "eventId": "m8:break:guest-7-0:Head:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-0",
+          "to": "earnings:guest-7-1",
+          "amount": 116667
+        },
+        {
+          "from": "armor:guest-7-0",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-0",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 27,
+      "eventId": "m8:break:guest-7-0:Torso:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-0",
+          "to": "earnings:guest-7-1",
+          "amount": 116667
+        },
+        {
+          "from": "armor:guest-7-0",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-0",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 28,
+      "eventId": "m8:break:guest-7-0:Legs:0",
+      "type": "break_armor",
+      "entries": [
+        {
+          "from": "armor:guest-7-0",
+          "to": "earnings:guest-7-1",
+          "amount": 116666
+        },
+        {
+          "from": "armor:guest-7-0",
+          "to": "ascension",
+          "amount": 33333
+        },
+        {
+          "from": "armor:guest-7-0",
+          "to": "reserve",
+          "amount": 16667
+        }
+      ]
+    },
+    {
+      "seq": 29,
+      "eventId": "m8:reserve:c2",
+      "type": "reserve_contract",
+      "entries": [
+        {
+          "from": "contracts",
+          "to": "contract-reserve",
+          "amount": 600000
+        }
+      ]
+    },
+    {
+      "seq": 30,
+      "eventId": "m8:loot:l3",
+      "type": "secure_loot",
+      "entries": [
+        {
+          "from": "loot",
+          "to": "earnings:guest-7-0",
+          "amount": 100000
+        }
+      ]
+    },
+    {
+      "seq": 31,
+      "eventId": "m8:complete:c2",
+      "type": "credit_contract",
+      "entries": [
+        {
+          "from": "contract-reserve",
+          "to": "earnings:guest-7-3",
+          "amount": 600000
+        }
+      ]
+    },
+    {
+      "seq": 32,
+      "eventId": "m8:loot:l5",
+      "type": "secure_loot",
+      "entries": [
+        {
+          "from": "loot",
+          "to": "earnings:guest-7-3",
+          "amount": 100000
+        }
+      ]
+    },
+    {
+      "seq": 33,
+      "eventId": "m8:loot:l8",
+      "type": "secure_loot",
+      "entries": [
+        {
+          "from": "loot",
+          "to": "earnings:guest-7-0",
+          "amount": 100000
+        }
+      ]
+    },
+    {
+      "seq": 34,
+      "eventId": "m8:loot:l6",
+      "type": "secure_loot",
+      "entries": [
+        {
+          "from": "loot",
+          "to": "earnings:guest-7-1",
+          "amount": 100000
+        }
+      ]
+    },
+    {
+      "seq": 35,
+      "eventId": "m8:release:c1",
+      "type": "release_reserve",
+      "entries": [
+        {
+          "from": "contract-reserve",
+          "to": "contracts",
+          "amount": 250000
+        }
+      ]
+    },
+    {
+      "seq": 36,
+      "eventId": "m8:reserve:c3",
+      "type": "reserve_contract",
+      "entries": [
+        {
+          "from": "contracts",
+          "to": "contract-reserve",
+          "amount": 800000
+        }
+      ]
+    },
+    {
+      "seq": 37,
+      "eventId": "m8:release:c3",
+      "type": "release_reserve",
+      "entries": [
+        {
+          "from": "contract-reserve",
+          "to": "contracts",
+          "amount": 800000
+        }
+      ]
+    },
+    {
+      "seq": 38,
+      "eventId": "m8:settle:distribute",
+      "type": "settle_distribute",
+      "entries": [
+        {
+          "from": "ascension",
+          "to": "earnings:guest-7-1",
+          "amount": 1959997
+        },
+        {
+          "from": "ascension",
+          "to": "earnings:guest-7-0",
+          "amount": 559999
+        },
+        {
+          "from": "ascension",
+          "to": "earnings:guest-7-3",
+          "amount": 280000
+        },
+        {
+          "from": "contracts",
+          "to": "earnings:guest-7-0",
+          "amount": 312500
+        },
+        {
+          "from": "contracts",
+          "to": "earnings:guest-7-1",
+          "amount": 312500
+        },
+        {
+          "from": "contracts",
+          "to": "earnings:guest-7-2",
+          "amount": 312500
+        },
+        {
+          "from": "contracts",
+          "to": "earnings:guest-7-3",
+          "amount": 312500
+        },
+        {
+          "from": "loot",
+          "to": "earnings:guest-7-0",
+          "amount": 25000
+        },
+        {
+          "from": "loot",
+          "to": "earnings:guest-7-1",
+          "amount": 25000
+        },
+        {
+          "from": "loot",
+          "to": "earnings:guest-7-2",
+          "amount": 25000
+        },
+        {
+          "from": "loot",
+          "to": "earnings:guest-7-3",
+          "amount": 25000
+        }
+      ]
+    },
+    {
+      "seq": 39,
+      "eventId": "m8:settle:payout",
+      "type": "settle_payout",
+      "entries": [
+        {
+          "from": "earnings:guest-7-0",
+          "to": "external",
+          "amount": 1497499
+        },
+        {
+          "from": "earnings:guest-7-1",
+          "to": "external",
+          "amount": 2847497
+        },
+        {
+          "from": "earnings:guest-7-2",
+          "to": "external",
+          "amount": 837500
+        },
+        {
+          "from": "earnings:guest-7-3",
+          "to": "external",
+          "amount": 1817500
+        },
+        {
+          "from": "reserve",
+          "to": "external",
+          "amount": 1000004
+        }
+      ]
+    }
+  ],
+  "allAccounts": [
+    [
+      "external",
+      0
+    ],
+    [
+      "pot",
+      0
+    ],
+    [
+      "contracts",
+      0
+    ],
+    [
+      "loot",
+      0
+    ],
+    [
+      "ascension",
+      0
+    ],
+    [
+      "reserve",
+      0
+    ],
+    [
+      "armor:guest-7-0",
+      0
+    ],
+    [
+      "armor:guest-7-1",
+      0
+    ],
+    [
+      "armor:guest-7-2",
+      0
+    ],
+    [
+      "armor:guest-7-3",
+      0
+    ],
+    [
+      "earnings:guest-7-2",
+      0
+    ],
+    [
+      "earnings:guest-7-3",
+      0
+    ],
+    [
+      "contract-reserve",
+      0
+    ],
+    [
+      "earnings:guest-7-0",
+      0
+    ],
+    [
+      "earnings:guest-7-1",
+      0
+    ]
+  ],
+  "result": {
+    "id": "m8",
+    "state": "Settled",
+    "standings": [
+      "guest-7-1",
+      "guest-7-0",
+      "guest-7-3",
+      "guest-7-2"
+    ],
+    "payouts": {
+      "guest-7-0": 1497499,
+      "guest-7-1": 2847497,
+      "guest-7-2": 837500,
+      "guest-7-3": 1817500
+    },
+    "rows": [
+      {
+        "place": 1,
+        "wallet": "guest-7-1",
+        "champion": "Amaterasu",
+        "pantheon": "Japanese",
+        "payout": 2847497
+      },
+      {
+        "place": 2,
+        "wallet": "guest-7-0",
+        "champion": "Anubis",
+        "pantheon": "Egyptian",
+        "payout": 1497499
+      },
+      {
+        "place": 3,
+        "wallet": "guest-7-3",
+        "champion": "Supay",
+        "pantheon": "Inca",
+        "payout": 1817500
+      },
+      {
+        "place": 4,
+        "wallet": "guest-7-2",
+        "champion": "Poseidon",
+        "pantheon": "Greek",
+        "payout": 837500
+      }
+    ],
+    "platformReserve": 1000004
+  }
+}

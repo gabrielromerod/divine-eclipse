@@ -8,7 +8,7 @@ Source: design doc §7 · [Spanish original](source/Divine_Eclipse.es.md)
 
 The [current server](08-architecture.md#current-implementation) accounts for simulated USDC in integer base units. Four tickets fund 8.00 USDC. Optional armor stakes are separate from the ticket split. The wallet and settlement sections below describe the target on-chain design.
 
-- Each of [four starting caches](../server/src/Divine.Core/Objectives/CacheBook.cs) converts 0.50 USDC of contract funds directly into armor for the first eligible arrival. Four claims consume up to 2.00 of the 4.00 USDC contract allocation. No cash reward is credited. [Team approval of this funding rule is pending](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md).
+- Each of [four starting caches](../server/src/Divine.Core/Objectives/CacheBook.cs) converts 0.50 USDC of contract funds directly into armor for the first eligible arrival. Four claims consume up to 2.00 of the 4.00 USDC contract allocation. No cash reward is credited. [Approved for online play](decisions/2026-12-17-online-rules.md).
 - [Bounty waves](../server/src/Divine.Combat/World/WorldRules.cs) release two 0.10 USDC pickups at each of minutes 1, 2, 3 and 4. The total remains 0.80 USDC. Reach a sanctuary to secure carried loot.
 - At a village or sanctuary, [the shop](../server/src/Divine.Core/Economy/Shop.cs) sells light, reinforced, heavy and divine plates for 0.25, 0.50, 1.00 and 2.00 USDC of earnings respectively. Purchases spread across head, torso and legs. The server rejects remote purchases with `NOT_AT_SHOP`.
 
@@ -54,7 +54,7 @@ Contracts appear dynamically every 90 seconds, subject to the remaining time and
 - Reserve the entire reward at issue. If the available budget cannot cover it, do not issue the contract.
 - An incomplete contract releases its unpaid reserve back to the available budget when it expires. Ordinary issuance stops at minute 12. Active contracts keep their reserves until completion, expiry, or match end.
 - Everyone can see public contracts. Only the intended recipient can see a personal contract.
-- Cooperative contracts are voluntary. Eligible participants negotiate shares in 10% increments totaling 100% of the reward. Everyone must agree before starting. The split stays locked until the contract is resolved.
+- Cooperative contracts are voluntary. Eligible participants negotiate shares in 10% increments totaling 100% of the reward. Everyone must agree within 30 seconds. All participants in a locked split must meet at the same altar. The split stays locked until the contract is resolved.
 
 For example, on a 0.80 USDC cooperative contract, an agreed 60/40 split credits the two players with 0.48 USDC and 0.32 USDC respectively. It creates no additional USDC.
 
@@ -69,7 +69,7 @@ For example, on a 0.80 USDC cooperative contract, an agreed 60/40 split credits 
 
 The catalog and amounts are approved. The specific activation, duration, and verification conditions for new contracts will be finalized during implementation. Selection must respect the MVP’s 4.00 USDC budget, the three-active-contract limit, and phase restrictions.
 
-Each verified Altar of Faith tick immediately secures 0.05 USDC (50,000 base units) from the reservation. Losing control stops future ticks and preserves all paid ticks. Regaining control before expiry resumes ticks up to the same contract cap of 8 × 0.05 = 0.40 USDC. At expiry return the unpaid balance to the available contract budget. Each tick has a unique event ID.
+Each verified Altar of Faith tick immediately secures 0.05 USDC (50,000 base units) from the reservation. Leaving or sharing the ring with another player pauses the unfinished interval for that holder and altar. Paid ticks stay credited. Regaining control before expiry resumes ticks up to the same contract cap of 8 × 0.05 = 0.40 USDC. At expiry return the unpaid balance to the available contract budget. Each tick has a unique event ID.
 
 Every other contract credits and secures its reward once on verified completion.
 
@@ -102,7 +102,7 @@ Return any funds still unclaimed at the end proportionally to participants. Coun
 
 ### Abandonment and redistribution
 
-[Voluntary departure or a missed 60-second reconnect window](10-reconnection-and-failures.md#disconnections) forfeits all credited match earnings, including ticks, contracts and secured loot. Move the balance into a uniquely identified, idempotent forfeit entry. Split it equally among all other participants who did not abandon, including those eliminated in combat. Apply largest remainders. No ticket refund is due for abandonment. Drop unsecured loot. Verified server cancellations follow §10 instead. The [case with no eligible recipients](11-open-items.md#wallet-economy-questions) remains unresolved.
+[Voluntary departure or a missed 60-second reconnect window](10-reconnection-and-failures.md#disconnections) forfeits all credited match earnings, including ticks, contracts and secured loot. Move the balance into a uniquely identified, idempotent forfeit entry. Split it equally among all other participants who did not abandon, including those eliminated in combat. Apply largest remainders. No ticket refund is due for abandonment. Drop unsecured loot. Verified server cancellations follow §10 instead. If [everyone abandons](decisions/2026-12-17-online-rules.md), return intact armor up to each original stake first. Distribute the entire remainder in proportion to original entries (ticket plus stake) in seat order. No reserve remains in that case.
 
 For example, one MVP player forfeits 0.55 USDC of contract earnings. Dividing 550,000 base units among three eligible players leaves one unit after three shares of 183,333. In stable order they receive **183,334 / 183,333 / 183,333**. With all other funds allocated, the closing balance in base units is 8,000,000 − (3,450,000 other contracts + 550,000 redistributed + 800,000 loot + 2,400,000 prizes + 800,000 reserve) = **0**.
 

@@ -12,6 +12,7 @@ namespace DivineEclipse.Experience
     public sealed partial class LiveBackend
     {
         MatchSocket socket;
+        double lastFrameAt;
         float moveAt,attackAt;
         long lastEvent;
         GroundPoint lastMove;
@@ -21,9 +22,11 @@ namespace DivineEclipse.Experience
         }
         void ApplyRoom(MatchReply info)
         {
-            if(info?.players==null||!info.players.Any(p=>p.wallet==User.wallet))
+            if(info?.players==null||info.mode!=PaymentMode||info.players.Length!=Rules.roomSize||!info.players.Any(p=>p.wallet==User.wallet))
                 throw new InvalidOperationException("BAD_RESPONSE");
+            clockOffset=info.now-DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             Current.Roster=info.players;Current.EndsAt=info.phaseEndsAt;
+            Current.Abandoned=info.players.Any(p=>p.wallet==User.wallet&&p.abandoned);
             Current.Transition(Enum.Parse<Phase>(info.state),true);
             if(Current.Playing&&info.players.Any(p=>p.wallet==User.wallet&&!p.alive))Current.Eliminated=true;
         }
@@ -32,14 +35,17 @@ namespace DivineEclipse.Experience
             Detach();
             await Match(id);
             if(Current.Terminal){await Result(id);return;}
+            if(Current.Abandoned){await Ledger(id,Current.Sequence);return;}
             if(Current.Phase==Phase.Funding||Current.Phase==Phase.Ending||Current.Phase==Phase.Settling)return;
             Current.Snapshot=null;
             var channel=socket=new MatchSocket();
+            lastFrameAt=Time.realtimeSinceStartupAsDouble;
             try
             {
                 await channel.Open(id,Api.Token,Math.Min(View(id).Seq,lastSeq));
                 if(channel!=socket)throw new OperationCanceledException();
-                Current.Disconnected=false;
+                // A connected transport alone cannot renew a lease. Wait for Welcome.
+                lastFrameAt=Time.realtimeSinceStartupAsDouble;
             }
             catch(Exception) when(channel==socket)
             {
@@ -55,8 +61,14 @@ namespace DivineEclipse.Experience
             if(socket==null)return;
             try
             {
-                while(socket!=null&&socket.TryRead(out string raw))Handle(raw);
-                if(socket?.Failure!=null&&!Current.Terminal)Lost("NO_CONNECTION");
+                while(socket!=null&&socket.TryRead(out string raw))
+                {
+                    lastFrameAt=Time.realtimeSinceStartupAsDouble;
+                    Handle(raw);
+                }
+                // A half-open TCP connection can outlive a lost radio link.
+                if(socket!=null&&!Current.Terminal&&(socket.Failure!=null||
+                    socket.Connected&&Time.realtimeSinceStartupAsDouble-lastFrameAt>10))Lost("NO_CONNECTION");
             }
             catch(Exception e)
             {
@@ -101,7 +113,9 @@ namespace DivineEclipse.Experience
                 case "MatchEnded":
                     RecordResult(Current.Id,j["result"],Current.Roster);
                     User.pendingResult=Current.Id;Detach();break;
-                case "Error":Error?.Invoke(message.code);return;
+                case "Error":
+                    if(message.code is "RESUME_EXPIRED" or "SESSION_REPLACED"){Lost(message.code);return;}
+                    Error?.Invoke(message.code);return;
                 case "ForgeResult":Current.Notice(new EventRow{kind="Forge"+(string)j["status"]});break;
                 default:
                     if(j["contract"] is JObject contract)
@@ -136,10 +150,10 @@ namespace DivineEclipse.Experience
         {
             if(Time.unscaledTime<attackAt)return;
             attackAt=Time.unscaledTime+.12f;
-            Post(new JObject{["type"]="Attack",["x"]=aim.x,["z"]=aim.z});
+            Post(new JObject{["type"]="Attack",["tick"]=Current.Snapshot?.step??-1,["x"]=aim.x,["z"]=aim.z});
         }
         public void Ability(int slot,GroundPoint aim,bool assist)=>Post(new JObject{
-            ["type"]="Ability",["slot"]=slot,["x"]=aim.x,["z"]=aim.z,["assist"]=assist});
+            ["type"]="Ability",["tick"]=Current.Snapshot?.step??-1,["slot"]=slot,["x"]=aim.x,["z"]=aim.z,["assist"]=assist});
         public void ContractAccept(string id)=>Post(new JObject{["type"]="ContractAccept",["contractId"]=id});
         public void CoopPropose(string id,Dictionary<string,int> shares)
         {

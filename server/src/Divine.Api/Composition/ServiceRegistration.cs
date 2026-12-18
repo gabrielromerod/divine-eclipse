@@ -1,4 +1,6 @@
+using Divine.Api.Chain;
 using Divine.Api.Infrastructure;
+using Divine.Api.Recovery;
 using Divine.Combat;
 using Divine.Core;
 using Divine.Fakes;
@@ -24,40 +26,60 @@ namespace Divine.Api.Composition
             services.AddSingleton<SqliteCustody>();
             services.AddSingleton<ChainPaymentLog>();
             services.AddSingleton<ChainTransferLog>();
+            services.AddSingleton<ProofStore>();
+            services.AddSingleton<ChainJobs>();
             // Wallet=solana: real wallets pay on Devnet and the server confirms each payment on-chain.
             services.AddSingleton(sp => ChainSetup.Build(sp.GetRequiredService<IConfiguration>()));
+            services.AddSingleton<IRollup,DevnetBridge>();
+            services.AddSingleton<TicketService>();
+            services.AddSingleton<JobPump>();
+            services.AddSingleton<RefundReview>();
+            services.AddSingleton<SeatFunding>();
+            services.AddSingleton<ProofPolicy>();
+            services.AddSingleton<ProofView>();
+            services.AddSingleton<RollupRunner>();
             services.AddHostedService<PayoutWorker>();
             services.AddSingleton<ICustodyPort>(sp =>
             {
                 var chain = sp.GetRequiredService<ChainGate>().Chain;
                 var simulated = sp.GetRequiredService<SqliteCustody>();
-                return chain == null ? simulated
-                    : new ChainCustody(simulated, sp.GetRequiredService<ChainPaymentLog>(), sp.GetRequiredService<ChainTransferLog>(), chain, Divine.Solana.SolanaSignatureVerifier.IsAddress);
+                var modes = sp.GetRequiredService<MatchStore>();
+                return new ChainCustody(simulated, sp.GetRequiredService<ChainPaymentLog>(),
+                    sp.GetRequiredService<ChainTransferLog>(), chain, sp.GetRequiredService<SqliteSessionStore>().IsSolana,
+                    id => modes.Mode(id) == "solana");
             });
             services.AddSingleton<IFaucet>(sp => sp.GetRequiredService<SqliteCustody>());
-            // Wallet=solana checks real ed25519 signatures from Solana wallets; anything else keeps the simulated one.
-            services.AddSingleton<ISignatureVerifier>(sp =>
-                sp.GetRequiredService<IConfiguration>()["Wallet"] == "solana"
-                    ? new Divine.Solana.SolanaSignatureVerifier()
-                    : new DevSignatureVerifier());
+            // Both transports share the same host. The signed challenge fixes the session mode.
 
             // The real application side.
             services.AddSingleton<IProfileStore, SqliteProfileStore>();
             services.AddSingleton<IMatchHistory, SqliteMatchHistory>();
-            services.AddSingleton<ISessionStore, SqliteSessionStore>();
-            services.AddSingleton<AuthService>();
+            services.AddSingleton<SqliteSessionStore>();
+            services.AddSingleton<ISessionStore>(sp => sp.GetRequiredService<SqliteSessionStore>());
+            services.AddSingleton(sp => new AuthService(sp.GetRequiredService<IClock>(),
+                sp.GetRequiredService<ISessionStore>(), new DevSignatureVerifier(),
+                sp.GetRequiredService<ChainGate>().Chain != null ? new Divine.Solana.SolanaSignatureVerifier() : null));
+            services.AddSingleton<MatchStore>();
+            services.AddSingleton<BotFunds>();
+            services.AddSingleton<BotSeats>();
+            services.AddSingleton<RoomRuntime>();
+            services.AddSingleton<RoomRestore>();
             services.AddSingleton(sp =>
             {
                 var db = sp.GetRequiredService<SqliteDatabase>();
-                return new MatchDirector(
+                var director = new MatchDirector(
                     sp.GetRequiredService<IClock>(),
                     sp.GetRequiredService<ICustodyPort>(),
                     matchId => new SqliteLedger(db, matchId),
                     sp.GetRequiredService<IProfileStore>(),
                     sp.GetRequiredService<IFaucet>(),
                     sp.GetRequiredService<IConfiguration>().GetValue<long>("BotFillSeconds"),
-                    Convert.ToInt32(db.Scalar("SELECT COALESCE(MAX(CAST(SUBSTR(match_id, 2) AS INTEGER)), 0) FROM ledger_events")),
+                    sp.GetRequiredService<MatchStore>().NextAfter,
                     sp.GetRequiredService<IMatchHistory>());
+                director.UseStore(sp.GetRequiredService<RoomRuntime>());
+                director.Seats = sp.GetRequiredService<BotSeats>();
+                sp.GetRequiredService<RoomRestore>().Load(director);
+                return director;
             });
 
             services.AddSingleton(_ => new CombatHub(ArenaData.Load()));

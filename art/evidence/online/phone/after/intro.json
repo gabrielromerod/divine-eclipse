@@ -1,0 +1,39 @@
+{
+  "scenario": "handset",
+  "physical": true,
+  "apkSha256": "6268d741eb120569e846450e560173cabe4a1fe1cd13a0cdbddde266570d288f",
+  "startUtcMillis": 1797553401231,
+  "endUtcMillis": 1797554118975,
+  "report": {
+    "framesWithInterval": 3838,
+    "secondsObserved": 64.523,
+    "missingOrDisjointWindows": 19,
+    "meanPresentedFPS": 59.48,
+    "p95FrameMs": 16.7,
+    "peakPssKiB": 822558,
+    "batteryCelsius": [
+      27.0,
+      27.0
+    ],
+    "memorySamples": 14,
+    "temperatureSamples": 14
+  },
+  "segments": 1,
+  "source": {
+    "sha256": "4bd7f13beb2179ae1dafea2f46c822fd6419591fb1f70e58ecd780151d817a61",
+    "codec_name": "h264",
+    "width": 1890,
+    "height": 854,
+    "duration": "83.476389",
+    "nb_frames": "2497"
+  },
+  "presentationCopy": {
+    "sha256": "edc07efd02c0a6c6b343aa5322620e2e5e4dfabbab909cf7efd14060c9c8d47e",
+    "codec_name": "h264",
+    "width": 1106,
+    "height": 500,
+    "duration": "83.466016",
+    "nb_frames": "2504"
+  },
+  "scope": "Settings replay. Mobile preset, 60 FPS, subtitles. The source is a silent 30 FPS capture. The report uses independent SurfaceFlinger timestamps within sampled windows."
+}

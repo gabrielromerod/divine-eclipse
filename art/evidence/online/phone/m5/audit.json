@@ -1,0 +1,103 @@
+{
+  "room": "m5",
+  "mode": "simulated",
+  "difficulty": "normal",
+  "state": "Settled",
+  "anchored": false,
+  "scope": "Supplemental physical rehearsal. Local ledger only. Excluded from MagicBlock acceptance.",
+  "seconds": 558,
+  "pot": 8000000,
+  "reserve": 975002,
+  "eventIds": 45,
+  "eventDigestsVerified": 45,
+  "events": {
+    "join": 4,
+    "start": 1,
+    "grant_armor": 4,
+    "reserve_contract": 5,
+    "credit_altar_tick": 14,
+    "buy_armor": 1,
+    "break_armor": 9,
+    "release_reserve": 3,
+    "secure_loot": 1,
+    "credit_contract": 1,
+    "settle_distribute": 1,
+    "settle_payout": 1
+  },
+  "accountsAtZero": 15,
+  "residue": 0,
+  "seats": [
+    {
+      "champion": "Pachamama",
+      "role": "bot",
+      "place": 1,
+      "stake": 0,
+      "payout": 3774999,
+      "altarTicks": 6,
+      "actions": {},
+      "payoutComponents": {
+        "earnings": 3274999,
+        "armor": 500000,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Zeus",
+      "role": "macOS QA peer",
+      "place": 2,
+      "stake": 0,
+      "payout": 1531186,
+      "altarTicks": 0,
+      "actions": {
+        "Ability": 184,
+        "Attack": 184,
+        "Input": 2
+      },
+      "payoutComponents": {
+        "earnings": 1531186,
+        "armor": 0,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Amaterasu",
+      "role": "Android phone",
+      "place": 3,
+      "stake": 0,
+      "payout": 774999,
+      "altarTicks": 6,
+      "actions": {
+        "Ability": 8,
+        "Attack": 13,
+        "ForgeStart": 1,
+        "Input": 313
+      },
+      "payoutComponents": {
+        "earnings": 774999,
+        "armor": 0,
+        "returned": 0
+      }
+    },
+    {
+      "champion": "Ra",
+      "role": "WebGL",
+      "place": 4,
+      "stake": 0,
+      "payout": 943814,
+      "altarTicks": 2,
+      "actions": {
+        "Ability": 13,
+        "Attack": 16,
+        "Input": 30
+      },
+      "payoutComponents": {
+        "earnings": 943814,
+        "armor": 0,
+        "returned": 0
+      }
+    }
+  ],
+  "firstEventUtc": 1797555876,
+  "lastEventUtc": 1797556462,
+  "endedAtUtc": 1797556462
+}

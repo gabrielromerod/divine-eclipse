@@ -260,7 +260,7 @@ Neith’s [draw](../../art/renders/Neith/Unity/BasicAttackDraw.png) and [release
 | Generated assets and shared skeleton | Met | [Sources](references.md) · [pipeline](pipeline.md) · [models and budgets](#character-budgets) |
 | Unchanged rules, tuning and protected code | Met | [Scope audit](../../art/evidence/Presentation/Scope.json) · [brief](../decisions/2026-12-16-presentation-polish.md) |
 | Editor budget | Met in the matched Mac views | [Preset counts and methods](#editor-rendering) |
-| Physical device and browser FPS | Not met · unmeasured | [Limits](#open-issues-and-limits) |
+| Physical device and browser FPS | One later [Huawei match](../22-diagnosis.md#physical-four-seat-recovery) averaged 59.45 presented FPS. Browser FPS remains unmeasured. | [Device telemetry](../../art/evidence/online/phone/m4/capture.json) · [Earlier limits](#open-issues-and-limits) |
 | Import, practice and Mac builds | Met | [Regression](#import-and-regression) |
 
 ### Andean ridge

@@ -27,7 +27,7 @@ Each pantheon has one Mage, one Tank, one Assassin, and one Support. Each god ha
 | Inca | Supay | Assassin | Claw of Ukhu Pacha | Shadow Step | Mark of the Underworld | Descent into Ukhu Pacha |
 | Inca | Pachamama | Support | Earth Fragment | Ancestral Roots | Blessing of the Earth | Rebirth of Nature |
 
-Progression lasts for one match and has five levels. Inventory has three slots for attack, defense, and utility. Competitive power and equipment reset at the end of the match.
+Progression lasts for one match and has five levels. The [three-slot inventory is outside this MVP](decisions/2026-12-17-online-rules.md). Competitive power and equipment reset at the end of the match.
 
 ## Base stats by class
 
@@ -61,7 +61,7 @@ Increases add up against the base value. The bonus is +10% at level 3 and +20% i
 | Secure loot | 30 |
 | Eliminate an enemy | 100 |
 
-The same action or objective cannot award XP repeatedly. The [local practice settings](../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) expose progression and combat parameters for playtesting. The [practice controls](06-match-flow.md#playing-in-unity) cover all 16 champions. Contract and loot XP still require competitive systems.
+The same action or objective cannot award XP repeatedly. The [local practice settings](../client/Divine%20Eclipse/Assets/Art/Environment/Arena/DE_Practice.asset) expose progression and combat parameters for playtesting. The [practice controls](06-match-flow.md#playing-in-unity) cover all 16 champions. The online server credits each successful participant once per completed contract, including the final holder at the eighth altar tick. It also credits each secured drop once. See the [match checks](22-diagnosis.md#bot-calibration).
 
 ## Jungle encounters
 

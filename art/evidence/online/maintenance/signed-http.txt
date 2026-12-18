@@ -1,0 +1,16 @@
+Signed HTTP admission and settlement checks · December 17, 2026 Pacific
+Isolated .NET 10 WebApplicationFactory with SQLite. No senders, chain RPC, mobile wallet or real transaction.
+Before the fix, two HTTP 400 responses at payment after a queue accepted unsupported armor prices.
+Both simulated and Solana tests observed unexpected HTTP 200 responses at queue entry.
+Explicit slot prices in signed-seat tests
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 761 ms - Divine.Tests.dll (net10.0)
+Release test run including the guard on both queues
+Passed!  - Failed:     0, Passed:   273, Skipped:     0, Total:   273, Duration: 6 s - Divine.Tests.dll (net10.0)
+Divine.Api
+Build succeeded.
+0 Warning(s)
+0 Error(s)
+MatchLab
+Build succeeded.
+0 Warning(s)
+0 Error(s)

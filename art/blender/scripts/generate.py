@@ -46,7 +46,10 @@ def build(g,quick):
 def main(argv):
     task,g,*options=argv
     actor(g)
-    if task=='evidence':
+    if task in ('gait-preview','gait'):
+        import locomotion
+        for key in [g,*options]:locomotion.refit(key,task=='gait')
+    elif task=='evidence':
         for key in [g,*options]:
             main(['audit',key])
             main(['motion',key])
@@ -80,6 +83,8 @@ def main(argv):
         rig.animation_data.action=None
         for tr in rig.animation_data.nla_tracks:tr.mute=False
         bpy.context.scene.frame_set(0)
+        for bone in rig.pose.bones:bone.matrix_basis=Matrix.Identity(4)
+        bpy.context.view_layer.update()
         fbx([rig,bpy.data.objects[f'DE_{g}_Regalia']],champ(g)/'Models'/f'DE_{g}_Humanoid.fbx',True)
     elif task=='audit':
         import audit

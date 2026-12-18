@@ -10,7 +10,7 @@ Start with the [documentation index](docs/README.md) and [MVP checklist](docs/09
 | --- | --- |
 | `client/` | Unity C# menu, connected matches, arena practice and Sun Trial in `client/Divine Eclipse/`. The embedded Solana Unity SDK uses [runtime wallet options](docs/17-wallet-and-solana-sdk.md#wallet-initialization). Phone verification is pending. |
 | `server/` | Authoritative game server in C# on .NET 10. The money core, matchmaking, login and HTTP API exist, with a SQLite simulated wallet. Run `dotnet test` from `server/`. See [server instructions](server/AGENTS.md). |
-| `programs/` | Planned Rust/Anchor programs and tests for custody, delegation, and settlement |
+| `programs/` | [Devnet Anchor receipts and delegated ledger](programs/README.md). Follow [program instructions](programs/AGENTS.md). |
 | `landing-gods/` | React and Vite landing page. Its wallet modal only simulates entry. |
 | `docs/` | Design, source, glossary, decisions, and event reference |
 

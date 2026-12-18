@@ -1,0 +1,22 @@
+{
+  "scenario": "virtual",
+  "physical": false,
+  "apkSha256": "18d2ce7f379d36d52b864c972f6fc540159a7ed7921470f0aa673b56b1898889",
+  "startUtcMillis": 1797551054254,
+  "endUtcMillis": 1797551094188,
+  "report": {
+    "framesWithInterval": 1412,
+    "secondsObserved": 23.534,
+    "missingOrDisjointWindows": 0,
+    "meanPresentedFPS": 60.0,
+    "p95FrameMs": 17.42,
+    "peakPssKiB": 579727,
+    "batteryCelsius": [
+      25.0,
+      25.0
+    ],
+    "memorySamples": 5,
+    "temperatureSamples": 5
+  },
+  "segments": 1
+}

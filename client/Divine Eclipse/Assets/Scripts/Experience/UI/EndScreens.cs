@@ -41,8 +41,9 @@ namespace DivineEclipse.Experience
             RegisterTick(_=>{
                 long seconds=App.ResumeLeft;
                 clock.text=T(App.Rejoining||Flow.Busy?"rejoin.wait":"rejoin.left",Timer(seconds));
-                note.text=Flow.State==PanelState.Error&&Flow.Message!="RESUME_EXPIRED"?Describe(Flow.Message):
-                    T(App.ForcedExpiry?"rejoin.risk":seconds==0?"rejoin.expired":"rejoin.safe");
+                note.text=App.Live&&seconds==0?T("online.rejoinWait"):
+                    Flow.State==PanelState.Error&&Flow.Message!="RESUME_EXPIRED"?Describe(Flow.Message):
+                    T(App.Live?"online.rejoin":App.ForcedExpiry?"rejoin.risk":seconds==0?"rejoin.expired":"rejoin.safe");
                 Meter(progress,(float)seconds/Math.Max(1,App.Rules.reconnectSeconds));
                 retry.SetEnabled(!Flow.Busy&&!App.Rejoining&&!App.ForcedExpiry);
                 away.SetEnabled(!Flow.Busy&&!App.Rejoining);
@@ -69,14 +70,15 @@ namespace DivineEclipse.Experience
         }
         void Abandoned()
         {
-            var c=Card("abandon.kicker",()=>App.Go(Page.Home));
+            void ReturnHome(){if(App.Live)_=App.Home();else App.Go(Page.Home);}
+            var c=Card("abandon.kicker",ReturnHome);
             LabelAt(c,T(App.TimeoutExit?"abandon.timeout":"abandon.exit"),"body copy break");
             LabelAt(c,T("abandon.rules"),"small copy break quiet");
             Pair(c,"event.forfeit",Show(App.Forfeit),"warning");
-            Pair(c,"ending.gear",Show(App.ArmorAtExit),"money");
+            Pair(c,"abandon.protected",Show(App.ArmorAtExit),"money");
             if(App.Dropped)LabelAt(c,T("hud.dropped"),"gold copy small");
             LabelAt(c,T("abandon.wait"),"small copy space break");
-            Btn(c,"go.home",()=>App.Go(Page.Home),"primary");
+            Btn(c,"go.home",ReturnHome,"primary");
         }
         void Outcome()
         {
@@ -106,16 +108,22 @@ namespace DivineEclipse.Experience
         static string MoneyIf(bool known,long amount)=>known?Show(amount):T("money.unknown");
         void SummaryMoney(VisualElement column,Receipt r)
         {
-            if(r.state=="Cancelled"){Pair(column,"event.refund",Show(r.refund),"money");return;}
+            bool waiting=r.mode=="solana"&&!r.complete;
+            if(r.state=="Cancelled")
+            {
+                Pair(column,waiting?"event.pendingRefund":"event.refund",Show(r.refund),waiting?"gold":"money");
+                return;
+            }
             Pair(column,"ending.prize",MoneyIf(r.breakdown,r.prize));
             Pair(column,"ending.gear",MoneyIf(r.breakdown,r.returned));
             Pair(column,"event.forfeitShare",MoneyIf(r.breakdown,r.share));
+            if(r.refund>0)Pair(column,"event.refund",Show(r.refund));
             if(r.forfeit>0)Pair(column,"event.forfeit",Delta(-r.forfeit),"warning small");
             Pair(column,r.OtherActivity<0?"ending.spent":"ending.other",MoneyIf(r.breakdown,r.OtherActivity));
             Box(column,"line");
-            Pair(column,"ending.credit",Show(r.payout),"money small");
+            Pair(column,waiting?"event.provisional":"ending.credit",Show(r.payout),waiting?"gold small":"money small");
             Pair(column,"ending.debit",MoneyIf(r.breakdown,r.price+r.stake));
-            Pair(column,"ending.net",r.breakdown?Delta(r.Net):T("money.unknown"),r.Net<0?"warning small":"gold small");
+            Pair(column,waiting?"ending.expected":"ending.net",r.breakdown?Delta(r.Net):T("money.unknown"),r.Net<0?"warning small":"gold small");
         }
         void Places(VisualElement p,Receipt r)
         {
@@ -126,7 +134,7 @@ namespace DivineEclipse.Experience
                 bool me=wallet==App.Account.wallet;
                 string hero=r.heroes?.ElementAtOrDefault(i);
                 var row=Box(p,"row place-row"+(me?" local-rank":""));
-                LabelAt(row,Rank(i+1),"small gold gap");
+                LabelAt(row,Rank(r.RankAt(i)),"small gold gap");
                 if(hero!=null)Picture(row,Art.Portrait(hero),"fit result-icon");
                 var who=Box(row,"half gap");
                 LabelAt(who,hero!=null?HeroName(hero):Ellipsis(wallet,5),"strong small");
@@ -149,10 +157,12 @@ namespace DivineEclipse.Experience
             var place=Box(row,"half card");
             LabelAt(place,T("ending.order"),"kicker break");
             Places(Scroll(place),r);
-            LabelAt(place,T("ending.provisional"),"small copy quiet space");
+            if(!r.complete)LabelAt(place,T("ending.provisional"),"small copy quiet space");
             var balance=Box(row,"half card");
-            LabelAt(balance,T("ending.account"),"kicker break");
-            SummaryMoney(Scroll(balance),r);
+            LabelAt(balance,T(r.complete?"history.summary":"ending.account"),"kicker break");
+            var totals=Scroll(balance);
+            SummaryMoney(totals,r);
+            Evidence(totals,r);
             var buttons=Box(c,"row");
             Btn(buttons,"go.activity",()=>App.Go(Page.Activity),"half outline");
             Btn(buttons,"ending.settle",()=>_=App.Settle(),"half primary");
@@ -167,8 +177,9 @@ namespace DivineEclipse.Experience
             LabelAt(body,T(note),"body copy break");
             Pair(body,"stake.ticket",MoneyIf(r.breakdown,r.price));
             Pair(body,"event.stake",MoneyIf(r.breakdown,r.stake));
-            Pair(body,"event.refund",Show(r.refund),"money");
-            LabelAt(body,T(r.refund>0?"cancel.paid":"cancel.free"),"copy small quiet space break");
+            Pair(body,r.complete?"event.refund":"event.pendingRefund",Show(r.refund),r.complete?"money":"gold");
+            if(r.complete)LabelAt(body,T(r.refund>0?"cancel.paid":"cancel.free"),"copy small quiet space break");
+            Evidence(body,r);
             Btn(body,"ending.settle",()=>_=App.Settle(),"primary");
             Btn(body,"go.home",App.FinishView,"outline");
         }
@@ -179,6 +190,7 @@ namespace DivineEclipse.Experience
             if(Flow.State==PanelState.Error)
             {
                 LabelAt(c,T(Flow.Message=="NOT_SETTLED"?"settle.delayed":"settle.failed"),"h2 gold break");
+                if(App.Selected!=null)Evidence(c,App.Selected);
                 LabelAt(c,T("settle.retry"),"copy small break");
                 Btn(c,"go.retry",()=>_=App.Settle(),"primary");
             }
@@ -188,8 +200,10 @@ namespace DivineEclipse.Experience
                 LabelAt(c,T("settle.complete"),"h2 money");
                 LabelAt(c,T("settle.amount",Show(receipt.payout)),"copy strong space break");
                 if(receipt.breakdown)Pair(c,"ending.net",Delta(receipt.Net));
-                LabelAt(c,T(App.DevnetWallet?"devnet.settlement":"settle.bank"),"small copy quiet space break");
-                var link=Btn(c,"settle.link",()=>{},"compact flat");link.SetEnabled(false);
+                if(!App.Live||App.DevnetWallet)
+                    LabelAt(c,T(App.DevnetWallet?"devnet.settlement":"settle.bank"),"small copy quiet space break");
+                if(App.Live)Evidence(c,receipt);
+                else Btn(c,"settle.link",()=>{},"compact flat").SetEnabled(false);
                 Btn(c,"go.activity",()=>App.Go(Page.Activity),"outline");
             }
             else LabelAt(c,T("settle.empty"),"small copy");

@@ -1,0 +1,82 @@
+initialized 1560x720 at 10
+lesson welcome path 0 start 0.00
+solved welcome 7.40 at 0.0,12.4
+lesson funds path 0 start 0.00
+solved funds 8.80 at 0.0,12.4
+lesson future path 0 start 0.00
+solved future 7.00 at 0.0,12.4
+lesson pot path 0 start 0.00
+solved pot 8.40 at 0.0,12.4
+lesson stake path 0 start 0.00
+solved stake 8.30 at 0.0,12.4
+lesson map path 0 start 0.00
+still 549 Tutorial-map
+solved map 7.10 at 0.0,12.4
+lesson olympus path 0 start 0.00
+still 645 Tutorial-olympus
+solved olympus 6.90 at 0.0,12.4
+lesson desert path 0 start 0.00
+still 739 Tutorial-desert
+solved desert 7.40 at 0.0,12.4
+lesson shrines path 0 start 0.00
+still 839 Tutorial-shrines
+solved shrines 7.30 at 0.0,12.4
+lesson andes path 0 start 0.00
+still 938 Tutorial-andes
+solved andes 7.80 at 0.0,12.4
+lesson move path 1 start 3.15
+solved move 2.10 at 0.0,14.1
+lesson cache path 0 start 1.65
+solved cache 6.40 at 0.0,14.1
+lesson basic path 1 start 6.50
+solved basic 3.00 at 0.0,14.1
+lesson one path 1 start 6.50
+solved one 4.00 at 0.0,14.1
+lesson two path 1 start 6.50
+solved two 4.20 at 0.0,14.1
+lesson ultimate path 1 start 6.50
+solved ultimate 4.60 at 0.0,14.1
+lesson floor path 1 start 4.78
+solved floor 1.40 at 0.0,15.6
+lesson minor path 1 start 1.92
+solved minor 5.80 at 0.0,15.6
+lesson boss path 0 start 3.15
+solved boss 7.00 at 0.0,15.6
+lesson accept path 0 start 15.45
+solved accept 6.70 at 0.0,15.6
+lesson altar path 3 start 15.45
+solved altar 9.30 at -0.2,30.1
+lesson ledger path 0 start 17.68
+solved ledger 7.60 at -0.2,30.1
+lesson pickup path 1 start 7.93
+solved pickup 3.00 at 0.0,36.7
+lesson secure path 1 start 22.35
+solved secure 5.10 at -0.8,54.6
+lesson lost path 0 start 42.23
+solved lost 7.80 at -0.8,54.6
+lesson alliance path 0 start 42.23
+solved alliance 8.80 at -0.8,54.6
+lesson trade path 0 start 4.38
+solved trade 7.30 at -0.8,54.6
+lesson forge path 0 start 4.38
+solved forge 7.80 at -0.8,54.6
+lesson combat path 0 start 0.00
+solved combat 6.70 at 0.0,12.4
+lesson exit path 1 start 5.10
+solved exit 2.50 at 0.0,16.3
+lesson return path 1 start 3.85
+solved return 2.10 at 0.0,15.0
+lesson relic path 0 start 2.57
+solved relic 8.40 at 0.0,15.0
+lesson prizes path 0 start 2.57
+solved prizes 8.30 at 0.0,15.0
+lesson leave path 0 start 2.57
+solved leave 8.70 at 0.0,15.0
+lesson disconnect path 0 start 2.57
+solved disconnect 8.70 at 0.0,15.0
+lesson settle path 0 start 2.57
+solved settle 7.60 at 0.0,15.0
+lesson finish path 0 start 2.57
+solved finish 7.30 at 0.0,15.0
+still 3751 Tutorial-completed
+PASS

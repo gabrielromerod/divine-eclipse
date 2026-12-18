@@ -12,7 +12,7 @@ namespace DivineEclipse.Arena
     public sealed class UnitCommand
     {
         public GroundPoint move,aim;
-        public int cast=-1;
+        public int cast=-1,preferred=-1;
         public bool assist;
     }
 
@@ -40,6 +40,12 @@ namespace DivineEclipse.Arena
             return c;
         }
 
+        // Called by verified match objectives. The mirror receives the resulting XP in snapshots.
+        public void ObjectiveXp(int unit,string id,int amount)
+        {
+            if(Versus && unit>=0 && unit<Population && Units[unit].Alive)Grant(Units[unit],id,amount);
+        }
+
         // Where a human unit wants to walk. It repeats every step until changed.
         public void Steer(int unit,GroundPoint move)
         {
@@ -47,11 +53,11 @@ namespace DivineEclipse.Arena
         }
 
         // A cast request, consumed by the next step.
-        public void Order(int unit,int slot,GroundPoint aim,bool assist)
+        public void Order(int unit,int slot,GroundPoint aim,bool assist,int preferred=-1)
         {
             if(!Humans.Contains(unit))return;
             var c=Of(unit);
-            c.cast=slot;c.aim=aim;c.assist=assist;
+            c.cast=slot;c.aim=aim;c.preferred=preferred;c.assist=assist;
         }
 
         // A client mirror of a server match replays what the server reports through the same event.
@@ -64,7 +70,7 @@ namespace DivineEclipse.Arena
                 if(!commands.TryGetValue(id,out var c))continue;
                 var u=Units[id];
                 Move(u,c.move);
-                if(c.cast>=0)Cast(u,c.cast,c.aim,c.assist);
+                if(c.cast>=0)Cast(u,c.cast,c.aim,c.assist,c.preferred);
                 c.cast=-1;
             }
         }
