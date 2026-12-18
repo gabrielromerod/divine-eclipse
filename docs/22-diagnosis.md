@@ -23,7 +23,9 @@ The [toolchain inventory](references/sdk-versions.md) covers installed versions 
 
 ## Player builds
 
-The [reviewed exit](decisions/2026-12-17-online-exit-review.md) passed [266 server tests](../art/evidence/online/phone/review/api-tests.txt), [109 Unity Edit Mode tests](../art/evidence/online/phone/review/edit-mode.json) and [three Play Mode tests](../art/evidence/online/phone/review/play-mode.json). A changed amount reopened the decision at [phone](../art/evidence/online/phone/review/ExitConflict-1560.png), [tablet](../art/evidence/online/phone/review/ExitConflict-960.png) and [desktop](../art/evidence/online/phone/review/ExitConflict-1280.png) sizes. These captures use the mock adapter. The [English audit](../art/evidence/ui/strings.json) checked 1,398 entries and 563 literal references. The reconnect panel prioritizes the server check when the local counter reaches zero.
+The [receipt revision](decisions/2026-12-17-online-receipt-refresh.md) passed [130 Unity Edit Mode tests](../art/evidence/online/phone/refund/edit-mode.json), [four Play Mode tests](../art/evidence/online/phone/refund/play-mode.json) including Arena practice, and [the English audit](../art/evidence/online/phone/refund/strings.json) with 1,403 entries. The [final Editor console](../art/evidence/online/phone/refund/console.json) reported zero errors and zero warnings.
+
+The [reviewed exit](decisions/2026-12-17-online-exit-review.md) passed [266 server tests](../art/evidence/online/phone/review/api-tests.txt), [109 Unity Edit Mode tests](../art/evidence/online/phone/review/edit-mode.json) and [three Play Mode tests](../art/evidence/online/phone/review/play-mode.json). A changed amount reopened the decision at [phone](../art/evidence/online/phone/review/ExitConflict-1560.png), [tablet](../art/evidence/online/phone/review/ExitConflict-960.png) and [desktop](../art/evidence/online/phone/review/ExitConflict-1280.png) sizes. These captures use the mock adapter. That revision checked 1,398 English entries and 563 literal references. The reconnect panel prioritizes the server check when the local counter reaches zero.
 
 The [exit warning](decisions/2026-12-17-online-exit-warning.md) passed [106 Edit Mode tests](../art/evidence/online/phone/warning/edit-mode.jsonl) and [three Play Mode layout tests](../art/evidence/online/phone/warning/play-mode.json). The checks cover an armor break during the prompt and an update just before a tap.
 
@@ -31,13 +33,13 @@ The [exit and recovery revision](decisions/2026-12-17-online-abandoned-seats.md)
 
 The [mobile earnings fix](decisions/2026-12-17-mobile-earnings.md) separates an entry shortfall from a Forge shortfall and labels the whole altar contract. All [102 Unity Edit Mode tests](../art/evidence/online/phone/updated/edit-mode.jsonl) passed after this change. The [UI audit](../art/evidence/ui/strings.json) includes the updated English labels.
 
-All four Unity targets share the same 4,219 [project inputs](../art/evidence/online/iphone/inputs.json). The combined SHA-256 is `f84692bb9dd4a582b364574a52a013cc69b825c066e2caaa3676555811fb1f46`. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
+The three release players use the same 4,227 [project inputs](../art/evidence/online/web/inputs.json), with SHA-256 `f408db6f57f463f572155843e4af0037e6f1bb72a90b953d348b8ab890026568`. The [earlier unsigned iOS check](../art/evidence/online/iphone/inputs.json) is historical. Only the APK, Mac app and WebGL player are included in this handoff. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
 
 | Platform | Unity errors / warnings | Release verification |
 | --- | --- | --- |
-| Android ARM64 | 0 / 8 | [APK signature, SDK and package](../art/evidence/online/android/build.json) · [1,369 entries](../art/evidence/online/android/scan.txt) |
-| WebGL | 0 / 7 | [WebAssembly artifact](../art/evidence/online/web/check.json) · [11 entries including Brotli](../art/evidence/online/web/scan.txt) |
-| macOS | 0 / 4 | [Native player](../art/evidence/online/mac/check.json) · [248 entries](../art/evidence/online/mac/scan.txt) |
+| Android ARM64 | 0 / 7 | [APK signature, SDK and package](../art/evidence/online/android/build.json) · [1,369 entries](../art/evidence/online/android/scan.txt) |
+| WebGL | 0 / 6 | [WebAssembly artifact](../art/evidence/online/web/check.json) · [11 entries including Brotli](../art/evidence/online/web/scan.txt) |
+| macOS | 0 / 5 | [Native player](../art/evidence/online/mac/check.json) · [248 entries](../art/evidence/online/mac/scan.txt) |
 | iPhone | 0 / 8 | [Unity export](../art/evidence/online/iphone/build.json) · [Xcode device build](../art/evidence/online/iphone/check.json) · [47 entries](../art/evidence/online/iphone/scan.txt) |
 
 Xcode 27.3 compiled the Unity framework and player in Release for generic ARM64 iOS, minimum iOS 16.0. The [product check](../client/Tools/inspect_iphone.py) confirms the registered `divineeclipse` callback, bundle ID and transport settings. Signing and provisioning were disabled. Xcode reported device-discovery and simulator plug-in warnings. No signed iPhone installation, wallet callback or iPhone prompt has been verified.
@@ -184,7 +186,7 @@ In a [four-seat combat run](../art/evidence/online/complete-restart.json), one o
 
 ## Unity online client
 
-[209 server tests](../art/evidence/online/menu/server-tests.txt) and [84 Unity Edit Mode tests](../art/evidence/online/menu/edit-tests.jsonl) passed. [The repeat run](../art/evidence/online/menu/transport-tests.jsonl) passed 96 tests with the added origin checks. The [Menu run](../art/evidence/online/unity-network.txt) exercised [online mode](../art/evidence/online/menu/Modes.jpg), [per-slot stake](../art/evidence/online/menu/Loadout.jpg), [draft](../art/evidence/online/menu/Draft.jpg), [payment](../art/evidence/online/menu/Payment.jpg), [movement](../art/evidence/online/menu/Playing.jpg), reconnect, [result](../art/evidence/online/menu/Results.jpg) and [settlement](../art/evidence/online/menu/Settlement.jpg). A disposable server advanced the test clock. The player moved 2.25 m over WebSocket, the server paid 5.80 simulated test USDC once, and all 16 accounts closed at zero. No operator chose the finish.
+[209 server tests](../art/evidence/online/menu/server-tests.txt) and [84 Unity Edit Mode tests](../art/evidence/online/menu/edit-tests.jsonl) passed. [The repeat run](../art/evidence/online/menu/transport-tests.jsonl) passed 96 tests with the added origin checks. The [Menu run](../art/evidence/online/unity-network.txt) exercised [online mode](../art/evidence/online/menu/Modes.jpg), [per-slot stake](../art/evidence/online/menu/Loadout.jpg), [draft](../art/evidence/online/menu/Draft.jpg), [payment](../art/evidence/online/menu/Payment.jpg), [movement](../art/evidence/online/menu/Playing.jpg), reconnect, [result](../art/evidence/online/menu/Results.jpg) and [settlement](../art/evidence/online/menu/Settlement.jpg). A disposable server advanced the test clock. The player moved 2.15 m over WebSocket, the server paid 5.80 simulated test USDC once, and all 16 accounts closed at zero. No operator chose the finish.
 
 The [wallet tests](../client/Divine%20Eclipse/Assets/Scripts/Experience/Tests/OnlineWalletTests.cs) use an expired synthetic deposit to exercise the SDK serializer, reject altered message fields, check both signature formats and restrict receipt URLs. The [wallet flow](17-wallet-and-solana-sdk.md) still needs Phantom, device and chain evidence.
 
@@ -326,7 +328,7 @@ The Huawei used the same signed player as m8. A new isolated simulated API on lo
 
 ### Reviewed exit on Android
 
-The Huawei ran the [signed Android player](../art/evidence/online/android/build.json) with three easy bots. Room m9 used the local bank. [Before entry](../art/evidence/online/phone/m9/Previous.jpg) Ra had 10.249998 simulated test USDC. Ra and Raijin each staked 1.00 in addition to four 2.00 tickets. The [stake log and HTTP outcomes](../art/evidence/online/phone/m9/review.json) agree with the [73-event replay](../art/evidence/online/phone/m9/audit.json).
+The Huawei ran the [exit review build](../art/evidence/online/phone/review/build.json) with three easy bots. Room m9 used the local bank. [Before entry](../art/evidence/online/phone/m9/Previous.jpg) Ra had 10.249998 simulated test USDC. Ra and Raijin each staked 1.00 in addition to four 2.00 tickets. The [stake log and HTTP outcomes](../art/evidence/online/phone/m9/review.json) agree with the [73-event replay](../art/evidence/online/phone/m9/audit.json).
 
 | Review | What happened |
 | --- | --- |
@@ -371,6 +373,19 @@ One settlement paid 6,999,996 and reserved 1,000,004 from an 8,000,000 pot. All 
 The [history regression](decisions/2026-12-17-online-history.md) failed in the first four focused tests. After the fix, [235 .NET tests](../art/evidence/online/history/server.txt) and [101 Unity tests](../art/evidence/online/history/edit-mode.jsonl) passed. [Migration tests](../server/tests/Divine.Tests/HistoryClockTests.cs) check duplicate handling, re-opening and digest stability. The [socket test](../server/tests/Divine.Tests/Api/ApiRealtimeTests.cs) compares the timestamp with the HTTP ledger. A cancelled room has zero placement after recovery.
 
 The local API applied migration 6 to a backed-up schema 5 database. The [comparison](../art/evidence/online/history/migration.json) matched all original columns in 149 event rows, 149 witnesses, 45 balances, 12 seats, 24 custody operations, three snapshots and three results. Both prior replay reports remained identical. The migration keeps old transaction times unknown. These checks cover server persistence and Unity data handling. The release APK matched the on-device SHA-256 after an in-place upgrade. The Huawei retained its original mock profile, balance and cancelled entry. Online replay is a separate check.
+
+### Cancellation after a provisional result
+
+Four signed clients exercised the [Release API](../server/tools/chain/review-lab.mjs) against two isolated VMs and a manual clock. The [record](../art/evidence/online/maintenance/operator-review.json) contains two holds for the same mismatched checkpoint at event 9. An operator release forced verification again. No settlement was sent during either hold. Once the checkpoint could be verified, the operator requested a cancellation.
+
+| Four-seat result | First player | Each other player |
+| --- | ---: | ---: |
+| Provisional payout in test USDC | 2.80 | 1.80 |
+| Full ticket and stake refund in test USDC | 3.00 | 2.00 |
+
+The worker reconciled 27 events, 31 checkpoints and one settlement despite a lost response. The four histories and transfer IDs matched the queue. All 9,000,000 base units were returned. Reserve, residual balance, placements, career earnings, profile wins and pantheon wins were zero. This exercise used temporary local signing authority. It provides no Devnet transaction or acceptance credit.
+
+[Four initial Unity checks](../art/evidence/online/phone/refund/before.json) failed on the former receipt logic. [A fifth](../art/evidence/online/phone/refund/career-before.json) reproduced provisional earnings in the profile. All [13 focused cases](../client/Divine%20Eclipse/Assets/Scripts/Experience/Tests/SettlementRefreshTests.cs) passed in the full Editor run. The tests exercise receipt handling independently of the server rehearsal. A funded phone run still depends on a fresh Phantom installation and Devnet funding.
 
 ## Program verification
 
@@ -430,7 +445,13 @@ A 1.00 stake without explicit slot prices initially joined the queue and then fa
 
 The test-only browser profile completed Phantom onboarding after explicit acceptance of its terms on December 17. The [network control](../art/evidence/online/web/Devnet.png) shows Solana Devnet selected. External traffic was blocked during setup. The only imported identity was the project test address `12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H`. The user’s browser profile was never opened. No wallet signature, payment or payout was requested during setup.
 
-At 03:35 UTC on December 18, finalized Devnet slot 534287041 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
+At 04:36 UTC on December 18, finalized Devnet slot 534302465 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
+
+## Phone wallet protocol
+
+The [SDK comparison](../art/evidence/online/iphone/callback-before.json) showed that `onPhantomConnected` did not reach the original `onconnected` handler. The app and callback also had different origins. The [revised iPhone flow](decisions/2026-12-17-online-ios-returns.md) keeps both on the registered game scheme and uses the SDK's encrypted v1 messages.
+
+[Seven iPhone return tests](../client/Divine%20Eclipse/Assets/Scripts/Experience/Tests/PhantomReturnTests.cs) exercised the connection, an encrypted message, the signed test deposit, stale callbacks, logout, rejection and corrupted data. The [Android wrapper test](../client/Divine%20Eclipse/Assets/Scripts/Experience/Tests/WalletSerializationTests.cs) passed the same 457 bytes through both SDK signing layers and verified the preserved treasury signature. Both used an expired fixture and an intercepted local call. [Unity results](../art/evidence/online/phone/refund/edit-mode.json) cover these tests. No installed wallet app, approval prompt, network request or payment was involved.
 
 ## Phantom browser sign-in
 
@@ -464,5 +485,7 @@ Check chain state before each retry. Only a confirmed signature proves transfer.
 | `fund-treasury-sol-001` | Request 2 Devnet SOL from the official Solana faucet for treasury fees. Address `C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9`. | CLI returned no signature. Rechecked at zero lamports. |
 | `fund-treasury-usdc-001` | Request 20 test USDC from Circle for the same treasury after checking existing funds. | [Finalized in slot 534183695](https://explorer.solana.com/tx/2skx12hEvyT1waNr3HWYHHfqni4vCdSSwEdtUpgqqTZMM7mR2HAJfcCYgX3tmvH8xFdyP51HnDzzNKVSeqjNYnkK?cluster=devnet). Verified 20,000,000 units. |
 | `fund-treasury-sol-002` | One smaller official CLI request for 1 test SOL after verifying zero balance and only the Circle receipt. | CLI failed without a signature. Chain still reports zero lamports. Further requests paused. |
-| `fund-treasury-sol-003` | Request 2 test SOL through the [Foundation faucet](https://faucet.solana.com/) for the same treasury. | Awaiting a human request. The [public Devnet RPC](https://solana.com/developers/docs/references/clusters) has closed CLI airdrops. The faucet directs AI agents away from its form. No further CLI requests. |
+| `fund-treasury-sol-003` | Request 2 test SOL through the [Foundation faucet](https://faucet.solana.com/) for the same treasury. | Awaiting a human request. The [public Devnet RPC](https://solana.com/developers/docs/references/clusters) has closed CLI airdrops. The faucet directs AI agents away from its form. The final release check is recorded below. |
 | `fund-treasury-usdc-002` | Top up the same treasury from the [Circle test faucet](https://faucet.circle.com/) after the two-hour limit. Four bot and four client tickets, two Phantom tickets, one 1.00 stake and a four-seat reserve need 29.00 test USDC in total. | One request timed out at 23:06 UTC. Finalized history at 23:11 UTC still showed only the first receipt. No retry. |
+| `fund-treasury-sol-004` | Release check for 2 Devnet SOL. The treasury is the deployment payer and authority. | No signature returned. Slot 534303499 showed zero lamports before the request. |
+| `fund-treasury-sol-005` | Release check for 1 Devnet SOL. The treasury is the deployment payer and authority. | No signature returned. The retry followed a second balance and receipt check at slot 534303589. Solana documents [closed CLI airdrops](https://solana.com/developers/docs/references/clusters). |

@@ -17,6 +17,7 @@ namespace DivineEclipse.Experience
         public long Returned, Share, Forfeit, Price, Stake;
         readonly long ticket;
         long sharedRefund;
+        bool distributed;
         public int Seq {get; private set;}
         public LedgerView(string wallet,string id,string version,long ticket=Usdc.Ticket)
         {
@@ -73,6 +74,7 @@ namespace DivineEclipse.Experience
                         if(e.To==earned)Add(e.From==Accounts.Ascension?"prize":"unclaimed",n);
                         break;
                     case "settle_payout":
+                        distributed=true;
                         if(e.From==returned||e.From==armor)Returned+=n;
                         if(e.From==returned||e.From==armor||e.From==earned)Add("settlement",n);
                         break;
@@ -95,8 +97,9 @@ namespace DivineEclipse.Experience
             bool cancelled=state=="Cancelled";
             long payout=Paid(wallet), refund=cancelled?payout:sharedRefund;
             return new Receipt{id=id,state=state,time=now,complete=true,breakdown=Seq>0,
-                place=Array.IndexOf(standings,wallet)+1,standings=standings,price=Price,stake=Stake,
-                prize=cancelled?0:Prize(wallet),prizes=standings.Select(Prize).ToArray(),payouts=standings.Select(Paid).ToArray(),
+                reason=cancelled&&distributed?"SERVER_FAILURE":null,
+                place=cancelled?0:Array.IndexOf(standings,wallet)+1,standings=standings,price=Price,stake=Stake,
+                prize=cancelled?0:Prize(wallet),prizes=cancelled?new long[standings.Length]:standings.Select(Prize).ToArray(),payouts=standings.Select(Paid).ToArray(),
                 payout=payout,refund=refund,returned=cancelled?0:Returned-sharedRefund,
                 share=cancelled?0:Share,forfeit=cancelled?0:Forfeit};
         }

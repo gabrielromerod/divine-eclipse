@@ -62,17 +62,18 @@ namespace DivineEclipse.Experience
         }
         public Task<Receipt> Result(string id)=>Outcome(id,"result");
         public Task<Receipt> Settlement(string id)=>Outcome(id,"settlement");
-        async Task<Receipt> Outcome(string id,string path)
+        async Task<Receipt> Outcome(string id,string path,ProofReply observed=null)
         {
+            // Fetch the outcome after proof. A later operator decision may invalidate earlier WS amounts.
+            var proof=observed??await Gate(Calls.Proof(id))??throw new InvalidOperationException("BAD_RESPONSE");
             var obj=JObject.Parse(await Gate(Api.Get<string>(Route(id,path))));
             var room=await Gate(Calls.Match(id));
             await Ledger(id,0);
-            var result=RecordResult(id,obj,room.players);
-            await Proof(result);
-            if(path=="settlement"&&result.complete)await Me();
+            var result=RecordResult(id,obj,room.players,proof);
+            if(path=="settlement"&&observed==null&&result.complete)await Me();
             return result;
         }
-        Receipt RecordResult(string id,JToken obj,PlayerRow[] roster)
+        Receipt RecordResult(string id,JToken obj,PlayerRow[] roster,ProofReply proof=null)
         {
             string[] standings=obj["standings"].Values<string>().ToArray();
             var amounts=((JObject)obj["payouts"]).Properties().ToDictionary(p=>p.Name,p=>(long)p.Value);
@@ -87,19 +88,20 @@ namespace DivineEclipse.Experience
             }
             r.mode=PaymentMode;
             r.complete=!Rules.devnetWallet;
+            if(proof!=null)ReceiptProof.Apply(r,proof,User.wallet);
             var me=roster.FirstOrDefault(w=>w.wallet==User.wallet);
-            if(me?.abandoned==true)r.reason="ABANDONED";
+            if(r.state!="Cancelled"&&(me?.abandoned==true||Current.Id==id&&Current.Abandoned))r.reason="ABANDONED";
             r.heroes=standings.Select(w=>roster.FirstOrDefault(x=>x.wallet==w)?.champion).ToArray();
             r.pantheon=me?.pantheon;r.champion=me?.champion;
             r.winnerPantheon=roster.FirstOrDefault(w=>w.wallet==standings.FirstOrDefault())?.pantheon;
+            var i=User.history.FindIndex(h=>h.id==id);
+            if(i>=0)ReceiptProof.Protect(User.history[i],r);
             if(Current.Id==id)
             {
-                if(Current.Abandoned)r.reason="ABANDONED";
-                Current.Result=r;
-                Current.Transition(Enum.Parse<Phase>(r.state),true);
-                User.openMatchId=null;
+                Current.InstallResult(r);
+                if(User.openMatchId==id)User.openMatchId=null;
             }
-            var i=User.history.FindIndex(h=>h.id==id);
+            User.RecordReviewedRefund(r,Rules.rulesVersion);
             if(i<0)User.history.Insert(0,r);else User.history[i]=r;
             return r;
         }

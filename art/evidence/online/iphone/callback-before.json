@@ -1,0 +1,10 @@
+{
+  "sdk": "Solana Unity SDK bd0d30f",
+  "scope": "Source inspection of the embedded SDK and original WalletHost. No app launch or signature.",
+  "appOrigin": "https://github.com",
+  "redirect": "divineeclipse://onPhantomConnected",
+  "listener": "onconnected",
+  "dispatches": false,
+  "matchingScheme": false,
+  "directTokenPreference": true
+}

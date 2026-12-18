@@ -7,6 +7,9 @@ namespace DivineEclipse.Chain
 {
     static class WalletHost
     {
+#if UNITY_IOS && !UNITY_EDITOR
+        public static PhantomSession Create()=>new PhantomSession(Application.OpenURL);
+#else
         // Android sessions live in memory only. A cold launch needs a new wallet connection.
         sealed class MemoryCache : IMwaAuthCache
         {
@@ -38,14 +41,10 @@ namespace DivineEclipse.Chain
             {
                 solanaMobileWalletAdapterOptions=new SolanaMobileWalletAdapterOptions
                     { name="Divine Eclipse",identityUri=Site,iconUri="/favicon.ico",keepConnectionAlive=false },
-                solanaWalletAdapterWebGLOptions=new SolanaWalletAdapterWebGLOptions(),
-                phantomWalletOptions=new PhantomWalletOptions
-                {
-                    DeeplinkUrlScheme="divineeclipse",AppMetaDataUrl=Site,
-                    SessionEncryptionPassword=Guid.NewGuid().ToString("N")+Guid.NewGuid().ToString("N")
-                }
+                solanaWalletAdapterWebGLOptions=new SolanaWalletAdapterWebGLOptions()
             };
             return new SolanaWalletAdapter(options,RpcCluster.DevNet,authCache:new MemoryCache(),walletSelectionCache:new PhantomPackage());
         }
+#endif
     }
 }

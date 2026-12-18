@@ -226,15 +226,17 @@ namespace DivineEclipse.Experience
             if(processing)return Task.CompletedTask;
             string id=Selected?.id??Match.Id;
             if(string.IsNullOrEmpty(id)){Flow.Go(Page.Settlement,PanelState.Empty);return Task.CompletedTask;}
+            bool wasCancelled=Selected?.state=="Cancelled",explainRefund=false;
             Flow.Go(Page.Settlement,PanelState.Loading);
             return Run(async h=>{
                 var receipt=await h.Settlement(id);
                 if(receipt==null||receipt.id!=id)throw new InvalidOperationException("NOT_SETTLED");
                 Selected=receipt;
-                if(!receipt.complete)throw new InvalidOperationException("NOT_SETTLED");
+                explainRefund=!wasCancelled&&receipt.state=="Cancelled";
+                if(!receipt.complete&&!explainRefund)throw new InvalidOperationException("NOT_SETTLED");
             },()=>{
-                host.Acknowledge(id);
-                Flow.Show();
+                if(Selected.complete)host.Acknowledge(id);
+                if(explainRefund)Flow.Go(Page.Cancelled);else Flow.Show();
             },"settle.pending");
         }
         public void FinishView()

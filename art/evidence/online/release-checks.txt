@@ -1,0 +1,8 @@
+Debug | Passed!  - Failed:     0, Passed:   282, Skipped:     0, Total:   282, Duration: 8 s - Divine.Tests.dll (net10.0)
+Release | Passed!  - Failed:     0, Passed:   282, Skipped:     0, Total:   282, Duration: 6 s - Divine.Tests.dll (net10.0)
+Unity edit-mode | 130 passed, 0 failed, 0 skipped
+Unity play-mode | 4 passed, 0 failed, 0 skipped
+Unity Menu with LiveBackend | simulated settlement passed, one credit, 16 zero ledger balances
+mac | 4227 Unity project inputs | f408db6f57f463f572155843e4af0037e6f1bb72a90b953d348b8ab890026568
+web | 4227 Unity project inputs | f408db6f57f463f572155843e4af0037e6f1bb72a90b953d348b8ab890026568
+android | 4227 Unity project inputs | f408db6f57f463f572155843e4af0037e6f1bb72a90b953d348b8ab890026568

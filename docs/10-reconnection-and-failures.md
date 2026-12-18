@@ -30,6 +30,8 @@ The [rollup decision](decisions/2026-12-17-online-ledger.md) keeps the game play
 
 Use the authenticated local `GET /operator/settlements/alerts` and `POST /operator/settlements/{id}/release` or `/cancel` routes. Release rechecks proof. Cancellation cannot replace a potentially accepted settlement. Reconcile the signature first. A deposit found after funding timeout joins the same verified refund. The [late-receipt rehearsal](22-diagnosis.md#funding-expired-with-two-deposits) returned exactly two entries after a four-seat timeout in isolated test VMs. [Duplicate signature tests](22-diagnosis.md#receipt-conflicts) verify immediate holds and rechecks on release.
 
+If a review changes the outcome, the client [refreshes the receipt](decisions/2026-12-17-online-receipt-refresh.md) before showing the wallet transfer. A voided provisional payout contributes nothing to the player's earnings or place. Check the [four-seat cancellation exercise](22-diagnosis.md#cancellation-after-a-provisional-result) for the refund amounts.
+
 ## Cancellations after a verifiable server failure
 
 A verified cancellation follows these rules instead of abandonment. Live rollup credits remain provisional until wallet settlement. The partial case concerns interruption of the single settlement.

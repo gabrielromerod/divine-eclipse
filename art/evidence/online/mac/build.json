@@ -3,15 +3,15 @@
     "platform": "StandaloneOSX",
     "artifact": "Build/Journey/Divine Eclipse.app",
     "result": "Succeeded",
-    "sha256": "59faa3254402f656dcf0b3b7d9a850a83fad7d1129f27129c54e8953ccac5260",
+    "sha256": "c2edec30a7b0a615e8944decaa316b6033ea94d353ec79c42d89f37fab50610a",
     "scenes": [
         "Assets/Scenes/Menu.unity",
         "Assets/Scenes/SunTrial.unity",
         "Assets/Scenes/Arena_MVP.unity"
     ],
     "errors": 0,
-    "warnings": 4,
-    "bytes": 314971719,
-    "seconds": 16.216673,
+    "warnings": 5,
+    "bytes": 314976759,
+    "seconds": 18.478106,
     "mockDefault": true
 }

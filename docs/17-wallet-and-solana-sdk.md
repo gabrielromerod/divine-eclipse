@@ -21,9 +21,16 @@ Menu starts offline. Choose **Play online**, enter the API base address and choo
 | 5 | Payment | Review ticket and armor. The [deposit checker](../client/Divine%20Eclipse/Assets/Scripts/Chain/TicketPayment.cs) verifies the complete two-signer message before approval. Unity submits only the player's signature and reuses it for retries. |
 | 6 | Results and settlement | Show the ledger status. The same atomic transfer can prove settlement and payout. Link to receipts only when available. Show the pending amount and reason for delays and holds. |
 
+A held receipt may be replaced by a cancellation. Check **History** for the revised outcome. **Activity** labels the old provisional amount as voided. A confirmed refund has a separate transfer ID. The [receipt checks](decisions/2026-12-17-online-receipt-refresh.md) require a match between the expected wallet, the payout and the confirmed settlement. A delay alone does not require the player to sign another ticket.
+
 ## Wallet initialization
 
-On Android and iOS, [SolanaWallet](../client/Divine%20Eclipse/Assets/Scripts/Chain/SolanaWallet.cs) uses [WalletHost.Create](../client/Divine%20Eclipse/Assets/Scripts/Chain/WalletHost.cs) to initialize the adapter on Devnet. The SDK host survives scene changes. Android uses an in-memory Mobile Wallet Adapter authorization cache. The iOS deep-link scheme is `divineeclipse`. The app verifies the exact challenge and detached or message-prefixed signature against the chosen account. It checks the Devnet genesis before reading token balances. A cold launch requires a fresh wallet connection.
+On phones, [SolanaWallet](../client/Divine%20Eclipse/Assets/Scripts/Chain/SolanaWallet.cs) uses [WalletHost.Create](../client/Divine%20Eclipse/Assets/Scripts/Chain/WalletHost.cs). A cold launch requires a fresh wallet connection. The game checks the Devnet genesis before reading test balances and verifies the signed challenge against the connected public key.
+
+- Android selects the Phantom package through Mobile Wallet Adapter. The SDK host survives scene changes. The authorization cache is in memory. Either a detached signature or a response containing the exact challenge and its signature can authenticate the player.
+- On iPhone, [PhantomSession](../client/Divine%20Eclipse/Assets/Scripts/Chain/PhantomSession.cs) uses the SDK to form and encrypt Phantom v1 requests. The app URL is `divineeclipse://app`. Each callback uses the same scheme and a unique path for one connection, message or transaction. An old response cannot complete a new request. The session stays in memory and closes on sign-out or timeout.
+
+See the [iPhone callback decision](decisions/2026-12-17-online-ios-returns.md) and [offline tests](22-diagnosis.md#phone-wallet-protocol). A custom scheme alone does not establish app ownership. The game checks the account and signed bytes after return.
 
 ## Browser connection
 

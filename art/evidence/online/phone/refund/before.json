@@ -1,0 +1,27 @@
+{
+  "summary": {
+    "total": 4,
+    "passed": 0,
+    "failed": 4,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "tests": [
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.AConfirmedReceiptNeverHasAnOutstandingAmount",
+      "status": "Failed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.AProvisionalPageCanExplainTheUpdatedRefund(Results)",
+      "status": "Failed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.AProvisionalPageCanExplainTheUpdatedRefund(Settlement)",
+      "status": "Failed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.AZeroCreditCannotHaveAnIndividualTransfer",
+      "status": "Failed"
+    }
+  ]
+}

@@ -536,6 +536,9 @@ event.forfeitShare	Forfeit share
 event.prize	Final prize
 event.refund	Refund
 event.settlement	Settlement
+event.voided	Voided credit
+event.provisional	Provisional payout
+event.pendingRefund	Pending refund
 event.faucet	Test faucet
 event.cache	Cache armor
 event.relic	Final relic
@@ -746,6 +749,7 @@ ending.spent	Other spending
 ending.credit	Payout
 ending.debit	Ticket and stake
 ending.net	Wallet change
+ending.expected	Expected change
 ending.none	Standings are unavailable for this match.
 ending.settle	Check settlement
 cancel.kicker	ENTRY REVERSED
@@ -795,6 +799,7 @@ profile.wins	Wins
 profile.favorite	Favorite champion
 profile.faith	Favorite pantheon
 profile.earned	Earnings after purchases
+profile.unconfirmed	Unconfirmed matches are excluded from your totals. Check their status in History.
 profile.placements	Placements   ·   finishes at each rank
 ranking.global	GLOBAL PANTHEON SCORE
 ranking.guide	GUIDED SCOREBOARD

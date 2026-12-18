@@ -10,52 +10,49 @@ initialized 1280x720 at 10
 fx 0 Touch 0.390
 fx 3 Touch 0.390
 Selected Play online from title. Config, countries, shop loaded.
-still 11 Title
-fx 11 Touch 0.390
-still 15 Modes
-fx 15 Touch 0.390
-fx 15 Touch 0.390
-fx 15 Touch 0.390
-fx 21 Touch 0.390
-fx 21 Touch 0.390
+still 810 Title
+fx 810 Touch 0.390
+still 814 Modes
+fx 814 Touch 0.390
+fx 814 Touch 0.390
+fx 814 Touch 0.390
+fx 1152 Touch 0.390
+fx 1152 Touch 0.390
 Challenge, dev verification, profile and tutorial gate confirmed.
-fx 23 Rise 0.520
+fx 1315 Rise 0.520
 Development faucet delivered 20000000 test USDC base units
-fx 27 Touch 0.390
-fx 27 Touch 0.390
-fx 27 Touch 0.390
-still 31 Loadout
-fx 37 Rise 0.520
-fx 37 Touch 0.390
-fx 37 Touch 0.390
-fx 37 Touch 0.390
-still 769 Draft
-fx 769 Touch 0.390
-fx 769 Touch 0.390
-fx 776 Touch 0.390
-fx 778 Touch 0.390
-still 784 Payment
-fx 784 Touch 0.390
+fx 1335 Touch 0.390
+fx 1335 Touch 0.390
+fx 1335 Touch 0.390
+still 1339 Loadout
+fx 1776 Rise 0.520
+fx 1776 Touch 0.390
+fx 1776 Touch 0.390
+fx 1776 Touch 0.390
+still 2479 Draft
+fx 2479 Touch 0.390
+fx 2479 Touch 0.390
+fx 2547 Touch 0.390
+fx 2671 Touch 0.390
+still 2720 Payment
+fx 2720 Touch 0.390
 Queue, cancel, bot fill, 16 champions, slot selection (3 + 1 + 0 test USDC) and payment confirmed. Match m1
-Paid champion moved 2.25 m on authoritative snapshots. Seq 9
-still 1516 Playing
+Paid champion moved 2.15 m on authoritative snapshots. Seq 9
+still 3970 Playing
 stream rejoined at 9
-fx 1658 Cast 0.488
+fx 4139 Cast 0.488
 received combat
 received sudden
-fx 1978 Chime 0.358
-fx 1978 Chime 0.358
-fx 1979 Chime 0.358
-fx 1981 Rise 0.520
-fx 1981 Touch 0.390
-still 1987 Results
-still 2075 Settlement
+fx 4495 Rise 0.520
+fx 4495 Touch 0.390
+still 4526 Results
+still 5705 Settlement
 Settlement 5800000 credited once. Balance 19800000 test USDC base units.
-fx 2077 Rise 0.520
-fx 2164 Rise 0.520
-fx 2168 Rise 0.520
-fx 2173 Touch 0.390
+fx 5718 Rise 0.520
+fx 6228 Rise 0.520
+fx 6431 Rise 0.520
+fx 6872 Touch 0.390
 Receipt, activity de-duplication, lifetime stats, 16 plates, pantheon, player and country rankings returned.
-fx 2176 Rise 0.520
+fx 6875 Rise 0.520
 Signed out and returned to an isolated mock with no session token.
 PASS

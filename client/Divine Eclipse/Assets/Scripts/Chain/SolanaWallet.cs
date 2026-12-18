@@ -14,7 +14,9 @@ namespace DivineEclipse.Chain
     [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
     public static partial class SolanaWallet
     {
-#if !UNITY_WEBGL || UNITY_EDITOR
+#if UNITY_IOS && !UNITY_EDITOR
+        static PhantomSession active;
+#elif !UNITY_WEBGL || UNITY_EDITOR
         static SolanaWalletAdapter active;
 #endif
         static bool busy;
@@ -29,7 +31,11 @@ namespace DivineEclipse.Chain
         public static string Address=>hasBrowserSession?DEPhantomRead(0):null;
 #else
         public static bool Available=>PhoneAppsAvailable;
+#if UNITY_IOS && !UNITY_EDITOR
+        public static string Address=>active?.Address;
+#else
         public static string Address=>active?.Account?.PublicKey.Key;
+#endif
 
         static async Task<T> Prompt<T>(Func<Task<T>> request,string code)
         {
@@ -58,6 +64,16 @@ namespace DivineEclipse.Chain
             hasBrowserSession=true;
             if(who!=Address||new PublicKey(who).Key!=who)
             {Disconnect();throw new InvalidOperationException("WALLET_CONNECT");}
+#elif UNITY_IOS && !UNITY_EDITOR
+            if(External)return;
+            if(busy)throw new InvalidOperationException("WALLET_BUSY");
+            var session=active=WalletHost.Create();
+            try{await Prompt(session.Login,"WALLET_CONNECT");}
+            catch
+            {
+                if(active==session)Disconnect();
+                throw;
+            }
 #else
             if(!PhoneAppsAvailable)throw new InvalidOperationException("PHONE_REQUIRED");
             if(External)return;
@@ -108,6 +124,8 @@ namespace DivineEclipse.Chain
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
             return Convert.FromBase64String(await Browser(2,Address,wire,"PAYMENT_REJECTED"));
+#elif UNITY_IOS && !UNITY_EDITOR
+            return await Prompt(()=>active.SignTicket(wire),"PAYMENT_REJECTED");
 #else
             var signed=await Prompt(()=>active.SignTransaction(Transaction.Deserialize(wire)),"PAYMENT_REJECTED");
             if(signed==null)throw new InvalidOperationException("PAYMENT_REJECTED");

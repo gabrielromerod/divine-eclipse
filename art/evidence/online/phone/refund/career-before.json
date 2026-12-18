@@ -1,0 +1,63 @@
+{
+  "summary": {
+    "total": 13,
+    "passed": 12,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "tests": [
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.AConfirmedReceiptNeverHasAnOutstandingAmount",
+      "status": "Passed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.ActivityShowsOnlyTheActualTransferAsPaidAfterReview",
+      "status": "Passed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.AProvisionalPageCanExplainTheUpdatedRefund(Results)",
+      "status": "Passed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.AProvisionalPageCanExplainTheUpdatedRefund(Settlement)",
+      "status": "Passed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.AZeroCreditCannotHaveAnIndividualTransfer",
+      "status": "Passed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.HeldEarningsAreExcludedFromProfileUntilTheWalletCreditConfirms",
+      "status": "Failed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.IgnoreOldLobbyRepliesAfterConfirmedRefund",
+      "status": "Passed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.NoCancellationOverrideForWrongMatchUnverifiedSimulatedOrFinal",
+      "status": "Passed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.PendingNumbersAreRefreshedOnlyWhenTheServerReportChanges",
+      "status": "Passed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.ProofMustBelongToTheExpectedTicketAndWallet",
+      "status": "Passed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.ReviewReplacesTheProvisionalOutcomeAndNeverTheConfirmedRefund(1000000,2800000,3000000)",
+      "status": "Passed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.ReviewReplacesTheProvisionalOutcomeAndNeverTheConfirmedRefund(0,1800000,2000000)",
+      "status": "Passed"
+    },
+    {
+      "name": "DivineEclipse.Experience.Tests.SettlementRefreshTests.SimulatedProfilesKeepResultsDuringAnAnchoringDelay",
+      "status": "Passed"
+    }
+  ]
+}

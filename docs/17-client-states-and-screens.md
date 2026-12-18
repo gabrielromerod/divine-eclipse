@@ -145,6 +145,10 @@ Compare your payout with ticket **plus** armor stake. Armor returned, a cancella
 - **Disconnecting.** An online champion remains vulnerable. The server enforces a 60-second return window. Expiry forfeits earnings. During downtime the clock pauses. Recovery restores remaining grace for a disconnected player and grants connected players a new window. [§10](10-reconnection-and-failures.md) covers long outages and refunds. The offline journal follows its own replay clock.
 - **Completion.** Both the local match and the server resolve multiple survivors automatically. The live client waits for the host result. A result and a wallet credit have different meanings. The [settlement screen](18-money-flow.md#the-output-contract) reports proof, retry and payment status. Keep operator keys out of the client.
 
+### A result changes during review
+
+A provisional Solana result on **Results** or **Settlement** can change to **Cancelled**. On **Match detail**, the receipt updates in place. The [poller](../client/Divine%20Eclipse/Assets/Scripts/Experience/Flow/ProofPolling.cs) checks the current screen visit before changing the view. A delayed response cannot navigate away from a different page. Activity separates a voided provisional payment from the verified refund. Pending amounts stay outside the profile's confirmed totals. Simulated results count even if anchoring is delayed. See [the decision](decisions/2026-12-17-online-receipt-refresh.md) and [test results](22-diagnosis.md#cancellation-after-a-provisional-result).
+
 ## Guided demos
 
 Open **Developer tools** on the title screen or Home while using Mock. Choose **Guided demo · Choose a chapter**. The [20 chapters](../client/Divine%20Eclipse/Assets/Scripts/Experience/Guidance) run with a temporary account. **Take control** clears held inputs and retains the current state. **Autoplay** continues from there. **Chapters** starts a fresh example. **End test session** returns to the selected adapter. An active ordinary room or queue blocks adapter changes.

@@ -64,7 +64,7 @@ namespace DivineEclipse.Experience
     {
         Task<Receipt> Result(string id);
         Task<Receipt> Settlement(string id);
-        Task Proof(Receipt receipt);
+        Task<Receipt> Proof(Receipt receipt);
         Task<List<Activity>> Ledger(string id,int after);
         Task<List<Receipt>> History();
         Task<PantheonRow[]> Rankings();

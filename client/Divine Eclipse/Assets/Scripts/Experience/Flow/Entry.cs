@@ -63,7 +63,8 @@ namespace DivineEclipse.Experience
             return Run(async h=>{
                 await h.Me();
                 var latest=Account.history.FirstOrDefault();
-                if(Live&&latest!=null)await h.Ledger(latest.id,0);
+                if(DevnetWallet&&latest!=null&&!latest.complete)await h.Result(latest.id);
+                else if(Live&&latest!=null)await h.Ledger(latest.id,0);
             },()=>Flow.Show(Account.activity.Count==0?PanelState.Empty:PanelState.Ready),"wallet.checking");
         }
         public Task Grant()
