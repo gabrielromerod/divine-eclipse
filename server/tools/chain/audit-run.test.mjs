@@ -26,9 +26,8 @@ for(let i=1;i<=8;i++){
 }
 console.log('Eight settled local journals replayed, including armor. 88 changed reports refused.');
 
-function trial(mode){
+function trial(mode,sample=fromLocal(5)){
   const sol=mode==='solana';
-  const sample=fromLocal(5);
   // Use deterministic fictional public identifiers for fixtures. No private keys or wallet calls.
   let data=JSON.stringify(sample);
   if(sol)for(const {wallet} of sample.room.players)
@@ -52,6 +51,21 @@ function trial(mode){
     amount:book.due[i],signature:settle.signature,status:'paid'})).filter(t=>t.amount):[];
   return r;
 }
+// The phone's public local journal contains actual earnings and intact stake.
+const exit=JSON.parse(readFileSync(new URL('../../../art/evidence/online/phone/m6/audit.json',import.meta.url))).exitJournal;
+const departure=exit.room.players.find(s=>s.abandoned);
+assert.equal(replay(exit).due[exit.room.players.indexOf(departure)],1_000_000);
+for(const edit of [
+  x=>x.room.players[0].abandoned=false,
+  x=>x.room.players[2].abandoned=true,
+  x=>x.ledger.find(e=>e.type==='forfeit').eventId+=':extra',
+  x=>x.receipt.rows[0].place=0,
+  x=>x.receipt.rows.pop(),
+  x=>x.receipt.payouts[departure.wallet]--,
+  x=>{x.receipt.standings[0]=x.receipt.rows[0].wallet=departure.wallet;x.receipt.rows[0].payout=x.receipt.payouts[departure.wallet]}
+])assert.throws(()=>replay(change(exit,edit)));
+checkDatabase(trial('simulated',exit));
+console.log('One phone exit reconciled as four paid seats and three ranked seats. Seven false reports refused.');
 for(const mode of ['simulated','solana']){
   const r=trial(mode),a=plan(r),root=a.roots.at(-1),zero=[0,0,0,0];
   const state={room:{closed:true,delegated:true,cancelled:false,received:a.sim?zero:a.incoming,

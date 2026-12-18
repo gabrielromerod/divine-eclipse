@@ -18,10 +18,11 @@ export function checkDatabase(r){
   }
   const a=plan(r),{room,receipt,ledger,proof}=r,{id,mode,players}=room;
   const champ=players.map((_,i)=>['Athena','Anubis','Inti','Amaterasu'][i]);
-  const order=players.map(p=>receipt.standings.indexOf(p.wallet)+1);
+  const order=players.map(p=>receipt.rows.find(row=>row.wallet===p.wallet)?.place??0);
+  const out=players.filter(p=>p.abandoned).map(p=>p.wallet);
   const snap={Id:id,Mode:mode,Roster:a.q.players,Champions:champ,Payouts:receipt.payouts,
-    Pieces:players.map(p=>[p.stake,0,0]),Places:Object.fromEntries(players.map((p,i)=>[p.wallet,order[i]])),
-    Bots:[],Paid:a.q.players,Out:[],Reserve:a.reserve,Standings:receipt.standings,
+    Pieces:players.map(p=>[p.stake,0,0]),Places:Object.fromEntries(receipt.rows.map(row=>[row.wallet,row.place])),
+    Bots:players.filter(p=>p.bot).map(p=>p.wallet),Paid:a.q.players,Out:out,Reserve:a.reserve,Standings:receipt.standings,
     CheckpointTimes:r.checkpoints.map(c=>c.elapsed),CheckpointEvents:r.checkpoints.map(c=>c.sequence)};
   table('chain_rooms','id,room_key,mode,status,room_address,ledger_address,anchor_seq,anchor_root',
     [[id,r.modeKey,mode,'confirmed',proof.roomAddress,proof.ledgerAddress,a.events.length,a.roots.at(-1)]]);
@@ -51,7 +52,7 @@ export function checkDatabase(r){
   const record=fromDb(db,id);
   assert.deepEqual(plan(record),a);
   const [phone,web]=a.q.players;
-  select(a.sim?'D03':'D01',record,phone,web);
+  select(out.length?'D05':a.sim?'D03':'D01',record,phone,web);
   assert.throws(()=>select(a.sim?'D01':'D03',record,phone,web));
   if(!a.sim)assert.throws(()=>compareLab(record,record,null,true,'hard'));
   const alterations=[
@@ -60,10 +61,15 @@ export function checkDatabase(r){
     "DELETE FROM chain_jobs WHERE op_id='write:0'", "UPDATE match_players SET stake=stake+1000000",
     "UPDATE matches SET pot=pot-1", "UPDATE chain_jobs SET state='pending' WHERE kind='settle'",
     "UPDATE chain_jobs SET body=json_set(body,'$.sequence',1) WHERE kind='settle'"];
+  if(out.length)alterations.push(
+    "UPDATE match_players SET place=4 WHERE place=0",
+    "UPDATE room_snapshots SET snapshot=json_set(snapshot,'$.Out',json('[]'))",
+    "UPDATE room_snapshots SET snapshot=json_set(snapshot,'$.Standings[0]','unexpected')"
+  );
   for(const sql of alterations){
     db.exec('SAVEPOINT bad');db.exec(sql);
     assert.throws(()=>fromDb(db,id));db.exec('ROLLBACK TO bad;RELEASE bad');
   }
   db.close();
-  console.log(mode,'SQLite projection checked and nine corrupted copies rejected.');
+  console.log(mode,id,'SQLite projection checked and',alterations.length,'corrupted copies rejected.');
 }

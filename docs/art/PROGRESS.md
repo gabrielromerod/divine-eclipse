@@ -197,6 +197,8 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Refreshed the simulated server and verified schema 6, four preserved rooms and the Unity mirror. [The 24 camp starts](../../art/evidence/online/bots/camp-recovery.json) recorded zero leash resets. The [replays](../../art/evidence/online/bots/index.html) show all roles, deliveries and retreats. The new policy changes match outcomes, so refresh only A01–A07 on a disposable ledger.
 - Next check voluntary exit on the upgraded phone after a paid altar tick with intact stake. Use USB reverse and simulated units only. Record presentation intervals, memory, battery temperature and receipt replay. No wallet or wireless controls. Keep this outside the 20 acceptance slots.
 - A01–A07 ran at b5ae7ff8. [345 event digests and 60,000,000 simulated base units](../../art/evidence/online/automated/local-proof.json) reconciled with zero residue. Slot and tamper tests passed. No new acceptance slots. The Huawei m6 exit showed 0.55 at risk, a protected 1.00 and an ambiguous Resume action after leaving. Check the final receipt before correcting the Home label.
+- m6 settled at 01:26:19 UTC. The Huawei confirmed the 1,000,000 return and three ranked rivals. Reproduce a false rejection by the four-place validator on this authentic exit, then separately validate positions, participation and payouts.
+- The phone [exit audit](../22-diagnosis.md#physical-voluntary-exit) now passes, including a SQLite projection of m6 and rejection of seven altered receipts and 12 corrupted database variants. USB reverse was removed. Fix the stale Home action and protected-armor reconstruction. Restore point 4ee03716 for Unity.
 
 ## Unity player journey · 2026-12-16
 

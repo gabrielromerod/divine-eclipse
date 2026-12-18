@@ -195,6 +195,16 @@ The [independent replay](../art/evidence/online/phone/m5/audit.json) verified al
 
 [Huawei telemetry](../art/evidence/online/phone/m5/metrics.json) covered 16,534 presentation intervals over 554.325 seconds with seven disjoint windows. The Mobile preset at 30 FPS averaged 29.83 FPS with a 50.11 ms 95th percentile frame interval. Peak PSS was 836,661 KiB and the battery ranged from 28 to 29 °C over 101 readings. The [60 FPS setting](../art/evidence/online/phone/m5/Restore60.jpg) was restored.
 
+### Physical voluntary exit
+
+On the [Huawei](../art/evidence/online/phone/m6/index.json), Ra entered m6 with [1.00 in torso armor](../art/evidence/online/phone/m6/Stake.jpg) and a 2.00 simulated ticket. A [paid tick](../art/evidence/online/phone/m6/Credited.jpg) added 0.05. The [warning](../art/evidence/online/phone/m6/Risk.jpg) showed that leaving would forfeit 0.55 including 0.50 of free armor. One exit returned 1.00 to the protected account. The three remaining seats received 183,334, 183,333 and 183,333 units in roster order.
+
+The [local audit](../art/evidence/online/phone/m6/audit.json) verified 34 event digests and 17 accounts at zero. Payouts of 8,049,997 and reserve of 950,003 closed a 9,000,000 pot. Ra's balance went from [17.339999](../art/evidence/online/phone/m6/OpenOnline.jpg) to [14.339999](../art/evidence/online/phone/m6/Pending.jpg) to [15.339999](../art/evidence/online/phone/m6/CheckAfterExit.jpg). [History](../art/evidence/online/phone/m6/History.jpg) listed an abandonment, [details](../art/evidence/online/phone/m6/Detail.jpg) listed only three places and [settlement](../art/evidence/online/phone/m6/Receipt.jpg) confirmed the return. No tokens moved. D05 still requires MagicBlock verification.
+
+The original [Resume button](../art/evidence/online/phone/m6/HomeAfterSettlement.jpg) could only reopen the exit notice or refresh the balance. The [verifier fix](decisions/2026-12-17-online-abandoned-seats.md) checks all four payments separately from the three standings. The [offline tests](../server/tools/chain/audit-run.test.mjs) reused this journal with synthetic chain evidence, rejecting seven altered reports and twelve corrupted database projections.
+
+[Phone telemetry](../art/evidence/online/phone/m6/capture.json) included the post-exit screen. It covered 14,972 frame intervals over 252.012 seconds with three disjoint windows. Mean presentation was 59.41 FPS, the 95th percentile was 16.70 ms, peak PSS was 846,569 KiB and battery temperature was 28 °C across 45 samples. Gameplay ended for Ra before the 225-second match finished.
+
 ## Android virtual rehearsal
 
 The [virtual device](../art/evidence/online/android-emulator/capture.json) ran the same signed ARM64 APK recorded in the [rehearsal manifest](../art/evidence/online/trio/builds.json). The isolated AOSP API 36 image ran on the Mac. ADB identified the image as an emulator. The Huawei exposed USB interfaces 255/255/0 and 8/6/80, with no debugging interface at 23:43 UTC. No phone account was opened. No Android wallet, phone performance or physical acceptance slot is claimed.

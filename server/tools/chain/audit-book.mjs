@@ -69,9 +69,18 @@ export function replay({room,receipt,mode,modeKey,balances,ledger}){
   assert.equal(sum(incoming),sum(due)+reserve);
   assert.equal(receipt.platformReserve,reserve);
   assert.deepEqual(receipt.payouts,Object.fromEntries(players.map((p,i)=>[p,due[i]])));
-  assert.equal(receipt.rows.length,4);
+  // All four seats pay and reconcile. Only participants who stayed can be ranked.
+  const out=room.players.filter(p=>p.abandoned===true).map(p=>p.wallet);
+  const forfeits=ledger.filter(e=>e.type==='forfeit').map(e=>e.eventId);
+  assert.deepEqual(forfeits.sort(),out.map(w=>room.id+':forfeit:'+w).sort());
+  const eligible=players.filter(w=>!out.includes(w));
+  assert.equal(receipt.rows.length,eligible.length);
   assert.deepEqual(receipt.rows.map(r=>r.wallet),receipt.standings);
-  assert.deepEqual(new Set(receipt.standings),new Set(players));
-  for(const r of receipt.rows)assert.equal(r.payout,receipt.payouts[r.wallet]);
+  assert.deepEqual(new Set(receipt.standings),new Set(eligible));
+  for(const [i,r] of receipt.rows.entries()){
+    assert.equal(r.payout,receipt.payouts[r.wallet]);
+    // Tied players share the previous rank. The next distinct rank skips the tied seats.
+    assert.ok(r.place===i+1||(i>0&&r.place===receipt.rows[i-1].place));
+  }
   return {q,incoming,due,reserve,events,roots:roots(q,events)};
 }

@@ -17,10 +17,13 @@ export function fromDb(db,id){
   const lobby=one('SELECT mode,difficulty FROM room_modes WHERE id=?');assert.equal(lobby.mode,mode);
   const seats=rows('SELECT wallet,champion,pantheon,place,payout,stake FROM match_players WHERE match_id=?');
   assert.equal(seats.length,4);
+  assert.equal(snap.Out.length,new Set(snap.Out).size);
+  assert.ok(snap.Out.every(w=>snap.Roster.includes(w)));
+  assert.deepEqual(new Set(Object.keys(snap.Places)),new Set(snap.Standings));
   const players=snap.Roster.map((wallet,i)=>{
     const seat=seats.find(p=>p.wallet===wallet);
     assert.equal(seat.champion,snap.Champions[i]);assert.equal(seat.payout,snap.Payouts[wallet]);
-    assert.equal(seat.stake,snap.Pieces[i].reduce((a,b)=>a+b,0));assert.equal(seat.place,snap.Places[wallet]);
+    assert.equal(seat.stake,snap.Pieces[i].reduce((a,b)=>a+b,0));assert.equal(seat.place,snap.Out.includes(wallet)?0:snap.Places[wallet]);
     return {wallet,champion:seat.champion,pantheon:seat.pantheon,bot:snap.Bots.includes(wallet),
       stake:seat.stake,paid:snap.Paid.includes(wallet),abandoned:snap.Out.includes(wallet)};
   });

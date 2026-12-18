@@ -24,9 +24,47 @@ def digest(kind, entries):
     return h.hexdigest()
 
 
+def single_exit(room, android, snap, moves, players, cash, totals):
+    """Project a local four-seat rehearsal into the independent chain verifier's input."""
+    others = [w for w in snap["Roster"] if w != android]
+    assert len(others) == 3 and set(others) == set(snap["Standings"]) == set(snap["Places"])
+    assert totals["forfeit"] == 1
+    by_id = {w: (stake, place, payout) for w, _, stake, place, payout in players}
+    people = [dict(wallet=w, stake=by_id[w][0], paid=True, abandoned=w == android, bot=w in snap["Bots"])
+              for w in snap["Roster"]]
+    ledger = []
+    before = Counter()
+    shares = []
+    for seq, identity, kind, raw, _ in moves:
+        entries = [dict(amount=e["Amount"], to=e["To"], **{"from": e["From"]}) for e in json.loads(raw)]
+        if kind == "forfeit":
+            assert identity == room + ":forfeit:" + android
+            stake, place, payout = by_id[android]
+            earned, armor = before["earnings:" + android], before["armor:" + android]
+            protected = min(stake, armor)
+            assert earned > 0 and protected == payout > 0 and place == 0
+            per_person, extra = divmod(earned + armor - protected, len(others))
+            shares = [per_person + int(i < extra) for i in range(len(others))]
+            expected = [("armor:" + android, "returned:" + android, protected),
+                        ("armor:" + android, "forfeit", armor - protected),
+                        ("earnings:" + android, "forfeit", earned)]
+            expected.extend(("forfeit", "earnings:" + w, share) for w, share in zip(others, shares))
+            assert [(e["from"], e["to"], e["amount"]) for e in entries] == [e for e in expected if e[2] > 0]
+        for e in entries:
+            before[e["from"]] -= e["amount"]
+            before[e["to"]] += e["amount"]
+        ledger.append(dict(seq=seq, eventId=identity, type=kind, entries=entries))
+    assert shares
+    rows = [dict(wallet=w, place=by_id[w][1], payout=by_id[w][2]) for w in snap["Standings"]]
+    base = dict(id=room, mode="simulated", state="Settled")
+    return dict(mode="simulated", modeKey=sha256(room.encode()).hexdigest(), room=dict(**base, players=people),
+                ledger=ledger, balances=dict(cash), receipt=dict(**base, standings=snap["Standings"],
+                    platformReserve=snap["Reserve"], payouts=snap["Payouts"], rows=rows))
+
+
 def audit(path, room, android=None, trial=None):
-    assert trial is None or (trial in {"reconnect", "phone", "cross-phone"} and android)
-    android_role = "Android phone" if trial in {"phone","cross-phone"} else "Android emulator"
+    assert trial is None or (trial in {"reconnect", "phone", "cross-phone", "exit-phone"} and android)
+    android_role = "Android phone" if trial in {"phone", "cross-phone", "exit-phone"} else "Android emulator"
     with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
         return replay(db, room, android, trial, android_role)
@@ -43,12 +81,13 @@ def replay(db, room, android, trial, android_role):
     assert state == "Settled"
     (snapshot,), = rows("SELECT snapshot FROM room_snapshots WHERE id=?")
     snap = json.loads(snapshot)
-    assert not snap["Out"]
+    leaving = trial == "exit-phone"
+    assert snap["Out"] == ([android] if leaving else [])
     players = rows("""SELECT wallet,champion,stake,place,payout
         FROM match_players WHERE match_id=? ORDER BY place""")
-    assert [p[3] for p in players] == [1, 2, 3, 4]
+    assert [p[3] for p in players] == ([0, 1, 2, 3] if leaving else [1, 2, 3, 4])
     assert {p[0] for p in players} == set(snap["Paid"]) == set(snap["Roster"])
-    assert len(set(snap["Bots"])) == (3 if trial in {"reconnect","phone"} else 1 if android else 2)
+    assert len(set(snap["Bots"])) == (3 if trial in {"reconnect", "phone", "exit-phone"} else 1 if android else 2)
     if android:
         assert android in snap["Roster"] and android not in snap["Bots"]
         assert all(name not in snap["Bots"] for name in snap["Roster"] if name.startswith(("qa-mac-", "qa-web-")))
@@ -96,7 +135,7 @@ def replay(db, room, android, trial, android_role):
         # SettlementService sweeps earnings, remaining armor and protected refunds separately.
         parts = {a: received[a + ":" + who] for a in ("earnings", "armor", "returned")}
         assert sum(parts.values()) == snap["Payouts"][who] == payout
-        assert snap["Places"][who] == place
+        assert (0 if who in snap["Out"] else snap["Places"][who]) == place
         for kind in ("collect", "pay"):
             key = f"{kind}:{room}:{who}"
             count, = db.execute("SELECT count(*) FROM custody_ops WHERE op_key=?", (key,)).fetchone()
@@ -129,7 +168,10 @@ def replay(db, room, android, trial, android_role):
                 eventIds=len(seen), eventDigestsVerified=len(moves), events=totals,
                 accountsAtZero=len(cash), residue=sum(map(abs, cash.values())), seats=seats)
     if trial:
-        if trial in {"phone", "cross-phone"}:
+        if leaving:
+            assert next(s for s in seats if s["role"] == android_role)["actions"].get("Leave") == 1
+            result["exitJournal"] = single_exit(room, android, snap, moves, players, cash, totals)
+        if trial in {"phone", "cross-phone", "exit-phone"}:
             result["scope"] = "Supplemental physical rehearsal. Local ledger only. Excluded from MagicBlock acceptance."
         times = rows("SELECT recorded_at FROM ledger_events WHERE match_id=? ORDER BY seq")
         assert times == sorted(times) and times[0][0] > 0
