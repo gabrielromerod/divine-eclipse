@@ -20,14 +20,28 @@ export function matchesCommit(q,tx,fromSdk=false){
     const bytes=Buffer.from(ix.data);
     if(bytes.length<8)continue;
     const kind=Number(bytes.readBigUInt64LE(0));
-    if(![1,2,13,16,17,21,22].includes(kind))continue;
-    // An SDK-resolved differential/buffer instruction is bound by both the scheduled signature
-    // and the separately read base state. Never guess a history link for an opaque diff.
+    // The SDK lookup is needed for instructions without a readable journal. It must
+    // never relax the wire format or replace the independently checked base account.
     let payload;
-    if(kind===21&&bytes.length>=32&&bytes[25]===0)payload=bytes.subarray(32);
-    if(kind===1&&bytes.length>=29&&bytes.readUInt32LE(25)===114)payload=bytes.subarray(29);
-    if(!payload)return fromSdk;
-    if(payload.length!==114)continue;
+    if(kind===1){
+      if(bytes.length!==29+114||bytes[24]>1||bytes.readUInt32LE(25)!==114)continue;
+      payload=bytes.subarray(29);
+    }else if(kind===21){
+      if(bytes.length<=32||bytes[24]>1||bytes[25]>1)continue;
+      if(bytes[25]===1){
+        if(fromSdk)return true;
+        continue;
+      }
+      if(bytes.length!==32+114)continue;
+      payload=bytes.subarray(32);
+    }else{
+      if(!fromSdk)continue;
+      if(kind===2&&bytes.length===8)return true;
+      if((kind===13||kind===17)&&bytes.length===25&&bytes[24]<=1)return true;
+      if(kind===16&&bytes.length>=29&&bytes.readUInt32LE(8)===bytes.length-29&&bytes.at(-1)<=1)return true;
+      if(kind===22&&bytes.length===32&&bytes[24]<=1&&bytes[25]<=1)return true;
+      continue;
+    }
     try{
       if(matchesJournal(q,journalState({owner:delegation,data:payload},q)))return true;
     }catch{ /* An earlier, unrelated commit is not proof. */ }

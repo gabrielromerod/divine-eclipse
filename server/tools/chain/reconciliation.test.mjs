@@ -55,13 +55,13 @@ test('individual wallet amounts and treasury debit must match the instruction',(
   }
 });
 
-function commit({kind=21,address=log,index=q.index,root=q.root,signer=validator,diff=0}={}){
+function commit({kind=21,address=log,index=q.index,root=q.root,signer=validator,diff=0,edit=b=>b}={}){
   const state=Buffer.concat([tag('Journal','account'),room.toBuffer(),Buffer.of(0),validator.toBuffer(),
     u32(q.sequence),Buffer.from(root,'hex'),u32(index),Buffer.of(0)]);
   const header=kind===1?Buffer.concat([Buffer.alloc(17),u32(state.length)]):
     Buffer.concat([Buffer.alloc(17),Buffer.of(diff),Buffer.alloc(6)]);
   const message=new Transaction({feePayer:signer,recentBlockhash:block}).add(new TransactionInstruction({
-    programId:delegation,data:Buffer.concat([u64(kind),header,state]),
+    programId:delegation,data:edit(Buffer.concat([u64(kind),header,state])),
     keys:[{pubkey:signer,isSigner:true,isWritable:true},{pubkey:address,isWritable:true,isSigner:false}]
   })).compileMessage();
   return {meta:{err:null},transaction:{message,signatures:['landed']}};
@@ -77,6 +77,44 @@ test('only a verified DLP full-state commit can replace missing ER transaction h
   assert.equal(await locateCommit(rpc,q),'landed');
   assert.equal(await locateCommit(rpc,{...q,index:3}),'');
   await assert.rejects(()=>locateCommit(rpc,q,'different'),/COMMIT_MISMATCH/);
+});
+
+test('an SDK signature cannot turn malformed full-state bytes into a checkpoint',async()=>{
+  const corrupt=[
+    {kind:1,edit:b=>b.subarray(0,25)},
+    {kind:1,edit:b=>{b.writeUInt32LE(113,25);return b;}},
+    {kind:1,edit:b=>b.subarray(0,-1)},
+    {edit:b=>b.subarray(0,8)},
+    {edit:b=>b.subarray(0,31)},
+    {edit:b=>{b[25]=2;return b;}},
+    {edit:b=>{b[24]=2;return b;}},
+    {edit:b=>{b[b.length-1]=2;return b;}},
+    {edit:b=>Buffer.concat([b,Buffer.of(0)])},
+    {root:'01'.repeat(32)},
+    {kind:2},{kind:13},{kind:16},{kind:17},{kind:22},
+  ];
+  for(const bad of corrupt){
+    const tx=commit(bad);
+    assert.equal(matchesCommit(q,tx,true),false);
+    await assert.rejects(()=>locateCommit({getTransaction:async()=>tx},q,'landed'),/COMMIT_MISMATCH/);
+  }
+});
+
+test('opaque commits require an SDK-resolved signature and a recognized DLP encoding',()=>{
+  for(const entry of [
+    {kind:2,edit:b=>b.subarray(0,8)},
+    {kind:13,edit:b=>b.subarray(0,25)},
+    {kind:16,edit:b=>Buffer.concat([b.subarray(0,8),u32(3),Buffer.of(4,5,6),Buffer.alloc(17)])},
+    {kind:17,edit:b=>b.subarray(0,25)},
+    {kind:21,diff:1,edit:b=>b.subarray(0,38)},
+    {kind:22,edit:b=>b.subarray(0,32)},
+  ]){
+    const tx=commit(entry);
+    assert.equal(matchesCommit(q,tx),false);
+    assert.equal(matchesCommit(q,tx,true),true);
+    tx.meta.err={InstructionError:[0,'InvalidInstructionData']};
+    assert.equal(matchesCommit(q,tx,true),false);
+  }
 });
 
 test('an ordered append verifies independently from its previous root',()=>{

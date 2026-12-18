@@ -1,15 +1,15 @@
 // An isolated loader rehearsal with synthetic accounts. No RPC and no persistent keys.
 import assert from 'node:assert/strict';
-import {LiteSVM,FailedTransactionMetadata} from 'litesvm';
+import {FixtureVM,FailedTransactionMetadata} from './fixture-vm.mjs';
 import {Transaction, PublicKey, SystemProgram} from '@solana/web3.js';
 import {readFileSync} from 'node:fs';
 import {hash,program,treasury} from './layout.mjs';
 import {binaryHash,programData} from './program-identity.mjs';
 import {chunk,sizes,deployment,verifyStaged} from './loader.mjs';
 
-const vm=new LiteSVM().withSigverify(false).withTransactionHistory(0n);
-// Reproduce observed Devnet rent. The VM default uses an older, more expensive schedule.
-const terms=vm.getRent();terms.lamportsPerByteYear=2575n;terms.exemptionThreshold=1;vm.setRent(terms);
+const vm=new FixtureVM();
+// Compare the active fixture rent with the independent Devnet quote.
+assert.equal(vm.minimumBalanceForRentExemption(114n),623150n);
 const bytes=readFileSync(new URL('../../secrets/sbf/divine_ledger.so',import.meta.url));
 const buffer=new PublicKey(hash('in-memory deployment fixture'));
 const rents=sizes.map(n=>Number(vm.minimumBalanceForRentExemption(BigInt(n))));

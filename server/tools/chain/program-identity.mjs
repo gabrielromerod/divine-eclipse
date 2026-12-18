@@ -4,11 +4,12 @@ import {program,treasury,hash,check} from './layout.mjs';
 
 export const loader=new PublicKey('BPFLoaderUpgradeab1e11111111111111111111111');
 export const programData=PublicKey.findProgramAddressSync([program.toBuffer()],loader)[0];
-export const binaryLength=410880;
-export const binaryHash='7daf7710546e9eb50f06cf1cef89c47f5a679fe805a0bb5ac8e0dd52a6c31147';
+export const binaryLength=386336;
+export const binaryHash='98c91ad549b0f33455b91c3117b06a4f918bdc54cc117e4d2bf7698c2efe12f7';
 
 export function checkBinary(bytes){
-  check(bytes.length>=binaryLength && !bytes.subarray(binaryLength).some(Boolean) &&
+  // SIMD-0500 rejects lower SBPF versions even under the upgradeable v3 loader.
+  check(bytes.length>=binaryLength && bytes.readUInt32LE(48)===3 && !bytes.subarray(binaryLength).some(Boolean) &&
       hash(bytes.subarray(0,binaryLength)).toString('hex')===binaryHash,'PROGRAM_MISMATCH');
 }
 
