@@ -1,0 +1,97 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using Solana.Unity.SDK;
+using Solana.Unity.Wallet;
+using UnityEngine;
+
+namespace DivineEclipse.Chain.Diagnostics
+{
+    /// <summary>
+    /// TEST TOOL, not part of the game. A bare screen that connects Phantom, signs a text and disconnects,
+    /// showing every result so a failure can be traced. It is only built into the separate Phantom Check APK
+    /// (Editor menu: Divine Eclipse > Build Phantom Check APK). It uses the game's own WalletHost.
+    /// Never logs signatures or any secret; public addresses are fine.
+    /// </summary>
+    public sealed class PhantomCheck : MonoBehaviour
+    {
+        const string Tag = "[PhantomCheck] ";
+        readonly List<string> lines = new List<string>();
+        Vector2 scroll;
+        bool busy;
+
+        void Start()
+        {
+            Log("app " + Application.version + " | " + SystemInfo.operatingSystem + " | " + SystemInfo.deviceModel);
+            Log("platform " + Application.platform + (Application.platform == RuntimePlatform.Android ? "" : " (Phantom needs a phone)"));
+        }
+
+        void Log(string text)
+        {
+            lines.Add(DateTime.UtcNow.ToString("HH:mm:ss") + "  " + text);
+            Debug.Log(Tag + text);
+            scroll.y = float.MaxValue;
+        }
+
+        async void Connect()
+        {
+            if (busy) return;
+            busy = true;
+            try
+            {
+                Log("Connect: starting");
+                WalletHost.Ensure();
+                Log("cluster " + Web3.Instance.rpcCluster + (Web3.Instance.rpcCluster == RpcCluster.DevNet ? "" : "  <-- NOT Devnet"));
+                var account = await Web3.Instance.LoginWalletAdapter();
+                Log(account == null ? "Connect: returned no account" : "Connect OK, address " + account.PublicKey.Key);
+            }
+            catch (Exception e) { Log("Connect FAILED: " + e.GetType().Name + ": " + e.Message); Debug.LogException(e); }
+            busy = false;
+        }
+
+        async void Sign()
+        {
+            if (busy) return;
+            busy = true;
+            try
+            {
+                if (Web3.Wallet == null || Web3.Account == null) { Log("Sign: connect first"); busy = false; return; }
+                byte[] message = Encoding.UTF8.GetBytes("Divine Eclipse Phantom check " + DateTime.UtcNow.ToString("o"));
+                Log("Sign: asking Phantom to sign " + message.Length + " bytes");
+                byte[] result = await Web3.Wallet.SignMessage(message);
+                Log("Sign: " + result.Length + " bytes returned (a bare signature is 64)");
+                if (result.Length < 64) { Log("Verify: too short to hold a signature"); busy = false; return; }
+                byte[] signature = new byte[64];
+                Array.Copy(result, result.Length - 64, signature, 0, 64);
+                bool ok = Web3.Account.PublicKey.Verify(message, signature);
+                Log("Verify last 64 bytes: " + (ok ? "PASSED" : "FAILED"));
+            }
+            catch (Exception e) { Log("Sign FAILED: " + e.GetType().Name + ": " + e.Message); Debug.LogException(e); }
+            busy = false;
+        }
+
+        void Disconnect()
+        {
+            try { Web3.Instance?.Logout(); Log("Disconnect: done"); }
+            catch (Exception e) { Log("Disconnect FAILED: " + e.GetType().Name + ": " + e.Message); }
+        }
+
+        void OnGUI()
+        {
+            float s = Screen.width / 540f;
+            GUI.matrix = Matrix4x4.Scale(new Vector3(s, s, 1));
+            float w = Screen.width / s, h = Screen.height / s;
+            var button = new GUIStyle(GUI.skin.button) { fontSize = 28 };
+            var label = new GUIStyle(GUI.skin.label) { fontSize = 20, wordWrap = true };
+            GUILayout.BeginArea(new Rect(16, 48, w - 32, h - 64));
+            GUILayout.Label("Phantom check" + (busy ? "  (waiting...)" : ""), new GUIStyle(label) { fontSize = 30 });
+            if (GUILayout.Button("Connect", button, GUILayout.Height(90))) Connect();
+            if (GUILayout.Button("Sign", button, GUILayout.Height(90))) Sign();
+            if (GUILayout.Button("Disconnect", button, GUILayout.Height(90))) Disconnect();
+            scroll = GUILayout.BeginScrollView(scroll);
+            foreach (var line in lines) GUILayout.Label(line, label);
+            GUILayout.EndScrollView();
+            GUILayout.EndArea();
+        }
+    }
+}
