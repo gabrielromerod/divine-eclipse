@@ -8,6 +8,12 @@ namespace Divine.Core
         public string Id { get; }
         public string Mode { get; }
         public string Difficulty { get; }
+        public long EndedAt { get; private set; }
+
+        public void MarkEnded(long seconds)
+        {
+            if (Match.Result != null && EndedAt == 0) EndedAt = seconds;
+        }
         public Dictionary<string, string> StakeReasons { get; } = new Dictionary<string, string>();
         public IReadOnlyList<string> Bots { get; }
         public SeatConnections Connections { get; } = new SeatConnections();

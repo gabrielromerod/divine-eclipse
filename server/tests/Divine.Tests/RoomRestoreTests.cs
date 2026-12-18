@@ -49,7 +49,6 @@ namespace Divine.Tests
             _time.Advance(seconds);
             _rooms.Run(() => { _rooms.Tick(); return 0; });
         }
-
         [Fact]
         public void OldSocketCannotEraseTheReplacement()
         {
@@ -61,7 +60,6 @@ namespace Divine.Tests
             Assert.True(c.Detach("two", current, 503));
             Assert.Equal("RESUME_EXPIRED", Assert.Throws<InvalidOperationException>(() => c.Attach("two", 563)).Message);
         }
-
         [Fact]
         public void CombatStartsWithThreeConnectedAndOneOfflineAtCrash()
         {
@@ -100,7 +98,6 @@ namespace Divine.Tests
             Assert.Equal(MatchState.Settled, Seat.Match.State);
             Assert.Equal(1, new SqliteProfileStore(_db).Wins("two"));
         }
-
         [Theory]
         [InlineData(601, false)]
         [InlineData(9, true)]
@@ -113,15 +110,19 @@ namespace Divine.Tests
             Assert.Equal(MatchState.Cancelled, Seat.Match.State);
             Assert.Equal(0, Seat.Match.Result!.PlatformReserve);
             Assert.DoesNotContain(Seat.Ledger.Events, e => e.Type == "forfeit");
-            Assert.Equal("Cancelled", new SqliteMatchHistory(_db).Recent("one", 10).Single().State);
+            var summary = new SqliteMatchHistory(_db).Recent("one",10).Single();
+            Assert.Equal("Cancelled", summary.State);
+            Assert.All(summary.Seats, s => Assert.Equal(0,s.Place));
+            Assert.Equal(summary.EndedAt, Seat.EndedAt);
             Assert.Equal(0, new SqliteMatchHistory(_db).Stats("one").Matches);
             Assert.All(_wallets, w => Assert.Equal(10_000_000, _bank.WalletBalance(w)));
             Seat.Match.Economy.AssertClosed();
+            _time.Advance(19);
             Boot();
+            Assert.Equal(summary.EndedAt, Seat.EndedAt);
             Assert.Equal(40_000_000, _bank.TotalInWallets());
             Assert.Single(Seat.Ledger.Events, e => e.Type == "cancel");
         }
-
         [Fact] public void MissingPrimaryRestoresOnlyTheVerifiedCopy()
         {
             Advance(36);
@@ -131,7 +132,6 @@ namespace Divine.Tests
             Assert.Equal(36,Seat.Match.Elapsed);
             Assert.Equal(4,Seat.Match.Paid.Count);
         }
-
         [Fact] public void TwoBrokenCopiesUseExactPaidManifestWithoutForfeiting()
         {
             Advance(16);

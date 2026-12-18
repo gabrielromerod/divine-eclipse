@@ -75,6 +75,40 @@ namespace DivineEclipse.Experience.Tests
             Assert.That(r.prize+r.returned+r.share+r.OtherActivity-r.forfeit,Is.EqualTo(r.payout));
             Assert.That(r.Net,Is.EqualTo(-2000000L));
         }
+        [Test]public void LatePaymentShowsOneRefundAndNoNetWin()
+        {
+            var ledger=new LedgerView(Who,"m1","test");
+            var legs=new[]{
+                new Divine.Core.LedgerEntry("external",Divine.Core.Accounts.Returned(Who),3000000),
+                new Divine.Core.LedgerEntry(Divine.Core.Accounts.Returned(Who),"external",3000000)
+            };
+            ledger.Apply(1,"m1:refund:"+Who,"late_refund",legs,1797550927);
+            Assert.IsFalse(ledger.Apply(1,"m1:refund:"+Who,"late_refund",legs,1797550988));
+            Assert.AreEqual(3,ledger.Rows.Count);
+            Assert.AreEqual(0L,ledger.Rows.Sum(r=>r.amount));
+            var r=ledger.Receipt(Array.Empty<string>(),new System.Collections.Generic.Dictionary<string,long>{{Who,3000000}},
+                "Cancelled",1797550927);
+            Assert.AreEqual(0L,r.Net);
+            Assert.AreEqual(3000000L,r.refund);
+            Assert.AreEqual(1000000L,r.stake);
+        }
+
+        [Test]public void EveryoneLeavingShowsTheRefundApartFromProtectedArmor()
+        {
+            var ledger=new LedgerView(Who,"m1","test");
+            string returned=Divine.Core.Accounts.Returned(Who);
+            ledger.Apply(1,"m1:join:"+Who,"join",new[]{
+                new Divine.Core.LedgerEntry("external","pot",2000000),
+                new Divine.Core.LedgerEntry("external",Divine.Core.Accounts.Armor(Who),1000000)},0);
+            ledger.Apply(2,"m1:refund","refund_all_abandoned",new[]{new Divine.Core.LedgerEntry("pot",returned,2000000)},0);
+            ledger.Apply(3,"m1:pay","settle_payout",new[]{new Divine.Core.LedgerEntry(returned,"external",3000000)},0);
+            var r=ledger.Receipt(Array.Empty<string>(),new System.Collections.Generic.Dictionary<string,long>{{Who,3000000}},
+                "Settled",1797550927);
+            Assert.AreEqual(1000000L,r.returned);
+            Assert.AreEqual(2000000L,r.refund);
+            Assert.AreEqual(0L,r.OtherActivity);
+        }
+
         [Test] public void FullJourneyAndSettlementAreIdempotent()
         {
             IGameBackend backend=host;

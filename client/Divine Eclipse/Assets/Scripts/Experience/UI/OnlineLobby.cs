@@ -23,6 +23,14 @@ namespace DivineEclipse.Experience
             if(App.Live)Btn(panel,"online.offline",()=>SwitchServer?.Invoke(ServerAddress,false),"outline").SetEnabled(App.CanSwitch);
             Btn(panel,"go.back",()=>CloseModal(),"flat");
         }
+        public static string WalletHint(RuntimePlatform platform,bool offered,bool provider)
+        {
+            if(platform!=RuntimePlatform.Android&&platform!=RuntimePlatform.IPhonePlayer&&
+                platform!=RuntimePlatform.WebGLPlayer)return "online.desktop";
+            if(!offered)return "online.disabled";
+            if(platform==RuntimePlatform.WebGLPlayer&&!provider)return "online.browser";
+            return "online.unverified";
+        }
         void Modes(VisualElement parent)
         {
             LabelAt(parent,T("online.mode"),"kicker break");
@@ -31,7 +39,7 @@ namespace DivineEclipse.Experience
             Btn(choices,"online.solana",()=>App.SelectMode(true),"half compact"+(App.DevnetWallet?" picked":""))
                 .SetEnabled(App.Rules.devnetAvailable);
             if(!App.Rules.devnetAvailable)
-                LabelAt(parent,T(Chain.SolanaWallet.Available?"online.disabled":"online.desktop"),"small copy quiet break");
+                LabelAt(parent,T(WalletHint(Application.platform,App.Rules.serverOffersDevnet,Chain.SolanaWallet.Available)),"small copy quiet break");
         }
         void OnlineStake()
         {

@@ -68,7 +68,7 @@ namespace DivineEclipse.Experience
                         empty=!Transactions.Any();break;
                     case Page.Profile:
                         var history=await h.History();
-                        // GET /me carries place and payout only. Resolve each missing
+                        // GET /me omits armor and entry debits. Resolve each missing
                         // receipt once before deriving statistics from the ledger.
                         foreach(var stub in history.Where(r=>!r.breakdown).ToArray())
                             await h.Result(stub.id);

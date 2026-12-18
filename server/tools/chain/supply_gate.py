@@ -12,7 +12,7 @@ def settled(path):
         db.execute("PRAGMA trusted_schema=OFF")
         if db.execute("PRAGMA quick_check").fetchone() != ("ok",):
             return False
-        if db.execute("SELECT MAX(version) FROM schema_versions").fetchone() != (5,):
+        if db.execute("SELECT MAX(version) FROM schema_versions").fetchone() != (6,):
             return False
         for query in [
             "SELECT id FROM chain_rooms WHERE status NOT IN ('confirmed','unfunded')",

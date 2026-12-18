@@ -14,7 +14,7 @@ namespace DivineEclipse.Experience
         LedgerView View(string id)
         {
             if(!statements.TryGetValue(id,out var view))
-                statements[id]=view=new LedgerView(User.wallet,id,Rules.rulesVersion);
+                statements[id]=view=new LedgerView(User.wallet,id,Rules.rulesVersion,Rules.ticket);
             return view;
         }
         // ASP.NET serializes HTTP DTOs in camel case. The socket uses
@@ -32,7 +32,8 @@ namespace DivineEclipse.Experience
         {
             var v=View(id);
             var entries=row["entries"].Select(Transfer).ToArray();
-            if(!v.Apply((int)row["seq"],(string)row["eventId"],(string)row[realtime?"kind":"type"],entries,realtime?Now:0))return;
+            long at=(long?)row["recordedAt"]??0;
+            if(!v.Apply((int)row["seq"],(string)row["eventId"],(string)row[realtime?"kind":"type"],entries,at))return;
             if(id==Current.Id)Current.Sequence=v.Seq;
             for(int i=v.Rows.Count-1;i>=0&&v.Rows[i].seq==v.Seq;i--)User.Record(v.Rows[i]);
         }
@@ -74,7 +75,15 @@ namespace DivineEclipse.Experience
         {
             string[] standings=obj["standings"].Values<string>().ToArray();
             var amounts=((JObject)obj["payouts"]).Properties().ToDictionary(p=>p.Name,p=>(long)p.Value);
-            var r=View(id).Receipt(standings,amounts,(string)obj["state"],0);
+            if((string)obj["id"]!=id||(string)obj["mode"]!=PaymentMode)
+                throw new InvalidOperationException("BAD_RESPONSE");
+            var r=View(id).Receipt(standings,amounts,(string)obj["state"],(long?)obj["endedAt"]??0);
+            if(obj["rows"] is JArray rows)
+            {
+                if(!standings.SequenceEqual(rows.Select(row=>(string)row["wallet"])))
+                    throw new InvalidOperationException("BAD_RESPONSE");
+                r.SetPlaces(User.wallet,rows.Select(row=>(int)row["place"]).ToArray());
+            }
             r.mode=PaymentMode;
             r.complete=!Rules.devnetWallet;
             var me=roster.FirstOrDefault(w=>w.wallet==User.wallet);

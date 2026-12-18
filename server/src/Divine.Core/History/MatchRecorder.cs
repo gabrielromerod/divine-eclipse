@@ -15,11 +15,13 @@ namespace Divine.Core
             {
                 Draw draw = entry.Draws[wallet];
                 result.Payouts.TryGetValue(wallet, out long payout);
-                return new SeatRecord(wallet, draw.Champion, draw.Pantheon, match.StakeOf(wallet), match.PlaceOf(wallet), payout);
+                int place = standings.Contains(wallet) ? match.PlaceOf(wallet) : 0;
+                return new SeatRecord(wallet, draw.Champion, draw.Pantheon, match.StakeOf(wallet), place, payout);
             }).OrderBy(s => s.Place).ToList();
 
             long pot = seats.Sum(s => s.Payout) + result.PlatformReserve;
-            return new MatchRecord(entry.Id, match.State.ToString(), pot, result.PlatformReserve, endedAt, seats);
+            entry.MarkEnded(endedAt);
+            return new MatchRecord(entry.Id, match.State.ToString(), pot, result.PlatformReserve, entry.EndedAt, seats);
         }
     }
 }

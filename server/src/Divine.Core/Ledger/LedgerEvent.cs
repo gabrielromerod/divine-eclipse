@@ -24,11 +24,15 @@ namespace Divine.Core
         public string Type { get; }
         public IReadOnlyList<LedgerEntry> Entries { get; }
 
-        public LedgerEvent(string eventId, string type, IReadOnlyList<LedgerEntry> entries)
+        // Storage metadata in UTC seconds. Zero for simulations without a clock and pre-v6 rows.
+        public long RecordedAt { get; }
+
+        public LedgerEvent(string eventId, string type, IReadOnlyList<LedgerEntry> entries, long recordedAt = 0)
         {
             EventId = eventId;
             Type = type;
             Entries = entries;
+            RecordedAt = recordedAt;
         }
     }
 }

@@ -40,7 +40,9 @@ namespace Divine.Api.Recovery
                         for(;offset<points.Count;offset++)proofs.Checkpoint(room.Id,points[offset]);
                         _checkpoint[room.Id]=offset;
                     }
-                    store.Save(RoomSnapshot.From(room, fight?.Steps ?? 0), clock.NowSeconds);
+                    long actual = clock.NowSeconds;
+                    room.MarkEnded(actual);
+                    store.Save(RoomSnapshot.From(room, fight?.Steps ?? 0), actual);
                     if (m.Result != null) _closed.Add(room.Id);
                 }
                 return result;
@@ -52,7 +54,7 @@ namespace Divine.Api.Recovery
             store.Bind(e);
             if(config["Ledger"]=="magicblock" && e.Match.Result==null)proofs?.Track(e.Id,e.Mode);
             foreach (var bot in e.StakeReasons.Keys) store.SaveBot(e, bot);
-            if (e.Match.Result != null) { _closed.Add(e.Id); return; }
+            if (e.Match.Result != null) { e.MarkEnded(store.EndedAt(e.Id)); _closed.Add(e.Id); return; }
             e.Journal = (wallet, kind, args) =>
                 store.Append(e.Id, hub.Of(e.Id)?.Steps ?? 0, e.Match.Now, wallet, kind, args);
         }
