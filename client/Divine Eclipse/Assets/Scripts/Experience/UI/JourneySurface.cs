@@ -131,7 +131,13 @@ namespace DivineEclipse.Experience
                 pick?.Focus();
             });
         }
-        public void Alert(string key)=>Toast(Has(key)?T(key):Describe(key));
+        // Entry uses the wallet. In a running match the same server error concerns the Forge.
+        public static string NoticeFor(Page here,string key)
+        {
+            if(here==Page.Match&&key=="BALANCE_SHORT")return T("forge.earn");
+            return !string.IsNullOrEmpty(key)&&Has(key)?T(key):Describe(key);
+        }
+        public void Alert(string key)=>Toast(NoticeFor(Flow.Here,key));
         public void Toast(string value)
         {
             toast.BringToFront();toast.Clear();LabelAt(toast,value,"toast-label small strong copy");
