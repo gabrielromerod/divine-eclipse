@@ -66,15 +66,17 @@ The original server used an unobstructed square and an older layout. The [Unity 
 
 ## Bot calibration
 
-The [accelerated four-role fixture](../server/tests/Divine.Tests/BotTests.cs) uses the same GameEngine, map, normal orders, progression, shops and SQLite settlement as online simulation. [191 server tests](../art/evidence/online/bots/verification.txt) passed. In the first pass, contracts and deliveries paid correctly but did not grant their documented XP. The revised tests assign 120 XP once on contract completion and 30 per secured loot item. Damage or a contested frame resets central capture, including partial seconds.
+The [accelerated four-role fixture](../server/tests/Divine.Tests/BotTests.cs) uses the same GameEngine, map, normal orders, progression, shops and SQLite settlement as online simulation. [259 server tests](../art/evidence/online/bots/verification.txt) passed in both Debug and Release. The 27 recordings matched byte for byte. In the first pass, contracts and deliveries paid correctly but did not grant their documented XP. The revised tests assign 120 XP once on contract completion and 30 per secured loot item. Damage or a contested frame resets central capture, including partial seconds.
 
 | Difficulty | Steps at 30 Hz | Logged decisions | Loot secured | Altar ticks | Armor breaks | Residue in base units |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Easy | 15,894 | 799 | 5 | 8 | 21 | 0 |
-| Normal | 13,893 | 711 | 8 | 8 | 21 | 0 |
-| Hard | 13,326 | 951 | 7 | 8 | 24 | 0 |
+| Easy | 6,655 | 348 | 2 | 8 | 12 | 0 |
+| Normal | 7,668 | 504 | 4 | 8 | 18 | 0 |
+| Hard | 15,445 | 926 | 5 | 8 | 21 | 0 |
 
 [Replay](../art/evidence/online/bots/index.html) · [Recorded data](../art/evidence/online/bots/runs.js) · [Browser review](../art/evidence/online/bots/preview.png). Each recording includes engagement, flanking, protection, kiting, retreat and objective pursuit. These are local tests with no external clients or tokens. They do not count toward the twenty required matches.
+
+In [the first Huawei cross-play run](#physical-three-client-rehearsal), Pachamama spent over six minutes switching targets at two Inca camps. Three starting positions reproduced the problem with 17 creature health resets and zero clears in 75 seconds. The [new movement rule](decisions/2026-12-17-online-camp-tactics.md) keeps attack positions inside the leash. Across [24 starts](../art/evidence/online/bots/camp-recovery.json), Pachamama and Inti cleared six to seven camps in 75 seconds. The two minor camps had zero health resets and the longest uninterrupted pursuit was 11 seconds.
 
 ## Simulated network pilot
 

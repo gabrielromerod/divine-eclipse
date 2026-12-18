@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Divine.Api/Divine.Api.csproj" />
+    <Project Path="src/Divine.Combat/Divine.Combat.csproj" />
     <Project Path="src/Divine.Core/Divine.Core.csproj" />
     <Project Path="src/Divine.Fakes/Divine.Fakes.csproj" />
     <Project Path="src/Divine.Persistence/Divine.Persistence.csproj" />

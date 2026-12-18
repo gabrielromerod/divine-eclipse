@@ -191,6 +191,10 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Before the fix, three of four Pachamama starts failed with 17 resets in 75 seconds and no clears. Test a camp-relative attack position using visible information. Add Divine.Combat to the solution to keep Debug and Release configurations aligned. See docs/decisions/2026-12-17-online-camp-tactics.md.
 - Room m5 closed with 45 verified events and 15 zero accounts. Mobile averaged 29.83 FPS over 554.325 s. Closed the isolated browser, Mac peer and local WebGL gateway, restored 60 FPS and removed rehearsal reverse. First four camp checks passed. Test support and mage at 24 starts before rotating the local host.
 - Published [physical cross-play evidence](../22-diagnosis.md#physical-three-client-rehearsal) for m5. Replays of m2, m3 and m4 still match. The audit rejects m4 as cross-play. All 31 bot checks passed, including 24 camp starts. Next run the full suite and compare recordings before replacing the local server.
+- All 259 Debug tests passed. The new recordings are identical to Release for the three match fixtures. Strengthen the leash regression to require zero health resets and at least two clears, run both builds again and compare the 27 recordings byte for byte.
+- 259 tests passed in Debug and Release. MatchLab rebuilt without warnings. Publish the revised recordings and inspect all three difficulty controls in the isolated test browser with extensions disabled. The Unity rules mirror still matches 11bff680387bd570.
+- All local rooms settled. Preserve a private SQLite backup (pre-camp-v6), then refresh only our simulated loopback host. Recheck schema, config, integrity and the previous ledgers before resuming.
+- Refreshed the simulated server and verified schema 6, four preserved rooms and the Unity mirror. [The 24 camp starts](../../art/evidence/online/bots/camp-recovery.json) recorded zero leash resets. The [replays](../../art/evidence/online/bots/index.html) show all roles, deliveries and retreats. The new policy changes match outcomes, so refresh only A01–A07 on a disposable ledger.
 
 ## Unity player journey · 2026-12-16
 
