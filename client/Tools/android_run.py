@@ -167,6 +167,8 @@ def run(args):
             finally:
                 film.stop()
                 info.update(endUtcMillis=round(time()*1000), report=summary(samples), segments=film.n)
+                if isinstance(film, HostRecording):
+                    info["recordingFailures"] = film.failures
                 (folder/"capture.json").write_text(json.dumps(info, indent=2)+"\n")
                 print(json.dumps(info),flush=True)
 

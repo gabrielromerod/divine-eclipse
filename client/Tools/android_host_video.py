@@ -3,51 +3,77 @@ import os
 import shutil
 import signal
 import subprocess
-from time import monotonic, sleep
+from time import sleep
 
 from android_target import require
 
 
 class HostRecording:
+    """Unlike screenrecord, the host recorder can cover a whole match without rotation."""
     def __init__(self, device, folder):
         self.d = device
         self.folder = folder
         self.pipe = None
         self.n = 0
+        self.attempt = 0
+        self.failures = []
+
+    def failed(self, reason):
+        self.failures.append({"attempt": self.attempt, "reason": reason})
+        print("Recording unavailable:", reason, "Game connection retained.", flush=True)
 
     def start(self):
         require(not self.pipe and self.d.focus(), "Open the game first")
+        self.attempt += 1
         binary = shutil.which("scrcpy")
-        require(binary and not self.d.virtual, "Install scrcpy for the physical capture")
-        self.path = self.folder/f"unreviewed-{self.n+1:03}.mp4"
-        require(not self.path.exists(), "Choose a fresh segment")
+        if not binary or self.d.virtual:
+            self.failed("host recorder unavailable")
+            return
+        self.path = self.folder/f"unreviewed-{self.attempt:03}.mp4"
+        if self.path.exists():
+            self.failed("recording path occupied")
+            return
         args = [binary, "--select-usb", "--no-control", "--no-clipboard-autosync",
                 "--no-playback", "--no-audio", "--no-window", "--no-power-on", "--max-fps=30",
                 "--video-codec=h264", "--video-bit-rate=5M", "--record="+str(self.path)]
-        self.started = monotonic()
-        self.pipe = subprocess.Popen(args,env={**os.environ,"ADB":self.d.adb[0]},
-            stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,stdin=subprocess.DEVNULL)
+        try:
+            self.pipe = subprocess.Popen(args, env={**os.environ,"ADB":self.d.adb[0]},
+                stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,stdin=subprocess.DEVNULL)
+        except OSError:
+            self.failed("host recorder launch failed")
+            return
         sleep(.25)
-        require(self.pipe.poll() is None, "Recorder failed to start")
+        self.rotate()
 
     def rotate(self):
-        if self.pipe:
-            require(self.pipe.poll() is None,"Host recorder ended early")
-            if monotonic()-self.started >= 150:
-                self.stop()
-                self.start()
+        if self.pipe and self.pipe.poll() is not None:
+            self.pipe = None
+            self.failed("recorder stopped early")
 
     def stop(self):
         if not self.pipe:
             return
-        proc,self.pipe = self.pipe,None
-        if proc.poll() is None:
-            proc.send_signal(signal.SIGINT)
+        proc, self.pipe = self.pipe, None
+        if proc.poll() is not None:
+            self.failed("recorder stopped early")
+            return
+        proc.send_signal(signal.SIGINT)
         try:
             code = proc.wait(timeout=12)
         except subprocess.TimeoutExpired:
             proc.terminate()
-            proc.wait(timeout=5)
-            raise RuntimeError("Check the last video segment")
-        require(code==0 and self.path.is_file() and self.path.stat().st_size>1000, "Invalid game capture")
-        self.n += 1
+            try:
+                proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
+            self.failed("recorder did not finalize")
+            return
+        try:
+            complete = code == 0 and self.path.is_file() and self.path.stat().st_size > 1000
+        except OSError:
+            complete = False
+        if complete:
+            self.n += 1
+        else:
+            self.failed("incomplete file")
