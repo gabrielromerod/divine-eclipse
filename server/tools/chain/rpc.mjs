@@ -10,7 +10,7 @@ const settings={commitment:'confirmed',disableRetryOnRateLimit:true,
   fetch:(url,args)=>fetch(url,{...args,redirect:'error',signal:AbortSignal.timeout(9000)})};
 export const base=new Connection(baseUrl,settings);
 export const rollup=new Connection(erUrl,settings);
-let last=0,erChecked=0;
+let last=0,erChecked=0,validatorRetryAt=0;
 export async function guard(needEr=false,executable=true){
   if(Date.now()-last>20000){
     check(await base.getGenesisHash()===genesis,'WRONG_CLUSTER');
@@ -20,9 +20,25 @@ export async function guard(needEr=false,executable=true){
     }
   }
   if(needEr&&Date.now()-erChecked>20000){
+    // Rate limits and RPC failures supply no validator proof. Only a positive identity is cacheable.
+    const unavailable='VALIDATOR_UNAVAILABLE';
+    check(Date.now()>=validatorRetryAt,unavailable);
     const res=await fetch(erUrl,{method:'POST',headers:{'Content-Type':'application/json'},redirect:'error',
       body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getIdentity',params:[]}),signal:AbortSignal.timeout(8000)});
-    check((await res.json()).result?.identity===validator.toString(),'WRONG_VALIDATOR');
+    if(!res.ok){
+      const retry=res.headers.get('retry-after');
+      if(retry){
+        const at=/^[0-9]+$/.test(retry)?Date.now()+Number(retry)*1000:Date.parse(retry);
+        if(Number.isSafeInteger(at)&&at>Date.now())validatorRetryAt=at;
+      }
+      await res.body?.cancel();
+      throw Error(unavailable);
+    }
+    const body=await res.json().catch(()=>null);
+    const key=body?.result?.identity;
+    check(typeof key==='string'&&key.length>0,unavailable);
+    check(body.jsonrpc==='2.0'&&body.id===1&&!('error' in body),'PROOF_MISMATCH');
+    check(key===validator.toString(),'WRONG_VALIDATOR');
     erChecked=Date.now();
   }
 }

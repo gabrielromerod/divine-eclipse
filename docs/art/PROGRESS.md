@@ -304,6 +304,10 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - All 282 Debug tests passed, including the persistent conflict on release. MatchLab Debug rebuilt cleanly. Check that every room is closed, then restart only this branch’s local API with a freshly tested Release build. Leave the SQLite database and Android build in place.
 - All 282 tests passed in Debug and Release, and both MatchLab builds succeeded with zero warnings or errors. The replacement Release API listens only on loopback. Next use the updated player tools against a disposable normal-speed four-seat match. Keep all acceptance records unchanged.
 - All nine rooms stayed settled after the API restart, with zero balances on schema 6. A USB digest check matched the installed Huawei build. No physical iPhone or valid Apple development signing identity was present. See `art/evidence/online/maintenance/worker-conflicts.txt` and `docs/22-diagnosis.md#receipt-conflicts`.
+- The pinned Devnet genesis and the MagicBlock validator matched at 04:11 UTC. Added a network-free check for missing, malformed, inconsistent and conflicting identity responses before changing the bridge. See `server/tools/chain/validator-gate.test.mjs`.
+- A synthetic HTTP 429 reproduced WRONG_VALIDATOR for an unavailable identity. Classify missing proof as retryable while refusing all disputed responses and respecting Retry-After. Recorded `docs/decisions/2026-12-17-online-validator-outage.md`.
+- The offline validator checks passed after accounting for the advancing test clock. A read-only check matched the configured validator and Devnet genesis through the revised guard at 04:12 UTC. See `art/evidence/online/maintenance/validator.json` and the SDK references. No signing or submission.
+- All 33 offline JavaScript bridge checks and two Python funding-guard tests passed. The documentation scan checked 7,260 relative references without missing files or anchors. The release service remains in simulated local mode.
 
 ## Unity player journey · 2026-12-16
 

@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-18T04:12:40.126Z",
+  "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "erUrl": "https://devnet-us.magicblock.app",
+  "validator": "MUS3hc9TCw4cGC12vHNoYcCGzJG1txjgQLZWVoeNHNd",
+  "scope": "Read-only identity check. Does not verify an installed game program or any on-chain operation.",
+  "checks": {
+    "before": "An HTTP 429 RPC error reproduced WRONG_VALIDATOR.",
+    "source": "server/tools/chain/validator-gate.test.mjs",
+    "after": "No successful result is cached until a response passes all identity checks.",
+    "unavailableReplies": 8,
+    "retryAfterForms": [
+      "delta seconds",
+      "HTTP date"
+    ],
+    "conflicts": [
+      "unexpected key",
+      "unexpected response ID",
+      "unexpected protocol version",
+      "simultaneous result and error"
+    ],
+    "expiredCacheRechecked": true
+  }
+}

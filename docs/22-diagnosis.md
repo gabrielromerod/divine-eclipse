@@ -396,6 +396,10 @@ The server offers simulated matches with `Ledger=local` by default. A judge depl
 
 Two [worker cases](../server/tests/Divine.Tests/Chain/ReceiptConflictTests.cs) reproduced a signature already recorded against another job. The database preserved the original receipt, but the worker scheduled a retry. The [fix](decisions/2026-12-17-online-worker-conflicts.md) holds the room immediately and alerts the operator. Both tests checked zero sends before release and one settlement after successful verification. A third test shows that an unresolved payment mismatch stops the room again on operator review. The [Debug and Release checks](../art/evidence/online/maintenance/worker-conflicts.txt) each passed all 282 tests.
 
+### Validator availability
+
+An HTTP 429 returned `WRONG_VALIDATOR` in the original bridge. The [offline test](../server/tools/chain/validator-gate.test.mjs) now distinguishes eight unavailable replies, two retry instructions and four contradictory identity responses. It also checks rejection of an unexpected validator after the cache expires. An [identity-only call](../art/evidence/online/maintenance/validator.json) matched the pinned Devnet genesis and MagicBlock validator at 04:12 UTC. It submitted no transaction. Program installation, real delegation and payouts remain unverified.
+
 ### Missing transaction status
 
 [Reconciliation checks](../art/evidence/online/receipt-checks.txt) cover all 230 server tests and the JavaScript byte fixtures. Before the fix, 20 of 21 new [failure tests](../server/tests/Divine.Tests/Chain/ReconciliationTests.cs) failed. The worker now checks each stored operation against verified snapshots and independent attempt data. Changed checkpoints, seats or payment instructions trigger a hold. A stalled signature reaches the same 15-minute escalation limit, even after restart. Release starts a new verification window.
