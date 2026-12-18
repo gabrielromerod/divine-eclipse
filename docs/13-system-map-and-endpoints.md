@@ -91,7 +91,7 @@ The client calls these. The caller must hold a session token unless noted.
 | `GET /matches/{id}/shop` | What is for sale and whether you can buy now | None | `atShop`, `earnings`, `armor`, items with `canBuy` and `why`, and shop `locations` | `FORBIDDEN` |
 | `POST /matches/{id}/armor/buy` | Buy armor at a village or sanctuary | `purchaseId`, `amount` | New armor and earnings | `NOT_AT_SHOP`, `BALANCE_SHORT`, `CAP_REACHED` |
 | `POST /matches/{id}/payment-intent` | Lock the loadout and request a quote | Signed-in seat | Reference, deadline, amount and optional `chain` object with state and countersigned wire when offered | `WRONG_STATE`, `STAKE_OUT_OF_RANGE`, `TREASURY_RESERVE` |
-| `POST /matches/{id}/payment-confirm` | Report a signed payment | `signedTransaction` or player `signature` | 202 pending or 200 collected | `PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH` |
+| `POST /matches/{id}/payment-confirm` | Report a signed payment | `signedTransaction` or player `signature`, [same proof on retry](decisions/2026-12-17-online-payment-retries.md) | 202 pending or 200 collected | `PAYMENT_NOT_FOUND`, `PAYMENT_MISMATCH` |
 | `POST /matches/{id}/leave-reviewed` | [Unity exit](15-api-guide-for-unity.md#reviewed-departure) | `kind` and, for abandonment, `loss`, `protectedArmor`, `ticket`, `pickups` | State after cancellation or abandonment | `EXIT_CHANGED` |
 | `POST /matches/{id}/leave` | Legacy exit without amount review | None | Refund before start, abandonment after | `WRONG_STATE` |
 | `GET /matches/{id}/ledger` | Audit view | After `seq` | Event records | `FORBIDDEN` |

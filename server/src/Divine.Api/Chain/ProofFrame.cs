@@ -29,6 +29,18 @@ namespace Divine.Api.Chain
             });
         }
 
+        public void VerifyRoom(Receipts? receipt)
+        {
+            if(receipt==null)return;
+            if(receipt.Received is not {Length:4} || receipt.Amounts is not {Length:4})
+                throw new InvalidDataException("RECEIPT_SEATS");
+            if(!Funded && receipt.Received.Any(amount=>amount!=0))
+                throw new InvalidDataException("SIMULATED_DEPOSIT");
+            // The simulated program attests the root only. Its payouts live solely in the local bank.
+            if((!Funded || !receipt.Closed) && (receipt.Reserve!=0 || receipt.Amounts.Any(amount=>amount!=0)))
+                throw new InvalidDataException(Funded?"EARLY_PAYOUT":"SIMULATED_PAYOUT");
+        }
+
         public void Verify(JournalView? view)
         {
             if(view==null)return;

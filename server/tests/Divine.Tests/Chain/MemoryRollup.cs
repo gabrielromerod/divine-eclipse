@@ -18,6 +18,7 @@ namespace Divine.Tests.Chain
         public readonly HashSet<string> Readbacks=[];
         public bool Unavailable,Corrupt,DropAfterLanding;
         public Func<RollupJob,string>? Offer;
+        public Func<Receipts,Receipts>? Project;
         public int Paid,Sent,Commits;
         public long[]? Net;
         public long[] Received=[2_000_000,2_000_000,2_000_000,2_000_000];
@@ -31,7 +32,7 @@ namespace Divine.Tests.Chain
                 case "inspect":
                     var log=Corrupt&&_base!=null?_base with {Root="invalid"}:_base;
                     if(log?.Sealed==true)log=log with {Index=log.Index+ReturnedOffset};
-                    return Task.FromResult(new RollupReply{Table="table",Ledger="journal",Room=_room,Committed=log,
+                    return Task.FromResult(new RollupReply{Table="table",Ledger="journal",Room=_room==null?null:Project?.Invoke(_room)??_room,Committed=log,
                         Active=_room?.Delegated==true&&_log?.Sealed!=true?_log:null});
                 case "prepare":
                     bool offer=q.Op=="deposit"&&!q.Bot;
@@ -66,7 +67,7 @@ namespace Divine.Tests.Chain
             switch(q.Op)
             {
                 case "open":
-                    _room=new Receipts(q.Mode=="solana"?Received:new long[4],false,false,false,[],0,"");
+                    _room=new Receipts(q.Mode=="solana"?Received:new long[4],false,false,false,new long[4],0,"");
                     _base=_log=new JournalView(true,0,EventProof.Roots(q.Id,q.Mode,[])[0],0,false);
                     break;
                 case "deposit": Received[q.Seat]=q.Amount;break;
@@ -85,7 +86,8 @@ namespace Divine.Tests.Chain
                 case "settle":
                     if(!_log!.Owned||!_log.Sealed||Withdrawn!=q.Root||_room!.Closed)throw new InvalidDataException("UNSAFE");
                     if(q.Mode=="solana"){Paid++;Net=q.Amounts;}
-                    _room=_room with {Closed=true,Root=q.Root,Amounts=q.Amounts,Reserve=q.Reserve,Cancelled=q.Cancelled};
+                    _room=_room with {Closed=true,Root=q.Root,Cancelled=q.Cancelled,
+                        Amounts=q.Mode=="solana"?q.Amounts:new long[4],Reserve=q.Mode=="solana"?q.Reserve:0};
                     break;
             }
         }

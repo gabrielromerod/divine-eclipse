@@ -38,6 +38,8 @@ The [dedicated-server content settings](../client/Divine%20Eclipse/ProjectSettin
 
 ## Approved integration · delegated ledger
 
+In simulated mode the local bank closes the pot. MagicBlock can attest the event history with a simulated flag. The server [checks all four token slots](decisions/2026-12-17-online-attestation.md) for zero deposits, zero payouts and a zero reserve. A mismatch holds the proof while the local result remains available.
+
 The [runtime clock](decisions/2026-12-17-online-clock-checkpoints.md) advances each elapsed room second before recording checkpoints. Recovery excludes server downtime. [API outage tests](22-diagnosis.md#simulated-play-while-proof-is-unavailable) verify that a simulated match pays once through the local ledger even when the external proof is delayed.
 
 1. Collect 2.00 test USDC per linked wallet. The Solana program holds the pot in custody on Devnet. Use [Circle’s verified Devnet mint](decisions/2026-12-16-wallet-usdc.md). All amounts are integer USDC base units.

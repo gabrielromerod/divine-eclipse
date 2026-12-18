@@ -1,0 +1,10 @@
+Confirmation retry checks · December 17, 2026 Pacific
+Release, SQLite, disposable Ed25519 signers, synthetic envelopes. No network sender.
+Original behavior
+Three failures. Pending malformed proof accepted. Cross-seat proof returned OK. Conflicting fields did not throw.
+Failed!  - Failed:     3, Passed:     4, Skipped:     0, Total:     7, Duration: 567 ms - Divine.Tests.dll (net10.0)
+After binding both proof formats
+Passed!  - Failed:     0, Passed:     7, Skipped:     0, Total:     7, Duration: 653 ms - Divine.Tests.dll (net10.0)
+Passed!  - Failed:     0, Passed:   274, Skipped:     0, Total:   274, Duration: 7 s - Divine.Tests.dll (net10.0)
+Divine.Api Release compiled with no warnings or errors.
+MatchLab Release compiled with no warnings or errors.

@@ -44,6 +44,22 @@ namespace Divine.Tests.Chain
         }
 
         [Fact]
+        public void ConflictingDetachedAndEmbeddedSignaturesAreRejected()
+        {
+            var key = new Api.TestWallet();
+            var bytes = new byte[457];
+            bytes[0] = bytes[129] = 2;
+            Base58.Decode(key.Address)!.CopyTo(bytes,133);
+            string quote = Convert.ToBase64String(bytes);
+            string valid = key.SignBytes(bytes[129..]);
+            Base58.Decode(valid)!.CopyTo(bytes,1);
+            var signed = Convert.ToBase64String(bytes);
+            Assert.Equal(valid, TicketWire.Complete(quote,key.Address,signed,valid).Signature);
+            string conflicting = new Api.TestWallet().SignBytes(bytes[129..]);
+            Assert.Throws<InvalidOperationException>(()=>TicketWire.Complete(quote,key.Address,signed,conflicting));
+        }
+
+        [Fact]
         public void AReceiptMustMatchTheExactMatchPlayerAndAmount()
         {
             using var db=TestKit.Database();
