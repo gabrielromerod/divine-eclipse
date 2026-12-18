@@ -9,6 +9,7 @@ import {verifyRun} from './verify-run.mjs';
 import {treasury,program,check} from './layout.mjs';
 
 import {slot} from './acceptance.mjs';
+import {readyPhone} from './phone-policy.mjs';
 
 function forfeit({room,ledger,receipt},seat){
   const {wallet,stake}=seat;
@@ -63,10 +64,7 @@ async function main(args){
   const target=resolve(home,'audited-'+scenario+'.json');
   const report=extract(path,room);
   if(policy.mode==='solana'){
-    const marker=resolve(home,'android-ready.json');
-    check(lstatSync(marker).isFile()&&realpathSync(marker)===marker);
-    const ready=JSON.parse(readFileSync(marker,'utf8'));
-    check(ready.devnet===true&&ready.freshInstall===true&&ready.address===phone);
+    readyPhone(phone);
     if(policy.web)check(browser==='12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H');
   }
   select(scenario,report,phone,browser);

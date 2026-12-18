@@ -15,14 +15,22 @@ from android_record import Recording
 from android_host_video import HostRecording
 from android_training import advance, ACTIONS
 from android_relay import UsbRelay, outage, secure_gateway
+from android_preflight import check_admission, REHEARSALS
+
+ALIASES = {"virtual":"androidridge", "baseline":"ridgeold", "handset":"ridgetrial",
+           "D03":"ridgecross", "D04":"ridgereturn", "D05":"ridgeexit"}
 
 
-def use_gateway(args):
+def use_gateway(args, evidence=None):
     remote = args.target=="D04" or (args.target=="handset" and args.secure_origin is not None)
+    config = None
     if remote:
-        secure_gateway(args.secure_origin)
+        config = secure_gateway(args.secure_origin)
     else:
         require(args.secure_origin is None,"Secure origin is restricted to D04 and phone rehearsals")
+    admission = check_admission(args.target, config)
+    if evidence is not None and admission:
+        evidence["admission"] = admission
     return remote
 
 
@@ -37,8 +45,13 @@ def enter_endpoint(device, args, remote, relay):
         require(use_gateway(args) and relay is None and not device.mapped(None), "Invalid remote route")
         address = args.secure_origin
     else:
-        require(args.target=="handset" and not args.secure_origin and relay is not None
-                and device.mapped(relay.port), "Missing handset relay")
+        require(not args.secure_origin,"Wrong phone route")
+        if args.target in REHEARSALS:
+            require(args.target=="handset" and relay is not None and device.mapped(relay.port),
+                    "Missing handset relay")
+        else:
+            require(args.target!="D04" and relay is None and not use_gateway(args) and
+                    device.mapped(5199), "Missing direct phone route")
         address = "http://127.0.0.1:5199"
     device.shell("input keyevent KEYCODE_MOVE_END")
     require(device.focus(), "Focus changed")
@@ -51,14 +64,15 @@ def run(args):
     folder = args.folder.resolve()
     require(Path(__file__).resolve().parents[2] not in folder.parents and not folder.exists(),
             "Use a new private output folder outside the repo")
-    remote = use_gateway(args)
+    admission = {}
+    remote = use_gateway(args, admission)
     os.umask(0o077)
     device = Device(args)
     apk = device.prepare(args)
     folder.mkdir(mode=0o700)
     stats = Monitor(device.shell)
     film = (Recording if device.virtual or device.shell("command -v screenrecord || true") else HostRecording)(device,folder)
-    info = {"scenario":args.target, "physical":not device.virtual, "apkSha256":apk, "startUtcMillis":round(time()*1000)}
+    info = {**admission, "scenario":args.target, "physical":not device.virtual, "apkSha256":apk, "startUtcMillis":round(time()*1000)}
     samples = []
     next_poll = 0
     with ExitStack() as stack:
@@ -149,15 +163,14 @@ def run(args):
                         while monotonic()<deadline:
                             watch()
                             sleep(max(0,min(0.2,deadline-monotonic())))
-                    elif op=="alias" and args.target in {"virtual","baseline","handset"} and not rest:
-                        name = {"virtual":"androidridge", "baseline":"ridgeold", "handset":"ridgetrial"}[args.target]
-                        device.shell("input text "+name)
+                    elif op=="alias" and args.target in ALIASES and not rest:
+                        device.shell("input text "+ALIASES[args.target])
                     elif op in {"tap","swipe"} and len(rest)==(2 if op=="tap" else 5) and all(
                             re.fullmatch("[0-9]{1,4}",n) for n in rest):
                         device.shell("input "+op+" "+" ".join(rest))
                     elif op=="outage" and allow_outage(args.target,remote,relay) and len(rest)==1 and rest[0].isdecimal() and 2<=int(rest[0])<=30:
                         if remote:
-                            secure_gateway(args.secure_origin)
+                            require(use_gateway(args), "D04 needs the secure gateway")
                         with outage(device, relay, airplane=remote):
                             note("cut",airplane=remote)
                             deadline = monotonic()+int(rest[0])
@@ -173,7 +186,7 @@ def run(args):
                                 sleep(0.6)
                         note("restored")
                     else:
-                        print("Use measure, record, shot NAME, alias (rehearsal), latency or delayexit (local handset), endpoint, loopback, lesson N, pause MS, tap X Y, swipe X Y X Y MS, outage SEC, stop, status, restore, quit",
+                        print("Use measure, record, shot NAME, alias (simulation), latency or delayexit (local handset), endpoint, loopback, lesson N, pause MS, tap X Y, swipe X Y X Y MS, outage SEC, stop, status, restore, quit",
                               flush=True)
                         continue
                     note(op)

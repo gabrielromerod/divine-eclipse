@@ -1,6 +1,7 @@
 // The maintenance lease prevents a running API on this host from opening another room.
 // Confirm that the tracked lab has no active or unpaid rooms before using this command.
 import {existsSync} from 'node:fs';
+import {readyPhone} from './phone-policy.mjs';
 import {join} from 'node:path';
 import {unpackAccount,ACCOUNT_SIZE} from '@solana/spl-token';
 import {setTimeout as wait} from 'node:timers/promises';
@@ -22,10 +23,7 @@ function group(id){
     const publicKey=account(name).publicKey;
     if(name==='treasury')check(publicKey.equals(treasury),'TREASURY_MISMATCH');
     if(name==='browser')check(String(publicKey)==='12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H');
-    if(name==='android'){
-      const ready=read(join(privateDir,'android-ready.json'));
-      check(ready.address===String(publicKey)&&ready.devnet===true&&ready.freshInstall===true,'PHONE_IDENTITY');
-    }
+    if(name==='android')readyPhone(String(publicKey));
     return {name,publicKey,address:String(publicKey)};
   });
 }
