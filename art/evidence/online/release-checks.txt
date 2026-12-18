@@ -6,3 +6,8 @@ Unity Menu with LiveBackend | simulated settlement passed, one credit, 16 zero l
 mac | 4227 Unity project inputs | f408db6f57f463f572155843e4af0037e6f1bb72a90b953d348b8ab890026568
 web | 4227 Unity project inputs | f408db6f57f463f572155843e4af0037e6f1bb72a90b953d348b8ab890026568
 android | 4227 Unity project inputs | f408db6f57f463f572155843e4af0037e6f1bb72a90b953d348b8ab890026568
+Node bridge | 34 passed, 0 failed, 0 skipped including the two browser funding batches
+Python funding guards | 2 passed
+WebGL player gateway | 127.0.0.1:8174 served the player and /config with local ledger and simulated mode
+WebGL assets | 77,751,962 data bytes, 75,354 framework bytes, 28,192 loader bytes, 12,406,429 WebAssembly bytes
+Mac | codesign --verify --deep --strict passed on the staged application
