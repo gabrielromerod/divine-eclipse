@@ -34,7 +34,7 @@ namespace Divine.MatchLab
                         room=MatchViews.Describe(e),ledger=MatchViews.Ledger(e,0),
                         balances=e.Ledger.Snapshot(),receipt=e.Match.Result==null?null:MatchViews.Outcome(e),
                         proof=views.Describe(e.Id,e.Match.Roster[0],0),
-                        linked=payouts.Select(t=>new {t.Wallet,t.Amount,t.Status,t.Signature,transferId=$"{t.MatchId}:payout:{t.Wallet}"})
+                        linked=payouts.Select(t=>new {t.Wallet,t.Amount,t.Status,t.Signature,t.TransferId})
                     },new JsonSerializerOptions(JsonSerializerDefaults.Web){ WriteIndented=true });
                 });
                 await File.WriteAllTextAsync(lab.Output+".tmp",report,stop);
