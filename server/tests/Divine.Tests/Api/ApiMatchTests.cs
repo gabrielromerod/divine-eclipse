@@ -54,6 +54,31 @@ namespace Divine.Tests.Api
         }
 
         [Fact]
+        public async Task MeDistinguishesAnAbandonedSeatFromAResumableMatch()
+        {
+            using ApiTable t = await ApiTable.SeatFour();
+            await t.PayAll();
+            async Task<JsonElement> Profile(string player) => await ApiRig.Json(await t.Players[player].GetAsync("/me"));
+            Assert.False((await Profile("ra")).GetProperty("openMatchAbandoned").GetBoolean());
+            (await t.Play("ra", "leave")).EnsureSuccessStatusCode();
+            var pending = await Profile("ra");
+            Assert.Equal(t.MatchId, pending.GetProperty("openMatchId").GetString());
+            Assert.True(pending.GetProperty("openMatchAbandoned").GetBoolean());
+            Assert.False((await Profile("zeus")).GetProperty("openMatchAbandoned").GetBoolean());
+
+            await t.Rig.Advance(MatchTiming.PreparationSeconds);
+            foreach (string loser in new[] { "inti", "pacha" })
+                (await t.Drive("eliminate", new { victim = loser, eliminator = "zeus" })).EnsureSuccessStatusCode();
+            await t.Rig.Advance(1);
+            var done = await Profile("ra");
+            Assert.Equal(JsonValueKind.Null, done.GetProperty("openMatchId").ValueKind);
+            Assert.False(done.GetProperty("openMatchAbandoned").GetBoolean());
+            var history = done.GetProperty("history")[0];
+            Assert.True(history.GetProperty("abandoned").GetBoolean());
+            Assert.Equal(0, history.GetProperty("place").GetInt32());
+        }
+
+        [Fact]
         public async Task LeavingDuringFundingCancelsTheMatch()
         {
             using ApiTable t = await ApiTable.SeatFour();

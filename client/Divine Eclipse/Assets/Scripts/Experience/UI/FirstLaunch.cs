@@ -137,7 +137,12 @@ namespace DivineEclipse.Experience
             LabelAt(list,T("home.tag"),"h3 copy break");
             LabelAt(list,T("home.risk",Show(App.Rules.ticket)),"small quiet copy break");
             var main=Box(list);main.style.maxWidth=438;
-            if(App.InRoom||user.queued)
+            if(App.CheckingExit)
+            {
+                LabelAt(main,T("home.left",user.openMatchId),"gold strong space break");
+                Btn(main,"ending.settle",()=>_=App.ResumeRoom(),"primary");
+            }
+            else if(App.InRoom||user.queued)
             {
                 LabelAt(main,user.queued?T("home.queue"):T("home.active",user.openMatchId),"gold strong space");
                 Btn(main,"go.resume",()=>_=App.ResumeRoom(),"primary");

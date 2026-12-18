@@ -69,14 +69,15 @@ namespace DivineEclipse.Experience
         }
         void Abandoned()
         {
-            var c=Card("abandon.kicker",()=>App.Go(Page.Home));
+            void ReturnHome(){if(App.Live)_=App.Home();else App.Go(Page.Home);}
+            var c=Card("abandon.kicker",ReturnHome);
             LabelAt(c,T(App.TimeoutExit?"abandon.timeout":"abandon.exit"),"body copy break");
             LabelAt(c,T("abandon.rules"),"small copy break quiet");
             Pair(c,"event.forfeit",Show(App.Forfeit),"warning");
-            Pair(c,"ending.gear",Show(App.ArmorAtExit),"money");
+            Pair(c,"abandon.protected",Show(App.ArmorAtExit),"money");
             if(App.Dropped)LabelAt(c,T("hud.dropped"),"gold copy small");
             LabelAt(c,T("abandon.wait"),"small copy space break");
-            Btn(c,"go.home",()=>App.Go(Page.Home),"primary");
+            Btn(c,"go.home",ReturnHome,"primary");
         }
         void Outcome()
         {

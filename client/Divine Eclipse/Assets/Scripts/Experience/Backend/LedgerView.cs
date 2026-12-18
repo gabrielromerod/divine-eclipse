@@ -13,6 +13,7 @@ namespace DivineEclipse.Experience
         readonly Dictionary<string,long> prizes=new Dictionary<string,long>();
         readonly HashSet<string> seen=new HashSet<string>();
         public readonly List<Activity> Rows=new List<Activity>();
+        public long ProtectedAtExit {get; private set;}
         public long Returned, Share, Forfeit, Price, Stake;
         readonly long ticket;
         long sharedRefund;
@@ -50,6 +51,7 @@ namespace DivineEclipse.Experience
                         if(e.From==armor) Add("armorLost",-n);
                         break;
                     case "forfeit":
+                        if(e.From==armor&&e.To==returned)ProtectedAtExit+=n;
                         if(e.To==earned){Share+=n;Add("forfeitShare",n);}
                         if(e.To==Accounts.Forfeit&&(e.From==earned||e.From==armor))
                         {Forfeit+=n;Add("forfeit",-n);}

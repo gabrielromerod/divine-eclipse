@@ -48,6 +48,49 @@ namespace DivineEclipse.Experience.Tests
             app.Force(Scenario.Disconnect);Advance();app.Force(Scenario.Reconnected);Advance();
             PageIs(Page.Match);
         }
+        [Test] public void HomeChecksTheReturnWithoutOfferingAnotherLife()
+        {
+            Assert.That(app.CheckingExit,Is.False);
+            Done(app.Abandon());PageIs(Page.Abandoned);
+            app.Go(Page.Home);
+            Assert.That(app.CheckingExit,Is.True);
+            Done(app.ResumeRoom());PageIs(Page.Abandoned);
+            app.Go(Page.Home);Advance(1000);
+            Assert.That(app.CheckingExit,Is.False);
+            Done(app.ResumeRoom());PageIs(Page.Results);
+            Assert.That(app.Selected.place,Is.Zero);
+        }
+        [Test] public void ProfileRestoresExitAndOffersTheFinalReceiptOnlyOnce()
+        {
+            var user=new Account();
+            user.RefreshLobby(new Net.MeReply{openMatchId="m6",openMatchAbandoned=true},"simulated",12);
+            Assert.That(user.openMatchAbandoned,Is.True);
+            Assert.That(user.pendingResult,Is.Null);
+            var done=new Net.MeReply{history=new[]{new Net.HistoryRow{
+                id="m6",mode="simulated",state="Settled",payout=1_000_000,abandoned=true}}};
+            user.RefreshLobby(done,"simulated",13);
+            Assert.That(user.openMatchAbandoned,Is.False);
+            Assert.That(user.pendingResult,Is.EqualTo("m6"));
+            Assert.That(user.history.Single().place,Is.Zero);
+            user.pendingResult=null;
+            user.RefreshLobby(done,"simulated",14);
+            Assert.That(user.pendingResult,Is.Null);
+        }
+        [Test] public void LedgerRestoresProtectedArmorBeforePaymentWithoutDoubleCountingIt()
+        {
+            var view=new LedgerView("ra","m6","test");
+            var leave=new[]{new Divine.Core.LedgerEntry("armor:ra","returned:ra",1_000_000),
+                new Divine.Core.LedgerEntry("armor:ra","forfeit",500_000),
+                new Divine.Core.LedgerEntry("earnings:ra","forfeit",50_000)};
+            Assert.That(view.Apply(1,"m6:forfeit:ra","forfeit",leave,12),Is.True);
+            Assert.That(view.Apply(1,"m6:forfeit:ra","forfeit",leave,12),Is.False);
+            Assert.That(view.ProtectedAtExit,Is.EqualTo(1_000_000));
+            Assert.That(view.Returned,Is.Zero);
+            Assert.That(view.Forfeit,Is.EqualTo(550_000));
+            view.Apply(2,"m6:settle:payout","settle_payout",
+                new[]{new Divine.Core.LedgerEntry("returned:ra","external",1_000_000)},24);
+            Assert.That(view.Returned,Is.EqualTo(1_000_000));
+        }
         [Test] public void LeavePreservesOnlyIntactEntryArmor()
         {
             long balance=app.Account.balance;
