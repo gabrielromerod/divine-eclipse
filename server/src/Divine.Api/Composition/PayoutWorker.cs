@@ -1,31 +1,50 @@
-using Divine.Core;
+using Divine.Api.Chain;
 using Divine.Persistence;
 
 namespace Divine.Api.Composition
 {
-    /// <summary>Runs the payout queue every few seconds while the server is up, when a custody key is configured.</summary>
-    public sealed class PayoutWorker : BackgroundService
+    // Every job, including bot entry, checkpoints and payouts, shares this one sender.
+    public sealed class PayoutWorker(IConfiguration config,ProofStore proofs,RollupRunner runner,
+        IRollup bridge,BotFunds bots,ILogger<PayoutWorker> log) : BackgroundService
     {
-        private readonly ChainGate _gate;
-        private readonly ChainTransferLog _transfers;
-        private readonly IClock _clock;
-        private readonly ILogger<PayoutWorker> _log;
-
-        public PayoutWorker(ChainGate gate, ChainTransferLog transfers, IClock clock, ILogger<PayoutWorker> log)
-        {
-            _gate = gate; _transfers = transfers; _clock = clock; _log = log;
-        }
-
+        private long _next;
         protected override async Task ExecuteAsync(CancellationToken stop)
         {
-            if (_gate.Payouts == null) return;
-            _log.LogInformation("Paying winnings and refunds from {Address}", _gate.Payouts.Address);
-            var runner = new PayoutRunner(_transfers, _gate.Payouts, () => _clock.NowSeconds);
-            while (!stop.IsCancellationRequested)
+            if(config["Ledger"]!="magicblock")return;
+            using var timer=new PeriodicTimer(TimeSpan.FromMilliseconds(200));
+            while(await timer.WaitForNextTickAsync(stop))
             {
-                try { await Task.Run(runner.Run, stop); }
-                catch (Exception e) when (e is not OperationCanceledException) { _log.LogWarning("Payout pass failed: {Message}", e.Message); }
-                try { await Task.Delay(TimeSpan.FromSeconds(5), stop); } catch (OperationCanceledException) { }
+                long now=DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+                if(now>=_next && config["Wallet"]=="solana")await Observe(now,stop);
+                try
+                {
+                    foreach(var proof in proofs.Due(now))
+                        await runner.Step(proof,DateTimeOffset.UtcNow.ToUnixTimeSeconds(),stop);
+                }
+                catch(Exception) when(!stop.IsCancellationRequested)
+                {
+                    bots.Invalidate();
+                    log.LogError("Could not read or persist the proof queue. Rechecking before issuing new tickets.");
+                    await Task.Delay(1000,stop);
+                }
+            }
+        }
+
+        private async Task Observe(long now,CancellationToken stop)
+        {
+            _next=now+18;
+            try
+            {
+                var reply=await bridge.Request(new("funds",new("funds","","solana",[])),stop);
+                var treasury=reply.Wallets.First();
+                if(treasury.Wallet!=DevnetBridge.Authority)throw new InvalidDataException("TREASURY_MISMATCH");
+                bots.Refresh(treasury.Amount,treasury.Lamports,reply.Wallets.Skip(1).Where(w=>w.Lamports>=40_000)
+                    .ToDictionary(w=>w.Wallet,w=>w.Amount));
+            }
+            catch(Exception) when(!stop.IsCancellationRequested)
+            {
+                bots.Invalidate();
+                log.LogWarning("Treasury observation failed. Existing rooms continue verification. New funded tickets are paused.");
             }
         }
     }

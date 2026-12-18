@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Divine.Core\Divine.Core.csproj" />
+    <ProjectReference Include="..\Divine.Combat\Divine.Combat.csproj" />
+    <ProjectReference Include="..\Divine.Fakes\Divine.Fakes.csproj" />
+    <ProjectReference Include="..\Divine.Persistence\Divine.Persistence.csproj" />
+    <ProjectReference Include="..\Divine.Solana\Divine.Solana.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" Version="11.0.1" />
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
+    <PackageReference Include="Serilog.Sinks.Grafana.Loki" Version="9.0.2" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>

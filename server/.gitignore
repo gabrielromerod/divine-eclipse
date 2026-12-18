@@ -1,0 +1,21 @@
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+*.db
+*.db-shm
+*.db-wal
+
+.env
+*.key.json
+payout-key*
+
+# Local tunnel token (never commit)
+tunnel.env
+
+# Server logs
+logs/
+
+# Devnet signing and phone credentials must never enter Git.
+/secrets/

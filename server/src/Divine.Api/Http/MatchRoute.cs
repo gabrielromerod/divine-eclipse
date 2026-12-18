@@ -8,8 +8,13 @@ namespace Divine.Api.Http
         public static IResult AsPlayer(HttpContext http, AuthService auth, MatchDirector director, string id,
             Func<MatchEntry, string, IResult> action)
         {
-            string wallet = http.Wallet(auth);
-            return director.Run(() => action(RequestContext.MemberMatch(director, id, wallet), wallet));
+            var user = http.Player(auth);
+            return director.Run(() =>
+            {
+                var entry = RequestContext.MemberMatch(director, id, user.Wallet);
+                if (entry.Mode != user.Mode || entry.Bots.Contains(user.Wallet)) throw new InvalidOperationException("FORBIDDEN");
+                return action(entry, user.Wallet);
+            });
         }
 
         /// <summary>Runs an action on any match with the operator key.</summary>
@@ -17,7 +22,11 @@ namespace Divine.Api.Http
             Func<MatchEntry, IResult> action)
         {
             http.RequireOperator(config);
-            return director.Run(() => action(director.Get(id)));
+            return director.Run(() => {
+                var room=director.Get(id);
+                if(room.Mode=="solana")throw new InvalidOperationException("FORBIDDEN");
+                return action(room);
+            });
         }
     }
 }

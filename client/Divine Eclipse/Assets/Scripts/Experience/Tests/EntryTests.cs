@@ -8,6 +8,17 @@ namespace DivineEclipse.Experience.Tests
 {
     public class EntryTests
     {
+        [Test]
+        public void ForgeAndEntryExplainTheBalanceThatCanActuallyBeSpent()
+        {
+            const string code="BALANCE_SHORT";
+            Assert.That(Arena.Words.Has("forge.earn"),Is.True);
+            Assert.That(JourneySurface.NoticeFor(Page.Match,code),Is.EqualTo(Arena.Words.T("forge.earn")));
+            Assert.That(JourneySurface.NoticeFor(Page.Payment,code),Is.EqualTo(Arena.Words.Describe(code)));
+            Assert.That(JourneySurface.NoticeFor(Page.Match,"NOT_AT_SHOP"),Is.EqualTo(Arena.Words.Describe("NOT_AT_SHOP")));
+            Assert.That(JourneySurface.NoticeFor(Page.Match,"forge.interrupt"),Is.EqualTo(Arena.Words.T("forge.interrupt")));
+        }
+
         sealed class Memory:IJournalStore
         {
             public Account player;

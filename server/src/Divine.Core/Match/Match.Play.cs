@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Divine.Core
 {
@@ -53,7 +54,8 @@ namespace Divine.Core
         public void Abandon(string player)
         {
             Guard.Require(IsPlaying, "WRONG_STATE");
-            if (_standings.HasAbandoned(player)) return;
+            Guard.Require(_roster.Contains(player), "NOT_IN_ROSTER");
+            if (_standings.IsOut(player)) return;
             Economy.Forfeit(player);
             _standings.MarkAbandoned(player);
             Objectives.PlayerOut(player);
@@ -61,6 +63,27 @@ namespace Divine.Core
             _standings.MarkEliminated(player);
             CheckForWinner();
         }
+
+        /// <summary>Resolve one simulation step as a group, before testing for a winner.</summary>
+        public void EliminateTogether(IReadOnlyDictionary<string, string?> victims, System.Func<string, double> damage)
+        {
+            Guard.Require(InCombat, "NOT_COMBAT");
+            var active = _standings.Alive;
+            foreach (var group in active.Where(victims.ContainsKey).GroupBy(damage).OrderBy(g => g.Key))
+            {
+                string first = group.First();
+                foreach (var victim in group.Reverse())
+                {
+                    if (first != victim) _standings.Tie(first, victim);
+                    Economy.Eliminate(victim, victims[victim]);
+                    _standings.MarkEliminated(victim);
+                    Objectives.PlayerOut(victim);
+                }
+            }
+            CheckForWinner();
+        }
+
+        public void Tie(string first, string next) => _standings.Tie(first, next);
 
         public void SetTiebreak(IReadOnlyList<string> survivorsBestFirst) => _standings.SetTiebreak(survivorsBestFirst);
 

@@ -1,8 +1,7 @@
-"""Smoke-test the Unity Menu with an isolated build of the unchanged API.
+"""Smoke-test the Unity Menu with an isolated build of the release API.
 
 Supply a copy of Divine.Api.dll under art/.scratch, with its dependencies.
-The Editor must have Menu open and be out of Play Mode. The operator can
-advance this disposable match. Unity never receives its credentials.
+The Editor must have Menu open and be out of Play Mode. A test clock advances this disposable match. The server resolves its own winners. Unity never receives its credentials.
 """
 import argparse
 import http.client
@@ -30,7 +29,7 @@ def port_number():
 def run(binary,work):
     port=port_number()
     operator=secrets.token_hex(32)
-    settings=dict(os.environ,DIVINE_HOST=address,DIVINE_PORT=str(port),Clock='manual',BotFillSeconds='20',
+    settings=dict(os.environ,DIVINE_HOST=address,DIVINE_PORT=str(port),Clock='manual',BotFillSeconds='20',Wallet='simulated',Ledger='local',SeedDemo='false',ZeroBotStakes='true',
                   OperatorKey=operator,Database='Data Source='+str(work/'sandbox.db'),
                   ASPNETCORE_ENVIRONMENT='Production',DOTNET_CLI_TELEMETRY_OPTOUT='1')
     # The development API searches for .env in its working directory and parents.
@@ -59,9 +58,10 @@ def run(binary,work):
         raise TimeoutError(f'{mark} | '+progress.read_text()[-550:])
 
     target.mkdir(parents=True,exist_ok=True)
+    progress.write_text('Waiting for Editor\n')
     (target/'port').write_text(str(port))
     (target/'identity').write_text('unity'+secrets.token_hex(5))
-    report=['Integration | Menu UI → LiveBackend → unmodified Divine.Api on loopback',
+    report=['Integration | Menu UI → LiveBackend → release Divine.Api on loopback',
             'Temporary SQLite, development signatures and simulated test USDC only.',
             'No server settings or operator key are stored in this report.']
     with (target/'service.log').open('w') as log:
@@ -90,14 +90,12 @@ def run(binary,work):
             clock(config['combatEndSeconds']-config['preparationSeconds'])
             wait('received sudden')
             clock(config['suddenDeathSeconds'])
-            wait('waiting on operator')
-            # CombatHub must place survivors before the operator completes the match.
-            time.sleep(.4)
-            result=call('/operator/matches/'+mid+'/finish',{})
+            wait('Settlement ',50)
             detail=call('/operator/matches/'+mid)
-            assert result['state']=='Settled' and len(result['standings'])==config['roomSize']
+            result=detail['match']
+            assert result['state']=='Settled' and len(result['players'])==config['roomSize']
             assert all(v==0 for v in detail['balances'].values()),detail['balances']
-            report.append(f"Isolated operator finished {mid} after all {len(result['standings'])} places were decided.")
+            report.append(f"Server settled {mid} automatically with {len(result['players'])} seats.")
             report.append(f"Ledger entries {detail['events']}. All {len(detail['balances'])} remaining balances equal zero.")
             wait('\nPASS')
             report.append(progress.read_text().strip())
@@ -110,7 +108,7 @@ def run(binary,work):
     log=(target/'service.log').read_text()
     if 'fail:' in log or 'Unhandled exception' in log or 'Realtime failure:' in log:raise RuntimeError('API logged an error. See local service.log.')
     print('\n'.join(report))
-    (repo/'art/evidence/ui/live-api.txt').write_text('\n'.join(report)+'\n')
+    (repo/'art/evidence/online/unity-network.txt').write_text('\n'.join(report)+'\n')
 
 if __name__=='__main__':
     args=argparse.ArgumentParser()

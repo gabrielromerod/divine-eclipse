@@ -104,7 +104,7 @@ namespace DivineEclipse.Experience
                 Btn(actions,"train.reset",step.Retry,"compact outline");
             }
             if(step.MaySkip)Btn(rail,"train.skip",step.Skip,"compact");
-            if(key=="map"&&step.Satisfied||step.Index>=6&&step.Index<=9)TrainingMap(step);
+            if(key=="map"||key=="olympus"||key=="desert"||key=="shrines"||key=="andes")TrainingMap(step,rail);
             else if(!step.Moving)TrainingLedger(step);
             if(step.Moving)
             {
@@ -145,20 +145,76 @@ namespace DivineEclipse.Experience
                 range.text=T("train.meters",step.Distance);
             });
         }
-        void TrainingMap(TrainingCourse lesson)
+        void TrainingMap(TrainingCourse lesson,VisualElement rail)
         {
-            var surface=Box(page,"training-map sheet");
-            var picture=Box(surface,"fill");
-            picture.generateVisualContent+=ctx=>Arena.UI.Compass.Draw(ctx,lesson.Game);
+            // The reduced lesson removes roads, camps and most objectives.
+            // Project the actual Arena_MVP landmarks over its baked overhead.
+            var world=UnityEngine.Object.FindFirstObjectByType<ArenaWorld>();
+            var map=world?world.Map:lesson.Game.Map;
+            var surface=Box(page,"training-map");
+            var picture=Picture(surface,Resources.Load<Texture2D>("Journey/TrainingAtlas"),"fill","field-atlas");
+            picture.generateVisualContent+=ctx=>DrawAtlas(ctx,map,lesson.Game.Player.position);
+            int answer=lesson.Key switch{"olympus"=>0,"desert"=>3,"shrines"=>1,"andes"=>2,_=>-1};
+            void Select(int realm)
+            {
+                if(lesson.Satisfied)return;
+                if(answer<0||realm!=4)lesson.Answer(answer<0||realm==answer);
+            }
+            picture.pickingMode=PickingMode.Position;
+            picture.RegisterCallback<ClickEvent>(evt=>{
+                Vector2 point=((Vector2)evt.localPosition-picture.contentRect.center)*(2*map.halfSize/picture.contentRect.width);
+                Select(map.Region(new GroundPoint(point.x,-point.y)));
+            });
             for(int land=0;land<4;land++)
             {
                 var realm=land;
-                int lit=lesson.Key switch{"olympus"=>0,"desert"=>3,"shrines"=>1,"andes"=>2,_=>-1};
-                var label=ButtonAt(surface,"map-"+realm,T("train.map."+land),()=>lesson.Answer(realm==lit),"map-realm compact");
-                label.SetEnabled(lit>=0);
-                label.style.left=Length.Percent(land<2?66:34);label.style.top=Length.Percent(land==1||land==2?66:34);
-                label.EnableInClassList("picked",lit==land);
+                var label=ButtonAt(surface,"map-"+realm,T("train.map."+land),()=>Select(realm),"map-realm compact");
+                label.style.left=Length.Percent(land==1?85:land==3?15:50);
+                label.style.top=Length.Percent(land==0?-5:land==2?105:land==3?61:49);
+                label.EnableInClassList("picked",lesson.Satisfied&&answer==land);
             }
+            var key=Box(rail,"row between space");
+            void Key(string id,Color tint)
+            {
+                var pair=Box(key,"row");
+                Box(pair,"map-dot").style.backgroundColor=tint;
+                LabelAt(pair,T(id),"small");
+            }
+            Key("legend.0",Color.white);
+            Key("atlas.altar",MapPalette.Purple);
+            Key("atlas.shrine",MapPalette.Green);
+            Key("atlas.road",MapPalette.Gold);
+        }
+        static void DrawAtlas(MeshGenerationContext ctx,ArenaMap map,GroundPoint spawn)
+        {
+            var pen=ctx.painter2D;
+            var area=ctx.visualElement.contentRect;
+            Vector2 Point(GroundPoint p)=>area.center+new Vector2(p.x,-p.z)*(area.width/(2*map.halfSize));
+            Color ink=new Color32(11,9,32,235);
+            void Disc(Vector2 at,float radius,Color color)
+            {
+                pen.BeginPath();pen.Arc(at,radius,0,360);
+                pen.fillColor=color;pen.Fill();
+            }
+            void Pin(GroundPoint p,float size,Color tint)
+            {
+                Vector2 at=Point(p);
+                Disc(at,size+1.9f,ink);Disc(at,size,tint);
+            }
+            foreach(var road in map.roads)
+            {
+                pen.BeginPath();
+                pen.MoveTo(Point(map.sites[road.start].point));
+                pen.LineTo(Point(map.sites[road.end].point));
+                pen.lineWidth=1.3f;pen.strokeColor=new Color(1,.83f,.4f,.84f);pen.Stroke();
+            }
+            foreach(var site in map.sites)
+            {
+                if(site.kind=="Sanctuary")Pin(site.point,site.region==4?10:5,MapPalette.Green);
+                if(site.kind=="Altar")Pin(site.point,5,MapPalette.Purple);
+            }
+            Pin(default,5,MapPalette.Red);
+            Pin(spawn,5.6f,Color.white);
         }
         void TrainingLedger(TrainingCourse step)
         {

@@ -1,120 +1,108 @@
 using System;
-using static DivineEclipse.Arena.Words;
 using System.Collections.Generic;
 using System.Linq;
 using DivineEclipse.Arena;
+using DivineEclipse.Experience;
 using DivineEclipse.Net;
 using UnityEngine;
 using UnityEngine.UIElements;
+using static DivineEclipse.Arena.Words;
+using static DivineEclipse.Experience.JourneySurface;
 
 namespace DivineEclipse.Menu
 {
-    /// <summary>
-    /// The arena practice mode's champion-selection layout, reused for a server match: the same grid of
-    /// 16 portraits and the same details panel. Only the buttons change: the AI count is gone, "Enter"
-    /// becomes the pick, and a champion another player locked is dimmed.
-    /// </summary>
+    /// <summary>A lobby stage built from the same practice roster and kit data.</summary>
     public sealed class ChampionStage
     {
         static readonly string[] Regions = { "Greek", "Japanese", "Inca", "Egyptian" };
-
-        public readonly VisualElement View;
+        // Seal indexes follow the graphic atlas, not the world compass.
+        static readonly int[] Glyph = { 0, 2, 3, 1 };
+        public readonly VisualElement View, Header;
         public readonly Button Enter, Keep;
         readonly PracticeCatalog catalog;
-        readonly Action<string> choose;
+        readonly JourneySurface screen;
         readonly Dictionary<string, Button> cards = new Dictionary<string, Button>();
         readonly Dictionary<string, Label> owners = new Dictionary<string, Label>();
         readonly KitRows rows;
+        readonly Label role, name, stats, range;
+        readonly VisualElement portrait, emblem, sunrise;
+        string selected;
 
-        public ChampionStage(VisualTreeAsset layout, PracticeCatalog catalog, Action<string> choose)
+        public ChampionStage(JourneySurface ui, VisualElement parent, ChampionRow[] choices,
+                             Action cancel, Action<string> choose, Action<string> confirm)
         {
-            this.catalog = catalog;
-            this.choose = choose;
-            View = layout.Instantiate();
-            View.style.position = Position.Absolute;
-            View.style.left = View.style.top = View.style.right = View.style.bottom = 0;
-            var root = View.Q("practice");
-            root.RemoveFromClassList("hidden");
-            root.style.unityTextGenerator = TextGeneratorType.Standard;
-            Hide(View.Q("game")); Hide(View.Q("modal"));
-            Hide(View.Q(className: "ai-label")); Hide(View.Q(className: "switch")); Hide(View.Q(className: "touch"));
-            Texts(root);
-            root.Q("seal").generateVisualContent += Arena.UI.Compass.Emblem;
-            var safe = root.Q("safe");
-            var selection = root.Q("selection");
-            safe.RegisterCallback<GeometryChangedEvent>(e =>
-            {
-                float k = Mathf.Min(e.newRect.width / 1280, e.newRect.height / 720);
-                if (k > 0) selection.style.scale = new Scale(Vector3.one * k);
+            screen = ui;
+            catalog = CatalogLink.Load().catalog;
+            View = Box(parent, "fill draft-hall");
+            var light = Box(View, "draft-shrine");
+            sunrise = Picture(light, ui.Art.Image("Umbral"), "draft-sun fit");
+            var orbit = new Seal(4, new Color32(244, 206, 128, 180));
+            orbit.AddToClassList("draft-orbit");
+            light.Add(orbit);
+            portrait = Box(light, "draft-figure fit");
+            ui.RegisterTick(time => {
+                orbit.style.rotate = new Rotate(Angle.Degrees(time * 2.7f));
+                sunrise.style.opacity = .72f + .14f * Mathf.Sin(time * 1.3f);
             });
-            Enter = root.Q<Button>("enter");
-            Enter.name = "draft-confirm";
-            Enter.focusable = true;
-            Keep = new Button { name = "draft-skip", text = T("draft.assigned"), focusable = true };
-            Keep.style.width = 300; Keep.style.height = 44;
-            root.Q(className: "heading").Add(Keep);
-            MakeCards(root.Q("grid"));
-            rows = new KitRows(root.Q("kit"));
+
+            var lineup = Box(View, "draft-roll");
+            var heading = Box(lineup, "row");
+            ui.ButtonAt(heading, "go.back", T("go.back"), cancel, "compact outline");
+            LabelAt(heading, T("screen.Draft"), "display gap grow");
+            var grid = Box(lineup, "row draft-grid grow");
+            MakeCards(grid, choices, choose);
+            LabelAt(lineup, T("draft.pantheons"), "small copy quiet");
+            Keep = ui.ButtonAt(lineup, "draft-skip", T("draft.assigned"), () => confirm(null), "outline space");
+
+            var details = Box(View, "draft-details");
+            Header = Box(details, "row between");
+            emblem = Box(Header, "draft-emblem");
+            role = LabelAt(Header, "", "strong grow gap");
+            name = LabelAt(details, "", "display draft-name");
+            stats = LabelAt(details, "", "small quiet");
+            range = LabelAt(details, "", "small quiet");
+            var kit = Box(details, "grow draft-kit");
+            rows = new KitRows(kit);
+            Enter = ui.ButtonAt(details, "draft-confirm", "", () => confirm(selected), "primary");
         }
 
-        static void Hide(VisualElement e) { if (e != null) e.style.display = DisplayStyle.None; }
-
-        static void Texts(VisualElement root)
+        void MakeCards(VisualElement grid, ChampionRow[] choices, Action<string> choose)
         {
-            root.Q<Label>("practice-heading").text = T("draft.heading");
-            root.Q<Label>("practice-select").text = T("draft.inspect");
-            root.Q<Label>("practice-keyboard").text = T("draft.pantheons");
-        }
-
-        void MakeCards(VisualElement grid)
-        {
-            for (int region = 0; region < 4; region++)
+            var offered = new HashSet<string>(choices.Select(row => row.champion));
+            for (int region = 0; region < Regions.Length; region++)
             {
-                var column = new VisualElement();
-                column.AddToClassList("column");
-                grid.Add(column);
-                var realm = new Label(T("realm." + Regions[region]).ToUpperInvariant()) { pickingMode = PickingMode.Ignore };
-                realm.AddToClassList("realm"); realm.AddToClassList("realm-" + region);
-                column.Add(realm);
-                foreach (var kit in catalog.settings.combat.roster.Where(c => c.region == region).OrderBy(c => c.role))
+                var kits = catalog.settings.combat.roster
+                    .Where(c => c.region == region && offered.Contains(c.id)).OrderBy(c => c.role).ToList();
+                if (kits.Count == 0) continue;
+                var column = Box(grid, "draft-column half");
+                var tint = RealmColor(region);
+                LabelAt(column, T("realm." + Regions[region]), "draft-heading strong center").style.color = tint;
+                foreach (var kit in kits)
                 {
                     string id = kit.id;
-                    var card = new Button(() => choose(id)) { name = "choose-" + id, focusable = true };
-                    card.AddToClassList("card");
-                    var face = new VisualElement { pickingMode = PickingMode.Ignore };
-                    face.AddToClassList("face");
-                    face.style.backgroundImage = catalog.Champion(id).portrait;
-                    card.Add(face);
-                    var name = new Label(T("hero." + id)) { pickingMode = PickingMode.Ignore };
-                    name.AddToClassList("card-name");
-                    card.Add(name);
-                    var owner = new Label { pickingMode = PickingMode.Ignore };
-                    owner.style.position = Position.Absolute; owner.style.left = 4; owner.style.top = 4;
-                    owner.style.fontSize = 14; owner.style.paddingLeft = owner.style.paddingRight = 5;
-                    owner.style.backgroundColor = new Color(.05f, .08f, .16f, .95f);
-                    owner.style.display = DisplayStyle.None;
-                    card.Add(owner);
-                    cards[id] = card; owners[id] = owner;
-                    column.Add(card);
+                    var card = screen.ButtonAt(column, "choose-" + id, "", () => choose(id), "draft-card half");
+                    Picture(card, catalog.Champion(id).portrait, "fill cover");
+                    LabelAt(card, T("hero." + id), "draft-label strong");
+                    var owner = LabelAt(card, "", "draft-owner");
+                    cards[id] = card;
+                    owners[id] = owner;
                 }
             }
         }
 
-        /// <summary>Marks the selected card and dims every champion whose pantheon another player locked.</summary>
-        public void Update(IEnumerable<ChampionRow> champions, string selected)
+        public void Update(IEnumerable<ChampionRow> champions, string hero)
         {
             foreach (var row in champions)
             {
                 if (!cards.TryGetValue(row.champion, out var card)) continue;
-                bool taken = !string.IsNullOrEmpty(row.takenBy);
+                bool taken = !string.IsNullOrEmpty(row.takenBy) && row.takenBy != screen.App.Account.wallet;
                 card.SetEnabled(!taken);
-                card.style.opacity = taken ? .4f : 1f;
-                card.EnableInClassList("selected", row.champion == selected);
+                card.EnableInClassList("picked", row.champion == hero);
                 var owner = owners[row.champion];
                 owner.style.display = taken || row.mine ? DisplayStyle.Flex : DisplayStyle.None;
-                owner.text = taken ? T("draft.taken", row.takenBy.Length > 9 ? row.takenBy.Substring(0, 7) + "…" : row.takenBy) : T("draft.yours");
+                owner.text = taken ? T("draft.taken", row.takenBy.Length > 7 ? row.takenBy.Substring(0, 6) + "…" : row.takenBy) : T("draft.yours");
                 owner.tooltip = row.takenBy ?? "";
-                owner.style.color = taken ? new Color(.99f, .47f, .40f) : new Color(1f, .84f, .52f);
+                owner.style.color = taken ? new Color(1f, .61f, .54f) : new Color(1f, .84f, .52f);
             }
         }
 
@@ -123,15 +111,23 @@ namespace DivineEclipse.Menu
             var tuning = catalog.settings.combat;
             var kit = Array.Find(tuning.roster, c => c.id == id);
             var art = catalog.Champion(id);
-            var stats = tuning.Stats(kit.role);
-            var root = View.Q("practice");
-            root.Q("portrait").style.backgroundImage = art.portrait;
-            root.Q<Label>("champion").text = T("hero." + id);
-            root.Q<Label>("role").text = T("common.name",T("realm."+Regions[kit.region]),T("role."+kit.role)).ToUpperInvariant();
-            root.Q<Label>("stats").text = T("practice.stats",stats.hp,stats.speed);
-            root.Q<Label>("range").text = T("practice.range",stats.range);
-            rows.Show(art, kit, stats);
-            Enter.text = T("draft.confirm",T("hero."+id));
+            var values = tuning.Stats(kit.role);
+            selected = id;
+            string key = "Invocation_" + id;
+            portrait.style.backgroundImage = screen.Art.Image(key) ?? Resources.Load<Texture2D>("Journey/Champions/" + key) ?? art.portrait;
+            var tint = RealmColor(kit.region);
+            sunrise.style.unityBackgroundImageTintColor = tint;
+            role.text = T("common.name", T("realm." + Regions[kit.region]), T("role." + kit.role));
+            role.style.color = tint;
+            emblem.Clear();
+            var seal = new Seal(Glyph[kit.region], tint);
+            seal.AddToClassList("fill");
+            emblem.Add(seal);
+            name.text = T("hero." + id);
+            stats.text = T("practice.stats", values.hp, values.speed);
+            range.text = T("practice.range", values.range);
+            rows.Show(art, kit, values);
+            Enter.text = T("draft.confirm", T("hero." + id));
         }
     }
 }

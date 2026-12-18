@@ -37,15 +37,21 @@ namespace Divine.Tests
         }
 
         [Fact]
-        public void ForfeitWithNoOneLeftIsRefusedUntilTheRuleIsDecided()
+        public void ForfeitWithNoOneLeftReturnsIntactStakeThenDividesEveryRemainingUnit()
         {
             var ledger = TestKit.Ledger("t");
             var economy = new MatchEconomy("m2", ledger);
             economy.Join("a", 0);
-            economy.Join("b", 0);
+            economy.Join("b", 2_000_000);
             economy.StartMatch();
             economy.Forfeit("a");
-            Assert.Throws<InvalidOperationException>(() => economy.Forfeit("b"));
+            economy.Forfeit("b");
+            economy.Forfeit("b");
+            var result = economy.Settle(Array.Empty<string>());
+            Assert.Equal(1_333_333, result.Payouts["a"]);
+            Assert.Equal(4_666_667, result.Payouts["b"]);
+            Assert.Equal(0, result.PlatformReserve);
+            economy.AssertClosed();
         }
     }
 }

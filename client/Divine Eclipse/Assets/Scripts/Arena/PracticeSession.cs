@@ -91,6 +91,7 @@ namespace DivineEclipse.Arena
         public bool Rival(Fighter a,Fighter b)=>b.Alive && !b.returning && !Ally(a,b) && (a.Hero||b.Hero);
         public bool Sees(Fighter a,Fighter b)
         {
+            if(b.masked)return false;
             if(a==b)return true;
             if(!a.Alive||!b.Alive)return false;
             float distance=a.position.Distance(b.position);

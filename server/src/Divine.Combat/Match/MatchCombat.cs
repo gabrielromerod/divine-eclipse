@@ -24,49 +24,76 @@ namespace Divine.Combat
         private readonly Dictionary<int, (int by, double at)> _lastDamager = new Dictionary<int, (int, double)>();
         private readonly double[] _dealt;
         private readonly WorldRules _world;
-        private long _steps, _worldSecond;
+        private long _steps, _restored;
 
         public PracticeSession Game { get; }
         public IReadOnlyList<string> Wallets => _wallets;
         public IReadOnlyCollection<string> Bots { get; }
 
         public MatchCombat(ArenaData data, Core.Match match, IReadOnlyList<string> wallets,
-            IReadOnlyList<string> champions, IReadOnlyCollection<string> bots)
+            IReadOnlyList<string> champions, IReadOnlyCollection<string> bots,
+            IArenaSurface surface = null, ClosingPass[] passes = null)
         {
             _match = match;
             _wallets = wallets;
             Bots = bots;
-            Game = PracticeSession.ForMatch(data.Map, new FlatSurface(data.Map.halfSize), data.Climate,
-                data.Progression, data.Tuning, champions);
+            Game = PracticeSession.ForMatch(data.Map, surface ?? new FlatSurface(data.Map.halfSize), data.Climate,
+                data.Progression, data.Tuning, champions, passes);
             for (int i = 0; i < wallets.Count; i++) if (bots.Contains(wallets[i])) Game.Humans.Remove(i);
             _shield = new ArmorShield(match, wallets);
             Game.Filter = _shield;
             _dealt = new double[wallets.Count];
+            _kills = new int[wallets.Count];
+            Game.Clock.AllowOvertime(MatchTiming.SuddenDeathSeconds);
             Game.OnNotice += Receive;
             _world = new WorldRules(new WorldMap(data.Map), match, Game, wallets, Announce);
+            _shield.OnArmorDamage = _world.Hit;
         }
 
+        partial void BeforeStep();
+        partial void AfterStep();
         public long Steps => _steps;
+
+        // Exclude replay CPU time from the amount of live simulation owed.
+        public void ResumeClock() => _restored = _steps - (long)(_wall.Elapsed.TotalSeconds * StepsPerSecond);
 
         public WorldRules World => _world;
 
         public long[] ArmorLeft(string wallet) => _shield.Remaining(wallet);
 
-        /// <summary>Catches the arena up with real time, then with the match clock.</summary>
+        /// <summary>Bound work per call without discarding outstanding simulation steps.</summary>
         public void Update()
         {
-            if (_match.State == MatchState.Settled || _match.State == MatchState.Cancelled) return;
-            if (_match.Elapsed >= MatchTiming.PreparationSeconds && !Game.Clock.Combat) Game.Skip();
-            long owed = (long)(_wall.Elapsed.TotalSeconds * StepsPerSecond) - _steps;
-            for (long i = 0; i < Math.Min(owed, MaxStepsPerUpdate); i++)
-            {
-                Game.Tick(default);
-                _steps++;
-            }
-            if (owed > MaxStepsPerUpdate) _steps += owed - MaxStepsPerUpdate;
-            long second = (long)_wall.Elapsed.TotalSeconds;
-            if (second != _worldSecond) { _worldSecond = second; _world.Step(); }
+            if (!Running()) return;
+            long owed = _restored + (long)(_wall.Elapsed.TotalSeconds * StepsPerSecond) - _steps;
+            for (long i = 0; i < Math.Min(owed, MaxStepsPerUpdate); i++) AdvanceStep();
+        }
+
+        private bool Running()
+        {
             if (_match.State == MatchState.Ending && _match.Alive.Count > 1) SettleTie();
+            if (_match.State != MatchState.Combat && _match.State != MatchState.SuddenDeath &&
+                _match.State != MatchState.Preparation) return false;
+            if (_match.State == MatchState.Preparation && Game.Clock.Ticks + 1 >= MatchTiming.PreparationSeconds * StepsPerSecond)
+                return false;
+            if (_match.Elapsed >= MatchTiming.PreparationSeconds && !Game.Clock.Combat) Game.Skip();
+            return true;
+        }
+
+        /// <summary>Exact fixed step used by the host, recovery replay and accelerated tests.</summary>
+        public void AdvanceStep()
+        {
+            if (!Running()) return;
+            BeforeStep();
+            _inStep = true;
+            try { Game.Tick(default); }
+            finally { _inStep = false; }
+            _steps++;
+            AfterStep();
+            ResolveDeaths();
+            if (_match.State == MatchState.Ending) return;
+            _world.Control();
+            if (_steps % StepsPerSecond == 0) _world.Step(false);
         }
 
         public void Steer(string wallet, GroundPoint move)

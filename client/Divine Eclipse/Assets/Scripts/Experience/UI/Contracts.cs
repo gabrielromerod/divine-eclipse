@@ -181,7 +181,7 @@ namespace DivineEclipse.Experience
                 var prices=App.Rules.shop;
                 if(prices==null||prices.Length==0){note.text=T("forge.empty");return;}
                 string issue=App.ForgeError(prices.Min(p=>p.price));
-                note.text=issue!=null?Describe(issue):T("forge.ready");
+                note.text=issue!=null?NoticeFor(Page.Match,issue):T("forge.ready");
                 note.EnableInClassList("warning",issue!=null);
                 foreach(var plate in prices)
                 {

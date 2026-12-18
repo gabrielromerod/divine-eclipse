@@ -14,7 +14,7 @@ namespace DivineEclipse.Experience
         LedgerView View(string id)
         {
             if(!statements.TryGetValue(id,out var view))
-                statements[id]=view=new LedgerView(User.wallet,id,Rules.rulesVersion);
+                statements[id]=view=new LedgerView(User.wallet,id,Rules.rulesVersion,Rules.ticket);
             return view;
         }
         // ASP.NET serializes HTTP DTOs in camel case. The socket uses
@@ -32,7 +32,8 @@ namespace DivineEclipse.Experience
         {
             var v=View(id);
             var entries=row["entries"].Select(Transfer).ToArray();
-            if(!v.Apply((int)row["seq"],(string)row["eventId"],(string)row[realtime?"kind":"type"],entries,realtime?Now:0))return;
+            long at=(long?)row["recordedAt"]??0;
+            if(!v.Apply((int)row["seq"],(string)row["eventId"],(string)row[realtime?"kind":"type"],entries,at))return;
             if(id==Current.Id)Current.Sequence=v.Seq;
             for(int i=v.Rows.Count-1;i>=0&&v.Rows[i].seq==v.Seq;i--)User.Record(v.Rows[i]);
         }
@@ -50,6 +51,7 @@ namespace DivineEclipse.Experience
             var v=View(id);
             var raw=await Gate(Api.Get<string>(Route(id,"ledger?after="+v.Seq)));
             foreach(var row in JArray.Parse(raw))AddEntry(id,row,false);
+            if(Current.Id==id&&Current.Abandoned)Current.Preserved=v.ProtectedAtExit;
             return v.Rows.Where(r=>r.seq>after).ToList();
         }
         public async Task<List<Receipt>> History()
@@ -60,31 +62,46 @@ namespace DivineEclipse.Experience
         }
         public Task<Receipt> Result(string id)=>Outcome(id,"result");
         public Task<Receipt> Settlement(string id)=>Outcome(id,"settlement");
-        async Task<Receipt> Outcome(string id,string path)
+        async Task<Receipt> Outcome(string id,string path,ProofReply observed=null)
         {
+            // Fetch the outcome after proof. A later operator decision may invalidate earlier WS amounts.
+            var proof=observed??await Gate(Calls.Proof(id))??throw new InvalidOperationException("BAD_RESPONSE");
             var obj=JObject.Parse(await Gate(Api.Get<string>(Route(id,path))));
             var room=await Gate(Calls.Match(id));
             await Ledger(id,0);
-            var result=RecordResult(id,obj,room.players);
-            if(path=="settlement")await Me();return result;
+            var result=RecordResult(id,obj,room.players,proof);
+            if(path=="settlement"&&observed==null&&result.complete)await Me();
+            return result;
         }
-        Receipt RecordResult(string id,JToken obj,PlayerRow[] roster)
+        Receipt RecordResult(string id,JToken obj,PlayerRow[] roster,ProofReply proof=null)
         {
             string[] standings=obj["standings"].Values<string>().ToArray();
             var amounts=((JObject)obj["payouts"]).Properties().ToDictionary(p=>p.Name,p=>(long)p.Value);
-            var r=View(id).Receipt(standings,amounts,(string)obj["state"],0);
+            if((string)obj["id"]!=id||(string)obj["mode"]!=PaymentMode)
+                throw new InvalidOperationException("BAD_RESPONSE");
+            var r=View(id).Receipt(standings,amounts,(string)obj["state"],(long?)obj["endedAt"]??0);
+            if(obj["rows"] is JArray rows)
+            {
+                if(!standings.SequenceEqual(rows.Select(row=>(string)row["wallet"])))
+                    throw new InvalidOperationException("BAD_RESPONSE");
+                r.SetPlaces(User.wallet,rows.Select(row=>(int)row["place"]).ToArray());
+            }
+            r.mode=PaymentMode;
+            r.complete=!Rules.devnetWallet;
+            if(proof!=null)ReceiptProof.Apply(r,proof,User.wallet);
             var me=roster.FirstOrDefault(w=>w.wallet==User.wallet);
+            if(r.state!="Cancelled"&&(me?.abandoned==true||Current.Id==id&&Current.Abandoned))r.reason="ABANDONED";
             r.heroes=standings.Select(w=>roster.FirstOrDefault(x=>x.wallet==w)?.champion).ToArray();
             r.pantheon=me?.pantheon;r.champion=me?.champion;
             r.winnerPantheon=roster.FirstOrDefault(w=>w.wallet==standings.FirstOrDefault())?.pantheon;
+            var i=User.history.FindIndex(h=>h.id==id);
+            if(i>=0)ReceiptProof.Protect(User.history[i],r);
             if(Current.Id==id)
             {
-                if(Current.Abandoned)r.reason="ABANDONED";
-                Current.Result=r;
-                Current.Transition(Enum.Parse<Phase>(r.state),true);
-                User.openMatchId=null;
+                Current.InstallResult(r);
+                if(User.openMatchId==id)User.openMatchId=null;
             }
-            var i=User.history.FindIndex(h=>h.id==id);
+            User.RecordReviewedRefund(r,Rules.rulesVersion);
             if(i<0)User.history.Insert(0,r);else User.history[i]=r;
             return r;
         }

@@ -26,7 +26,7 @@ namespace Divine.Core
             if (!_state.Post($"join:{player}", "join", entries)) return;
             _state.Players.Add(player);
             _state.Stake[player] = stake;
-            _state.Pieces[player] = pieces ?? ArmorCurve.PieceValues(stake);
+            _state.Pieces[player] = pieces == null ? ArmorCurve.PieceValues(stake) : (long[])pieces.Clone();
         }
 
         /// <summary>Divide the pot 50/10/30/10 into contracts, loot, Ascension and reserve.</summary>

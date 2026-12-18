@@ -49,6 +49,8 @@ def percussion(s,l,t,u,offset,D,base):
     return base.slerp(lift,wind).slerp(aim,play)
 
 def finish(g,name,t,offset,D):
+    if name in ('Run','Idle'):
+        return travel_grip(g,name,t,offset,D)
     active=name in ('BasicAttack','H1','H2','Ultimate')
     u=releases(g)[name]/CLIPS[name] if active else 0
     a=TAU*t
@@ -226,3 +228,68 @@ def archery(name,t,u,offset,D):
     release=V((.645,-.312,1.124)).lerp(desired,lift)-Y*(.163*sin(pi*lift))
     place_arm(1,'Left',offset,D,release,basis(V((.62-1.11*lift,-.864,.12)),Z),
               V((1.636,-.85,-.243)),1.)
+
+def travel_grip(g,name,t,offset,D):
+    # Bind pose: +/-X is the finger axis, +Y the back of the hand and
+    # +Z the thumb. Roll the forearm with the hand. Rotating only the
+    # wrist leaves fingers behind and exceeds Humanoid twist limits.
+    travel=name=='Run'
+    for s,l in SIDES:
+        upper,fore,wrist=(l+x for x in ('UpperArm','LowerArm','Hand'))
+        socket='Sign' if s<0 else 'LeftSign'
+        palm='Grip'+l[0]
+        phase=t*TAU+(0 if s>0 else pi)
+        held=s<0 or g in ('Raijin','Viracocha','Supay','Athena')
+        if not held:
+            # Preserve the arm swing and counter-rotation, then derive the
+            # lateral hand normal in the plane perpendicular to the forearm.
+            x=D[fore]@X
+            q=basis(x,x.cross(s*X))
+            D[fore]=q
+            D[wrist]=D[palm]=D[socket]=rot(3.4*sin(phase-.74) if travel else .7*sin(phase))@q
+            continue
+        if g in CARRIERS:
+            # Place the elbow first. Solve the forearm pitch for the exact
+            # seated ferrule height, leaving the grip wrapped round +Z.
+            a=sin(phase+.43) if travel else .14*sin(phase)
+            shaft=rot(9+2.5*a,s*3,s*5)
+            axis=shaft@Z
+            h=1.15*axis.z+.022*math.hypot(axis.x,axis.y)
+            outward=.10+.014*a
+            depth=-.065+.061*a if travel else -.035+.015*a
+            elbow=V((s*outward,depth,-sqrt(.353**2-outward**2-depth**2)))
+            shoulder=origin(upper,offset,D)
+            D[upper]=(s*X).rotation_difference(unit(elbow))
+            q=basis(V((.18,-s,0)),axis)
+            tip=q@V((s*.089,-.049,0))
+            # Let the clavicle rise and fall with the pole. Keep a small
+            # amount of give in the wrist rather than driving it rigidly.
+            reach=shoulder.z+elbow.z+tip.z+.301*(q@(s*X)).z-h
+            shrug=11*math.tanh(reach/.051)
+            D[l+'Shoulder']=D[l+'Shoulder']@rot(0,s*shrug,0)
+            shoulder=origin(upper,offset,D)
+            height=h-shoulder.z-elbow.z-tip.z
+            forward=-sqrt(.301**2-height**2-.05**2)
+            d=unit(V((s*.05,forward,height)))
+            D[fore]=(q@(s*X)).rotation_difference(d)@q
+        else:
+            # Draw the loaded elbow beside the ribs. A trailing counterbeat
+            # gives blades, drumsticks and shields their own weight.
+            pulse=cos(phase+.22) if travel else .13*sin(phase)
+            driven=g in ('Zeus','Ra','Inti','Amaterasu','Neith')
+            spread=30 if g=='Neith' else 25 if g in ('Athena','Raijin','Supay') else 21
+            yaw=(13*cos(t*TAU-.61) if travel else 0)
+            rise=(5 if driven else 3)-(13 if driven else 23)*pulse
+            D[upper]=rot(0,0,yaw*.46)@rot(-rise)@rot(0,s*(90-spread))
+            bend=(83 if driven else 68)-(7 if driven else 18)*pulse
+            lean=14 if g in ('Athena','Raijin') else 9
+            x=rot(-bend)@rot(0,s*(90-lean))@X
+            D[fore]=basis(x,x.cross(s*X))
+            q=rot((1.6 if driven else 3.3)*sin(phase-.88) if travel else .8*sin(phase))@D[fore]
+            # Keep the original blade presentation around the handle.
+            twist={'Neith':-25,'Horus':-16,'Ares':-10,'Susanoo':-18,
+                   'Raijin':-7*s,'Athena':0}.get(g,0)
+            shaft=rot(0,0,twist)
+            shaft=Z.rotation_difference(q@Z)@shaft
+        D[wrist]=D[palm]=q
+        D[socket]=shaft

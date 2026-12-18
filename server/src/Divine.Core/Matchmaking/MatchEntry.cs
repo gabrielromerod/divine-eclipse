@@ -6,13 +6,30 @@ namespace Divine.Core
     public sealed class MatchEntry
     {
         public string Id { get; }
+        public string Mode { get; }
+        public string Difficulty { get; }
+        public long EndedAt { get; private set; }
+
+        public void MarkEnded(long seconds)
+        {
+            if (Match.Result != null && EndedAt == 0) EndedAt = seconds;
+        }
+        public Dictionary<string, string> StakeReasons { get; } = new Dictionary<string, string>();
+        public IReadOnlyList<string> Bots { get; }
+        public SeatConnections Connections { get; } = new SeatConnections();
+        public System.Action<string,string,string>? Journal { get; set; }
+        public void Record(string wallet, string action, string args) => Journal?.Invoke(wallet, action, args);
         public Match Match { get; }
         public ILedgerPort Ledger { get; }
         public ChampionPicks Picks { get; }
         public IReadOnlyDictionary<string, Draw> Draws => Picks.Current;
 
-        public MatchEntry(string id, Match match, ILedgerPort ledger, IReadOnlyDictionary<string, Draw> draws)
+        public MatchEntry(string id, Match match, ILedgerPort ledger, IReadOnlyDictionary<string, Draw> draws,
+            string mode = "simulated", IReadOnlyList<string>? bots = null, string difficulty = "normal")
         {
+            Mode = mode;
+            Difficulty = difficulty;
+            Bots = bots ?? System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(match.Roster, BotRoster.IsBot));
             Id = id;
             Match = match;
             Ledger = ledger;

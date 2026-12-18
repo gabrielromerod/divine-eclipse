@@ -37,6 +37,21 @@ namespace DivineEclipse.Experience.Tests
             course.Answer(false);Assert.That(course.MaySkip,Is.True);
             course.Skip();course.Next();Assert.That(course.Index,Is.EqualTo(2));
         }
+        [Test]public void AltarPaysOnlyAfterEachCompleteIntervalAndPausesOffSite()
+        {
+            var lesson=Load(Array.IndexOf(Load().Steps,"altar"));
+            void Ticks(int count){for(int i=0;i<count;i++)lesson.Step(1/30f);}
+            var outside=lesson.Game.Player.position;
+            Assert.That(lesson.Distance,Is.GreaterThan(lesson.GoalRadius));
+            lesson.Game.Player.position=lesson.Target;
+            Ticks(449);Assert.That(lesson.Ticks,Is.Zero);
+            lesson.Game.Player.position=outside;
+            Ticks(31);Assert.That(lesson.Ticks,Is.Zero);
+            lesson.Game.Player.position=lesson.Target;
+            Ticks(1);Assert.That(lesson.Ticks,Is.EqualTo(1));
+            Ticks(449);Assert.That(lesson.Satisfied,Is.False);
+            Ticks(1);Assert.That(lesson.Ticks,Is.EqualTo(2));Assert.That(lesson.Satisfied,Is.True);
+        }
         [Test] public void CompleteCourseAfterRestartAtEachLesson()
         {
             var trial=Load();
@@ -48,7 +63,8 @@ namespace DivineEclipse.Experience.Tests
                 else
                 {
                     trial.Answer();Assert.That(trial.Satisfied,Is.False,trial.Key);
-                    for(int tick=0;tick<900&&!trial.Satisfied;tick++)
+                    int limit=900+(trial.Key=="altar"?2*trial.Rules.altarSeconds*30:0);
+                    for(int tick=0;tick<limit&&!trial.Satisfied;tick++)
                     {
                         var target=trial.Target;
                         trial.Steer((target-trial.Game.Player.position).Unit);

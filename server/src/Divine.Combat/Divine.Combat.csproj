@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The arena rules are the client's own engine-free files, compiled here unchanged. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ArenaDir>$(MSBuildThisFileDirectory)..\..\..\client\Divine Eclipse\Assets\Scripts\Arena\</ArenaDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(ArenaDir)ArenaMap.cs;$(ArenaDir)ClosingPass.cs;$(ArenaDir)CombatTuning.cs;$(ArenaDir)Fighter.cs;$(ArenaDir)HumanCommands.cs;$(ArenaDir)PracticeActions.cs;$(ArenaDir)PracticeBrains.cs;$(ArenaDir)PracticeRules.cs;$(ArenaDir)PracticeSession.cs" LinkBase="Arena" />
+    <None Include="..\..\data\*.json" Link="data\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\data\navigation.bin.gz" Link="data\navigation.bin.gz" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="..\Divine.Core\Divine.Core.csproj" />
+  </ItemGroup>
+
+</Project>
