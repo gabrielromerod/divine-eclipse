@@ -5,7 +5,7 @@ import {slots} from './acceptance.mjs';
 import {replay,sum} from './audit-book.mjs';
 import {hash} from './layout.mjs';
 
-const source='7365f76b3306981ee515dd2ea344d190c9c1cc26';
+const source='b5ae7ff8549fcd64be2507f102b5d674f3a62b12';
 const directory=new URL('../../../art/evidence/online/',import.meta.url);
 const ids=new Set();
 function readSlot({id,mode}){

@@ -195,6 +195,8 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - 259 tests passed in Debug and Release. MatchLab rebuilt without warnings. Publish the revised recordings and inspect all three difficulty controls in the isolated test browser with extensions disabled. The Unity rules mirror still matches 11bff680387bd570.
 - All local rooms settled. Preserve a private SQLite backup (pre-camp-v6), then refresh only our simulated loopback host. Recheck schema, config, integrity and the previous ledgers before resuming.
 - Refreshed the simulated server and verified schema 6, four preserved rooms and the Unity mirror. [The 24 camp starts](../../art/evidence/online/bots/camp-recovery.json) recorded zero leash resets. The [replays](../../art/evidence/online/bots/index.html) show all roles, deliveries and retreats. The new policy changes match outcomes, so refresh only A01–A07 on a disposable ledger.
+- Next check voluntary exit on the upgraded phone after a paid altar tick with intact stake. Use USB reverse and simulated units only. Record presentation intervals, memory, battery temperature and receipt replay. No wallet or wireless controls. Keep this outside the 20 acceptance slots.
+- A01–A07 ran at b5ae7ff8. [345 event digests and 60,000,000 simulated base units](../../art/evidence/online/automated/local-proof.json) reconciled with zero residue. Slot and tamper tests passed. No new acceptance slots. The Huawei m6 exit showed 0.55 at risk, a protected 1.00 and an ambiguous Resume action after leaving. Check the final receipt before correcting the Home label.
 
 ## Unity player journey · 2026-12-16
 

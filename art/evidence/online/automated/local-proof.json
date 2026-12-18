@@ -1,6 +1,6 @@
 {
   "scope": "Local ledger only. All units are simulated. Excludes supplemental A08.",
-  "sourceCommit": "7365f76b3306981ee515dd2ea344d190c9c1cc26",
+  "sourceCommit": "b5ae7ff8549fcd64be2507f102b5d674f3a62b12",
   "lab": "server/tools/MatchLab",
   "driver": "server/tools/online/simulated.mjs",
   "local": [
@@ -8,33 +8,33 @@
       "id": "A01",
       "mode": "simulated",
       "path": "automated/A01.json",
-      "sha256": "1d558f99b909f5ac2bb9dac55939abecc3f8a836ebf88622529a76c3d12e7e15",
+      "sha256": "7476eb37fe30e73c8514667dba65e38a0e8c44ea2eeaab91f1851388cdbbacd2",
       "room": "m1",
       "difficulty": "normal",
-      "events": 55,
+      "events": 56,
       "pot": 8000000,
-      "reserve": 1100003,
+      "reserve": 1275002,
       "residue": 0,
       "participants": [
         {
           "alias": "guest-0-0",
           "entry": 2000000,
-          "payout": 1962933
+          "payout": 2154999
         },
         {
           "alias": "guest-0-1",
           "entry": 2000000,
-          "payout": 962500
+          "payout": 558334
         },
         {
           "alias": "bot-m1-1",
           "entry": 2000000,
-          "payout": 1162067
+          "payout": 1461667
         },
         {
           "alias": "bot-m1-2",
           "entry": 2000000,
-          "payout": 2812497
+          "payout": 2549998
         }
       ]
     },
@@ -42,33 +42,33 @@
       "id": "A02",
       "mode": "simulated",
       "path": "automated/A02.json",
-      "sha256": "36124875a2d7f76d0120f6df795022f3844723b36f71552572079ea650f9280a",
+      "sha256": "e047224262f9c08eae203adf3c9caffcc94fb486080cf6718f2286a30c93ff7a",
       "room": "m2",
       "difficulty": "easy",
-      "events": 52,
+      "events": 54,
       "pot": 8000000,
-      "reserve": 1100003,
+      "reserve": 1150004,
       "residue": 0,
       "participants": [
         {
           "alias": "guest-1-0",
           "entry": 2000000,
-          "payout": 2069998
+          "payout": 1521225
         },
         {
           "alias": "bot-m2-1",
           "entry": 2000000,
-          "payout": 400000
+          "payout": 3413330
         },
         {
           "alias": "bot-m2-2",
           "entry": 2000000,
-          "payout": 830001
+          "payout": 1277107
         },
         {
           "alias": "bot-m2-3",
           "entry": 2000000,
-          "payout": 3599998
+          "payout": 638334
         }
       ]
     },
@@ -76,33 +76,33 @@
       "id": "A03",
       "mode": "simulated",
       "path": "automated/A03.json",
-      "sha256": "13f63ac0b54221a1a1847d646f4c006a3c09edaacd93f2400a8b649005b0303f",
+      "sha256": "7165096897431ab341f5152f46f17a4b8c83c7a6be5bd236bf12b5c673057eb2",
       "room": "m3",
       "difficulty": "hard",
-      "events": 55,
+      "events": 53,
       "pot": 8000000,
-      "reserve": 1025003,
+      "reserve": 1000004,
       "residue": 0,
       "participants": [
         {
           "alias": "guest-2-0",
           "entry": 2000000,
-          "payout": 1472500
+          "payout": 881667
         },
         {
           "alias": "guest-2-1",
           "entry": 2000000,
-          "payout": 937500
+          "payout": 2305000
         },
         {
           "alias": "guest-2-2",
           "entry": 2000000,
-          "payout": 2432499
+          "payout": 734999
         },
         {
           "alias": "bot-m3-1",
           "entry": 2000000,
-          "payout": 2132498
+          "payout": 3078330
         }
       ]
     },
@@ -110,33 +110,33 @@
       "id": "A04",
       "mode": "simulated",
       "path": "automated/A04.json",
-      "sha256": "f8972dda6f0e2c3dc516ebc0f74d15dbdbdd26171c9bd8554dd783dff76642d0",
+      "sha256": "28d75ab9a57389062dcad74d7269867fb02386d26be3140e9ff2aa7e9879384c",
       "room": "m4",
       "difficulty": "normal",
-      "events": 56,
+      "events": 50,
       "pot": 8000000,
-      "reserve": 950003,
+      "reserve": 1000004,
       "residue": 0,
       "participants": [
         {
           "alias": "guest-3-0",
           "entry": 2000000,
-          "payout": 3689998
+          "payout": 4034997
         },
         {
           "alias": "guest-3-1",
           "entry": 2000000,
-          "payout": 1620000
+          "payout": 1405000
         },
         {
           "alias": "guest-3-2",
           "entry": 2000000,
-          "payout": 50000
+          "payout": 525000
         },
         {
           "alias": "guest-3-3",
           "entry": 2000000,
-          "payout": 1689999
+          "payout": 1034999
         }
       ]
     },
@@ -144,33 +144,33 @@
       "id": "A05",
       "mode": "simulated",
       "path": "automated/A05.json",
-      "sha256": "49a19cc6226d00c49458108942e899a7dec3ae0930ccaadfce32e1ae327cbeb3",
+      "sha256": "afe5e66f65830e69407d20b81f8a3af289915033e3edf1c4c30e5c715cecd382",
       "room": "m5",
       "difficulty": "easy",
-      "events": 38,
+      "events": 41,
       "pot": 12000000,
-      "reserve": 1400004,
+      "reserve": 950003,
       "residue": 0,
       "participants": [
         {
           "alias": "guest-4-0",
           "entry": 6000000,
-          "payout": 687500
+          "payout": 1977499
         },
         {
           "alias": "guest-4-1",
           "entry": 2000000,
-          "payout": 4247500
+          "payout": 787500
         },
         {
           "alias": "bot-m5-1",
           "entry": 2000000,
-          "payout": 3107497
+          "payout": 7027498
         },
         {
           "alias": "bot-m5-2",
           "entry": 2000000,
-          "payout": 2557499
+          "payout": 1257500
         }
       ]
     },
@@ -178,33 +178,33 @@
       "id": "A06",
       "mode": "simulated",
       "path": "automated/A06.json",
-      "sha256": "f1ad529eb419ea65da0d32cbf39f5a6d5e53b651383c6ecc6aa466dc3c6f0cf5",
+      "sha256": "e666570de9ee74b8aaec1f83586a29e7fef20b7fa8dcbc042bb675365dc784f2",
       "room": "m6",
       "difficulty": "hard",
-      "events": 38,
+      "events": 58,
       "pot": 8000000,
-      "reserve": 1000004,
+      "reserve": 1100003,
       "residue": 0,
       "participants": [
         {
           "alias": "guest-5-0",
           "entry": 2000000,
-          "payout": 1518333
+          "payout": 2164462
         },
         {
           "alias": "bot-m6-1",
           "entry": 2000000,
-          "payout": 3451663
+          "payout": 2649998
         },
         {
           "alias": "bot-m6-2",
           "entry": 2000000,
-          "payout": 725000
+          "payout": 1585537
         },
         {
           "alias": "bot-m6-3",
           "entry": 2000000,
-          "payout": 1305000
+          "payout": 500000
         }
       ]
     },
@@ -212,10 +212,10 @@
       "id": "A07",
       "mode": "simulated",
       "path": "automated/A07.json",
-      "sha256": "a858365fedbbcc652b880eb63ab6f38765be0b6e039b2f08a493903b5e1d4afc",
+      "sha256": "3390f77070fdd336638b32bd36f92287654c9b000b5d89d811f423a032102fec",
       "room": "m7",
       "difficulty": "normal",
-      "events": 45,
+      "events": 33,
       "pot": 8000000,
       "reserve": 1000004,
       "residue": 0,
@@ -223,22 +223,22 @@
         {
           "alias": "guest-6-0",
           "entry": 2000000,
-          "payout": 683686
+          "payout": 687500
         },
         {
           "alias": "guest-6-1",
           "entry": 2000000,
-          "payout": 2230736
+          "payout": 1347499
         },
         {
           "alias": "guest-6-2",
           "entry": 2000000,
-          "payout": 1145834
+          "payout": 1317500
         },
         {
           "alias": "bot-m7-1",
           "entry": 2000000,
-          "payout": 2939740
+          "payout": 3647497
         }
       ]
     }

@@ -84,20 +84,20 @@ Two independent HTTP and WebSocket players and two server bots [finished a local
 
 ## Four-seat network acceptance
 
-**7 of 20 acceptance matches passed.** The [allocation](decisions/2026-12-17-online-acceptance.md) counts A01–A07. The [local proof](../art/evidence/online/automated/local-proof.json) records the source commit, file digests, participants and final balances. [Replay it](../server/tools/chain/local-proof.mjs) with Node from the project root. A08 is supplemental. All eight local matches ran through HTTP, WebSocket and SQLite on the [isolated host](../server/tools/MatchLab/Program.cs) using the [simulated runner](../server/tools/online/simulated.mjs). Each simulated match ran at 10× wall speed with 30 simulation steps per match second. The first client disconnected and rejoined in A01, A04 and A07. Four seats finished, every client received the last event, each event ID was unique and every account closed at zero. A05 tested 4,000,000 extra units in paid armor. All amounts below are base units. No Devnet or phone run counts toward this table.
+**7 of 20 acceptance matches passed.** The [allocation](decisions/2026-12-17-online-acceptance.md) counts A01–A07. The [local proof](../art/evidence/online/automated/local-proof.json) records the source commit, file digests, participants and final balances. [Replay it](../server/tools/chain/local-proof.mjs) with Node from the project root. The [camp change](#bot-calibration) affected match outcomes. A fresh run of these seven slots at `b5ae7ff8` verified 345 events and 60,000,000 units collected, with 52,524,976 paid and 7,475,024 in reserve. The earlier A08 remains supplemental. All eight local matches ran through HTTP, WebSocket and SQLite on the [isolated host](../server/tools/MatchLab/Program.cs) using the [simulated runner](../server/tools/online/simulated.mjs). Each simulated match ran at 10× wall speed with 30 simulation steps per match second. The first client disconnected and rejoined in A01, A04 and A07. Four seats finished, every client received the last event, each event ID was unique and every account closed at zero. A05 tested 4,000,000 extra units in paid armor. All amounts below are base units. No Devnet or phone run counts toward this table.
 
 | Run | Network clients + bots | Difficulty | Events | Collected | Paid | Reserve |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
-| [A01](../art/evidence/online/automated/A01.json) | 2 + 2 | Normal | 55 | 8,000,000 | 6,899,997 | 1,100,003 |
-| [A02](../art/evidence/online/automated/A02.json) | 1 + 3 | Easy | 52 | 8,000,000 | 6,899,997 | 1,100,003 |
-| [A03](../art/evidence/online/automated/A03.json) | 3 + 1 | Hard | 55 | 8,000,000 | 6,974,997 | 1,025,003 |
-| [A04](../art/evidence/online/automated/A04.json) | 4 + 0 | Normal | 56 | 8,000,000 | 7,049,997 | 950,003 |
-| [A05](../art/evidence/online/automated/A05.json) | 2 + 2 | Easy | 38 | 12,000,000 | 10,599,996 | 1,400,004 |
-| [A06](../art/evidence/online/automated/A06.json) | 1 + 3 | Hard | 38 | 8,000,000 | 6,999,996 | 1,000,004 |
-| [A07](../art/evidence/online/automated/A07.json) | 3 + 1 | Normal | 45 | 8,000,000 | 6,999,996 | 1,000,004 |
+| [A01](../art/evidence/online/automated/A01.json) | 2 + 2 | Normal | 56 | 8,000,000 | 6,724,998 | 1,275,002 |
+| [A02](../art/evidence/online/automated/A02.json) | 1 + 3 | Easy | 54 | 8,000,000 | 6,849,996 | 1,150,004 |
+| [A03](../art/evidence/online/automated/A03.json) | 3 + 1 | Hard | 53 | 8,000,000 | 6,999,996 | 1,000,004 |
+| [A04](../art/evidence/online/automated/A04.json) | 4 + 0 | Normal | 50 | 8,000,000 | 6,999,996 | 1,000,004 |
+| [A05](../art/evidence/online/automated/A05.json) | 2 + 2 | Easy | 41 | 12,000,000 | 11,049,997 | 950,003 |
+| [A06](../art/evidence/online/automated/A06.json) | 1 + 3 | Hard | 58 | 8,000,000 | 6,899,997 | 1,100,003 |
+| [A07](../art/evidence/online/automated/A07.json) | 3 + 1 | Normal | 33 | 8,000,000 | 6,999,996 | 1,000,004 |
 | Extra [A08](../art/evidence/online/automated/A08.json) | 4 + 0 | Easy | 39 | 8,000,000 | 6,999,996 | 1,000,004 |
 
-An independent forced restart caught a shared-array bug after cache awards. The [entry armor fix](decisions/2026-12-17-entry-armor.md) and [test](../server/tests/Divine.Tests/LoadoutSnapshotTests.cs) preceded all eight runs above. 207 tests passed. Unity compiled the matching snapshot with zero errors.
+An independent forced restart caught a shared-array bug after cache awards. The [entry armor fix](decisions/2026-12-17-entry-armor.md) and [test](../server/tests/Divine.Tests/LoadoutSnapshotTests.cs) preceded all eight runs above. The [server checks](#bot-calibration) now pass in both configurations. The same Unity rules snapshot still matches the server.
 
 The [Devnet lab safeguards](../art/evidence/online/lab.md) passed offline. A09–A12 reserve four runs for separately authenticated clients with a forced reconnect. A13–A15 reserve three for four server-funded test bots, one per difficulty. The standalone executable checks a fresh database, a loopback address and a test-only environment. Its bot seed has no route or reference in the demo server. These slots have no network results yet.
 
