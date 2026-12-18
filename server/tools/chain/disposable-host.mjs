@@ -45,11 +45,11 @@ export async function offlineHost(snapshot,out,realtime=false,roster=null,crash=
   let server=launch();
   const ready=()=>until(()=>fetch(base+'/config',{redirect:'error'}).then(r=>r.ok).catch(()=>false),'Private API failed');
   console.log('Disposable offline run',dir);
-  async function drive(path,body){
+  async function drive(path,body,expectedStatus=200){
     assert.equal(realtime,false);
     const r=await fetch(base+'/operator/'+path,{method:'POST',headers:{'Content-Type':'application/json',
       'X-Operator-Key':operator},body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(7000)});
-    assert.equal(r.status,200,path);
+    assert.equal(r.status,expectedStatus,path);
   }
 
   async function restart(capture){
