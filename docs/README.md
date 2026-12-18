@@ -29,6 +29,7 @@ The [original Spanish design](source/Divine_Eclipse.es.md) is the historical bas
 | [Arena controls](06-match-flow.md#playing-in-unity) · [Movement audit](art/movement-audit.md) · [Practice tests](art/qa-report.md#local-practice) | How to explore the 160 m arena, fight camps and rivals, and reproduce traversal checks |
 | [Art direction](art/style-guide.md) · [Manifest](art/asset-manifest.md) | Pantheon palettes, original sources, Unity paths and per-asset budgets |
 | [Art pipeline](art/pipeline.md) · [QA](art/qa-report.md) · [Progress](art/PROGRESS.md) | How to generate and verify models, animation, arena, particles and sprites |
+| [Devnet evidence](devnet-evidence.md) · [Two-room release](decisions/2026-12-17-online-web-release.md) | Confirmed test funding, Phantom sign-in, program status and match receipts |
 | [§22 · Release diagnosis](22-diagnosis.md) · [SDK pins](references/sdk-versions.md) | Baseline, known failures, Devnet operations and independent verification |
 | [Decision records](#decision-records) | Which rules are settled and which parameters still need testing |
 | [Working instructions](../AGENTS.md) | Planned workspaces, contribution rules, and documentation updates |

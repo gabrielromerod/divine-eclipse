@@ -2,6 +2,12 @@
 
 The release branch starts at `42474a78` on 2026-12-17. All token amounts refer to Solana Devnet test tokens. No production wallet or mainnet transactions are authorized.
 
+## Release handoff
+
+The [two-room release decision](decisions/2026-12-17-online-web-release.md) replaces the earlier 20-room target. See [Devnet evidence](devnet-evidence.md) for the public receipts and funding requirement. The earlier counts below describe the tests that ran.
+
+The [release checks](../art/evidence/online/release-checks.txt) passed both .NET configurations and the two Unity suites. The offline bridge suite also passed the [browser-only funding case](../server/tools/chain/supply.test.mjs). From the repository root, `client/Divine Eclipse/Build/OnlineRelease/` holds the verified local players. Build outputs are ignored by Git.
+
 ## Baseline
 
 The server passed 168 tests with two NU1903 advisories for System.Text.Json 11.0.0. Unity 6000.7.0f1 built the macOS player. The [Menu loopback](../art/evidence/online/baseline/baseline-menu.txt) moved a champion, rejoined a session and closed 16 accounts after an operator finished the match. These checks do not count toward the online acceptance suite.
@@ -445,7 +451,7 @@ A 1.00 stake without explicit slot prices initially joined the queue and then fa
 
 The test-only browser profile completed Phantom onboarding after explicit acceptance of its terms on December 17. The [network control](../art/evidence/online/web/Devnet.png) shows Solana Devnet selected. External traffic was blocked during setup. The only imported identity was the project test address `12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H`. The user’s browser profile was never opened. No wallet signature, payment or payout was requested during setup.
 
-At 04:36 UTC on December 18, finalized Devnet slot 534302465 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
+At 04:50 UTC on December 18, finalized Devnet slot 534305956 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
 
 ## Phone wallet protocol
 
@@ -484,8 +490,8 @@ Check chain state before each retry. Only a confirmed signature proves transfer.
 | --- | --- | --- |
 | `fund-treasury-sol-001` | Request 2 Devnet SOL from the official Solana faucet for treasury fees. Address `C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9`. | CLI returned no signature. Rechecked at zero lamports. |
 | `fund-treasury-usdc-001` | Request 20 test USDC from Circle for the same treasury after checking existing funds. | [Finalized in slot 534183695](https://explorer.solana.com/tx/2skx12hEvyT1waNr3HWYHHfqni4vCdSSwEdtUpgqqTZMM7mR2HAJfcCYgX3tmvH8xFdyP51HnDzzNKVSeqjNYnkK?cluster=devnet). Verified 20,000,000 units. |
-| `fund-treasury-sol-002` | One smaller official CLI request for 1 test SOL after verifying zero balance and only the Circle receipt. | CLI failed without a signature. Chain still reports zero lamports. Further requests paused. |
-| `fund-treasury-sol-003` | Request 2 test SOL through the [Foundation faucet](https://faucet.solana.com/) for the same treasury. | Awaiting a human request. The [public Devnet RPC](https://solana.com/developers/docs/references/clusters) has closed CLI airdrops. The faucet directs AI agents away from its form. The final release check is recorded below. |
+| `fund-treasury-sol-002` | One smaller official CLI request for 1 test SOL after verifying zero balance and only the Circle receipt. | CLI failed without a signature. Chain still reports zero lamports. The release check below used the same payer. |
+| `fund-treasury-sol-003` | Request 2 test SOL through the [Foundation faucet](https://faucet.solana.com/) for the same treasury. | Manual funding required at release close. The [public Devnet RPC](https://solana.com/developers/docs/references/clusters) has closed CLI airdrops. The faucet directs AI agents away from its form. The final release check is recorded below. |
 | `fund-treasury-usdc-002` | Top up the same treasury from the [Circle test faucet](https://faucet.circle.com/) after the two-hour limit. Four bot and four client tickets, two Phantom tickets, one 1.00 stake and a four-seat reserve need 29.00 test USDC in total. | One request timed out at 23:06 UTC. Finalized history at 23:11 UTC still showed only the first receipt. No retry. |
 | `fund-treasury-sol-004` | Release check for 2 Devnet SOL. The treasury is the deployment payer and authority. | No signature returned. Slot 534303499 showed zero lamports before the request. |
 | `fund-treasury-sol-005` | Release check for 1 Devnet SOL. The treasury is the deployment payer and authority. | No signature returned. The retry followed a second balance and receipt check at slot 534303589. Solana documents [closed CLI airdrops](https://solana.com/developers/docs/references/clusters). |

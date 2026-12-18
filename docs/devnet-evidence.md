@@ -22,7 +22,7 @@ The [deployment tool](../server/tools/chain/deployment.mjs) uses the treasury as
 | Binary SHA-256 | `98c91ad549b0f33455b91c3117b06a4f918bdc54cc117e4d2bf7698c2efe12f7` |
 | Installation budget | 1.179822975 Devnet SOL including 0.18 SOL held in reserve. Request 2 SOL once for both roles. |
 
-On December 18 at 04:44 UTC, slot 534304301 showed zero lamports and no executable. The [2 SOL request and smaller retry](22-diagnosis.md#devnet-operations) returned no signature. [Solana documents the closed CLI airdrop](https://solana.com/developers/docs/references/clusters). The [Foundation faucet](https://faucet.solana.com/) requires a manual request.
+At the end of the ten-minute funding window on December 18 at 04:50 UTC, finalized slot 534305956 showed zero lamports, 20,000,000 test USDC base units and no executable. The [2 SOL request and smaller retry](22-diagnosis.md#devnet-operations) returned no signature. [Solana documents the closed CLI airdrop](https://solana.com/developers/docs/references/clusters). The [Foundation faucet](https://faucet.solana.com/) requires a manual request.
 
 ## Match receipts
 

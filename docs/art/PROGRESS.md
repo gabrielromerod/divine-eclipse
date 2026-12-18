@@ -339,6 +339,9 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Release funding check fund-treasury-sol-004 for 2 Devnet SOL to the shared treasury and deployment payer. See docs/22-diagnosis.md. No further phone work.
 - Release funding check fund-treasury-sol-005 for 1 Devnet SOL to the shared treasury and deployment payer. See docs/22-diagnosis.md. No further phone work.
 - Release cutoff set for 07:40 UTC on December 18. Two funded WebGL matches from macOS now replace the 20-room target. Phone work ended. The Menu run passed through simulated settlement in art/evidence/online/unity-network.txt. Release files are in client/Divine Eclipse/Build/OnlineRelease/.
+- The previous funding tool only included Phantom desktop together with a phone. W01 and W02 now select the existing browser identity with three server bots, no phone key and no armor. The funding check is offline. No deployment or ticket was sent.
+- The current branch passed 282 .NET tests per configuration, 130 Unity Edit Mode and four Play Mode tests, 34 Node bridge tests and two Python funding guards. The gateway served the new WebGL files and simulated /config. See art/evidence/online/release-checks.txt, README.md and docs/devnet-evidence.md. Wallet fixes are in 9e315359.
+- The ten-minute funding window ended with zero SOL at finalized Devnet slot 534305956. No deployment or paid matches were possible. See docs/devnet-evidence.md for the confirmed 20 test USDC, Phantom sign-in and shared payer. Release checks are in art/evidence/online/release-checks.txt. Local main merge only. No push.
 
 ## Unity player journey · 2026-12-16
 
