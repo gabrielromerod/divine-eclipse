@@ -13,4 +13,6 @@ Checked locally on 2026-12-17. These checks never request funds, sign a Devnet t
 
 The [lab](../../../server/tools/chain/devnet-lab.mjs) keeps one plan and a single attempt per automated slot under the ignored secrets directory. Running a plan checks Devnet, validator, executable, reserve, fee and token balances first. Only the existing API worker broadcasts. A separate read-only check compares the receipt, commitments, token changes and event hashes. The [clients](../../../server/tools/chain/headless-players.mjs) use independent test signers. A09–A12 require all four clients. A13–A14 require a private four-bot process with no mapped player or operator endpoints. A failed run requires review of its saved database, prior attempts and on-chain receipts. Never delete the attempt marker to retry.
 
+[Receipt checks](receipt-audit.txt) replay the confirmed local evidence independently. [The export tool](../../../server/tools/chain/audit-phone.mjs) checks both on-chain modes when a confirmed receipt exists. It does not send transactions or certify phone use.
+
 Network acceptance is outstanding.

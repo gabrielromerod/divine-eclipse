@@ -1,0 +1,49 @@
+// Usage: node audit-phone.mjs D03 lab/physical/room.db m3
+// This verifies the ledger only. Android recordings, build IDs and scenario acceptance are separate.
+import assert from 'node:assert/strict';
+import {writeFileSync,lstatSync,readFileSync,existsSync,realpathSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {resolve,sep} from 'node:path';
+import {extract} from './audit-db.mjs';
+import {verifyRun} from './verify-run.mjs';
+import {treasury,program,check} from './layout.mjs';
+
+export function select(scenario,report){
+  check(/^D0[1-6]$/.test(scenario));
+  const stake=scenario==='D02';
+  const funded=['D01','D02','D05'].includes(scenario);
+  check(report.mode===(funded?'solana':'simulated'));
+  const humans=report.room.players.filter(p=>!p.bot);
+  check(humans.length>=(scenario==='D03'?3:scenario==='D01'?2:1));
+  if(stake)check(humans.some(s=>s.stake>0)&&report.ledger.some(e=>e.type==='break_armor'));
+  if(scenario==='D05')check(humans.some(s=>s.abandoned));
+  else check(humans.every(s=>!s.abandoned));
+}
+
+async function main(args){
+  process.umask(0o077);
+  const [scenario,database,room]=args;
+  check(args.length===3&&/^D0[1-6]$/.test(scenario)&&/^m[1-9][0-9]*$/.test(room));
+  const home=fileURLToPath(new URL('../../secrets/',import.meta.url));
+  const path=resolve(home,database);
+  check(path.startsWith(home)&&path.endsWith('.db')&&realpathSync(path)===path);
+  check(lstatSync(home).isDirectory()&&!(lstatSync(home).mode&0o077)&&lstatSync(path).isFile());
+  check(!database.includes('..')&&!database.startsWith(sep));
+  const target=resolve(home,'audited-'+scenario+'.json');
+  const report=extract(path,room);
+  select(scenario,report);
+  for(const s of ['D01','D02','D03','D04','D05','D06']){
+    const previous=resolve(home,'audited-'+s+'.json');
+    if(!existsSync(previous))continue;
+    check(lstatSync(previous).isFile()&&realpathSync(previous)===previous);
+    if(previous!==target)check(JSON.parse(readFileSync(previous,'utf8')).result.modeKey!==report.modeKey);
+  }
+  const verification=await verifyRun(report);
+  const output={id:scenario,cluster:'devnet',scope:'ledger only',program:program.toString(),
+    treasury:treasury.toString(),result:report,verification};
+  if(existsSync(target))assert.deepEqual(JSON.parse(readFileSync(target,'utf8')),output);
+  else writeFileSync(target,JSON.stringify(output,null,2)+'\n',{mode:0o600,flag:'wx'});
+  console.log(scenario,report.mode,'receipt verification complete. Device and scenario evidence still required.');
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))
+  main(process.argv.slice(2)).catch(()=>{console.error('No verified result. Review receipt status and evidence.');process.exitCode=1;});

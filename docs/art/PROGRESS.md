@@ -167,6 +167,7 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - Completed all 37 original lessons, opened the 16-portrait mock draft and cancelled before payment, confirmed zero charge. Upgrade the original Huawei APK in place to verified 6268d741. Keep test data. Verify installed bytes before launch and recheck installation state before any retry.
 - Upgrade succeeded and Android independently reported installed SHA-256 6268d741eb120569e846450e560173cabe4a1fe1cd13a0cdbddde266570d288f. Original build evidence in art/evidence/online/phone/before/. Start the release rehearsal using the one-controller game relay. No change to device-wide privileges or external accounts.
 - The Huawei release resumed the saved mock profile, 20 simulated units and cancelled room after the in-place upgrade. Replay the updated intro on Mobile at 60 FPS with captions. See the verified builds and schema 6 results in docs/22-diagnosis.md.
+- MatchLab rebuilt without warnings. The independent evidence checker rejected 18 inconsistent database projections, 49 invalid proof variants, 88 changed local ledgers and all three unanchored room IDs. See art/evidence/online/receipt-audit.txt. No transaction attempt or anchored slot credited.
 
 ## Unity player journey · 2026-12-16
 

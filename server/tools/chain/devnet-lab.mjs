@@ -7,7 +7,7 @@ import {resolve} from 'node:path';
 import {existsSync,openSync,mkdirSync,readFileSync,writeFileSync,lstatSync} from 'node:fs';
 import {until} from '../online/network.mjs';
 import {headlessIdentities,players} from './headless-players.mjs';
-import {verifyRun} from './verify-run.mjs';
+import {verifyLab} from './verify-lab.mjs';
 import {ata,treasury,check,mint,program} from './layout.mjs';
 import {base,guard,funds} from './rpc.mjs';
 import {unpackAccount} from '@solana/spl-token';
@@ -85,9 +85,10 @@ async function main(){
   const result=read(report);
   check(result.bots===bot&&result.difficulty===level);
   const clients=bot?null:read(path('clients.json'));
-  if(clients)check(clients.tickets.every(sig=>result.proof.proofs.some(p=>p.operation.startsWith('deposit:')&&p.signature===sig)));
-  const verification=await verifyRun(result);
-  if(!existsSync(path('verified.json')))save(path('verified.json'),{id,result,clients,verification});
+  const verification=await verifyLab(result,path('room.db'),clients,bot,level);
+  const reviewed={id,clients,...verification};
+  if(!existsSync(path('verified.json')))save(path('verified.json'),reviewed);
+  else check(JSON.stringify(read(path('verified.json')))===JSON.stringify(reviewed));
   console.log(id,'confirmed with zero residue');
 }
 main().catch(()=>{console.error('No verified result. Check readiness and existing receipts before any further operation.');process.exitCode=1;});

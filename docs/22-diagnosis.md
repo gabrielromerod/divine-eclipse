@@ -185,6 +185,8 @@ The server offers simulated matches with `Ledger=local` by default. A judge depl
 
 The [program identity check](../server/tools/chain/program-identity.mjs) compares the loader, authority and reviewed compiled bytes. The [receipt reader](../server/tools/chain/evidence.mjs) checks canonical signed instructions and SPL amounts per account. The [commit reader](../server/tools/chain/commit-proof.mjs) verifies base state, index and the validator transaction. Recovery without ER history requires an exact full-state receipt. Opaque commits still need the SDK signature. An unavailable receipt delays payment. An inconsistent one holds the room. These are offline validation results, with live rehearsal pending.
 
+The isolated billing harness and the [read-only phone audit](../server/tools/chain/audit-phone.mjs) share [one verifier](decisions/2026-12-17-online-evidence.md). It checks the four actual ticket amounts including stakes, replays event digests, validates each checkpoint and payout, and requires zero token movement on a simulated attestation. The [offline results](../art/evidence/online/receipt-audit.txt) cover eight captured local ledgers, 88 altered ledgers, 49 invalid proof variants and 18 inconsistent database projections. All three unanchored rehearsal rooms were rejected as proof. No Devnet verification is implied by these fixtures.
+
 ## Admission and test wallets
 
 [232 server tests](../art/evidence/online/reserve-tests.txt) passed after the [reserve check](decisions/2026-12-17-online-reserve.md). The [tests](../server/tests/Divine.Tests/Chain/TreasuryTests.cs) cover four human identities, insufficient SOL or test USDC, a held deposit, subsequent rooms, stale observations and a failed refresh. The prior check ran only during bot selection.

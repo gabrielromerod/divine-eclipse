@@ -1,0 +1,10 @@
+Offline only. No transfers, production hosts or Devnet requests.
+v24.14.1
+Eight settled local journals replayed, including armor. 88 changed reports refused.
+simulated SQLite projection checked and nine corrupted copies rejected.
+simulated 23 invalid proof fixtures rejected. No network.
+solana SQLite projection checked and nine corrupted copies rejected.
+solana 26 invalid proof fixtures rejected. No network.
+Exact Devnet authentication grammar accepted. Seven changed challenges rejected.
+8 captured journals checked. Altered values and duplicate IDs detected. Four malformed lab invocations refused.
+Three real local rooms refused as unanchored. Connection was read-only.
