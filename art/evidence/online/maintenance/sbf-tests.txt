@@ -1,0 +1,26 @@
+Offline. Node 24.14.1 with --experimental-test-module-mocks.
+An SDK-linked short receipt passed before the fix. The negative test now passes.
+✔ twenty unique slots, ten per mode, thirteen anchored and seven local
+✔ D02 requires the phone stake, web seat and actual credit to another seat
+✔ D05 requires intact armor, full earnings, exact proportions and final return
+✔ D01 and D06 require Solana. D03 and D04 require simulated players
+✔ audit-db.test.mjs
+✔ audit-run.test.mjs
+✔ lab.test.mjs
+✔ lost reply reconciles on a fresh read and cannot resubmit
+✔ absent receipt checks chain first and retries the identical wire
+✔ never sign for a different cluster or send after expiry
+✔ failed, changed and disappearing receipts block rather than pay again
+✔ late observed signature is checked again after block expiry
+✔ deployed loader, program, authority and reviewed SBF bytes must all match
+✔ individual wallet amounts and treasury debit must match the instruction
+✔ only a verified DLP full-state commit can replace missing ER transaction history
+✔ an SDK signature cannot turn malformed full-state bytes into a checkpoint
+✔ opaque commits require an SDK-resolved signature and a recognized DLP encoding
+✔ an ordered append verifies independently from its previous root
+✔ four server bots first, four network seats next, then bot matches. Preserve one full room
+✔ D01 and D02 route the exact shortfall through bot1 and allow only one test USDC of armor
+✔ refuse a reserve one unit short, insufficient fees and wrong cohort or input
+✔ wire.test.mjs
+22 passed, 0 failed. Two Python supply gate checks passed.
+Clean offline npm ci with scripts disabled. 97 production versions and integrity fields unchanged.

@@ -1,5 +1,6 @@
 [workspace]
-members = ["divine-ledger"]
+members = ["divine-ledger", "fixtures/checkpoint-probe"]
+default-members = ["divine-ledger"]
 resolver = "2"
 
 [profile.release]

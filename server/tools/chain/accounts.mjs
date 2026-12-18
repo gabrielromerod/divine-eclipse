@@ -28,6 +28,7 @@ export function journalState(info,q){
   check(returned||info.owner.equals(delegation));
   const b=account(info,'Journal',114);
   check(b.subarray(8,40).equals(room.toBuffer())&&b[40]===+sim&&b.subarray(41,73).equals(validator.toBuffer()));
+  check(b[113]<=1,'BAD_LAYOUT');
   return {owned:returned,sequence:b.readUInt32LE(73),root:b.subarray(77,109).toString('hex'),
     index:b.readUInt32LE(109),sealed:!!b[113],lamports:info.lamports};
 }

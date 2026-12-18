@@ -2,16 +2,18 @@
 // Inject a returned ER state only for the terminal instruction. This is not an ER deployment test.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {LiteSVM, FailedTransactionMetadata} from 'litesvm';
+import {FixtureVM,FailedTransactionMetadata} from './fixture-vm.mjs';
 import {MAGIC_PROGRAM_ID} from '@magicblock-labs/ephemeral-rollups-sdk';
 import {Keypair, Transaction, SystemProgram} from '@solana/web3.js';
 import {TOKEN_PROGRAM_ID, AccountLayout, MintLayout} from '@solana/spl-token';
 import {program,treasury,mint,hash,open,deposit,write,settle,addresses,ata} from './layout.mjs';
+import {checkBinary} from './program-identity.mjs';
 import {roomState,journalState,roots} from './accounts.mjs';
 
 const so=readFileSync(new URL('../../secrets/sbf/divine_ledger.so',import.meta.url));
+checkBinary(so);
 console.log('SBF bytes',so.length,'sha256',hash(so).toString('hex'));
-const vm=new LiteSVM().withSigverify(false).withTransactionHistory(0n);
+const vm=new FixtureVM();
 vm.addProgram(program,so);
 const players=[1,2,3,4].map(n=>Keypair.fromSeed(hash('in-memory-seat-'+n)).publicKey);
 const put=(p,data,owner=TOKEN_PROGRAM_ID,lamports=10_000_000)=>vm.setAccount(p,{owner,data,executable:false,lamports});

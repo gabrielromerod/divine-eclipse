@@ -1,2 +1,2 @@
 LiteSVM loader v3 fixture. Synthetic rent and balances. No external submission.
-{"binaryHash":"7daf7710546e9eb50f06cf1cef89c47f5a679fe805a0bb5ac8e0dd52a6c31147","bytes":410880,"writes":436,"transactions":438,"largestWire":1164,"capacity":410880,"bufferReclaimed":true,"programVerified":true}
+{"binaryHash":"98c91ad549b0f33455b91c3117b06a4f918bdc54cc117e4d2bf7698c2efe12f7","bytes":386336,"writes":410,"transactions":412,"largestWire":1164,"capacity":386336,"bufferReclaimed":true,"programVerified":true}

@@ -1,14 +1,14 @@
 Local host tests with Anchor 1.2.2 and ephemeral-rollups-sdk 0.18.2
-test tests::simulated_funds_are_forbidden ... ok
-test tests::partial_room_refunds_paid_seats_only ... ok
 test tests::cancellation_refunds_every_deposit_with_no_reserve ... ok
+test tests::partial_room_refunds_paid_seats_only ... ok
+test tests::simulated_funds_are_forbidden ... ok
 test tests::settle_only_after_return_with_the_right_amount_once ... ok
 test tests::ticket_binding_and_replay ... ok
-test tests::all_valid_loadouts ... ok
 test tests::mode_identity_and_event_payload_are_committed_in_order ... ok
+test tests::all_valid_loadouts ... ok
 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-LiteSVM 0.8.0. Synthetic signer flags, executable-presence check and injected return state. No RPC or ER CPI.
-SBF bytes 410880 sha256 7daf7710546e9eb50f06cf1cef89c47f5a679fe805a0bb5ac8e0dd52a6c31147
+LiteSVM 1.6.4, SBPFv3. Synthetic signers and injected return state. See maintenance/delegation.json for the separate delegation run.
+SBF bytes 386336 sha256 98c91ad549b0f33455b91c3117b06a4f918bdc54cc117e4d2bf7698c2efe12f7
 solana SBF rolling hash 4f442c9fa68b74e2f13ce3882a7085f775d149ed06f2cddb7fa445657dc3cbd5
 solana replay denied, verified totals 21000000/20000000/19200000/19000000 reserve 800000
 simulated SBF rolling hash 55cbe98787e3651de3f2c814d470c781aab013f3299b8c165e46097a28c007e6

@@ -1,5 +1,7 @@
 # First Devnet installation · December 17, 2026
 
+The [SBPFv3 decision](2026-12-17-online-sbpf-v3.md) supersedes the binary size and installation target below. The funding order, sender lock and recovery rules still apply.
+
 ## Context
 
 The reviewed 410,880-byte SBF program has a pinned ID, deployment authority and digest. Allocating twice the needed capacity would exceed the initial 2 SOL test-funding request before any game transaction.

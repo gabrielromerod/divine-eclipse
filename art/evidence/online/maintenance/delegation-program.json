@@ -1,0 +1,10 @@
+{
+  "cluster": "devnet",
+  "at": "2026-12-18T03:18:38.877Z",
+  "slot": 534282883,
+  "account": "DELeGGvXpWV2fqJUhqcF5ZSYMS4JTLjteaAMARRSaeSh",
+  "programData": "Ew1j4p6jU82qmLFLJe2SVp5ZKoNokMP6J1Bf5LaZ6GyE",
+  "upgradeSlot": 530801908,
+  "elfDataBytes": 398248,
+  "sha256": "8ec3eb6ada13b8796710f30c180bc732bbfc6283454469b8e16c7422155fb467"
+}

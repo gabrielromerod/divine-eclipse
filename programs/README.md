@@ -10,4 +10,29 @@ The [Anchor program](divine-ledger/src/lib.rs) uses one immutable room PDA and o
 
 ## Local checks
 
-Use the [pinned toolchains](../docs/references/sdk-versions.md) and [key handling instructions](AGENTS.md). From this folder run `cargo test --locked`, build the SBF binary, then run `npm ci --ignore-scripts` and `node offline.test.mjs` in [server/tools/chain](../server/tools/chain). The in-process VM uses the compiled SBF binary, fixtures for signer flags and returned rollup state, and synthetic SPL accounts. It cannot prove live delegation, Phantom prompts or Devnet receipt finality. Never supply personal keys.
+Use the [pinned toolchains](../docs/references/sdk-versions.md) and [key handling instructions](AGENTS.md). From this folder run `cargo test --workspace --locked --offline`. Build the reviewed target only after verifying the ignored program key. These commands assume the pinned Agave platform tools are already installed.
+
+```sh
+export PATH="$HOME/.cache/solana/v1.54/platform-tools/rust/bin:$PATH"
+export RUSTC="$HOME/.cache/solana/v1.54/platform-tools/rust/bin/rustc"
+cargo build-sbf --arch v3 --tools-version v1.54 --no-rustup-override --offline \
+  --manifest-path divine-ledger/Cargo.toml --sbf-out-dir ../server/secrets/sbf -- --locked
+cargo build-sbf --arch v3 --tools-version v1.54 --no-rustup-override --offline \
+  --manifest-path fixtures/checkpoint-probe/Cargo.toml --sbf-out-dir ../server/secrets/checkpoint-probe -- --locked
+```
+
+The second build is a local schedule receiver. Never deploy it. Run the following from [server/tools/chain](../server/tools/chain) with Node 24.14.1.
+
+```sh
+npm ci --ignore-scripts
+node --experimental-test-module-mocks --test *.test.mjs
+```
+
+To repeat the [two-VM replay](../docs/22-diagnosis.md#delegation-replay), point `DLP_SNAPSHOT` at a new temporary file ending in `.so` outside the repository. The first command only reads public accounts on Devnet. Keep that file out of version control. Reuse a verified copy offline for the second command. If the hash changes, review the upgrade before updating the pin.
+
+```sh
+node snapshot-delegation.mjs "$DLP_SNAPSHOT"
+node delegation-replay.mjs "$DLP_SNAPSHOT"
+```
+
+The replay checks real compiled instructions against synthetic accounts. It disables transaction signatures and replaces the native scheduler with a test receiver. It cannot verify live validator scheduling, fees, Phantom prompts or Devnet finality.
