@@ -2,7 +2,7 @@
 
 Start with [Menu](17-client-states-and-screens.md#first-match). **Local simulation** runs without a service. To test **Dev server**, follow [Switch to LiveBackend](17-client-states-and-screens.md#switch-to-livebackend) first. The default server and local simulation use simulated balances. The [optional phone wallet](17-wallet-and-solana-sdk.md) uses Devnet. All paths use test USDC with no real value. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are [approved](decisions/2026-12-17-online-rules.md).
 
-The team’s earlier four-player tests exercise the server. The [Unity gallery](../art/evidence/ui/index.html) covers the current screens. The [loopback run](../art/evidence/ui/live-api.txt) uses one Unity client, three bots and a disposable service on the same Mac.
+The [Huawei rehearsal](22-diagnosis.md#physical-android-rehearsal) covers the upgraded game, the 37-step tutorial, wallet loading and selection using the simulated queue. The team’s earlier four-player tests exercise the server. The [Unity gallery](../art/evidence/ui/index.html) covers the current screens. The [loopback run](../art/evidence/ui/live-api.txt) uses one Unity client, three bots and a disposable service on the same Mac.
 
 | # | Step | What the player does | Evidence |
 | --- | --- | --- | --- |

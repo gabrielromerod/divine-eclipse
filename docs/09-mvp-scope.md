@@ -6,7 +6,7 @@ Source: design doc §9 · [Spanish original](source/Divine_Eclipse.es.md)
 
 ## Prototype coverage
 
-The [offline Unity journey](17-client-states-and-screens.md) includes onboarding, local bot matches and saved receipts. The [connected prototype](16-gameplay-script.md) supports four seats, bot fill, champion picks, server-authoritative combat and simulated accounting. The [sixteen-character practice roster](06-match-flow.md#local-arena-practice) is separate. Prototype tests do not establish Devnet custody, rollup settlement or mobile acceptance. The checklist below retains the full acceptance requirements.
+The [offline Unity journey](17-client-states-and-screens.md) includes onboarding, local bot matches and saved receipts. The [connected prototype](16-gameplay-script.md) supports four seats, bot fill, champion picks, server-authoritative combat and simulated accounting. The [sixteen-character practice roster](06-match-flow.md#local-arena-practice) is separate. Prototype tests do not establish Devnet custody, rollup settlement or mobile acceptance. The [Huawei rehearsal](22-diagnosis.md#physical-android-rehearsal) reached the online simulated queue after all 37 lessons. The six phone scenarios require MagicBlock, including the simulated rooms.
 
 ## Planned scope
 

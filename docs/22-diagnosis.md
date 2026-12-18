@@ -132,6 +132,25 @@ The Huawei MNA-LX9 initially exposed media transfer and mass storage. USB debugg
 
 The phone had Phantom 26.48.0 installed and previously launched. The signing certificate matched [Phantom’s official domain](https://phantom.com/.well-known/assetlinks.json). A check restricted to setup controls found Testnet and search controls instead of a fresh installation. Wallet work stopped before import, interaction with any account or signing. Keep the existing installation untouched. A separate fresh mobile wallet is required for the funded scenarios.
 
+## Physical Android rehearsal
+
+A Huawei MNA-LX9 ran both [the original APK](../art/evidence/online/phone/before/index.json) and [the release APK](../art/evidence/online/phone/after/index.json) at 1,890 × 854 in landscape. Each index records the device-reported APK digest and the capture time and source and published checksums for every reviewed still. The signing certificate matched across builds. Android retained the original mock profile, simulated balance and [cancelled room](../art/evidence/online/phone/after/Upgrade.jpg) during the upgrade. A separate development identity used **Play online** through USB for the release rehearsal.
+
+| Physical check | Original | Updated |
+| --- | --- | --- |
+| Realm map | [Step 6](../art/evidence/online/phone/before/Map.jpg) | [Step 6](../art/evidence/online/phone/after/Map.jpg) shows arena trails, rivers and markers |
+| Northern realm | [Step 7](../art/evidence/online/phone/before/MapPrompt.jpg) | [Step 7](../art/evidence/online/phone/after/MapPrompt.jpg) places Olympus at the top |
+| Arms and hands | [Ra](../art/evidence/online/phone/before/Ra.jpg) · [Amaterasu](../art/evidence/online/phone/before/Amaterasu.jpg) | [Ra](../art/evidence/online/phone/after/Ra.jpg) · [Amaterasu](../art/evidence/online/phone/after/Amaterasu.jpg) · [Running](../art/evidence/online/phone/after/ShrinesRun.jpg) |
+| Training altar | [First credit](../art/evidence/online/phone/before/Altar.jpg) · [Second credit](../art/evidence/online/phone/before/Credits.jpg) | [No immediate credit](../art/evidence/online/phone/after/Altar.jpg) · [First](../art/evidence/online/phone/after/FirstCredit.jpg) · [Both](../art/evidence/online/phone/after/Credits.jpg) |
+
+The [intro replay](../art/evidence/online/phone/intro.mp4) lasts 83.47 seconds. The video is a silent, scaled copy of the phone recording with in-game subtitles. See the [contact sheet](../art/evidence/online/phone/intro.jpg) and the [Mobile preset](../art/evidence/online/phone/after/Mobile.jpg). Independent SurfaceFlinger samples measured [59.48 presented FPS over 64.523 observed seconds](../art/evidence/online/phone/after/intro.json). The 19 gaps exclude time outside the sampled windows. The [baseline](../art/evidence/online/phone/before/intro.json) covered 26.365 seconds. Different windows and recording overhead prevent a direct performance comparison.
+
+Training used the touch controls for [the cache](../art/evidence/online/phone/after/Cache.jpg), [attacks](../art/evidence/online/phone/after/Ultimate.jpg) and [the 1 HP floor](../art/evidence/online/phone/after/Floor.jpg). The updated altar first showed zero with 13.8 seconds left. After 16.453 seconds it showed one 0.05 credit with 12.4 seconds left. The two-entry log appeared in a sample 31.911 seconds after the first frame. [Carrying 0.10](../art/evidence/online/phone/after/Carrying.jpg) showed the amount at risk. [Reaching the sanctuary](../art/evidence/online/phone/after/Sanctuary.jpg) raised the training total to 0.20. No wallet payment occurred.
+
+The [timestamped lesson index](../art/evidence/online/phone/after/lessons.json) matches every header against the [course order](../client/Divine%20Eclipse/Assets/Scripts/Experience/Training/TrainingCourse.cs). The first and last exercise samples were 403.568 seconds apart. [Lessons 1–12](../art/evidence/online/phone/after/course-1.jpg), [13–24](../art/evidence/online/phone/after/course-2.jpg) and [25–37](../art/evidence/online/phone/after/course-3.jpg) led to [completion](../art/evidence/online/phone/after/Finished.jpg). [Home](../art/evidence/online/phone/after/Home.jpg) opened with zero simulated balance.
+
+To capture the loading states on a fast loopback connection, the [USB relay](../client/Tools/android_relay.py) delayed one response each for [checking the account](../art/evidence/online/phone/after/WalletWait.jpg) and [requesting test funds](../art/evidence/online/phone/after/FundsWait.jpg). The [wallet](../art/evidence/online/phone/after/Faucet.jpg) credited 20.00 simulated test USDC once. See the [earlier loader](../art/evidence/online/phone/before/SignIn.jpg), [original selection](../art/evidence/online/phone/before/Draft.jpg) and [updated selection](../art/evidence/online/phone/after/Draft.jpg). The updated draft shows all 16 portraits, a larger preview, descriptions and the Back button in the scene. [13 diagnostic tests](../art/evidence/online/phone/after/guard-tests.txt) ran without ADB.
+
 ## Android virtual rehearsal
 
 The [virtual device](../art/evidence/online/android-emulator/capture.json) ran the same signed ARM64 APK recorded in the [rehearsal manifest](../art/evidence/online/trio/builds.json). The isolated AOSP API 36 image ran on the Mac. ADB identified the image as an emulator. The Huawei exposed USB interfaces 255/255/0 and 8/6/80, with no debugging interface at 23:43 UTC. No phone account was opened. No Android wallet, phone performance or physical acceptance slot is claimed.
@@ -193,7 +212,7 @@ The isolated billing harness and the [read-only phone audit](../server/tools/cha
 
 The test-only browser profile completed Phantom onboarding after explicit acceptance of its terms on December 17. The [network control](../art/evidence/online/web/Devnet.png) shows Solana Devnet selected. External traffic was blocked during setup. The only imported identity was the project test address `12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H`. The user’s browser profile was never opened. No wallet signature, payment or payout was requested during setup.
 
-At 00:03 UTC on December 18, finalized Devnet slot 534233953 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
+At 00:33 UTC on December 18, finalized Devnet slot 534241389 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
 
 ## Phantom browser sign-in
 

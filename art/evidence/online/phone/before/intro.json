@@ -1,0 +1,22 @@
+{
+  "scenario": "baseline",
+  "physical": true,
+  "apkSha256": "22536873b52521c1cee0f893c730ff496fa62b9a91957769be85b699aef064f8",
+  "startUtcMillis": 1797552677439,
+  "endUtcMillis": 1797552818474,
+  "report": {
+    "framesWithInterval": 1570,
+    "secondsObserved": 26.365,
+    "missingOrDisjointWindows": 0,
+    "meanPresentedFPS": 59.55,
+    "p95FrameMs": 16.7,
+    "peakPssKiB": 802775,
+    "batteryCelsius": [
+      25.0,
+      25.0
+    ],
+    "memorySamples": 5,
+    "temperatureSamples": 5
+  },
+  "segments": 0
+}

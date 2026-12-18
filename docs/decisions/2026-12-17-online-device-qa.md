@@ -12,6 +12,10 @@ Start with `python3 -B client/Tools/android_run.py virtual /private/tmp/new-run`
 
 Use `record` only for in-game footage, `measure` for telemetry, `shot NAME` for a frame and `stop` before leaving the game. The recorder segments long captures at 150 seconds. Stop before switching to Phantom. Inspect only the approved fresh test wallet separately. Verify the cluster, recipient and amount each time. Exit with `quit` so the controller restores the screen setting and releases its mapping.
 
+On a physical phone, use `baseline` for an initial installation of the exact original APK and `handset` for an uncounted release rehearsal. Neither can toggle airplane mode. On this model the USB link can report AC charging. Keep the display on during capture and restore the previous setting when done. If Android lacks `screenrecord`, run [scrcpy](../../client/Tools/android_host_video.py) inside the same controller in video-only mode. Disable input, clipboard sync, audio and playback. Never record wallet onboarding. The [training helper](../../client/Tools/android_training.py) only selects a visible highlighted quiz control after confirming the expected lesson number on the measured landscape layout.
+
+The physical `handset` rehearsal can delay one response by 1.5 seconds via `latency` during simulated pre-queue testing. The flag expires after six seconds. This makes the real waiting state observable on loopback. The controller cannot enable this option in D01–D06. Continue checking foreground and sample timing during scripted pauses.
+
 ## Consequences
 
 Only D04 uses airplane mode. Its [loopback relay](../../client/Tools/android_relay.py) also closes the game's sockets during `outage 8`. Check the server's disconnect and successful resume. A virtual rehearsal only interrupts the relay. Record actual physical frame times, PSS and battery temperature for every phone slot. Retain missing windows explicitly. Never claim a virtual or local run as a phone or MagicBlock acceptance result.

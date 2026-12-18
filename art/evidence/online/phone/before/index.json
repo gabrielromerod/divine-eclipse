@@ -1,0 +1,113 @@
+{
+  "physical": true,
+  "device": "Huawei MNA-LX9",
+  "androidAPI": 31,
+  "game": "com.divineeclipse.game",
+  "apkSha256": "22536873b52521c1cee0f893c730ff496fa62b9a91957769be85b699aef064f8",
+  "width": 1890,
+  "height": 854,
+  "frames": [
+    {
+      "image": "Ra.jpg",
+      "originalSha256": "298e790707f5b9bfff248cf7fae6966b081d09756b3c7e32ae8e9850f2305ae6",
+      "utcMillis": 1797552684980,
+      "sha256": "cf2e03370831f0eae5d1e678250f450d85a900ff9e7cb9a88fa89ca5d7233921"
+    },
+    {
+      "image": "Amaterasu.jpg",
+      "originalSha256": "d5005c4eefdbfd7e695fc9b86b653f47112dbe3c10a35c2bfc788eec8b642484",
+      "utcMillis": 1797552695025,
+      "sha256": "e79f2a2787a75bc2556ed66ac24b36a33ba5809da6a43319a56169a3bd9d51d8"
+    },
+    {
+      "image": "SignIn.jpg",
+      "originalSha256": "78ca9f46b46792d4f0a865c5dfeeaf5350e9d1f604f842869c5c50a4fe10e19d",
+      "utcMillis": 1797552785072,
+      "sha256": "acad238bb44b49f72e3ed8bf24eef60c2fb231c7769df0dd9dec8d093a9928e9"
+    },
+    {
+      "image": "Title.jpg",
+      "originalSha256": "7759617d5d12dea1e6dc817dda2ce108609681fda2682e406d0b3d67c1ad1144",
+      "utcMillis": 1797552743710,
+      "sha256": "3ebe5acb3d80ec661e153f22e6add9c339828db6eab383acf3a17623264d9ee3"
+    },
+    {
+      "image": "MapPrompt.jpg",
+      "originalSha256": "ec2583905c883b4127433f330786c546af1406380d2899e6929b0ee97a7b5e7a",
+      "utcMillis": 1797552919074,
+      "sha256": "80d46476749c34d0ece72e485f5b6e8a1df75e5cb0b5e4e701adf7af0380ec51"
+    },
+    {
+      "image": "Map.jpg",
+      "originalSha256": "17e8f876c875c61111f307f5283e50d73c786b6dfa7efb87418d711cb9a42a79",
+      "utcMillis": 1797552926322,
+      "sha256": "386fcfbe795a09a62cb750548d123516b32f5290174be48f1e8905bfa9a9d2d0"
+    },
+    {
+      "image": "Olympus.jpg",
+      "originalSha256": "55dc663cb033dbd64ba8e981ef8be3875b6e0f751a50b3ef5cd392f792eb7958",
+      "utcMillis": 1797552938687,
+      "sha256": "5d185e2ab2b9f027ae6a08da67ef4641e95ce7c31069819805a1325fbf56e65e"
+    },
+    {
+      "image": "Floor.jpg",
+      "originalSha256": "468ae582c4341316f4f47ffdb11d174222fa8b0b104acaa355d268ffd60f61e7",
+      "utcMillis": 1797553041115,
+      "sha256": "8e5aa8ee946201fe62a6d4b9cfd1eba23fe34ce86d44543484c2e0a30bccb0d6"
+    },
+    {
+      "image": "Altar.jpg",
+      "originalSha256": "09f77c70c122f0df3b9c8efb45e70968380245c822d4749df57bfdef23a8d12b",
+      "utcMillis": 1797553101365,
+      "sha256": "f90ff2803cf5904bd43fe6ae4f02134936694d85db20904c20d4a773de4c20f7"
+    },
+    {
+      "image": "Credits.jpg",
+      "originalSha256": "ecc7b432c3a21e3cdb65707edc559906b55cbe2cbe0d6b9af739969f924d7636",
+      "utcMillis": 1797553108405,
+      "sha256": "ee0515a9e45e0a51bdc2846c31e07ee29fa77d006706003797b99c5fda5093d9"
+    },
+    {
+      "image": "Carrying.jpg",
+      "originalSha256": "8882a8438e2c71e8c692aad930dda93a4412005c9c5f77e6cfc6108e3ff65f5b",
+      "utcMillis": 1797553128385,
+      "sha256": "9cb29fa621b4f1ef9067f2a201a941995f03d5fea56688002802bcea372d06e9"
+    },
+    {
+      "image": "Safe.jpg",
+      "originalSha256": "6896923408a9d0a521b8b036b6ea05218a1fa825e0932c4747a899bd2a61fbdf",
+      "utcMillis": 1797553142469,
+      "sha256": "f802f6a319a57cd86d1d4ce9debf2b6d457952f45582189ebee71d7155e9f844"
+    },
+    {
+      "image": "Outside.jpg",
+      "originalSha256": "3c8cdd291ed8994ecc29d175e46c971306e2afc2c5cc954dedc8cb92b8e3b31f",
+      "utcMillis": 1797553197695,
+      "sha256": "934ae78650ad048bf1b4babe35028d5c2e439ea0a292c7221e5a1a2af09a2932"
+    },
+    {
+      "image": "Inside.jpg",
+      "originalSha256": "6843940ce6c57e53ce7840686f992718d5a3c916405f13a7e3f293b95578ba69",
+      "utcMillis": 1797553209696,
+      "sha256": "4008b562b40c223a89d079bd400cb4ee2f1c40e205832ddc29ba136b19314c5f"
+    },
+    {
+      "image": "Draft.jpg",
+      "originalSha256": "10ed8d9dd81c1541a9b900fec65b9563f9da1e3753b0ea80ac3ad16208fcfb7e",
+      "utcMillis": 1797553342065,
+      "sha256": "5cf90c6af96253f42fa93441b64afd8a801246e22a4993a24abff830ea8d6acd"
+    },
+    {
+      "image": "Home.jpg",
+      "originalSha256": "023d322a6661e4e0316d2cbb2906cde95f255e60bb249222a8d7cfd53b1a7635",
+      "utcMillis": 1797553296187,
+      "sha256": "cd6bfa282d234d66e254070f456c4897a7c791c846d4495e1bd9fc34076d265f"
+    },
+    {
+      "image": "Cancelled.jpg",
+      "originalSha256": "660667e7f99c2c123fad7f7b38f7218b36afe60f601eb6d339784422ea5de3cf",
+      "utcMillis": 1797553357814,
+      "sha256": "4dafa90cbae70f2e9c6e2f4392eaf063603e34bc1bb586186b41415e5c162d3b"
+    }
+  ]
+}

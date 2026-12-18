@@ -9,7 +9,7 @@ The [server prototype](16-gameplay-script.md) implements a four-seat match with 
 ## Server follow-up
 
 - Verify the [approved online rules](decisions/2026-12-17-online-rules.md), including two-minute preparation, contract-funded caches, 16 picks and per-slot pricing. Eclipse start remains at minute 5. See [baseline failures](22-diagnosis.md).
-- Verify [the client journey](17-client-states-and-screens.md) on two computers and physical devices. [Local recovery checks](22-diagnosis.md#recovery-checks) cover process restart and disconnect expiry.
+- Complete [the client journey](17-client-states-and-screens.md) on two computers, a fresh Android test wallet and a signed iPhone. The [Huawei rehearsal](22-diagnosis.md#physical-android-rehearsal) is simulated. [Local recovery checks](22-diagnosis.md#recovery-checks) cover process restart and disconnect expiry.
 - Test the contract and split controls with human teammates. Test willing partners reaching the same altar after agreeing on the split. Validate the operator console separately from its API.
 - Move tutorial completion and portrait choice into the shared profile when its API supports them. Until then the Live adapter stores these fields locally and the queue gate is client-side.
 

@@ -12,7 +12,7 @@ In a browser, select **Play** on the loading page to activate audio. Keep the sa
 
 1. The [opening film](../art/renders/cinematic/contact-sheet.jpg) plays once. After three seconds **Skip intro** becomes available. Choose **Play** on the title screen, accept the test-funds notice and sign in with a development name. Never enter a secret or seed phrase.
 2. Choose a nickname, country and portrait. Complete the interactive tutorial. The sample wallet is free and separate. Replay from Home or Settings. **Practice** opens the original free arena with all 16 champions. [Sun Trial](../client/Divine%20Eclipse/Assets/Scenes/SunTrial.unity) is a separate short game.
-3. On Home, open **Wallet** and request test funds. Choose an armor stake, then **Find a match** to wait for seats or **Play now with bots** for immediate bot fill. In the mock, three bots fill the other seats. Choose among [16 champions](decisions/2026-12-17-sixteen-champion-pick.md) or keep your assignment. Use **Customize armor** to change the initial split by slot, then **Review total**. Selection and payment share one deadline. Both the expanded roster and [slot pricing](decisions/2026-12-17-armor-items-per-slot.md) await team consensus.
+3. On Home, open **Wallet** and request test funds. Choose an armor stake, then **Find a match** to wait for seats or **Play now with bots** for immediate bot fill. In the mock, three bots fill the other seats. Choose among [16 champions](decisions/2026-12-17-sixteen-champion-pick.md) or keep your assignment. Use **Customize armor** to change the initial split by slot, then **Review total**. Selection and payment share one deadline. The expanded roster and [slot pricing](decisions/2026-12-17-armor-items-per-slot.md) are [approved](decisions/2026-12-17-online-rules.md).
 4. Review the ticket and stake together. Approve one simulated payment. Watch the champion reveal while the client opens the arena. Movement, combat, contracts, armor and the remaining players determine the result.
 5. Select **View results**. Compare the provisional total with the net wallet change after ticket and stake. **Check settlement** retrieves the final receipt. From Home use **History** for that match, **Wallet** for activity, **Profile** for career statistics and **Rankings** for the pantheon table.
 
@@ -164,6 +164,8 @@ Open **Developer tools** on the title screen or Home while using Mock. Choose **
 Live uses player-visible data only. Store the tutorial and portrait preferences locally until the profile service provides fields for them. The player API does not supply a complete wallet history, operator transfer details or a server-side onboarding gate. Show unavailable details honestly. Refer to [§13](13-system-map-and-endpoints.md) for planned capabilities.
 
 ## Verification results
+
+The [physical Android rehearsal](22-diagnosis.md#physical-android-rehearsal) covers all 37 training steps, the map, the simulated wallet and champion draft on a Huawei MNA-LX9. Mobile Phantom approval and Devnet settlement remain unverified.
 
 The [online client check](22-diagnosis.md#unity-online-client) covers selection from 16 champions, custom armor, simulated payment, reconnect, settlement, stats and rankings. The [two-platform rehearsal](22-diagnosis.md#webgl-and-native-rehearsal) and [browser wallet check](22-diagnosis.md#phantom-browser-sign-in) cover the release branch. The gallery and earlier build evidence below predate these changes.
 

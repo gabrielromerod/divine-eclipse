@@ -12,6 +12,8 @@ import select
 from android_target import Device, exclusive, require, test_args
 from android_metrics import Monitor, summary
 from android_record import Recording
+from android_host_video import HostRecording
+from android_training import advance, ACTIONS
 from android_relay import UsbRelay, outage
 
 
@@ -24,12 +26,12 @@ def run(args):
     apk = device.prepare(args)
     folder.mkdir(mode=0o700)
     stats = Monitor(device.shell)
-    film = Recording(device, folder)
+    film = (Recording if device.virtual or device.shell("command -v screenrecord || true") else HostRecording)(device,folder)
     info = {"scenario":args.target, "physical":not device.virtual, "apkSha256":apk, "startUtcMillis":round(time()*1000)}
     samples = []
     next_poll = 0
     with ExitStack() as stack:
-        relay = stack.enter_context(closing(UsbRelay())) if args.target in {"D04", "virtual"} else None
+        relay = stack.enter_context(closing(UsbRelay())) if args.target in {"D04", "virtual", "handset"} else None
         port = relay.port if relay else 5199
         stack.enter_context(device.connected(port))
         if args.launch:
@@ -43,20 +45,37 @@ def run(args):
                 samples.append(result)
                 log.write(json.dumps(result)+"\n")
 
+            def capture(name):
+                require(device.focus(),"Focus changed")
+                shot = device.call("exec-out","screencap","-p",raw=True)
+                require(device.focus() and shot.startswith(b"\x89PNG"),"Unverified capture")
+                if (folder/(name+".png")).exists():
+                    name += "-"+str(round(time()*1000))
+                with (folder/(name+".png")).open("xb") as out:
+                    out.write(shot)
+                note("capture",name=name,sha256=hashlib.sha256(shot).hexdigest())
+                return shot
+
             enabled = False
+
+            def watch():
+                nonlocal next_poll, enabled
+                if not (enabled or film.pipe) or monotonic()<next_poll:
+                    return
+                next_poll = monotonic()+0.75
+                if not device.focus():
+                    film.stop()
+                    enabled = False
+                    note("focus lost")
+                    print("Capture stopped. Return to Divine Eclipse before resuming.",flush=True)
+                else:
+                    film.rotate()
+                    if enabled:
+                        sample()
+
             try:
                 while True:
-                    if (enabled or film.pipe) and monotonic()>=next_poll:
-                        next_poll = monotonic()+0.75
-                        if not device.focus():
-                            film.stop()
-                            enabled = False
-                            note("focus lost")
-                            print("Capture stopped. Return to Divine Eclipse before resuming.",flush=True)
-                        else:
-                            film.rotate()
-                            if enabled:
-                                sample()
+                    watch()
                     if not select.select([sys.stdin],[],[],0.25)[0]:
                         continue
                     text = sys.stdin.readline()
@@ -77,33 +96,46 @@ def run(args):
                     elif not device.focus():
                         print("Game must be in the foreground",flush=True)
                         continue
+                    elif op=="latency" and args.target=="handset" and not rest:
+                        relay.delay_next_response()
                     elif op=="measure":
                         enabled = True
                     elif op=="record":
                         film.start()
                         enabled = True
                     elif op=="shot" and len(rest)==1 and re.fullmatch("[A-Za-z0-9-]{1,42}",rest[0]):
-                        shot = device.call("exec-out","screencap","-p",raw=True)
-                        require(device.focus() and shot.startswith(b"\x89PNG"),"Unverified capture")
-                        with (folder/(rest[0]+".png")).open("xb") as out:
-                            out.write(shot)
-                        note("capture",name=rest[0],sha256=hashlib.sha256(shot).hexdigest())
+                        capture(rest[0])
+                    elif op=="lesson" and args.target in {"baseline","handset"} and rest and not enabled and not film.pipe and all(
+                            n.isdecimal() and int(n) in ACTIONS for n in rest):
+                        advance(device,capture,map(int,rest))
+                    elif op=="pause" and len(rest)==1 and rest[0].isdigit() and 0<int(rest[0])<=3000:
+                        deadline = monotonic()+int(rest[0])/1000
+                        while monotonic()<deadline:
+                            watch()
+                            sleep(max(0,min(0.2,deadline-monotonic())))
+                    elif op=="alias" and args.target in {"virtual","baseline","handset"} and not rest:
+                        name = {"virtual":"androidridge", "baseline":"ridgeold", "handset":"ridgetrial"}[args.target]
+                        device.shell("input text "+name)
                     elif op in {"tap","swipe"} and len(rest)==(2 if op=="tap" else 5) and all(
                             re.fullmatch("[0-9]{1,4}",n) for n in rest):
                         device.shell("input "+op+" "+" ".join(rest))
                     elif op=="outage" and relay and len(rest)==1 and rest[0].isdecimal() and 2<=int(rest[0])<=30:
-                        with outage(device, relay):
-                            note("cut",airplane=not device.virtual)
+                        with outage(device, relay, airplane=args.target=="D04"):
+                            note("cut",airplane=args.target=="D04")
                             deadline = monotonic()+int(rest[0])
+                            capture_at = monotonic()+1.25
                             while monotonic()<deadline:
                                 require(device.focus(),"Focus changed")
+                                if capture_at and monotonic()>=capture_at:
+                                    capture("Cut-"+str(round(time()*1000)))
+                                    capture_at = None
                                 film.rotate()
                                 if enabled:
                                     sample()
                                 sleep(0.6)
                         note("restored")
                     else:
-                        print("Use measure, record, shot NAME, tap X Y, swipe X Y X Y MS, outage SEC, stop, status, restore, quit",
+                        print("Use measure, record, shot NAME, alias (rehearsal), latency (handset), lesson N, pause MS, tap X Y, swipe X Y X Y MS, outage SEC, stop, status, restore, quit",
                               flush=True)
                         continue
                     note(op)
