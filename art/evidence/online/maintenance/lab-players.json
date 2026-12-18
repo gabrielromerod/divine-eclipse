@@ -1,0 +1,159 @@
+{
+  "scope": "Offline only. MatchLab, two in-memory VMs, disposable signers. No Devnet or acceptance credit.",
+  "level": "normal",
+  "kind": "players",
+  "build": {
+    "clock": "system",
+    "programSha256": "98c91ad549b0f33455b91c3117b06a4f918bdc54cc117e4d2bf7698c2efe12f7",
+    "dlls": {
+      "MatchLab": "056bc74c90569223ebd8f1175892a5ad6cecc60430fad0ebcc172ca81f29855b",
+      "Api": "7244e2ca0ec1775f1d562332a8a94bb6c6864536e46d7323b52f2de8ce8f9c19",
+      "Core": "f837430d5595377fcd535c00380c98da96c8c9bc027eb7d0c8799892dacac1ec",
+      "Combat": "da591a595a635503a16d391dabf585e70f02a4bb369d2421278cbe67a3938f3f",
+      "Persistence": "11298c3e831cbdb6c8150fcb0ebc585b439ff94d514be0e1641c3a7ac6062d24",
+      "Solana": "a3834a55543404882857eb1dab8a8b1479e5246e0155ba25f67b4bce41c54f0d"
+    }
+  },
+  "actions": [
+    {
+      "seat": 0,
+      "champion": "Amaterasu",
+      "inputs": 2512,
+      "attacksAndAbilities": 119,
+      "abruptReversals": 54,
+      "longestUninterruptedStopSeconds": 30,
+      "longestFixedDirectionSeconds": 1.3
+    },
+    {
+      "seat": 1,
+      "champion": "Horus",
+      "inputs": 1325,
+      "attacksAndAbilities": 35,
+      "abruptReversals": 10,
+      "longestUninterruptedStopSeconds": 29,
+      "longestFixedDirectionSeconds": 1.03
+    },
+    {
+      "seat": 2,
+      "champion": "Ares",
+      "inputs": 1382,
+      "attacksAndAbilities": 40,
+      "abruptReversals": 2,
+      "longestUninterruptedStopSeconds": 0.83,
+      "longestFixedDirectionSeconds": 0.6
+    },
+    {
+      "seat": 3,
+      "champion": "Pachamama",
+      "inputs": 2527,
+      "attacksAndAbilities": 71,
+      "abruptReversals": 50,
+      "longestUninterruptedStopSeconds": 29.07,
+      "longestFixedDirectionSeconds": 0.9
+    }
+  ],
+  "configStatus": 200,
+  "operatorStatus": 404,
+  "checkpointOffsetsSeconds": [
+    0,
+    30,
+    61,
+    90,
+    120,
+    150,
+    180,
+    210
+  ],
+  "network": [
+    {
+      "seat": 0,
+      "frames": 2512,
+      "resumes": 2,
+      "steps": 7592,
+      "orders": 2635,
+      "errors": [],
+      "observedLedgerEvents": 39,
+      "movement": {
+        "stuckRecoveries": 0,
+        "detours": 65,
+        "maxNoProgressSeconds": 2,
+        "maxInactiveSeconds": 30.2
+      }
+    },
+    {
+      "seat": 1,
+      "frames": 2532,
+      "resumes": 1,
+      "steps": 7592,
+      "orders": 1362,
+      "errors": [],
+      "observedLedgerEvents": 39,
+      "movement": {
+        "stuckRecoveries": 0,
+        "detours": 44,
+        "maxNoProgressSeconds": 0.7,
+        "maxInactiveSeconds": 29.3
+      }
+    },
+    {
+      "seat": 2,
+      "frames": 2531,
+      "resumes": 1,
+      "steps": 7592,
+      "orders": 1424,
+      "errors": [],
+      "observedLedgerEvents": 39,
+      "movement": {
+        "stuckRecoveries": 6,
+        "detours": 43,
+        "maxNoProgressSeconds": 2.6,
+        "maxInactiveSeconds": 2.6
+      }
+    },
+    {
+      "seat": 3,
+      "frames": 2530,
+      "resumes": 1,
+      "steps": 7592,
+      "orders": 2600,
+      "errors": [],
+      "observedLedgerEvents": 39,
+      "movement": {
+        "stuckRecoveries": 1,
+        "detours": 54,
+        "maxNoProgressSeconds": 2.5,
+        "maxInactiveSeconds": 29.5
+      }
+    }
+  ],
+  "confirmedClientReceipts": 4,
+  "releaseRejectedSyntheticWires": true,
+  "events": 39,
+  "checkpoints": 8,
+  "deposits": 4,
+  "lostSettlementReplies": 1,
+  "settlements": 1,
+  "receipts": 4,
+  "incoming": [
+    2000000,
+    2000000,
+    2000000,
+    2000000
+  ],
+  "payout": [
+    3011664,
+    675000,
+    1241666,
+    2071666
+  ],
+  "reserve": 1000004,
+  "accounts": 15,
+  "residue": 0,
+  "stakes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "decisions": []
+}

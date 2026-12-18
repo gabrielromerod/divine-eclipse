@@ -145,6 +145,16 @@ Two surviving clients made few decisions late in that run. The [saved commands](
 
 The [navigation tests](../server/tools/online/headless.test.mjs) cover 143 static sites, including safe approaches to the two closed Inca passes. They also exercise concealed targets, return to the safe zone, sanctuary delivery, a blocked route and holding the relic. The [steering decision](decisions/2026-12-17-online-test-routes.md) applies only to automated clients.
 
+The [second network run](../art/evidence/online/maintenance/lab-players.json) drew the same four champions. All four saw all 39 events, agreed on the one confirmed settlement and reported zero client errors. The first seat reconnected. Eight checkpoints spanned 210 seconds. All 15 accounts closed at zero.
+
+| Longest uninterrupted input or observation | Earlier run | After routing |
+| --- | ---: | ---: |
+| Stop without an attack or ability | 144.73 s | 30.00 s |
+| Same movement direction without an attack or ability | 141.37 s | 1.30 s |
+| Requested travel without at least 0.6 m of movement | Unmeasured | 2.6 s |
+
+The command audit splits intervals at an attack, ability or missing input stream. A stop can include guarding an objective. The new clients detected seven instances of stalled travel and tried a detour. These two matches differed in length and combat, so they do not measure a general performance gain.
+
 The [four-bot run](../art/evidence/online/maintenance/lab-bots.json) used the same executable with no public configuration or operator endpoint. Four zero-stake seats generated 520 decisions and 51 events. Eleven checkpoints spanned 300 seconds. Payouts totaled 6,949,998 units and the reserve received 1,050,002. The worker recovered one lost settlement reply and all 15 accounts closed at zero. These are offline VM results.
 
 ### Two crashes with outstanding credits

@@ -308,6 +308,7 @@ Local branch `release/online-multiplayer` from `42474a78`. Baseline → visual p
 - A synthetic HTTP 429 reproduced WRONG_VALIDATOR for an unavailable identity. Classify missing proof as retryable while refusing all disputed responses and respecting Retry-After. Recorded `docs/decisions/2026-12-17-online-validator-outage.md`.
 - The offline validator checks passed after accounting for the advancing test clock. A read-only check matched the configured validator and Devnet genesis through the revised guard at 04:12 UTC. See `art/evidence/online/maintenance/validator.json` and the SDK references. No signing or submission.
 - All 33 offline JavaScript bridge checks and two Python funding-guard tests passed. The documentation scan checked 7,260 relative references without missing files or anchors. The release service remains in simulated local mode.
+- The same four champions finished the revised network test. All clients saw all 39 events and verified one settlement after a lost reply. Travel stalls lasted at most 2.6 s. All 15 accounts closed. See `art/evidence/online/maintenance/lab-players.json`. This is an offline test with zero acceptance credit.
 
 ## Unity player journey · 2026-12-16
 
