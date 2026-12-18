@@ -1,0 +1,37 @@
+{
+  "scope": "Cancelled offline VM match. Two disposable signatures, alternate authority, no broadcast or acceptance credit.",
+  "deadlineSeconds": 60,
+  "initiallyRecognized": [
+    3000000,
+    0,
+    0,
+    0
+  ],
+  "received": [
+    3000000,
+    2000000,
+    0,
+    0
+  ],
+  "refunds": [
+    3000000,
+    2000000,
+    0,
+    0
+  ],
+  "reserve": 0,
+  "events": [
+    "join",
+    "cancel",
+    "late_refund"
+  ],
+  "root": "5cecae5d814245cb478b139a6aafd1665b010d96cbd2caaa5b1bab1dd02b4c05",
+  "clientReceipts": 4,
+  "accounts": 4,
+  "residue": 0,
+  "payments": 2,
+  "transfers": 2,
+  "settlements": 1,
+  "lostSettlementReplies": 1,
+  "invalidEvidenceRejected": 6
+}

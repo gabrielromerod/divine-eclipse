@@ -88,7 +88,7 @@ The first ticket trial exposed a [cold-start race](decisions/2026-12-17-online-q
 
 The original server used an unobstructed square and an older layout. The [Unity export](../client/Divine%20Eclipse/AgentScripts/ExportSurface.cs) samples walkability, millimeter floor height, obstructions and two closing passes on a 0.25 m grid. Its header binds the grid to the SHA-256 of the map. Regenerate with `python3 server/tools/export_combat_data.py --layout-only` at the repository root, then `unity command script run --file AgentScripts/ExportSurface.cs --entry ExportSurface.Export --timeout 180` in the Unity project with Menu open. Recheck the [routes](../server/tests/Divine.Tests/NavigationTests.cs) after any geometry change. This is a sampled approximation of Unity collision.
 
-[187 tests](../art/evidence/online/navigation.txt) passed after switching smoothing to cell traversal. Each of the four primary spawns reached 48 destinations in both pass states. The [visibility tests](../server/tests/Divine.Tests/VisibilityTests.cs) check concealed carriers, visible targeting, the six-tick cap and the 300/301-step last-hit boundary. Unity compiled the mirror with zero errors. Phone testing remains open.
+[187 tests](../art/evidence/online/navigation.txt) passed after switching smoothing to cell traversal. Each of the four primary spawns reached 48 destinations in both pass states. The [visibility tests](../server/tests/Divine.Tests/VisibilityTests.cs) check concealed carriers, visible targeting, the six-tick cap and the 300/301-step last-hit boundary. Unity compiled the mirror with zero errors. The [handset tests](#physical-android-rehearsal) cover movement during play. The exhaustive sweep ran on the development machine.
 
 ## Bot calibration
 
@@ -145,6 +145,8 @@ Two surviving clients made few decisions late in that run. The [saved commands](
 
 The [navigation tests](../server/tools/online/headless.test.mjs) cover 143 static sites, including safe approaches to the two closed Inca passes. They also exercise concealed targets, return to the safe zone, sanctuary delivery, a blocked route and holding the relic. The [steering decision](decisions/2026-12-17-online-test-routes.md) applies only to automated clients.
 
+The [four-bot run](../art/evidence/online/maintenance/lab-bots.json) used the same executable with no public configuration or operator endpoint. Four zero-stake seats generated 520 decisions and 51 events. Eleven checkpoints spanned 300 seconds. Payouts totaled 6,949,998 units and the reserve received 1,050,002. The worker recovered one lost settlement reply and all 15 accounts closed at zero. These are offline VM results.
+
 ### Two crashes with outstanding credits
 
 In the [isolated restart test](../art/evidence/online/maintenance/restart-vm.json) the four HTTP clients used disposable keys. A second signer and a zero blockhash kept the envelopes unusable on Devnet. The release verifier rejected them. The [test host](decisions/2026-12-17-online-vm-restart.md) checked their signatures before the offline VMs executed them without signature verification.
@@ -155,6 +157,12 @@ In the [isolated restart test](../art/evidence/online/maintenance/restart-vm.jso
 | The VM had applied the transfer and the API had received no reply | All four transfers were pending on disk. Recovery found the signed job, matched the original tickets, ledger and payout IDs, and closed all four payments with one settlement. |
 
 The test advanced the phase clock manually. The worker replayed 31 checkpoints and reconciled 27 events. The four clients checked their results and receipts against the database. Four tickets and one stake contributed 9,000,000 test units. Payouts totaled 8,200,000 and the reserve received 800,000. The residual was zero. This exercises recovery only. Physical D06 still needs a Devnet transaction, a MagicBlock receipt and phone evidence.
+
+### Funding expired with two deposits
+
+One of the four players bought a 2.00 ticket with 1.00 of armor in test USDC. A second 2.00 ticket landed in the test VM before the deadline, but the worker had no receipt at expiry. The third seat obtained a quote and left it unsigned. The last seat requested no quote.
+
+At second 60 the room cancelled. The first player saw a pending 3.00. The worker sent nothing until it reconciled the second receipt. The [offline result](../art/evidence/online/maintenance/refund-vm.json) records one settlement, two transfers of 3.00 and 2.00, zero for both unpaid seats, no reserve and zero left in all four accounts. The worker recovered a lost settlement reply. All four HTTP views agreed with the transfer queue and history. The [independent check](../server/tools/chain/refund-report.mjs) recomputed the three-event root and rejected six altered records. The [test](decisions/2026-12-17-online-late-refund.md) used disposable signers and in-memory token accounts. It cannot count as a completed match.
 
 ### Phone admission
 
@@ -358,7 +366,7 @@ The local API applied migration 6 to a backed-up schema 5 database. The [compari
 
 [Seven host tests and LiteSVM](../art/evidence/online/ledger-program.txt) passed against the [Anchor program](../programs/README.md). The in-memory test executes the SBF binary and SPL token transfers. A negative regression reproduced a one-unit seat swap in a cancellation. The fixed program refunds unequal seats exactly, rejects a retained reserve and leaves the unpaid seat untouched. Duplicate payment and settlement attempts fail. A wrong fourth destination rolls back the other transfers. Simulated attestation leaves all test token balances unchanged. Rust and JavaScript agree on both mode-specific journal hashes. The test supplies signer flags, a stand-in for the Magic executable check and a returned-journal fixture. It does not execute a real MagicBlock commit.
 
-At finalized Devnet slot 534278467 on December 18 at 03:00 UTC the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. The next rent query returned 1,057,678,675 lamports for 410,621 bytes of program data with no extra allocation. The prior exact-refund build was 410,880 bytes. Devnet reported 1,058,461,475 lamports for a 410,925-byte program data account and 2,116,477,475 for twice the code capacity. The [current target](decisions/2026-12-17-online-sbpf-v3.md) is the 386,336-byte SBPFv3 build. Its program data requires 995,260,675 lamports at the observed quote. Recalculate before deployment. No deployment, funded seats or live ER receipts yet.
+At finalized Devnet slot 534294553 on December 18 at 04:05 UTC the treasury held 20 test USDC and zero lamports. The first 408,056-byte SBF build needed over 1.05 Devnet SOL for program data alone. The fee-reclaim change brought the binary to 410,576 bytes. The next rent query returned 1,057,678,675 lamports for 410,621 bytes of program data with no extra allocation. The prior exact-refund build was 410,880 bytes. Devnet reported 1,058,461,475 lamports for a 410,925-byte program data account and 2,116,477,475 for twice the code capacity. The [current target](decisions/2026-12-17-online-sbpf-v3.md) is the 386,336-byte SBPFv3 build. Its program data requires 995,260,675 lamports at the observed quote. Recalculate before deployment. No deployment, funded seats or live ER receipts yet.
 
 ### Recorded ledgers in LiteSVM
 
@@ -383,6 +391,10 @@ The [simulated receipt guard](decisions/2026-12-17-online-attestation.md) caught
 The [schema 5 checks](../art/evidence/online/settlement-tests.txt) passed on the release branch. The [worker tests](../server/tests/Divine.Tests/Chain/ProofTests.cs) exercise short outage recovery, holding at exactly 900 seconds, release with fresh verification, event corruption, a lost response after settlement, simulation isolation, operator cancellation and recovery of a late ticket. [Wire tests](../server/tests/Divine.Tests/Chain/WireTests.cs) check the SBF vectors and bind the player's signature to one quote. The [server test double](../server/tests/Divine.Tests/Chain/MemoryRollup.cs) cannot transfer tokens. The live adapter's read-only preflight returned `PROGRAM_UNAVAILABLE`, as expected before deployment.
 
 The server offers simulated matches with `Ledger=local` by default. A judge deployment uses `Ledger=magicblock` for both modes. `Wallet=solana` adds the funded queue and refuses the local-only setting. Review [the account model](../programs/README.md), [operator holds](10-reconnection-and-failures.md#settlement-delays) and [versioned schema](20-database.md#versioned-migrations-and-recovery) before enabling it.
+
+### Receipt conflicts
+
+Two [worker cases](../server/tests/Divine.Tests/Chain/ReceiptConflictTests.cs) reproduced a signature already recorded against another job. The database preserved the original receipt, but the worker scheduled a retry. The [fix](decisions/2026-12-17-online-worker-conflicts.md) holds the room immediately and alerts the operator. Both tests checked zero sends before release and one settlement after successful verification. A third test shows that an unresolved payment mismatch stops the room again on operator review. The [Debug and Release checks](../art/evidence/online/maintenance/worker-conflicts.txt) each passed all 282 tests.
 
 ### Missing transaction status
 

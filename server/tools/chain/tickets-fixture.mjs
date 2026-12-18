@@ -82,6 +82,11 @@ export async function disposableTickets(snapshot,roster,bots=null,zeroStake=fals
     vm.apply(q);
     applied.set(label,signature);
     trace('applied');
+    // The deposit landed before expiry. Withhold only the receipt until the host has cancelled.
+    if(!bots&&!zeroStake&&q.op==='deposit'&&q.seat===1&&existsSync('delay-second-receipt')){
+      interrupted=true;
+      trace('defer-second');return {error:'CHAIN_UNAVAILABLE'};
+    }
     if(!bots&&!zeroStake&&q.op==='checkpoint'&&q.index===1){
       interrupted=true;
       trace('pause');return {error:'CHAIN_UNAVAILABLE'};

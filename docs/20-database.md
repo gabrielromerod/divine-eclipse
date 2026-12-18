@@ -50,7 +50,7 @@ erDiagram
 1. Sign in writes `challenges` then `sessions`. The nickname goes to `profile_info`.
 2. A ticket confirmation writes `chain_payments` and the match ledger (`ledger_events`).
 3. At the end of play the authority closes the pot. Simulated wallet credits and the local result commit together. Devnet wins and stats wait for the verified settlement receipt.
-4. The payout worker compares the room's receipts, every event, balances, closing amounts and returned journal. It confirms the whole `chain_transfers` group once. [Operator review](10-reconnection-and-failures.md#settlement-delays) cannot bypass those checks.
+4. The payout worker compares the room's receipts, every event, balances, closing amounts and returned journal. It confirms the whole `chain_transfers` group once. [Operator review](10-reconnection-and-failures.md#settlement-delays) cannot bypass those checks. A [signature conflict](decisions/2026-12-17-online-worker-conflicts.md) leaves the original row in `chain_attempts` intact and records the hold in `chain_alerts`.
 5. `GET /me/stats` reads `player_stats` and the latest matches. `GET /catalog/...` reads the code catalogs.
 
 ## Demo data

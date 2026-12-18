@@ -28,7 +28,7 @@ The [simulated phone test](22-diagnosis.md#physical-four-seat-recovery) resumed 
 
 The [rollup decision](decisions/2026-12-17-online-ledger.md) keeps the game playable on the local ledger during an outage. Show the pending amount and reason from `GET /matches/{id}/proof`. A Solana payout must wait for matching receipts, a verified event chain, an empty pot and the returned account. The server backs off between attempts. A mismatch immediately holds the room. After 15 minutes of failed verification the server stops sending for that room and records an operator alert.
 
-Use the authenticated local `GET /operator/settlements/alerts` and `POST /operator/settlements/{id}/release` or `/cancel` routes. Release rechecks proof. Cancellation cannot replace a potentially accepted settlement. Reconcile the signature first. A deposit found after funding timeout joins the same verified refund. The [local checks](22-diagnosis.md#verified-worker) use a test double.
+Use the authenticated local `GET /operator/settlements/alerts` and `POST /operator/settlements/{id}/release` or `/cancel` routes. Release rechecks proof. Cancellation cannot replace a potentially accepted settlement. Reconcile the signature first. A deposit found after funding timeout joins the same verified refund. The [late-receipt rehearsal](22-diagnosis.md#funding-expired-with-two-deposits) returned exactly two entries after a four-seat timeout in isolated test VMs. [Duplicate signature tests](22-diagnosis.md#receipt-conflicts) verify immediate holds and rechecks on release.
 
 ## Cancellations after a verifiable server failure
 

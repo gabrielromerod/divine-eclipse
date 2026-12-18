@@ -20,6 +20,11 @@ namespace Divine.Api.Chain
                 await Advance(frame,stop);
             }
             catch(InvalidOperationException e) when(e.Message=="PROOF_CHANGED"){ }
+            // A different receipt owner is a proof conflict, even if the write rolled back.
+            catch(InvalidOperationException e) when(e.Message is "SIGNATURE_REUSED" or "PAYMENT_MISMATCH")
+            {
+                recovery.Fail(record,now,e.Message,true);
+            }
             catch(Exception e) when(e is InvalidDataException or OverflowException or System.Text.Json.JsonException)
             {
                 string detail=e is InvalidDataException?e.Message:"INVALID_STORED_DATA";

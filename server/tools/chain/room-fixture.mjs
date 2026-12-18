@@ -58,6 +58,7 @@ export function vmRoom(snapshot,players){
     }else if(q.op==='settle'){
       const settled=roomState(base.getAccount(room),q);
       assert.ok(settled.closed&&settled.root===q.root);
+      assert.equal(settled.cancelled,Boolean(q.cancelled));
 
       if(sim)assert.deepEqual([...settled.amounts,...settled.received,settled.reserve],Array(9).fill(0));
       else{
