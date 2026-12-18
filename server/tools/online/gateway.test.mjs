@@ -8,11 +8,13 @@ import {createGateway} from "./gateway.mjs";
 test("only explicitly public player routes reach the API",()=>{
   for(const [method,url] of [["GET","/config"],["GET","/matches/m77/ledger?after=5"],
     ["WS","/ws/matches/m3"],["POST","/matches/m3/contracts/c1/coop/respond"],
-    ["POST","/matches/m22/payment-confirm"],["DELETE","/queue"]])assert(allows(method,url));
+    ["POST","/matches/m22/leave-reviewed"],["POST","/matches/m22/payment-confirm"],["DELETE","/queue"]])assert(allows(method,url));
   for(const route of ["/operator","/operator/clock/advance","/operator/settlements","/debug",
     "/me/dev-mode","/api/../operator","/ws/matches/m4?q=x","/matches/m29/../operator",
     "/config#x","//operator","/matches/%2e%2e/operator","/auth/check","/lab/bots"])
     for(const verb of ["GET","POST","WS","DELETE"])assert(!allows(verb,route));
+  assert(!allows("GET","/matches/m22/leave-reviewed"));
+  assert(!allows("POST","/matches/m22/leave-reviewed/replay"));
   assert(!allows("POST","/config"));assert(!allows("GET","/queue"));
 });
 

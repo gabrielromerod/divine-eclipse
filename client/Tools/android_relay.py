@@ -3,7 +3,7 @@ import select
 import socket
 import socketserver
 import threading
-from time import sleep, monotonic
+from time import sleep, monotonic, time
 from contextlib import contextmanager
 
 
@@ -22,6 +22,12 @@ class Forward(socketserver.BaseRequestHandler):
                         block = active.recv(65536)
                         if not block:
                             return
+                        if active is self.request and target.take_exit(block):
+                            # Only this connection waits. Never log, rewrite or retry the request.
+                            sleep(8)
+                            if target.blocked or current != target.generation:
+                                return
+                            target.exit_window["resumedMs"] = round(time()*1000)
                         if active is peer and target.take_delay():
                             sleep(1.5)
                             if target.blocked or current != target.generation:
@@ -41,6 +47,8 @@ class UsbRelay(socketserver.ThreadingTCPServer):
         self.port = self.server_address[1]
         self._delay_lock = threading.Lock()
         self._expiry = 0
+        self._exit_expiry = 0
+        self.exit_window = {}
         self.worker = threading.Thread(target=self.serve_forever, daemon=True)
         self.worker.start()
 
@@ -53,6 +61,35 @@ class UsbRelay(socketserver.ThreadingTCPServer):
         with self._delay_lock:
             expiry, self._expiry = self._expiry, 0
             return monotonic() < expiry
+
+    def delay_next_exit(self):
+        """One in-flight review on an isolated local simulation. Never enabled on acceptance slots."""
+        import http.client
+        import json
+        conn = http.client.HTTPConnection("127.0.0.1",5199,timeout=3)
+        try:
+            conn.request("GET","/config")
+            response = conn.getresponse()
+            data = json.loads(response.read(65536)) if response.status==200 else {}
+            if data.get("modes")!=["simulated"] or data.get("ledger")!="local":
+                raise RuntimeError("Use a local simulation only")
+        finally:
+            conn.close()
+        with self._delay_lock:
+            if self.exit_window or self._exit_expiry>monotonic():
+                raise RuntimeError("Review delay is single use")
+            self._exit_expiry = monotonic()+12
+
+    def take_exit(self, block):
+        import re
+        if not self._exit_expiry or not re.match(rb"POST /matches/m[0-9]+/leave-reviewed HTTP/1\.[01]\r\n",block):
+            return False
+        with self._delay_lock:
+            expiry, self._exit_expiry = self._exit_expiry, 0
+            if monotonic()>=expiry:
+                return False
+            self.exit_window = {"receivedMs":round(time()*1000)}
+            return True
 
     def interrupt(self):
         self.blocked = True

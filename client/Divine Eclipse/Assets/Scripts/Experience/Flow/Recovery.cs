@@ -142,7 +142,7 @@ namespace DivineEclipse.Experience
             int gen=Generation;
             try
             {
-                if(!Match.Eliminated&&!Match.Terminal)await host.Leave(Match.Id);
+                if(!Match.Eliminated&&!Match.Terminal&&host is MockBackend demo)await demo.Leave(Match.Id);
                 if(gen!=Generation)return;
                 if(Match.Abandoned)ExplainExit();
                 else if(Match.Terminal)FinishRoute();

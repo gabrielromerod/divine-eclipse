@@ -4,6 +4,22 @@ namespace Divine.Tests.Api
 {
     public sealed class OnlineLobbyTests
     {
+        [Theory]
+        [InlineData("simulated")]
+        [InlineData("solana")]
+        public async Task RejectInvalidAutomaticSplitBeforeCreatingASeat(string mode)
+        {
+            using var rig = new ApiRig("solana");
+            using var player = mode=="solana" ? await new TestWallet().Login(rig) : await rig.Login("guest-tiers");
+            var invalid = await player.PostAsJsonAsync("/queue", new {mode, stake=1_000_000});
+            Assert.Equal(System.Net.HttpStatusCode.BadRequest, invalid.StatusCode);
+            Assert.Equal("BAD_LOADOUT", (await ApiRig.Json(invalid)).GetProperty("code").GetString());
+            var valid = await player.PostAsJsonAsync("/queue", new {mode, stake=1_000_000, pieces=new[] {0,1_000_000,0}});
+            valid.EnsureSuccessStatusCode();
+            (await player.DeleteAsync("/queue")).EnsureSuccessStatusCode();
+            (await player.PostAsJsonAsync("/queue", new {mode, stake=3_000_000})).EnsureSuccessStatusCode();
+        }
+
         [Fact]
         public async Task QueuePreservesChosenSlotsAndRejectsAnInconsistentQuote()
         {

@@ -132,6 +132,8 @@ def run(args):
                         enter_endpoint(device,args,remote,relay)
                     elif op=="latency" and args.target=="handset" and relay is not None and not rest:
                         relay.delay_next_response()
+                    elif op=="delayexit" and args.target=="handset" and relay is not None and not rest:
+                        relay.delay_next_exit()
                     elif op=="measure":
                         enabled = True
                     elif op=="record":
@@ -171,7 +173,7 @@ def run(args):
                                 sleep(0.6)
                         note("restored")
                     else:
-                        print("Use measure, record, shot NAME, alias (rehearsal), latency (handset), lesson N, pause MS, tap X Y, swipe X Y X Y MS, outage SEC, stop, status, restore, quit",
+                        print("Use measure, record, shot NAME, alias (rehearsal), latency or delayexit (local handset), endpoint, loopback, lesson N, pause MS, tap X Y, swipe X Y X Y MS, outage SEC, stop, status, restore, quit",
                               flush=True)
                         continue
                     note(op)
@@ -179,6 +181,8 @@ def run(args):
             finally:
                 film.stop()
                 info.update(endUtcMillis=round(time()*1000), report=summary(samples), segments=film.n)
+                if relay is not None and relay.exit_window:
+                    info["exitDelay"] = dict(relay.exit_window)
                 if isinstance(film, HostRecording):
                     info["recordingFailures"] = film.failures
                 (folder/"capture.json").write_text(json.dumps(info, indent=2)+"\n")

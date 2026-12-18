@@ -64,6 +64,36 @@ namespace DivineEclipse.Experience.Tests
             Assert.That(updated.ticket,Is.EqualTo(start.ticket));
             Assert.That(app.CanAct,Is.True);
         }
+        [Test] public void DepartureWireValuesAreSnapshotIntegers()
+        {
+            var review=Net.DepartureReview.Abandon((183_334,1_000_000,2_000_000,2));
+            var json=UnityEngine.JsonUtility.ToJson(review);
+            Assert.That(json,Does.Contain("\"kind\":\"abandon\""));
+            Assert.That(json,Does.Contain("\"loss\":183334"));
+            Assert.That(json,Does.Contain("\"protectedArmor\":1000000"));
+            Assert.That(json,Does.Contain("\"ticket\":2000000"));
+            Assert.That(json,Does.Contain("\"pickups\":2"));
+            Assert.That(Net.DepartureReview.Cancel().kind,Is.EqualTo("cancel"));
+        }
+        [Test] public void DelayedReviewKeepsPlayingUntilASecondConfirmation()
+        {
+            string reason=null;
+            app.Alert+=key=>reason=key;
+            var original=app.ExitEstimate;
+            app.Match.Earnings+=50_000;
+            Done(app.Abandon());
+            Assert.That(reason,Is.EqualTo("EXIT_CHANGED"));
+            Assert.That(app.CanAct,Is.True);
+            Assert.That(app.ExitEstimate,Is.EqualTo(original));
+            Assert.That(app.Match.Abandoned,Is.False);
+            Done(app.Abandon());PageIs(Page.Abandoned);
+        }
+        [Test] public void FundingReviewCannotAbandonAPaidSeat()
+        {
+            var error=Assert.Throws<InvalidOperationException>(()=>Done(service.Leave(app.Match.Id,Net.DepartureReview.Cancel())));
+            Assert.That(error.Message,Is.EqualTo("EXIT_CHANGED"));
+            Assert.That(app.Match.Abandoned,Is.False);
+        }
         [Test] public void HomeChecksTheReturnWithoutOfferingAnotherLife()
         {
             Assert.That(app.CheckingExit,Is.False);

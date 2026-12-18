@@ -242,7 +242,7 @@ namespace DivineEclipse.Experience
                 await h.Match(id);
                 if(Paid||Match.Terminal)return;
                 if(Match.Phase!=Phase.Funding&&Match.Phase!=Phase.Open)throw new InvalidOperationException("WRONG_STATE");
-                await h.Leave(id);
+                await h.Leave(id,DepartureReview.Cancel());
                 if(Live)await h.Me();
             },()=>{
                 if(Paid&&!Match.Terminal){Flow.Go(Page.Loading);return;}

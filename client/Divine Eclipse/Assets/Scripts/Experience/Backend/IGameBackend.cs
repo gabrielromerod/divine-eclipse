@@ -43,7 +43,7 @@ namespace DivineEclipse.Experience
     public interface IMatch
     {
         Task Resume(string id,int lastSeq);
-        Task Leave(string id);
+        Task Leave(string id,DepartureReview review);
         void Input(GroundPoint movement);
         void Attack(GroundPoint aim);
         void Ability(int slot,GroundPoint aim,bool assist);

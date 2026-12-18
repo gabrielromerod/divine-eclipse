@@ -59,7 +59,8 @@ namespace DivineEclipse.Net
 
         public static Awaitable<QueueReply> LeaveQueue() => Api.Delete<QueueReply>("/queue");
 
-        public static Awaitable<QueueReply> Leave(string id) => Api.Post<QueueReply>("/matches/" + id + "/leave");
+        public static Awaitable<QueueReply> Leave(string id, DepartureReview review) =>
+            Api.Post<QueueReply>("/matches/" + System.Uri.EscapeDataString(id) + "/leave-reviewed", JsonUtility.ToJson(review));
 
         public static Awaitable<MatchReply> Match(string id) => Api.Get<MatchReply>("/matches/" + id);
 

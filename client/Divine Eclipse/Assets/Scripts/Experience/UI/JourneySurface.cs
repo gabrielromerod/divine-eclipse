@@ -137,7 +137,11 @@ namespace DivineEclipse.Experience
             if(here==Page.Match&&key=="BALANCE_SHORT")return T("forge.earn");
             return !string.IsNullOrEmpty(key)&&Has(key)?T(key):Describe(key);
         }
-        public void Alert(string key)=>Toast(NoticeFor(Flow.Here,key));
+        public void Alert(string key)
+        {
+            if(key=="EXIT_CHANGED"&&App.CanAct){ReviewDeparture(true);return;}
+            Toast(NoticeFor(Flow.Here,key));
+        }
         public void Toast(string value)
         {
             toast.BringToFront();toast.Clear();LabelAt(toast,value,"toast-label small strong copy");
