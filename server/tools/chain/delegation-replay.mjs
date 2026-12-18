@@ -22,7 +22,7 @@ assert.equal(checkpoints.room,'m9');
 assert.equal(checkpoints.events.length,18);
 assert.deepEqual(checkpoints.seconds,checkpoints.events.map((_,i)=>(i+1)*30));
 
-function exercise(mode){
+function exercise(mode,stress=false){
   const base=fixture(false),er=new FixtureVM();
   base.addProgram(delegation,dlp);
   er.addProgram(program,sbf);
@@ -67,7 +67,11 @@ function exercise(mode){
   er.setAccount(sdk.MAGIC_CONTEXT_ID,{owner:sdk.MAGIC_PROGRAM_ID,data:Buffer.alloc(41),executable:false,lamports:3_000_000});
   er.setAccount(sdk.magicFeeVaultPdaFromValidator(validator),d.vault);
   const settlement={sequence:events.length,root:roots.at(-1),amounts:due,reserve,cancelled:false};
-  const points=[...checkpoints.events,events.length];
+  // Stretch the last observed m9 prefix to the 16-minute boundary. Only this
+  // synthetic schedule injects a published live fee from commit 26 onward.
+  const extra=stress?Array(32-checkpoints.events.length).fill(checkpoints.events.at(-1)):[];
+  const points=[...checkpoints.events,...extra,events.length];
+  let modeledFees=0;
   let cursor=0;
   const commits=[];
   for(const [i,n] of points.entries()){
@@ -86,10 +90,16 @@ function exercise(mode){
       assert.deepEqual(er.getAccount(log),prior);
     }
     run(er,op,request);
+    if(stress&&index>=26){
+      const prior=er.getAccount(log);
+      er.setAccount(log,{...prior,lamports:prior.lamports-1_000_000});
+      modeledFees+=1_000_000;
+    }
     const active=er.getAccount(log);
     assert.deepEqual(er.getAccount(sdk.MAGIC_CONTEXT_ID).data,active.data.subarray(73,114));
     const cost=i===0||i===9?d.split(request,active):{units:d.finalize(request,active)};
     const state=journal(base);
+    assert.equal(state.lamports,active.lamports);
     assert.deepEqual([state.sequence,state.root,state.index,state.sealed,state.owned],[n,roots[n],index,finish,false]);
     commits.push({index,events:n,finish,...cost});
   }
@@ -100,6 +110,9 @@ function exercise(mode){
   assert.equal(base.getAccount(d.metadata),null);
   assert.ok(journal(base).owned && journal(base).sealed);
   assert.deepEqual(base.getAccount(log).data,er.getAccount(log).data);
+  const unused=journal(base).lamports-rent;
+  assert.equal(unused,12_000_000-modeledFees);
+  if(stress)assert.equal(unused,4_000_000);
   run(base,'settle',settlement);
   run(base,'settle',settlement,'duplicate settlement');
   assert.equal(journal(base).lamports,rent);
@@ -112,8 +125,11 @@ function exercise(mode){
   assert.deepEqual(fake.map(token),due.map((n,i)=>20_000_000+(sim?0:n-incoming[i])));
   const residual=sum(result.received)-sum(result.amounts)-result.reserve;
   assert.equal(residual,0);
+  if(stress)return {mode,syntheticIntervals:extra.length,totalCommits:commits.length,modeledFees,
+    unusedBeforeSettlement:unused,afterSettlement:journal(base).lamports-rent,residual,payouts:result.amounts,root:result.root};
   return {mode,room:'m9',rows:cursor,commits,returnUnits,maxUnits,rejected,root:result.root,received:result.received,
     payouts:result.amounts,reserve:result.reserve,residual};
 }
 console.log(JSON.stringify({scope:'Local only. No signatures, real tokens or validator. CPI probe replaces the native scheduler. No acceptance credit.',
-  sha256,dlpHash,receiverHash:hash(probe).toString('hex'),runs:['simulated','solana'].map(exercise)},null,2));
+  sha256,dlpHash,receiverHash:hash(probe).toString('hex'),runs:['simulated','solana'].map(m=>exercise(m)),
+  stress:['simulated','solana'].map(m=>exercise(m,true))},null,2));

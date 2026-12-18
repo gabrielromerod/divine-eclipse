@@ -1,5 +1,6 @@
 // Four independent clients. They sign only this lab's quote. The serialized worker is the only broadcaster.
 import assert from 'node:assert/strict';
+import {setTimeout as delay} from 'node:timers/promises';
 import {Keypair} from '@solana/web3.js';
 import {createPrivateKey,sign} from 'node:crypto';
 import {readFileSync,lstatSync} from 'node:fs';
@@ -23,19 +24,33 @@ export function assertLogin(value){
   const shape=/^Sign in to Divine Eclipse: [0-9a-f]{32} \(Solana Devnet only\)$/;
   if(typeof value!=='string'||!shape.test(value)||value.includes('\n'))throw Error('CHALLENGE_REJECTED');
 }
-function signChallenge(key,challenge){
+export function signChallenge(key,challenge){
   assertLogin(challenge);
   const prefix=Buffer.from('302e020100300506032b657004220420','hex');
   const privateKey=createPrivateKey({key:Buffer.concat([prefix,key.secretKey.slice(0,32)]),format:'der',type:'pkcs8'});
   return bs58.encode(sign(null,Buffer.from(challenge,'utf8'),privateKey));
 }
-async function ticket(player,key,room){
-  const intent=await until(async()=>{
-    const q=await player.api(player.url+'/payment-intent',{});
-    assert.equal(q.amount,2_000_000);assert.equal(q.stake,0);
-    if(['failed','expired'].includes(q.chain.state))throw Error('NONRETRYABLE_QUOTE');
-    return q.chain.state==='offered'?q.chain:null;
+// A fresh host can serve /config before its first balance observation finishes.
+// Allow a bounded startup grace only before this seat has a quote. Never retry a signature.
+export async function offeredTicket(player,stake=0,sleep=delay){
+  const grace=[200,400,800,1600,2400];
+  let requested=false;
+  return until(async()=>{
+    let q;
+    try{q=await player.api(player.url+'/payment-intent',{});}
+    catch(e){
+      if(requested||e.status!==409||e.code!=='TREASURY_RESERVE'||!grace.length)throw e;
+      await sleep(grace.shift());return null;
+    }
+    requested=true;
+    assert.equal(q.ticket,2_000_000);assert.equal(q.stake,stake);assert.equal(q.amount,q.ticket+stake);
+    if(!['preparing','planned','offered'].includes(q.chain?.state))throw Error('NONRETRYABLE_QUOTE');
+    return q.chain.state==='offered'?q:null;
   },'No payment quote',46);
+}
+
+async function ticket(player,key,room){
+  const {chain:intent}=await offeredTicket(player);
   const q={op:'deposit',id:intent.matchKey,mode:'solana',players:room.players.map(p=>p.wallet),
     amount:2_000_000,seat:player.me,until:intent.until};
   assert.equal(intent.cluster,'devnet');

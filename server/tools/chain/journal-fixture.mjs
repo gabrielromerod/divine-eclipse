@@ -28,7 +28,7 @@ export function read(id,mode){
   return replay(copy);
 }
 
-export function fixture(placeholder=true){
+export function fixture(placeholder=true,players=fake){
   const vm=new FixtureVM();
   vm.addProgram(program,sbf);
   // Only satisfies the executable account constraint for write_events, which does not invoke the ER.
@@ -37,7 +37,7 @@ export function fixture(placeholder=true){
     vm.setAccount(p,{owner,data,lamports,executable:false});
   }
   const m=Buffer.alloc(MintLayout.span);m[44]=6;m[45]=1;put(mint,m);
-  for(const w of [treasury,...fake]){
+  for(const w of [treasury,...players]){
     put(w,Buffer.alloc(0),SystemProgram.programId,1_000_000_000);
     const data=Buffer.alloc(AccountLayout.span);
     mint.toBuffer().copy(data);w.toBuffer().copy(data,32);data[108]=1;

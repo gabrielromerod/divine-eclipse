@@ -315,5 +315,39 @@
       "reserve": 1800002,
       "residual": 0
     }
+  ],
+  "stress": [
+    {
+      "mode": "simulated",
+      "syntheticIntervals": 14,
+      "totalCommits": 33,
+      "modeledFees": 8000000,
+      "unusedBeforeSettlement": 4000000,
+      "afterSettlement": 0,
+      "residual": 0,
+      "payouts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "root": "ea638fc962554c7c6aa279259b05d2169947607b463cee285906d03cf76ff304"
+    },
+    {
+      "mode": "solana",
+      "syntheticIntervals": 14,
+      "totalCommits": 33,
+      "modeledFees": 8000000,
+      "unusedBeforeSettlement": 4000000,
+      "afterSettlement": 0,
+      "residual": 0,
+      "payouts": [
+        1000000,
+        1192298,
+        1689188,
+        4318512
+      ],
+      "root": "6d21bf7a9d6d85d060bf52abc021fa5c607d304df7313d9fcb73715995e69170"
+    }
   ]
 }

@@ -35,4 +35,12 @@ node snapshot-delegation.mjs "$DLP_SNAPSHOT"
 node delegation-replay.mjs "$DLP_SNAPSHOT"
 ```
 
+The following optional process tests require a local Release build of Divine.Api and three unused JSON paths outside the repository. Set `PROBE_DIR` to a private, existing temporary directory. Run one command at a time. The [test setup](../docs/22-diagnosis.md#outages-in-the-release-process) isolates the database, signers and adapter from the release operator.
+
+```sh
+node outage-lab.mjs "$DLP_SNAPSHOT" "$PROBE_DIR/short.json"
+node outage-lab.mjs "$DLP_SNAPSHOT" "$PROBE_DIR/reconnect.json" --realtime
+node tickets-lab.mjs "$DLP_SNAPSHOT" "$PROBE_DIR/tickets.json"
+```
+
 The replay checks real compiled instructions against synthetic accounts. It disables transaction signatures and replaces the native scheduler with a test receiver. It cannot verify live validator scheduling, fees, Phantom prompts or Devnet finality.

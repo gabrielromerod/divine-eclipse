@@ -66,6 +66,20 @@ The first run exposed two issues. A 120-second manual jump skipped three checkpo
 
 The [combat restart](../art/evidence/online/combat-restart.json) reached Combat at normal speed. Both players returned after a forced process kill. Ten prior events matched, including four tickets. The first resumed frame had the same position for the observed seat. No payout was triggered by the restart. This is a recovery probe, separate from the completed-match suite.
 
+### Outages in the release process
+
+The [private test host](../server/tools/chain/disposable-host.mjs) starts the Release API on loopback with a fresh database. It uses the real HTTP, WebSocket, 200 ms worker and private process boundary. Two local VMs run the game binary and the pinned delegation program. The test adapter replaces RPCs and uses local labels for receipts. No project signing key, Devnet submission, browser, phone or real funds are involved.
+
+| Local exercise | What happened |
+| --- | --- |
+| [Simulated, short](../art/evidence/online/maintenance/outage-manual.json) | The operator advanced the clock and eliminated three players. The four clients received all 22 events and settled before proof recovery. The worker restored four checkpoints and returned the journal. |
+| [Simulated, normal speed](../art/evidence/online/maintenance/outage-natural.json) | One client reconnected. Six failed observations preceded automatic recovery in preparation. All four clients saw the same 41 events. Fourteen timed checkpoints and the terminal return reconciled. All 15 ledger accounts closed at zero. |
+| [Disposable signed tickets](../art/evidence/online/maintenance/outage-tickets.json) | Four independent logins, a 1.00 armor stake, two signature formats and eight confirmation retries yielded four deposits. A manual clock advance took the room through combat and sudden death. During the outage, each player saw their pending amount. After 31 timed checkpoints and one return, four transfer IDs shared a single local settlement. The payout total of 8.20 and reserve of 0.80 matched the 9.00 in entries. All 16 accounts closed at zero. |
+
+All three trials dropped the terminal reply after execution. No second settlement occurred. The [ticket fixture](../server/tools/chain/tickets-fixture.mjs) uses a disposable second signer and a zero blockhash. The release verifier rejects these envelopes. After checking the two local signatures, the fixture replays the instructions separately in LiteSVM with signer flags. No fixture signature or link is valid on Devnet. These runs do not count toward the 20 matches.
+
+The first ticket trial exposed a [cold-start race](decisions/2026-12-17-online-quote-readiness.md). The lab now waits briefly for the first treasury observation. A continuing shortage still stops admission. [Focused tests](../server/tools/chain/lab.test.mjs) cover startup, insufficient reserves, loss of connectivity, expiration and a failure after acknowledgment.
+
 ## Mode checks
 
 [180 server tests](../art/evidence/online/modes.txt) passed. [ModeTests](../server/tests/Divine.Tests/Api/ModeTests.cs) interleaves simulated aliases with signed Ed25519 challenges on one server, rejects wallet impersonation and cross-room access, and checks all three stake tiers, eligibility and weights. This test exercises no external payment. [Payment API tests](../server/tests/Divine.Tests/Api/ApiChainPaymentTests.cs) sign fresh challenges and use a substitute receipt reader. Without fresh reserve checks no Solana bot can be admitted. The service on loopback advertises simulated mode only.
@@ -329,6 +343,8 @@ The [Huawei m9 log](../art/evidence/online/phone/m9/checkpoints.json) supplied 7
 
 A new regression exposed a short full-state instruction accepted when the SDK supplied a signature. The [receipt reader](../server/tools/chain/commit-proof.mjs) now checks the encoded layout even on that path. [All 22 JavaScript checks and two funding checks](../art/evidence/online/maintenance/sbf-tests.txt) passed. These offline results do not establish live fees, scheduling or any of the required anchored matches.
 
+The same [replay report](../art/evidence/online/maintenance/delegation.json) includes a separate stress case. Stretching the last prefix to 32 intervals and one terminal return models the 16-minute upper bound. Using [the published live fee](https://docs.magicblock.gg/pages/ephemeral-rollups-ers/introduction/fees-and-commit-economics) of 1,000,000 lamports per commit from number 26, the fixture deducted 8,000,000 from the 12,000,000-lamport allowance. Both modes returned the remaining 4,000,000 above rent at closure. Their payout vectors were unchanged. This is a fee model. Actual validator charges remain unmeasured.
+
 ## Verified worker
 
 The [simulated receipt guard](decisions/2026-12-17-online-attestation.md) caught a changed deposit, an unexpected token payout, a reserve, an incomplete seat vector and a reserve before closure. None received a confirmed ledger link until the original proof was restored and reviewed. All [279 server tests](../art/evidence/online/maintenance/attest.txt) passed using test adapters. The private server restarted with the same schema, four-seat rules, 15 s ticks and 120 s preparation. All nine local rooms had settled. Every ledger account was zero and no custody operation repeated.
@@ -357,7 +373,7 @@ A 1.00 stake without explicit slot prices initially joined the queue and then fa
 
 The test-only browser profile completed Phantom onboarding after explicit acceptance of its terms on December 17. The [network control](../art/evidence/online/web/Devnet.png) shows Solana Devnet selected. External traffic was blocked during setup. The only imported identity was the project test address `12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H`. The user’s browser profile was never opened. No wallet signature, payment or payout was requested during setup.
 
-At 01:06 UTC on December 18, finalized Devnet slot 534249747 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
+At 03:35 UTC on December 18, finalized Devnet slot 534287041 had a treasury balance of 20,000,000 test USDC units, zero lamports and no deployed program. The only receipt was the Circle funding below.
 
 ## Phantom browser sign-in
 
