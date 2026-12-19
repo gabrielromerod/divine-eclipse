@@ -111,7 +111,7 @@ namespace Divine.Tests.Api
             Client zeus = await Connect(t, "zeus");
             await zeus.Until("Welcome");
 
-            foreach (string loser in new[] { "rah", "inti", "pacha" })
+            foreach (string loser in new[] { "ra", "inti", "pacha" })
                 await t.Drive("eliminate", new { victim = loser, eliminator = "zeus" });
             await t.Rig.Advance(1);
 

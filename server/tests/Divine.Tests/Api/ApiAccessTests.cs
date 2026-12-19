@@ -41,7 +41,7 @@ namespace Divine.Tests.Api
             string challenge = await ApiRig.Challenge(client, "zeus");
 
             var response = await client.PostAsJsonAsync("/auth/verify",
-                new { wallet = "rah", challenge, signature = DevSignatureVerifier.Sign("rah", challenge) });
+                new { wallet = "ra", challenge, signature = DevSignatureVerifier.Sign("ra", challenge) });
 
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         }

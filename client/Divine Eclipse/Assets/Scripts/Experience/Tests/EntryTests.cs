@@ -51,10 +51,10 @@ namespace DivineEclipse.Experience.Tests
                 var b=backend.Quote(n).GetAwaiter().GetResult();
                 Assert.That(ArmorPreview.Matches(a,b),Is.True);
                 Assert.That(a.pieceValues.Sum(),Is.EqualTo(n));
-                Assert.That(Sol.Parse(Sol.Digits(n),out var again)&&again==n);
+                Assert.That(Usdc.Parse(Usdc.Digits(n),out var again)&&again==n);
             }
-            Assert.That(Sol.Parse("1.1234567891",out _),Is.False);
-            Assert.That(Sol.Parse("-1",out _),Is.False);
+            Assert.That(Usdc.Parse("1.1234567",out _),Is.False);
+            Assert.That(Usdc.Parse("-1",out _),Is.False);
         }
         [Test] public void FollowAssignmentAfterRestartAndRejectDuplicatePayment()
         {
@@ -130,14 +130,16 @@ namespace DivineEclipse.Experience.Tests
             Assert.That(Calls.ParseIntent("{}").chain,Is.Null);
             Assert.That(Calls.ParseIntent("{\"chain\":{\"cluster\":\"devnet\"}}").chain.cluster,Is.EqualTo("devnet"));
         }
-        [Test] public void DevnetIntentsRejectUnexpectedNetworkAndTotal()
+        [Test] public void DevnetIntentsRejectUnexpectedNetworkMintAndTotal()
         {
             var intent=new IntentReply{ticket=2000000,amount=2000000,chain=new ChainInfo{
-                treasury="fixture",cluster="devnet"}};
+                treasury="fixture",cluster="devnet",mint=Chain.ChainBalances.DevnetUsdc}};
             Assert.DoesNotThrow(()=>LiveBackend.ValidateDevnet(intent));
             intent.chain.cluster="mainnet-beta";
             Assert.Throws<InvalidOperationException>(()=>LiveBackend.ValidateDevnet(intent));
-            intent.chain.cluster="devnet";intent.amount++;
+            intent.chain.cluster="devnet";intent.chain.mint="other";
+            Assert.Throws<InvalidOperationException>(()=>LiveBackend.ValidateDevnet(intent));
+            intent.chain.mint=Chain.ChainBalances.DevnetUsdc;intent.amount++;
             Assert.Throws<InvalidOperationException>(()=>LiveBackend.ValidateDevnet(intent));
             intent.chain=null;
             Assert.Throws<InvalidOperationException>(()=>LiveBackend.ValidateDevnet(intent));

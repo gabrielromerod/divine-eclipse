@@ -11,7 +11,7 @@ namespace Divine.Tests
             var economy = new MatchEconomy("m1", ledger);
             economy.Join("zeus", zeus);
             economy.Join("pacha", pacha);
-            economy.Join("rah", 0);
+            economy.Join("ra", 0);
             economy.Join("inti", 0);
             economy.StartMatch();
             return (economy, ledger);

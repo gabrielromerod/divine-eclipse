@@ -14,35 +14,26 @@ namespace Divine.Persistence
         private readonly ChainPaymentLog _log;
         private readonly ChainTransferLog _transfers;
         private readonly IChainPayments _chain;
-        private readonly Func<string, string?> _addressOf;
+        private readonly Func<string, bool> _isChainWallet;
 
-        /// <param name="addressOf">The Solana address an account pays from and is paid to, or null for a simulated account.</param>
-        public ChainCustody(ICustodyPort simulated, ChainPaymentLog log, ChainTransferLog transfers, IChainPayments chain, Func<string, string?> addressOf)
-        {
-            _simulated = simulated; _log = log; _transfers = transfers; _chain = chain; _addressOf = addressOf;
-        }
-
-        /// <summary>Accounts whose name is itself a wallet address.</summary>
         public ChainCustody(ICustodyPort simulated, ChainPaymentLog log, ChainTransferLog transfers, IChainPayments chain, Func<string, bool> isChainWallet)
-            : this(simulated, log, transfers, chain, player => isChainWallet(player) ? player : null) { }
+        {
+            _simulated = simulated; _log = log; _transfers = transfers; _chain = chain; _isChainWallet = isChainWallet;
+        }
 
         public CollectStatus Collect(string matchId, string player, long amount)
         {
-            if (_addressOf(player) == null) return _simulated.Collect(matchId, player, amount);
+            if (!_isChainWallet(player)) return _simulated.Collect(matchId, player, amount);
             return _log.Has(matchId, player, amount) ? CollectStatus.Collected : CollectStatus.InsufficientFunds;
         }
 
         public void Pay(string matchId, string player, long amount)
         {
-            string? address = _addressOf(player);
-            if (address == null) { _simulated.Pay(matchId, player, amount); return; }
-            if (amount > 0) _transfers.Owe(matchId, address, amount);
+            if (!_isChainWallet(player)) { _simulated.Pay(matchId, player, amount); return; }
+            if (amount > 0) _transfers.Owe(matchId, player, amount);
         }
 
-        public long WalletBalance(string player)
-        {
-            string? address = _addressOf(player);
-            return address != null ? _chain.Balance(address) : _simulated.WalletBalance(player);
-        }
+        public long WalletBalance(string player) =>
+            _isChainWallet(player) ? _chain.Balance(player) : _simulated.WalletBalance(player);
     }
 }

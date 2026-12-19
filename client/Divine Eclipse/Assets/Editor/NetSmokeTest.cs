@@ -17,7 +17,7 @@ namespace DivineEclipse.Tools
                 await Session.Login("smoke" + System.DateTime.Now.Ticks % 100000);
                 await Calls.Faucet();
                 Debug.Log("SMOKE me " + (await Calls.Me()).balance);
-                var queued = await Calls.Queue(3 * Sol.PerSol, true);
+                var queued = await Calls.Queue(3 * Usdc.PerUsdc, true);
                 Debug.Log("SMOKE queue " + queued.status + " " + queued.matchId);
                 var intent = await Calls.PaymentIntent(queued.matchId);
                 Debug.Log("SMOKE intent " + intent.amount);

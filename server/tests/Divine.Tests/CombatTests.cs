@@ -5,14 +5,14 @@ namespace Divine.Tests
 {
     public class CombatTests
     {
-        private static readonly string[] Wallets = { "zeus", "pacha", "rah", "inti" };
+        private static readonly string[] Wallets = { "zeus", "pacha", "ra", "inti" };
         private static readonly string[] Champions = { "Zeus", "Ra", "Amaterasu", "Inti" };
 
         private static (MatchRig rig, MatchCombat fight) Fight()
         {
             var rig = new MatchRig();
             rig.ToCombat();
-            var fight = new MatchCombat(ArenaData.Load(), rig.Match, Wallets, Champions, new[] { "pacha", "rah", "inti" });
+            var fight = new MatchCombat(ArenaData.Load(), rig.Match, Wallets, Champions, new[] { "pacha", "ra", "inti" });
             return (rig, fight);
         }
 
@@ -23,7 +23,7 @@ namespace Divine.Tests
             var shield = new ArmorShield(rig.Match, Wallets);
             var units = fight.Game.Units;
 
-            // Pacha staked 15 milli-SOL: 5 milli-SOL a piece, durability 100 + 200*5/11 = 190 each.
+            // Pacha staked 15 USDC: 5 USDC a piece, durability 100 + 200*5/11 = 190 each.
             Assert.Equal(new long[] { 190, 190, 190 }, fight.ArmorLeft("pacha"));
             float through = shield.Absorb(units[0], units[1], 150);
             Assert.Equal(0f, through);
@@ -33,7 +33,7 @@ namespace Divine.Tests
             through = shield.Absorb(units[0], units[1], 600);
             Assert.True(through > 0 && through < 600);
             Assert.Equal(0, rig.Match.Economy.ArmorValue("pacha"));
-            // 70% of the 15 milli-SOL armor goes to the only attacker.
+            // 70% of the 15 USDC armor goes to the only attacker.
             Assert.Equal(before + 10_500_000, rig.Match.Economy.Balance(Accounts.Earnings("zeus")));
         }
 

@@ -86,12 +86,12 @@ namespace Divine.Tests
             var rig = Prepared();
             Objectives objectives = rig.Match.Objectives;
             Contract relic = objectives.Issue(ContractKind.LostRelic);
-            objectives.Accept(relic.Id, "rah");
+            objectives.Accept(relic.Id, "ra");
 
             Assert.Equal("NOT_ACCEPTED", Code(() => objectives.Complete(relic.Id, "zeus")));
-            objectives.Complete(relic.Id, "rah");
-            Assert.Equal(600_000, rig.Ledger.Balance(Accounts.Earnings("rah")));
-            Assert.Equal("ALREADY_PAID", Code(() => objectives.Complete(relic.Id, "rah")));
+            objectives.Complete(relic.Id, "ra");
+            Assert.Equal(600_000, rig.Ledger.Balance(Accounts.Earnings("ra")));
+            Assert.Equal("ALREADY_PAID", Code(() => objectives.Complete(relic.Id, "ra")));
         }
 
         [Fact]
@@ -99,8 +99,8 @@ namespace Divine.Tests
         {
             Objectives objectives = Prepared().Match.Objectives;
             Contract personal = objectives.Issue(ContractKind.LostRelic, "inti");
-            Assert.Equal("FORBIDDEN", Code(() => objectives.Accept(personal.Id, "rah")));
-            Assert.Empty(objectives.ContractsFor("rah"));
+            Assert.Equal("FORBIDDEN", Code(() => objectives.Accept(personal.Id, "ra")));
+            Assert.Empty(objectives.ContractsFor("ra"));
             Assert.Single(objectives.ContractsFor("inti"));
         }
 

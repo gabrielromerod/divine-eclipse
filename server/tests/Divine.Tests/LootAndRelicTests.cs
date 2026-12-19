@@ -27,8 +27,8 @@ namespace Divine.Tests
             Objectives objectives = rig.Match.Objectives;
             objectives.Pickup("l1", "zeus");
             Assert.Equal(0, rig.Ledger.Balance(Accounts.Earnings("zeus")));
-            Assert.Equal("WRONG_STATE", Code(() => objectives.Pickup("l1", "rah")));
-            Assert.Equal("NOT_CARRIED", Code(() => objectives.Secure("l1", "rah")));
+            Assert.Equal("WRONG_STATE", Code(() => objectives.Pickup("l1", "ra")));
+            Assert.Equal("NOT_CARRIED", Code(() => objectives.Secure("l1", "ra")));
 
             objectives.Secure("l1", "zeus");
             objectives.Secure("l1", "zeus");
@@ -40,13 +40,13 @@ namespace Divine.Tests
         {
             var rig = new MatchRig();
             rig.ToCombat();
-            rig.Match.Objectives.Pickup("l2", "rah");
-            rig.Match.Eliminate("rah", "zeus");
+            rig.Match.Objectives.Pickup("l2", "ra");
+            rig.Match.Eliminate("ra", "zeus");
 
             LootDrop drop = rig.Match.Objectives.Loot.Single(d => d.Id == "l2");
             Assert.Equal(LootState.OnMap, drop.State);
             Assert.Null(drop.Carrier);
-            Assert.Equal(0, rig.Ledger.Balance(Accounts.Earnings("rah")));
+            Assert.Equal(0, rig.Ledger.Balance(Accounts.Earnings("ra")));
         }
 
         [Fact]
@@ -81,7 +81,7 @@ namespace Divine.Tests
             rig.ToCombat();
             rig.Clock.Advance(RelicRules.FundAtSeconds - MatchTiming.PreparationSeconds);
             rig.Match.Tick();
-            foreach (string loser in new[] { "rah", "inti", "pacha" }) rig.Match.Eliminate(loser, "zeus");
+            foreach (string loser in new[] { "ra", "inti", "pacha" }) rig.Match.Eliminate(loser, "zeus");
 
             Settlement result = rig.Match.Finish();
 

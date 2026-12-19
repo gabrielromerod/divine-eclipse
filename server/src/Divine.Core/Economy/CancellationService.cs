@@ -16,7 +16,7 @@ namespace Divine.Core
         {
             var payouts = new Dictionary<string, long>();
             foreach (string player in _state.Players)
-                payouts[player] = Lamports.Ticket + _state.Stake[player];
+                payouts[player] = Usdc.Ticket + _state.Stake[player];
 
             var entries = new List<LedgerEntry>();
             foreach (var pair in _state.Ledger.Snapshot())

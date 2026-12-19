@@ -63,11 +63,11 @@ namespace DivineEclipse.Match
             switch (kind)
             {
                 case "LootPicked": return T("hud.pickup");
-                case "LootSecured": return T("hud.posted",T("event.loot"),Sol.Delta(amount));
-                case "BountyAppeared": return T("common.pair",T("hud.wave"),Sol.Show(amount));
-                case "CacheTaken": return T("hud.posted",T("event.cache"),Sol.Delta(amount));
-                case "AltarTick": return T("hud.posted",T("event.altar"),Sol.Delta(amount));
-                case "ContractDone": return T("hud.posted",T("event.contract"),Sol.Delta(amount));
+                case "LootSecured": return T("hud.posted",T("event.loot"),Usdc.Delta(amount));
+                case "BountyAppeared": return T("common.pair",T("hud.wave"),Usdc.Show(amount));
+                case "CacheTaken": return T("hud.posted",T("event.cache"),Usdc.Delta(amount));
+                case "AltarTick": return T("hud.posted",T("event.altar"),Usdc.Delta(amount));
+                case "ContractDone": return T("hud.posted",T("event.contract"),Usdc.Delta(amount));
                 case "RelicProgress": return T("bridge.center",amount);
                 case "RelicCaptured": return T("bridge.captured");
                 default: return null;

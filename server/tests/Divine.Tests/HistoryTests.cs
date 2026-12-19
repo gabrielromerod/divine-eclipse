@@ -10,7 +10,7 @@ namespace Divine.Tests
         {
             new SeatRecord("zeus", "Zeus", "Greek", 3_000_000, 1, 3_400_000),
             new SeatRecord("pacha", "Inti", "Inca", 15_000_000, 2, 2_000_000),
-            new SeatRecord("rah", "Ra", "Egyptian", 0, 3, 1_000_000),
+            new SeatRecord("ra", "Ra", "Egyptian", 0, 3, 1_000_000),
             new SeatRecord("inti", "Amaterasu", "Japanese", 0, 4, 800_000),
         });
 

@@ -6,7 +6,7 @@ namespace Divine.Tests.Api
     /// <summary>Four logged-in players seated in one funded match on a running in-memory API.</summary>
     internal sealed class ApiTable : IDisposable
     {
-        public static readonly string[] Names = { "zeus", "pacha", "rah", "inti" };
+        public static readonly string[] Names = { "zeus", "pacha", "ra", "inti" };
         private static readonly long[] Stakes = { 3_000_000, 15_000_000, 0, 0 };
 
         public ApiRig Rig { get; } = new ApiRig();

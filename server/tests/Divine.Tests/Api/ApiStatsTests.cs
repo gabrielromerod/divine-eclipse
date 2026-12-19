@@ -9,7 +9,7 @@ namespace Divine.Tests.Api
         {
             using var table = await ApiTable.SeatFour();
             await table.ToCombat();
-            foreach (string victim in new[] { "pacha", "rah", "inti" })
+            foreach (string victim in new[] { "pacha", "ra", "inti" })
                 (await table.Drive("eliminate", new { victim, eliminator = "zeus" })).EnsureSuccessStatusCode();
             (await table.Drive("finish")).EnsureSuccessStatusCode();
 
@@ -26,7 +26,7 @@ namespace Divine.Tests.Api
         {
             using var table = await ApiTable.SeatFour();
             await table.ToCombat();
-            foreach (string victim in new[] { "pacha", "rah", "inti" })
+            foreach (string victim in new[] { "pacha", "ra", "inti" })
                 (await table.Drive("eliminate", new { victim, eliminator = "zeus" })).EnsureSuccessStatusCode();
             (await table.Drive("finish")).EnsureSuccessStatusCode();
 

@@ -4,15 +4,18 @@ using Divine.Core;
 
 namespace Divine.Solana
 {
-    /// <summary>Sends SOL from the custody key to a player's wallet on a Solana cluster.</summary>
+    /// <summary>Sends test USDC from the custody key to a player's wallet on a Solana cluster.</summary>
     public sealed class SolanaPayouts : IChainPayouts
     {
+        private const int UsdcDecimals = 6;
         private readonly ISolanaRpc _rpc;
         private readonly PayoutKey _key;
+        private readonly byte[] _mint;
 
-        public SolanaPayouts(ISolanaRpc rpc, PayoutKey key)
+        public SolanaPayouts(ISolanaRpc rpc, PayoutKey key, string mint)
         {
             _rpc = rpc; _key = key;
+            _mint = Base58.Decode(mint) ?? throw new ArgumentException("The mint is not a Solana address.");
         }
 
         public string Address => _key.Address;
@@ -23,7 +26,7 @@ namespace Divine.Solana
             JsonElement? latest = _rpc.Call("getLatestBlockhash", new { commitment = "finalized" });
             string? hash = latest?.GetProperty("value").GetProperty("blockhash").GetString();
             if (hash == null) throw new InvalidOperationException("The node gave no recent blockhash.");
-            var built = TransferTransaction.Build(_key, receiver, amount, Base58.Decode(hash)!);
+            var built = TransferTransaction.Build(_key, receiver, _mint, amount, UsdcDecimals, Base58.Decode(hash)!);
             return new PreparedTransfer(Base58.Encode(built.Signature), Convert.ToBase64String(built.Wire));
         }
 

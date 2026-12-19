@@ -34,7 +34,7 @@ namespace Divine.Tests.Api
         public async Task ANoStakeStillShowsTheSetWithBaseDurability()
         {
             using var table = await ApiTable.SeatFour();
-            var me = await ApiRig.Json(await table.Players["rah"].GetAsync($"/matches/{table.MatchId}/armor"));
+            var me = await ApiRig.Json(await table.Players["ra"].GetAsync($"/matches/{table.MatchId}/armor"));
 
             Assert.All(me.GetProperty("pieces").EnumerateArray(), p => Assert.Equal(100, p.GetProperty("durability").GetInt32()));
         }

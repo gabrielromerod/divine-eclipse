@@ -20,8 +20,7 @@ namespace DivineEclipse.Experience
         public Scenario Scenario=>(host as MockBackend)?.Scenario??Scenario.Normal;
         public Receipt Selected {get;private set;}
         public IMatch Controls=>host;
-        // Offline play keeps the training gate. Against a real server the training stays on Home as an option.
-        public bool NeedsTutorial=>Account==null||!Account.tutorial&&!Live;
+        public bool NeedsTutorial=>Account==null||!Account.tutorial;
         public bool InRoom=>!string.IsNullOrEmpty(Account?.openMatchId);
         public bool CanSwitch=>!InRoom&&Account?.queued!=true&&!processing;
         public bool InMatch=>Flow.Here==Page.Match||Flow.Here==Page.Reconnecting||Flow.Here==Page.Eliminated||Flow.Here==Page.SuddenDeath;
@@ -115,7 +114,7 @@ namespace DivineEclipse.Experience
         {
             if(processing)return Task.CompletedTask;
             firstFilm=playIntro;
-            restoring=restoreWallet;
+            restoring=Live?null:restoreWallet;
             Flow.Go(Page.Boot,PanelState.Loading);
             bool resume=!string.IsNullOrEmpty(restoring);
             bool refresh=Consent&&Account!=null;
@@ -148,11 +147,7 @@ namespace DivineEclipse.Experience
             if(Account==null)Flow.Go(Page.SignIn);
             else AfterLogin();
         }
-        public void Accept()
-        {
-            Consent=true;
-            if(Account==null)Flow.Go(Page.SignIn);else AfterLogin();
-        }
+        public void Accept(){Consent=true;Flow.Go(Page.SignIn);}
         public void IntroDone()=>Flow.Go(Flow.From==Page.Settings?Page.Settings:Page.Title);
         static async Task Authenticate(IGameBackend h,string wallet)
         {
@@ -163,7 +158,18 @@ namespace DivineEclipse.Experience
         public Task SignIn(string name)
         {
             if(!Consent)throw new InvalidOperationException("NOTICE_REQUIRED");
+            if(DevnetWallet)return Run(h=>h.ConnectWallet(),AfterLogin);
             return Run(h=>Authenticate(h,(name??"").Trim().ToLowerInvariant()),AfterLogin);
+        }
+        /// <summary>
+        /// Leaves a wallet sign-in that is still waiting for the phone app (up to 90 seconds).
+        /// The backend generation moves on, so a late approval from Phantom cannot open a session.
+        /// </summary>
+        public void CancelWalletConnect()
+        {
+            if(disposed||!processing||Flow.Here!=Page.SignIn)return;
+            Generation++;processing=false;host.SignOut();
+            Flow.Show();
         }
         void AfterLogin()
         {

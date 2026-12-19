@@ -14,7 +14,6 @@ CREATE TABLE IF NOT EXISTS wallets (wallet TEXT PRIMARY KEY, balance INTEGER NOT
 CREATE TABLE IF NOT EXISTS custody_ops (op_key TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS chain_payments (
     signature TEXT PRIMARY KEY, match_id TEXT NOT NULL, wallet TEXT NOT NULL, amount INTEGER NOT NULL);
-CREATE TABLE IF NOT EXISTS linked_wallets (account TEXT PRIMARY KEY, address TEXT NOT NULL UNIQUE);
 CREATE TABLE IF NOT EXISTS chain_transfers (
     match_id TEXT NOT NULL, wallet TEXT NOT NULL, amount INTEGER NOT NULL,
     status TEXT NOT NULL DEFAULT 'pending', signature TEXT, sent_at INTEGER NOT NULL DEFAULT 0,

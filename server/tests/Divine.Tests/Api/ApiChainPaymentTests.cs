@@ -19,6 +19,7 @@ namespace Divine.Tests.Api
         {
             public readonly Dictionary<string, (string payer, long amount)> Known = new Dictionary<string, (string, long)>();
             public string Treasury { get; set; } = ApiChainPaymentTests.Treasury;
+            public string Mint => "mint";
             public string Cluster => "devnet";
             public long Balance(string wallet) => 7_000_000;
             public ChainCheck Verify(string signature, string payer, long amount) =>
@@ -49,8 +50,8 @@ namespace Divine.Tests.Api
             var chain = new FakeChain();
             var (rig, players, match) = await Seat(chain);
             using var _ = rig;
-            chain.Known["good"] = (Wallets[0], Lamports.Ticket);
-            chain.Known["short"] = (Wallets[1], Lamports.Ticket - 1);
+            chain.Known["good"] = (Wallets[0], Usdc.Ticket);
+            chain.Known["short"] = (Wallets[1], Usdc.Ticket - 1);
 
             var intent = await ApiRig.Json(await players[Wallets[0]].PostAsync($"/matches/{match}/payment-intent", null));
             Assert.Equal(Treasury, intent.GetProperty("chain").GetProperty("treasury").GetString());

@@ -98,7 +98,7 @@ namespace DivineEclipse.Tools
             ExpectPage(Page.Title);Expect(!App.Consent,"premature terms");
             Submit("title.action");yield return Frames(3);
             Submit("notice.action");yield return Frames(3);
-            yield return Shot("SignIn-form");
+            Submit("signin.sdk");yield return Shot("SignIn-walletPreview");Submit("go.ok");yield return Frames(2);
             UI.Root.Q<TextField>("signin.wallet").value="northstar";
             Submit("signin.go");yield return Shot("SignIn-submitted");
             yield return WaitFor(()=>App.Flow.Here==Page.Setup,"sign in");

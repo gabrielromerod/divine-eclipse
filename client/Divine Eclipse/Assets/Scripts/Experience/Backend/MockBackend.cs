@@ -11,6 +11,7 @@ namespace DivineEclipse.Experience
 {
     public sealed partial class MockBackend : IGameBackend
     {
+        public Task ConnectWallet()=>Task.FromException(new InvalidOperationException("WRONG_STATE"));
         public bool Guided {get;private set;}
         public RuleSet Rules {get;}
         public Account User {get;private set;}
@@ -39,7 +40,7 @@ namespace DivineEclipse.Experience
             clock=milliseconds??(()=>DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
             Rules=rules??RuleSet.Read();
             data=simulation??JsonUtility.FromJson<ArenaData>(Resources.Load<TextAsset>("Journey/Simulation").text);
-            if(Rules.ticket!=Divine.Core.Lamports.Ticket||Rules.maxEntryStake!=Divine.Core.Lamports.MaxEntryStake||
+            if(Rules.ticket!=Divine.Core.Usdc.Ticket||Rules.maxEntryStake!=Divine.Core.Usdc.MaxEntryStake||
                 Rules.preparationSeconds!=MatchTiming.PreparationSeconds||Rules.altarSeconds!=WorldRules.AltarEverySeconds||
                 Rules.fundingSeconds!=MatchTiming.FundingSeconds||Rules.preparationSeconds!=data.Climate.preparation)
                 throw new InvalidOperationException("RULES_MISMATCH");

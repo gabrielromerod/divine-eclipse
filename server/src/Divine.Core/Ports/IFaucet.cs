@@ -1,6 +1,6 @@
 namespace Divine.Core
 {
-    /// <summary>Port that gives a wallet test SOL. The operator console now, a Devnet faucet later.</summary>
+    /// <summary>Port that gives a wallet test USDC. The operator console now, a Devnet faucet later.</summary>
     public interface IFaucet
     {
         /// <summary>Credit the wallet and return its new balance. Every grant is recorded.</summary>

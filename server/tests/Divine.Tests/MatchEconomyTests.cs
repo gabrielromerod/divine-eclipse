@@ -34,11 +34,11 @@ namespace Divine.Tests
         public void EliminationBreaksEveryRemainingPieceToTheEliminator()
         {
             var (economy, ledger) = EconomyKit.Started();
-            economy.BreakPiece("pacha", ArmorPiece.Head, new[] { new Attacker("rah", 1) });
+            economy.BreakPiece("pacha", ArmorPiece.Head, new[] { new Attacker("ra", 1) });
             economy.Eliminate("pacha", "zeus");
 
             Assert.Equal(0, ledger.Balance(Accounts.Armor("pacha")));
-            // Two remaining pieces of 5.00 milli-SOL each pay 3.50 to Zeus.
+            // Two remaining pieces of 5.00 USDC each pay 3.50 to Zeus.
             Assert.Equal(7_000_000, ledger.Balance(Accounts.Earnings("zeus")));
         }
 
@@ -59,14 +59,14 @@ namespace Divine.Tests
         {
             var (economy, ledger) = EconomyKit.Started();
             economy.CreditEarning("c1", Accounts.Contracts, "zeus", 400_000);
-            economy.CreditEarning("l1", Accounts.Loot, "rah", 100_000);
-            economy.BreakPiece("pacha", ArmorPiece.Torso, new[] { new Attacker("zeus", 80), new Attacker("rah", 20) });
+            economy.CreditEarning("l1", Accounts.Loot, "ra", 100_000);
+            economy.BreakPiece("pacha", ArmorPiece.Torso, new[] { new Attacker("zeus", 80), new Attacker("ra", 20) });
             economy.Eliminate("pacha", "zeus");
 
-            Settlement result = economy.Settle(new[] { "zeus", "rah", "inti" });
+            Settlement result = economy.Settle(new[] { "zeus", "ra", "inti" });
 
             economy.AssertClosed();
-            long deposits = 4 * Lamports.Ticket + 3_000_000 + 15_000_000;
+            long deposits = 4 * Usdc.Ticket + 3_000_000 + 15_000_000;
             Assert.Equal(deposits, result.Payouts.Values.Sum() + result.PlatformReserve);
             // Everything deposited was paid back out, so the outside balance returns to zero.
             Assert.Equal(0, ledger.Balance(Accounts.External));

@@ -22,16 +22,16 @@ namespace Divine.Api.Endpoints
                     if (entry.Match.State != MatchState.Funding) throw new InvalidOperationException("WRONG_STATE");
                     if (gate.Pays(wallet) && gate.Chain!.Treasury.Length == 0) throw new InvalidOperationException("TREASURY_NOT_SET");
                     long stake = entry.Match.StakeOf(wallet);
-                    long amount = Lamports.Ticket + stake;
+                    long amount = Usdc.Ticket + stake;
                     return Results.Ok(new
                     {
                         amount,
-                        ticket = Lamports.Ticket,
+                        ticket = Usdc.Ticket,
                         stake,
                         reference = SimulatedPayment.Reference(entry.Id, wallet, amount),
                         deadline = entry.Match.PhaseEndsAt,
                         chain = gate.Pays(wallet)
-                            ? new { treasury = gate.Chain!.Treasury, cluster = gate.Chain.Cluster, payer = gate.PayAddress(wallet) } : null,
+                            ? new { treasury = gate.Chain!.Treasury, mint = gate.Chain.Mint, cluster = gate.Chain.Cluster } : null,
                     });
                 }));
 
@@ -39,8 +39,8 @@ namespace Divine.Api.Endpoints
                 AuthService auth, MatchDirector director, ChainGate gate, ChainPaymentLog log, ILogger<ChainPaymentLog> logger) =>
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, wallet) =>
                 {
-                    long amount = Lamports.Ticket + entry.Match.StakeOf(wallet);
-                    if (gate.Pays(wallet)) ConfirmOnChain(gate.Chain!, log, entry.Id, wallet, gate.PayAddress(wallet)!, amount, body.Signature);
+                    long amount = Usdc.Ticket + entry.Match.StakeOf(wallet);
+                    if (gate.Pays(wallet)) ConfirmOnChain(gate.Chain!, log, entry.Id, wallet, amount, body.Signature);
                     else SimulatedPayment.Verify(SimulatedPayment.Reference(entry.Id, wallet, amount), body.Signature);
 
                     CollectStatus status = entry.Match.Pay(wallet);
@@ -53,9 +53,9 @@ namespace Divine.Api.Endpoints
         }
 
         /// <summary>Asks the chain whether the transaction paid exactly this ticket, and remembers it so it cannot be reused.</summary>
-        private static void ConfirmOnChain(IChainPayments chain, ChainPaymentLog log, string matchId, string wallet, string payer, long amount, string? signature)
+        private static void ConfirmOnChain(IChainPayments chain, ChainPaymentLog log, string matchId, string wallet, long amount, string? signature)
         {
-            switch (chain.Verify(signature ?? "", payer, amount))
+            switch (chain.Verify(signature ?? "", wallet, amount))
             {
                 case ChainCheck.NotFound: throw new InvalidOperationException("PAYMENT_NOT_FOUND");
                 case ChainCheck.Mismatch: throw new InvalidOperationException("PAYMENT_MISMATCH");

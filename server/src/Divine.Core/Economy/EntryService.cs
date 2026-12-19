@@ -16,11 +16,11 @@ namespace Divine.Core
 
         public void Join(string player, long stake, long[]? pieces = null)
         {
-            if (stake < 0 || stake > Lamports.MaxEntryStake)
-                throw new ArgumentOutOfRangeException(nameof(stake), "Stake must be 0.000 to 0.015 SOL.");
+            if (stake < 0 || stake > Usdc.MaxEntryStake)
+                throw new ArgumentOutOfRangeException(nameof(stake), "Stake must be 0.00 to 15.00 USDC.");
             if (_state.Players.Contains(player)) return;
 
-            var entries = new List<LedgerEntry> { new LedgerEntry(Accounts.External, Accounts.Pot, Lamports.Ticket) };
+            var entries = new List<LedgerEntry> { new LedgerEntry(Accounts.External, Accounts.Pot, Usdc.Ticket) };
             if (stake > 0) entries.Add(new LedgerEntry(Accounts.External, Accounts.Armor(player), stake));
 
             if (!_state.Post($"join:{player}", "join", entries)) return;

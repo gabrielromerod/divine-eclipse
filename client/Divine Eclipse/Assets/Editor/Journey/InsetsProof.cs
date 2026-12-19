@@ -44,7 +44,8 @@ namespace DivineEclipse.Tools
             Available("title.action","go.credits","go.settings");
             Submit("title.action");yield return Shot("Insets-notice");Available("notice.action");
             Submit("notice.action");yield return Frames(3);
-            Available("signin.go");yield return Shot("Insets-signIn");
+            Available("signin.sdk");Submit("signin.sdk");yield return Shot("Insets-notConnected");
+            Available("go.ok");Submit("go.ok");yield return Frames(3);
             App.SignIn("northstar").GetAwaiter().GetResult();
             App.Account.tutorial=true;
             yield return Shot("Insets-profile");Available("portrait-Zeus","portrait-Inti");

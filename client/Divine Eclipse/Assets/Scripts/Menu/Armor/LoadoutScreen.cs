@@ -31,7 +31,7 @@ namespace DivineEclipse.Experience
             void Refresh()
             {
                 long stake=columns.Sum(c=>c.Value);
-                total.text=T("gear.total",Sol.Show(stake),Sol.Show(armor.ticket),Sol.Show(stake+armor.ticket));
+                total.text=T("gear.total",Usdc.Show(stake),Usdc.Show(armor.ticket),Usdc.Show(stake+armor.ticket));
                 total.EnableInClassList("warning",App.CheckStake(stake)!=null);
             }
             for(int i=0;i<columns.Length;i++)

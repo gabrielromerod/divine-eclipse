@@ -7,59 +7,57 @@ namespace Divine.Tests
 {
     public class ChainPaymentTests
     {
+        private const string Mint = "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU";
         private const string Treasury = "Treasury1111111111111111111111111111111111";
         private const string Payer = "Payer11111111111111111111111111111111111111";
-        private const long Fee = 5_000;
 
         private sealed class CannedRpc : ISolanaRpc
         {
             public string? Transaction;
-            public string? Balance;
+            public string? Accounts;
             public string? LastError => null;
             public JsonElement? Call(string method, params object[] args)
             {
-                string? text = method == "getTransaction" ? Transaction : Balance;
+                string? text = method == "getTransaction" ? Transaction : Accounts;
                 return text == null ? null : JsonDocument.Parse(text).RootElement.Clone();
             }
         }
 
-        /// <summary>A parsed transaction: payer, treasury and a program account, with their lamports before and after.</summary>
-        private static string Tx(long payerBefore, long payerAfter, long treasuryBefore, long treasuryAfter, string err = "null", long fee = Fee) =>
-            "{\"transaction\":{\"message\":{\"accountKeys\":[{\"pubkey\":\"" + Payer + "\"},{\"pubkey\":\"" + Treasury + "\"},{\"pubkey\":\"11111111111111111111111111111111\"}]}}," +
-            "\"meta\":{\"err\":" + err + ",\"fee\":" + fee + ",\"preBalances\":[" + payerBefore + "," + treasuryBefore + ",1]," +
-            "\"postBalances\":[" + payerAfter + "," + treasuryAfter + ",1]}}";
+        private static string Row(string owner, long amount) =>
+            "{\"owner\":\"" + owner + "\",\"mint\":\"" + Mint + "\",\"uiTokenAmount\":{\"amount\":\"" + amount + "\"}}";
 
-        private static SolanaChainPayments With(CannedRpc rpc) => new SolanaChainPayments(rpc, Treasury, "devnet");
+        private static string Tx(long payerBefore, long payerAfter, long treasuryBefore, long treasuryAfter, string err = "null") =>
+            "{\"meta\":{\"err\":" + err + ",\"preTokenBalances\":[" + Row(Payer, payerBefore) + "," + Row(Treasury, treasuryBefore) +
+            "],\"postTokenBalances\":[" + Row(Payer, payerAfter) + "," + Row(Treasury, treasuryAfter) + "]}}";
+
+        private static SolanaChainPayments With(CannedRpc rpc) => new SolanaChainPayments(rpc, Treasury, Mint, "devnet");
 
         [Fact]
-        public void ATransferOfExactlyTheTicketFromThePayerToTheTreasuryIsConfirmedWithOrWithoutTheFee()
+        public void ATransferOfExactlyTheTicketFromThePayerToTheTreasuryIsConfirmed()
         {
-            // The payer is the fee payer, so its balance falls by the ticket plus the network fee.
-            var withFee = With(new CannedRpc { Transaction = Tx(50_000_000, 50_000_000 - 2_000_000 - Fee, 0, 2_000_000) });
-            Assert.Equal(ChainCheck.Confirmed, withFee.Verify("sig", Payer, 2_000_000));
-            var feePaidByAnother = With(new CannedRpc { Transaction = Tx(50_000_000, 48_000_000, 0, 2_000_000) });
-            Assert.Equal(ChainCheck.Confirmed, feePaidByAnother.Verify("sig", Payer, 2_000_000));
+            var chain = With(new CannedRpc { Transaction = Tx(5_000_000, 3_000_000, 0, 2_000_000) });
+            Assert.Equal(ChainCheck.Confirmed, chain.Verify("sig", Payer, 2_000_000));
         }
 
         [Fact]
         public void WrongAmountsOtherPayersFailedTransactionsAndUnknownSignaturesAreNotConfirmed()
         {
-            var good = new CannedRpc { Transaction = Tx(50_000_000, 48_000_000, 0, 2_000_000) };
+            var good = new CannedRpc { Transaction = Tx(5_000_000, 3_000_000, 0, 2_000_000) };
             Assert.Equal(ChainCheck.Mismatch, With(good).Verify("sig", Payer, 2_500_000));
             Assert.Equal(ChainCheck.Mismatch, With(good).Verify("sig", "SomeoneElse1111111111111111111111111111111", 2_000_000));
-            Assert.Equal(ChainCheck.Mismatch, With(new CannedRpc { Transaction = Tx(50_000_000, 48_000_000, 0, 2_000_000, "{\"InstructionError\":[0,\"x\"]}") })
+            Assert.Equal(ChainCheck.Mismatch, With(new CannedRpc { Transaction = Tx(5_000_000, 3_000_000, 0, 2_000_000, "{\"InstructionError\":[0,\"x\"]}") })
                 .Verify("sig", Payer, 2_000_000));
-            Assert.Equal(ChainCheck.Mismatch, With(new CannedRpc { Transaction = Tx(50_000_000, 50_000_000, 0, 0) }).Verify("sig", Payer, 2_000_000));
-            // The treasury got less than the ticket, even though the payer lost more.
-            Assert.Equal(ChainCheck.Mismatch, With(new CannedRpc { Transaction = Tx(50_000_000, 40_000_000, 0, 1_000_000) }).Verify("sig", Payer, 2_000_000));
+            Assert.Equal(ChainCheck.Mismatch, With(new CannedRpc { Transaction = Tx(5_000_000, 5_000_000, 0, 0) }).Verify("sig", Payer, 2_000_000));
             Assert.Equal(ChainCheck.NotFound, With(new CannedRpc()).Verify("sig", Payer, 2_000_000));
             Assert.Equal(ChainCheck.NotFound, With(good).Verify("", Payer, 2_000_000));
         }
 
         [Fact]
-        public void TheBalanceIsTheWalletsLamports()
+        public void TheBalanceAddsUpEveryTokenAccountOfTheWallet()
         {
-            Assert.Equal(1_750_000_000, With(new CannedRpc { Balance = "{\"value\":1750000000}" }).Balance(Payer));
+            string account(string n) => "{\"account\":{\"data\":{\"parsed\":{\"info\":{\"tokenAmount\":{\"amount\":\"" + n + "\"}}}}}}";
+            var chain = With(new CannedRpc { Accounts = "{\"value\":[" + account("1500000") + "," + account("250000") + "]}" });
+            Assert.Equal(1_750_000, chain.Balance(Payer));
             Assert.Equal(0, With(new CannedRpc()).Balance(Payer));
         }
     }

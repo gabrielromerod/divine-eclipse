@@ -37,7 +37,7 @@ namespace Divine.Core
 
         public void Add(string player, long stake)
         {
-            if (stake < 0 || stake > Lamports.MaxEntryStake) throw new ArgumentOutOfRangeException(nameof(stake));
+            if (stake < 0 || stake > Usdc.MaxEntryStake) throw new ArgumentOutOfRangeException(nameof(stake));
             _players.Add(player);
             _stakes[player] = stake;
         }

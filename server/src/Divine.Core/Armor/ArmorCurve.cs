@@ -7,7 +7,7 @@ namespace Divine.Core
     {
         public const long BaseDurability = 100;
         public const long MaxGain = 200;
-        public const long Midpoint = 6 * Lamports.PerMilliSol;
+        public const long Midpoint = 6 * Usdc.PerUsdc;
 
         public static long Durability(long paidValue)
         {

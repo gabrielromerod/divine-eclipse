@@ -58,19 +58,19 @@ namespace Divine.Tests.Api
             await t.PayAll();
             string cid = (await ApiRig.Json(await t.Drive("contracts/issue", new { kind = "DivineAlliance" }))).GetProperty("id").GetString()!;
             await t.Play("zeus", $"contracts/{cid}/accept");
-            await t.Play("rah", $"contracts/{cid}/accept");
+            await t.Play("ra", $"contracts/{cid}/accept");
 
-            var bad = await t.Play("zeus", $"contracts/{cid}/coop/propose", new { shares = new Dictionary<string, int> { { "zeus", 55 }, { "rah", 45 } } });
+            var bad = await t.Play("zeus", $"contracts/{cid}/coop/propose", new { shares = new Dictionary<string, int> { { "zeus", 55 }, { "ra", 45 } } });
             Assert.Equal("SPLIT_INVALID", await Code(bad));
 
-            (await t.Play("zeus", $"contracts/{cid}/coop/propose", new { shares = new Dictionary<string, int> { { "zeus", 60 }, { "rah", 40 } } }))
+            (await t.Play("zeus", $"contracts/{cid}/coop/propose", new { shares = new Dictionary<string, int> { { "zeus", 60 }, { "ra", 40 } } }))
                 .EnsureSuccessStatusCode();
-            var locked = await ApiRig.Json(await t.Play("rah", $"contracts/{cid}/coop/respond", new { agree = true }));
+            var locked = await ApiRig.Json(await t.Play("ra", $"contracts/{cid}/coop/respond", new { agree = true }));
             Assert.Equal("Locked", locked.GetProperty("status").GetString());
 
             (await t.Drive($"contracts/{cid}/complete", new { wallet = "zeus" })).EnsureSuccessStatusCode();
             Assert.Equal(480_000, await Earnings(t, "zeus"));
-            Assert.Equal(320_000, await Earnings(t, "rah"));
+            Assert.Equal(320_000, await Earnings(t, "ra"));
         }
 
         [Fact]
@@ -81,21 +81,21 @@ namespace Divine.Tests.Api
 
             (await t.Drive("loot/l1/pickup", new { wallet = "zeus" })).EnsureSuccessStatusCode();
             (await t.Drive("loot/l1/secure", new { wallet = "zeus" })).EnsureSuccessStatusCode();
-            var loot = await ApiRig.Json(await t.Players["rah"].GetAsync($"/matches/{t.MatchId}/loot"));
+            var loot = await ApiRig.Json(await t.Players["ra"].GetAsync($"/matches/{t.MatchId}/loot"));
             Assert.Equal(8, loot.GetArrayLength());
 
             var early = await t.Drive("relic/fund");
             Assert.Equal("WRONG_STATE", await Code(early));
 
             await t.Rig.Advance(600);
-            var relic = await ApiRig.Json(await t.Players["rah"].GetAsync($"/matches/{t.MatchId}/relic"));
+            var relic = await ApiRig.Json(await t.Players["ra"].GetAsync($"/matches/{t.MatchId}/relic"));
             Assert.Equal("Funded", relic.GetProperty("state").GetString());
 
-            (await t.Drive("relic/capture", new { wallet = "rah", seconds = 20 })).EnsureSuccessStatusCode();
-            var done = await ApiRig.Json(await t.Players["rah"].GetAsync($"/matches/{t.MatchId}/relic"));
+            (await t.Drive("relic/capture", new { wallet = "ra", seconds = 20 })).EnsureSuccessStatusCode();
+            var done = await ApiRig.Json(await t.Players["ra"].GetAsync($"/matches/{t.MatchId}/relic"));
             Assert.Equal("Captured", done.GetProperty("state").GetString());
 
-            var checkpoints = await ApiRig.Json(await t.Players["rah"].GetAsync($"/matches/{t.MatchId}/checkpoints"));
+            var checkpoints = await ApiRig.Json(await t.Players["ra"].GetAsync($"/matches/{t.MatchId}/checkpoints"));
             Assert.True(checkpoints.GetArrayLength() >= 1);
         }
 

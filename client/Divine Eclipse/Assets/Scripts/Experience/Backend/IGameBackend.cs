@@ -10,6 +10,7 @@ namespace DivineEclipse.Experience
     // use the existing JSON field names. No wallet keys enter the presentation.
     public interface IAuth
     {
+        Task ConnectWallet();
         Task<ChallengeReply> Challenge(string wallet);
         Task Verify(string wallet,string challenge,string signature);
         void SignOut();

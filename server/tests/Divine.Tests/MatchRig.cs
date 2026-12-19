@@ -18,7 +18,7 @@ namespace Divine.Tests
         {
             Custody = new SqliteCustody(Db);
             Ledger = new SqliteLedger(Db, "m1");
-            foreach (string p in new[] { "zeus", "pacha", "rah", "inti" }) Custody.Grant(p, wallet, "test");
+            foreach (string p in new[] { "zeus", "pacha", "ra", "inti" }) Custody.Grant(p, wallet, "test");
             Funded = Custody.TotalInWallets();
             Match = new Match("m1", 4, Clock, Custody, Ledger);
         }
@@ -27,13 +27,13 @@ namespace Divine.Tests
         {
             Match.Join("zeus", zeusStake);
             Match.Join("pacha", pachaStake);
-            Match.Join("rah", 0);
+            Match.Join("ra", 0);
             Match.Join("inti", 0);
         }
 
         public void PayAll()
         {
-            foreach (string p in new[] { "zeus", "pacha", "rah", "inti" }) Match.Pay(p);
+            foreach (string p in new[] { "zeus", "pacha", "ra", "inti" }) Match.Pay(p);
         }
 
         public void ToCombat()
