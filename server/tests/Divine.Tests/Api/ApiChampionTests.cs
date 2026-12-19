@@ -47,7 +47,7 @@ namespace Divine.Tests.Api
             var again = await t.Play("zeus", "pick", new { champion = "Inti" });
             Assert.Equal("ALREADY_PICKED", (await Read(again)).GetProperty("code").GetString());
 
-            var unknown = await t.Play("ra", "pick", new { champion = "Nobody" });
+            var unknown = await t.Play("rah", "pick", new { champion = "Nobody" });
             Assert.Equal(HttpStatusCode.NotFound, unknown.StatusCode);
         }
 
@@ -81,7 +81,7 @@ namespace Divine.Tests.Api
         {
             using ApiTable t = await ApiTable.SeatFour();
             await t.Play("zeus", "pick", new { champion = "Poseidon" });
-            var other = await Read(await t.Players["ra"].GetAsync($"/matches/{t.MatchId}/champions"));
+            var other = await Read(await t.Players["rah"].GetAsync($"/matches/{t.MatchId}/champions"));
             foreach (var c in other.GetProperty("champions").EnumerateArray().Where(c => c.GetProperty("pantheon").GetString() == "Greek"))
                 Assert.False(string.IsNullOrEmpty(c.GetProperty("takenBy").GetString()));
         }

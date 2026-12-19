@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using static DivineEclipse.Arena.Words;
-using static DivineEclipse.Net.Usdc;
+using static DivineEclipse.Net.Sol;
 
 namespace DivineEclipse.Experience
 {
@@ -44,13 +44,12 @@ namespace DivineEclipse.Experience
         }
         void SignIn()
         {
-            if(App.DevnetWallet){WalletSignIn();return;}
             var body=Card("signin.kicker",()=>App.Go(Page.Title));
-            LabelAt(body,T(App.Live?"signin.server":"signin.hint"),"copy break");
+            LabelAt(body,T(App.DevnetWallet?"signin.chain":App.Live?"signin.server":"signin.hint"),"copy break");
             var field=Field(body,"signin.wallet",Wallet,64,s=>Wallet=s);
             field.textEdition.placeholder=T("signin.prompt");
             bool Valid()=>!string.IsNullOrWhiteSpace(Wallet)&&Wallet.Trim().Length>=3&&
-                Wallet.Trim().Length<=64&&Wallet.All(c=>char.IsLetterOrDigit(c)||c=='-'||c=='_'||c=='.');
+                Wallet.Trim().Length<=64&&Wallet.Trim().All(c=>c<128&&char.IsLetterOrDigit(c)||c=='-'||c=='_');
             LabelAt(body,T("signin.safe"),"small quiet copy break");
             var enter=Btn(body,"signin.go",()=>_ = App.SignIn(Wallet),"primary");
             void Update()=>enter.SetEnabled(Valid()&&!Flow.Busy);
@@ -58,16 +57,6 @@ namespace DivineEclipse.Experience
             field.RegisterCallback<KeyDownEvent>(e=>{
                 if(e.keyCode==KeyCode.Return&&enter.enabledSelf)_=App.SignIn(Wallet);
             });
-            // Phantom needs a Devnet server. This opens the server and backend chooser, so the wallet
-            // login is reachable without knowing the hidden developer taps.
-            Btn(body,"signin.phantom",()=>DebugRequested?.Invoke(),"outline").SetEnabled(!Flow.Busy);
-            Btn(body,"signin.sdk",()=>{
-                var dialog=ModalBox(T("signin.sdk"));
-                LabelAt(dialog,T("signin.future"),"body copy break");
-                LabelAt(dialog,T("notice.risk"),"small copy quiet break");
-                LabelAt(dialog,T("money.note"),"small gold strong break");
-                Btn(dialog,"go.ok",()=>CloseModal(),"primary");
-            },"outline").SetEnabled(!Flow.Busy);
         }
         void Setup()
         {

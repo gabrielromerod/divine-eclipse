@@ -37,9 +37,9 @@ namespace Divine.Tests
             long deposits = 0;
             foreach (string name in Names)
             {
-                long stake = Math.Min(rng.Next(0, 16) * 1_000_000L + rng.Next(0, 1000), Usdc.MaxEntryStake);
+                long stake = Math.Min(rng.Next(0, 16) * 1_000_000L + rng.Next(0, 1000), Lamports.MaxEntryStake);
                 economy.Join(name, stake);
-                deposits += Usdc.Ticket + stake;
+                deposits += Lamports.Ticket + stake;
             }
             return deposits;
         }

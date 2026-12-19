@@ -5,21 +5,21 @@ using Divine.Core;
 namespace Divine.Solana
 {
     /// <summary>
-    /// Confirms a ticket payment on Solana by reading the transaction's own token balance changes:
-    /// the payer's balance of the mint must fall by the amount and the treasury's must rise by it.
-    /// Nothing the client says is trusted except the signature that names the transaction.
+    /// Confirms a ticket payment in SOL by reading the transaction's own balance changes: the treasury's
+    /// balance must rise by exactly the amount (in lamports) and the payer's must fall by that amount, plus
+    /// the network fee when the payer also paid it. Nothing the client says is trusted except the signature
+    /// that names the transaction.
     /// </summary>
     public sealed class SolanaChainPayments : IChainPayments
     {
         private readonly ISolanaRpc _rpc;
 
-        public SolanaChainPayments(ISolanaRpc rpc, string treasury, string mint, string cluster)
+        public SolanaChainPayments(ISolanaRpc rpc, string treasury, string cluster)
         {
-            _rpc = rpc; Treasury = treasury; Mint = mint; Cluster = cluster;
+            _rpc = rpc; Treasury = treasury; Cluster = cluster;
         }
 
         public string Treasury { get; }
-        public string Mint { get; }
         public string Cluster { get; }
 
         public ChainCheck Verify(string signature, string payer, long amount)
@@ -30,32 +30,29 @@ namespace Divine.Solana
             if (tx == null || !tx.Value.TryGetProperty("meta", out JsonElement meta) || meta.ValueKind != JsonValueKind.Object)
                 return ChainCheck.NotFound;
             if (meta.TryGetProperty("err", out JsonElement err) && err.ValueKind != JsonValueKind.Null) return ChainCheck.Mismatch;
+            if (!tx.Value.TryGetProperty("transaction", out JsonElement body) || !body.TryGetProperty("message", out JsonElement message)
+                || !message.TryGetProperty("accountKeys", out JsonElement keys)) return ChainCheck.Mismatch;
 
-            long paid = Change(meta, payer), received = Change(meta, Treasury);
-            return amount > 0 && paid == -amount && received == amount ? ChainCheck.Confirmed : ChainCheck.Mismatch;
+            string[] accounts = keys.EnumerateArray()
+                .Select(k => k.ValueKind == JsonValueKind.Object ? k.GetProperty("pubkey").GetString() ?? "" : k.GetString() ?? "").ToArray();
+            long fee = meta.TryGetProperty("fee", out JsonElement f) ? f.GetInt64() : 0;
+            long paid = -Change(meta, accounts, payer), received = Change(meta, accounts, Treasury);
+            bool payerCovers = paid == amount || paid == amount + fee; // the fee comes from the fee payer, usually the payer
+            return amount > 0 && received == amount && payerCovers ? ChainCheck.Confirmed : ChainCheck.Mismatch;
         }
 
         public long Balance(string wallet)
         {
-            JsonElement? list = _rpc.Call("getTokenAccountsByOwner", wallet, new { mint = Mint }, new { encoding = "jsonParsed" });
-            if (list == null || !list.Value.TryGetProperty("value", out JsonElement accounts)) return 0;
-            long total = 0;
-            foreach (JsonElement account in accounts.EnumerateArray())
-                total += long.Parse(account.GetProperty("account").GetProperty("data").GetProperty("parsed")
-                    .GetProperty("info").GetProperty("tokenAmount").GetProperty("amount").GetString() ?? "0");
-            return total;
+            JsonElement? answer = _rpc.Call("getBalance", wallet, new { commitment = "confirmed" });
+            return answer != null && answer.Value.TryGetProperty("value", out JsonElement lamports) ? lamports.GetInt64() : 0;
         }
 
-        /// <summary>How much this owner's balance of the mint moved in the transaction.</summary>
-        private long Change(JsonElement meta, string owner) => Sum(meta, "postTokenBalances", owner) - Sum(meta, "preTokenBalances", owner);
-
-        private long Sum(JsonElement meta, string field, string owner)
+        /// <summary>How many lamports this account gained (negative when it lost) in the transaction.</summary>
+        private static long Change(JsonElement meta, string[] accounts, string owner)
         {
-            if (!meta.TryGetProperty(field, out JsonElement rows) || rows.ValueKind != JsonValueKind.Array) return 0;
-            return rows.EnumerateArray()
-                .Where(r => r.TryGetProperty("mint", out JsonElement m) && m.GetString() == Mint
-                         && r.TryGetProperty("owner", out JsonElement o) && o.GetString() == owner)
-                .Sum(r => long.Parse(r.GetProperty("uiTokenAmount").GetProperty("amount").GetString() ?? "0"));
+            int at = System.Array.IndexOf(accounts, owner);
+            if (at < 0 || !meta.TryGetProperty("preBalances", out JsonElement pre) || !meta.TryGetProperty("postBalances", out JsonElement post)) return 0;
+            return post[at].GetInt64() - pre[at].GetInt64();
         }
     }
 }

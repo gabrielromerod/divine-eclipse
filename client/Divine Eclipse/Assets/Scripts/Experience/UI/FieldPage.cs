@@ -6,7 +6,7 @@ using DivineEclipse.Net;
 using UnityEngine;
 using UnityEngine.UIElements;
 using static DivineEclipse.Arena.Words;
-using static DivineEclipse.Net.Usdc;
+using static DivineEclipse.Net.Sol;
 
 namespace DivineEclipse.Experience
 {

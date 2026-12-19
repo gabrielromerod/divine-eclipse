@@ -116,7 +116,7 @@ namespace Divine.Tests
 
         private sealed class NoChain : IChainPayments
         {
-            public string Treasury => "t"; public string Mint => "m"; public string Cluster => "devnet";
+            public string Treasury => "t"; public string Cluster => "devnet";
             public ChainCheck Verify(string signature, string payer, long amount) => ChainCheck.NotFound;
             public long Balance(string wallet) => 0;
         }

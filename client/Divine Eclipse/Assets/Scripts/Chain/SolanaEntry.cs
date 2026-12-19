@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using DivineEclipse.Chain;
 using DivineEclipse.Net;
+using Newtonsoft.Json.Linq;
 using UnityEngine;
 
 namespace DivineEclipse.Experience
@@ -16,41 +17,49 @@ namespace DivineEclipse.Experience
         public static void ValidateDevnet(IntentReply reply)
         {
             var chain=reply?.chain;
-            if(chain==null||!IsDevnet(chain.cluster)||chain.mint!=ChainBalances.DevnetUsdc||
+            if(chain==null||!IsDevnet(chain.cluster)||
                string.IsNullOrWhiteSpace(chain.treasury)||reply.amount<=0||reply.stake<0||
                reply.ticket<=0||reply.amount-reply.ticket!=reply.stake)
                 throw new InvalidOperationException("PAYMENT_MISMATCH");
         }
-        void RequireAccount()
+        /// <summary>
+        /// Connects Phantom and, the first time, links its wallet to this named account. After that the account
+        /// always pays from and is paid in that wallet. Phantom is asked here, at the first deposit, not at sign-in.
+        /// </summary>
+        async Task LinkWallet()
         {
-            if(!Session.RealWallet||!SolanaWallet.Connected||!SolanaWallet.External||
-               SolanaWallet.Address!=User?.wallet)throw new ApiException("UNAUTHORIZED",null);
-        }
-        public async Task ConnectWallet()
-        {
-            if(Rules?.devnetWallet!=true||disposed)throw new InvalidOperationException("WRONG_STATE");
+            if(Rules?.devnetWallet!=true||disposed||User==null)throw new InvalidOperationException("WRONG_STATE");
             int handle=generation;
-            await SolanaWallet.ConnectPhoneApp();
-            if(disposed||generation!=handle)throw new OperationCanceledException();
+            // Silent when Phantom still trusts this app; the approval prompts belong to the sign and the payment.
+            if(!SolanaWallet.Connected)await Gate(SolanaWallet.ConnectPhoneApp());
             if(!SolanaWallet.Connected||!SolanaWallet.External)throw new InvalidOperationException("WALLET_CONNECT");
-            string wallet=SolanaWallet.Address;
-            var challenge=await Challenge(wallet);
+            string address=SolanaWallet.Address;
+            if(!string.IsNullOrEmpty(User.payWallet))
+            {
+                if(User.payWallet!=address)throw new InvalidOperationException("WALLET_MISMATCH");
+                return;
+            }
+            var challenge=await Challenge(address);
             string signature=await Gate(SolanaWallet.Sign(challenge.challenge));
-            if(wallet!=SolanaWallet.Address)throw new InvalidOperationException("BAD_SIGNATURE");
-            await Verify(wallet,challenge.challenge,signature);
+            if(address!=SolanaWallet.Address)throw new InvalidOperationException("BAD_SIGNATURE");
+            var body=new JObject{["address"]=address,["challenge"]=challenge.challenge,["signature"]=signature};
+            var linked=await Gate(Api.Post<LinkReply>("/me/wallet",body.ToString()));
+            if(disposed||generation!=handle)throw new OperationCanceledException();
+            User.payWallet=linked.payWallet;
             await Me();
         }
         async Task<PayReply> ConfirmDevnet(string id,IntentReply request)
         {
             ValidateDevnet(request);
-            RequireAccount();
+            await LinkWallet();
+            if(request.chain.payer!=SolanaWallet.Address)throw new InvalidOperationException("PAYMENT_MISMATCH");
             string key=id+"/"+request.reference+"/"+request.chain.treasury;
             if(pendingSignature!=null&&pendingKey!=key)
                 throw new InvalidOperationException("PAYMENT_MISMATCH");
             if(pendingSignature==null)
             {
                 pendingKey=key;
-                pendingSignature=await Gate(TicketPayment.Send(request.chain.treasury,request.chain.mint,request.amount));
+                pendingSignature=await Gate(TicketPayment.Send(request.chain.treasury,request.amount));
             }
             int handle=generation;
             for(int attempt=0; ;attempt++)

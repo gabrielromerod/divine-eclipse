@@ -17,7 +17,7 @@ namespace DivineEclipse.Menu
             App.Posted+=row=>{
                 if(row.type=="forfeit"||row.type=="stake"||row.type=="ticket")return;
                 if(!Has("event."+row.type))return;
-                ScreenUI.Toast(T("hud.posted",T("event."+row.type),Usdc.Delta(row.amount)));
+                ScreenUI.Toast(T("hud.posted",T("event."+row.type),Sol.Delta(row.amount)));
                 Sound(row.type=="armorLost"?"Impact":"Chime",.55f);
             };
             ScreenUI.NextView=NextSpectator;

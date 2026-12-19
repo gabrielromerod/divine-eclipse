@@ -11,13 +11,13 @@ namespace Divine.Core
     }
 
     /// <summary>
-    /// Port that sends tokens from custody to a player: match winnings and refunds. Preparing signs the
+    /// Port that sends SOL from custody to a player: match winnings and refunds. Preparing signs the
     /// transfer and fixes its signature, so a crash between sending and recording can be settled by asking
     /// the chain about that signature instead of paying twice.
     /// </summary>
     public interface IChainPayouts
     {
-        /// <summary>The custody address the tokens leave from.</summary>
+        /// <summary>The custody address the SOL leaves from.</summary>
         string Address { get; }
 
         PreparedTransfer Prepare(string wallet, long amount);

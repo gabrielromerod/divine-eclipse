@@ -14,12 +14,12 @@ namespace Divine.Tests
             rig.PayAll();
             Contract alliance = rig.Match.Objectives.Issue(ContractKind.DivineAlliance);
             rig.Match.Objectives.Accept(alliance.Id, "zeus");
-            rig.Match.Objectives.Accept(alliance.Id, "ra");
+            rig.Match.Objectives.Accept(alliance.Id, "rah");
             return (rig, alliance);
         }
 
         private static IReadOnlyDictionary<string, int> Shares(int zeus, int ra) =>
-            new Dictionary<string, int> { { "zeus", zeus }, { "ra", ra } };
+            new Dictionary<string, int> { { "zeus", zeus }, { "rah", ra } };
 
         [Fact]
         public void AnAgreedSixtyFortySplitCreditsEightyHundredAndThreeTwenty()
@@ -27,12 +27,12 @@ namespace Divine.Tests
             var (rig, alliance) = Seated();
             Objectives objectives = rig.Match.Objectives;
             objectives.ProposeSplit(alliance.Id, "zeus", Shares(60, 40));
-            Assert.Equal(CoopOutcome.Locked, objectives.RespondSplit(alliance.Id, "ra", true));
+            Assert.Equal(CoopOutcome.Locked, objectives.RespondSplit(alliance.Id, "rah", true));
 
             objectives.Complete(alliance.Id, "zeus");
 
             Assert.Equal(480_000, rig.Ledger.Balance(Accounts.Earnings("zeus")));
-            Assert.Equal(320_000, rig.Ledger.Balance(Accounts.Earnings("ra")));
+            Assert.Equal(320_000, rig.Ledger.Balance(Accounts.Earnings("rah")));
             Assert.Equal(0, rig.Ledger.Balance(Accounts.ContractReserve));
         }
 
@@ -51,7 +51,7 @@ namespace Divine.Tests
             var (rig, alliance) = Seated();
             Objectives objectives = rig.Match.Objectives;
             objectives.ProposeSplit(alliance.Id, "zeus", Shares(50, 50));
-            Assert.Equal(CoopOutcome.Rejected, objectives.RespondSplit(alliance.Id, "ra", false));
+            Assert.Equal(CoopOutcome.Rejected, objectives.RespondSplit(alliance.Id, "rah", false));
             Assert.Empty(alliance.Proposal);
             Assert.Equal("SPLIT_INVALID", Assert.Throws<InvalidOperationException>(() =>
                 objectives.Complete(alliance.Id, "zeus")).Message);

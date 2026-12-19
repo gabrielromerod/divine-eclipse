@@ -16,7 +16,7 @@ namespace Divine.Core
 
     /// <summary>
     /// Four starting caches, one per region, so a player with no stake can still gear up. Each holds
-    /// 0.50 USDC paid from the contract budget straight into armor, never into earnings.
+    /// 0.0005 SOL paid from the contract budget straight into armor, never into earnings.
     /// </summary>
     internal sealed class CacheBook
     {

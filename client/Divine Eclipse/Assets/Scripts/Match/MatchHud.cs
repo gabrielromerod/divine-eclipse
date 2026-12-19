@@ -38,7 +38,7 @@ namespace DivineEclipse.Match
             root.Add(shopNote);
             foreach (var item in shop ?? new ShopRow[0])
             {
-                var button = Ui.Action(T("common.pair",T(Has("plate."+item.id)?"plate."+item.id:"plate.fallback"),Usdc.Show(item.price)), false);
+                var button = Ui.Action(T("common.pair",T(Has("plate."+item.id)?"plate."+item.id:"plate.fallback"),Sol.Show(item.price)), false);
                 button.style.height = 26; button.style.fontSize = 12;
                 long price = item.price;
                 button.clicked += () => buy(price);
@@ -65,7 +65,7 @@ namespace DivineEclipse.Match
         public void Money(long earnings, long armor, long[] pieces)
         {
             earned = earnings;
-            money.text = T("bridge.balance",Usdc.Show(earnings),Usdc.Show(armor));
+            money.text = T("bridge.balance",Sol.Show(earnings),Sol.Show(armor));
             Refresh();
         }
 
@@ -111,7 +111,7 @@ namespace DivineEclipse.Match
             ending.style.top = 120; ending.style.left = Length.Percent(50); ending.style.translate = new Translate(Length.Percent(-50), 0);
             int place = Array.IndexOf(standings, wallet) + 1;
             ending.Add(Ui.Title(T(place==1?"ending.ascend":"ending.return")));
-            ending.Add(Ui.Body(T("bridge.done",T("ending.rank",place,standings.Length),Usdc.Show(payout))));
+            ending.Add(Ui.Body(T("bridge.done",T("ending.rank",place,standings.Length),Sol.Show(payout))));
             var back = Ui.Action(T("bridge.return"));
             back.clicked += () => leave();
             ending.Add(back);

@@ -8,7 +8,7 @@ namespace Divine.Core
 
     /// <summary>
     /// Split negotiation for Divine Alliance. Shares come in 10% steps that total 100%. Every party
-    /// must agree, then the split is locked until the contract resolves. It creates no extra USDC.
+    /// must agree, then the split is locked until the contract resolves. It creates no extra SOL.
     /// </summary>
     internal sealed class CoopNegotiation
     {

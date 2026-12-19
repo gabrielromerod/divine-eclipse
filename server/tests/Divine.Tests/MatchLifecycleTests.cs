@@ -35,7 +35,7 @@ namespace Divine.Tests
             long before = rig.Custody.WalletBalance("zeus");
             rig.Match.Pay("zeus");
             rig.Match.Pay("zeus");
-            Assert.Equal(before - Usdc.Ticket - 3_000_000, rig.Custody.WalletBalance("zeus"));
+            Assert.Equal(before - Lamports.Ticket - 3_000_000, rig.Custody.WalletBalance("zeus"));
         }
 
         [Fact]

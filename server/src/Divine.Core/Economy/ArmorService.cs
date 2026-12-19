@@ -17,7 +17,7 @@ namespace Divine.Core
         {
             if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
             if (_state.Purchases.Contains($"{player}:{purchaseId}")) return;
-            if (Value(player) + amount > Usdc.MaxArmor) throw new InvalidOperationException("CAP_REACHED");
+            if (Value(player) + amount > Lamports.MaxArmor) throw new InvalidOperationException("CAP_REACHED");
             if (_state.Ledger.Balance(Accounts.Earnings(player)) < amount) throw new InvalidOperationException("BALANCE_SHORT");
 
             var entries = new[] { new LedgerEntry(Accounts.Earnings(player), Accounts.Armor(player), amount) };
@@ -32,7 +32,7 @@ namespace Divine.Core
         public bool Grant(string eventKey, string fromAccount, string player, long amount)
         {
             if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
-            if (Value(player) + amount > Usdc.MaxArmor) throw new InvalidOperationException("CAP_REACHED");
+            if (Value(player) + amount > Lamports.MaxArmor) throw new InvalidOperationException("CAP_REACHED");
             var entries = new[] { new LedgerEntry(fromAccount, Accounts.Armor(player), amount) };
             if (!_state.Post(eventKey, "grant_armor", entries)) return false;
             long[] added = LargestRemainder.SplitEqually(amount, 3);

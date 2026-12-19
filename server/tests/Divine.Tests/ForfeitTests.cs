@@ -15,11 +15,11 @@ namespace Divine.Tests
 
             economy.Forfeit("pacha");
 
-            // Intact armor 10.00 USDC is below the 15.00 stake, so all of it returns.
+            // Intact armor 10.00 milli-SOL is below the 15.00 stake, so all of it returns.
             Assert.Equal(10_000_000, ledger.Balance(Accounts.Returned("pacha")));
             Assert.Equal(0, ledger.Balance(Accounts.Earnings("pacha")));
-            // 0.30 USDC of earnings splits among Zeus, Ra and Inti.
-            Assert.Equal(100_000, ledger.Balance(Accounts.Earnings("ra")));
+            // 0.30 milli-SOL of earnings splits among Zeus, Ra and Inti.
+            Assert.Equal(100_000, ledger.Balance(Accounts.Earnings("rah")));
             Assert.Equal(100_000, ledger.Balance(Accounts.Earnings("inti")));
         }
 

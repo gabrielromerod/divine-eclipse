@@ -5,15 +5,14 @@ using UnityEngine;
 
 namespace DivineEclipse.Chain
 {
-    /// <summary>Sends the ticket as a USDC transfer to the treasury the server named, and returns the transaction signature for server confirmation.</summary>
+    /// <summary>Sends the ticket as a SOL transfer to the treasury the server named, and returns the transaction signature for server confirmation.</summary>
     public static class TicketPayment
     {
-        public static async Awaitable<string> Send(string treasury, string mint, long amount)
+        public static async Awaitable<string> Send(string treasury, long lamports)
         {
-            if (!SolanaWallet.Connected || !SolanaWallet.External || mint != ChainBalances.DevnetUsdc ||
-                string.IsNullOrWhiteSpace(treasury) || amount <= 0)
+            if (!SolanaWallet.Connected || !SolanaWallet.External || string.IsNullOrWhiteSpace(treasury) || lamports <= 0)
                 throw new InvalidOperationException("PAYMENT_MISMATCH");
-            var sent = await Web3.Wallet.Transfer(new PublicKey(treasury), new PublicKey(mint), (ulong)amount);
+            var sent = await Web3.Wallet.Transfer(new PublicKey(treasury), (ulong)lamports);
             SolanaWallet.ReturnToGame();
             if (!sent.WasSuccessful || string.IsNullOrEmpty(sent.Result))
                 throw new InvalidOperationException("PAYMENT_REJECTED");

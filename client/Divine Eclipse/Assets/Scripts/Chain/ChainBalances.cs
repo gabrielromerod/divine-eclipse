@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using Solana.Unity.Rpc.Types;
 using Solana.Unity.SDK;
 using Solana.Unity.Wallet;
@@ -7,19 +6,20 @@ using UnityEngine;
 
 namespace DivineEclipse.Chain
 {
-    /// <summary>What the connected wallet holds on Devnet, and the free test SOL it needs for fees.</summary>
+    /// <summary>What a wallet holds on Devnet. SOL is the game's only money; the game's base unit is the lamport.</summary>
     public static class ChainBalances
     {
-        public const string DevnetUsdc = "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU";
+        public const long LamportsPerSol = 1_000_000_000;
 
-        public static async Awaitable<double> Sol() => await Web3.Wallet.GetBalance(Commitment.Confirmed);
-
-        /// <summary>USDC in base units (1,000,000 per USDC), summed over the wallet's token accounts.</summary>
-        public static async Awaitable<long> Usdc(string mint = DevnetUsdc)
+        /// <summary>
+        /// Reads use only the public address, so they work before the wallet app is connected again.
+        /// Phantom is needed only to approve a payment. Returns lamports.
+        /// </summary>
+        public static async Awaitable<long> Lamports(string address)
         {
-            var accounts = await Web3.Rpc.GetTokenAccountsByOwnerAsync(Web3.Account.PublicKey, mint, null);
-            if (!accounts.WasSuccessful || accounts.Result?.Value == null) return 0;
-            return accounts.Result.Value.Sum(a => (long)ulong.Parse(a.Account.Data.Parsed.Info.TokenAmount.Amount));
+            WalletHost.Ensure();
+            var balance = await Web3.Rpc.GetBalanceAsync(new PublicKey(address), Commitment.Confirmed);
+            return balance.WasSuccessful ? (long)balance.Result.Value : 0;
         }
     }
 }

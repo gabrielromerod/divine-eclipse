@@ -23,7 +23,7 @@ namespace Divine.Tests.Api
 
             (await t.Drive("break", new { victim = "pacha", piece = "Torso", attackers = new[] { new { wallet = "zeus", damage = 100 } } }))
                 .EnsureSuccessStatusCode();
-            foreach (string loser in new[] { "ra", "inti", "pacha" })
+            foreach (string loser in new[] { "rah", "inti", "pacha" })
                 (await t.Drive("eliminate", new { victim = loser, eliminator = "zeus" })).EnsureSuccessStatusCode();
 
             await t.Rig.Advance(1);
@@ -32,7 +32,7 @@ namespace Divine.Tests.Api
             var result = await ApiRig.Json(await t.Players["zeus"].GetAsync($"/matches/{t.MatchId}/result"));
             Assert.Equal("zeus", result.GetProperty("standings")[0].GetString());
             long paid = result.GetProperty("payouts").EnumerateObject().Sum(p => p.Value.GetInt64());
-            Assert.Equal(4 * Usdc.Ticket + 18_000_000, paid + result.GetProperty("platformReserve").GetInt64());
+            Assert.Equal(4 * Lamports.Ticket + 18_000_000, paid + result.GetProperty("platformReserve").GetInt64());
 
             // No chain is attached here, so no transfer has been paid: the map exists and is empty.
             var settled = await ApiRig.Json(await t.Players["zeus"].GetAsync($"/matches/{t.MatchId}/settlement"));
@@ -63,7 +63,7 @@ namespace Divine.Tests.Api
         {
             using ApiTable t = await ApiTable.SeatFour();
             await t.PayAll("zeus");
-            (await t.Play("ra", "leave")).EnsureSuccessStatusCode();
+            (await t.Play("rah", "leave")).EnsureSuccessStatusCode();
             Assert.Equal("Cancelled", await t.State());
         }
 

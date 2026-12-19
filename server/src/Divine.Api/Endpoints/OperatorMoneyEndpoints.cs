@@ -7,7 +7,7 @@ namespace Divine.Api.Endpoints
     /// <summary>Operator tools for test money and time. They need the operator key and never ship to players.</summary>
     public static class OperatorMoneyEndpoints
     {
-        public const long MaxGrant = 100 * Usdc.PerUsdc;
+        public const long MaxGrant = 100 * Lamports.PerMilliSol;
 
         public static void MapOperatorMoney(this IEndpointRouteBuilder app)
         {

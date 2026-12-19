@@ -20,7 +20,7 @@ namespace Divine.Core
         {
             if (_roster.HasPaid(player)) return CollectStatus.AlreadyCollected;
 
-            CollectStatus status = _custody.Collect(_matchId, player, Usdc.Ticket + _roster.StakeOf(player));
+            CollectStatus status = _custody.Collect(_matchId, player, Lamports.Ticket + _roster.StakeOf(player));
             if (status != CollectStatus.Collected && status != CollectStatus.AlreadyCollected) return status;
 
             _economy.Join(player, _roster.StakeOf(player), _roster.PiecesOf(player));

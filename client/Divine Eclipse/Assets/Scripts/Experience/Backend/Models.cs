@@ -10,7 +10,8 @@ namespace DivineEclipse.Experience
     {
         public string wallet,name,country,avatar,openMatchId,pendingResult;
         public long balance,queuedAt,queueStake;
-        [NonSerialized] public double testSol;
+        /// <summary>The Solana wallet this account pays from and is paid in, once linked at the first deposit.</summary>
+        public string payWallet;
         [NonSerialized] public StatsReply totals;
         [NonSerialized] public LeaderRow[] leaders;
         [NonSerialized] public CountryTop[] countries;

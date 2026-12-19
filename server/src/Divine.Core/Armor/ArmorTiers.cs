@@ -21,11 +21,11 @@ namespace Divine.Core
 
     /// <summary>
     /// The four tiers every armor slot offers. The value of the chosen tier is what the player puts at risk on that
-    /// slot, so three slots at the top tier equal the 15 USDC cap. Proposed rule, pending team consensus.
+    /// slot, so three slots at the top tier equal the 0.015 SOL cap. Proposed rule, pending team consensus.
     /// </summary>
     public static class ArmorTiers
     {
-        public static readonly IReadOnlyList<long> Values = new long[] { 0, 1 * Usdc.PerUsdc, 3 * Usdc.PerUsdc, 5 * Usdc.PerUsdc };
+        public static readonly IReadOnlyList<long> Values = new long[] { 0, 1 * Lamports.PerMilliSol, 3 * Lamports.PerMilliSol, 5 * Lamports.PerMilliSol };
         static readonly string[] Epithets = { "Sencillo", "de Plata", "de Oro", "Divino" };
 
         public static IReadOnlyList<LoadoutItem> ItemsFor(string pantheon) =>
@@ -36,7 +36,7 @@ namespace Divine.Core
         public static void Validate(IReadOnlyList<long>? pieces)
         {
             if (pieces == null || pieces.Count != 3 || pieces.Any(p => !Values.Contains(p))) throw new InvalidOperationException("BAD_LOADOUT");
-            if (pieces.Sum() > Usdc.MaxEntryStake) throw new InvalidOperationException("BAD_LOADOUT");
+            if (pieces.Sum() > Lamports.MaxEntryStake) throw new InvalidOperationException("BAD_LOADOUT");
         }
     }
 }

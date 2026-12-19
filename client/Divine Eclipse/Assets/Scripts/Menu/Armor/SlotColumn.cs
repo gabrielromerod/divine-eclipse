@@ -47,7 +47,7 @@ namespace DivineEclipse.Menu
             View.Add(ItemIcons.Make(slot.piece, rarity, broken));
             string key="gear."+(item.id??"").Replace("-t"+item.tier,"");
             View.Add(Words(Has(key)?T(key):ArmorTheme.PieceName(slot.piece), 17, ArmorTheme.Ivory, FontStyle.Bold));
-            View.Add(Words(broken ? T("gear.broken",Usdc.Show(item.value)) : item.value==0 ? T("gear.none") : T("stake.durability",item.durability), 14, broken ? ArmorTheme.Danger : ArmorTheme.Muted, FontStyle.Normal));
+            View.Add(Words(broken ? T("gear.broken",Sol.Show(item.value)) : item.value==0 ? T("gear.none") : T("stake.durability",item.durability), 14, broken ? ArmorTheme.Danger : ArmorTheme.Muted, FontStyle.Normal));
             var row = new VisualElement(); row.style.flexDirection = FlexDirection.Row; row.style.marginTop = 8;
             for (int i = 0; i < slot.options.Length; i++) row.Add(Tier(i));
             View.Add(row);
@@ -55,7 +55,7 @@ namespace DivineEclipse.Menu
 
         Button Tier(int index)
         {
-            var b = new Button { text = T("gear.tier."+index) + "\n" + (slot.options[index].value == 0 ? T("gear.free") : Usdc.Digits(slot.options[index].value)) };
+            var b = new Button { text = T("gear.tier."+index) + "\n" + (slot.options[index].value == 0 ? T("gear.free") : Sol.Digits(slot.options[index].value)) };
             b.name = slot.piece+"-tier-"+index;
             var s = b.style; s.height = 52; s.whiteSpace = WhiteSpace.Normal;
             s.flexGrow = 1; s.flexBasis = 0; s.marginRight = 3; s.fontSize = 14; s.paddingLeft = s.paddingRight = 2;

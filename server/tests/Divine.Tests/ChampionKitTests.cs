@@ -6,7 +6,7 @@ namespace Divine.Tests
     /// <summary>Every one of the 16 champions can be picked, so each must cast all four actions in a server match.</summary>
     public class ChampionKitTests
     {
-        private static readonly string[] Wallets = { "zeus", "pacha", "ra", "inti" };
+        private static readonly string[] Wallets = { "zeus", "pacha", "rah", "inti" };
         private static readonly string[] Rivals = { "Zeus", "Ra", "Amaterasu", "Inti" };
 
         public static IEnumerable<object[]> AllChampions() =>
@@ -27,7 +27,7 @@ namespace Divine.Tests
             var rig = new MatchRig();
             rig.ToCombat();
             var lineup = new[] { champion }.Concat(Rivals.Where(r => r != champion)).Take(4).ToArray();
-            var fight = new MatchCombat(ArenaData.Load(), rig.Match, Wallets, lineup, new[] { "pacha", "ra", "inti" });
+            var fight = new MatchCombat(ArenaData.Load(), rig.Match, Wallets, lineup, new[] { "pacha", "rah", "inti" });
             var game = fight.Game;
             game.Skip(); // alliances end and the combat phase starts
             var started = new HashSet<int>();

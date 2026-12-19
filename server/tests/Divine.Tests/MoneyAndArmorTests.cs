@@ -48,7 +48,7 @@ namespace Divine.Tests
         {
             long previousGain = 1_000;
             long previous = ArmorCurve.Durability(0);
-            for (long s = 1_000_000; s <= Usdc.MaxArmor; s += 1_000_000)
+            for (long s = 1_000_000; s <= Lamports.MaxArmor; s += 1_000_000)
             {
                 long now = ArmorCurve.Durability(s);
                 Assert.True(now >= previous);

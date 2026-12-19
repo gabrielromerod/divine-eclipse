@@ -6,7 +6,7 @@ namespace Divine.Core
 {
     public enum LootState { OnMap, Carried, Secured, Void }
 
-    /// <summary>One USDC drop. It pays only when its carrier secures it at a sanctuary.</summary>
+    /// <summary>One SOL drop. It pays only when its carrier secures it at a sanctuary.</summary>
     public sealed class LootDrop
     {
         public string Id { get; }
@@ -24,7 +24,7 @@ namespace Divine.Core
     }
 
     /// <summary>
-    /// The MVP loot: 8 drops of 0.10 USDC, two in each of four regions, funded by the loot budget.
+    /// The MVP loot: 8 drops of 0.0001 SOL, two in each of four regions, funded by the loot budget.
     /// Carrying moves no money. Securing credits the carrier. A dead or departed carrier drops it.
     /// </summary>
     internal sealed class LootBook

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace Divine.Core
 {
@@ -25,8 +26,13 @@ namespace Divine.Core
             _limiter = new RateLimiter(clock, 10, 60);
         }
 
+        /// <summary>An account name is 3 to 64 letters, digits, dashes or underscores. A Solana address fits the same rule.</summary>
+        public static bool IsValidName(string? wallet) =>
+            wallet != null && wallet.Length >= 3 && wallet.Length <= 64 && wallet.All(c => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_');
+
         public Challenge Issue(string wallet)
         {
+            if (!IsValidName(wallet)) throw new ArgumentException("wallet");
             _limiter.Hit(wallet);
             string text = "Sign in to Divine Eclipse: " + Guid.NewGuid().ToString("N");
             long expires = _clock.NowSeconds + ChallengeSeconds;
@@ -46,6 +52,15 @@ namespace Divine.Core
             long expires = _clock.NowSeconds + SessionSeconds;
             _store.SaveSession(token, wallet, expires);
             return new Session(token, expires);
+        }
+
+        /// <summary>Checks a signed challenge without opening a session: used to prove the player holds a wallet.</summary>
+        public bool Prove(string wallet, string challenge, string signature)
+        {
+            StoredChallenge? issued = _store.TakeChallenge(challenge);
+            if (issued == null || issued.Wallet != wallet) return false;
+            if (issued.ExpiresAt < _clock.NowSeconds) throw new InvalidOperationException("CHALLENGE_EXPIRED");
+            return _verifier.Verify(wallet, challenge, signature);
         }
 
         /// <summary>The wallet behind a session token, or null.</summary>

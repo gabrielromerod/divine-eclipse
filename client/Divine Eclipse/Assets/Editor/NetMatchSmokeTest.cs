@@ -20,7 +20,7 @@ namespace DivineEclipse.Tools
             ServerAddress.Http = "localhost:5199";
             await Session.Login("play" + System.DateTime.Now.Ticks % 100000);
             await Calls.Faucet();
-            var queued = await Calls.Queue(3 * Usdc.PerUsdc, true);
+            var queued = await Calls.Queue(3 * Sol.PerSol, true);
             var intent = await Calls.PaymentIntent(queued.matchId);
             await Calls.PaymentConfirm(queued.matchId, intent.reference);
             var match = await Calls.Match(queued.matchId);

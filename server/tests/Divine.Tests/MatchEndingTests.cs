@@ -11,7 +11,7 @@ namespace Divine.Tests
         {
             var rig = new MatchRig();
             rig.ToCombat();
-            rig.Match.Eliminate("ra", "zeus");
+            rig.Match.Eliminate("rah", "zeus");
             rig.Match.Eliminate("inti", "zeus");
             rig.Match.Eliminate("pacha", "zeus");
             Assert.Equal(MatchState.Ending, rig.Match.State);
@@ -21,7 +21,7 @@ namespace Divine.Tests
             Assert.Same(result, rig.Match.Finish());
             rig.Match.Economy.AssertClosed();
             Assert.Equal(rig.Funded, rig.WalletsPlusReserve(result));
-            Assert.True(rig.Custody.WalletBalance("zeus") > rig.Custody.WalletBalance("ra"));
+            Assert.True(rig.Custody.WalletBalance("zeus") > rig.Custody.WalletBalance("rah"));
         }
 
         [Fact]
@@ -38,7 +38,7 @@ namespace Divine.Tests
             Assert.Equal(MatchState.Ending, rig.Match.State);
 
             Assert.Equal("NEEDS_TIEBREAK", Assert.Throws<InvalidOperationException>(() => rig.Match.Finish()).Message);
-            rig.Match.SetTiebreak(new[] { "ra", "zeus", "pacha", "inti" });
+            rig.Match.SetTiebreak(new[] { "rah", "zeus", "pacha", "inti" });
             Settlement result = rig.Match.Finish();
             rig.Match.Economy.AssertClosed();
             Assert.Equal(rig.Funded, rig.WalletsPlusReserve(result));
@@ -72,7 +72,7 @@ namespace Divine.Tests
             Assert.Equal(15_000_000, rig.Ledger.Balance(Accounts.Returned("pacha")));
             Assert.DoesNotContain("pacha", rig.Match.Alive);
 
-            rig.Match.Eliminate("ra", "zeus");
+            rig.Match.Eliminate("rah", "zeus");
             rig.Match.Eliminate("inti", "zeus");
             Settlement result = rig.Match.Finish();
             rig.Match.Economy.AssertClosed();
