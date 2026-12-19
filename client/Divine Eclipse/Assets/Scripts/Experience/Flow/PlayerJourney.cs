@@ -161,6 +161,16 @@ namespace DivineEclipse.Experience
             if(DevnetWallet)return Run(h=>h.ConnectWallet(),AfterLogin);
             return Run(h=>Authenticate(h,(name??"").Trim().ToLowerInvariant()),AfterLogin);
         }
+        /// <summary>
+        /// Leaves a wallet sign-in that is still waiting for the phone app (up to 90 seconds).
+        /// The backend generation moves on, so a late approval from Phantom cannot open a session.
+        /// </summary>
+        public void CancelWalletConnect()
+        {
+            if(disposed||!processing||Flow.Here!=Page.SignIn)return;
+            Generation++;processing=false;host.SignOut();
+            Flow.Show();
+        }
         void AfterLogin()
         {
             Replay=false;

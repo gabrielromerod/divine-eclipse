@@ -10,6 +10,8 @@ namespace DivineEclipse.Chain
     /// </summary>
     static class WalletHost
     {
+        public const string ReturnScheme = "divineeclipse";
+
         public static void Ensure()
         {
             if (Web3.Instance != null) return;
@@ -21,7 +23,9 @@ namespace DivineEclipse.Chain
             {
                 solanaMobileWalletAdapterOptions = new SolanaMobileWalletAdapterOptions { name = "Divine Eclipse" },
                 solanaWalletAdapterWebGLOptions = new SolanaWalletAdapterWebGLOptions(),
-                phantomWalletOptions = new PhantomWalletOptions(),
+                // iOS Phantom returns to the game through this URL scheme, which is also registered in
+                // Player Settings (iOS URL Schemes). The SDK default, "unitydl", is registered nowhere.
+                phantomWalletOptions = new PhantomWalletOptions { DeeplinkUrlScheme = ReturnScheme },
             };
         }
     }

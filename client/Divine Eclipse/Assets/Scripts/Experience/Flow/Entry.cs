@@ -187,13 +187,30 @@ namespace DivineEclipse.Experience
                 Equipment=null;Intent=null;Stake=reply.stake;
             });
         }
+        // True from the start of a payment attempt until its wallet and server steps end, even
+        // after the player stopped waiting. A second attempt must not ask Phantom for a second transfer.
+        bool payInFlight;
+        public bool PayInFlight=>payInFlight;
+        /// <summary>
+        /// Frees the Payment page while Phantom or the server is still answering. The attempt is not
+        /// cancelled: an approval that arrives later still counts and the next room refresh shows it.
+        /// </summary>
+        public void StopWaitingForPayment()
+        {
+            if(disposed||!processing||!payInFlight||Flow.Here!=Page.Payment)return;
+            Generation++;processing=false;
+            Flow.Show(PanelState.Ready,"pay.stopped");
+        }
         public Task Pay()
         {
-            if(Flow.Here!=Page.Payment||processing||Paid||Match.Terminal)return Task.CompletedTask;
+            if(Flow.Here!=Page.Payment||processing||payInFlight||Paid||Match.Terminal)return Task.CompletedTask;
             string id=Match.Id;
             long authorized=Due;
             LastCharge=null;
             return Run(async h=>{
+                payInFlight=true;
+                try
+                {
                 // A failed response is ambiguous. Re-read the room on every
                 // attempt before requesting an intent or submitting a signature.
                 await h.Match(id);
@@ -209,6 +226,8 @@ namespace DivineEclipse.Experience
                 var pay=await h.PaymentConfirm(id,intent.reference);
                 LastCharge=pay.payment;
                 if(!Match.Terminal)await h.Match(id);
+                }
+                finally{payInFlight=false;}
             },()=>{
                 readyTime=0;pollIn=1;
                 if(Match.Terminal)ToResult();

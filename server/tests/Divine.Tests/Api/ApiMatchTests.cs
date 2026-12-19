@@ -34,6 +34,11 @@ namespace Divine.Tests.Api
             long paid = result.GetProperty("payouts").EnumerateObject().Sum(p => p.Value.GetInt64());
             Assert.Equal(4 * Usdc.Ticket + 18_000_000, paid + result.GetProperty("platformReserve").GetInt64());
 
+            // No chain is attached here, so no transfer has been paid: the map exists and is empty.
+            var settled = await ApiRig.Json(await t.Players["zeus"].GetAsync($"/matches/{t.MatchId}/settlement"));
+            Assert.Equal(JsonValueKind.Object, settled.GetProperty("transactions").ValueKind);
+            Assert.Empty(settled.GetProperty("transactions").EnumerateObject());
+
             Assert.Equal(1, (await ApiRig.Json(await t.Rig.Anonymous().GetAsync("/rankings/pantheons"))).GetArrayLength());
             var me = await ApiRig.Json(await t.Players["zeus"].GetAsync("/me"));
             Assert.Equal(1, me.GetProperty("wins").GetInt32());

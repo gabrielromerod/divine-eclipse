@@ -40,6 +40,35 @@ namespace DivineEclipse.Chain
             if (login.Result == null)
                 throw new InvalidOperationException("WALLET_CONNECT");
             Debug.Log("[Wallet] connected " + login.Result.PublicKey.Key);
+            ReturnToGame();
+        }
+
+        /// <summary>
+        /// Brings the game back in front of the wallet app after it answers. Phantom normally closes itself
+        /// when the approval is done; this covers the case where it stays on top. On Android 10 and later the
+        /// system can refuse to start an activity from the background, so this is a best effort and never throws.
+        /// iOS returns through the URL scheme in <see cref="WalletHost.ReturnScheme"/>, which the SDK handles.
+        /// </summary>
+        public static void ReturnToGame()
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                const int NewTask = 0x10000000, ReorderToFront = 0x00020000, SingleTop = 0x20000000;
+                using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+                using var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
+                using var packages = activity.Call<AndroidJavaObject>("getPackageManager");
+                using var intent = packages.Call<AndroidJavaObject>("getLaunchIntentForPackage", activity.Call<string>("getPackageName"));
+                if (intent == null) return;
+                intent.Call<AndroidJavaObject>("addFlags", NewTask | ReorderToFront | SingleTop);
+                activity.Call("startActivity", intent);
+                Debug.Log("[Wallet] asked Android to bring the game to the front");
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[Wallet] could not bring the game to the front: " + e.Message);
+            }
+#endif
         }
 
         public static void Disconnect() => Web3.Instance?.Logout();
@@ -48,6 +77,7 @@ namespace DivineEclipse.Chain
         public static async Awaitable<string> Sign(string message)
         {
             byte[] signature = await Web3.Wallet.SignMessage(Encoding.UTF8.GetBytes(message));
+            ReturnToGame();
             return Encoders.Base58.EncodeData(signature);
         }
     }

@@ -14,6 +14,7 @@ namespace DivineEclipse.Chain
                 string.IsNullOrWhiteSpace(treasury) || amount <= 0)
                 throw new InvalidOperationException("PAYMENT_MISMATCH");
             var sent = await Web3.Wallet.Transfer(new PublicKey(treasury), new PublicKey(mint), (ulong)amount);
+            SolanaWallet.ReturnToGame();
             if (!sent.WasSuccessful || string.IsNullOrEmpty(sent.Result))
                 throw new InvalidOperationException("PAYMENT_REJECTED");
             // The server verifies this signature. Preserve it even if the first

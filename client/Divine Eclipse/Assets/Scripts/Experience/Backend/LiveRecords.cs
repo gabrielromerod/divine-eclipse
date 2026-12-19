@@ -76,6 +76,8 @@ namespace DivineEclipse.Experience
             var me=roster.FirstOrDefault(w=>w.wallet==User.wallet);
             r.heroes=standings.Select(w=>roster.FirstOrDefault(x=>x.wallet==w)?.champion).ToArray();
             r.pantheon=me?.pantheon;r.champion=me?.champion;
+            // Present only once the server's payout runner has seen the chain pay this wallet.
+            r.transaction=(string)obj["transactions"]?[User.wallet];
             r.winnerPantheon=roster.FirstOrDefault(w=>w.wallet==standings.FirstOrDefault())?.pantheon;
             if(Current.Id==id)
             {
