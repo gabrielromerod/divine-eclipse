@@ -37,11 +37,13 @@ namespace Divine.Core
         /// <summary>The outcome of the last close, or null while the match is still open.</summary>
         public MatchOutcome? Last { get; private set; }
 
+        public void Restore(Settlement result, IReadOnlyList<string> order) => Last = new MatchOutcome(result, order);
+
         public MatchOutcome Settle()
         {
             List<string> standings = _standings.Build();
             _objectives.CloseOut();
-            Settlement result = _economy.Settle(standings.GetRange(0, Math.Min(3, standings.Count)));
+            Settlement result = _economy.Settle(standings, w => _standings.Place(w, standings));
             PayWallets(result);
             return Last = new MatchOutcome(result, standings);
         }

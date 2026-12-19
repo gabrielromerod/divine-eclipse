@@ -23,6 +23,14 @@ namespace DivineEclipse.Experience
         public bool ForcedExpiry=>Guided&&Scenario==Scenario.ResumeExpired;
         public bool WaitingOnHost=>Live&&(Match.Phase==Phase.Ending||Match.Phase==Phase.Settling);
         public long ProtectedStake=>Math.Min(Mine?.stake??0,Match.Armor);
+        public (long loss,long protectedArmor,long ticket,int pickups) ExitEstimate
+        {
+            get
+            {
+                long intact=ProtectedStake;
+                return (Match.Earnings+Match.Armor-intact,intact,Rules.ticket,Match.World?.carrying??0);
+            }
+        }
         int held;
         long gear;
         void ResetEnd()
@@ -113,7 +121,7 @@ namespace DivineEclipse.Experience
                 Alert?.Invoke("hud.restored");return;
             }
             if(retrying)return;
-            if(ResumeLeft==0)
+            if(!Live&&ResumeLeft==0)
             {
                 if(ForcedExpiry)
                 {
@@ -134,7 +142,7 @@ namespace DivineEclipse.Experience
             int gen=Generation;
             try
             {
-                if(!Match.Eliminated&&!Match.Terminal)await host.Leave(Match.Id);
+                if(!Match.Eliminated&&!Match.Terminal&&host is MockBackend demo)await demo.Leave(Match.Id);
                 if(gen!=Generation)return;
                 if(Match.Abandoned)ExplainExit();
                 else if(Match.Terminal)FinishRoute();
@@ -159,7 +167,7 @@ namespace DivineEclipse.Experience
                 await host.Resume(Match.Id,Match.Sequence);
                 if(Flow.Visit!=visit||Generation!=gen)return;
                 if(Match.Terminal){FinishRoute();return;}
-                if(Match.Abandoned){ExplainExit();return;}
+                if(Match.Abandoned){TimeoutExit=true;ExplainExit();return;}
                 Flow.Show();
             }
             catch(Exception e)
@@ -218,14 +226,17 @@ namespace DivineEclipse.Experience
             if(processing)return Task.CompletedTask;
             string id=Selected?.id??Match.Id;
             if(string.IsNullOrEmpty(id)){Flow.Go(Page.Settlement,PanelState.Empty);return Task.CompletedTask;}
+            bool wasCancelled=Selected?.state=="Cancelled",explainRefund=false;
             Flow.Go(Page.Settlement,PanelState.Loading);
             return Run(async h=>{
                 var receipt=await h.Settlement(id);
-                if(receipt?.complete!=true||receipt.id!=id)throw new InvalidOperationException("NOT_SETTLED");
+                if(receipt==null||receipt.id!=id)throw new InvalidOperationException("NOT_SETTLED");
                 Selected=receipt;
+                explainRefund=!wasCancelled&&receipt.state=="Cancelled";
+                if(!receipt.complete&&!explainRefund)throw new InvalidOperationException("NOT_SETTLED");
             },()=>{
-                host.Acknowledge(id);
-                Flow.Show();
+                if(Selected.complete)host.Acknowledge(id);
+                if(explainRefund)Flow.Go(Page.Cancelled);else Flow.Show();
             },"settle.pending");
         }
         public void FinishView()

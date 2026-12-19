@@ -27,7 +27,8 @@ namespace DivineEclipse.Experience
             var group=Box(page,"title-group");
             LabelAt(group,T("game"),"display title-logo center");
             LabelAt(group,T("subtitle"),"banner center");
-            Btn(group,"title.action",App.Play,"primary title-play");
+            Btn(group,App.Live?"online.play":"title.action",App.Play,"primary title-play");
+            if(!App.Guided)Btn(group,App.Live?"server.switch":"online.join",Servers,"compact outline");
             var lower=Box(group,"row space");
             Btn(lower,"go.settings",()=>App.Go(Page.Settings),"flat");
             Btn(lower,"go.credits",()=>App.Go(Page.Credits),"flat");
@@ -35,6 +36,7 @@ namespace DivineEclipse.Experience
         void Notice()
         {
             var box=Card("notice.kicker",()=>App.Go(Page.Title));
+            if(App.Live)Modes(box);
             LabelAt(box,T(App.DevnetWallet?"devnet.lead":"notice.lead"),"h2 copy strong break");
             LabelAt(box,T(App.DevnetWallet?"devnet.today":"notice.today"),"copy quiet break");
             Box(box,"line");
@@ -58,6 +60,7 @@ namespace DivineEclipse.Experience
             field.RegisterCallback<KeyDownEvent>(e=>{
                 if(e.keyCode==KeyCode.Return&&enter.enabledSelf)_=App.SignIn(Wallet);
             });
+            if(App.Live)return;
             // Phantom needs a Devnet server. This opens the server and backend chooser, so the wallet
             // login is reachable without knowing the hidden developer taps.
             Btn(body,"signin.phantom",()=>DebugRequested?.Invoke(),"outline").SetEnabled(!Flow.Busy);
@@ -137,7 +140,12 @@ namespace DivineEclipse.Experience
             LabelAt(list,T("home.tag"),"h3 copy break");
             LabelAt(list,T("home.risk",Show(App.Rules.ticket)),"small quiet copy break");
             var main=Box(list);main.style.maxWidth=438;
-            if(App.InRoom||user.queued)
+            if(App.CheckingExit)
+            {
+                LabelAt(main,T("home.left",user.openMatchId),"gold strong space break");
+                Btn(main,"ending.settle",()=>_=App.ResumeRoom(),"primary");
+            }
+            else if(App.InRoom||user.queued)
             {
                 LabelAt(main,user.queued?T("home.queue"):T("home.active",user.openMatchId),"gold strong space");
                 Btn(main,"go.resume",()=>_=App.ResumeRoom(),"primary");

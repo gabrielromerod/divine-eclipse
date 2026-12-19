@@ -99,16 +99,19 @@ namespace DivineEclipse.Experience
             if(!CanAct)return;
             int visit=Flow.Visit;
             string id=Match.Id;
-            gear=ProtectedStake;held=Match.World?.carrying??0;
+            var review=DepartureReview.Abandon(ExitEstimate);
+            gear=review.protectedArmor;held=review.pickups;
+            string failed=null;
             processing=true;
             try
             {
                 host.Input(default);
-                await host.Leave(id);
+                await host.Leave(id,review);
                 if(!disposed&&Flow.Visit==visit&&Match.Abandoned)ExplainExit();
             }
-            catch(Exception e){if(!disposed&&Flow.Visit==visit)Alert?.Invoke(Code(e));}
+            catch(Exception e){failed=Code(e);}
             finally{processing=false;}
+            if(failed!=null&&!disposed&&Flow.Visit==visit&&Match.Id==id)Alert?.Invoke(failed);
         }
         public event Action<Activity> Posted;
         int lastActivity=-1;

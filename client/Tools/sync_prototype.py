@@ -64,7 +64,7 @@ bundle('Core', [p for p in sorted(core.glob('*/*.cs'))
                 if p.parent.name not in {'obj', 'bin', 'Auth', 'Catalog'}
                 and p.stem not in {'Shop', 'ISessionStore', 'ISignatureVerifier', 'IChainPayments', 'IChainPayouts'}])
 bundle('Combat', [combat / (s + '.cs') for s in (
-    'World/FlatSurface', 'World/WorldMap', 'World/WorldRules',
+    'World/FlatSurface', 'World/WorldMap', 'World/WorldRules', 'World/WorldRules.Contracts',
     'Match/ArmorShield', 'Match/MatchCombat', 'Match/MatchCombat.Events')])
 data = {}
 for key in ('layout', 'combat', 'climate', 'progression'):

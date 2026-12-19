@@ -1,14 +1,14 @@
 namespace Divine.Api.Http
 {
-    public sealed record ChallengeRequest(string Wallet);
+    public sealed record ChallengeRequest(string Wallet, string? Mode = null);
 
-    public sealed record VerifyRequest(string Wallet, string Challenge, string Signature);
+    public sealed record VerifyRequest(string Wallet, string Challenge, string Signature, string? Mode = null);
 
     public sealed record ProfileRequest(string Name, string Country);
 
-    public sealed record QueueRequest(long Stake, bool FillBots = false);
+    public sealed record QueueRequest(long Stake, bool FillBots = false, string? Mode = null, string Difficulty = "normal", long[]? Pieces = null);
 
-    public sealed record PaymentConfirmRequest(string? Signature);
+    public sealed record PaymentConfirmRequest(string? Signature,string? SignedTransaction=null);
 
     public sealed record GrantRequest(string Wallet, long Amount, string? Note);
 

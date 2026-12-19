@@ -1,0 +1,23 @@
+[package]
+name = "divine-ledger"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "divine_ledger"
+crate-type = ["cdylib", "lib"]
+
+[features]
+default = []
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build","anchor-spl/idl-build"]
+
+[dependencies]
+solana-sha256-hasher = { version = "=3.1.0", features=["sha2"] }
+anchor-lang = "=1.2.2"
+anchor-spl = { version = "=1.2.2", default-features = false, features = ["solana-v3", "token", "associated_token"] }
+ephemeral-rollups-sdk = { version = "=0.18.2", features = ["anchor"] }

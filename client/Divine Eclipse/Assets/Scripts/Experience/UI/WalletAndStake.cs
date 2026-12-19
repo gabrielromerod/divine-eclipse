@@ -59,7 +59,9 @@ namespace DivineEclipse.Experience
             else if(user.activity.Count==0)LabelAt(events,T("wallet.none"),"quiet copy break");
             else foreach(var entry in user.activity.AsEnumerable().Reverse().Take(4))
             {
-                Pair(events,"event."+entry.type,Delta(entry.amount),entry.amount<0?"small warning":"small money");
+                var kind=user.DisplayType(entry);
+                if(kind!=entry.type)Pair(events,ActivityKey(kind),Show(entry.amount),"small quiet");
+                else Pair(events,ActivityKey(kind),Delta(entry.amount),entry.amount<0?"small warning":"small money");
                 LabelAt(events,When(entry.time),"micro quiet break");
             }
             Btn(right,"go.activity",()=>App.Go(Page.Activity),"outline space steady").SetEnabled(!Flow.Busy);
@@ -104,6 +106,7 @@ namespace DivineEclipse.Experience
         void StakePage()
         {
             var r=App.Rules;
+            if(App.Live){OnlineStake();return;}
             var body=Sheet(()=>{if(!Flow.Busy)App.Go(Page.Home);});
             var row=Box(body,"row grow wallet-columns");
             var left=Box(row,"card gap half");left.style.maxHeight=Length.Percent(100);

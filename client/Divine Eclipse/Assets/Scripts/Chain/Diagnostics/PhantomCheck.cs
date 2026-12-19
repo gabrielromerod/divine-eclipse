@@ -10,7 +10,7 @@ namespace DivineEclipse.Chain.Diagnostics
     /// <summary>
     /// TEST TOOL, not part of the game. A bare screen that connects Phantom, signs a text and disconnects,
     /// showing every result so a failure can be traced. It is only built into the separate Phantom Check APK
-    /// (Editor menu: Divine Eclipse > Build Phantom Check APK). It uses the game's own WalletHost.
+    /// (Editor menu: Divine Eclipse > Build Phantom Check APK). It uses the game's own WalletHost.Create() adapter.
     /// Never logs signatures or any secret; public addresses are fine.
     /// </summary>
     public sealed class PhantomCheck : MonoBehaviour
@@ -19,6 +19,9 @@ namespace DivineEclipse.Chain.Diagnostics
         readonly List<string> lines = new List<string>();
         Vector2 scroll;
         bool busy;
+#if !UNITY_IOS || UNITY_EDITOR
+        SolanaWalletAdapter adapter;
+#endif
 
         void Start()
         {
@@ -40,9 +43,14 @@ namespace DivineEclipse.Chain.Diagnostics
             try
             {
                 Log("Connect: starting");
-                WalletHost.Ensure();
+#if !UNITY_IOS || UNITY_EDITOR
+                adapter = WalletHost.Create();
                 Log("cluster " + Web3.Instance.rpcCluster + (Web3.Instance.rpcCluster == RpcCluster.DevNet ? "" : "  <-- NOT Devnet"));
-                var account = await Web3.Instance.LoginWalletAdapter();
+                var account = await adapter.Login();
+#else
+                Account account = null;
+                Log("iOS uses deep links; this check covers Android only");
+#endif
                 Log(account == null ? "Connect: returned no account" : "Connect OK, address " + account.PublicKey.Key);
             }
             catch (Exception e) { Log("Connect FAILED: " + e.GetType().Name + ": " + e.Message); Debug.LogException(e); }
@@ -55,16 +63,18 @@ namespace DivineEclipse.Chain.Diagnostics
             busy = true;
             try
             {
-                if (Web3.Wallet == null || Web3.Account == null) { Log("Sign: connect first"); busy = false; return; }
+#if !UNITY_IOS || UNITY_EDITOR
+                if (adapter == null || adapter.Account == null) { Log("Sign: connect first"); busy = false; return; }
                 byte[] message = Encoding.UTF8.GetBytes("Divine Eclipse Phantom check " + DateTime.UtcNow.ToString("o"));
                 Log("Sign: asking Phantom to sign " + message.Length + " bytes");
-                byte[] result = await Web3.Wallet.SignMessage(message);
+                byte[] result = await adapter.SignMessage(message);
                 Log("Sign: " + result.Length + " bytes returned (a bare signature is 64)");
                 if (result.Length < 64) { Log("Verify: too short to hold a signature"); busy = false; return; }
                 byte[] signature = new byte[64];
                 Array.Copy(result, result.Length - 64, signature, 0, 64);
-                bool ok = Web3.Account.PublicKey.Verify(message, signature);
+                bool ok = adapter.Account.PublicKey.Verify(message, signature);
                 Log("Verify last 64 bytes: " + (ok ? "PASSED" : "FAILED"));
+#endif
             }
             catch (Exception e) { Log("Sign FAILED: " + e.GetType().Name + ": " + e.Message); Debug.LogException(e); }
             busy = false;
@@ -72,7 +82,14 @@ namespace DivineEclipse.Chain.Diagnostics
 
         void Disconnect()
         {
-            try { Web3.Instance?.Logout(); Log("Disconnect: done"); }
+            try
+            {
+#if !UNITY_IOS || UNITY_EDITOR
+                adapter?.Logout();
+                adapter = null;
+#endif
+                Log("Disconnect: done");
+            }
             catch (Exception e) { Log("Disconnect FAILED: " + e.GetType().Name + ": " + e.Message); }
         }
 

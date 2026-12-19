@@ -100,6 +100,7 @@ namespace DivineEclipse.Experience
             }
             if(Flow.Busy)
             {
+                if(key==Page.SignIn||key==Page.Wallet||key==Page.Payment)WalletEclipse(key);
                 // Pointer, gamepad and keyboard submit share the same lock.
                 foreach(var field in page.Query<TextField>().ToList())field.SetEnabled(false);
                 foreach(var button in page.Query<Button>().ToList())button.SetEnabled(false);
@@ -130,7 +131,17 @@ namespace DivineEclipse.Experience
                 pick?.Focus();
             });
         }
-        public void Alert(string key)=>Toast(Has(key)?T(key):Describe(key));
+        // Entry uses the wallet. In a running match the same server error concerns the Forge.
+        public static string NoticeFor(Page here,string key)
+        {
+            if(here==Page.Match&&key=="BALANCE_SHORT")return T("forge.earn");
+            return !string.IsNullOrEmpty(key)&&Has(key)?T(key):Describe(key);
+        }
+        public void Alert(string key)
+        {
+            if(key=="EXIT_CHANGED"&&App.CanAct){ReviewDeparture(true);return;}
+            Toast(NoticeFor(Flow.Here,key));
+        }
         public void Toast(string value)
         {
             toast.BringToFront();toast.Clear();LabelAt(toast,value,"toast-label small strong copy");
@@ -156,14 +167,15 @@ namespace DivineEclipse.Experience
             Focus(curtain);
             return box;
         }
-        public void Ask(string title,string body,string yes,Action act)
+        public Label Ask(string title,string body,string yes,Action act)
         {
             var box=ModalBox(title);box.style.maxWidth=640;
-            LabelAt(box,body,"body copy break");
+            var message=LabelAt(box,body,"body copy break");
             var row=Box(box,"row");
             ButtonAt(row,"decline",T("go.cancel"),()=>CloseModal(),"half");
             ButtonAt(row,"approve",yes,()=>{CloseModal();act();},"primary half");
             Focus(curtain,"decline");
+            return message;
         }
         public static void Classes(VisualElement element,string css)
         {
@@ -225,7 +237,7 @@ namespace DivineEclipse.Experience
         }
         void ModeTag(VisualElement el)
         {
-            var label=LabelAt(el,T(App.Guided?"mode.demo":App.Live?"mode.live":"mode.mock"),"kicker pill","mode");
+            var label=LabelAt(el,T(App.Guided?"mode.demo":App.Live?(App.DevnetWallet?"online.solana":"mode.live"):"mode.mock"),"kicker pill","mode");
             label.pickingMode=PickingMode.Position;
             label.RegisterCallback<PointerDownEvent>(_=>DebugTap());
         }
@@ -274,6 +286,7 @@ namespace DivineEclipse.Experience
             if(Flow.Here==Page.Update||Flow.Here==Page.Maintenance||Flow.Here==Page.Error||Flow.Here==Page.Offline)
             {
                 Btn(body,"go.retry",()=>_ = App.RetryBoot(),"primary");
+                if(App.Live)Btn(body,"server.switch",Servers,"outline");
                 if(Flow.Here==Page.Error&&App.Rules!=null&&!App.InRoom&&App.Account?.queued!=true)
                     Btn(body,"go.end",LogOut,"outline");
             }

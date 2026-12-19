@@ -21,7 +21,7 @@ namespace DivineEclipse.Match
         readonly string wallet;
         double serverSeconds;
         float receivedAt, nextInput, nextAttack;
-        long earnings, armor, lastEvent;
+        long earnings, armor, lastEvent, step = -1;
         long[] pieces;
         GroundPoint lastSteer;
 
@@ -68,6 +68,7 @@ namespace DivineEclipse.Match
         void Frame(SnapshotMessage frame)
         {
             Frames++;
+            step = frame.step;
             mirror.Apply(frame);
             serverSeconds = frame.seconds;
             receivedAt = Time.realtimeSinceStartup;
@@ -118,11 +119,11 @@ namespace DivineEclipse.Match
         {
             if (Time.unscaledTime < nextAttack) return;
             nextAttack = Time.unscaledTime + .12f;
-            socket.Send("{\"type\":\"Attack\",\"x\":" + F(aim.x) + ",\"z\":" + F(aim.z) + "}");
+            socket.Send("{\"type\":\"Attack\",\"tick\":" + step + ",\"x\":" + F(aim.x) + ",\"z\":" + F(aim.z) + "}");
         }
 
         public void Ability(int slot, GroundPoint aim, bool assist) =>
-            socket.Send("{\"type\":\"Ability\",\"slot\":" + slot + ",\"x\":" + F(aim.x) + ",\"z\":" + F(aim.z) +
+            socket.Send("{\"type\":\"Ability\",\"tick\":" + step + ",\"slot\":" + slot + ",\"x\":" + F(aim.x) + ",\"z\":" + F(aim.z) +
                         ",\"assist\":" + (assist ? "true" : "false") + "}");
 
         public void Quit()

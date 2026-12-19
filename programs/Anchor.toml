@@ -1,0 +1,9 @@
+[toolchain]
+anchor_version = "1.2.2"
+[programs.devnet]
+divine_ledger = "A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9"
+[provider]
+cluster = "devnet"
+wallet = "../server/secrets/treasury.key.json"
+[workspace]
+members = ["divine-ledger"]

@@ -41,6 +41,27 @@ namespace Divine.Tests.Api
         }
 
         [Fact]
+        public async Task AReloadedAccountKnowsItsChampionAndFinishTime()
+        {
+            using var table = await ApiTable.SeatFour();
+            await table.ToCombat();
+            foreach (string victim in new[] { "pacha", "ra", "inti" })
+                (await table.Drive("eliminate", new { victim, eliminator = "zeus" })).EnsureSuccessStatusCode();
+            (await table.Drive("finish")).EnsureSuccessStatusCode();
+            var player = table.Players["zeus"];
+            var self = await ApiRig.Json(await player.GetAsync("/me"));
+            var outcome = await ApiRig.Json(await player.GetAsync($"/matches/{table.MatchId}/result"));
+            var stats = await ApiRig.Json(await player.GetAsync("/me/stats"));
+            var history = self.GetProperty("history")[0];
+            foreach (string field in new[] {"champion","pantheon","place","payout"})
+                Assert.Equal(outcome.GetProperty("rows")[0].GetProperty(field).ToString(),history.GetProperty(field).ToString());
+            long ended = stats.GetProperty("recent")[0].GetProperty("endedAt").GetInt64();
+            Assert.True(ended > 0);
+            Assert.Equal(ended, history.GetProperty("endedAt").GetInt64());
+            Assert.Equal(ended, outcome.GetProperty("endedAt").GetInt64());
+        }
+
+        [Fact]
         public async Task StatsStartEmpty()
         {
             using var rig = new ApiRig();

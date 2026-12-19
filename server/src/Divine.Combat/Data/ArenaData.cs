@@ -14,6 +14,7 @@ namespace Divine.Combat
             PropertyNameCaseInsensitive = true,
         };
 
+        public NavigationGrid Grid { get; private set; }
         public ArenaMap Map { get; private set; }
         public CombatTuning Tuning { get; private set; }
         public Climate Climate { get; private set; }
@@ -24,6 +25,7 @@ namespace Divine.Combat
             string dir = directory ?? Path.Combine(AppContext.BaseDirectory, "data");
             return new ArenaData
             {
+                Grid = new NavigationGrid(dir),
                 Map = Read<ArenaMap>(dir, "layout"),
                 Tuning = Read<CombatTuning>(dir, "combat"),
                 Climate = Read<Climate>(dir, "climate"),

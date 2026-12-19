@@ -3,7 +3,7 @@
 Run from the repository root: python server/tools/export_combat_data.py
 The Unity asset stays the single source of truth for numbers.
 """
-import json, pathlib, re, yaml
+import json, pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parents[2]
 arena = root / "client/Divine Eclipse/Assets/Art/Environment/Arena"
@@ -24,11 +24,15 @@ def fix(node):
         return [fix(v) for v in node]
     return node
 
-text = (arena / "DE_Practice.asset").read_text(encoding="utf-8")
-body = "\n".join(l for l in text.splitlines() if not l.startswith(("%", "---")))
-doc = yaml.safe_load(body)["MonoBehaviour"]
-for key in ("combat", "climate", "progression"):
-    (out / f"{key}.json").write_text(json.dumps(fix(doc[key]), indent=1), encoding="utf-8")
+if "--layout-only" not in sys.argv:
+    import yaml
+    text = (arena / "DE_Practice.asset").read_text(encoding="utf-8")
+    body = "\n".join(l for l in text.splitlines() if not l.startswith(("%", "---")))
+    doc = yaml.safe_load(body)["MonoBehaviour"]
+    # Online preparation is shorter than practice. MatchTiming is authoritative.
+    doc["climate"]["preparation"] = 120
+    for key in ("combat", "climate", "progression"):
+        (out / f"{key}.json").write_text(json.dumps(fix(doc[key]), indent=1), encoding="utf-8")
 layout = json.loads((arena / "DE_Eclipse_Layout.json").read_text(encoding="utf-8"))
 (out / "layout.json").write_text(json.dumps(layout), encoding="utf-8")
 print("exported", [p.name for p in out.glob("*.json")])

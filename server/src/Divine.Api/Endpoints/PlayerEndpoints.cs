@@ -14,18 +14,26 @@ namespace Divine.Api.Endpoints
             app.MapGet("/me", (HttpContext http, AuthService auth, MatchDirector director,
                 ICustodyPort custody, IProfileStore profiles) =>
             {
-                string wallet = http.Wallet(auth);
-                return director.Run(() => Results.Ok(new
+                var user = http.Player(auth);
+                string wallet = user.Wallet;
+                long balance = custody.WalletBalance(wallet);
+                return director.Run(() =>
                 {
-                    wallet,
-                    balance = custody.WalletBalance(wallet),
-                    name = profiles.Info(wallet).Name,
-                    country = profiles.Info(wallet).Country,
-                    wins = profiles.Wins(wallet),
-                    queued = director.IsQueued(wallet),
-                    openMatchId = director.OpenMatchOf(wallet),
-                    history = MatchViews.History(director, wallet),
-                }));
+                    string? openMatchId = director.OpenMatchOf(wallet);
+                    return Results.Ok(new
+                    {
+                        wallet,
+                        mode = user.Mode,
+                        balance,
+                        name = profiles.Info(wallet).Name,
+                        country = profiles.Info(wallet).Country,
+                        wins = profiles.Wins(wallet),
+                        queued = director.IsQueued(wallet),
+                        openMatchId,
+                        openMatchAbandoned = openMatchId != null && director.Get(openMatchId).Match.HasAbandoned(wallet),
+                        history = MatchViews.History(director, wallet),
+                    });
+                });
             });
 
             // Sign-up details: a nickname of 2 to 20 characters and a country from the public list.
@@ -40,20 +48,26 @@ namespace Divine.Api.Endpoints
             });
 
             // Test USDC for the signed-in player while the real wallet is not connected (rule G23).
-            app.MapPost("/me/faucet", (HttpContext http, AuthService auth, ICustodyPort custody, IFaucet faucet, Divine.Api.Composition.ChainGate gate) =>
+            app.MapPost("/me/faucet", (HttpContext http, AuthService auth, ICustodyPort custody, IFaucet faucet) =>
             {
-                string wallet = http.Wallet(auth);
-                if (gate.Pays(wallet)) throw new InvalidOperationException("USE_DEVNET_FAUCET");
+                var user = http.Player(auth);
+                string wallet = user.Wallet;
+                if (user.Mode == "solana") throw new InvalidOperationException("USE_DEVNET_FAUCET");
                 if (custody.WalletBalance(wallet) >= FaucetAmount) throw new InvalidOperationException("FAUCET_NOT_NEEDED");
                 return Results.Ok(new { balance = faucet.Grant(wallet, FaucetAmount, "player faucet") });
             });
 
             app.MapPost("/queue", (QueueRequest request, HttpContext http, AuthService auth, MatchDirector director, ILogger<MatchDirector> log) =>
             {
-                string wallet = http.Wallet(auth);
+                var user = http.Player(auth);
+                string wallet = user.Wallet;
+                if (request.Mode != null && user.Mode != request.Mode) throw new InvalidOperationException("MODE_MISMATCH");
+                // Older callers omit pieces. Check their default distribution before reserving a seat.
+                if (request.Pieces == null && request.Stake is >= 0 and <= Usdc.MaxEntryStake)
+                    ArmorTiers.Validate(ArmorCurve.PieceValues(request.Stake));
                 return director.Run(() =>
                 {
-                    MatchEntry? entry = director.Enqueue(wallet, request.Stake, request.FillBots);
+                    MatchEntry? entry = director.Enqueue(wallet, request.Stake, request.FillBots, user.Mode, request.Difficulty, request.Pieces);
                     log.LogInformation("{Wallet} joined the queue (stake {Stake}) -> {Result}", wallet.Tag(), request.Stake, entry == null ? "waiting" : "match " + entry.Id);
                     return entry == null
                         ? Results.Ok(new { status = "queued" })

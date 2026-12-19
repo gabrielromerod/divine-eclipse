@@ -22,6 +22,8 @@ namespace DivineEclipse.Experience
         public IMatch Controls=>host;
         public bool NeedsTutorial=>Account==null||!Account.tutorial;
         public bool InRoom=>!string.IsNullOrEmpty(Account?.openMatchId);
+        public bool CheckingExit=>InRoom&&(Account.openMatchAbandoned||
+            (Match?.Id==Account.openMatchId&&Match.Abandoned));
         public bool CanSwitch=>!InRoom&&Account?.queued!=true&&!processing;
         public bool InMatch=>Flow.Here==Page.Match||Flow.Here==Page.Reconnecting||Flow.Here==Page.Eliminated||Flow.Here==Page.SuddenDeath;
         public bool Consent {get; private set;}
@@ -211,6 +213,7 @@ namespace DivineEclipse.Experience
             FundingTick(seconds);
             Monitor();
             EndTick(seconds);
+            ProofTick(seconds);
         }
     }
 }

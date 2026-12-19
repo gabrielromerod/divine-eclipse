@@ -26,6 +26,22 @@ namespace DivineEclipse.Experience
     public sealed partial class PlayerJourney
     {
         public long Stake {get;private set;}
+        public long[] QueueLoadout {get;private set;}=new long[3];
+        public void SelectTier(int slot,long units)
+        {
+            if(!Live||Flow.Here!=Page.Stake||processing||slot<0||slot>2||!Rules.armorTiers.Contains(units))return;
+            QueueLoadout[slot]=units;Stake=QueueLoadout.Sum();Flow.Show();
+        }
+        public void SelectDifficulty(string level)
+        {
+            if(!Live||Flow.Here!=Page.Stake||processing||level is not ("easy" or "normal" or "hard"))return;
+            Rules.difficulty=level;Flow.Show();
+        }
+        public void SelectMode(bool useWallet)
+        {
+            if(!Live||Flow.Here!=Page.Notice||Account!=null||processing||useWallet&&!Rules.devnetAvailable)return;
+            Rules.devnetWallet=useWallet;Flow.Show();
+        }
         public IntentReply Intent {get;private set;}
         public PlayerRow Mine=>Match.Roster?.FirstOrDefault(p=>p.wallet==Account?.wallet);
         public string Champion=>Match.Draft?.mine?.champion??Mine?.champion;
@@ -47,7 +63,8 @@ namespace DivineEclipse.Experience
             return Run(async h=>{
                 await h.Me();
                 var latest=Account.history.FirstOrDefault();
-                if(Live&&latest!=null)await h.Ledger(latest.id,0);
+                if(DevnetWallet&&latest!=null&&!latest.complete)await h.Result(latest.id);
+                else if(Live&&latest!=null)await h.Ledger(latest.id,0);
             },()=>Flow.Show(Account.activity.Count==0?PanelState.Empty:PanelState.Ready),"wallet.checking");
         }
         public Task Grant()
@@ -59,7 +76,7 @@ namespace DivineEclipse.Experience
         {
             if(NeedsTutorial){Tutorial();return;}
             if(InRoom||Account.queued){_=ResumeRoom();return;}
-            if(Flow.Here!=Page.Wallet)Stake=0;
+            if(Flow.Here!=Page.Wallet||Live){Stake=0;QueueLoadout=new long[3];}
             Flow.Go(Page.Stake);
         }
         public void PreviewStake(long amount)
@@ -69,6 +86,7 @@ namespace DivineEclipse.Experience
         public string CheckStake(long n)
         {
             if(n<0||n>Rules.maxEntryStake)return "STAKE_OUT_OF_RANGE";
+            if(DevnetWallet&&Account.testSol<0.00001)return "SOL_NEEDED";
             return Account.balance<Rules.ticket+n?"BALANCE_SHORT":null;
         }
         public Task Join(bool bots)
@@ -82,7 +100,8 @@ namespace DivineEclipse.Experience
                 var quote=await h.Quote(Stake);
                 if(!ArmorPreview.Matches(quote,ArmorPreview.Preview(Rules,Stake)))
                     throw new InvalidOperationException("RULES_MISMATCH");
-                var reply=await h.Queue(Stake,bots);
+                if(Live&&Stake!=QueueLoadout.Sum())throw new InvalidOperationException("BAD_LOADOUT");
+                var reply=await h.Queue(Stake,bots,Live?QueueLoadout.ToArray():null);
                 if(!string.IsNullOrEmpty(reply.matchId))await h.Match(reply.matchId);
             },()=>{
                 pollIn=1;
@@ -112,6 +131,7 @@ namespace DivineEclipse.Experience
                 if(InRoom)
                 {
                     await h.Match(Account.openMatchId);
+                    if(Live&&Match.Abandoned&&!Match.Terminal)await h.Ledger(Match.Id,Match.Sequence);
                     Stake=Mine?.stake??Account.queueStake;
                     if(Match.Phase==Phase.Funding&&!Paid)await h.Champions(Match.Id);
                     if(Match.Terminal&&Match.Result==null)Selected=await h.Result(Match.Id);
@@ -242,7 +262,7 @@ namespace DivineEclipse.Experience
                 await h.Match(id);
                 if(Paid||Match.Terminal)return;
                 if(Match.Phase!=Phase.Funding&&Match.Phase!=Phase.Open)throw new InvalidOperationException("WRONG_STATE");
-                await h.Leave(id);
+                await h.Leave(id,DepartureReview.Cancel());
                 if(Live)await h.Me();
             },()=>{
                 if(Paid&&!Match.Terminal){Flow.Go(Page.Loading);return;}

@@ -3,82 +3,134 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Solana.Unity.SDK;
+using Solana.Unity.Rpc.Models;
 using Solana.Unity.Wallet;
 using Solana.Unity.Wallet.Utilities;
 using UnityEngine;
 
 namespace DivineEclipse.Chain
 {
-    /// <summary>
-    /// The player's own Solana wallet, held by a wallet app such as Phantom. The private key never
-    /// reaches this game: it only receives the public address and asks the app to sign. Devnet only.
-    /// </summary>
-    public static class SolanaWallet
+    // One wallet prompt at a time. No wallet seed, private key or signed payload in logs.
+    [Unity.Scripting.LifecycleManagement.AutoStaticsCleanup]
+    public static partial class SolanaWallet
     {
-        const int ConnectSeconds = 90;
+#if UNITY_IOS && !UNITY_EDITOR
+        static PhantomSession active;
+#elif !UNITY_WEBGL || UNITY_EDITOR
+        static SolanaWalletAdapter active;
+#endif
+        static bool busy;
+        static int generation;
 
-        public static bool Connected => Web3.Account != null;
-        public static string Address => Web3.Account?.PublicKey.Key;
-        /// <summary>True when the wallet is a phone app such as Phantom: the app holds the key and asks the player to approve every signature.</summary>
-        public static bool External => Web3.Wallet is SolanaWalletAdapter;
+        public static bool Connected=>!string.IsNullOrEmpty(Address);
+        public static bool External=>Connected;
+        public static bool PhoneAppsAvailable=>Application.platform==RuntimePlatform.Android||
+            Application.platform==RuntimePlatform.IPhonePlayer;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        public static bool Available=>DEPhantomAvailable()==1;
+        public static string Address=>hasBrowserSession?DEPhantomRead(0):null;
+#else
+        public static bool Available=>PhoneAppsAvailable;
+#if UNITY_IOS && !UNITY_EDITOR
+        public static string Address=>active?.Address;
+#else
+        public static string Address=>active?.Account?.PublicKey.Key;
+#endif
 
-        /// <summary>Phantom connects through Android's Mobile Wallet Adapter or iOS deep links, so it needs a phone.</summary>
-        public static bool PhoneAppsAvailable =>
-            Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer;
-
-        /// <summary>Connects the player's own wallet app (Phantom, Solflare). The game only gets the public address.</summary>
-        public static async Awaitable ConnectPhoneApp()
+        static async Task<T> Prompt<T>(Func<Task<T>> request,string code)
         {
-            if (!PhoneAppsAvailable)
-                throw new InvalidOperationException("PHONE_REQUIRED");
-            WalletHost.Ensure();
-            Debug.Log("[Wallet] asking the wallet app to connect");
-            var login = Web3.Instance.LoginWalletAdapter();
-            if (await Task.WhenAny(login, Task.Delay(ConnectSeconds * 1000)) != login)
-                throw new InvalidOperationException("WALLET_TIMEOUT");
-            if (login.IsFaulted) throw new InvalidOperationException("WALLET_CONNECT", login.Exception);
-            if (login.Result == null)
-                throw new InvalidOperationException("WALLET_CONNECT");
-            Debug.Log("[Wallet] connected " + login.Result.PublicKey.Key);
-            ReturnToGame();
-        }
-
-        /// <summary>
-        /// Brings the game back in front of the wallet app after it answers. Phantom normally closes itself
-        /// when the approval is done; this covers the case where it stays on top. On Android 10 and later the
-        /// system can refuse to start an activity from the background, so this is a best effort and never throws.
-        /// iOS returns through the URL scheme in <see cref="WalletHost.ReturnScheme"/>, which the SDK handles.
-        /// </summary>
-        public static void ReturnToGame()
-        {
-#if UNITY_ANDROID && !UNITY_EDITOR
+            if(busy)throw new InvalidOperationException("WALLET_BUSY");
+            int handle=generation;
+            busy=true;
             try
             {
-                const int NewTask = 0x10000000, ReorderToFront = 0x00020000, SingleTop = 0x20000000;
-                using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
-                using var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
-                using var packages = activity.Call<AndroidJavaObject>("getPackageManager");
-                using var intent = packages.Call<AndroidJavaObject>("getLaunchIntentForPackage", activity.Call<string>("getPackageName"));
-                if (intent == null) return;
-                intent.Call<AndroidJavaObject>("addFlags", NewTask | ReorderToFront | SingleTop);
-                activity.Call("startActivity", intent);
-                Debug.Log("[Wallet] asked Android to bring the game to the front");
+                var job=request();
+                if(await Task.WhenAny(job,Task.Delay(90000))!=job)throw new TimeoutException();
+                var result=await job;
+                if(handle!=generation)throw new OperationCanceledException();
+                return result;
             }
-            catch (Exception e)
+            catch(TimeoutException){Disconnect();throw new InvalidOperationException("WALLET_TIMEOUT");}
+            catch(Exception)when(handle==generation){throw new InvalidOperationException(code);}
+            finally{busy=false;}
+        }
+#endif
+        public static async Awaitable ConnectExternal()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if(External)return;
+            if(!Available)throw new InvalidOperationException("WALLET_CONNECT");
+            string who=await Browser(0,"",null,"WALLET_CONNECT");
+            hasBrowserSession=true;
+            if(who!=Address||new PublicKey(who).Key!=who)
+            {Disconnect();throw new InvalidOperationException("WALLET_CONNECT");}
+#elif UNITY_IOS && !UNITY_EDITOR
+            if(External)return;
+            if(busy)throw new InvalidOperationException("WALLET_BUSY");
+            var session=active=WalletHost.Create();
+            try{await Prompt(session.Login,"WALLET_CONNECT");}
+            catch
             {
-                Debug.LogWarning("[Wallet] could not bring the game to the front: " + e.Message);
+                if(active==session)Disconnect();
+                throw;
             }
+#else
+            if(!PhoneAppsAvailable)throw new InvalidOperationException("PHONE_REQUIRED");
+            if(External)return;
+            var adapter=WalletHost.Create();
+            var account=await Prompt(()=>adapter.Login(),"WALLET_CONNECT");
+            if(account==null||adapter.RpcCluster!=RpcCluster.DevNet)throw new InvalidOperationException("WALLET_CONNECT");
+            active=adapter;
 #endif
         }
-
-        public static void Disconnect() => Web3.Instance?.Logout();
-
-        /// <summary>Signs the exact text with the wallet's key and returns the signature in base58.</summary>
+        public static void Disconnect()
+        {
+            generation++;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            hasBrowserSession=false;
+            DEPhantomClose();
+#else
+            var previous=active;active=null;
+            if(previous!=null)previous.Logout();
+#endif
+        }
         public static async Awaitable<string> Sign(string message)
         {
-            byte[] signature = await Web3.Wallet.SignMessage(Encoding.UTF8.GetBytes(message));
-            ReturnToGame();
-            return Encoders.Base58.EncodeData(signature);
+            const string prefix="Sign in to Divine Eclipse: ",suffix=" (Solana Devnet only)";
+            if(!External||message==null||!message.StartsWith(prefix,StringComparison.Ordinal)||
+               !message.EndsWith(suffix,StringComparison.Ordinal)||message.Length!=prefix.Length+32+suffix.Length||
+               !message.Skip(prefix.Length).Take(32).All(Uri.IsHexDigit))
+                throw new InvalidOperationException("BAD_SIGNATURE");
+            var content=Encoding.UTF8.GetBytes(message);
+            string who=Address;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            byte[] payload=Convert.FromBase64String(await Browser(1,who,content,"BAD_SIGNATURE"));
+#else
+            byte[] payload=await Prompt(()=>active.SignMessage(content),"BAD_SIGNATURE");
+#endif
+            // MWA can return message || signature, while deep links return the detached signature.
+            return VerifyChallenge(who,content,payload);
+        }
+        public static string VerifyChallenge(string who,byte[] message,byte[] payload)
+        {
+            if(payload==null)throw new InvalidOperationException("BAD_SIGNATURE");
+            if(payload.Length==message.Length+64&&message.SequenceEqual(payload.Take(message.Length)))
+                payload=payload.Skip(message.Length).ToArray();
+            if(payload.Length!=64||!Chaos.NaCl.Ed25519.Verify(payload,message,new PublicKey(who).KeyBytes))
+                throw new InvalidOperationException("BAD_SIGNATURE");
+            return Encoders.Base58.EncodeData(payload);
+        }
+        internal static async Awaitable<byte[]> SignTicket(byte[] wire)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return Convert.FromBase64String(await Browser(2,Address,wire,"PAYMENT_REJECTED"));
+#elif UNITY_IOS && !UNITY_EDITOR
+            return await Prompt(()=>active.SignTicket(wire),"PAYMENT_REJECTED");
+#else
+            var signed=await Prompt(()=>active.SignTransaction(Transaction.Deserialize(wire)),"PAYMENT_REJECTED");
+            if(signed==null)throw new InvalidOperationException("PAYMENT_REJECTED");
+            return signed.Serialize();
+#endif
         }
     }
 }

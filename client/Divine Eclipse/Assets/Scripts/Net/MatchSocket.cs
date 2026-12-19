@@ -28,7 +28,11 @@ namespace DivineEclipse.Net
 
         public async Task Open(string matchId, string token, int lastSeq=0)
         {
-            await socket.ConnectAsync(new Uri(ServerAddress.Socket(matchId)), stop.Token);
+            using(var connect=CancellationTokenSource.CreateLinkedTokenSource(stop.Token))
+            {
+                connect.CancelAfter(TimeSpan.FromSeconds(10));
+                await socket.ConnectAsync(new Uri(ServerAddress.Socket(matchId)),connect.Token);
+            }
             _ = Listen();
             Send("{\"type\":\"Resume\",\"token\":\"" + token + "\",\"lastSeq\":"+lastSeq+"}");
         }
@@ -57,6 +61,8 @@ namespace DivineEclipse.Net
                 {
                     var read = await socket.ReceiveAsync(new ArraySegment<byte>(buffer), stop.Token);
                     if (read.MessageType == WebSocketMessageType.Close) break;
+                    if(read.MessageType!=WebSocketMessageType.Text||text.Length+read.Count>1024*1024)
+                        throw new InvalidDataException("BAD_RESPONSE");
                     text.Write(buffer, 0, read.Count);
                     if (!read.EndOfMessage) continue;
                     Received++;

@@ -9,7 +9,7 @@ namespace DivineEclipse.Experience
 {
     public sealed partial class MockBackend
     {
-        public async Task<QueueReply> Queue(long stake,bool fillBots)
+        public async Task<QueueReply> Queue(long stake,bool fillBots,long[] pieces=null)
         {
             await Wait();
             Require(User!=null&&User.tutorial,"TUTORIAL_REQUIRED");
@@ -133,9 +133,11 @@ namespace DivineEclipse.Experience
             run.Journal.startedMs=clock();run.Pay(Now);BeginChapter();Sync();Save();
             return new PayReply{payment="Collected",state="Preparation"};
         }
-        public async Task Leave(string id)
+        public async Task Leave(string id,DepartureReview review=null)
         {
             await Wait();Check(id);
+            // Only local fixture replays and guided expiry call this overload without a human review.
+            if(review!=null&& !run.Journal.paid)Require(review.kind=="cancel","EXIT_CHANGED");
             if(!run.Journal.paid){run.Journal.reason="CANCELLED";run.Game.Cancel();Finish();return;}
             // A disconnect can leave the client one snapshot behind the fight.
             // Resolve a combat loss before applying any explicit leave.
@@ -146,6 +148,14 @@ namespace DivineEclipse.Experience
                 return;
             }
             if(Current.Eliminated||Current.Abandoned)return;
+            if(review!=null)
+            {
+                Sync();
+                long intact=Math.Min(Current.Armor,run.Game.StakeOf(User.wallet));
+                Require(review.kind=="abandon"&&review.protectedArmor==intact&&
+                    review.loss==Current.Earnings+Current.Armor-intact&&review.ticket==Rules.ticket&&
+                    review.pickups==Current.World.carrying,"EXIT_CHANGED");
+            }
             run.Post(new Order{kind="Leave"});Sync();Save();
         }
         public async Task Resume(string id,int lastSeq)
