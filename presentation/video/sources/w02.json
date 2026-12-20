@@ -1,0 +1,25 @@
+{
+    "match": "W02",
+    "cluster": "devnet",
+    "unit": "test USDC base unit",
+    "events": 2,
+    "checkpoints": 0,
+    "zeroBalances": 2,
+    "baseTransactions": 5,
+    "ticket": 2000000,
+    "pot": 2000000,
+    "treasury": 0,
+    "residual": 0,
+    "proof": {
+        "ticket": "https://explorer.solana.com/tx/44KXv9ffZU2TxRco7kd33Z18uj43xDY3zo6TWz1XwVCE2kUR2NZANECwzv2RyJC9jJXVQTUm5ByNWULBqg8dbpHT?cluster=devnet",
+        "delegation": "https://explorer.solana.com/tx/5VnDmCU6Fmm7b6TDLmHANXuyrJap5jyPQSVkswSbaTFMh5CKAEgdMubpeJcUBb6gJwtVmWJK8jGEcKJSTQfC2u75?cluster=devnet",
+        "return": "https://explorer.solana.com/tx/4Ax9sfQX3wyKVLAzG9RTJpKrANGyn2T2Ty8xsLHDJ1fAaaq3S8Qheo1p9mCtVSj5hR8NHVV4b2FeRoRoa44xdcqF?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app",
+        "confirmation": "https://explorer.solana.com/tx/4e39SqpuiEscChyw8GgTVzAsboKGZy9ddaYPxrPETbNPEoWxd2y56iywg3qjUqGAw4TnGKhFvEXr3tT1oiYKbnHC?cluster=devnet",
+        "settlement": "https://explorer.solana.com/tx/3tezGcw5TczzxUpXd1oBhtcR88UxqLV4eVCohf11oaFk9WgLDKMCRDR5bDvByd3ab2gG964SQARyTK3M9LFtRABF?cluster=devnet"
+    },
+    "refundedWallets": 1,
+    "refund": 2000000,
+    "role": "browser",
+    "net": 0,
+    "browserFeeLamports": 10000
+}
