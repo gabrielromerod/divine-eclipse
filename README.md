@@ -120,9 +120,9 @@ Open [Menu](docs/17-client-states-and-screens.md#first-match) to play a four-sea
 | [Treasury and armor](docs/07-economy.md#server-prototype) | [Simulated tickets, armor, rewards and settlement](docs/18-money-flow.md) are recorded in [SQLite](docs/20-database.md). [Test USDC funding](docs/devnet-evidence.md#verified) is confirmed on Devnet. |
 | [Landing page](docs/16-gameplay-script.md#landing-page) | React and Vite site with champion selection, an altar demo and simulated entry. |
 | [Interfaces and gaps](docs/13-system-map-and-endpoints.md#10-implementation-status) | HTTP and WebSocket routes exist. The [operator console](docs/14-screens-operator-console-and-fakes.md) remains a proposal. |
-| [Anchor program](programs/README.md) | [Local tests](docs/22-diagnosis.md#program-verification) cover deposits, atomic settlement and refunds. [Devnet deployment](docs/devnet-evidence.md#deployment) is blocked on test SOL. |
+| [Anchor program](programs/README.md) | [Local tests](docs/22-diagnosis.md#program-verification) cover deposits, atomic settlement and refunds. [Devnet deployment](docs/devnet-evidence.md#deployment) has a funded payer. Final confirmation is pending. |
 | [MagicBlock integration](docs/22-diagnosis.md#program-verification) | [Delegation replay](docs/22-diagnosis.md#delegation-replay) and [outage recovery](docs/22-diagnosis.md#outages-in-the-release-process) passed in local test environments. Live commits and undelegation remain unverified. |
-| [Android](art/evidence/online/android/build.json) | [Simulated multiplayer, reconnect and restart tested on a Huawei](docs/22-diagnosis.md#server-restart-on-the-huawei). Funded play was not tested. The local APK is `DivineEclipse.apk`. |
+| [Android](art/evidence/online/android/build.json) | [Simulated multiplayer, reconnect and restart tested on a Huawei](docs/22-diagnosis.md#server-restart-on-the-huawei). The [wallet return checks](art/evidence/online/blitz/final.json) passed in the Editor. Funded phone play is unverified. The local APK is `DivineEclipse.apk`. |
 | [iPhone](docs/22-diagnosis.md#player-builds) | No signed build or device available. |
 | [Playtesting](docs/11-open-items.md#playtesting-and-release) | [Local simulation checks](docs/art/qa-report.md#local-practice) completed. Balance and competitive acceptance tests pending. |
 
@@ -130,7 +130,7 @@ Open [Menu](docs/17-client-states-and-screens.md#first-match) to play a four-sea
 
 The [Circle faucet transfer](https://explorer.solana.com/tx/2skx12hEvyT1waNr3HWYHHfqni4vCdSSwEdtUpgqqTZMM7mR2HAJfcCYgX3tmvH8xFdyP51HnDzzNKVSeqjNYnkK?cluster=devnet) delivered **20.00 test USDC**. [Phantom authentication](docs/22-diagnosis.md#phantom-browser-sign-in) signed a message. No ticket was paid during sign-in.
 
-**0 of 2 [funded WebGL rooms](docs/devnet-evidence.md#match-receipts) verified.** The [shared deployment wallet](docs/devnet-evidence.md#deployment) still needs Devnet SOL. W01 must prove a paid match and winner payout. W02 must prove the return of a paid ticket when a room is cancelled during funding. Leaving an active match follows the [forfeit rules](docs/10-reconnection-and-failures.md#disconnections). All test tokens have no monetary value.
+**0 of 2 [funded WebGL rooms](docs/devnet-evidence.md#match-receipts) verified.** The [shared deployment wallet](docs/devnet-evidence.md#deployment) received [2.5 Devnet SOL](art/evidence/online/blitz/inbound-sol.json). W01 must prove a paid match and winner payout. W02 must prove the return of a paid ticket when a room is cancelled during funding. Leaving an active match follows the [forfeit rules](docs/10-reconnection-and-failures.md#disconnections). All test tokens have no monetary value.
 
 ## Get started
 

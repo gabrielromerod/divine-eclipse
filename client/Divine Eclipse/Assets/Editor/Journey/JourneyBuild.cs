@@ -65,7 +65,10 @@ namespace DivineEclipse.Tools
                 throw new InvalidOperationException("Mock must be the default adapter");
             if(Environment.GetCommandLineArgs().Contains("-verifyRestarts"))VerifyRestarts();
             var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{
-                target=target,scenes=paths,locationPathName=destination,options=BuildOptions.DetailedBuildReport
+                target=target,scenes=paths,locationPathName=destination,
+                options=BuildOptions.DetailedBuildReport |
+                    (target==BuildTarget.Android&&Environment.GetCommandLineArgs().Contains("-blitzDebug")
+                        ?BuildOptions.Development:BuildOptions.None)
             });
             var summary=report.summary;
             var result=new Result{

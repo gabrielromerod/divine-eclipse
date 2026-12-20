@@ -9,8 +9,8 @@ December 18, 2026 · **The four-seat game is playable with simulated balances. B
 | Area | Verified | Still missing |
 | --- | --- | --- |
 | Unity and server | [Offline training and bot play](17-client-states-and-screens.md), [online draft, combat, reconnect and simulated settlement](../art/evidence/online/unity-network.txt), [server restart](22-diagnosis.md#recovery-checks) | Broader [human playtests and performance checks](11-open-items.md#playtesting-and-release) |
-| Builds and tests | [Mac, WebGL and APK builds](22-diagnosis.md#player-builds). [282 server tests per configuration, 130 Edit Mode and 4 Play Mode tests passed](../art/evidence/online/release-checks.txt) | Funded device play and a signed iPhone build are outside this release |
-| Wallet | [20.00 test USDC received and Phantom sign-in verified](devnet-evidence.md#verified) | [SOL for deployment](devnet-evidence.md#deployment) and proof of a paid ticket |
+| Builds and tests | [Mac, WebGL and APK builds](22-diagnosis.md#player-builds). [285 server tests per configuration, 141 Edit Mode and 4 Play Mode tests passed](../art/evidence/online/blitz/final.json) | Funded device play and a signed iPhone build are outside this release |
+| Wallet | [20.00 test USDC received and Phantom sign-in verified](devnet-evidence.md#verified) | [Confirmed deployment and paid ticket receipts](devnet-evidence.md#deployment) |
 | Ledger and settlement | [Local delegation replay](22-diagnosis.md#delegation-replay) and [refund correction](22-diagnosis.md#cancellation-after-a-provisional-result) | [W01 winner payout and W02 pre-match refund](devnet-evidence.md#match-receipts) with public receipts |
 
 ## Documentation map

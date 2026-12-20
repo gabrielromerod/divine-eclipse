@@ -2,11 +2,11 @@
   "table": "client/Divine Eclipse/Assets/Resources/Journey/English.txt",
   "entries": 1415,
   "files": {
-    ".cs": 144,
+    ".cs": 145,
     ".html": 1,
     ".prefab": 263,
     ".txt": 1,
-    ".unity": 5,
+    ".unity": 7,
     ".uxml": 2
   },
   "checkedKeys": 573,

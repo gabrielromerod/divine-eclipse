@@ -169,8 +169,10 @@ namespace DivineEclipse.Experience
         /// </summary>
         public void CancelWalletConnect()
         {
-            if(disposed||!processing||Flow.Here!=Page.SignIn)return;
+            if(disposed||!processing||Flow.Here!=Page.SignIn||!DevnetWallet)return;
             Generation++;processing=false;host.SignOut();
+            // Cancel only this prompt. Changing payment mode requires the player's explicit choice.
+            Rules.devnetWallet=true;
             Flow.Show();
         }
         void AfterLogin()

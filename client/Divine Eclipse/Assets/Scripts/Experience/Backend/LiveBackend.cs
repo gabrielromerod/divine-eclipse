@@ -206,7 +206,9 @@ namespace DivineEclipse.Experience
         }
         public void SignOut()
         {
-            generation++;Detach();Session.Logout();intent=null;intentId=null;WalletStage=null;clockOffset=0;
+            generation++;Detach();
+            if(WalletStage!=null&&!Session.RealWallet)Chain.SolanaWallet.Disconnect();
+            Session.Logout();intent=null;intentId=null;WalletStage=null;clockOffset=0;
             if(Rules!=null)Rules.devnetWallet=false;
             User=null;statements.Clear();Current=new MatchModel();
         }
