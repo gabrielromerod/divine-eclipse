@@ -18,7 +18,7 @@ Japan answers with dawn rays from Amaterasu, a sea gale from Susanoo, a silver m
 
 ## Act III | The stakes, 01:55 to 02:45
 
-Strike once on the first wallet frame. Show a real Phantom connection and a real game session. Separate the unsigned Devnet entry request and simulated fight from the verified sign-in. Show the ledger return from the separate unpaid test. Never imply that funding a treasury paid a winner. The two adversaries turn to face each other. The goddess of dawn decides when the truce ends. Answer the opening question with the brief sound of steel. The eclipsed sun closes behind the name.
+Strike once on the first wallet frame. Show a real Phantom connection and a real game session. Cut to the separate [funded match in room m4](../site/evidence.html). Zeus splits the altar with Ra. Use the WebGL results and the settlement screen to show both the bot winner and Zeus’s wallet. Keep the word Devnet on every receipt. Return to the simulated match for the price of leaving. The two adversaries turn to face each other. The goddess of dawn decides when the truce ends. Answer the opening question with the brief sound of steel. The eclipsed sun closes behind the name.
 
 ## Direction and casting
 
@@ -80,8 +80,8 @@ Times are seconds from the first frame. The end is the latest permitted end of a
 | 28 | 110.39 | 114.55 | Narrator | What was their promise worth? | Pull back to an intimate question. |
 | 29 | 115.57 | 119.52 | Narrator | On the web, sign in with Phantom. | Direct and close, plain diction. |
 | 30 | 120.01 | 124.95 | Narrator | Four tickets at two test USDC each fund the pot. | Natural explanatory tone. Speak each letter distinctly. |
-| 31 | 125.31 | 130.85 | Narrator | Here we fight server bots with simulated balances. | Clear and conversational. Stress simulated. |
-| 32 | 131.08 | 137.99 | Narrator | MagicBlock returned a test ledger to Solana Devnet. No tokens moved. | Measured and exact. Pause before the last sentence. |
+| 31 | 125.31 | 130.85 | Narrator | Zeus and Ra shared the altar. Ra won the match. | Warm and intimate, telling a true story. Give Ra a long open vowel. One short beat before the result. Land on won. |
+| 32 | 131.08 | 137.99 | Narrator | MagicBlock returned the ledger. Four wallets were paid on Solana Devnet. | Measured, deep register. Say Magic Block as one name. A brief pause. Stress four and articulate Solana Devnet clearly. |
 | 33 | 138.25 | 142.9 | Narrator | Fall in combat, and you keep what you secured. | Intimate reassurance. Weight on keep. |
 | 34 | 143.07 | 146.84 | Narrator | Walk away, and your rivals share it. | Firm warning. Stress share. |
 | 35 | 147.09 | 150.15 | Athena | You kept your word. | Surprised and grateful. Leave air after word. |
@@ -110,13 +110,13 @@ Original orchestral finale, 55 seconds, D and A pedal, 72 BPM turning to 96 BPM.
 
 ## Selected takes
 
-The final edit uses the following source WAVs in [session](session/). A is the unprompted read and B uses the delivery column. C is a pickup directed below. D and E are the revised first and second reads. Line 30C spells the token “U.S.D.C.”. The active takes are listed in time order.
+The final edit uses the following source WAVs in [session](session/). A is the unprompted read and B uses the delivery column. C is a pickup directed below. D and E are revised first and second reads. F and G follow the same dry and directed order for room m4. Line 30C spells the token “U.S.D.C.”. The active takes are listed in time order.
 
 **Take list**
 
-`01b 02b 03b 04c 05b 06b 07a 08b 09b 10a 11b 12b 13e 14b 15b 16c 17a 18b 19b 20c 21a 22e 23b 24b 25c 26b 27a 28b 29b 30a 31e 32e 33b 34b 35b 36d 37b`
+`01b 02b 03b 04c 05b 06b 07a 08b 09b 10a 11b 12b 13e 14b 15b 16c 17a 18b 19b 20c 21a 22e 23b 24b 25c 26b 27a 28b 29b 30a 31g 32g 33b 34b 35b 36d 37b`
 
-Keep Athena’s softer opening and the uncertainty in her last sentence. Inti needs the lower voice in 16C. Ra sounds more like a sovereign on the first read. Give Viracocha space by tightening the silence inside the take instead of rushing the whole voice. Keep 30A for the clear D in USDC and 32E for the full name of the network. The last reply has a longer vowel on “I” in 36D. Leave the hush after it intact.
+Keep Athena’s softer opening and the uncertainty in her last sentence. Inti needs the lower voice in 16C. Ra sounds more like a sovereign on the first read. Give Viracocha space by tightening the silence inside the take instead of rushing the whole voice. Keep 30A for the clear D in USDC and 32G for the full name of the network. The last reply has a longer vowel on “I” in 36D. Leave the hush after it intact.
 
 
 ## Editorial revisions
@@ -140,7 +140,9 @@ Third takes use the same voice and text as the line sheet, with the following de
 
 ### Receipt update
 
-Charon recorded D and E for lines 31 and 32 after the [unpaid test](../site/media/proof-close.webp). Take E gives the two facts separate weight. Cut only the pause in 32E between 5.040 and 5.782 seconds. The first line accompanies simulated combat. The second refers to the separate m2 ledger. Neither a login nor a requested ticket is a paid entry.
+Charon recorded F and G for the funded match the day the product team verified [all four payouts](../site/media/proof-w01-results.webp). Use 31G for the change in tone on “won”. Shorten the silence after “ledger” in 32G by cutting 3.210 to 3.645 seconds. Cut to the standings when Ra wins, then show [the settlement](../site/media/proof-w01-settlement.webp) and [the returning balance](../site/media/proof-w01-balance.webp) at their original aspect ratio.
+
+The D and E reads belonged to the earlier [unpaid test](../site/media/proof-close.webp). The spoken text for 31 was “Here we fight server bots with simulated balances.” For 32 it was “MagicBlock returned a test ledger to Solana Devnet. No tokens moved.” D was dry. E used “Clear and conversational. Stress simulated.” and “Measured and exact. Pause before the last sentence.” Keep these out of the funded sequence.
 
 Two earlier narrator pairs used “In this demo, a simulated server runs the fight with bots.” and “The plan is to record rewards on MagicBlock and settle on Solana Devnet.” A had no delivery override. B used “Clear and neutral. Stress simulated.” and “Measured, distinct names. Pause before settle.” These two superseded lines are excluded from both cuts.
 

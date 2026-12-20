@@ -43,12 +43,13 @@ def span(t0,t1,words):return [round(t0,3),round(t1,3),words]
 def subtitles(cues):
     rows=[];vtt=[];compact=[]
     for a,b,idx,name,line in cues:
-        if idx=='32':
-            mid=round(a+(b-a)*.744,3)
-            rows.extend([span(a,mid,'MagicBlock returned a test ledger to Solana Devnet.'),span(mid,b,'No tokens moved.')])
+        if idx in ('31','32'):
+            left,right=line.split('. ',1)
+            mid=round(a+(2.47 if idx=='31' else 2.99),3)
+            rows.extend([span(a,mid,left+'.'),span(mid,b,right)])
         else:rows.append(span(a,b,line))
     srt=[];vtt=['WEBVTT\n']
-    noises={4.41:(5.07,'[Thunder]'),14.72:(15.47,'[Lightning]'),99.82:(100.43,'[Drums]'),153.42:(155.43,'[Steel rings out]'),155.9:(158.05,'[Choir rises]')}
+    noises={4.41:(5.07,'[Thunder]'),14.72:(15.47,'[Lightning]'),99.82:(100.43,'[Drums]'),154.03:(155.43,'[Steel rings out]'),155.9:(158.05,'[Choir rises]')}
     nonverbal=[(a,b,c) for a,(b,c) in noises.items() if all(a>=d or b<=c0 for c0,d,_ in rows)]
     for j,(a,b,t) in enumerate(sorted(rows+nonverbal,key=lambda f:f[0]),1):
         wrapped=t
@@ -57,6 +58,11 @@ def subtitles(cues):
             options=[(' '.join(parts[:i]),' '.join(parts[i:])) for i in range(1,len(parts))]
             best=min(options,key=lambda p:abs(len(p[0])-len(p[1]))+10*(p[0].split()[-1].lower() in ('the','a','to','and','with','in','on','their','you','at','who','how')))
             wrapped='\n'.join(best)
+        wrapped={
+            'Hold an altar alone. Every fifteen seconds counts.':'Hold an altar alone.\nEvery fifteen seconds counts.',
+            'Four tickets at two test USDC each fund the pot.':'Four tickets at two test USDC each\nfund the pot.',
+            'Fall in combat, and you keep what you secured.':'Fall in combat,\nand you keep what you secured.',
+        }.get(t,wrapped)
         srt.append(f'{j}\n{stamp(a)} --> {stamp(b)}\n{wrapped}\n')
         vtt.append(f'{stamp(a,".")} --> {stamp(b,".")}\n{wrapped}\n')
     (P/'video/the-pact.srt').write_text('\n'.join(srt))
@@ -97,7 +103,7 @@ def speechtrack():
         if cue=='18b':x=np.r_[x[:int(1.485*sr)],x[int(1.945*sr):]]
         if cue=='15b':x=np.r_[x[:int(1.128*sr)],x[int(1.45*sr):]]
         if cue=='22e':x=x[int(.195*sr):]
-        if cue=='32e':x=np.r_[x[:int(5.04*sr)],x[int(5.782*sr):]]
+        if cue=='32g':x=np.r_[x[:int(3.210*sr)],x[int(3.645*sr):]]
         if cue=='36d':x=x[int(.305*sr):]
         x=select(x,sr)
         god=name!='Narrator';pitch=VOLUME[name]

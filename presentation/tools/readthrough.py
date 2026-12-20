@@ -14,7 +14,7 @@ def select(samples,rate):
 if __name__=='__main__':
     parts=[]; labels=[]
     for i in range(int(sys.argv[1]),int(sys.argv[2])+1):
-        for suffix in ('de' if i in (13,22,36) else 'ab'):
+        for suffix in ('fg' if i in (31,32) else 'de' if i in (13,22,36) else 'ab'):
             name=f'{i:02}{suffix}'
             if not (A/(name+'.wav')).exists():continue
             wave,sr=sf.read(A/(name+'.wav'))

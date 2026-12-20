@@ -27,7 +27,11 @@ def cues():
     yield 'names',speech('Narrator','Amaterasu. Tsukuyomi. Viracocha. Pachamama. Supay. Neith.','Careful, measured enunciation. Pause after each name.')
     yield 'names2',speech('Narrator','Ah-mah-teh-rah-soo. Tsoo-koo-yoh-mee. Wee-rah-koh-chah. Pah-chah-mah-mah. Soo-pie. Neeth.','Smoothly link each name. Measured diction.')
     for idx,t0,t1,name,words,style in LINES:
-        if idx in ('13','22','31','32','36'):
+        if idx in ('31','32'):
+            yield idx+'f',speech(name,words,'')
+            yield idx+'g',speech(name,words,style)
+            continue
+        if idx in ('13','22','36'):
             yield idx+'d',speech(name,words,'')
             yield idx+'e',speech(name,words,style)
             continue

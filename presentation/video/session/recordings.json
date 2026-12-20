@@ -179,17 +179,17 @@
     "channels": 1,
     "sha256": "8a60d6830158d8eb3af3622f46983cb504170471a4ce891b1e1bdcfb6d7a8709"
   },
-  "31e.wav": {
+  "31g.wav": {
     "rate": 24000,
-    "frames": 81360,
+    "frames": 112560,
     "channels": 1,
-    "sha256": "dcb87743a856f4f92a53f04a2b10649d61fe64ff394fc82176c00cbdaf0de6ee"
+    "sha256": "2513c6fbcd69c11edb8c24dae797e067da6fcf7e291cd337b71a47216a3f8e2c"
   },
-  "32e.wav": {
+  "32g.wav": {
     "rate": 24000,
-    "frames": 181440,
+    "frames": 189840,
     "channels": 1,
-    "sha256": "c7c3eeaef4f9d24cd1411a42f8a6850df98a9a679c1bf93d2a845f9a38f3af14"
+    "sha256": "0267f433419cdbe7bb5b5fc8d69776f61afab7b2735c0d7762b5a6e9900a17b5"
   },
   "33b.wav": {
     "rate": 24000,

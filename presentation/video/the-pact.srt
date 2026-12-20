@@ -87,8 +87,8 @@ And beneath it, my world.
 
 22
 00:01:15,980 --> 00:01:19,629
-Hold an altar alone. Every
-fifteen seconds counts.
+Hold an altar alone.
+Every fifteen seconds counts.
 
 23
 00:01:20,970 --> 00:01:23,941
@@ -133,48 +133,50 @@ On the web, sign in with Phantom.
 
 33
 00:02:00,010 --> 00:02:03,699
-Four tickets at two test
-USDC each fund the pot.
+Four tickets at two test USDC each
+fund the pot.
 
 34
-00:02:05,310 --> 00:02:09,160
-Here we fight server bots
-with simulated balances.
+00:02:05,310 --> 00:02:07,780
+Zeus and Ra shared the altar.
 
 35
-00:02:11,080 --> 00:02:16,221
-MagicBlock returned a test
-ledger to Solana Devnet.
+00:02:07,780 --> 00:02:10,425
+Ra won the match.
 
 36
-00:02:16,221 --> 00:02:17,990
-No tokens moved.
+00:02:11,080 --> 00:02:14,070
+MagicBlock returned the ledger.
 
 37
-00:02:18,250 --> 00:02:21,962
-Fall in combat, and you
-keep what you secured.
+00:02:14,070 --> 00:02:17,990
+Four wallets were paid on Solana Devnet.
 
 38
+00:02:18,250 --> 00:02:21,962
+Fall in combat,
+and you keep what you secured.
+
+39
 00:02:23,070 --> 00:02:26,589
 Walk away, and your rivals share it.
 
-39
+40
 00:02:27,090 --> 00:02:28,695
 You kept your word.
 
-40
+41
 00:02:31,140 --> 00:02:33,200
 I am the dawn.
 
-41
-00:02:33,420 --> 00:02:35,430
+42
+00:02:34,030 --> 00:02:35,430
 [Steel rings out]
 
-42
+43
 00:02:35,900 --> 00:02:38,050
 [Choir rises]
 
-43
+44
 00:02:38,100 --> 00:02:42,875
 Divine Eclipse. War of the Pantheons.
