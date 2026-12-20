@@ -49,9 +49,14 @@ export function matchesCommit(q,tx,fromSdk=false){
   return false;
 }
 
+// MagicBlock validators can post v1 commits. Keep ticket and payout decoding
+// separate, since the game signs only legacy transactions.
+export const commitTransaction=(base,signature,commitment='confirmed')=>
+  base.getTransaction(signature,{commitment,maxSupportedTransactionVersion:1});
+
 export async function locateCommit(base,q,signature=''){
   const {log}=addresses(q);
-  const lookup=async s=>base.getTransaction(s,{commitment:'confirmed',maxSupportedTransactionVersion:0});
+  const lookup=s=>commitTransaction(base,s);
   if(signature){
     const tx=await lookup(signature);
     if(tx){
