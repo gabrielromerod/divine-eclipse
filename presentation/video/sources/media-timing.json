@@ -1,0 +1,38 @@
+[
+  {
+    "name": "site/media/the-pact.mp4",
+    "sha256": "93c1c8624638e421610f2fcff2faed2e561a8df602862a7f24e0c41cae7f2265",
+    "frames": 4950,
+    "frameSeconds": "1/30",
+    "audioPackets": 7736,
+    "primingSamples": 1024,
+    "audioSamples": 7920000,
+    "seconds": 165.0,
+    "gaps": 0,
+    "overlaps": 0
+  },
+  {
+    "name": "video/the-pact-social.mp4",
+    "sha256": "b0a5ede0ae4b4a84db492cd76e73515fca310a7e5935eada28fb48a4a56adf7d",
+    "frames": 4950,
+    "frameSeconds": "1/30",
+    "audioPackets": 7736,
+    "primingSamples": 1024,
+    "audioSamples": 7920000,
+    "seconds": 165.0,
+    "gaps": 0,
+    "overlaps": 0
+  },
+  {
+    "name": "site/media/the-pact-described.mp4",
+    "sha256": "455c3d4f161029bf8cb75c56ce00d0d7c9f85b18c7c9c0b0eb41e3c18cf8544b",
+    "frames": 8757,
+    "frameSeconds": "1/30",
+    "audioPackets": 13684,
+    "primingSamples": 1024,
+    "audioSamples": 14011200,
+    "seconds": 291.9,
+    "gaps": 0,
+    "overlaps": 0
+  }
+]

@@ -95,7 +95,9 @@ The final reports are `output/playwright/site/gzip-mobile-{1,2,3}.json`, `output
 
 On the updated preview, gzip reduced the combined homepage HTML, CSS, JavaScript and SVG body sizes from 118,596 to 26,609 bytes, a 77.6% reduction before headers. Mobile median LCP fell from 3.157 s to 2.107 s between the two batches. The server also changed from HTTP/1.0 to HTTP/1.1. The measurements cover the combined change and do not isolate gzip’s contribution. Delivery settings and network conditions on a public host can differ.
 
-The 127 Playwright scenarios ran against the same release files before the server update. Follow-up HTTP checks on the updated preview verified 11 text responses, including all four HTML documents and three film caption files. The compressed and uncompressed representations decoded to the local files byte for byte. HEAD lengths matched, `Vary: Accept-Encoding` was present and `gzip;q=0` returned the plain files. The opening WebP and Cinzel font also matched. Both film players’ MP4 files returned the exact requested 1,024 bytes from the middle of each file with HTTP 206 and no extra compression.
+All 127 Playwright scenarios passed twice on the same release files. The first run used uncompressed HTTP/1.0 (`output/playwright/site/checks-chrome-webkit-firefox-http10.json`). The final run used HTTP/1.1 with gzip (`output/playwright/site/checks-chrome-webkit-firefox.json`). The scenario names, 27 downloads and film cue checks matched across both reports. The delayed script and interaction figures below describe the first run. On the final preview, the six script delays ranged from 2,054 to 2,697 ms with the same stable scroll and hero positions.
+
+Separate HTTP checks on the final preview verified 11 text responses, including all four HTML documents and three film caption files. The compressed and uncompressed representations decoded to the local files byte for byte. HEAD lengths matched, `Vary: Accept-Encoding` was present and `gzip;q=0` returned the plain files. The opening WebP and Cinzel font also matched. Both film players’ MP4 files returned the exact requested 1,024 bytes from the middle of each file with HTTP 206 and no extra compression.
 
 <details>
 <summary>After the menu change, before compression</summary>
@@ -166,6 +168,10 @@ A separate Playwright check at 982 × 740 sampled the opening, draft and sanctua
 Both films stalled at the first frame during initial headless tests with system audio output. The checks verified that the delivered players start unmuted. They disabled audio output in the isolated Chrome process and muted the disposable WebKit and Firefox players. FFmpeg separately decoded both complete AAC tracks to a null output. It measured mean and peak levels of −16.9 and −1.5 dB for the regular cut and −17.5 and −1.6 dB for the described cut. The browser results cover picture playback, controls, caption timing and seeks. They do not establish audible playback. See the separate [film review](video/review.md) for the mix.
 
 The final files are 90,857,361 bytes for the regular cut and 68,795,968 bytes for the described cut.
+
+### Full playback on the local host
+
+[The screening log](video/review.md#browser-screening) distinguishes encoded timing, resource warnings and playback. Both Chrome viewports played every cue. Their elapsed time exceeded the one-second tolerance. The isolated landscape WebKit pass ended at 165.166 seconds and reported all 44 cues, with gaps between some presentation callbacks. No physical phone or tablet was used. For a timed talk, keep [the widescreen copy](site/media/the-pact.mp4) available offline.
 
 ## Repeat the review
 

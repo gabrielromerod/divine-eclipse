@@ -32,6 +32,16 @@ The [screening build](sources/release-preview.json) uses the release motion pack
 
 The [title](sources/preview-title.png) leads to [the server prompt](sources/preview-connect.png), [Play on this server](sources/preview-connected.png) and the [simulated queue](sources/preview-simOnly.png). The launcher checks the local build files and both servers’ public configuration. No wallet was involved in this check.
 
+### WebGL frame timing
+
+The raw browser recording skipped 262 ms during Amaterasu’s run. A [second pass with no recorder](sources/intro-timing.json) measured Chrome’s animation callbacks during the live WebGL intro. From 54 to 81 seconds after pressing Play, 1,571 callbacks arrived a median 16.6 ms apart. Three gaps measured 289.5, 284.1 and 304.7 ms. There were further gaps at the title. Callback times do not measure the game's rendered frames per second.
+
+Two independent short profiles reproduced delays even before the running shots. A static page with the trailer paused also had gaps of 241 and 230 ms, about seven seconds apart. The comparable WebGL profile included one much longer pause of 4.27 seconds. Neither measurement isolates a cause. These headless runs cannot establish smooth playback on a physical device.
+
+The game advances the prologue by elapsed time. A pause can therefore skip part of a stride even though the [authored poses join cleanly](../locomotion/eye-review.md). The four runner stills above demonstrate pose and framing. Use the [frame-rendered prologue](../locomotion/films/intro.mp4) to examine the complete action. The trailer uses that render. The WebGL recording with pauses does not appear in it.
+
+To repeat the check on the screening Mac, use the [browser dependencies](../site-qa.md#repeat-the-review) and the [local launcher](../README.md#show-it-locally). In a second terminal under `presentation/`, run `NODE_PATH="$PWD/.work/site/node_modules:$PWD/.work/node_modules" node tools/intro-clock.cjs output/playwright/intro-check`. Give each pass its own output directory. The test clicks Play, leaves the intro untouched and takes a screenshot on either side of the measurement window.
+
 ## Evidence boundary
 
 The release team recorded two Devnet sessions in WebGL on macOS using the Phantom extension. The team verified each payment separately when the wallet could not preview the transaction. This presentation uses their captured UI and receipts. Its static site never initiates an approval. See the [W01 accounting](sources/w01.json), [W02 accounting](sources/w02.json) and [source frame hashes](sources/captures.json). Reconciliation used local Git revision `e9b781b4`, including both release documents. The [evidence page](../site/evidence.html) links directly to the transactions.
@@ -41,6 +51,20 @@ The release team recorded two Devnet sessions in WebGL on macOS using the Phanto
 The cast has 16 gods and one narrator. The [selected recordings](session/recordings.json) supply 37 readings, three score sections and two instrumental layers. The [mix](../tools/soundstage.py) shapes each voice, ducks the music, adds original effects and places the impact at the first Phantom screen. The two edits share the same clock. In the taller frame, the owl, falcon eye and jackal shadow have their own staging. The typographic layout follows the crop.
 
 The [described edition](../site/media/the-pact-described.mp4) pauses both picture and sound 23 times. A separate voice describes action in the gaps. The player adds [only the extra captions](../site/media/the-pact-description-cues.vtt) over the existing English text. The [complete caption file](../site/media/the-pact-described.vtt) includes all 88 cues. The [timing record](description/timing.json) maps holds to frames of the main cut.
+
+## Browser screening
+
+[Playback records](sources/browser-playback.json) cover the actual Watch trailer control in two separate Chrome viewports. Both videos ran at normal speed to the 165-second end marker. They each exposed all 44 caption cues. The desktop player was unmuted, the landscape phone viewport muted and hardware audio output disabled for both. Chrome decoded 4,950 frames per view with no corrupt frames. Its playback counters recorded seven dropped frames on desktop and two on the smaller view.
+
+Neither player reported a seek or mid-film buffer wait. The browser measured 169.689 and 169.688 seconds from opening the player to receiving the end event. Both exceeded the one-second timing tolerance in [the screening check](../tools/screen-film.cjs). A separate [timestamp audit](sources/media-timing.json) checked all 18,657 video frames and 29,156 audio packets across the two prints and the extended edition. There were no presentation gaps or overlaps. Both the video and audio streams end at 165 seconds in each main cut. The browser readings do not establish how the film will play on another machine.
+
+A separate headless WebKit pass at 844 × 390 finished in 165.17 seconds with all 44 cues while the browser suite was running. WebKit reported 1,785 dropped frames out of 4,926 and eight [fetch stalls](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/stalled_event). It emitted no [waiting event](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/waiting_event) after the start. The lab flags both slow delivery and late frames. This viewport is an emulation on the Mac.
+
+Three isolated 23-second checks of the same opening compared 1080p, a temporary 720p encode and 1080p again. WebKit reported 673, 671 and 674 frames submitted to the compositor. The largest step between observed video times was 267 ms each time. At each reported fetch stall, 40.49 seconds or more were already buffered. Reducing resolution did not solve the timing issue, so the site retains the sharper 1080p film.
+
+The isolated 1080p WebKit screening completed in 165.166 seconds. It played the 44 cues and reported eight fetch alerts with 40.501 to 66.128 seconds buffered, no mid-film wait and no script errors. Frame callbacks reported 4,809 frames submitted to the compositor and a maximum 0.4-second step in observed media time. The player returned zero for both total and dropped frames in its separate quality summary, so the dropped-frame rate for this pass is unknown. Use the local MP4 when presenting to a timer.
+
+To repeat the playback measurements, serve the site and use the [browser dependencies](../site-qa.md#repeat-the-review). Run `NODE_PATH="$PWD/.work/site/node_modules:$PWD/.work/node_modules" node tools/screen-film.cjs` from `presentation/`. Add `--webkit` for a separate muted pass. Results go to `output/playwright/screening/`.
 
 ## Final checks
 
