@@ -15,7 +15,8 @@ BASE = "e9b781b428edb181f2e0c29baf7561a868ee7bf9"
 REFERENCE = json.loads((OUT / "checks/package.json").read_text())
 REVIEW = OUT / REFERENCE["package"]
 PACKAGE = OUT / "divine-eclipse-release.unitypackage"
-ROOT = P / ".work/release-screen"
+ROOT = P / ".work/release-audit"
+SEAL = ROOT / "package-import.json"
 GAME = ROOT / "client/Divine Eclipse"
 ITEMS = {a["guid"]: a for a in REFERENCE["assets"] if not a["path"].endswith(".controller")}
 CONTROLLERS = [a["path"] for a in REFERENCE["assets"] if a["path"].endswith(".controller")]
@@ -54,8 +55,14 @@ def build():
 
 def package_check():
     with tarfile.open(PACKAGE, "r:gz") as package:
-        assert {x.name.split("/")[0] for x in package.getmembers()} == set(ITEMS)
+        members = package.getmembers()
+        assert len(members) == len({e.name for e in members})
+        assert all(e.isfile() and re.fullmatch(r"[a-f0-9]{32}/(?:asset|asset[.]meta|pathname|preview[.]png)", e.name)
+                   for e in members)
+        assert {x.name.split("/")[0] for x in members} == set(ITEMS)
         for group, row in ITEMS.items():
+            raw_meta = package.extractfile(group + "/asset.meta").read()
+            assert re.search(rb"(?m)^guid: ([a-f0-9]{32})", raw_meta).group(1).decode() == group
             assert package.extractfile(group + "/pathname").read().decode().strip() == row["path"]
             assert hashlib.sha256(package.extractfile(group + "/asset").read()).hexdigest() == row["sha256"]
     print(PACKAGE.name, len(ITEMS), "assets,", len(CONTROLLERS), "controllers excluded", flush=True)
@@ -91,7 +98,21 @@ def stage():
     print("Clean release with", len(seen), "matching GUIDs and 16 new Walk paths", flush=True)
 
 
+def sealed_archive():
+    """Tie validation to the exact archive passed to the editor."""
+    package_check()
+    return {"base": BASE, "package": PACKAGE.name, "sha256": digest(PACKAGE)}
+
+
+def require_import(archive):
+    if not SEAL.is_file() or json.loads(SEAL.read_text()) != archive:
+        raise SystemExit("Missing or different import record. Stage a clean copy and import before validating.")
+
+
 def batch(editor, importing):
+    archive = sealed_archive()
+    if not importing:
+        require_import(archive)
     assert state() == json.loads((ROOT / "controllers.json").read_text())
     log = ROOT / ("package.log" if importing else "validation.log")
     if log.exists() and ("DIVINE_ECLIPSE_IMPORT_OK" in log.read_text(errors="replace") or
@@ -103,10 +124,18 @@ def batch(editor, importing):
     cmd += ["-importPackage", str(PACKAGE)] if importing else ["-executeMethod", ENTRY]
     with log.with_suffix(".out").open("wb") as out:
         subprocess.run(cmd, cwd=GAME, stdout=out, stderr=subprocess.STDOUT, check=True)
-    check(importing)
+    if importing:
+        assert archive == sealed_archive()
+        check(True)
+        SEAL.write_text(json.dumps(archive, indent=2) + "\n")
+    else:
+        check(False)
 
 
 def check(import_only):
+    archive = sealed_archive()
+    if not import_only:
+        require_import(archive)
     assert state() == json.loads((ROOT / "controllers.json").read_text())
     for group, row in ITEMS.items():
         path = GAME / row["path"]
@@ -124,7 +153,7 @@ def check(import_only):
     text = (ROOT / "validation.log").read_text(errors="replace")
     message = re.search(r"DIVINE_ECLIPSE_IMPORT_OK [^\r\n]+", text)
     assert message
-    details = {"base": BASE, "package": PACKAGE.name, "sha256": digest(PACKAGE),
+    details = {**archive,
                "included": sorted(ITEMS), "assetIndex": "package.json", "imported": len(ITEMS),
                "existingGUIDs": 40, "standaloneWalks": 16, "controllersPreserved": state(),
                "entryPoint": ENTRY, "result": message.group(0), "validation": report}
