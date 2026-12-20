@@ -59,7 +59,9 @@ def check_files():
     # Unity stores the characters and animation clips in the data file, outside the wasm binary.
     files = [API/BINARY, GATEWAY, PLAYER/"index.html", *(PLAYER/"Build").iterdir()]
     hashes = {f.name: sha256(f.read_bytes()).hexdigest() for f in files if f.is_file() and not f.name.startswith(".")}
-    require(hashes == proof["buildFiles"], "The WebGL files or simulated server differ from the screened copy.")
+    expected = {item["file"]: item["sha256"] for item in proof["buildFiles"]}
+    require(len(expected) == len(proof["buildFiles"]) and hashes == expected,
+            "The WebGL files or simulated server differ from the screened copy.")
     # An empty file bounds the server's parent lookup in this private copy.
     boundary = COPY / ".env"
     require(boundary.is_file() and not boundary.stat().st_size, "Missing the empty screening boundary.")

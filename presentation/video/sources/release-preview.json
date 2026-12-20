@@ -34,15 +34,36 @@
     "reconnectSeconds": 60,
     "preparationSeconds": 120
   },
-  "buildFiles": {
-    "Divine.Api.dll": "af82012800025a50d90f3009c3c63ec7e8685eea60ae3a9d00547bc75f40b0aa",
-    "gateway.mjs": "327f77679567acbe0f3fc00d42fc3751252015de1238b01a6e05f180b6a45425",
-    "index.html": "6cea3b3eb48a4cc2469c13b333d6cc23567ff5b2b1af9dd790d78a9b8a0c56da",
-    "JourneyWeb.data.br": "a49cf117327d18daa128c6cc77bd937692ce42d07599b657a817908da8e9c38e",
-    "JourneyWeb.framework.js.br": "6d1925cf0c7e4d129a40b2b75eb0abed9d15a669396545b03c437679eac75830",
-    "JourneyWeb.loader.js": "68b0e46eddd128669e191064f1e0b86af2069d443bad0f33facb2e27034accec",
-    "JourneyWeb.wasm.br": "509165bb4352b12838ad07dbe8ffe9cf6ffb9d81a6d79a149efa5ae97d241400"
-  },
+  "buildFiles": [
+    {
+      "file": "Divine.Api.dll",
+      "sha256": "af82012800025a50d90f3009c3c63ec7e8685eea60ae3a9d00547bc75f40b0aa"
+    },
+    {
+      "file": "gateway.mjs",
+      "sha256": "327f77679567acbe0f3fc00d42fc3751252015de1238b01a6e05f180b6a45425"
+    },
+    {
+      "file": "index.html",
+      "sha256": "6cea3b3eb48a4cc2469c13b333d6cc23567ff5b2b1af9dd790d78a9b8a0c56da"
+    },
+    {
+      "file": "JourneyWeb.data.br",
+      "sha256": "a49cf117327d18daa128c6cc77bd937692ce42d07599b657a817908da8e9c38e"
+    },
+    {
+      "file": "JourneyWeb.framework.js.br",
+      "sha256": "6d1925cf0c7e4d129a40b2b75eb0abed9d15a669396545b03c437679eac75830"
+    },
+    {
+      "file": "JourneyWeb.loader.js",
+      "sha256": "68b0e46eddd128669e191064f1e0b86af2069d443bad0f33facb2e27034accec"
+    },
+    {
+      "file": "JourneyWeb.wasm.br",
+      "sha256": "509165bb4352b12838ad07dbe8ffe9cf6ffb9d81a6d79a149efa5ae97d241400"
+    }
+  ],
   "captures": {
     "preview-instructions.png": "0d70da6458861637fa3278edb0ae07976a7f08816a671c784442f985beb8a689",
     "preview-intro.png": "36962ccae8440db286e89613e1714513bae415f332cc10f7321bf34569998356",
