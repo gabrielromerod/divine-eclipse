@@ -1,0 +1,42 @@
+# Hands in motion
+
+Open the [frame viewer](index.html) from this checkout. Pick a champion, choose Run or Walk and press play. Step between the end pose and the first pose to inspect the seam. Both angles show the **same** instant. The [review reel](motion-review.mp4) includes close-ups that follow both hands and a chapter for each champion.
+
+[Original, branch start and revised](running-pose-history.png) · [Side-by-side comparison](before-after.png) · [Zeus](zeus-comparison.png) · [Neith](neith-comparison.png) · [Anubis](anubis-comparison.png)
+
+The original pose comes from `5aa754b4`. This branch started at `5b1a50da`, which already had a partial hand correction. All comparisons use frame 7 of the run, with the same camera, lighting and phase. The original did not have a separate Walk take.
+
+## What changed
+
+- The [locomotion solver](../../art/blender/scripts/gait.py) swings an arm against the same-side leg, bends the elbow and rolls the grip inward. The thumb stays on the upper side of the hand. The [hand geometry](../../art/blender/scripts/form.py) and the [grip fitting](../../art/blender/scripts/fittings.py) distinguish a loose hand from a hand holding an object. The fingers are modeled in their pose. There is no runtime finger tracking.
+- At 30 frames per second the run lasts 18 intervals, and the walk lasts 32. Their closing poses repeat the first frame. Playback omits that duplicate. Both clips stay in place. The running pace follows the class. The walk is authored for 1.425 m/s. This is a reference speed for animation.
+- Poseidon, Anubis, Viracocha and Pachamama also have a corrected resting grip to avoid an upward palm during blends. A wider path keeps Ares's free hand clear of his thigh armor. The [Blender scenes](../../art/blender/source) and [exporter](../../art/blender/scripts/locomotion.py) are the source.
+- The [Unity package](divine-eclipse-motion.unitypackage) is for **Unity 6000.7.0f1** and this game's existing assets. Import into a clean test checkout with **Assets → Import Package → Custom Package**. Review the [72 paths and GUIDs](checks/package.json) before accepting replacements. The 56 replacements preserve their existing GUIDs at local main revision `da2271f9`. The 16 Walk clips have new paths and unique IDs. The package contains 16 existing humanoid models, 16 runs, 16 walks, 16 controllers, four updated idle clips and four matching prefabs. Leave the other art and scenes in place.
+- In the Animator, preview `DE_<God>_Anim_Walk` or `DE_<God>_Anim_Run` on the corresponding prefab. The extra Walk state can be selected explicitly. [PracticeActor](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeActor.cs) and [PrologueCast](../../client/Divine%20Eclipse/Assets/Scripts/Menu/Prologue/PrologueCast.cs) still request Run when moving. The [test WebGL build](checks/web-build.json) included these assets. Its single warning concerned Unity Dashboard services on the unlinked copy. The product branch and its shipped players have not been patched by this presentation branch.
+
+## Checks
+
+The [summary](checks/totals.json) combines measurements on the source rigs and on Humanoid imports in a disposable Unity project. A positive vertical component of a palm normal would point up. A positive inward component points toward the body. A negative hand-to-ankle correlation indicates opposite swing.
+
+| Read this | What was measured |
+| --- | --- |
+| [Unity cycles](checks/unity.csv) | 12,864 hand samples. Highest upward component −0.09288, minimum inward component 0.96622 and minimum thumb height component 0.17407. No measured jump at either loop seam. |
+| [Unity transitions](checks/blends.csv) | 101,504 hand samples between Idle, Walk and Run, both directions. The highest upward component was −0.01448. |
+| [Blender](checks/blender.json) | Running elbow bend 81.7–88.6°. Walking elbows relax, with more bend where a weapon needs support. Maximum wrist bend measured 5.28° in Blender and 5.29° in Unity. The weakest opposing swing in Unity was −0.961. |
+| [Fingers](checks/fingers.csv) | Distances to the holding surface were at most 3.01 mm for fingers and 5.15 mm for thumbs. The grip pivot stayed with the item. |
+| [Baked skin](checks/skin.json) | Zero intersections in 378,348 selected pairs over 5,556 sampled poses. The separate Blender check also covered 144 other actions. |
+| [Ground contact](checks/arena.csv) and [staff tips](checks/ferrules.csv) | Unity sampled Idle and Run on the arena route, including Inca stairs. The largest measured foot gap was below 0.007 mm. Staff ends were within 0.008 mm of the surface. This checks height at those poses. Walk received the source contact and Unity motion checks. |
+| [Frame bounds](checks/frames.json) and [visual review](eye-review.md) | 16 champions × 2 angles × (19 run poses + 33 walk poses). Compare the opposite camera when weapons overlap the silhouette. |
+
+The [intro](films/intro.mp4) and [tutorial](films/tutorial.mp4) were captured again in the test project. The [shot list](films/shot-index.json), [contact sheet](films/contact-sheet.jpg), [intro inputs](films/intro-actions.txt) and [tutorial inputs](films/tutorial-actions.txt) document the recordings. See [the release notes for this presentation](../README.md) for how to replay the gameplay excerpts.
+
+## Repeat on a clean checkout
+
+Use Blender 5.2, Python with the dependencies in the [showcase instructions](../README.md), FFmpeg and the project's pinned Unity Editor. Keep the disposable directory names below. The Unity scripts check their working directory.
+
+1. From the repo root, run `blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python presentation/tools/gait_review.py -- --output .work/gait/test` to solve and verify the sources without saving scenes. To export, use `--save --output .work/gait/release` instead. Also run the same command with `-- --baseline` in place of the output arguments to measure `5b1a50da` independently of the working files. The save step **replaces the 16 source .blend files** and stages FBX files under the presentation workspace.
+2. Create `presentation/.work/studio` and expand `git archive 5b1a50da "client/Divine Eclipse/Assets" "client/Divine Eclipse/Packages" "client/Divine Eclipse/ProjectSettings" "client/Tools/export_journey.py"` there. Open only the archived project in Unity. In Edit Mode, open `Assets/Scenes/Menu.unity`. Set `cast` to all 16 names separated by single spaces. Take the original measurement with `DivineEclipse.Art.ArtPipeline.ReviewTravel(cast, false, "source")`.
+3. Run the [projection](../tools/TravelProjection.cs), [transition](../tools/TravelBlends.cs) and [skin](../tools/TravelSurfaces.cs) scripts through Unity CLI in this order. Use `TravelProjection.Import(cast,"full")`, `TravelProjection.Measure(cast,"unity")`, `TravelBlends.Test(cast,"blends")`, `TravelSurfaces.Bake(cast)` and `TravelSurfaces.Package(cast)`. The CLI accepts a file, an entry point and JSON arguments. For example, from the disposable project with `P` set to the absolute presentation directory, use `unity command script run -- --file "$P/tools/TravelSurfaces.cs" --entry TravelSurfaces.Bake --args "[\"$cast\"]" --timeout 600`. The package step replaces the existing export. A fresh import can assign new GUIDs to Walk. Regenerate the manifest in step 6 when you export again.
+4. In `presentation/`, run `python tools/letters.py` to prepare the fonts. Run Blender with `--background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/verify_surfaces.py`. Run it again with `--python tools/travel_camera.py --` for both views of every pose. Run `python tools/motion_checks.py` for the elbow labels, then `python tools/queue_motion.py`. Repeat the measurement command to include the frame checks. The frame viewer uses the resulting [contact sheets](frames/).
+5. For the three comparisons, run the camera with `-- --quality close --heroes Zeus Neith Anubis --clips Run --frames 6`. Repeat once with `--baseline` and once with `--archive`. Run `python tools/review_motion.py comparisons history`.
+6. For a separate WebGL screening, `python tools/projection_room.py --stage` expands a fresh project, verifies the package against the destination and installs its contents there. After building, repeat without `--stage` to verify every asset against the package.

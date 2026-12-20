@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Motion review · Divine Eclipse</title>
+<link rel="icon" href="../site/assets/eclipse.svg">
+<style>
+@font-face{font-family:Cinzel;src:url(../site/fonts/cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../site/fonts/sourcesans3.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{
+  --black:#090a0d;--ink:#141619;--paper:#faf1dc;--stone:#c6c1b5;
+  --gold:#dab471;--bronze:#b18b54;--rule:#463d30;
+  font:17px/1.35 "Source Sans 3",sans-serif;
+  color:var(--paper);background:var(--black);font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+body,h1,h2,p,figure,fieldset{margin:0}
+body{max-width:1260px;padding:0 clamp(16px,4vw,55px) 32px;margin:auto}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--gold)}
+button,fieldset{border:none;background:none;padding:0}
+button,select,label,a{touch-action:manipulation}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#8b7047}
+a:hover,button:not(:disabled):hover{color:white}
+button:disabled,input:disabled{opacity:.55;cursor:default}
+:focus-visible,.choice:has(:focus-visible){outline:3px solid var(--paper);outline-offset:4px}
+svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+header,.brand,.reel,.row,.transport,.buttons,.picks,.hint,footer,.links{display:flex;align-items:center}
+header,.row,.hint,footer{justify-content:space-between;gap:16px}
+header{padding:18px 0;border-bottom:1px solid var(--rule)}
+.brand{gap:12px}
+.skip{position:absolute;left:12px;top:-70px;z-index:2;background:var(--black);padding:8px}
+.skip:focus{top:12px}
+.brand img{width:43px;height:43px}
+.brand span{font:600 clamp(18px,2vw,23px)/1.2 Cinzel,serif}
+h1{border-inline-start:1px solid var(--rule);padding-left:16px;margin-left:4px;color:var(--stone);font-size:18px;font-weight:450}
+.reel{gap:9px;text-decoration:none;font-weight:600;min-height:44px}
+.reel svg{width:24px;height:24px}
+main{display:grid;grid-template-columns:190px minmax(0,1fr);gap:clamp(26px,3.6vw,58px);padding:24px 0}
+#cast{display:grid;align-content:start;gap:17px}
+.region{display:flex;align-items:center;gap:12px;color:var(--color);font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin:0 0 5px}
+.region::after{content:"";height:1px;flex:1;background:var(--rule)}
+#cast button{width:100%;display:flex;align-items:center;gap:12px;text-align:start;padding:4px 12px;min-height:33px;color:var(--stone)}
+#cast button span{color:var(--bronze);font-size:14px}
+#cast button:hover{background:var(--ink);color:var(--paper)}
+#cast [aria-pressed="true"]{color:var(--paper);font-weight:600;background:#2b241a;box-shadow:inset 2px 0 var(--gold)}
+#cast [aria-pressed="true"]::after{content:"";width:7px;height:7px;transform:rotate(45deg);margin-left:auto;background:var(--gold)}
+#cast [aria-pressed="true"] span{color:var(--gold)}
+.row{margin-bottom:14px}
+#timing{margin-left:auto;color:var(--stone);font-size:15px;white-space:nowrap}
+h2,.mobile select{font:500 clamp(34px,4vw,48px)/1.1 Cinzel,serif}
+.mobile{display:none}
+.picks{border:1px solid #756142;border-radius:5px;overflow:visible;flex-shrink:0}
+.choice{position:relative;cursor:pointer;display:grid;place-items:center;color:var(--stone);min-height:42px;min-width:78px;font-weight:600}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}
+.choice:first-child{border-radius:3px 0 0 3px}
+.choice:last-child{border-radius:0 3px 3px 0}
+.choice:hover{background:var(--ink)}
+.choice:has(:checked){color:var(--black);background:var(--gold)}
+figure{border:1px solid var(--rule);border-radius:5px;overflow:hidden;background:#101419}
+#stage{position:relative;display:grid;place-items:center;aspect-ratio:683/342}
+canvas{display:block;width:100%;height:auto}
+#stage::after{content:"";position:absolute;inset:8% 50% 8% auto;width:1px;background:linear-gradient(transparent,#b18b5480,transparent);pointer-events:none}
+#status:not(:empty){position:absolute;inset:0;display:grid;place-items:center;background:var(--ink);padding:20px;text-align:center;z-index:1}
+figcaption{display:grid;grid-template-columns:1fr 1fr;text-align:center;padding:6px 0 10px;color:var(--stone);font-size:15px}
+figcaption span{color:var(--gold);margin-left:6px}
+.transport{gap:20px;padding:17px 0 13px}
+.buttons{gap:5px;flex-shrink:0}
+.buttons button{display:grid;place-items:center;min-width:42px;min-height:44px}
+.buttons button svg{width:23px;height:23px}
+#play{background:var(--gold);color:var(--black);width:46px;height:46px;border-radius:50%}
+#play:hover{background:var(--paper);color:var(--black)}
+#play svg{fill:currentColor;stroke:none}
+#play:not(.playing) .pause,#play.playing .start{display:none}
+#scrub{margin:0;width:100%;min-width:0;height:44px;appearance:none;background:transparent;--fill:0%}
+#scrub::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--gold) var(--fill),#574e3d var(--fill));border-radius:3px}
+#scrub::-moz-range-track{height:4px;background:#574e3d;border-radius:3px}
+#scrub::-moz-range-progress{background:var(--gold);height:4px}
+#scrub::-webkit-slider-thumb{appearance:none;width:15px;height:15px;background:var(--paper);border-radius:50%;margin-top:-5.5px}
+#scrub::-moz-range-thumb{width:15px;height:15px;background:var(--paper);border:0;border-radius:50%}
+#count{white-space:nowrap;font-size:20px;color:var(--stone)}
+#count b{color:var(--paper);font-weight:600}
+#speeds .choice{min-width:51px}
+.hint{font-size:15px;flex-wrap:wrap;color:var(--stone);gap:6px 18px}
+kbd{font:inherit;color:var(--paper);padding:0 5px;border:1px solid #5d5342;border-radius:3px}
+.links{flex-wrap:wrap;gap:10px 22px}
+#sources{border-top:1px solid var(--rule);padding-top:15px;margin-top:19px}
+footer{justify-content:start;align-items:start;gap:14px 48px;border-top:1px solid var(--rule);padding-top:20px;flex-wrap:wrap}
+footer h2{color:var(--stone);font:500 16px/1.4 "Source Sans 3",sans-serif;margin-bottom:7px}
+footer .links{gap:7px 17px}
+@media(min-width:961px) and (max-height:790px){
+  header{padding:9px 0}
+  main{padding:14px 0}
+  .row{margin-bottom:10px}
+  h2{font-size:40px}
+  .transport{padding:10px 0}
+  #cast{gap:10px}
+  #cast button{min-height:31px}
+  #sources{margin-top:12px;padding-top:10px}
+}
+@media(max-width:960px){
+  main{display:block;padding-top:18px}
+  #cast,#name{display:none}
+  .mobile{display:block;position:relative;min-width:0}
+  .mobile select{appearance:none;padding:4px 28px 4px 0;background:var(--black);max-width:100%;border:0;color:var(--paper);text-overflow:ellipsis}
+  .mobile option,.mobile optgroup{font:400 17px "Source Sans 3",sans-serif}
+  .mobile svg{position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--gold);pointer-events:none}
+  .transport{gap:12px}
+}
+@media(max-width:680px){
+  header{padding:12px 0}
+  .brand{display:grid;grid-template-columns:auto 1fr;gap:0 9px}
+  .brand img{grid-row:span 2;width:38px;height:38px}
+  h1{font-size:15px;border:none;padding:0;margin:0}
+  .mobile select{font-size:clamp(22px,6.2vw,34px)}
+  .row{gap:8px}
+  .choice{min-width:62px}
+  .reel{font-size:15px;gap:5px}
+  .reel svg{width:21px;height:21px}
+  .transport{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;padding:3px 0 15px}
+  #scrub{grid-row:1;grid-column:1/-1}
+  .buttons{gap:0}
+  #speeds .choice{min-width:44px}
+  #count{font-size:18px}
+  .keys,#timing{display:none}
+  .links,footer .links{gap:0 18px}
+  .links a{display:inline-flex;align-items:center;min-height:42px}
+  #sources{margin-top:12px;padding-top:7px}
+  footer{padding-top:12px}
+  footer h2{margin-bottom:0}
+  main{padding-bottom:8px}
+  figcaption{font-size:14px}
+}
+@media(max-width:470px){
+  .mobile select{font-size:22px;width:100%}
+  .mobile{flex:1}
+  .links,footer .links{gap:0 15px}
+}
+@media(max-width:375px){
+  .row{flex-wrap:wrap}
+  .mobile{flex-basis:100%}
+  .mobile select{font-size:29px;width:100%}
+  #gaits .choice{min-width:76px}
+  #sources{font-size:16px;gap:0 13px}
+  .wide-only{display:none}
+  #sources a:last-child{text-transform:capitalize}
+}
+@media(max-width:370px){
+  .brand span{font-size:15px}
+  .brand img{width:28px;height:28px}
+  .transport{gap:4px 6px}
+  .buttons button{min-width:36px}
+  #play{width:42px}
+  .reel svg{display:none}
+}
+@media(forced-colors:active){
+  .choice:has(:checked),#cast [aria-pressed=true]{outline:2px solid Highlight}
+  #scrub{appearance:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="../site/assets/eclipse.svg" alt=""><span>Divine Eclipse</span><h1>Motion review</h1></div>
+  <a class="reel" href="motion-review.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>Full reel</a>
+</header>
+<main>
+  <a class="skip" href="#play" onclick="event.preventDefault();document.getElementById('play').focus()">Skip to playback</a>
+  <nav id="cast" aria-label="Choose a champion"></nav>
+  <section aria-label="Cycle player">
+    <div class="row">
+      <h2 id="name">Zeus</h2>
+      <div class="mobile">
+        <select id="champion" aria-label="Champion"></select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+      </div>
+      <span id="timing">0.60 s · 30 fps</span>
+      <fieldset id="gaits" class="picks" aria-label="Gait">
+        <label class="choice"><input type="radio" name="gait" value="Run" checked>Run</label>
+        <label class="choice"><input type="radio" name="gait" value="Walk">Walk</label>
+      </fieldset>
+    </div>
+    <figure>
+      <div id="stage">
+        <canvas width="683" height="342" aria-label="Paired camera views" role="img"></canvas>
+        <div id="status" role="status">Loading the first sheet…</div>
+      </div>
+      <figcaption><div>Right side <span>−52°</span></div><div>Left side <span>+53°</span></div></figcaption>
+    </figure>
+    <div class="transport">
+      <div class="buttons">
+        <button id="prev" type="button" aria-label="Previous frame" title="Previous frame (←)" aria-keyshortcuts="ArrowLeft">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M19 5L9 12l10 7z"/></svg>
+        </button>
+        <button id="play" type="button" aria-label="Play" title="Play (Space)" aria-keyshortcuts="Space">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6.5 3.5L21 12 6.5 20.5Z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+        </button>
+        <button id="next" type="button" aria-label="Next frame" title="Next frame (→)" aria-keyshortcuts="ArrowRight">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14M5 5l10 7-10 7z"/></svg>
+        </button>
+      </div>
+      <input id="scrub" type="range" min="1" max="19" value="7" step="1" aria-label="Frame">
+      <span id="count"><b>07</b> / <span>19</span></span>
+      <fieldset id="speeds" class="picks" aria-label="Playback speed">
+        <label class="choice"><input type="radio" name="speed" checked value="30" aria-label="Normal speed, 30 frames per second">1×</label>
+        <label class="choice"><input type="radio" name="speed" value="15" aria-label="Half speed, 15 frames per second">½×</label>
+      </fieldset>
+    </div>
+    <div class="hint">
+      <p class="keys"><kbd>←</kbd> <kbd>→</kbd> Step &nbsp; <kbd>Space</kbd> Play or pause</p>
+      <p>Playback skips the repeated final pose.</p>
+    </div>
+    <nav class="links" id="sources" aria-label="Selected champion">
+      <a id="sheet" href="frames/Zeus-Run.jpg">Full frame sheet</a>
+      <a id="unity" href="unity/Zeus.jpg">Unity poses</a>
+      <a href="eye-review.md" aria-label="Review notes"><span class="wide-only">Review&nbsp;</span>notes</a>
+    </nav>
+    <noscript><p>Enable JavaScript to select a champion and step through individual poses.</p></noscript>
+  </section>
+</main>
+<footer>
+  <section>
+    <h2>Matched Run · Frame 07</h2>
+    <div class="links">
+      <a href="before-after.png">Before and after</a>
+      <a href="running-pose-history.png">Pose history</a>
+      <span class="links">
+        <a href="zeus-comparison.png">Zeus</a>
+        <a href="neith-comparison.png">Neith</a>
+        <a href="anubis-comparison.png">Anubis</a>
+      </span>
+    </div>
+  </section>
+  <section>
+    <h2>Unity recordings</h2>
+    <div class="links"><a href="films/intro.mp4">Opening</a><a href="films/tutorial.mp4">Tutorial</a></div>
+  </section>
+  <section>
+    <h2>Technical files</h2>
+    <div class="links"><a href="checks/totals.json">Check totals</a><a href="divine-eclipse-motion.unitypackage" download>Unity package</a></div>
+  </section>
+</footer>
+<script>
+'use strict';
+const realms = [
+  ['Olympus', '#93cef3', ['Zeus', 'Poseidon', 'Ares', 'Athena']],
+  ['Nile', '#f6c673', ['Ra', 'Horus', 'Neith', 'Anubis']],
+  ['Andes', '#90ca97', ['Inti', 'Pachamama', 'Viracocha', 'Supay']],
+  ['Japan', '#ff8566', ['Amaterasu', 'Susanoo', 'Tsukuyomi', 'Raijin']]
+];
+const byId = id => document.getElementById(id);
+const pad = number => String(number).padStart(2, '0');
+const picker = byId('champion');
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d', {alpha:false});
+const scrub = byId('scrub');
+const count = byId('count');
+const play = byId('play');
+const controls = [byId('next'), byId('prev'), play, scrub];
+const choices = [];
+let champion = 'Zeus', gait = 'Run', last = 18, frame = 6;
+let image, pending, rate = 30, playing = false, tick, start, origin;
+
+for (const [realm, color, members] of realms) {
+  const group = document.createElement('section');
+  const heading = document.createElement('h2');
+  heading.textContent = realm;
+  heading.className = 'region';
+  heading.style.setProperty('--color', color);
+  group.append(heading);
+  const optgroup = document.createElement('optgroup');
+  optgroup.label = realm;
+  for (const name of members) {
+    optgroup.append(new Option(name, name));
+    const button = document.createElement('button');
+    const number = document.createElement('span');
+    number.textContent = pad(choices.length + 1);
+    number.setAttribute('aria-hidden', 'true');
+    button.append(number, name);
+    button.value = name;
+    button.onclick = () => load(name, gait);
+    choices.push(button);
+    group.append(button);
+  }
+  byId('cast').append(group);
+  picker.append(optgroup);
+}
+// Frame links use the same one-based numbers as the printed sheets.
+function markPosition() {
+  if (!image) return;
+  const link = '#' + champion + '/' + gait + '/' + pad(frame + 1);
+  if (location.hash !== link) history.replaceState(null, '', link);
+}
+function followLink() {
+  const [name, clip, number] = location.hash.slice(1).split('/');
+  if (choices.some(b => b.value === name) && ['Run', 'Walk'].includes(clip)) {
+    const limit = clip === 'Run' ? 18 : 32;
+    const pose = Math.min(limit, Math.max(0, (parseInt(number, 10) || 1) - 1));
+    load(name, clip, pose);
+  } else {
+    load('Zeus', 'Run', 6);
+  }
+}
+function setTiming() {
+  byId('timing').textContent = (last / rate).toFixed(2) + ' s · ' + rate + ' fps';
+}
+function draw(next) {
+  frame = next;
+  // Four columns of paired images. Retain the frame number on the original sheet.
+  const x = 40 + frame % 4 * 693;
+  const y = 155 + Math.floor(frame / 4) * 352;
+  if (image) ctx.drawImage(image, x, y, 683, 342, 0, 0, 683, 342);
+  count.firstElementChild.textContent = pad(frame + 1);
+  count.lastElementChild.textContent = last + 1;
+  scrub.max = last + 1;
+  scrub.value = frame + 1;
+  scrub.style.setProperty('--fill', (100 * frame / last) + '%');
+  const description = 'Frame ' + (frame + 1) + ' of ' + (last + 1);
+  scrub.setAttribute('aria-valuetext', description);
+  canvas.setAttribute('aria-label', [champion, gait, description, 'Right and left views'].join(', '));
+}
+function load(name, clip, pose) {
+  pause();
+  // Keep the same point in the stride when comparing two champions or gaits.
+  const phase = frame / last;
+  champion = name;
+  gait = clip;
+  last = gait === 'Run' ? 18 : 32;
+  setTiming();
+  document.querySelector('[name=gait][value=' + gait + ']').checked = true;
+  picker.value = champion;
+  byId('name').textContent = champion;
+  for (const button of choices) {
+    button.setAttribute('aria-pressed', button.value === champion);
+  }
+  const path = 'frames/' + champion + '-' + gait + '.jpg';
+  byId('sheet').href = path;
+  byId('unity').href = 'unity/' + champion + '.jpg';
+  byId('sheet').textContent = gait + ' sheet';
+  byId('unity').textContent = champion + ' in Unity';
+  image = null;
+  const source = pending = new Image();
+  controls.forEach(control => control.disabled = true);
+  byId('status').textContent = 'Loading ' + champion + '…';
+  draw(pose ?? Math.round(phase * last));
+  source.onload = () => {
+    if (source !== pending) return;
+    if (source.naturalWidth !== 2852 || source.naturalHeight !== 188 + Math.ceil((last + 1) / 4) * 352) {
+      source.onerror();
+      return;
+    }
+    image = source;
+    draw(frame);
+    byId('status').textContent = '';
+    controls.forEach(control => control.disabled = false);
+    markPosition();
+  };
+  source.onerror = () => {
+    if (source === pending) byId('status').textContent = 'Cannot read ' + path + '. Choose a different sheet or reload.';
+  };
+  source.src = path;
+}
+function setPlaying(value) {
+  playing = value;
+  play.classList.toggle('playing', value);
+  play.title = (value ? 'Pause' : 'Play') + ' (Space)';
+  play.setAttribute('aria-label', value ? 'Pause' : 'Play');
+}
+function pause() {
+  if (!playing) return;
+  cancelAnimationFrame(tick);
+  setPlaying(false);
+  markPosition();
+}
+function advance(time) {
+  // The endpoint repeats pose 01. Only the manual controls visit it.
+  const steps = Math.floor(Math.max(0, time - start) * rate / 1000);
+  const next = (origin + steps) % last;
+  if (frame !== next) draw(next);
+  tick = requestAnimationFrame(advance);
+}
+function toggle() {
+  if (!image) return;
+  if (playing) return pause();
+  if (frame === last) draw(0);
+  origin = frame;
+  start = performance.now();
+  setPlaying(true);
+  tick = requestAnimationFrame(advance);
+}
+function seek(index) {
+  if (!image) return;
+  pause();
+  draw((index + last + 1) % (last + 1));
+  markPosition();
+}
+picker.onchange = () => load(picker.value, gait);
+byId('gaits').onchange = event => load(champion, event.target.value);
+byId('speeds').onchange = event => {
+  origin = frame;
+  start = performance.now();
+  rate = Number(event.target.value);
+  setTiming();
+};
+scrub.onpointerdown = pause;
+scrub.oninput = () => seek(scrub.valueAsNumber - 1);
+byId('next').onclick = () => seek(frame + 1);
+byId('prev').onclick = () => seek(frame - 1);
+play.onclick = toggle;
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+window.addEventListener('pagehide', pause);
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.target.matches('select, input[type=radio]')) return;
+  const actions = {
+    ArrowLeft: () => seek(frame - 1),
+    ArrowRight: () => seek(frame + 1),
+    Home: () => seek(0),
+    End: () => seek(last)
+  };
+  if (event.code === 'Space' && !event.target.closest('button, a')) {
+    event.preventDefault();
+    if (!event.repeat) toggle();
+  } else if (Object.hasOwn(actions, event.key)) {
+    event.preventDefault();
+    actions[event.key]();
+  }
+});
+window.addEventListener('hashchange', followLink);
+document.querySelector('[name=speed][value="30"]').checked = true;
+followLink();
+</script>
+</body>
+</html>
