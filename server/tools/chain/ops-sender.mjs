@@ -72,8 +72,9 @@ export async function execute(connection,dir,op,signers,ready,delay=1250){
     check(!existsSync(saved),'LOST_RECEIPT');
     if(previous)await ready();
     check((await connection.getBlockHeight('confirmed'))<=attempt.height,'EXPIRED_REVIEW_REQUIRED');
+    // Let the RPC relay these exact bytes until delivery or expiry. Never sign again here.
     const sent=await connection.sendRawTransaction(Buffer.from(attempt.wire,'base64'),
-      {skipPreflight:false,preflightCommitment:'confirmed',maxRetries:0});
+      {skipPreflight:false,preflightCommitment:'confirmed'});
     check(sent===attempt.signature,'SIGNATURE_MISMATCH');
   }
   for(let i=0;i<48;i++){
