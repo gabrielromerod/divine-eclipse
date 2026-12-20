@@ -125,6 +125,21 @@ namespace DivineEclipse.Experience
             Pair(column,"ending.debit",MoneyIf(r.breakdown,r.price+r.stake));
             Pair(column,waiting?"ending.expected":"ending.net",r.breakdown?Delta(r.Net):T("money.unknown"),r.Net<0?"warning small":"gold small");
         }
+        // The server's settlement names the winner and the exact amount owed to each seat. The
+        // client only displays it: totals are the sum of whole USDC base units, never recomputed.
+        static bool HasPayouts(Receipt r)=>r.breakdown&&r.standings.Length>0&&r.payouts.Length==r.standings.Length;
+        void WinnerBanner(VisualElement parent,Receipt r)
+        {
+            if(r.state=="Cancelled"||r.standings.Length==0)return;
+            string wallet=r.standings[0],hero=r.heroes?.ElementAtOrDefault(0);
+            var banner=Box(parent,"row card break");
+            if(hero!=null)Picture(banner,Art.Portrait(hero),"fit result-icon");
+            var who=Box(banner,"grow gap");
+            LabelAt(who,T("ending.winner"),"kicker");
+            string name=hero!=null?HeroName(hero):Ellipsis(wallet,5);
+            LabelAt(who,wallet==App.Account.wallet?name+"  ·  "+T("ending.self"):name,"display h2");
+            LabelAt(banner,HasPayouts(r)?Show(r.payouts[0]):T("money.unknown"),"h2 money gap");
+        }
         void Places(VisualElement p,Receipt r)
         {
             if(r.standings==null||r.standings.Length==0){LabelAt(p,T("ending.none"),"small copy quiet");return;}
@@ -139,7 +154,13 @@ namespace DivineEclipse.Experience
                 var who=Box(row,"half gap");
                 LabelAt(who,hero!=null?HeroName(hero):Ellipsis(wallet,5),"strong small");
                 LabelAt(who,me?T("ending.self"):Ellipsis(wallet,5),"micro quiet");
-                LabelAt(row,MoneyIf(r.breakdown,r.prizes.ElementAtOrDefault(i)),"small money gap");
+                LabelAt(row,MoneyIf(r.breakdown,HasPayouts(r)?r.payouts[i]:r.prizes.ElementAtOrDefault(i)),"small money gap");
+            }
+            if(HasPayouts(r))
+            {
+                long total=0;foreach(long n in r.payouts)total+=n;
+                Box(p,"line");
+                Pair(p,"ending.payTotal",Show(total),"money small");
             }
         }
         void Results()
@@ -153,6 +174,7 @@ namespace DivineEclipse.Experience
                 if(Flow.State==PanelState.Empty||Flow.State==PanelState.Ready&&r==null)LabelAt(c,T("ending.none"),"copy quiet");
                 Btn(c,"go.home",App.FinishView);return;
             }
+            WinnerBanner(c,r);
             var row=Box(c,"row grow break result-panels");
             var place=Box(row,"half card");
             LabelAt(place,T("ending.order"),"kicker break");

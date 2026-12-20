@@ -61,6 +61,9 @@ namespace DivineEclipse.Experience
                 if(e.keyCode==KeyCode.Return&&enter.enabledSelf)_=App.SignIn(Wallet);
             });
             if(App.Live)return;
+            // Phantom needs a Devnet server. This opens the server and backend chooser, so the wallet
+            // login is reachable without knowing the hidden developer taps.
+            Btn(body,"signin.phantom",()=>DebugRequested?.Invoke(),"outline").SetEnabled(!Flow.Busy);
             Btn(body,"signin.sdk",()=>{
                 var dialog=ModalBox(T("signin.sdk"));
                 LabelAt(dialog,T("signin.future"),"body copy break");

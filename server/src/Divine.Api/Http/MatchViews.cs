@@ -26,7 +26,7 @@ namespace Divine.Api.Http
             }),
         };
 
-        public static object Outcome(MatchEntry entry)
+        public static object Outcome(MatchEntry entry, IReadOnlyDictionary<string, string>? transactions = null)
         {
             Settlement result = entry.Match.Result ?? throw new InvalidOperationException("NOT_ENDED");
             return new
@@ -45,6 +45,7 @@ namespace Divine.Api.Http
                     payout = result.Payouts.TryGetValue(wallet, out long p) ? p : 0L,
                 }),
                 platformReserve = result.PlatformReserve,
+                transactions = transactions ?? new Dictionary<string, string>(),
             };
         }
 

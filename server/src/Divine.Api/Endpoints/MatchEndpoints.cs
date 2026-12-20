@@ -42,12 +42,18 @@ namespace Divine.Api.Endpoints
             app.MapGet("/matches/{id}/result", (string id, HttpContext http, AuthService auth, MatchDirector director) =>
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, _) => Results.Ok(MatchViews.Outcome(entry))));
 
-            app.MapGet("/matches/{id}/settlement", (string id, HttpContext http, AuthService auth, MatchDirector director) =>
+            app.MapGet("/matches/{id}/settlement", (string id, HttpContext http, AuthService auth, MatchDirector director, Divine.Persistence.ChainTransferLog transfers) =>
                 MatchRoute.AsPlayer(http, auth, director, id, (entry, _) =>
                 {
                     MatchState state = entry.Match.State;
                     if (state != MatchState.Settled && state != MatchState.Cancelled) throw new InvalidOperationException("NOT_SETTLED");
-                    return Results.Ok(MatchViews.Outcome(entry));
+                    // Chain signatures are public. Only transfers the chain already paid are listed, so a
+                    // player never gets a link to a transaction that may still fail.
+                    var paid = transfers.All()
+                        .Where(t => t.MatchId == entry.Id && t.Status == "paid" && t.Signature.Length > 0)
+                        .GroupBy(t => t.Wallet)
+                        .ToDictionary(g => g.Key, g => g.First().Signature);
+                    return Results.Ok(MatchViews.Outcome(entry, paid));
                 }));
 
             app.MapGet("/matches/{id}/checkpoints", (string id, HttpContext http, AuthService auth, MatchDirector director) =>
