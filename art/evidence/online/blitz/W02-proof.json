@@ -1,0 +1,145 @@
+{
+  "batch": "W02",
+  "id": "m6",
+  "at": "2026-12-20T08:53:01.197Z",
+  "mode": "solana",
+  "cluster": "devnet",
+  "currency": "test USDC",
+  "program": "A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9",
+  "treasury": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9",
+  "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+  "state": "Cancelled",
+  "pot": 2000000,
+  "reserve": 0,
+  "unallocated": 0,
+  "room": "DSojA2qtvEMmZJmcwuRtcnEmSeJah7j3v2EouZ1W8rJc",
+  "ledger": "CWgz7TdLYsfN369MvvEnQzRYVN5xUG9wPCjf5n9RZYkX",
+  "roomInfo": {
+    "received": [
+      0,
+      2000000,
+      0,
+      0
+    ],
+    "delegated": true,
+    "closed": true,
+    "cancelled": true,
+    "amounts": [
+      0,
+      2000000,
+      0,
+      0
+    ],
+    "reserve": 0,
+    "root": "a850b4dfd334e644f8a75c288a76d6961fa037a1076f368cf2479082a75f5879"
+  },
+  "journal": {
+    "owned": true,
+    "sequence": 2,
+    "root": "a850b4dfd334e644f8a75c288a76d6961fa037a1076f368cf2479082a75f5879",
+    "index": 1,
+    "sealed": true,
+    "lamports": 623150
+  },
+  "finalizedBaseTransactions": 5,
+  "browser": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+  "results": [
+    {
+      "wallet": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+      "champion": "Amaterasu",
+      "place": 0,
+      "payout": 2000000,
+      "stake": 0
+    },
+    {
+      "wallet": "6iZgpgiMgVf3NxgzSPxmQMDHMkbGej7BYGjw5ema5PAZ",
+      "champion": "Inti",
+      "place": 0,
+      "payout": 0,
+      "stake": 0
+    },
+    {
+      "wallet": "96JVi4SWr8J7Sxo13rngwQPp7Nu56SALposVyrUyixkA",
+      "champion": "Ra",
+      "place": 0,
+      "payout": 0,
+      "stake": 0
+    },
+    {
+      "wallet": "DYY5EAyLJoEChPG8nJrP1wQyB99bo4ZmZKHobfmc635",
+      "champion": "Zeus",
+      "place": 0,
+      "payout": 0,
+      "stake": 0
+    }
+  ],
+  "bots": [
+    "6iZgpgiMgVf3NxgzSPxmQMDHMkbGej7BYGjw5ema5PAZ",
+    "DYY5EAyLJoEChPG8nJrP1wQyB99bo4ZmZKHobfmc635"
+  ],
+  "payments": [
+    {
+      "signature": "44KXv9ffZU2TxRco7kd33Z18uj43xDY3zo6TWz1XwVCE2kUR2NZANECwzv2RyJC9jJXVQTUm5ByNWULBqg8dbpHT",
+      "wallet": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+      "amount": 2000000
+    }
+  ],
+  "settled": [
+    {
+      "wallet": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+      "amount": 2000000,
+      "signature": "3tezGcw5TczzxUpXd1oBhtcR88UxqLV4eVCohf11oaFk9WgLDKMCRDR5bDvByd3ab2gG964SQARyTK3M9LFtRABF",
+      "transfer_id": "m6:payout:12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+      "status": "paid"
+    }
+  ],
+  "events": [
+    {
+      "id": "m6:join:12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+      "digest": "d549168bbdfb65c610503348afc5b0c107d6543b812649c55a701fd42accac12"
+    },
+    {
+      "id": "m6:cancel",
+      "digest": "02978d2077a76611d63ffadd26ccb00468e8fe4fe6fc599d8a94465e929b4b5d"
+    }
+  ],
+  "accountsAtZero": 2,
+  "ops": [
+    {
+      "id": "open",
+      "signature": "3iJpxWS1sSCU1AS97YvfcavCj2UiDfe9YdBTaX3hLzdLMnaUrZ2TvnVmPzkCK7UXPCLuuzHd7NsXGrXqwXnZjVXS",
+      "url": "https://explorer.solana.com/tx/3iJpxWS1sSCU1AS97YvfcavCj2UiDfe9YdBTaX3hLzdLMnaUrZ2TvnVmPzkCK7UXPCLuuzHd7NsXGrXqwXnZjVXS?cluster=devnet",
+      "slot": 535087490
+    },
+    {
+      "id": "deposit:1",
+      "signature": "44KXv9ffZU2TxRco7kd33Z18uj43xDY3zo6TWz1XwVCE2kUR2NZANECwzv2RyJC9jJXVQTUm5ByNWULBqg8dbpHT",
+      "url": "https://explorer.solana.com/tx/44KXv9ffZU2TxRco7kd33Z18uj43xDY3zo6TWz1XwVCE2kUR2NZANECwzv2RyJC9jJXVQTUm5ByNWULBqg8dbpHT?cluster=devnet",
+      "slot": 535087556
+    },
+    {
+      "id": "delegate",
+      "signature": "5VnDmCU6Fmm7b6TDLmHANXuyrJap5jyPQSVkswSbaTFMh5CKAEgdMubpeJcUBb6gJwtVmWJK8jGEcKJSTQfC2u75",
+      "url": "https://explorer.solana.com/tx/5VnDmCU6Fmm7b6TDLmHANXuyrJap5jyPQSVkswSbaTFMh5CKAEgdMubpeJcUBb6gJwtVmWJK8jGEcKJSTQfC2u75?cluster=devnet",
+      "slot": 535087598
+    },
+    {
+      "id": "write:0",
+      "signature": "5ZFizb68Tr4CMowdift6LtDuqYf15L7udHCg5nyZPmja8rXD2DZFEtHdP3gTpWDnQ83B5iPKB8xwXtuQvRCdeo6E",
+      "url": "https://explorer.solana.com/tx/5ZFizb68Tr4CMowdift6LtDuqYf15L7udHCg5nyZPmja8rXD2DZFEtHdP3gTpWDnQ83B5iPKB8xwXtuQvRCdeo6E?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app"
+    },
+    {
+      "id": "return",
+      "signature": "4Ax9sfQX3wyKVLAzG9RTJpKrANGyn2T2Ty8xsLHDJ1fAaaq3S8Qheo1p9mCtVSj5hR8NHVV4b2FeRoRoa44xdcqF",
+      "url": "https://explorer.solana.com/tx/4Ax9sfQX3wyKVLAzG9RTJpKrANGyn2T2Ty8xsLHDJ1fAaaq3S8Qheo1p9mCtVSj5hR8NHVV4b2FeRoRoa44xdcqF?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app",
+      "commit": "https://explorer.solana.com/tx/4e39SqpuiEscChyw8GgTVzAsboKGZy9ddaYPxrPETbNPEoWxd2y56iywg3qjUqGAw4TnGKhFvEXr3tT1oiYKbnHC?cluster=devnet",
+      "slot": 535087648
+    },
+    {
+      "id": "settle",
+      "signature": "3tezGcw5TczzxUpXd1oBhtcR88UxqLV4eVCohf11oaFk9WgLDKMCRDR5bDvByd3ab2gG964SQARyTK3M9LFtRABF",
+      "url": "https://explorer.solana.com/tx/3tezGcw5TczzxUpXd1oBhtcR88UxqLV4eVCohf11oaFk9WgLDKMCRDR5bDvByd3ab2gG964SQARyTK3M9LFtRABF?cluster=devnet",
+      "slot": 535087717
+    }
+  ]
+}

@@ -55,6 +55,10 @@
     "sha256": "96a464ed722bc09bad3887bfceac4189ddfdb4ef7676e255e2933c739338ef35",
     "sourcePngSha256": "431ac606c4a9b024ac17fc008d2efcbd2ae1821354bc08c7047d52561e14fdcd"
   },
+  "M5NoCharge.jpg": {
+    "sha256": "1a17952f1ee1d56fd36f1ef7c531bcba17bee4c90479bb54d682b53306b4627f",
+    "sourcePngSha256": "93133e174ee906e518937bbe8ba37eb862231e2486db81c1b9501c810f0a0aa3"
+  },
   "Menu.jpg": {
     "sha256": "f2bd8ba50b5b21e96c8265f5fa9f3ac7c4eae6a3324ba504bdfb6821b880e3a2",
     "sourcePngSha256": "4c1ad59ba32c269acdb96da6e89a6136ecf6606c465f3c14c95d416f2b92339d"
@@ -210,6 +214,50 @@
   "W01Waiting.jpg": {
     "sha256": "92c3e791cb45d9cd70e23a6e8f96401f56e92a7cb0e5f4e337e59ebccb6a8099",
     "sourcePngSha256": "f432921e9f15c68c590b969c79db6d3661bfd54694fc7b065b8ebf8e7c8b4be8"
+  },
+  "W02Balance.jpg": {
+    "sha256": "33d59110898a0d1795adf8f1933b25b5db6b392ef90b685ec4ea657936371fd1",
+    "sourcePngSha256": "d5390b7eaa145564e1f74a46c3c4f48902aac375c113ca6e6ca6b9a827d663a6"
+  },
+  "W02Cancel.jpg": {
+    "sha256": "6d076061090896b654b10eb8486c543b8681e9c3206e4363610574c1b09eb9c0",
+    "sourcePngSha256": "a4d9c0a77fd44ef3d2654684b9dfc0cb838dc29cbe6ee3d5eed4c6cbf2dbea1a"
+  },
+  "W02Draft6.jpg": {
+    "sha256": "14dff1df6c285361e822cad2692c95c618cddb18386ef72525650de1eaf059d3",
+    "sourcePngSha256": "d22816cff9c26fc14a1d50d8ef79556b76cb5ad9467796a1c601617a9c202d23"
+  },
+  "W02Entry6.jpg": {
+    "sha256": "0ebad42cd6fe24a9da732ab62b35b78852e9abbd4d01f4ba9659750f274eb230",
+    "sourcePngSha256": "cabd0b89a438c68d08a9511f7d5503b31d6786e3637bf9c7e9976b42b28e58ff"
+  },
+  "W02Links.jpg": {
+    "sha256": "c05be90740ae93a9ccfecb2d1ee0273737a5eb4aaf3914a82595dacbf3e1d1d7",
+    "sourcePngSha256": "ed40640d0637afaab3201c27faff2491c7b3d73fbcfea8084ee73cddfe261dd0"
+  },
+  "W02Queue6.jpg": {
+    "sha256": "d4a1f864b16f4c0ab4454f9bde6ecc36609b42f02a550911adf647167f123a5c",
+    "sourcePngSha256": "6d7c4b68e2aa09bc028dc91bf3efca8bf5617cfe0a482507aa95dbd81ac20793"
+  },
+  "W02ReadyWallet.jpg": {
+    "sha256": "e8a092a91f8699234290eb1e3bd30fc9c5b0c6cdf93f708b455b35e71637232c",
+    "sourcePngSha256": "4c590d3f417f4e8322fa3fa824247db8f111f365a825fffab09644746e187892"
+  },
+  "W02Refund.jpg": {
+    "sha256": "b74bbb03264be5a2898a1de06bc841700b1fbcaa6302215da46a845d73f12f67",
+    "sourcePngSha256": "beaa5ae404b4633ab8953a835211350b16a64bc2e47df6c25c3fe42da95fc6a4"
+  },
+  "W02TeamReady.jpg": {
+    "sha256": "abe6658a366da2db70dc9a9ad13966df9fbcc59d8bd907e1947cec6ee4a98813",
+    "sourcePngSha256": "988216cb726bd1717e834e5d1b407f42a80c045bbbfdf54a15d1d0ae68c60a70"
+  },
+  "W02Transactions.jpg": {
+    "sha256": "c995179fd0707f68272b37eaaaaab2d1d75a53da669888457389f426c5f77e1d",
+    "sourcePngSha256": "4d3172f53bbd2869ca29e44b2a22843dd5ca02943dfa5eab4bf92ddce1662e15"
+  },
+  "W02Waiting6.jpg": {
+    "sha256": "120aba09bc3daa4c68b1e89350f003f9c1c6fe937580e4f51101f2972e9f8a96",
+    "sourcePngSha256": "912f3f22daf24e7577e72c8fb31c5892e08386b490bb4d1511cbaab3f3ede19e"
   },
   "WalletReady.jpg": {
     "sha256": "7b9eba8504dd324122aedacb0060d083fd3617613590b52f44924fe78b2b29b9",

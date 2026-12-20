@@ -1,0 +1,73 @@
+{
+  "batch": "W02",
+  "at": "2026-12-20T08:52:35.693Z",
+  "approval": {
+    "at": "2026-12-20T08:51:37.712Z",
+    "event": "clicked",
+    "mode": "solana",
+    "cluster": "devnet",
+    "origin": "http://127.0.0.1:8174",
+    "owner": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+    "purpose": "ticket",
+    "scenario": "W02",
+    "independentSimulationSlot": 535087540,
+    "simulationWarning": true,
+    "id": "m6",
+    "op": "deposit",
+    "seat": 1,
+    "treasury": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9",
+    "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+    "program": "A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9",
+    "amount": 2000000,
+    "until": 1797756737,
+    "messageHash": "3cf6a2de4da66c621cc5cd86237dbfb31f022c6344e6defa927fd0017d2ab71b"
+  },
+  "phases": [
+    {
+      "at": "2026-12-20T08:51:21.027Z",
+      "phase": "Funding",
+      "match": "m6"
+    },
+    {
+      "at": "2026-12-20T08:51:43.649Z",
+      "phase": "Cancelled",
+      "match": "m6"
+    }
+  ],
+  "ticketSignature": "44KXv9ffZU2TxRco7kd33Z18uj43xDY3zo6TWz1XwVCE2kUR2NZANECwzv2RyJC9jJXVQTUm5ByNWULBqg8dbpHT",
+  "paymentAcknowledged": true,
+  "api": {
+    "GET /matches/m6 200": 22,
+    "GET /matches/m6/champions 200": 4,
+    "POST /matches/m6/pick 200": 1,
+    "POST /matches/m6/payment-intent 200": 2,
+    "POST /matches/m6/payment-confirm 202": 3,
+    "POST /matches/m6/payment-confirm 200": 1,
+    "GET /matches/m6/proof 200": 13,
+    "GET /matches/m6/result 200": 1,
+    "GET /matches/m6/ledger 200": 3,
+    "GET /matches/m6/settlement 200": 2
+  },
+  "approvedScope": {
+    "userScope": "W02",
+    "id": "m6",
+    "at": "2026-12-20T08:51:38.607Z",
+    "messageHash": "3cf6a2de4da66c621cc5cd86237dbfb31f022c6344e6defa927fd0017d2ab71b",
+    "amount": 2000000,
+    "fee": 10000,
+    "preflightSlots": [
+      535087540,
+      535087545
+    ]
+  },
+  "walletPreview": "Phantom did not preview the transaction. The owner authorized the additional warning for this verified test ticket.",
+  "cancel": {
+    "at": "2026-12-20T08:51:43.429Z",
+    "id": "m6",
+    "was": "Funding",
+    "now": "Cancelled",
+    "paidSeats": 1,
+    "paid": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+    "cancelledBy": "unpaid test seat"
+  }
+}

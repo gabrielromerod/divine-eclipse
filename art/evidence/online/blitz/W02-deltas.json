@@ -1,0 +1,64 @@
+{
+  "batch": "W02",
+  "cluster": "devnet",
+  "beforeSlot": 535080549,
+  "afterSlot": 535087831,
+  "unit": "test USDC base unit",
+  "checks": [
+    {
+      "role": "treasury",
+      "account": "MqBShfP5XR4QXDUcy6KMTHKRp43gS6WPviFVNGc4xEA",
+      "before": 12000000,
+      "ticket": 0,
+      "credit": 0,
+      "after": 12000000,
+      "change": 0
+    },
+    {
+      "role": "bot1",
+      "account": "J6m5GaUQ5Jhqh8nFkr4onTPN1YpUNCuHoFbPog6e8tDj",
+      "before": 2000000,
+      "ticket": 0,
+      "credit": 0,
+      "after": 2000000,
+      "change": 0
+    },
+    {
+      "role": "bot2",
+      "account": "i6JU1uH4sUAZVB1xqWiuDoa8AaZQe5jpodfT7S6JZbw",
+      "before": 2000000,
+      "ticket": 0,
+      "credit": 0,
+      "after": 2000000,
+      "change": 0
+    },
+    {
+      "role": "bot3",
+      "account": "mAmsmYErxT35J9bdbieCowzVN6R4pBFKg7d8rqCDLAr",
+      "before": 2000000,
+      "ticket": 0,
+      "credit": 0,
+      "after": 2000000,
+      "change": 0
+    },
+    {
+      "role": "bot4",
+      "account": "bi2XZ2ttAJah4dx7GKJEzXnLw3auRRsnbtAmWe6eYGJ",
+      "before": 0,
+      "ticket": 0,
+      "credit": 0,
+      "after": 0,
+      "change": 0
+    },
+    {
+      "role": "browser",
+      "account": "ziEST8S5E7JcnW7YMqbKzKiPtmyrhHfHvvUbY6wxnXr",
+      "before": 2000000,
+      "ticket": 2000000,
+      "credit": 2000000,
+      "after": 2000000,
+      "change": 0
+    }
+  ],
+  "totalChange": 0
+}

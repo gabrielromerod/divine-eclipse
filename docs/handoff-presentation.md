@@ -2,7 +2,7 @@
 
 ## What the demo can claim
 
-Unity connects to an authoritative four-seat server for combat, bots and reconnection. The native Mac demo uses simulated balances in SQLite and moves no tokens. WebGL uses Phantom on Solana Devnet with test USDC that has no monetary value, and the [receipt table](devnet-evidence.md#match-receipts) lists which payments have been verified.
+Unity connects to an authoritative four-seat server for combat, bots and reconnection. WebGL on macOS used Phantom and MagicBlock to [pay the winner and refund a cancelled entry](devnet-evidence.md#match-receipts) in Devnet test USDC with no monetary value. Native Mac and the tested Huawei multiplayer sessions used simulated balances and moved no tokens.
 
 ## Local players
 
@@ -57,7 +57,20 @@ The following recordings predate the release wallet changes. Keep the simulated 
 
 Use these December 20 shots together and keep the Devnet labels visible. [Zeus enters](../art/evidence/online/blitz/browser/W01Entry4.jpg), [earns a tick](../art/evidence/online/blitz/browser/W01Tick.jpg), [carries loot](../art/evidence/online/blitz/browser/W01Carrying.jpg), [secures it](../art/evidence/online/blitz/browser/W01Shrine.jpg) and [agrees to a 50/50 split](../art/evidence/online/blitz/browser/W01Agreed.jpg) with Ra. They [meet at an Andean altar](../art/evidence/online/blitz/browser/W01Allies.jpg). Ra wins, Zeus finishes second. Compare [results](../art/evidence/online/blitz/browser/W01ResultsFinal.jpg), [confirmed settlement](../art/evidence/online/blitz/browser/W01Settlement.jpg) and [Zeus's balance](../art/evidence/online/blitz/browser/W01Balance.jpg). [W01](devnet-evidence.md#w01-winner-payout) used one browser player and three funded bots.
 
+### Show the cancellation refund
+
+| Still | What it shows |
+| --- | --- |
+| [Entry](../art/evidence/online/blitz/browser/W02Entry6.jpg) | Amaterasu reviews a 2.00 test USDC ticket and zero stake. |
+| [Pending refund](../art/evidence/online/blitz/browser/W02Cancel.jpg) | The unpaid player has left during funding. The server is waiting for verification. |
+| [Confirmed refund](../art/evidence/online/blitz/browser/W02Refund.jpg) | The full ticket returns to the original wallet. |
+| [Transaction list](../art/evidence/online/blitz/browser/W02Transactions.jpg) | One debit and one matching refund in m6, plus the earlier m4 settlement. |
+
+Keep the distinction between a cancelled room and [abandonment after play starts](10-reconnection-and-failures.md#disconnections). Both funded runs used zero initial stake. The isolated Phantom profile could not preview the ticket. [Independent checks and owner approval](22-diagnosis.md#blitz-webgl-approvals) covered those two requests only.
+
 ## Explorer evidence
 
 - [Deployed program](https://explorer.solana.com/address/A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9?cluster=devnet) and [installation transaction](https://explorer.solana.com/tx/fCLkk19wYC5ProY5Gbu4xJ2gsWiTMe1uR392xq18fzwGWXYxXBQRu7RoLMpvTJq9whTWxNZ8aeoRQbqctTJj4GK?cluster=devnet).
+- W01 · [Browser ticket](https://explorer.solana.com/tx/59nPFFkZUfyBktf5ejxbnj6ftJxeZHkKd5Ag3PiwXsPxymhiyNVDGbYoTLr7L6PakNYxFb9VPmT6VZZYHrnBbN4M?cluster=devnet) · [Delegation](https://explorer.solana.com/tx/V8jbt96db2sZ7MASNYg6QrseMPH64efDiNXLThg9Pwc8tGvgadzvYX2ZNYeBq1hjZf3VJ7R16Daw3NrpAvEL6MY?cluster=devnet) · [All four payouts](https://explorer.solana.com/tx/5BWySNdJ6mTzzw2tg14N3pSiPgihtgDhLXzfTgxb5Kb1EV1xAdD6CghoNHpHC6p6q8qCzQeCcFEJXeYRug4CzFbZ?cluster=devnet). Ra was a funded bot. Zeus was the WebGL player.
+- W02 · [Browser ticket](https://explorer.solana.com/tx/44KXv9ffZU2TxRco7kd33Z18uj43xDY3zo6TWz1XwVCE2kUR2NZANECwzv2RyJC9jJXVQTUm5ByNWULBqg8dbpHT?cluster=devnet) · [Refund](https://explorer.solana.com/tx/3tezGcw5TczzxUpXd1oBhtcR88UxqLV4eVCohf11oaFk9WgLDKMCRDR5bDvByd3ab2gG964SQARyTK3M9LFtRABF?cluster=devnet). One settlement signature also proves the individual credit.
 - [Test wallet funding](devnet-evidence.md#deployment) establishes the starting balances. Only [match receipts](devnet-evidence.md#match-receipts) establish player payments, payouts or refunds.

@@ -1,0 +1,68 @@
+{
+  "id": "m5",
+  "at": "2026-12-20T08:48:39.592Z",
+  "room": {
+    "received": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "delegated": true,
+    "closed": true,
+    "cancelled": true,
+    "amounts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "reserve": 0,
+    "root": "3caedb2acd69b16846884d51b4d2531d8e8cec7ca1e095e15cc6917610503adf"
+  },
+  "committed": {
+    "owned": true,
+    "sequence": 0,
+    "root": "3caedb2acd69b16846884d51b4d2531d8e8cec7ca1e095e15cc6917610503adf",
+    "index": 1,
+    "sealed": true,
+    "lamports": 623150
+  },
+  "active": null,
+  "ledger": "8c6ki8PUj3ZjUe9on1jgrCtUq3kRW83eav2VEs7V9ZTz",
+  "table": "5iquCSeXgRcPAJ2CbMHM1HW4Ywr68gCTQKadXoTppgb1",
+  "receipts": [
+    {
+      "operation": "open",
+      "url": "https://explorer.solana.com/tx/18nbDFagjp2peR1U3SBA23BoRkV8vcgwgbbHrghNamapwqQWZvgEnFuuWcD7wBg7dL3BMuK6wa7grNDbusPHwFh?cluster=devnet",
+      "finality": "finalized",
+      "slot": 535086313,
+      "ok": true
+    },
+    {
+      "operation": "delegate",
+      "url": "https://explorer.solana.com/tx/3CTEdS8izYqeYzW5qFN8MJtb29Ubg6y5cNCy9nCKkUXSzvvewFiZSFgXWxPo8DRdQsMdpDYhakjkWnQ8mJ4tQX9P?cluster=devnet",
+      "finality": "finalized",
+      "slot": 535086592,
+      "ok": true
+    },
+    {
+      "operation": "return",
+      "url": "https://explorer.solana.com/tx/3x1BaYZFH1JUSxPsdn6AC4pzvRLCwGJfHDTUyo9J58nqdrEvdCJ9XCadBdX74Tpv6vWEi8gmFZNXfFeBA9N3DLWk?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app"
+    },
+    {
+      "operation": "return:base",
+      "url": "https://explorer.solana.com/tx/5MYvJvPwUAZbzpZSZZYBdQfafKDrEZgmHv6PshuyfN3mFDXcETRQgA72PD7Vqf3v3NWqJ4Sdupn4mP7iNyCGw2KF?cluster=devnet",
+      "finality": "finalized",
+      "slot": 535086603,
+      "ok": true
+    },
+    {
+      "operation": "settle",
+      "url": "https://explorer.solana.com/tx/63fQ9VVjVwDNrLMbQpPiMov3jEd5EM5bt7FQR6Q7KTmCrZ1hZKPQHHQBH3igujsQtg7joZwsRdnjzPz1M4E7hAnH?cluster=devnet",
+      "finality": "finalized",
+      "slot": 535086612,
+      "ok": true
+    }
+  ]
+}

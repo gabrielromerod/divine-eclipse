@@ -1,0 +1,37 @@
+{
+  "id": "m6",
+  "op": "deposit",
+  "seat": 1,
+  "cluster": "devnet",
+  "owner": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+  "treasury": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9",
+  "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+  "program": "A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9",
+  "amount": 2000000,
+  "until": 1797756737,
+  "messageHash": "3cf6a2de4da66c621cc5cd86237dbfb31f022c6344e6defa927fd0017d2ab71b",
+  "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "simulatedAt": "2026-12-20T08:51:38.206Z",
+  "slot": 535087545,
+  "amounts": [
+    -2000000,
+    2000000
+  ],
+  "fee": 10000,
+  "room": "DSojA2qtvEMmZJmcwuRtcnEmSeJah7j3v2EouZ1W8rJc",
+  "instruction": "deposit",
+  "recipient": "MqBShfP5XR4QXDUcy6KMTHKRp43gS6WPviFVNGc4xEA",
+  "payerAta": "ziEST8S5E7JcnW7YMqbKzKiPtmyrhHfHvvUbY6wxnXr",
+  "approval": {
+    "userScope": "W02",
+    "id": "m6",
+    "at": "2026-12-20T08:51:38.607Z",
+    "messageHash": "3cf6a2de4da66c621cc5cd86237dbfb31f022c6344e6defa927fd0017d2ab71b",
+    "amount": 2000000,
+    "fee": 10000,
+    "preflightSlots": [
+      535087540,
+      535087545
+    ]
+  }
+}

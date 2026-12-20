@@ -1,0 +1,51 @@
+{
+  "asOf": "2026-12-20T08:52:47.009Z",
+  "slot": 535087831,
+  "cluster": "devnet",
+  "program": "A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9",
+  "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+  "wallets": [
+    {
+      "name": "treasury",
+      "wallet": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9",
+      "account": "MqBShfP5XR4QXDUcy6KMTHKRp43gS6WPviFVNGc4xEA",
+      "testUsdcBaseUnits": 12000000,
+      "lamports": 1459655590
+    },
+    {
+      "name": "bot1",
+      "wallet": "HqrCzbxU3syouSYGLZT1kQxWgr8Up2eSfGMb6PKKcS5B",
+      "account": "J6m5GaUQ5Jhqh8nFkr4onTPN1YpUNCuHoFbPog6e8tDj",
+      "testUsdcBaseUnits": 2000000,
+      "lamports": 2000000
+    },
+    {
+      "name": "bot2",
+      "wallet": "DYY5EAyLJoEChPG8nJrP1wQyB99bo4ZmZKHobfmc635",
+      "account": "i6JU1uH4sUAZVB1xqWiuDoa8AaZQe5jpodfT7S6JZbw",
+      "testUsdcBaseUnits": 2000000,
+      "lamports": 2000000
+    },
+    {
+      "name": "bot3",
+      "wallet": "6iZgpgiMgVf3NxgzSPxmQMDHMkbGej7BYGjw5ema5PAZ",
+      "account": "mAmsmYErxT35J9bdbieCowzVN6R4pBFKg7d8rqCDLAr",
+      "testUsdcBaseUnits": 2000000,
+      "lamports": 2000000
+    },
+    {
+      "name": "bot4",
+      "wallet": "EB31Emw1zecJUkJ1vM5S5vcm8wZqVdAWxCzRCbwqzCyu",
+      "account": "bi2XZ2ttAJah4dx7GKJEzXnLw3auRRsnbtAmWe6eYGJ",
+      "testUsdcBaseUnits": 0,
+      "lamports": 2000000
+    },
+    {
+      "name": "browser",
+      "wallet": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+      "account": "ziEST8S5E7JcnW7YMqbKzKiPtmyrhHfHvvUbY6wxnXr",
+      "testUsdcBaseUnits": 2000000,
+      "lamports": 1990000
+    }
+  ]
+}

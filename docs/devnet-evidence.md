@@ -1,6 +1,6 @@
 # Devnet evidence
 
-This handoff covers two WebGL rooms on macOS with the Phantom desktop extension. Only Solana Devnet test tokens are in scope. The [native Mac app](../art/evidence/online/mac/check.json) uses simulation. The [earlier test matrix](22-diagnosis.md#four-seat-network-acceptance) is historical.
+This handoff covers two WebGL rooms on macOS with the Phantom desktop extension. Only Solana Devnet test tokens are in scope. The [native Mac app](../art/evidence/online/blitz/mac-start.json) uses simulation. The [earlier test matrix](22-diagnosis.md#four-seat-network-acceptance) is historical.
 
 **Before funding, December 20, 2026, 06:32 UTC.** [Finalized slot 535052800](../art/evidence/online/blitz/devnet-before.json) showed 0 SOL, 20.00 test USDC and no executable. [The local API](../art/evidence/online/blitz/config.json) returned the expected program, treasury, cluster and mint. The Unity deployment pin, Anchor ID, bridge constants and local signer identities agreed. [Deployment check](../art/evidence/online/blitz/installation-quote.json) used the reviewed binary.
 
@@ -9,7 +9,7 @@ This handoff covers two WebGL rooms on macOS with the Phantom desktop extension.
 | Check | Evidence |
 | --- | --- |
 | Treasury funding | [Circle transfer on Solana Explorer](https://explorer.solana.com/tx/2skx12hEvyT1waNr3HWYHHfqni4vCdSSwEdtUpgqqTZMM7mR2HAJfcCYgX3tmvH8xFdyP51HnDzzNKVSeqjNYnkK?cluster=devnet) finalized in slot 534183695. The [treasury](https://explorer.solana.com/address/C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9?cluster=devnet) received 20.00 test USDC. |
-| Browser wallet | [Phantom sign-in](22-diagnosis.md#phantom-browser-sign-in) passed on WebGL with [Solana Devnet selected](../art/evidence/online/web/Devnet.png). The [signed challenge](../art/evidence/online/web/web-auth-001.json) established a session. Message signing generates no on-chain transaction. |
+| Browser wallet | [Phantom sign-in](22-diagnosis.md#blitz-webgl-approvals) passed on WebGL with [Solana Devnet selected](../art/evidence/online/blitz/phantom-devnet.png). The [signed challenge](../art/evidence/online/blitz/browser/auth.json) established a session. Signing a message moves no tokens. |
 
 A read-only check at 04:46 UTC verified the Devnet genesis hash and [configured MagicBlock validator](../server/tools/chain/layout.mjs). Validator identity alone establishes no match receipt.
 
@@ -38,12 +38,14 @@ The December 20 CLI request for 2 Devnet SOL failed with a possible rate limit a
 
 ## Match receipts
 
-**1 of 2 funded rooms verified.** All amounts use Devnet test USDC. [Phantom review and approvals](22-diagnosis.md#phantom-browser-sign-in) explain the independent transfer checks.
+**2 of 2 funded rooms verified.** All amounts use Devnet test USDC. [Phantom review and approvals](22-diagnosis.md#blitz-webgl-approvals) explain the independent transfer checks.
 
-| Room | Required check | Chain evidence |
+| Room | Verified result | Chain evidence |
 | --- | --- | --- |
-| W01 | Confirm the 2.00 test USDC Phantom ticket and bot entries. Finish the match, verify the returned MagicBlock ledger, zero residual and the winner's token credit. | [Ticket](https://explorer.solana.com/tx/59nPFFkZUfyBktf5ejxbnj6ftJxeZHkKd5Ag3PiwXsPxymhiyNVDGbYoTLr7L6PakNYxFb9VPmT6VZZYHrnBbN4M?cluster=devnet) · [Verified payouts](#w01-winner-payout) |
-| W02 | Confirm a Phantom ticket, abandon the room during funding and verify the paid seat's refund. | No ticket issued. |
+| W01 | Four funded entries, a returned 53-event MagicBlock journal and one settlement paying all four seats. | [Browser ticket](https://explorer.solana.com/tx/59nPFFkZUfyBktf5ejxbnj6ftJxeZHkKd5Ag3PiwXsPxymhiyNVDGbYoTLr7L6PakNYxFb9VPmT6VZZYHrnBbN4M?cluster=devnet) · [Payouts](https://explorer.solana.com/tx/5BWySNdJ6mTzzw2tg14N3pSiPgihtgDhLXzfTgxb5Kb1EV1xAdD6CghoNHpHC6p6q8qCzQeCcFEJXeYRug4CzFbZ?cluster=devnet) · [Full trace](#w01-winner-payout) |
+| W02 | The unpaid participant left during funding. The single paid entry went back to its payer. | [Browser ticket](https://explorer.solana.com/tx/44KXv9ffZU2TxRco7kd33Z18uj43xDY3zo6TWz1XwVCE2kUR2NZANECwzv2RyJC9jJXVQTUm5ByNWULBqg8dbpHT?cluster=devnet) · [Refund](https://explorer.solana.com/tx/3tezGcw5TczzxUpXd1oBhtcR88UxqLV4eVCohf11oaFk9WgLDKMCRDR5bDvByd3ab2gG964SQARyTK3M9LFtRABF?cluster=devnet) · [Full trace](#w02-funding-refund) |
+
+The [cross-check](../art/evidence/online/blitz/funded-rooms.json) matched five distinct deposits, five credits and two settlement transactions. The 55 event IDs were unique. All 17 ledger accounts closed at zero. Rooms m1, m2, m3 and m5 were unpaid diagnostics and do not count toward the two funded checks.
 
 The [leave endpoint](../server/src/Divine.Api/Endpoints/MatchEndpoints.cs) cancels a room that is still funding. [Leaving after play begins](10-reconnection-and-failures.md#disconnections) forfeits earnings and does not refund an individual ticket. The [local settlement run](../art/evidence/online/unity-network.txt) and [offline cancellation exercise](../art/evidence/online/maintenance/operator-review.json) provide regression coverage only.
 
@@ -121,6 +123,23 @@ The 8.00 pot funded 6.849996 in payouts and 1.150004 retained in the treasury at
 | `return` | [View on rollup](https://explorer.solana.com/tx/32oUXfnMAQgN8rjyaJQo4uFgZ6znurGyq7HTn98HSmd1ZK39MHpJkZeKuGsGUyYBAV9yfryShkTCTmsdtCxryTud?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app) | [Finalized](https://explorer.solana.com/tx/3FF2Btv9tsCbTmAyxmGMU8gUYfXWuyV6tag6L5zZ3gKDB7ckn4r5rTkDHqoTQencrfpJXzURLX29yCfRdqRTNojg?cluster=devnet) |
 | `settle` | — | [Finalized](https://explorer.solana.com/tx/5BWySNdJ6mTzzw2tg14N3pSiPgihtgDhLXzfTgxb5Kb1EV1xAdD6CghoNHpHC6p6q8qCzQeCcFEJXeYRug4CzFbZ?cluster=devnet) |
 
+### W02 funding refund
+
+The [WebGL player](../art/evidence/online/blitz/browser/W02.json) paid one [2.00 test USDC ticket](https://explorer.solana.com/tx/44KXv9ffZU2TxRco7kd33Z18uj43xDY3zo6TWz1XwVCE2kUR2NZANECwzv2RyJC9jJXVQTUm5ByNWULBqg8dbpHT?cluster=devnet) with zero armor stake. A second, unpaid client left during Funding. The room cancelled before combat. After [delegation](https://explorer.solana.com/tx/5VnDmCU6Fmm7b6TDLmHANXuyrJap5jyPQSVkswSbaTFMh5CKAEgdMubpeJcUBb6gJwtVmWJK8jGEcKJSTQfC2u75?cluster=devnet) and [journal return](https://explorer.solana.com/tx/4Ax9sfQX3wyKVLAzG9RTJpKrANGyn2T2Ty8xsLHDJ1fAaaq3S8Qheo1p9mCtVSj5hR8NHVV4b2FeRoRoa44xdcqF?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app), the [refund](https://explorer.solana.com/tx/3tezGcw5TczzxUpXd1oBhtcR88UxqLV4eVCohf11oaFk9WgLDKMCRDR5bDvByd3ab2gG964SQARyTK3M9LFtRABF?cluster=devnet) returned exactly 2.00 test USDC to the original payer. The reserve and residual were both zero. All 2 ledger balances closed. The token refund excludes the 0.00001 test SOL network fee.
+
+WebGL went from [pending](../art/evidence/online/blitz/browser/W02Cancel.jpg) to [confirmed](../art/evidence/online/blitz/browser/W02Refund.jpg). The [settlement and payout links](../art/evidence/online/blitz/browser/W02Links.jpg) share one signature. [Activity](../art/evidence/online/blitz/browser/W02Transactions.jpg) shows one debit and one refund. [Wallet](../art/evidence/online/blitz/browser/W02Balance.jpg) shows 2.00 test USDC after settlement. The 26-second funding period ended before combat, so this room needed no periodic checkpoint.
+
+[Finalized balances before](../art/evidence/online/blitz/W02-before.json) · [Balances after](../art/evidence/online/blitz/W02-after.json) · [Token changes](../art/evidence/online/blitz/W02-deltas.json) · [Room m6 proof](../art/evidence/online/blitz/W02-proof.json)
+
+| Operation | MagicBlock | Solana Devnet |
+| --- | --- | --- |
+| `open` | — | [Finalized](https://explorer.solana.com/tx/3iJpxWS1sSCU1AS97YvfcavCj2UiDfe9YdBTaX3hLzdLMnaUrZ2TvnVmPzkCK7UXPCLuuzHd7NsXGrXqwXnZjVXS?cluster=devnet) |
+| `deposit:1` | — | [Finalized](https://explorer.solana.com/tx/44KXv9ffZU2TxRco7kd33Z18uj43xDY3zo6TWz1XwVCE2kUR2NZANECwzv2RyJC9jJXVQTUm5ByNWULBqg8dbpHT?cluster=devnet) |
+| `delegate` | — | [Finalized](https://explorer.solana.com/tx/5VnDmCU6Fmm7b6TDLmHANXuyrJap5jyPQSVkswSbaTFMh5CKAEgdMubpeJcUBb6gJwtVmWJK8jGEcKJSTQfC2u75?cluster=devnet) |
+| `write:0` | [View on rollup](https://explorer.solana.com/tx/5ZFizb68Tr4CMowdift6LtDuqYf15L7udHCg5nyZPmja8rXD2DZFEtHdP3gTpWDnQ83B5iPKB8xwXtuQvRCdeo6E?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app) | — |
+| `return` | [View on rollup](https://explorer.solana.com/tx/4Ax9sfQX3wyKVLAzG9RTJpKrANGyn2T2Ty8xsLHDJ1fAaaq3S8Qheo1p9mCtVSj5hR8NHVV4b2FeRoRoa44xdcqF?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app) | [Finalized](https://explorer.solana.com/tx/4e39SqpuiEscChyw8GgTVzAsboKGZy9ddaYPxrPETbNPEoWxd2y56iywg3qjUqGAw4TnGKhFvEXr3tT1oiYKbnHC?cluster=devnet) |
+| `settle` | — | [Finalized](https://explorer.solana.com/tx/3tezGcw5TczzxUpXd1oBhtcR88UxqLV4eVCohf11oaFk9WgLDKMCRDR5bDvByd3ab2gG964SQARyTK3M9LFtRABF?cluster=devnet) |
+
 ### Unpaid diagnostic · m1
 
 The player declined the wallet prompt after Phantom could not simulate it. No player or bot deposited tokens. The [returned journal](../art/evidence/online/blitz/m1-close.json), [player receipt](../art/evidence/online/blitz/browser/M1Settled.jpg) and [finalized wallet balances](../art/evidence/online/blitz/m1-after.json) show zero USDC moved. This exercise exposed a [version 1 receipt lookup issue](decisions/2026-12-20-validator-receipts.md) and counts toward neither funded check.
@@ -138,6 +157,12 @@ The same [2.00 test USDC request](../art/evidence/online/blitz/browser/W01Reques
 The owner authorized Phantom’s extra risk acknowledgment for independently verified W01 and W02 tickets. The [Devnet preflight](../art/evidence/online/blitz/m3-simulation.json) matched, but the browser driver looked for a button where the wallet showed a text link. A fresh simulation failed before submission. There was [no signature or charge](../art/evidence/online/blitz/browser/M3Closed.jpg). The room [closed at zero](../art/evidence/online/blitz/m3-close.json). [All six balances](../art/evidence/online/blitz/m3-after.json) in test USDC were unchanged.
 
 [open](https://explorer.solana.com/tx/4FBJ8amitAadF6ZcDxXNJuYciQ3xWjNGNKMQKupeQnPBEhM2kZbH1uu8WAxaP5c9Y9FWibPx5UE62KWHmnSYTEni?cluster=devnet) · [delegate](https://explorer.solana.com/tx/3S4VPYWZD5uVp5r8KU4fvSxqjVxncGCtsTNa1aaRX5FxyUS4SUBAduMxUAVyLy27KFtns9ujvc4ybQGZUNPdU5Ve?cluster=devnet) · [return](https://explorer.solana.com/tx/2MtibpyFEnQRoXKg6Ge3PW3ym9hPAkxh9kEnsF7JVwSeMzCJ7aa4CEFnnDigb8GymZicXD3R9TuFAN48Wphp5G1P?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app) · [return to Devnet](https://explorer.solana.com/tx/4QQdyNLWmwB8pVcfj4UYEXUHfoEY6Z7Rw7z3C5yJCxWACp96TrAEZMtnwv6RYqzktMDPyhiG58U91GktaVFGsdc4?cluster=devnet) · [settle](https://explorer.solana.com/tx/AteUPowyoLbhXYQFunWNjoPJ82gPBzbgvFmQaLrFnrNKiK2YVgEhZnaFqvMoBFGaqjcUVXn7cZN3SwcWMxkurR9?cluster=devnet)
+
+### Unpaid diagnostic · m5
+
+The first W02 room closed before the test driver could finish the wallet review. The [preflight](../art/evidence/online/blitz/m5-simulation.json) was a simulation only. There was no Phantom signature. The program [closed with four zero deposits](../art/evidence/online/blitz/m5-close.json). The [cancellation screen](../art/evidence/online/blitz/browser/M5NoCharge.jpg) and [wallet balances](../art/evidence/online/blitz/m5-after.json) confirm there was no charge and no refund. We exclude this room from the funded count.
+
+[open](https://explorer.solana.com/tx/18nbDFagjp2peR1U3SBA23BoRkV8vcgwgbbHrghNamapwqQWZvgEnFuuWcD7wBg7dL3BMuK6wa7grNDbusPHwFh?cluster=devnet) · [delegate](https://explorer.solana.com/tx/3CTEdS8izYqeYzW5qFN8MJtb29Ubg6y5cNCy9nCKkUXSzvvewFiZSFgXWxPo8DRdQsMdpDYhakjkWnQ8mJ4tQX9P?cluster=devnet) · [return](https://explorer.solana.com/tx/3x1BaYZFH1JUSxPsdn6AC4pzvRLCwGJfHDTUyo9J58nqdrEvdCJ9XCadBdX74Tpv6vWEi8gmFZNXfFeBA9N3DLWk?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app) · [return to Devnet](https://explorer.solana.com/tx/5MYvJvPwUAZbzpZSZZYBdQfafKDrEZgmHv6PshuyfN3mFDXcETRQgA72PD7Vqf3v3NWqJ4Sdupn4mP7iNyCGw2KF?cluster=devnet) · [settle](https://explorer.solana.com/tx/63fQ9VVjVwDNrLMbQpPiMov3jEd5EM5bt7FQR6Q7KTmCrZ1hZKPQHHQBH3igujsQtg7joZwsRdnjzPz1M4E7hAnH?cluster=devnet)
 
 ## Loader receipts
 
