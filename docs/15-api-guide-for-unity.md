@@ -136,7 +136,7 @@ A replacement `Resume` acquires a new socket lease. Wait for `Welcome` before sh
 
 For a funded receipt, read the proof before fetching the final outcome. A [review](decisions/2026-12-17-online-receipt-refresh.md) can replace an earlier WebSocket result. A change in amount, ticket, status or reason triggers a fresh settlement and ledger read. At confirmation, require zero pending units. For a positive transfer, the ID must be `{id}:payout:{wallet}` for the signed-in player and the payout signature must match the settlement. A zero credit has no individual payout signature. See [the operator exercise](22-diagnosis.md#cancellation-after-a-provisional-result).
 
-While the server awaits a result, `NOT_ENDED` means keep waiting. The player checks `GET /matches/{id}/settlement` after the result and re-reads the wallet. See the [simulated loopback test](../art/evidence/ui/live-api.txt).
+While the server awaits a result, `NOT_ENDED` means keep waiting. The player checks `GET /matches/{id}/settlement` after the result and re-reads the wallet. The reply adds `transactions`, a map from wallet to the Devnet signature of its payout. A wallet appears only after the chain paid it, so the map is empty in simulated mode and while payouts are queued. See the [simulated loopback test](../art/evidence/ui/live-api.txt).
 
 ## 7. Errors
 

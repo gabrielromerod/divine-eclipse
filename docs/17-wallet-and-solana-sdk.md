@@ -48,6 +48,8 @@ Use a phone build with Phantom set to Devnet and a reachable [Solana-mode server
 | `WALLET_TIMEOUT` | The wallet did not respond within 90 seconds. Open Phantom on Devnet and retry. |
 | `WALLET_CONNECT` | The adapter failed or returned no account. Check the selected account and approve the connection when prompted. |
 
+**Returning to the game.** Phantom on iOS comes back through the URL scheme `divineeclipse`, registered in Player Settings and passed to the SDK in `WalletHost`. On Android, `SolanaWallet.ReturnToGame()` asks the system to bring the game forward after connect, sign and the ticket transfer, in case Phantom stays on top. The system can refuse this from the background, so confirm it on a phone ([decision](decisions/2026-12-18-wallet-return-and-payout-screen.md)). While the wallet is answering, **Cancel connection** leaves the sign-in and ignores a late approval.
+
 ## The SDK in the project
 
 The Solana Unity SDK by MagicBlock is installed as an embedded package at `client/Divine Eclipse/Packages/com.solana.unity_sdk`, pinned to a commit. It is not added through the Package Manager because the released SDK does not compile on Unity 6000.7: it embeds UniTask with an editor-only task tracker that uses TreeView classes Unity removed. The install script deletes that folder, which only affects a debugging window.

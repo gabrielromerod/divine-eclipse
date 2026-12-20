@@ -38,6 +38,7 @@ December 18, 2026 · **The four-seat game is playable with simulated balances. B
 | [Screen gallery](../art/evidence/ui/index.html) · [Training](../art/evidence/ui/tutorial.mp4) · [Opening film](../art/renders/cinematic/intro.mp4) | Compare the three layouts, watch the narrated course and review the in-engine film |
 | [Client licenses](art/licenses.md) | Font licenses, offline narrator and production tools |
 | [§17 · Wallet screens and the Solana SDK](17-wallet-and-solana-sdk.md) | Devnet sign-in, key ownership, [adapter initialization](17-wallet-and-solana-sdk.md#wallet-initialization) and [phone troubleshooting](17-wallet-and-solana-sdk.md#check-a-phone-connection) |
+| [Phantom connection test](testing/phantom-connection.md) · [Agent prompt](testing/phantom-connection-agent-prompt.md) | Layered Android test of the Phantom wallet connection, isolated from the game, with log clues and a report template |
 | [Ability and economy glossary](glossary.md) | USDC terms and original Spanish ability names |
 | [Arena controls](06-match-flow.md#playing-in-unity) · [Movement audit](art/movement-audit.md) · [Practice tests](art/qa-report.md#local-practice) | How to explore the 160 m arena, fight camps and rivals, and reproduce traversal checks |
 | [Art direction](art/style-guide.md) · [Manifest](art/asset-manifest.md) | Pantheon palettes, original sources, Unity paths and per-asset budgets |
@@ -57,6 +58,8 @@ The December 17 online release decisions cover [game rules](decisions/2026-12-17
 [Champion selection](decisions/2026-12-16-champion-pick.md) covers locking a pick before payment, and the [16-champion pick](decisions/2026-12-17-sixteen-champion-pick.md) widens it to all 16 under the [approved rules](decisions/2026-12-17-online-rules.md). [Short preparation and armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) records the origin of the approved timing and budget changes. The [server proposal](decisions/2026-12-16-fake-first-server.md) explains the simulated adapters.
 
 December 16, 2026 · [Wallet USDC and settlement](decisions/2026-12-16-wallet-usdc.md) updates the competitive economy. The planned hackathon build uses Devnet test USDC only. Practice and Sun Trial have no payment step. The Menu scene starts offline. The server uses a simulated bank by default.
+
+December 18, 2026 · [Wallet return, cancelable sign-in and winner payout screen](decisions/2026-12-18-wallet-return-and-payout-screen.md) adds a cancel button while Phantom answers and the winner and payouts on Results. After merging the online multiplayer, the iOS return scheme and the Android bring-to-front fallback were not carried over: the wallet session code is the one on main. Client only; needs a phone to confirm.
 
 December 17, 2026 · [Wallet apps only hold the keys](decisions/2026-12-17-wallet-app-only.md) removes the in-game wallet. Phantom signs the challenge and the Devnet entry. See the [current flow](17-wallet-and-solana-sdk.md).
 

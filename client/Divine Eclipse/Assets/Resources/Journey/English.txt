@@ -153,6 +153,7 @@ signin.server	Sign in to the development server with a test identity.
 devnet.safe	Check that Phantom shows Solana Devnet. Never enter a private key or recovery phrase here.
 signin.safe	Use a nickname. Never enter a private key or recovery phrase.
 signin.go	Sign in
+signin.phantom	Connect with Phantom
 signin.sdk	Connect wallet
 signin.future	Choose Play online to find a Devnet server. Phantom needs a supported mobile device or browser.
 signin.prompt	3–64 characters
@@ -573,6 +574,9 @@ pay.cancel	Cancel entry
 pay.enter	Enter the arena
 pay.pending	Waiting for the test wallet…
 pay.wait	Keep this screen open while we check your payment. Avoid submitting twice.
+pay.stopwait	Stop waiting
+pay.stopped	You stopped waiting. If you approve the payment in your wallet later, it still counts.
+pay.inflight	A payment may still be waiting in your wallet. Approve or reject it there before sending another.
 pay.wallet	From your test wallet   ·   {0}
 pay.risk	Only test funds are used here. In the planned mainnet version, a ticket and any broken armor could be lost. Leaving a paid match forfeits earnings.
 pay.simulate	Pay {0}
@@ -735,11 +739,13 @@ ending.crown	{0} holds the sanctuary. Your pantheon takes the field.
 ending.loss	{0} returns to the realm. What you secured in battle still counts.
 ending.paid	{0} provisional payout
 ending.places	View results
-ending.order	STANDINGS   /   PRIZES
+ending.order	STANDINGS   /   PAYOUT
 ending.account	YOUR PROVISIONAL TOTAL
 ending.number	#{0}
 ending.noPlace	Unplaced
 ending.self	You
+ending.winner	WINNER
+ending.payTotal	Total paid to players
 ending.continue	Return to battle
 ending.provisional	The match ledger stays provisional here. Check settlement for the final wallet credit.
 ending.prize	Placement prize
@@ -1267,6 +1273,7 @@ error.BAD_LOADOUT	Choose one available tier for each armor slot.
 devnet.lead	Solana Devnet wallet
 devnet.today	Use test USDC only. Switch your wallet to Solana Devnet. Your keys stay in the wallet app, where you approve sign-in and payment. These test tokens have no real value.
 devnet.connect	Connect with Phantom
+devnet.cancel	Cancel connection
 devnet.balance	{0:0.#########} test SOL available for fees
 devnet.faucet	The faucet buttons copy your public address. Paste it into the site and select Solana Devnet. You need test SOL and test USDC.
 devnet.sol	Get test SOL

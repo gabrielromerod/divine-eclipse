@@ -106,7 +106,7 @@ The match lifecycle is **Open → Funding → Delegating → Preparation → Com
 | Eliminated | Snapshot and placement. Watch follows a survivor. Leaving spectator view detaches without sending `Leave`. |
 | SuddenDeath | Phase change and configured timer. [Surviving players](../server/src/Divine.Combat/Match/MatchCombat.Events.cs) rank by health percentage, damage dealt, then kills. Wait for server results. |
 | Victory, Defeat | `MatchEnded` or `Result` selects the corresponding presentation. |
-| Results | Standings, prizes, armor return, forfeit shares, provisional payout and net change from `Result` and `Ledger`. |
+| Results | Winner banner, standings with each seat's payout and their total once settlement is known (the prize before that), armor return, forfeit shares, provisional payout and net change from `Result` and `Ledger`. |
 | Settlement | `Settlement`, then `Acknowledge`. Pending, delayed, failed and retry cases never send another entry. The offline mock has no Explorer link. The [online proof panel](../client/Divine%20Eclipse/Assets/Scripts/Experience/UI/ProofPanel.cs) displays verified links when the server supplies them. |
 | Cancelled | Cancellation state and matching refund entries. No placement. |
 | History, Detail | `History` restores the champion and date. `Result` supplies the selected match's server-assigned places, including ties. `Ledger` preserves [event times and refund details](decisions/2026-12-17-online-history.md). |

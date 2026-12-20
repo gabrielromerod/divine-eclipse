@@ -97,7 +97,7 @@ flowchart LR
 
 **Playable offline and on a simulated multiplayer server** · [Verified and missing](docs/README.md#release-status) · [Devnet evidence](docs/devnet-evidence.md)
 
-Open [Menu](docs/17-client-states-and-screens.md#first-match) to play a four-seat match against three bots without a server. [The walkthrough](docs/16-gameplay-script.md) covers controls, objectives and payouts. **The offline game simulates test USDC with no real value.**
+Open [Menu](docs/17-client-states-and-screens.md#first-match) to play a four-seat match against three bots without a server. [The walkthrough](docs/16-gameplay-script.md) covers controls, objectives and payouts. **The offline game simulates test USDC with no real value.** Results now names the winner and each seat's payout; the Phantom return and the cancel button on sign-in await a phone check ([decision](docs/decisions/2026-12-18-wallet-return-and-payout-screen.md)).
 
 [Opening film](art/renders/cinematic/intro.mp4) · [Narrated training run](art/evidence/ui/tutorial.mp4) · [Compare screen layouts](art/evidence/ui/index.html) · [Evidence guide](docs/17-client-states-and-screens.md#verification-results)
 

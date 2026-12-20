@@ -36,3 +36,34 @@ The [armor cards](../client/Divine%20Eclipse/Assets/Scripts/Menu/Armor/ItemIcons
 - Shop and contracts is a reference screen from the menu. Buying a plate during a match is still done in the arena HUD (`ForgeStart`).
 - The player interface uses the [English string table](../client/Divine%20Eclipse/Assets/Resources/Journey/English.txt). Music, effects and voice have separate volume controls.
 - Players can check their own [settlement status](15-api-guide-for-unity.md#6-results). A revised refund replaces the provisional payout. Only operators can release or cancel a held settlement.
+- Cancelled matches show the refund from the result payload; the transfer status is only visible to the operator.
+
+## Check against the money-flow diagram
+
+Reviewed December 18, 2026 against [money-flow](diagrams/money-flow.excalidraw). The match itself is a black box.
+
+| Diagram step | Screen in Unity | State |
+| --- | --- | --- |
+| 1–2 Server address and `GET /config` | Boot, plus the server chooser in Developer tools | Built. The chooser is hidden; **Connect with Phantom** on sign-in opens it |
+| 3–6 Connect, challenge, signature, session | SignIn (`WalletSignIn`) | Built. Connect and sign passed on one Android phone; the full game sign-in is untested |
+| 6 Nickname and country | Setup | Built |
+| 7–8 Funds and Home | Wallet, Home | Built |
+| 9–10 Queue, champion, armor | Stake, Queue, Draft, loadout | Built |
+| 11–16 Amount, approval, confirmation, pot | Payment | Built. Cancellation moves to Cancelled |
+| R1–R4 Refund and abandonment | Cancelled, Abandoned | Built |
+| D Black box | Loading, Match, Reconnecting, Eliminated, SuddenDeath | Built, untouched |
+| 17–18 Distribute and publish | Results, Settlement | Built. Results now names the winner and each seat's payout |
+| 19–22 Payout queue and wallet credit | Settlement, Activity, Wallet | The server queues and sends. The client only reads the result. The transaction link is disabled |
+
+Missing or weak, in order of impact: a verified Phantom return on a real phone, a visible server address field before sign-in, and a platform reserve line on Results (the settlement reply carries it, the receipt does not). Payment now has **Stop waiting**, and Settlement links to the payout transaction once the chain paid it.
+
+## Cleanup candidates
+
+Listed for confirmation. Nothing is deleted.
+
+- `Scripts/Menu/Armor/RankingScreen.cs`: `JourneySurface.ServerRankings()` has no callers. Rankings use `RankingsPage` in `RecordsPage.cs`.
+- `Scripts/Match/MatchStarter.cs` and `Editor/NetMatchSmokeTest.cs`: the former direct match path, reachable only from the editor smoke test.
+- `Assets/Scenes/SampleScene.unity`: not in the build settings (Menu, SunTrial and Arena_MVP are).
+- `Assets/TutorialInfo` and `Assets/Readme.asset`: leftovers of the Unity project template.
+- About 100 keys in `English.txt` that nothing references, mostly `voice.intro.*`, `train.*`, `log.tab*` and `home.*`. Voice keys may feed exported captions; check before removing.
+- `Scripts/Menu/Armor/Ui.cs` and `Match/MatchHud.cs` use their own colors instead of the Journey style sheet. This is a style gap, not dead code.

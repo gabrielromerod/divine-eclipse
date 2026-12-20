@@ -152,6 +152,7 @@ namespace DivineEclipse.Experience
             {
                 Pulse(quote);
                 LabelAt(quote,T("pay.wait"),"small quiet copy space");
+                if(App.PayInFlight)Btn(quote,"pay.stopwait",()=>App.StopWaitingForPayment(),"outline space");
             }
             else if(paid)
             {
@@ -172,7 +173,8 @@ namespace DivineEclipse.Experience
                 LabelAt(quote,T(App.DevnetWallet?"online.risk":"pay.risk"),"small copy quiet break");
                 var pay=ButtonAt(quote,"pay-authorize",T(App.DevnetWallet?"online.authorize":"pay.simulate",Show(App.Due)),()=>_=App.Pay(),"primary");
                 Btn(quote,"pay.cancel",OfferCancel,"outline");
-                RegisterTick(t=>pay.SetEnabled(App.SecondsLeft>0));
+                if(App.PayInFlight)LabelAt(quote,T("pay.inflight"),"small quiet copy break");
+                RegisterTick(t=>pay.SetEnabled(App.SecondsLeft>0&&!App.PayInFlight));
             }
         }
     }
