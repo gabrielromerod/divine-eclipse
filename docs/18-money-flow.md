@@ -70,4 +70,4 @@ Players keep their own keys in their wallets. Only the server has the Devnet cus
 
 ## What is missing to close the cycle
 
-The [treasury and deployment payer](devnet-evidence.md#deployment) received 20.00 test USDC and still needs test SOL. [W01](devnet-evidence.md#match-receipts) must prove all four deposits, the MagicBlock checkpoints and return, pot closure and winner payout. W02 must show a paid entry refunded after cancellation during funding. [The offline refund exercise](22-diagnosis.md#cancellation-after-a-provisional-result) tested the worker and receipt updates with disposable accounts.
+The [treasury and deployment payer](devnet-evidence.md#deployment) received 20.00 test USDC and 2.5 Devnet SOL. The executable and its authority verified. [W01](devnet-evidence.md#match-receipts) must prove all four deposits, the MagicBlock checkpoints and return, pot closure and winner payout. W02 must show a paid entry refunded after cancellation during funding. [The offline refund exercise](22-diagnosis.md#cancellation-after-a-provisional-result) tested the worker and receipt updates with disposable accounts.

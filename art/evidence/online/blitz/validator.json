@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-20T06:50:16.345Z",
+  "cluster": "devnet",
+  "endpoint": "https://devnet-us.magicblock.app",
+  "validator": "MUS3hc9TCw4cGC12vHNoYcCGzJG1txjgQLZWVoeNHNd",
+  "check": "read-only getIdentity, genesis and getHealth",
+  "identityChecked": true,
+  "healthHttp": 200,
+  "healthy": true
+}

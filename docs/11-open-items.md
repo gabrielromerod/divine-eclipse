@@ -8,9 +8,10 @@ Source: design doc §11 · [Spanish original](source/Divine_Eclipse.es.md)
 
 The [release checklist](09-mvp-scope.md#mvp-acceptance-criteria) separates the completed simulation and sign-in tests from the two funded rooms. [Devnet evidence](devnet-evidence.md) records the balance check, addresses and public receipts.
 
-1. Fund the shared treasury and deployer with **2 Devnet SOL**. It already holds 20.00 test USDC. Verify the reviewed program after deployment.
-2. **W01** needs a completed four-seat WebGL match, ticket receipts, the MagicBlock journal and checkpoints, undelegation and the winner's confirmed wallet credit.
-3. **W02** needs a paid entry followed by cancellation during funding and a confirmed refund. The usual [forfeit rules](10-reconnection-and-failures.md#disconnections) still apply once play has begun.
+[Program deployment](devnet-evidence.md#deployment) finalized. The following checks require separate evidence.
+
+1. **W01** needs a completed four-seat WebGL match, ticket receipts, the MagicBlock journal and checkpoints, undelegation and the winner's confirmed wallet credit.
+2. **W02** needs a paid entry followed by cancellation during funding and a confirmed refund. The usual [forfeit rules](10-reconnection-and-failures.md#disconnections) still apply once play has begun.
 
 ## Server follow-up
 

@@ -1,0 +1,73 @@
+{
+  "plan": {
+    "id": "W01",
+    "cluster": "devnet",
+    "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+    "treasury": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9",
+    "start": 12000000,
+    "ataRent": 754475,
+    "rows": [
+      {
+        "name": "bot4",
+        "address": "EB31Emw1zecJUkJ1vM5S5vcm8wZqVdAWxCzRCbwqzCyu",
+        "before": 2000000,
+        "beforeSol": 2000000,
+        "units": -2000000,
+        "lamports": 0,
+        "create": false,
+        "wallet": false,
+        "source": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9"
+      },
+      {
+        "name": "bot1",
+        "address": "HqrCzbxU3syouSYGLZT1kQxWgr8Up2eSfGMb6PKKcS5B",
+        "before": 2000000,
+        "beforeSol": 2000000,
+        "units": 2000000,
+        "lamports": 2000000,
+        "create": false,
+        "wallet": false,
+        "source": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9"
+      },
+      {
+        "name": "browser",
+        "address": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+        "before": 0,
+        "beforeSol": 0,
+        "units": 2000000,
+        "lamports": 2000000,
+        "create": true,
+        "wallet": true,
+        "source": "HqrCzbxU3syouSYGLZT1kQxWgr8Up2eSfGMb6PKKcS5B"
+      }
+    ],
+    "remaining": 12000000,
+    "minLamports": 1488404650
+  },
+  "receipts": [
+    {
+      "id": "supply-w01-bot4",
+      "purpose": "Return unused server test funds from bot4",
+      "signature": "35kzeWLPa4MqQNWAZXWucoYtrAxJjozqYbtk7Kkd6W98b4ZQHedARJDXZFX3UanBW8ZaxpAXfdci4fwZvw6zVEPn",
+      "link": "https://explorer.solana.com/tx/35kzeWLPa4MqQNWAZXWucoYtrAxJjozqYbtk7Kkd6W98b4ZQHedARJDXZFX3UanBW8ZaxpAXfdci4fwZvw6zVEPn?cluster=devnet",
+      "slot": 535058313,
+      "fee": 10000
+    },
+    {
+      "id": "supply-w01-bot1",
+      "purpose": "Supply test funds to bot1",
+      "signature": "fpKscrKdfGXTV2ZQ4i3cbMfg4Uc8BCemDGFv8xZWutS7amZ6z5EBdcv6xGCjroKxkWmka9nuv2Tt2SgL9jKoZVg",
+      "link": "https://explorer.solana.com/tx/fpKscrKdfGXTV2ZQ4i3cbMfg4Uc8BCemDGFv8xZWutS7amZ6z5EBdcv6xGCjroKxkWmka9nuv2Tt2SgL9jKoZVg?cluster=devnet",
+      "slot": 535058321,
+      "fee": 5000
+    },
+    {
+      "id": "supply-w01-browser",
+      "purpose": "Supply test funds to browser",
+      "signature": "27tzZgGvSXbRP6tgC5ztjKRVGH7JWso32ZxqLc8SdJLq9gvANgnWizGwB4GNvqDBRrSJdkWb4owZDGR5zYJ5zP9X",
+      "link": "https://explorer.solana.com/tx/27tzZgGvSXbRP6tgC5ztjKRVGH7JWso32ZxqLc8SdJLq9gvANgnWizGwB4GNvqDBRrSJdkWb4owZDGR5zYJ5zP9X?cluster=devnet",
+      "slot": 535058328,
+      "fee": 10000
+    }
+  ]
+}

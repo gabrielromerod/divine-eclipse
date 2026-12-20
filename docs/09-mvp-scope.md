@@ -24,15 +24,15 @@ The original design specified four champions, one per pantheon. The [approved on
 
 ### Verified before funded play
 
-- [x] [Build the local players](22-diagnosis.md#player-builds) and pass [282 server tests in each configuration, 130 Edit Mode tests and four Play Mode tests](../art/evidence/online/release-checks.txt).
+- [x] [Build the local players](22-diagnosis.md#player-builds) and pass [285 server tests in each configuration, 141 Edit Mode tests and four Play Mode tests](../art/evidence/online/blitz/final.json).
 - [x] [Complete a simulated match](../art/evidence/online/unity-network.txt) through Menu, reconnect over WebSocket and close every account at zero. [Restart tests](22-diagnosis.md#recovery-checks) cover the 60-second window, expiry and cancellation after unsafe recovery.
 - [x] [Exercise altar control and cooperative completion](22-diagnosis.md#rule-checks) locally. Control pays 0.05 every 15 seconds, pauses during interruption and caps at eight ticks.
 - [x] [Verify refund correction and replay protection offline](22-diagnosis.md#cancellation-after-a-provisional-result), including a lost response after execution.
 - [x] [Confirm treasury test USDC and Phantom browser sign-in](devnet-evidence.md#verified). The signature proved control of the wallet. It did not purchase a ticket.
 
-### Remaining Devnet checks
+### Devnet checks
 
-- [ ] Fund the [shared deployment payer](devnet-evidence.md#deployment) with test SOL, deploy the reviewed binary and verify the executable and authority.
+- [x] Fund the [shared deployment payer](devnet-evidence.md#deployment) with test SOL, deploy the reviewed binary and verify the executable and authority.
 - [ ] **W01 · Winner payout.** Verify a Phantom ticket and three server-funded bot tickets against the configured test mint. Finish the match, reconcile events and 30-second checkpoints, verify undelegation and confirm the winner's credit in one settlement.
 - [ ] **W02 · Refund.** Confirm a paid entry, then leave while the room is still in Funding. Verify cancellation, full return of paid entries and zero reserve. [Abandonment after play begins](10-reconnection-and-failures.md#disconnections) follows the forfeit rules.
 - [ ] Record [public receipts](devnet-evidence.md#match-receipts) for both rooms. Verify no duplicate payment, no distribution above the pot, no critical settlement error and a zero residual for each room.

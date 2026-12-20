@@ -4,9 +4,9 @@ The release branch starts at `42474a78` on 2026-12-17. All token amounts refer t
 
 ## Release handoff
 
-**December 18 status.** [The release summary](README.md#release-status) distinguishes the verified simulated runs and wallet challenge from the missing deployment, funded payout and refund. The [two-room release decision](decisions/2026-12-17-online-web-release.md) replaces the earlier 20-room target. See [Devnet evidence](devnet-evidence.md) for the public receipts and funding requirement. The earlier counts below describe the tests that ran.
+**December 20 status.** [The release summary](README.md#release-status) tracks playable builds and the funded browser tests. [Program installation](devnet-evidence.md#deployment) and [validator identity](../art/evidence/online/blitz/validator.json) are verified. See [current test counts](../art/evidence/online/blitz/final.json) and the [release log](agent-log.md). The [two-room release decision](decisions/2026-12-17-online-web-release.md) replaces the earlier 20-room target. See [Devnet evidence](devnet-evidence.md) for the public receipts and funding requirement. The earlier counts below describe the tests that ran.
 
-The [release checks](../art/evidence/online/release-checks.txt) passed both .NET configurations and the two Unity suites. The offline bridge suite also passed the [browser-only funding case](../server/tools/chain/supply.test.mjs). From the repository root, `client/Divine Eclipse/Build/OnlineRelease/` holds the verified local players. Build outputs are ignored by Git.
+The December 18 [release checks](../art/evidence/online/release-checks.txt) passed both .NET configurations and the two Unity suites. The offline bridge suite also passed the [browser-only funding case](../server/tools/chain/supply.test.mjs). From the repository root, `client/Divine Eclipse/Build/OnlineRelease/` holds the verified local players. Build outputs are ignored by Git.
 
 ## Baseline
 
@@ -483,6 +483,12 @@ The [supply plan](../server/tools/chain/supply-plan.mjs) funds four server bots 
 Use only private lab databases below `server/secrets/` and keep the initial API defaults empty. The guard also checks both default `divine.db` paths. It cannot see databases that were moved, deleted or hosted elsewhere. Reconcile those separately before allowing any new funding. Twenty test USDC can fund sequential groups if enough returns to the server. Stop if the next four tickets or fees would no longer be covered. Never assume the pending faucet request succeeded.
 
 ## Devnet operations
+
+### December 20 release
+
+The [test SOL transfer and deployment](devnet-evidence.md#deployment) supersede the earlier balance checks. The first buffer intent expired before any allocation. After receipt review the second intent succeeded. All 410 writes and the installation finalized. [The isolated browser](../art/evidence/online/blitz/phantom-devnet.png) used the approved identity on Devnet, with no auto-confirm.
+
+### Earlier operations
 
 Check chain state before each retry. Only a confirmed signature proves transfer. No wallet seeds, login challenges or passwords belong here.
 
