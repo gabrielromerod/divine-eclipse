@@ -86,13 +86,13 @@ def show(g,sc,rig,clips,quick=False):
     shoot(sc,p,512,8 if quick else 28)
     background(p,realm,True)
     mark(g+' · Portrait','Rendered',p)
-def frame_motion(cam,g,sc,n):
+def frame_motion(cam,g,sc,clip):
     # Fit a single fixed camera to every posed vertex so a long attribute cannot
     # disappear above the contact sheet on a raised-arm or victory pose.
     obj=bpy.data.objects[f'DE_{g}_Regalia']
     lo=np.array([100.,100.]);hi=-lo
     axes=np.asarray(cam.rotation_euler.to_matrix())[:,:2]
-    for i in range(1,CLIPS[n]+2):
+    for i in range(1,round(clip.frame_range[1])+1):
         sc.frame_set(i)
         data=obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
         co=np.empty(len(data.vertices)*3,dtype='float32')
@@ -113,8 +113,8 @@ def sequence(g,sc,rig,clips,names):
         rig.animation_data.action=clips[name]
         files=[]
         aim(cam,-36,33,3.04 if name not in ('Ultimate','Victory','Death') else 3.7,1.18 if name!='Death' else .90)
-        frame_motion(cam,g,sc,name)
-        for i in range(1,CLIPS[name]+2):
+        frame_motion(cam,g,sc,clips[name])
+        for i in range(1,round(clips[name].frame_range[1])+1):
             sc.frame_set(i)
             p=out/name/f'{i:03}.png'
             shoot(sc,p,208,8)

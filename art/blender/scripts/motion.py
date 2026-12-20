@@ -1,5 +1,6 @@
 """Anatomical rest pose, absolute joint rotations and analytic foot contacts at 30 Hz."""
 from form import *
+from gait import GAITS, WALK_FRAMES, WALK_PACE, walk_step, stride, cyclic_handles
 from math import radians,acos
 BONES={}
 def define(name,start,end,parent=None):
@@ -65,30 +66,6 @@ def step_motion(phase,velocity):
     if velocity>5.5:z+=.022*env(u,0,.065,.926,1.)
     return y,z,toe
 
-def stride(g,t,arm):
-    a=t*TAU
-    role=ROSTER[g][1]
-    pace={'Tank':.89,'Assassin':1.058}.get(role,1.)
-    # Shoulders and pelvis counter-rotate. The weight crosses the planted
-    # heel before the opposite foot begins to brake.
-    upper=cos(a-.61)
-    offset=V((.031*upper,0,-.114+.035*cos(2*a+1.89)-.016*(pace-1)*13))
-    lean=13*pace+1.94*sin(2*a-.74)
-    tilt=3.15*cos(a-.24)
-    yaw=15.4*upper
-    for i in range(2):
-        phase=a+i*pi
-        angle=-43*pace*cos(phase+.305)
-        bend=73-13*sin(phase-.34)
-        wide=26 if role=='Tank' else 17
-        if g in ('Pachamama','Supay'):wide+=10
-        arm[i]=[wide+3.1*sin(phase-.14),angle-8,wide+3+3.65*cos(phase),angle+bend]
-        if i==1 and g in ('Poseidon','Viracocha','Athena','Anubis','Neith','Pachamama'):
-            arm[i]=[23,7+16*sin(phase+.3),28,54+17*sin(phase-.26)]
-        if i==0 and g in ('Athena','Viracocha','Supay'):
-            arm[i]=[34,14+19*sin(phase+.3),29,56+19*sin(phase-.31)]
-    return offset,lean,tilt,yaw
-
 def pose(g,name,t):
     # All angles are world-space anatomical deltas from the T-pose, in degrees.
     a=TAU*t
@@ -103,6 +80,8 @@ def pose(g,name,t):
     death=0.
     if name=='Run':
         feet=[step_motion((t+.5*i)%1,speed(g)) for i in range(2)]
+    elif name=='Walk':
+        feet=[walk_step((t+.5*i)%1) for i in range(2)]
     elif name=='Channel':
         lean=6+2*bob;yaw=0;pitch=13+4*bob;look=0
         offset=V((0,-.027,-.108+.014*cos(a)))
@@ -160,7 +139,7 @@ def pose(g,name,t):
         for j,b in enumerate((l,r)):
             b[1]-=cast*2*(1-snap)
             b[3]+=cast*4*wind
-    if add:
+    if add and name not in GAITS:
         tank=role=='Tank'
         quick=role=='Assassin'
         if name in ('Idle','Channel','HitReact','Victory'):
@@ -177,13 +156,10 @@ def pose(g,name,t):
         if name=='H2' and g=='Horus':
             arc=env(t,.19,.396,.73,.94)
             arm[1][0]+=31*arc;arm[1][2]+=29*arc
-        if name=='Run' and g=='Anubis':
-            for side in arm:side[0]+=8
         if name=='Death' and g in ('Ares','Athena'):pitch+=16*death
-        if g=='Athena' and name in ('Run','Death'):
-            swing=env(t,0,.1,.3,.72) if name=='Death' else 1
+        if g=='Athena' and name=='Death':
+            swing=env(t,0,.1,.3,.72)
             arm[0][0]+=26*swing;arm[0][2]+=21*swing
-            if name=='Run':arm[0][1]=17+15*cos(a);arm[0][3]=51+10*sin(a)
         if g=='Athena' and name=='HitReact':
             brace=env(t,0,.2,.29,.95)
             arm[0][0]+=18*brace
@@ -236,7 +212,6 @@ def pose(g,name,t):
             lean+=6*clap
         if g=='Viracocha':
             if name=='Idle':arm[0]=[44,6+3*bob,42,54-3*bob]
-            if name=='Run':arm[0]=[38,12+13*cos(a),39,38+17*cos(a)]
             if name in ('BasicAttack','H1','H2','Ultimate'):
                 # Frame the creation gesture between the staves, with the left leading.
                 lift=env(t,.078,.304,.424,.753)
@@ -250,10 +225,6 @@ def pose(g,name,t):
                 if name=='H1':arm[1][0]+=8*plant
                 if name=='H2':lean+=7*plant
         if g=='Supay':
-            if name=='Run':
-                for side in arm:
-                    side[0]+=12
-                    side[2]+=8
             if name=='Idle':
                 lean+=3;arm[0]=[33,18+3*bob,31,64+6*bob]
             if name in ('BasicAttack','H1','H2','Ultimate'):
@@ -266,10 +237,6 @@ def pose(g,name,t):
                     descent=env(t,.311,.623,.678,.95)
                     offset.z-=.107*descent
                     lean+=17*descent
-        if g=='Pachamama' and name=='Run':
-            for side in arm:
-                side[0]+=9
-                side[2]+=4
         if g=='Pachamama' and name in ('BasicAttack','H1','H2','Ultimate'):
             spread=env(t,.125,.447,.69,.982)
             arm[0][0]+=13*spread
@@ -305,8 +272,6 @@ def pose(g,name,t):
                 offset=V((0,-.046*raise_bow,-.059-.058*raise_bow))
                 arm[1]=[39-25*raise_bow,7+82*raise_bow+5*snap,39-23*raise_bow,48+42*raise_bow-7*snap]
                 arm[0]=[29-28*raise_bow+20*pull,11+69*raise_bow-4*pull,28-92*raise_bow,31+66*raise_bow+17*pull]
-            elif name=='Run':
-                arm[1]=[39,9-15*cos(a),39,44-12*cos(a)]
             else:
                 arm[1][0]+=8
                 arm[1][2]+=7
@@ -327,15 +292,16 @@ def pose(g,name,t):
         yaw=-6-15*swing+4*strike
         lean=2-9*swing+12*strike
         tilt=2*swing-3*strike
-    if name=='Run':
-        offset,lean,tilt,yaw=stride(g,t,arm)
-        pitch=2.7+1.04*sin(a*2-.46);look=-1.85*cos(a-.66)
+    if name in GAITS:
+        offset,lean,tilt,yaw=stride(g,t,name=='Run')
+        pitch,look=((2.7+1.04*sin(a*2-.46),-1.85*cos(a-.66)) if name=='Run'
+                    else (1.2+.45*sin(a*2),-1.12*cos(a)))
     if g=='Athena' and name=='BasicAttack':
         strike=env(t,.21,.44,.50,.9)
         yaw=12-37*strike
         lean=2+19*strike
     D={}
-    D['Hips']=rot(-death*90,-tilt*.47,-yaw*(.59 if name=='Run' else .26))
+    D['Hips']=rot(-death*90,-tilt*.47,-yaw*(.59 if name in GAITS else .26))
     # Positive X rotation turns the torso forward (-Y).
     for bone,v in (('Spine',.35),('Chest',.71),('UpperChest',1)):
         D[bone]=rot(lean*v-death*90*(1-v),tilt*v,yaw*v)
@@ -348,7 +314,7 @@ def pose(g,name,t):
         hip=BONES['Hips'][0]+offset+D['Hips']@(h0-BONES['Hips'][0])
         fy,fz,fp=feet[i]
         fp=fp if name!='Death' else -fp
-        end=f0+V((s*((-.032 if name=='Run' else .026)+.102*death),fy,fz))
+        end=f0+V((s*((-.032 if name=='Run' else -.021 if name=='Walk' else .026)+.102*death),fy,fz))
         reach=(end-hip);axis=unit(reach)
         length=(h0-k0).length
         dist=min(reach.length,2*length-.0001)
@@ -361,16 +327,18 @@ def pose(g,name,t):
         D[l+'Toes']=D[foot]
         errors.append(max(0,reach.length-dist))
         D[l+'Shoulder']=D['UpperChest']
+        if name in GAITS:continue
         spread,angle,spread2,angle2=arm[i]
         # Lowering a T-pose about Y, then sweeping along the sagittal plane.
         def swing(b,c):
             return rot(0,0,yaw*.43)@rot(-c)@rot(0,s*(90-b))
         D[l+'UpperArm']=swing(spread,angle)
         D[l+'LowerArm']=swing(spread2,angle2)
-        D[l+'Hand']=swing(spread2,angle2-6+(8.6*sin(a+i*pi-.84) if name=='Run' else 0))
-    grip=57 if name in ('Run','Death','Victory','HitReact') else 21
-    D['Sign']=D['RightHand']@rot(grip+5*sin(a)-(grip+1)*death,0,0)
-    if add:
+        D[l+'Hand']=swing(spread2,angle2-6)
+    if name not in GAITS:
+        grip=57 if name in ('Death','Victory','HitReact') else 21
+        D['Sign']=D['RightHand']@rot(grip+5*sin(a)-(grip+1)*death,0,0)
+    if add and name not in GAITS:
         D['Sign']=attribute(g,name,t,death,D)
         if g=='Neith' and name in ('BasicAttack','H2'):
             u=releases(g)[name]/CLIPS[name]
@@ -388,15 +356,20 @@ def animate(rig,g,replace=None):
     ad=rig.animation_data_create()
     rest={b.name:b.matrix_local.to_quaternion() for b in rig.data.bones}
     clips={};report={}
-    for name,count in CLIPS.items():
+    for name,count in {**CLIPS,'Walk':WALK_FRAMES}.items():
         label=f'DE_{g}_Anim_{name}'
         if replace and name not in replace:continue
-        act=bpy.data.actions[label] if replace else bpy.data.actions.new(label)
+        existing=bpy.data.actions.get(label) if replace else None
+        act=existing or bpy.data.actions.new(label)
         act.use_fake_user=True
         ad.action=act
         prior={};metrics=[];keypoints=[];turns=[];last=None
-        contact=[];positions=[];rebound=[];oldFrame=None
-        for i in range(count+1):
+        contact=[];rebound=[];oldFrame=None
+        # The heel IK is nonlinear. Evaluate between source frames so the
+        # quaternion interpolation cannot push the planted foot into the ground.
+        steps=8 if name in GAITS else 1
+        for tick in range(count*steps+1):
+            i=tick/steps
             t=i/count
             offset,D,err=pose(g,name,t)
             if g=='Neith':
@@ -406,7 +379,7 @@ def animate(rig,g,replace=None):
                 for prop in ('draw','nock'):
                     rig[prop]=float(rig[prop])
                     rig.keyframe_insert(data_path='["'+prop+'"]',frame=i+1)
-            metrics.append(err)
+            if tick % steps == 0:metrics.append(err)
             if g=='Raijin' and name in releases(g) and abs(i-releases(g)[name])<=1:
                 from gestures import origin
                 axis=D['UpperChest']
@@ -415,13 +388,14 @@ def animate(rig,g,replace=None):
                     tip=origin(grip,offset,D)+D[grip]@(Z*.482)
                     p=origin('UpperChest',offset,D)+axis@(V((s*.696,.152,1.871))-BONES['UpperChest'][0])
                     contact.append(dict(frame=i,hand=l,clearanceMm=round(1000*((tip-p).length-.043),3)))
-            if oldFrame:
-                rebound.extend((math.degrees(q.rotation_difference(oldFrame[k]).angle),i,k) for k,q in D.items()
+            if oldFrame and tick % steps == 0:
+                rebound.extend((math.degrees(q.rotation_difference(oldFrame[k]).angle),int(i),k) for k,q in D.items()
                                if k in ('RightHand','LeftHand','GripR','GripL','Sign','LeftSign'))
-            oldFrame=D
-            now=D['Sign']
-            if last is not None:turns.append(min((now.rotation_difference(last)).angle*180/pi,360-(now.rotation_difference(last)).angle*180/pi))
-            last=now
+            if tick % steps == 0:
+                oldFrame=D
+                now=D['Sign']
+                if last is not None:turns.append(min((now.rotation_difference(last)).angle*180/pi,360-(now.rotation_difference(last)).angle*180/pi))
+                last=now
             for key,(head,tail,parent) in BONES.items():
                 if key not in D:continue
                 bone=rig.pose.bones[key]
@@ -433,25 +407,29 @@ def animate(rig,g,replace=None):
                 if not parent:
                     bone.location=rest[key].inverted()@offset
                     bone.keyframe_insert('location',frame=i+1,group=key)
-            if replace:sc.frame_set(i+1)
+            if tick % steps:continue
+            if replace:sc.frame_set(int(i)+1)
             else:bpy.context.view_layer.update()
             keypoints.append({k:tuple(rig.pose.bones[k].head) for k in BONES})
+        if name in GAITS:cyclic_handles(act)
         clips[name]=act
         ad.action=None
-        if not replace:
+        # Stash the separate Walk action outside the ten gameplay NLA strips.
+        if not replace and name!='Walk':
             tr=ad.nla_tracks.new();tr.name=label
             strip=tr.strips.new(label,1,act);strip.name=label
             tr.mute=True
         delta=lambda a,b:(V(a)-V(b)).length
         loop=max(delta(keypoints[0][k],keypoints[-1][k]) for k in BONES)
         slide=0.
-        if name=='Run':
-            for foot,first in [('LeftFoot',0),('RightFoot',9)]:
-                for j in range(5):
-                    slide=max(slide,delta(V(keypoints[first+j][foot])-Y*(speed(g)*j/30),keypoints[first][foot]))
+        if name in GAITS:
+            velocity=speed(g) if name=='Run' else WALK_PACE
+            for foot,first in [('LeftFoot',0),('RightFoot',count//2)]:
+                for j in range(5 if name=='Run' else count//2+1):
+                    slide=max(slide,delta(V(keypoints[first+j][foot])-Y*(velocity*j/30),keypoints[first][foot]))
         report[name]=dict(frames=count+1,seconds=round(count/30,5),
-             loopJointGapMm=round(loop*1000,4) if name in LOOPS else None,
-             stanceSlideMm=round(slide*1000,4) if name=='Run' else None,
+             loopJointGapMm=round(loop*1000,4) if name in LOOPS or name=='Walk' else None,
+             stanceSlideMm=round(slide*1000,4) if name in GAITS else None,
              reachOverflowMm=round(max(max(e) for e in metrics)*1000,3))
         if contact:report[name]['drumContact']=contact
         peak=max((min(v,360-v),j,k) for v,j,k in rebound)
@@ -470,8 +448,6 @@ def attribute(g,name,t,death,D):
     pitch=14+3*sin(a);roll=-7;yaw=6
     if name=='Idle':
         pitch=-4+3*sin(a);roll=-17;yaw=-32
-    if name=='Run':
-        pitch=24+5*sin(a);roll=-14+4*cos(a)
     elif name=='BasicAttack' and ROSTER[g][1] in ('Mage','Support'):
         wind=env(t,0,.21,.238,.443);strike=env(t,.234,.45,.507,.958)
         pitch+=-18*wind-51*strike
