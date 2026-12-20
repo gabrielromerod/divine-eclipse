@@ -61,6 +61,34 @@
         <a class="source-link" href="https://github.com/gabrielromerod/divine-eclipse">GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
       </div>
     </header>
+    <script>
+      // Set the menu height before the hero paints. Without scripts the links remain visible.
+      (() => {
+        "use strict";
+        const toggle = document.querySelector(".menu-toggle");
+        const chapters = document.querySelector("#chapters");
+        const narrow = matchMedia("(max-width: 58em)");
+        const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+        const close = () => toggle.setAttribute("aria-expanded", "false");
+        toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(!isOpen())));
+        chapters.addEventListener("click", close);
+        narrow.addEventListener("change", () => {
+          if (!narrow.matches) close();
+        });
+        document.addEventListener("keydown", event => {
+          if (event.key === "Escape" && isOpen()) {
+            close();
+            toggle.focus();
+          }
+        });
+        function dismiss(event) {
+          if (isOpen() && !toggle.contains(event.target) && !chapters.contains(event.target)) close();
+        }
+        document.addEventListener("pointerdown", dismiss);
+        document.addEventListener("focusin", dismiss);
+        toggle.hidden = false;
+      })();
+    </script>
     <main>
       <section class="hero">
         <picture class="key-art">

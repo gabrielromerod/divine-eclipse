@@ -2,9 +2,24 @@
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from functools import partial
 from pathlib import Path
-from urllib.parse import unquote,urlsplit
-import os,shutil,sys
+from urllib.parse import urlsplit
+import gzip, io, sys
+
+
+def accepts_gzip(header):
+    weights = {}
+    for part in header.lower().split(","):
+        coding, _, value = part.partition(";")
+        try:
+            weights[coding.strip()] = float(value.partition("=")[2].strip()) if value else 1.0
+        except ValueError:
+            weights[coding.strip()] = 0.0
+    return weights.get("gzip", weights.get("*", 0.0)) > 0
+
+
 class Preview(SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
     def translate_path(self,path):
         p=Path(super().translate_path(path))
         if not p.resolve().is_relative_to(Path(self.directory).resolve()):return str(Path(self.directory)/'.blocked')
@@ -24,6 +39,23 @@ class Preview(SimpleHTTPRequestHandler):
     def send_head(self):
         self.remaining=None
         p=Path(self.translate_path(self.path))
+        # Use the same text compression on the local preview and the offline copy.
+        # Images and the seekable MP4 and WebM files already have compressed streams.
+        document = p
+        if urlsplit(self.path).path.endswith("/") and p.is_dir():
+            document = Path(self.translate_path(urlsplit(self.path).path + "index.html"))
+        if document.suffix in {".html", ".js", ".css", ".svg", ".vtt", ".srt"} and document.is_file():
+            data = document.read_bytes()
+            compressed = accepts_gzip(self.headers.get("Accept-Encoding", ""))
+            self.send_response(200)
+            self.send_header("Vary", "Accept-Encoding")
+            self.send_header("Content-Type", self.guess_type(str(document)))
+            if compressed:
+                data = gzip.compress(data, compresslevel=7, mtime=0)
+                self.send_header("Content-Encoding", "gzip")
+            self.send_header("Content-Length", len(data))
+            self.end_headers()
+            return io.BytesIO(data)
         if p.suffix not in ['.mp4','.webm','.mp3','.wav'] or not p.is_file():return super().send_head()
         size=p.stat().st_size;start,end=0,size-1;part=self.headers.get('Range')
         if part:

@@ -16,31 +16,6 @@
     return button;
   }
 
-  function navigation() {
-    const toggle = one(".menu-toggle");
-    const chapters = one("#chapters");
-    const narrow = matchMedia("(max-width: 58em)");
-    const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
-    const close = () => toggle.setAttribute("aria-expanded", "false");
-    toggle.hidden = false;
-    toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(!isOpen())));
-    chapters.addEventListener("click", close);
-    narrow.addEventListener("change", () => {
-      if (!narrow.matches) close();
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && isOpen()) {
-        close();
-        toggle.focus();
-      }
-    });
-    function dismiss(event) {
-      if (isOpen() && !toggle.contains(event.target) && !chapters.contains(event.target)) close();
-    }
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("focusin", dismiss);
-  }
-
   // Keep focus on the pressed portrait. Only its artwork dissolves.
   let transition;
   function dissolve(target, update) {
@@ -334,7 +309,6 @@
     transcript();
     return;
   }
-  navigation();
   pantheons();
   portraits();
   gameplay();

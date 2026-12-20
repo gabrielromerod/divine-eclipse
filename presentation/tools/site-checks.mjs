@@ -466,6 +466,83 @@ for (const key of run) {
       await snap("large");
     }, 320, 568);
 
+    for (const [width, height] of [[412, 823], [320, 568]]) {
+      await test("delayed-menu-" + width, async ({ page, snap }) => {
+        // Hold the actual deferred resource while the masthead renders and receives input.
+        let requestedAt, delayMs, release;
+        const gate = new Promise(resolve => { release = resolve; });
+        await page.route(base + "site.js", async route => {
+          requestedAt = performance.now();
+          await gate;
+          delayMs = Math.round(performance.now() - requestedAt);
+          await route.continue();
+        });
+        await page.addInitScript(() => {
+          if (!PerformanceObserver.supportedEntryTypes.includes("layout-shift")) return;
+          window.shiftSum = 0;
+          new PerformanceObserver(entries => {
+            for (const e of entries.getEntries()) if (!e.hadRecentInput) window.shiftSum += e.value;
+          }).observe({ type: "layout-shift", buffered: true });
+        });
+        const geometry = () => page.evaluate(() => ({
+          scrollX, scrollY,
+          mastBottom: document.querySelector(".mast").getBoundingClientRect().bottom,
+          heroTop: document.querySelector(".hero").getBoundingClientRect().top,
+          imageTop: document.querySelector(".key-art img").getBoundingClientRect().top
+        }));
+        const toggle = page.locator(".menu-toggle");
+        const links = page.locator("#chapters");
+        let before;
+        try {
+          await page.goto(base, { waitUntil: "commit" });
+          await page.locator(".hero a[data-film]").waitFor();
+          await page.waitForFunction(() => document.readyState !== "loading");
+          assert(requestedAt, "The site.js request did not reach the delay gate");
+          await idle(page);
+          before = await geometry();
+          assert.equal(before.scrollY, 0);
+          assert.equal(before.scrollX, 0);
+          assert(before.mastBottom <= 65 && before.heroTop === before.mastBottom);
+          assert.equal(before.imageTop, before.heroTop);
+          assert(await toggle.isVisible() && !await links.isVisible());
+          // WebKit and Firefox wait for deferred resources before settling document.fonts.ready,
+          // which Playwright requires for screenshots. All engines measure the early geometry.
+          if (key === "chrome") await snap("before");
+          await toggle.tap();
+          await links.waitFor();
+          assert.equal(await toggle.getAttribute("aria-expanded"), "true");
+          assert.equal(await links.locator('a[href^="#"]:visible').count(), 6);
+          assert.deepEqual(await geometry(), before, "Opening the menu shifted the hero");
+          await page.keyboard.press("Escape");
+          assert(await toggle.evaluate(el => el === document.activeElement));
+          assert.equal(await links.isVisible(), false);
+          // Allow the recent-input window to expire before the deferred script arrives.
+          await new Promise(done => setTimeout(done, Math.max(600, 2050 - (performance.now() - requestedAt))));
+          assert(await page.locator(".hero a[data-film]").isVisible());
+          assert.deepEqual(await geometry(), before, "The hero moved before site.js arrived");
+        } finally {
+          release();
+        }
+        await page.waitForLoadState("load");
+        await page.locator(".hero button[data-film]").waitFor();
+        await page.evaluate(() => document.fonts.ready);
+        await idle(page);
+        const after = await geometry();
+        const shiftSum = await page.evaluate(() => window.shiftSum ?? null);
+        record.delayedMenu ??= {};
+        record.delayedMenu[width] = { delayMs, before, after, shiftSum };
+        assert(delayMs >= 2000);
+        assert.deepEqual(after, before, "The deferred script shifted the masthead or scroll position");
+        if (shiftSum !== null) assert(shiftSum <= .1, "Unexpected layout shift " + shiftSum);
+        await snap("after");
+        await press(page, ".menu-toggle");
+        await links.waitFor();
+        await press(page, '#chapters [href="#wallet"]');
+        await page.waitForURL("**/#wallet");
+        assert.equal(await links.isVisible(), false);
+      }, width, height, { hasTouch: true, ...(key === "firefox" ? {} : { isMobile: true }) });
+    }
+
     await test("access", async ({ page, snap }) => {
       await start(page);
       await page.keyboard.press("Tab");
@@ -811,11 +888,16 @@ for (const key of run) {
       await page.goto(base);
       await layout(page);
       assert(await page.locator("#chapters").isVisible());
+      assert.equal(await page.locator(".menu-toggle").isVisible(), false);
+      assert.equal(await page.locator('#chapters a[href^="#"]:visible').count(), 6);
       assert.equal(await page.locator(".roster a").count(), 16);
       assert.equal(await page.locator(".scenes a[data-scene]").count(), scenes.length);
       assert.equal(await page.locator(".scenes a[download]").count(), scenes.length);
       assert.equal(await page.locator('.hero [data-film]').getAttribute("href"), "the-pact.html");
       await page.screenshot({ path: resolve(output, label + "-home.png") });
+      await page.locator('#chapters [href="#wallet"]').click();
+      await page.waitForURL("**/#wallet");
+      assert(await page.locator("#wallet").evaluate(el => el.getBoundingClientRect().top < innerHeight));
       await page.locator('.story [href="the-pact.html#transcript"]').click();
       await page.locator("#transcript").waitFor();
       await layout(page);
