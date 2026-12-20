@@ -49,8 +49,11 @@ def percussion(s,l,t,u,offset,D,base):
     return base.slerp(lift,wind).slerp(aim,play)
 
 def finish(g,name,t,offset,D):
-    if name in ('Run','Idle'):
-        return travel_grip(g,name,t,offset,D)
+    if name in GAITS:
+        from gait import arms
+        return arms(g,name,t,offset,D)
+    if name=='Idle':
+        return resting_grip(g,t,offset,D)
     active=name in ('BasicAttack','H1','H2','Ultimate')
     u=releases(g)[name]/CLIPS[name] if active else 0
     a=TAU*t
@@ -81,7 +84,7 @@ def finish(g,name,t,offset,D):
             else:
                 action=env(t,0,u*.58,u+.05,.916) if u else 0
                 if name=='Victory':action=env(t,.128,.381,.633,.945)
-                pull=sin(a)*.096 if name=='Run' else .032*sin(a)
+                pull=.032*sin(a)
                 hold=V((-.707,-.379+pull-.118*action,1.216+.42*action))
                 weapon=rot(-7,-7+4*action,-68+6*action)
                 place_arm(s,l,offset,D,hold,basis(V((.55,.77,0)),weapon@Z),V((-.47,.24,-.51)),1.)
@@ -92,8 +95,7 @@ def finish(g,name,t,offset,D):
             place_arm(s,l,offset,D,V((-.65,-.336,1.493)).lerp(V((-.62,-.26,1.959)),wind)
                       .lerp(V((-.607,-.866,1.468)),hit),basis(X,weapon@Z),V((.51,0,-1)),1.)
         if g=='Raijin':
-            if name=='Run':weapon=rot(21+15*sin(a*s),s*21,3)
-            elif name in ('Death','Victory'):weapon=D[wrist]@rot(5,-s*9,0)
+            if name in ('Death','Victory'):weapon=D[wrist]@rot(5,-s*9,0)
             else:weapon=rot(29+6*sin(a*s),s*23,-7*s)
             if active:weapon=percussion(s,l,t,u,offset,D,weapon)
         if g=='Horus' and name=='BasicAttack':
@@ -101,13 +103,12 @@ def finish(g,name,t,offset,D):
             strike=env(t,u*.418,u,u+.066,.956)
             follow=env(t,u-.055,u+.113,u+.128,.966)
             weapon=rot(18-46*wind+52*strike+15*follow,-23-24*wind+23*strike,-15-23*wind+19*strike)
-        if name=='Run' and g=='Horus':weapon=rot(28+16*sin(a-.28),-23+5*cos(a),-13)
         if g=='Susanoo':
             weapon=weapon@rot(-18,-8,-9)
             if name=='Death':weapon=carry(g,s,l,name,t,offset,D,u)
         if g=='Zeus' and name=='Death':weapon=weapon@rot(0,0,118)
         protect=g in ('Amaterasu','Inti','Susanoo','Supay') and name!='Death'
-        if (protect or name in ('Run','Victory','HitReact')) and g not in (*CARRIERS,'Neith'):
+        if (protect or name in ('Victory','HitReact')) and g not in (*CARRIERS,'Neith'):
             # Limit the angle between the long grip and the forearm so the
             # pommel clears the bracer even at the back of the stride.
             fore=D[l+'LowerArm']@(s*X)
@@ -131,9 +132,6 @@ CARRIERS=('Anubis','Poseidon','Viracocha','Pachamama')
 def carry(g,s,l,name,t,offset,D,u):
     cycle=TAU*t
     active=u>0
-    travel=name=='Run'
-    side=s if g=='Viracocha' else 1
-    angle=sin(cycle*side) if travel else 0
     wind=env(t,0,u*.46,u*.53,u) if active else 0
     push=env(t,u*.42,u,u+.072,.946) if active else 0
     raise_up=env(t,.12,.4,.68,.972) if name=='Victory' else 0
@@ -146,12 +144,11 @@ def carry(g,s,l,name,t,offset,D,u):
         spot=V((s*(.706+.197*down),-.255+.89*down,1.167-.88*down*down))
         place_arm(s,l,offset,D,spot,basis(X,q@Z),V((s*.46,.35,-.82)),1.)
         return q
-    # Walk with a sliding ferrule at a fixed tangent height. The lower
-    # end remains in contact while shoulders and elbows take up the stride.
-    sideward=.704+.039*s*angle+.093*raise_up
-    depth=-.297-(.155 if travel else 0)+.073*angle
-    roll=s*(5+5.8*angle-6*push)
-    pitch=7+angle*4+27*push-18*wind
+    # Anchor the pole until a cast or a strike lifts it.
+    sideward=.704+.093*raise_up
+    depth=-.297
+    roll=s*(5-6*push)
+    pitch=7+27*push-18*wind
     q=rot(pitch,roll,s*5)
     axis=q@Z
     z=1.15*axis.z+.022*math.hypot(axis.x,axis.y)
@@ -182,7 +179,6 @@ def sky(g,name,t,offset,D,u):
     wind=env(t,0,.6*u,.674*u,u+.036) if u else 0
     strike=env(t,.67*u,u+.025,u+.13,.938) if u else 0
     scale=1. if g=='Zeus' else .83
-    if name=='Run':return rot(2+5*h,-13+3*h,0)
     if name=='Death':return carry(g,-1,'Right',name,t,offset,D,u)
     if name=='Victory':wind=env(t,.151,.414,.766,.976)
     if name=='Channel':wind=.338+.016*h
@@ -229,11 +225,10 @@ def archery(name,t,u,offset,D):
     place_arm(1,'Left',offset,D,release,basis(V((.62-1.11*lift,-.864,.12)),Z),
               V((1.636,-.85,-.243)),1.)
 
-def travel_grip(g,name,t,offset,D):
+def resting_grip(g,t,offset,D):
     # Bind pose: +/-X is the finger axis, +Y the back of the hand and
     # +Z the thumb. Roll the forearm with the hand. Rotating only the
     # wrist leaves fingers behind and exceeds Humanoid twist limits.
-    travel=name=='Run'
     for s,l in SIDES:
         upper,fore,wrist=(l+x for x in ('UpperArm','LowerArm','Hand'))
         socket='Sign' if s<0 else 'LeftSign'
@@ -246,17 +241,20 @@ def travel_grip(g,name,t,offset,D):
             x=D[fore]@X
             q=basis(x,x.cross(s*X))
             D[fore]=q
-            D[wrist]=D[palm]=D[socket]=rot(3.4*sin(phase-.74) if travel else .7*sin(phase))@q
+            D[wrist]=D[palm]=D[socket]=rot(.7*sin(phase))@q
             continue
         if g in CARRIERS:
             # Place the elbow first. Solve the forearm pitch for the exact
             # seated ferrule height, leaving the grip wrapped round +Z.
-            a=sin(phase+.43) if travel else .14*sin(phase)
-            shaft=rot(9+2.5*a,s*3,s*5)
+            a=.14*sin(phase)
+            # Keep the inner palm below level through the stop and restart.
+            # Preserve a planted ferrule even though the roll has changed.
+            from gait import pole_height
+            shaft=rot(9+2.5*a,-s*4.5,s*5)
             axis=shaft@Z
-            h=1.15*axis.z+.022*math.hypot(axis.x,axis.y)
+            h=pole_height(shaft,g)
             outward=.10+.014*a
-            depth=-.065+.061*a if travel else -.035+.015*a
+            depth=-.035+.015*a
             elbow=V((s*outward,depth,-sqrt(.353**2-outward**2-depth**2)))
             shoulder=origin(upper,offset,D)
             D[upper]=(s*X).rotation_difference(unit(elbow))
@@ -275,17 +273,16 @@ def travel_grip(g,name,t,offset,D):
         else:
             # Draw the loaded elbow beside the ribs. A trailing counterbeat
             # gives blades, drumsticks and shields their own weight.
-            pulse=cos(phase+.22) if travel else .13*sin(phase)
+            pulse=.13*sin(phase)
             driven=g in ('Zeus','Ra','Inti','Amaterasu','Neith')
             spread=30 if g=='Neith' else 25 if g in ('Athena','Raijin','Supay') else 21
-            yaw=(13*cos(t*TAU-.61) if travel else 0)
             rise=(5 if driven else 3)-(13 if driven else 23)*pulse
-            D[upper]=rot(0,0,yaw*.46)@rot(-rise)@rot(0,s*(90-spread))
+            D[upper]=rot(-rise)@rot(0,s*(90-spread))
             bend=(83 if driven else 68)-(7 if driven else 18)*pulse
             lean=14 if g in ('Athena','Raijin') else 9
             x=rot(-bend)@rot(0,s*(90-lean))@X
             D[fore]=basis(x,x.cross(s*X))
-            q=rot((1.6 if driven else 3.3)*sin(phase-.88) if travel else .8*sin(phase))@D[fore]
+            q=rot(.8*sin(phase))@D[fore]
             # Keep the original blade presentation around the handle.
             twist={'Neith':-25,'Horus':-16,'Ares':-10,'Susanoo':-18,
                    'Raijin':-7*s,'Athena':0}.get(g,0)
