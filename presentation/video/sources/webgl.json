@@ -1,0 +1,122 @@
+{
+  "scope": "Local screening only. Independent of the product team's Devnet rooms.",
+  "build": "../../locomotion/checks/web-build.json",
+  "motionPackageSHA256": "4d1b4cc861c20e6cf736b500f3d4b16a48384ea8a107450bd6d68e8824ee107d",
+  "sourceRevision": "5b1a50da1c8f6d601972fe6b3e2fb39ce761bbee",
+  "units": "Millionths of one simulated test USDC. No token transfers.",
+  "id": "m1",
+  "state": "Settled",
+  "mode": "simulated",
+  "pot": 8000000,
+  "reserve": 950003,
+  "players": [
+    {
+      "champion": "Amaterasu",
+      "pantheon": "Japanese",
+      "stake": 0,
+      "place": null,
+      "payout": 0,
+      "control": "player"
+    },
+    {
+      "champion": "Pachamama",
+      "pantheon": "Inca",
+      "stake": 0,
+      "place": 1,
+      "payout": 2971632,
+      "control": "normal"
+    },
+    {
+      "champion": "Athena",
+      "pantheon": "Greek",
+      "stake": 0,
+      "place": 2,
+      "payout": 2203397,
+      "control": "normal"
+    },
+    {
+      "champion": "Horus",
+      "pantheon": "Egyptian",
+      "stake": 0,
+      "place": 3,
+      "payout": 1874968,
+      "control": "normal"
+    }
+  ],
+  "events": {
+    "break_armor": 9,
+    "credit_altar_tick": 1,
+    "credit_contract": 1,
+    "forfeit": 1,
+    "fund_relic": 1,
+    "grant_armor": 4,
+    "join": 4,
+    "release_relic": 1,
+    "release_reserve": 6,
+    "reserve_contract": 7,
+    "settle_distribute": 1,
+    "settle_payout": 1,
+    "start": 1
+  },
+  "uniqueEventIds": 38,
+  "paymentsOnChain": 0,
+  "transfersOnChain": 0,
+  "frames": {
+    "home.webp": "a619c19b121f594b03432fc36fa502a019f3f2de92e31f6a939591251bdb41cb",
+    "selection.webp": "cf970edaee4b26a666d3857b3a36095b8a1fdf14b605bfa85e8d61424ec5011e",
+    "simulated-entry.webp": "228c986a2b0de4b1582bb9d1d43116182fa401ccdaaa9c1de6127072b9774f00",
+    "preparation.webp": "ec8ce97d2d978e34c9b48dfa4a4a176bfdcaab3b3e81c6f8a06974191ff0ee7d",
+    "combat.webp": "e6db0dc0c953a0583aeaa20c7594b2f1f3cd212666be48851b07fa755be044df",
+    "forfeit.webp": "32b79dfc60146ee345e77fe2b30dd1cfb3d86a46b0aa6b1d43274aef63cc3437"
+  },
+  "clips": {
+    "rivals.mp4": {
+      "type": "Independent simulated room",
+      "capture": "simulatedchoices.webm",
+      "originalSHA256": "2b36bed5b5d31f1a15a3db3f203865bec992503ce196994b1772acb372904a01",
+      "excerptSHA256": "d81254fa6038db0a7234b9f696dcb1e5e3666075738f8b47d4f163c2862d0c27",
+      "frames": 204,
+      "fps": 30
+    },
+    "altar.mp4": {
+      "type": "Guided demonstration",
+      "capture": "altar.webm",
+      "originalSHA256": "2df0cbe74bd5e395575b4a477f180cd34a0ce01048c0958f6ba8421e3230bb96",
+      "excerptSHA256": "95197491aa74cc822eb1ee28d8ea78ee3db3e2241fc53d8d203380ce9c87e5c0",
+      "frames": 574,
+      "fps": 30
+    },
+    "alliance.mp4": {
+      "type": "Guided demonstration",
+      "capture": "alliance.webm",
+      "originalSHA256": "b42ae425ee667fc9b2af23d7b1572103fb3f2c5c4c190c98b0b5914e757ca9c1",
+      "excerptSHA256": "988d99c2cdfa9e592fdea6cbb10ca98cd5145d479e89ff79a3696cf48c0b95bc",
+      "frames": 226,
+      "fps": 30
+    },
+    "eclipse.mp4": {
+      "type": "Guided demonstration",
+      "capture": "final.webm",
+      "originalSHA256": "87ab3cac0559c76b28d9029c2a610ed4ce690f87d2753fc44bc0d4a64d6fd77c",
+      "excerptSHA256": "63f6cad089096497f24191ec9698ef3f87461d6f1c7f28dc240409f809476ebc",
+      "frames": 564,
+      "fps": 30
+    },
+    "combat.mp4": {
+      "type": "Guided demonstration",
+      "capture": "hunt.webm",
+      "originalSHA256": "223019d7182238025129f62f402e2990fbcecb3ef1979e003336609a75a174ff",
+      "excerptSHA256": "38c47817072b034233a10dd79ad4eede7fbb7ce53bc5451171b2e8de189a599b",
+      "frames": 182,
+      "fps": 30
+    },
+    "relic.mp4": {
+      "type": "Guided demonstration",
+      "capture": "relic.webm",
+      "originalSHA256": "c8372235a3552e02ad186447230d0273f4c55a73112ffdedc2c42d5deffef1f5",
+      "excerptSHA256": "c749a7790898c6054b09d5e69330908608df8533fec0bdcb0e9e4c8eeb89ee81",
+      "frames": 170,
+      "fps": 30
+    }
+  }
+}
