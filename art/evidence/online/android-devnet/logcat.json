@@ -1,0 +1,21 @@
+{
+  "app": "com.divineeclipse.game",
+  "at": "2026-12-20T07:26:54.562525+00:00",
+  "priorUnityAndAndroidRuntimeFilter": 0,
+  "format": "Package PID only, main/system/crash buffers. Counts only. No raw logs.",
+  "lines": 32,
+  "unityLines": 0,
+  "levels": {
+    "V": 0,
+    "D": 28,
+    "I": 4,
+    "W": 0,
+    "E": 0,
+    "F": 0
+  },
+  "fatal": 0,
+  "gameExceptions": 0,
+  "emptyReply": 0,
+  "connection": 0,
+  "computedForCurrentPid": true
+}

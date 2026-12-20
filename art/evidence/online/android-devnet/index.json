@@ -90,6 +90,84 @@
       "utc": "2026-12-20T07:13:07.259000+00:00",
       "sourceSha256": "1f587fa4f2aac7632ec9a680a193c6debe789ab4711f999ec3445e1eef933d51",
       "sha256": "002e0a2e6e34c0e915210fcd97fa5f73243b4914c9dac8beb2f6003c5171c460"
+    },
+    {
+      "file": "Combat.jpg",
+      "utc": "2026-12-20T07:13:41.118000+00:00",
+      "sourceSha256": "3f5504186df2cf1bdccfeeee5f06255a4fb029aa70fd513ad698903311bd144b",
+      "sha256": "907e38d73a5472c2987abcf212c51a288ee506b5dc25f3b195936f01d7859d39"
+    },
+    {
+      "file": "Contracts.jpg",
+      "utc": "2026-12-20T07:15:05.453000+00:00",
+      "sourceSha256": "16548010813700f55fe2c291a6936f4eca27a99e6862a4488c7ade509778290e",
+      "sha256": "591c3e0964c63cfcfa6a6bb61f3a04ac2a6e8d3678f2cdcaaee42bbdade0a303"
+    },
+    {
+      "file": "Capture.jpg",
+      "utc": "2026-12-20T07:15:15.368000+00:00",
+      "sourceSha256": "c1171fa413694d87185b5ca9154da909e2632cb70fa5ec76ca095f321083df4c",
+      "sha256": "7c8bb17f3300ece4aac834632c1f356d5e461c091c2627c0898df210b1fe2eec"
+    },
+    {
+      "file": "Duel.jpg",
+      "utc": "2026-12-20T07:15:27.467000+00:00",
+      "sourceSha256": "d55a69bbd1e6fecacb3fd84aebff5d7aa9b650ed53aa3219c6a4ab164784335b",
+      "sha256": "d0aa760cc7bc564df82cabd53f38fbbb32763f7a32df819d0cf232b770921c27"
+    },
+    {
+      "file": "AfterDuel.jpg",
+      "utc": "2026-12-20T07:15:40.683000+00:00",
+      "sourceSha256": "b8dab26826431bba522ca66e9c153234b243ef8ffd2ddaf0902b13445afbc904",
+      "sha256": "27b82fc50e055e8e55f46cb9d1e5b8b9763e5021327db288cc4d88bbf6a62fcc"
+    },
+    {
+      "file": "Spectate.jpg",
+      "utc": "2026-12-20T07:15:50.424000+00:00",
+      "sourceSha256": "6370d2b828f50d799f25013c8e2ca21540d3c0cd5432b6b2bfa261d2166c2cbe",
+      "sha256": "b50591a00eacfd052aeacbe57239764d2db85bf41a954b546034b4bc8f29c823"
+    },
+    {
+      "file": "PostBuild.jpg",
+      "utc": "2026-12-20T07:16:36.256000+00:00",
+      "sourceSha256": "c2da4c3c1f7609ea474cba2800173979494883438d7f6ef0341174833628daf5",
+      "sha256": "dd42119fe6469e955a0f26215184abc8d0c2c4378deb0c46c848507fb81cc7f2"
+    },
+    {
+      "file": "AfterRestore.jpg",
+      "utc": "2026-12-20T07:16:50.231000+00:00",
+      "sourceSha256": "7d577727ca8bc96748b59326487f0e37118fb7a128566620c6a9b5c659d7d93a",
+      "sha256": "c0f8bab55ff18d6228bcebcc8e9bab8cbf965ebe5dba3218cdfb844768bd172e"
+    },
+    {
+      "file": "Reviewed.jpg",
+      "utc": "2026-12-20T07:23:57.828000+00:00",
+      "sourceSha256": "0f325af06e80584406f40f834affae6f254718bd70d5dc3c99a5adf38f1ae376",
+      "sha256": "045e324b3aa8937ce47ca1733d1b42c4cd2c723ac8a09234ab1358aff26e7de6"
+    },
+    {
+      "file": "Finish.jpg",
+      "utc": "2026-12-20T07:26:18.412000+00:00",
+      "sourceSha256": "822a159da8f75f437e73990dd51e0b1d80b3dc687952c5b39555786a3017f4df",
+      "sha256": "9b9e78a2f879eac1bb754415a893548b27fb63bfa316736f9d5de4e908005824"
+    },
+    {
+      "file": "History.jpg",
+      "utc": "2026-12-20T07:26:26.743000+00:00",
+      "sourceSha256": "cebf766cb2e5044e60695f36cbf6fbe7bded65d376eeac36d9a49e9bfef736ad",
+      "sha256": "cf88d3a08d151d73ae932f4d5322b0c5d613331fc4427849a635a24b796fc6c1"
+    },
+    {
+      "file": "Settlement.jpg",
+      "utc": "2026-12-20T07:26:34.560000+00:00",
+      "sourceSha256": "5509f771e1e0c023a5c0868efdb28ebc940dae74d26bf06884a7d3c052ae079c",
+      "sha256": "9f66117cde71648f75966d563fbc211599c922cb09219404fdbd8f093499b4b9"
+    },
+    {
+      "file": "Receipt.jpg",
+      "utc": "2026-12-20T07:26:44.404000+00:00",
+      "sourceSha256": "aba5926042115440bbef1a9728b2c68c5d8466950319567954275c5505527a34",
+      "sha256": "8d8fbc11f60fb8eef32fa22523dda2844325c79f6313dbee06447321e0b413ef"
     }
   ]
 }

@@ -16,6 +16,8 @@ Use the [release checkout](../README.md#run-the-release-on-a-mac) on the build M
 
 ## Suggested footage
 
+**Current Huawei build.** The [draft](../art/evidence/online/android-devnet/Draft.jpg), [entry confirmation](../art/evidence/online/android-devnet/SimTicket.jpg), [combat](../art/evidence/online/android-devnet/Combat.jpg), [Amaterasu on the altar](../art/evidence/online/android-devnet/Capture.jpg), [final standings](../art/evidence/online/android-devnet/Settlement.jpg) and [settlement](../art/evidence/online/android-devnet/Receipt.jpg) follow one simulated match. The [capture index](../art/evidence/online/android-devnet/index.json) lists all 27 images. The debug build watermark and simulated labels belong in these shots.
+
 The following recordings predate the release wallet changes. Keep the simulated label visible on payment and settlement shots.
 
 | Clip | What to show |
