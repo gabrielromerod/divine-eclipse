@@ -8,7 +8,22 @@ const log=console.log
  fs.mkdirSync(folder,{recursive:true})
  page.on('pageerror',e=>log(e.message.slice(0,160)))
  page.on('console',e=>{if(e.type()==='error')log('player',e.text().slice(0,120))})
- await page.goto(process.argv[2]||'http://127.0.0.1:8486/',{waitUntil:'domcontentloaded'})
+ const fromSite=process.argv[2]==='--showcase'
+ await page.goto(fromSite?'http://127.0.0.1:8484/':process.argv[2]||'http://127.0.0.1:8174/',{waitUntil:'domcontentloaded'})
+ if(fromSite){
+   const launch=page.getByRole('button',{name:'Play in browser',exact:true})
+   await launch.waitFor({timeout:15000})
+   await page.evaluate(()=>document.fonts.ready)
+   await page.screenshot({path:folder+'/showcase.png'})
+   await launch.click()
+   const link=page.getByRole('link',{name:'Open local game',exact:true})
+   await link.waitFor()
+   if(await link.getAttribute('href')!=='http://127.0.0.1:8174/')throw Error('Unexpected gateway')
+   await page.screenshot({path:folder+'/instructions.png'})
+   await link.click()
+   await page.waitForURL('http://127.0.0.1:8174/',{waitUntil:'domcontentloaded'})
+   log('The showcase opened the local player.')
+ }
  const player=page.getByRole('button',{name:'Play',exact:true})
  log((await page.locator('body').ariaSnapshot()).slice(0,230))
  await player.waitFor({timeout:95000})
@@ -17,7 +32,7 @@ const log=console.log
  for await(const line of input){
    try{
      for(const word of line.trim().split(' ')){
-       if(word==='bye'){await browser.close();return}
+       if(word==='bye'){input.close();process.stdin.pause();await browser.close();return}
        if(word.startsWith('w:'))await page.waitForTimeout(Number(word.slice(2)))
        if(word.startsWith('k:'))await page.keyboard.press(word.slice(2))
        if(word.startsWith('type:'))await page.keyboard.type(decodeURIComponent(word.slice(5)),{delay:80})

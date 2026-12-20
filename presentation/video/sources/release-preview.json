@@ -1,0 +1,58 @@
+{
+  "scope": "Local preview only. The Devnet evidence and film rehearsals came from different sessions.",
+  "base": "e9b781b428edb181f2e0c29baf7561a868ee7bf9",
+  "motion": "divine-eclipse-release.unitypackage",
+  "motionSHA256": "b5c8871545c3be1ec141aa7f96d1e701e6ce9edda997b171ad7d7182f730c2e1",
+  "engineBuild": {
+    "engine": "6000.7.0f1",
+    "platform": "WebGL",
+    "artifact": "Build/JourneyWeb",
+    "result": "Succeeded",
+    "sha256": "509165bb4352b12838ad07dbe8ffe9cf6ffb9d81a6d79a149efa5ae97d241400",
+    "scenes": [
+      "Assets/Scenes/Menu.unity",
+      "Assets/Scenes/SunTrial.unity",
+      "Assets/Scenes/Arena_MVP.unity"
+    ],
+    "errors": 0,
+    "warnings": 44,
+    "bytes": 90352098,
+    "seconds": 1372.54687,
+    "mockDefault": true
+  },
+  "previewConfig": {
+    "modes": [
+      "simulated"
+    ],
+    "walletMode": "simulated",
+    "ledger": "local",
+    "roomSize": 4,
+    "ticket": 2000000,
+    "altarSeconds": 15,
+    "altarTick": 50000,
+    "tickCap": 8,
+    "reconnectSeconds": 60,
+    "preparationSeconds": 120
+  },
+  "buildFiles": {
+    "Divine.Api.dll": "af82012800025a50d90f3009c3c63ec7e8685eea60ae3a9d00547bc75f40b0aa",
+    "gateway.mjs": "327f77679567acbe0f3fc00d42fc3751252015de1238b01a6e05f180b6a45425",
+    "index.html": "6cea3b3eb48a4cc2469c13b333d6cc23567ff5b2b1af9dd790d78a9b8a0c56da",
+    "JourneyWeb.data.br": "a49cf117327d18daa128c6cc77bd937692ce42d07599b657a817908da8e9c38e",
+    "JourneyWeb.framework.js.br": "6d1925cf0c7e4d129a40b2b75eb0abed9d15a669396545b03c437679eac75830",
+    "JourneyWeb.loader.js": "68b0e46eddd128669e191064f1e0b86af2069d443bad0f33facb2e27034accec",
+    "JourneyWeb.wasm.br": "509165bb4352b12838ad07dbe8ffe9cf6ffb9d81a6d79a149efa5ae97d241400"
+  },
+  "captures": {
+    "preview-instructions.png": "0d70da6458861637fa3278edb0ae07976a7f08816a671c784442f985beb8a689",
+    "preview-intro.png": "36962ccae8440db286e89613e1714513bae415f332cc10f7321bf34569998356",
+    "preview-inti.png": "6461ec9ac2d5179f43bcbda7305febb9aee962162578f1a09d48a638ba1c9ea4",
+    "preview-ra.png": "d7cef1860a3ec727f0c0ad5856ddecc02e46bbde6d8d40e49bdc30e4666966a1",
+    "preview-amaterasu.png": "266b9e58db328d67a5336169a1c1e54129412c4fb6fa0544c3a8896dab917ea4",
+    "preview-zeus.png": "2b0ef579630a16b937468396a197834ae04e9b64d6306e4121474ca981bfcce0",
+    "preview-title.png": "0974b57a599928486c7cefcef13b1dcb0126aba67fe83e75f2d2d6487a99fb7a",
+    "preview-connect.png": "69e289b298f8a348483f17c2a90ad570d4fc8f39bc7f412c5a5dc8fa0cabadda",
+    "preview-connected.png": "722660577c159d6c3fb84820bdc13c321052ffd5ed60712429a968372fb863d1",
+    "preview-simOnly.png": "9ca34d17a39f6d7350193e992c54d473e98574a301a2366b24bf377909039e44"
+  }
+}

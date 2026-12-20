@@ -24,6 +24,14 @@ The [gameplay section](../site/index.html#gameplay) also includes [a guided duel
 
 The second local rehearsal continued after the cut. Amaterasu [finished second](sources/second-room-place.png) and Pachamama won. The [result](sources/second-room-results.png) separates the placement prize from the total credit. The [confirmation](sources/second-room-settlement.png) says “Not anchored.” All 18.00 simulated units reconcile to four player credits of 15.45 in total and a 2.55 reserve. The [60 event IDs](sources/second-room.json) are unique. No token moved. These rehearsal numbers are unrelated to the Devnet match on screen at 01:55.
 
+## Local player
+
+The [screening build](sources/release-preview.json) uses the release motion package on a disposable copy of `e9b781b4`. Unity built WebGL with 0 errors and 44 warnings. These included SDK and older Unity API calls. The [launch dialog](sources/preview-instructions.png) opens the WebGL gateway. Its Play button starts the [intro](sources/preview-intro.png). The following frames come from one continuous browser capture of the updated cast.
+
+[Down the terraces with Inti](sources/preview-inti.png) · [Ra at the ford](sources/preview-ra.png) · [Amaterasu at the gates](sources/preview-amaterasu.png) · [Zeus on Olympus](sources/preview-zeus.png)
+
+The [title](sources/preview-title.png) leads to [the server prompt](sources/preview-connect.png), [Play on this server](sources/preview-connected.png) and the [simulated queue](sources/preview-simOnly.png). The launcher checks the local build files and both servers’ public configuration. No wallet was involved in this check.
+
 ## Evidence boundary
 
 The release team recorded two Devnet sessions in WebGL on macOS using the Phantom extension. The team verified each payment separately when the wallet could not preview the transaction. This presentation uses their captured UI and receipts. Its static site never initiates an approval. See the [W01 accounting](sources/w01.json), [W02 accounting](sources/w02.json) and [source frame hashes](sources/captures.json). Reconciliation used local Git revision `e9b781b4`, including both release documents. The [evidence page](../site/evidence.html) links directly to the transactions.
