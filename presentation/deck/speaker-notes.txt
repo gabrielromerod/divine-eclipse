@@ -1,0 +1,174 @@
+Divine Eclipse · War of the Pantheons
+Solana Blitz v11 · Speaker notes and sources
+
+
+Slide 01    DIVINE ECLIPSE
+──────────────────────────
+
+Notes
+• “Would you trust the god who has to kill you?”
+• Athena asks Amaterasu. You play Amaterasu.
+
+Sources
+• The Pact, opening exchange. See presentation/video/script.md, lines 01 and 07.
+• Divine Eclipse, Solana Blitz v11 event brief in docs/reference/blitz-v11-rules.md.
+• Divine Eclipse key art, Athena and Amaterasu under the eclipse.
+
+
+Slide 02    Why spare a rival?
+──────────────────────────────
+
+Notes
+• If only the winner earned anything, sparing Athena could cost you everything. Then she
+  offers a truce.
+
+Sources
+• Divine Eclipse, docs/06-match-flow.md, Combat and Result.
+• The Pact, Athena’s offer in presentation/video/script.md, line 07.
+• Divine Eclipse key art, Athena with shield and spear.
+
+
+Slide 03    The offer
+─────────────────────
+
+Notes
+• Athena is a bot in this simulation. She offers half the reward. Would you walk into
+  striking distance?
+
+Sources
+• Divine Eclipse, docs/07-economy.md, Divine Contracts.
+• WebGL room m3, art/evidence/online/trio/AllianceTerms-Web.jpg and Agreed-Web.jpg.
+
+
+Slide 04    Rivals again
+────────────────────────
+
+Notes
+• You meet. Athena wins. You finish second and keep your share. We checked all 40 events
+  in this simulation.
+
+Sources
+• WebGL room m3, art/evidence/online/trio/JoinedAltar-Web.jpg and Duel-Web.jpg.
+• Simulated room m3, art/evidence/online/trio/audit.json. Event 35 credited 0.40 each.
+  All 40 event digests matched and all 15 accounts closed at zero. No tokens moved.
+• Divine Eclipse, docs/07-economy.md, Abandonment and redistribution.
+
+
+Slide 05    Four pantheons, sixteen gods
+────────────────────────────────────────
+
+Notes
+• At five minutes the eclipse starts closing in. At twelve, the last relic draws
+  survivors together.
+
+Sources
+• Divine Eclipse, docs/04-pantheons-and-champions.md, Full roster.
+• Divine Eclipse, docs/09-mvp-scope.md, Planned scope, and docs/06-match-flow.md, Combat
+  and The Final Eclipse.
+• Divine Eclipse character art for Zeus, Neith, Pachamama and Raijin.
+
+
+Slide 06    A truce on Solana Devnet
+────────────────────────────────────
+
+Notes
+• We tried the same truce on Devnet. Zeus paid through Phantom, split a reward with Ra
+  and kept fighting without signing again.
+
+Sources
+• WebGL on macOS with Phantom, funded room W01 (m4). See presentation/site/evidence.html
+  and docs/handoff-presentation.md at e9b781b4.
+• The entry prompt and 0.40 provisional credit are original frames from
+  art/evidence/online/blitz/browser/W01Entry4.jpg and W01Allies.jpg.
+• Phantom could not preview the deposits. The tester checked both tickets independently.
+  W01 finalized once despite a balance refresh warning. See docs/22-diagnosis.md, Blitz
+  WebGL approvals.
+
+
+Slide 07    From combat to payout
+─────────────────────────────────
+
+Notes
+• MagicBlock recorded 53 events. The server checked the returned ledger. One Solana
+  transaction paid all four wallets.
+
+Sources
+• Divine Eclipse, docs/08-architecture.md, Multiplayer synchronization and Approved
+  integration.
+• Release e9b781b4, docs/devnet-evidence.md, Deployment and W01 winner payout. The
+  program deployed at slot 535057940.
+• The 14 checkpoints and the returned journal matched the replay. See
+  art/evidence/online/blitz/W01-proof.json.
+• Divine Eclipse key art, Anubis and his scales.
+
+
+Slide 08    Devnet results
+──────────────────────────
+
+Notes
+• Ra won. Zeus kept his share. In a second room, Amaterasu got her ticket back because
+  combat never started. Quitting during play costs you your earnings.
+
+Sources
+• See the e9b781b4 release records in docs/devnet-evidence.md and
+  art/evidence/online/blitz/funded-rooms.json. W01 paid 6.849996 test USDC and retained
+  1.150004 in the treasury. All 15 ledger balances closed at zero.
+• The player paid 2.00 and received 1.394999, a net change of −0.605001. See
+  art/evidence/online/blitz/W01-deltas.json and browser/W01ResultsFinal.jpg.
+• In W02 (m6), an unpaid player left during funding. The payer recovered 2.00 test USDC.
+  The 0.00001 test SOL fee remained separate. See W02-proof.json, W02-deltas.json and
+  browser/W02Refund.jpg.
+
+
+Slide 09    Proposed reserve
+────────────────────────────
+
+Notes
+• Our proposal leaves ninety percent of each ticket for contracts, loot and prizes. The
+  test tokens have no value.
+
+Sources
+• Divine Eclipse, docs/07-economy.md, Ticket and shared pot and Paid armor.
+• The proposed reserve on four tickets is 0.80 test USDC. W01 retained 1.150004 in the
+  treasury overall. The 10% proposal applies only to ticket sales.
+• Divine Eclipse key art, Inti.
+
+
+Slide 10    The next playtest
+─────────────────────────────
+
+Notes
+• Now we want four people in the arena. How many agree to a split? How many actually
+  show up at the altar?
+
+Sources
+• Proposed human playtest. In W01 one WebGL player faced three server bots. See
+  docs/devnet-evidence.md, W01 winner payout.
+• Divine Eclipse, docs/11-open-items.md, Server follow-up and Playtesting and release.
+• Divine Eclipse opening cinematic, Unity arena scene, frame 1772.
+
+
+Slide 11    Our team
+────────────────────
+
+Notes
+• The four of us built Divine Eclipse around one question. After that fight, would you
+  trust Athena again?
+
+Sources
+• Divine Eclipse, project README at e9b781b4, Team.
+• https://github.com/gabrielromerod/divine-eclipse
+• Divine Eclipse key art, Zeus.
+
+
+Slide 12    “I am the dawn.”
+────────────────────────────
+
+Notes
+• Athena says, “You kept your word.” She did. But the truce lasts only until dawn.
+• Pause, then give Amaterasu’s answer and invite the audience to watch The Pact.
+
+Sources
+• The Pact, closing exchange in presentation/video/script.md, lines 35 and 36.
+• English captions in presentation/site/media/the-pact.vtt.
+• Divine Eclipse key art, Amaterasu at dawn.

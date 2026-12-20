@@ -6,11 +6,7 @@
 
 Allow two minutes for 12 slides. Start with Athena’s question, pause on the proposed split, then show the change in Amaterasu’s balance. PowerPoint’s Notes pane contains the spoken cues and sources for each slide.
 
-The PDF opens with the same 12 slides for projection. To read the notes, open the PDF’s **Attachments** panel, usually marked with a paperclip. Open or save **speaker-notes.txt**. This UTF-8 file contains the same cues and sources in slide order. Some browser viewers hide attachments. A desktop PDF reader with attachment support can open the file, or you can extract it with Poppler from `deck/`.
-
-```sh
-pdfdetach -savefile speaker-notes.txt divine-eclipse.pdf
-```
+On a phone, [read the speaker notes and sources](speaker-notes.txt). The PDF opens with the same 12 slides for projection. Its **Attachments** panel, usually marked with a paperclip, contains an identical copy of **speaker-notes.txt**.
 
 On slide 12, **Watch The Pact** opens the 2 minute 45 second film. Keep `deck/` and `site/` together in the presentation directory. Both exports use the relative link `../site/media/the-pact.mp4`. If the viewer blocks local links, open that file directly. [English captions](../site/media/the-pact.vtt) sit alongside the film. Slide 11 links to the project repository, which may require access.
 
@@ -33,7 +29,7 @@ Run from `presentation/` in a full repository checkout. The released PowerPoint 
 DECK_USE_PACKAGE=1 bash tools/deck/rebuild.sh offline-01
 ```
 
-Use a fresh revision name each time. The build leaves the released pair untouched. Inspect `.work/deck/offline-01/pptx-sheet.jpg` and `pdf-sheet.jpg`, then check each full-size PNG in `pptx/` and `pdf/`. Copy the matching files from `validated/` to `deck/` after review.
+Use a fresh revision name each time. The build leaves the released files untouched. Inspect `.work/deck/offline-01/pptx-sheet.jpg` and `pdf-sheet.jpg`, then check each full-size PNG in `pptx/` and `pdf/`. After review, copy the PPTX, PDF and `speaker-notes.txt` from `validated/` to `deck/`.
 
 ### Local dependencies
 
@@ -58,13 +54,13 @@ DECK_EVIDENCE_DIR="$release_checkout/docs" bash tools/deck/rebuild.sh release-01
 
 ## Verify the results
 
-The build extracts the attached notes, compares them with the PowerPoint notes and renders all 12 PDF pages before and after attachment. It requires identical pixels, text, link positions and targets. The PDF should open without a side panel. To check the print layout, Impress also exports the PowerPoint notes to `notes-review/divine-eclipse.pdf` under the selected revision. Each page must include the slide preview, cues and sources. This review copy stays outside the released pair.
+The build extracts `speaker-notes.txt` from the finished PDF, verifies the copy byte for byte and compares all 12 sets of cues and sources with the PowerPoint notes. It renders each PDF page before and after attachment and requires identical pixels, text, link positions and targets. The PDF should open without a side panel. To check the print layout, Impress also exports the PowerPoint notes to `notes-review/divine-eclipse.pdf` under the selected revision. Each page must include the slide preview, cues and sources. This review copy stays outside the release.
 
 [check.py](../tools/deck/check.py) checks native text, notes, 11 link targets, font embedding, slide bounds, overlap, exact images, team names and the gameplay audit. With release evidence it also compares the ticket, journal, settlement and refund receipts to the original room records. It reconciles test USDC and test SOL fees against the wallet snapshots before and after each room, then checks both results against `funded-rooms.json`. [review.mjs](../tools/deck/review.mjs) compares each independent PowerPoint and PDF render at 1280 × 720. The full review uses Artifact Tool and LibreOffice. Microsoft PowerPoint itself has not been tested.
 
 ### Quick offline check
 
-Run the following from `presentation/` against the released pair. It takes no revision name and needs only Python, PyMuPDF and FFmpeg’s `ffprobe`. It checks the actual clickable text and local paths on slides 8 and 12 in both files, compares the PDF attachment with all 12 PowerPoint notes and inspects the linked film’s duration, video, audio and caption timing. It reads local files without launching a viewer or connecting to a network.
+Run the following from `presentation/` against the released files. It takes no revision name and needs only Python, PyMuPDF and FFmpeg’s `ffprobe`. It checks the actual clickable text and local paths on slides 8 and 12 in both decks, compares the PDF attachment with `speaker-notes.txt` and all 12 PowerPoint notes, and inspects the linked film’s duration, video, audio and caption timing. It reads local files without launching a viewer or connecting to a network.
 
 ```sh
 .work/env/bin/python -B tools/deck/check.py

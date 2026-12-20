@@ -15,7 +15,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 import pymupdf as pdf
-from notes import ATTACHMENT, check_attachment
+from notes import check_attachment, check_notes_copy
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT.parent / 'art/evidence/online'
@@ -108,8 +108,7 @@ def check_released(require_film):
             else:
                 assert path.is_file()
             print(f'Both exports link “{label}” to {target} on slide {nr}.')
-        assert document.embfile_names() == [ATTACHMENT]
-        sections = document.embfile_get(ATTACHMENT).decode('utf-8').split('\nSlide ')[1:]
+        sections = check_notes_copy(document).decode('utf-8').split('\nSlide ')[1:]
         assert len(sections) == 12
         for nr, block in enumerate(sections, 1):
             assert block.startswith(f'{nr:02} ')
@@ -117,7 +116,7 @@ def check_released(require_film):
             body, = (s for s in xml.findall('.//p:sp', NS) if s.find('.//p:ph[@type="body"]', NS) is not None)
             native = ''.join(text(p) for p in body.findall('p:txBody/a:p', NS))
             assert words(native) == words(block.split('\n', 2)[2].replace('•', '')), ('Notes mismatch', nr)
-        print('All 12 sets of speaker notes and sources match the PDF attachment.')
+        print('All 12 sets of PowerPoint notes and sources match the PDF attachment and standalone text file.')
     verify_film(require_film, movie)
 
 

@@ -46,4 +46,4 @@ if grep -q 'embedded_font_' "$work/render.log"; then
   exit 1
 fi
 "$RUNTIME_NODE" tools/deck/review.mjs "$work"
-printf 'Review both PNG sets under %s before copying the pair from validated/.\n' "$work"
+printf 'Review both PNG sets under %s before copying the PPTX, PDF and speaker-notes.txt from validated/.\n' "$work"

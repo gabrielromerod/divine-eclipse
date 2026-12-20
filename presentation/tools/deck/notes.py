@@ -1,4 +1,4 @@
-"""Keep the audience view intact and let the speaker open a UTF-8 attachment."""
+"""Package the same UTF-8 speaker notes inside the PDF and alongside it."""
 from __future__ import annotations
 
 import argparse
@@ -25,6 +25,21 @@ def speaker_notes(manifest):
     return ('\n'.join(lines) + '\n').encode('utf-8')
 
 
+def write_notes_copy(pdf_path):
+    """Read back the saved PDF to preserve the exact attachment bytes."""
+    with pdf.open(pdf_path) as document:
+        assert document.embfile_names() == [ATTACHMENT]
+        pdf_path.with_name(ATTACHMENT).write_bytes(document.embfile_get(ATTACHMENT))
+
+
+def check_notes_copy(document):
+    assert document.embfile_names() == [ATTACHMENT]
+    raw = document.embfile_get(ATTACHMENT)
+    copy = Path(document.name).with_name(ATTACHMENT)
+    assert copy.read_bytes() == raw, f'{copy} differs from the PDF attachment.'
+    return raw
+
+
 def attach(folder):
     manifest = json.loads((folder / 'manifest.json').read_text(encoding='utf-8'))
     source = folder / 'stage/projection.pdf'
@@ -41,11 +56,11 @@ def attach(folder):
         options = pdf.mupdf.PdfWriteOptions()
         options.do_preserve_metadata = 1
         pdf.mupdf.pdf_save_document(pdf.mupdf.PdfDocument(document.this), str(destination), options)
+    write_notes_copy(destination)
 
 
 def check_attachment(folder, document, manifest):
-    assert document.embfile_names() == [ATTACHMENT]
-    raw = document.embfile_get(ATTACHMENT)
+    raw = check_notes_copy(document)
     assert raw == speaker_notes(manifest), 'Attached cues or sources differ from the slide notes.'
     assert raw.decode('utf-8').count('\nSlide ') == len(manifest)
     # Verify the actual PDF attachment leaves every audience-facing page and
@@ -59,7 +74,7 @@ def check_attachment(folder, document, manifest):
             assert before.get_links() == after.get_links(), ('Changed links', before.number + 1)
             assert before.get_pixmap(dpi=96).samples == after.get_pixmap(dpi=96).samples, (
                 'Attachment changed the projection', before.number + 1)
-    print('Extracted UTF-8 notes and sources for 12 slides. All rendered pixels and links match the projection.')
+    print('Verified identical attached and standalone notes for 12 slides. All pixels and links match the projection.')
 
 
 if __name__ == '__main__':
