@@ -20,7 +20,7 @@ namespace DivineEclipse.Chain
         static SolanaWalletAdapter active;
 #endif
         static bool busy;
-        static int generation;
+        static volatile int generation;
 
         public static bool Connected=>!string.IsNullOrEmpty(Address);
         public static bool External=>Connected;
@@ -40,7 +40,7 @@ namespace DivineEclipse.Chain
         static async Task<T> Prompt<T>(Func<Task<T>> request,string code)
         {
             if(busy)throw new InvalidOperationException("WALLET_BUSY");
-            int handle=generation;
+            int handle=++generation;
             busy=true;
             try
             {
@@ -48,9 +48,12 @@ namespace DivineEclipse.Chain
                 if(await Task.WhenAny(job,Task.Delay(90000))!=job)throw new TimeoutException();
                 var result=await job;
                 if(handle!=generation)throw new OperationCanceledException();
+#if UNITY_ANDROID && !UNITY_EDITOR
+                if(result is not null)ReturnToGame(handle);
+#endif
                 return result;
             }
-            catch(TimeoutException){Disconnect();throw new InvalidOperationException("WALLET_TIMEOUT");}
+            catch(TimeoutException)when(handle==generation){Disconnect();throw new InvalidOperationException("WALLET_TIMEOUT");}
             catch(Exception)when(handle==generation){throw new InvalidOperationException(code);}
             finally{busy=false;}
         }
