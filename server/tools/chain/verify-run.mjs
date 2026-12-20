@@ -18,7 +18,9 @@ export async function verifyRun(report){
   assert.equal(value.length,signatures.length);
   assert.ok(value.every(s=>s&&s.err===null&&['confirmed','finalized'].includes(s.confirmationStatus)));
   for(const [i,{request:q,proof:p}] of audit.jobs.entries()){
-    await pause(330);
+    // Public Devnet advertised a ten-read budget for getTransaction in the Blitz audit.
+    // Pace only the offline receipt scan, leaving the live settlement worker independent.
+    if(i>0)await pause(1250);
     const tx=p.baseSignature?await commitTransaction(base,signatures[i]):
       await base.getTransaction(signatures[i],{commitment:'confirmed',maxSupportedTransactionVersion:0});
     assert.ok(tx?.meta&&tx.meta.err===null&&tx.transaction.signatures[0]===signatures[i]);
