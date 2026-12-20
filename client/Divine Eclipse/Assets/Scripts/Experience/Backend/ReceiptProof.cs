@@ -36,6 +36,18 @@ namespace DivineEclipse.Experience
                 prior.state!=next.state||prior.payout!=next.payout))
                 throw new InvalidOperationException("BAD_RESPONSE");
         }
+        // An outcome may arrive before the proof refresh or omit this wallet entirely.
+        // Only the verified proof can mark a funded receipt complete or enable its links.
+        public static void ApplyOutcome(Receipt r,ProofReply proof,string wallet,string paid)
+        {
+            if(!string.IsNullOrEmpty(paid)&&
+               (r.mode!="solana"||r.payout<=0||!Signature(paid)||
+                proof?.anchored==true&&paid!=proof.settlement))
+                throw new InvalidOperationException("BAD_RESPONSE");
+            if(proof!=null)Apply(r,proof,wallet);
+            if(string.IsNullOrEmpty(r.transaction)&&!string.IsNullOrEmpty(paid))r.transaction=paid;
+        }
+
         public static void Apply(Receipt r,ProofReply proof,string wallet=null)
         {
             bool funded=r.mode=="solana";

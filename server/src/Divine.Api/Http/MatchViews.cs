@@ -1,4 +1,5 @@
 using Divine.Core;
+using Divine.Persistence;
 
 namespace Divine.Api.Http
 {
@@ -26,7 +27,7 @@ namespace Divine.Api.Http
             }),
         };
 
-        public static object Outcome(MatchEntry entry, IReadOnlyDictionary<string, string>? transactions = null)
+        public static object Outcome(MatchEntry entry, ChainTransferLog? transfers = null)
         {
             Settlement result = entry.Match.Result ?? throw new InvalidOperationException("NOT_ENDED");
             return new
@@ -45,7 +46,13 @@ namespace Divine.Api.Http
                     payout = result.Payouts.TryGetValue(wallet, out long p) ? p : 0L,
                 }),
                 platformReserve = result.PlatformReserve,
-                transactions = transactions ?? new Dictionary<string, string>(),
+                // A signed attempt may be waiting for confirmation. Only paid entries are receipts.
+                transactions = entry.Mode == "solana" && transfers != null
+                    ? transfers.Room(entry.Id)
+                        .Where(t => t.Status == "paid" && !string.IsNullOrWhiteSpace(t.Signature)
+                            && t.Amount > 0 && result.Payouts.GetValueOrDefault(t.Wallet) == t.Amount)
+                        .ToDictionary(t => t.Wallet, t => t.Signature)
+                    : new Dictionary<string, string>(),
             };
         }
 
