@@ -16,7 +16,7 @@ Across the Nile, Ra opens the solar disk. Horus sees the field through a golden 
 
 In the Andes, Inti rises over the ridge. Pachamama splits the earth and tendrils reach upward. Viracocha parts white sea foam. Supay watches through smoke, two embers burning in the dark. Cut from the shared contract to a solo altar tick and a relic delivery.
 
-Japan answers with dawn rays from Amaterasu, a sea gale from Susanoo, a silver moon in mist behind Tsukuyomi and a drum stroke that forks into violet lightning from Raijin. Cut to real attacks. Follow the shrinking perimeter back to the last relic. Leave a beat for the cost of this fight.
+Japan answers with dawn rays from Amaterasu, a sea gale from Susanoo, a silver moon in mist behind Tsukuyomi and a drum stroke that forks into violet lightning from Raijin. Follow Amaterasu through the shrine gates as the safe zone shrinks. In the guided scene, an attack stops Zeus from claiming the last relic. Return to the duel in m3. Leave a beat for the cost of this fight.
 
 ## Act III | The stakes, 01:55 to 02:45
 

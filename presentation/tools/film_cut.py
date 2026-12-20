@@ -169,6 +169,12 @@ def story(shot,f,src):
     if shot.key=='Storm':grade*=1-.554*smooth(.873,1,u)
     x,y=grid(orig.shape[1],orig.shape[0])
     grade*=clip(1.08-.76*(x-.5)**2-.53*(y-.46)**2)[:,:,None]
+    # The eclipse overtakes the moving runners. Roll off the direct light
+    # before the fast patterns of the steps and marble fill the 4:5 frame.
+    shoulder={'Steps':.325,'River':.219,'Gates':.295,'Storm':.435}.get(shot.key)
+    if shoulder:
+        grade=clip(grade)
+        grade=grade*(1-shoulder*grade)+shoulder*rgb([.008,.018,.032])
     return both(sat(grade*255),.50)
 @lru_cache(22)
 def linen(name,w,h):

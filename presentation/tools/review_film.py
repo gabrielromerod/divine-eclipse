@@ -101,7 +101,8 @@ def loudness(path):
     cmd = ["ffmpeg", "-hide_banner", "-nostdin", "-nostats", "-xerror", "-threads", "2", "-i", str(path),
            "-map", "0:a:0", "-af", "loudnorm=I=-14:TP=-1.5:LRA=10:print_format=json", "-f", "null", "-"]
     log = subprocess.run(cmd, text=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True)
-    stats = json.loads(log.stderr[log.stderr.rfind("{"):])
+    # ffmpeg can append the muxer summary after the JSON on stderr.
+    stats, _ = json.JSONDecoder().raw_decode(log.stderr[log.stderr.rindex("{"):])
     integrated = float(stats["input_i"])
     peak = float(stats["input_tp"])
     assert abs(integrated + 14) < .45 and peak < -1, (integrated, peak)

@@ -1,0 +1,16 @@
+{
+  "original": "93c1c8624638e421610f2fcff2faed2e561a8df602862a7f24e0c41cae7f2265",
+  "described": "455c3d4f161029bf8cb75c56ce00d0d7c9f85b18c7c9c0b0eb41e3c18cf8544b",
+  "extendedFramesCompared": 8757,
+  "thumbnail": [
+    160,
+    90
+  ],
+  "meanAbsoluteLumaError": 0.22012,
+  "worstFrameMean": 0.88097,
+  "checkedAudioSpans": 24,
+  "minimumMonoCorrelation": 0.99878,
+  "captionsChecked": 88,
+  "nativeDescriptionCues": 44,
+  "pauses": 23
+}
