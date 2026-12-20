@@ -65,6 +65,11 @@ namespace Divine.Api.Chain
                 await pump.Prepare(f,Ticket(i),request,stop);
                 return true;
             }
+            // The program receipts agree with the ledger and every outstanding quote is
+            // waiting for a human. Avoid polling Devnet at the sender's 200 ms cadence.
+            // Signed tickets still reconcile through the in-flight path on the next read.
+            store.Save(f.Record with {Status="pending",RetryAt=f.Time+1,
+                FirstFailure=null,Failures=0,Reason=""});
             return true;
         }
     }

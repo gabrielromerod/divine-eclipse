@@ -1,0 +1,12 @@
+{
+  "id": "m1",
+  "cluster": "devnet",
+  "check": "return",
+  "slot": 535070270,
+  "formerRpcError": -32015,
+  "receiptVersion": 1,
+  "proof": {
+    "status": "confirmed",
+    "landed": "1RDvSDT8e22GPhUARiEWwRnHv7ssxrmLiTZWbtpsriRLFJBvvHGTrC4iCqgDa5a1rgHdqrXHXnnuXWL8Hj6YPzZ"
+  }
+}

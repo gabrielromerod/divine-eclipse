@@ -30,14 +30,14 @@
   },
   "server": {
     "Debug": {
-      "total": 285,
-      "passed": 285,
+      "total": 286,
+      "passed": 286,
       "failed": 0,
       "notExecuted": 0
     },
     "Release": {
-      "total": 285,
-      "passed": 285,
+      "total": 286,
+      "passed": 286,
       "failed": 0,
       "notExecuted": 0
     },
@@ -47,10 +47,13 @@
       "Divine.Tests.Api.SignedSeatTests.SignedSeatsReconcileThroughThePublicApi(timeout: False)",
       "Divine.Tests.Chain.OutcomeSignatureTests.DepositsAndLateRefundsUseOnlyThisRoomsPaidSignatures(cancelled: True)",
       "Divine.Tests.Chain.OutcomeSignatureTests.DepositsAndLateRefundsUseOnlyThisRoomsPaidSignatures(cancelled: False)"
+    ],
+    "fundingTests": [
+      "Divine.Tests.Chain.ProofTests.FundingPollsOnlyOncePerSecondWhenWaitingForThePlayer"
     ]
   },
   "node": {
-    "bridge": 36,
+    "bridge": 37,
     "web-wallet": 6,
     "online": 10
   },

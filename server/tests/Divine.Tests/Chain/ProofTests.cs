@@ -8,6 +8,25 @@ namespace Divine.Tests.Chain
     public sealed class ProofTests
     {
         [Fact]
+        public async Task FundingPollsOnlyOncePerSecondWhenWaitingForThePlayer()
+        {
+            using var rig=new ProofRig(waiting:true);
+            for(int n=0;n<5;n++)await rig.Step();
+            Assert.Equal("complete",rig.Jobs.All("m1").Single(j=>j.Id=="open").State);
+            Assert.Empty(rig.Store.Due(rig.Now));
+            Assert.Single(rig.Store.Due(rig.Now+1));
+            rig.Store.Quote("m1",0,"north",2_000_000);
+            await rig.Step();
+            var offer=rig.Jobs.All("m1").Single(j=>j.Id=="deposit:0");
+            Assert.Equal("offered",offer.State);
+            await rig.Step();
+            Assert.Empty(rig.Store.Due(rig.Now));
+            Assert.Single(rig.Store.Due(rig.Now+1));
+            Assert.Equal(1,rig.Er.Sent);
+            Assert.Equal(0,rig.Er.Paid);
+        }
+
+        [Fact]
         public async Task ShortOutageThenAutomaticPayment()
         {
             using var rig=new ProofRig();

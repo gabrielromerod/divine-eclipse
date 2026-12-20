@@ -11,6 +11,10 @@
     "sha256": "664d5fcc56273132409928c15df8f2efec697ce439fab9f478692b1fba142a81",
     "sourcePngSha256": "1148512fe497cbf018ec421b59e75d9ef09323f408347a8c6bd5fb7bb1b5666f"
   },
+  "M1Declined.jpg": {
+    "sha256": "0fa7d2d6bba768d0e4083c02ecd77163ce5ab382c3b746ffde59f3b3ba642ba3",
+    "sourcePngSha256": "f83cfc458cfb69dc82a9ed9980dad2c2e7037b716d7abfd7c5859f4322fc13cc"
+  },
   "Menu.jpg": {
     "sha256": "f2bd8ba50b5b21e96c8265f5fa9f3ac7c4eae6a3324ba504bdfb6821b880e3a2",
     "sourcePngSha256": "4c1ad59ba32c269acdb96da6e89a6136ecf6606c465f3c14c95d416f2b92339d"
@@ -27,8 +31,48 @@
     "sha256": "946b6eaaa1d78436b48642eb3031582af6f7dd272aad57ce35dacbe0f2ba8585",
     "sourcePngSha256": "697948b2b8dc77295b3fa8d2175b2f45f7018b32c35347f0c5e80a93b462efc7"
   },
+  "SecureLoot.jpg": {
+    "sha256": "08e072bf4192a36c175ed39dc95aa36e4161c268ec11d2ea5af12c30645521c4",
+    "sourcePngSha256": "4127655de60bfc3b73768c2da960d81482e547e5ff9ac751b14cb2eac5cc3a6f"
+  },
   "Server.jpg": {
     "sha256": "87be3c65c38cff16f1702e78b5153e4e0110c8361d01fbbcd6d983bfd1800d47",
     "sourcePngSha256": "268de7a2ee96f9c2e855860f84c3757a00b90ff7cd4e38ceaa4e4031484a60ff"
+  },
+  "Training24.jpg": {
+    "sha256": "0b8578c8650d1f037a86d4870bd9d10e72d157e58816e961f823c33eead030d7",
+    "sourcePngSha256": "aea573a0f824b0c57aa4f2dcf348e68507e0c4acc038ba558087ee1e56f62bf5"
+  },
+  "W01Entry.jpg": {
+    "sha256": "577d6adfd8becad84f9365125c1ce900663daa3fc2e11e6c6bfa5e7c8df0c0ea",
+    "sourcePngSha256": "bfb98ff5218b54c4fe6062c197e3156513b3692a6dc93e5e8cd5f3910bf038a9"
+  },
+  "W01Loadout.jpg": {
+    "sha256": "218f4f8e4900e316b977b603f2e5f3dce0d4ce9cfcca0e10b9bd841d591a336a",
+    "sourcePngSha256": "912f74412b9b6d44d5036d515d945fcada5d088b26d2f8ab067fb5941b72f295"
+  },
+  "WalletReady.jpg": {
+    "sha256": "7b9eba8504dd324122aedacb0060d083fd3617613590b52f44924fe78b2b29b9",
+    "sourcePngSha256": "3c4f0180bdaf41d073b448e5056d63a445629fce5fcbebf25826fb1cc1011a69"
+  },
+  "WhilePlaying.jpg": {
+    "sha256": "28f798e576d2fa691d429452308bd722366197fda3f82cfb8dc1aa9045d17ae3",
+    "sourcePngSha256": "49268100dcab0887b3595347337690a569f4f32d8ca9c905060215397cf8b0af"
+  },
+  "lesson-13.jpg": {
+    "sha256": "50e2cefa8c740e0320d8e4552c37ae58d9d0cbaf745da43e50eb9f9cc5bdf50f",
+    "sourcePngSha256": "86e0e8fb81ef8d90991119fb050340aa79ec45af12c234f838501db3cc45cdc9"
+  },
+  "lesson-22.jpg": {
+    "sha256": "a41f9894fdddcd210ac209fe88aae9207d65740958b87ed923cc1f541c9dfa3a",
+    "sourcePngSha256": "e39ee95c0468cb54a55d87c093c8d55f5f746aa47ad007e547a6bf88f0860b10"
+  },
+  "lesson-30.jpg": {
+    "sha256": "abdcb170986a692cd801c8e7ce4134caab5202a713e1b4bf64d9a32dddd59e17",
+    "sourcePngSha256": "7cc7d348b01356e1b991918936e1a81e2022b37985780e4954451e8a99d234e2"
+  },
+  "lesson-8.jpg": {
+    "sha256": "bcd6aaf6f947e3c55529bb57e2d0a722c345dfa31a6065981a8d34359be43286",
+    "sourcePngSha256": "6c8c649fa7580d17475282b42807c2d3ef67a39c0ff7c7ec6580360b731da8b2"
   }
 }

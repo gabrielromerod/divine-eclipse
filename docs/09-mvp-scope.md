@@ -24,7 +24,7 @@ The original design specified four champions, one per pantheon. The [approved on
 
 ### Verified before funded play
 
-- [x] [Build the local players](22-diagnosis.md#player-builds) and pass [285 server tests in each configuration, 141 Edit Mode tests and four Play Mode tests](../art/evidence/online/blitz/final.json).
+- [x] [Build the local players](22-diagnosis.md#player-builds) and pass [286 server tests in each configuration, 141 Edit Mode tests and four Play Mode tests](../art/evidence/online/blitz/final.json).
 - [x] [Complete a simulated match](../art/evidence/online/unity-network.txt) through Menu, reconnect over WebSocket and close every account at zero. [Restart tests](22-diagnosis.md#recovery-checks) cover the 60-second window, expiry and cancellation after unsafe recovery.
 - [x] [Exercise altar control and cooperative completion](22-diagnosis.md#rule-checks) locally. Control pays 0.05 every 15 seconds, pauses during interruption and caps at eight ticks.
 - [x] [Verify refund correction and replay protection offline](22-diagnosis.md#cancellation-after-a-provisional-result), including a lost response after execution.

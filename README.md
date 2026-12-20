@@ -103,7 +103,7 @@ flowchart LR
 | --- | --- |
 | Game | [16 champions](art/evidence/online/android-devnet/Draft.jpg), [four regions and a central sanctuary](docs/05-map-and-eclipse.md), [narrated training](art/evidence/ui/tutorial.mp4) and [local practice](docs/06-match-flow.md#local-arena-practice). |
 | Online | The [.NET 10 server](docs/08-architecture.md#current-implementation) runs combat at 30 Hz. [WebGL, Mac and Android](docs/22-diagnosis.md#three-unity-clients-in-one-room) have shared a simulated match. [Bot difficulty](docs/22-diagnosis.md#bot-calibration), [reconnect and recovery](docs/22-diagnosis.md#recovery-checks) work in simulation. |
-| Tests | [285 server tests each in Debug and Release, 141 Unity Edit Mode and 4 Play Mode tests passed](art/evidence/online/blitz/final.json). The [Menu loopback](art/evidence/online/blitz/menu-loopback.txt) closed all 16 balances at zero. |
+| Tests | [286 server tests each in Debug and Release, 141 Unity Edit Mode and 4 Play Mode tests passed](art/evidence/online/blitz/final.json). The [Menu loopback](art/evidence/online/blitz/menu-loopback.txt) closed all 16 balances at zero. |
 | Mac and WebGL | [Native Apple Silicon](art/evidence/online/blitz/mac-build.json) plays with simulated funds. [WebGL](art/evidence/online/blitz/web-build.json) also supports the [Phantom extension](docs/17-wallet-and-solana-sdk.md#browser-connection) on a Devnet server. |
 | Android | [Simulated multiplayer, reconnect](docs/22-diagnosis.md#blitz-on-the-huawei), [settlement](art/evidence/online/android-devnet/Receipt.jpg) and [restart](docs/22-diagnosis.md#server-restart-on-the-huawei) tested on a Huawei. Funded play unverified. |
 | iPhone | [No signed build or device available](docs/22-diagnosis.md#player-builds). |

@@ -79,6 +79,18 @@ test('only a verified DLP full-state commit can replace missing ER transaction h
   await assert.rejects(()=>locateCommit(rpc,q,'different'),/COMMIT_MISMATCH/);
 });
 
+test('Devnet v1 commit lookup still rejects an unrelated validator',async()=>{
+  const rpc={getTransaction:async (s,options)=>{
+    assert.equal(options.maxSupportedTransactionVersion,1);
+    assert.equal(options.commitment,'confirmed');
+    const tx=commit({signer:s==='landed'?validator:treasury});
+    tx.transaction.signatures=[s];
+    return {...tx,version:1};
+  }};
+  assert.equal(await locateCommit(rpc,q,'landed'),'landed');
+  await assert.rejects(()=>locateCommit(rpc,q,'wrong'),/COMMIT_MISMATCH/);
+});
+
 test('an SDK signature cannot turn malformed full-state bytes into a checkpoint',async()=>{
   const corrupt=[
     {kind:1,edit:b=>b.subarray(0,25)},
