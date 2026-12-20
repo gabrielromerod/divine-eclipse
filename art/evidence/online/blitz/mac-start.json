@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-20T07:59:08.703031+00:00",
+  "binarySha256": "a3fbce77e610f7ac9c0b6af002eb37af3e0a9444c93c7962cee584bbc0ba0dc7",
+  "type": "Native Mac startup, batch mode, no player inputs or match",
+  "secondsObserved": 25.65,
+  "runningAtStop": true,
+  "exitAfterRequestedStop": 0,
+  "engine": "6000.7.0f1",
+  "metal": true,
+  "engineLoaded": true,
+  "crashes": 0,
+  "exceptions": 0,
+  "graphicsErrors": 0,
+  "logSize": 4196
+}

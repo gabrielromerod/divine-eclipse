@@ -10,7 +10,7 @@ Use the [release checkout](../README.md#run-the-release-on-a-mac) on the build M
 
 | Player | Local path from the release root | Evidence |
 | --- | --- | --- |
-| Native Mac | `client/Divine Eclipse/Build/Blitz/Divine Eclipse.app` | [Apple Silicon build and signature](../art/evidence/online/blitz/mac-build.json) |
+| Native Mac | `client/Divine Eclipse/Build/Blitz/Divine Eclipse.app` | [Apple Silicon build and signature](../art/evidence/online/blitz/mac-build.json) and [Metal startup](../art/evidence/online/blitz/mac-start.json). This run checked startup only. |
 | WebGL | `client/Divine Eclipse/Build/Blitz/JourneyWeb/index.html` | [Files served through the gateway](../art/evidence/online/blitz/gateway.json). Open the URL above with the server running. |
 | Android | `client/Divine Eclipse/Build/Blitz/DivineEclipse.apk` | [Signed ARM64 development build](../art/evidence/online/blitz/android-build.json) and [matching phone package](../art/evidence/online/android-devnet/install.json) |
 

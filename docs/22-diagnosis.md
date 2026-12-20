@@ -15,10 +15,14 @@ Unity 6000.7.0f1 built Menu, SunTrial and Arena_MVP from separate copies of the 
 | Player | Build errors / warnings | Verification |
 | --- | --- | --- |
 | [WebGL](../art/evidence/online/blitz/web-build.json) | 0 / 44 | 1,606 matched imports. The [gateway](../art/evidence/online/blitz/gateway.json) served the exact six requested files and the configured Devnet program. |
-| [Mac](../art/evidence/online/blitz/mac-build.json) | 0 / 50 | 1,599 matched imports. The app passed deep, strict code signature verification. |
+| [Mac](../art/evidence/online/blitz/mac-build.json) | 0 / 50 | 1,599 matched imports. The app passed deep, strict code signature verification. The [startup check](../art/evidence/online/blitz/mac-start.json) ran the same binary with Metal for 25.65 seconds. It exited cleanly on request. No player inputs or match in this check. |
 | [Android](../art/evidence/online/blitz/android-build.json) | 0 / 43 | The debug APK passed v2 signature validation and the IL2CPP, ARM64 and cleartext policy checks. |
 
 [Package inspection](../client/Tools/audit_player.py) found no matching plaintext keys in 11 Web files, 248 Mac files or 1,373 APK entries. This scan covers the encodings in the script. All three build reports record the default offline simulation.
+
+### Release history check
+
+Gitleaks 8.30.1 reported zero findings for the new commits from `5b1a50da` through `a81c90ca`. A separate scan of all 203 commits through that revision flagged nine older values. The four [lab outputs](../art/evidence/online/maintenance/lab-before.json) store [API assembly checksums](../server/tools/chain/lab-build.mjs). The four simulated phone audits store [public room identifiers](../server/tools/chain/audit-db.mjs) under `exitJournal.modeKey`. The [ticket fixture](../client/Divine%20Eclipse/Assets/Scripts/Experience/Tests/OnlineWalletTests.cs) supplies a public [room address seed](../client/Divine%20Eclipse/Assets/Scripts/Chain/TicketPayment.cs). None of these nine values is a signing credential. No exclusions were added.
 
 ### Blitz on the Huawei
 
