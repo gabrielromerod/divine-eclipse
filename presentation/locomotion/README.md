@@ -11,8 +11,15 @@ The original pose comes from `5aa754b4`. This branch started at `5b1a50da`, whic
 - The [locomotion solver](../../art/blender/scripts/gait.py) swings an arm against the same-side leg, bends the elbow and rolls the grip inward. The thumb stays on the upper side of the hand. The [hand geometry](../../art/blender/scripts/form.py) and the [grip fitting](../../art/blender/scripts/fittings.py) distinguish a loose hand from a hand holding an object. The fingers are modeled in their pose. There is no runtime finger tracking.
 - At 30 frames per second the run lasts 18 intervals, and the walk lasts 32. Their closing poses repeat the first frame. Playback omits that duplicate. Both clips stay in place. The running pace follows the class. The walk is authored for 1.425 m/s. This is a reference speed for animation.
 - Poseidon, Anubis, Viracocha and Pachamama also have a corrected resting grip to avoid an upward palm during blends. A wider path keeps Ares's free hand clear of his thigh armor. The [Blender scenes](../../art/blender/source) and [exporter](../../art/blender/scripts/locomotion.py) are the source.
-- The [Unity package](divine-eclipse-motion.unitypackage) is for **Unity 6000.7.0f1** and this game's existing assets. Import into a clean test checkout with **Assets → Import Package → Custom Package**. Review the [72 paths and GUIDs](checks/package.json) before accepting replacements. The 56 replacements preserve their existing GUIDs at local main revision `da2271f9`. The 16 Walk clips have new paths and unique IDs. The package contains 16 existing humanoid models, 16 runs, 16 walks, 16 controllers, four updated idle clips and four matching prefabs. Leave the other art and scenes in place.
-- In the Animator, preview `DE_<God>_Anim_Walk` or `DE_<God>_Anim_Run` on the corresponding prefab. The extra Walk state can be selected explicitly. [PracticeActor](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeActor.cs) and [PrologueCast](../../client/Divine%20Eclipse/Assets/Scripts/Menu/Prologue/PrologueCast.cs) still request Run when moving. The [test WebGL build](checks/web-build.json) included these assets. Its single warning concerned Unity Dashboard services on the unlinked copy. The product branch and its shipped players have not been patched by this presentation branch.
+
+## Choose one Unity package
+
+Use Unity **6000.7.0f1** and a clean copy of the game. Choose **Assets → Import Package → Custom Package** and review the replacement list. Both files carry the same poses. Import only one. Neither one edits game logic.
+
+- **[Release package](divine-eclipse-release.unitypackage)** for the current game. Its 56 assets include 16 humanoid models, 16 runs, four corrected idles, four matching prefabs and 16 new standalone Walk clips. Existing controller files stay unchanged. [A batch import](checks/release-import.json) on a disposable copy of `e9b781b4` matched every included file and GUID. [The arena contact sheet](checks/release-arena.jpg) shows all 16 characters at rest. The game's existing validator exercised 160 states, including each Run, and confirmed 48 ability releases. Select the Walk clip in the Project window to preview it.
+- **[Animation review package](divine-eclipse-motion.unitypackage)** for playing all 32 cycles in the Animator. This version also replaces 16 controllers to add explicit `DE_<God>_Anim_Walk` states. See the [72 paths and GUIDs](checks/package.json) and [screening build](checks/web-build.json). The WebGL build had one Dashboard warning on the unlinked screening copy. [ImportReview](../../client/Divine%20Eclipse/Assets/Editor/Art/ImportReview.cs) expects exactly ten states per controller, so use the release package for that check.
+
+[PracticeActor](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PracticeActor.cs) and [PrologueCast](../../client/Divine%20Eclipse/Assets/Scripts/Menu/Prologue/PrologueCast.cs) select Run while moving. In the game, slower travel uses the same run at a different playback rate. Using a separate Walk at runtime would also require a corresponding ground-contact track in [SupportImport](../../client/Divine%20Eclipse/Assets/Editor/Art/SupportImport.cs) and [PoseFooting](../../client/Divine%20Eclipse/Assets/Scripts/Visuals/PoseFooting.cs). The product checkout and its distributed builds are unchanged.
 
 ## Checks
 
@@ -40,3 +47,14 @@ Use Blender 5.2, Python with the dependencies in the [showcase instructions](../
 4. In `presentation/`, run `python tools/letters.py` to prepare the fonts. Run Blender with `--background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/verify_surfaces.py`. Run it again with `--python tools/travel_camera.py --` for both views of every pose. Run `python tools/motion_checks.py` for the elbow labels, then `python tools/queue_motion.py`. Repeat the measurement command to include the frame checks. The frame viewer uses the resulting [contact sheets](frames/).
 5. For the three comparisons, run the camera with `-- --quality close --heroes Zeus Neith Anubis --clips Run --frames 6`. Repeat once with `--baseline` and once with `--archive`. Run `python tools/review_motion.py comparisons history`.
 6. For a separate WebGL screening, `python tools/projection_room.py --stage` expands a fresh project, verifies the package against the destination and installs its contents there. After building, repeat without `--stage` to verify every asset against the package.
+
+### Verify the release variant
+
+From `presentation/`, run the steps below. The [release checker](../tools/release_motion.py) creates a disposable copy of the tracked project at `e9b781b4`. Set `UNITY_EDITOR` if the Mac editor is installed at a different location. The script checks the complete imported files, preserves the controller bytes, runs the game's validator and assembles the idle screenshots. Skip `--stage` if the project already exists. Use `--check` to reread an existing result without starting Unity.
+
+```sh
+python tools/release_motion.py --build
+python tools/release_motion.py --stage
+python tools/release_motion.py --import-assets
+python tools/release_motion.py --validate
+```
