@@ -157,3 +157,47 @@ Original 20 second low male choir and brass recording for a mythic score. D Dori
 ### Thunder
 
 Original 20 second Japanese acoustic ensemble for a wordless cinematic battle score. D minor pentatonic, 72 BPM in 4/4. Start with a single breathy shakuhachi descending to D over isolated koto harmonics. At 0:04 a deep taiko ensemble plays pairs of enormous unison strokes, growing closer with each beat. A percussive shamisen answers in short sharp tremolo. At 0:14 two explosive taiko strikes with a long natural room tail. No voices, no words, no bass synth.
+
+## Extended audio description for the site
+
+Use the [W3C extended-description technique](https://www.w3.org/WAI/WCAG22/Techniques/general/G8) on the separate accessible version. Pause both picture and sound at a gap in the dialogue. Give the description its own English caption. Resume the original shot, right down to its next audio sample. Keep the two main cuts on their 165-second clock.
+
+Cast **Sulafat** outside the dramatic ensemble. The listener should always be able to tell the describer from Athena and the chronicler. Each row uses its original picture frame at 30 fps. The text column contains exactly the words to speak. Record A and B. Take A uses the base delivery alone. Take B adds the row’s direction. Never speak the notes.
+
+**Base delivery.** An adult woman describes a film in clear, warm English. Keep a steady, natural pace, slightly brisk. Stay close to the microphone and matter of fact. A brief pause between sentences. Say only the written words.
+
+| Cue | Frame | Description | Additional direction |
+| --- | ---: | --- | --- |
+| AD01 | 9 | Athena speaks as a rim of fire outlines a black sun. | Quiet opening. Stress Athena. |
+| AD02 | 295 | The eclipse glints on her helmet. Four roads meet at a circular sanctuary. | Let the two images fall separately. |
+| AD03 | 431 | From Olympus, Zeus raises a bolt. A wave towers over Poseidon’s trident. | Slow down for the names. Stress wave. |
+| AD04 | 662 | Embers fly from the sword of Ares. An owl flashes beside Athena’s shield. | Say AIR-eez and uh-THEE-nuh. Stress owl. |
+| AD05 | 877 | In a simulated match on Android, a champion in red stands beside sixteen portraits. | Matter of fact, clear on simulated. |
+| AD06 | 1129 | On the Nile, the sun blazes behind Ra. A golden eye looks down on Horus. | Say Rah and HOR-us. |
+| AD07 | 1339 | Neith draws her bow. Anubis carries scales through black sand. | Say Neeth and uh-NOO-bis. |
+| AD08 | 1552 | In a browser simulation, Amaterasu and Athena agree to split a contract evenly. | Say Ah-mah-teh-rah-soo in five light syllables. |
+| AD09 | 1672 | Both accept. Each stands to earn zero point four simulated U S D C. | Stress both. A short pause. Speak the letters U S D C separately. |
+| AD10 | 1852 | In the Andes, Inti lights the ridge. Vines climb around Pachamama. | Say EEN-tee and pah-chah-MAH-mah. |
+| AD11 | 2059 | Viracocha emerges from sea foam. Two embers glow behind the mask of Supay. | Say wee-rah-KOH-chah and SOO-pie. |
+| AD12 | 2271 | In a guided demonstration, Zeus stands alone at an altar. His reward rises by zero point zero five test U S D C. | Direct, with a slight stress on five. |
+| AD13 | 2545 | He delivers the relic. A message confirms the reward. | Firm, even cadence. |
+| AD14 | 2587 | In Japan, dawn radiates from the mirror of Amaterasu. Susanoo swings his blade into a gale. | Say Ah-mah-teh-rah-soo and soo-sah-noh-oh. |
+| AD15 | 2796 | A full moon rises behind Tsukuyomi. Lightning leaps across the drums of Raijin. | Say tsoo-koo-yoh-mee and RYE-jin. |
+| AD16 | 3125 | Amaterasu faces three bots in a simulation. In a guided scene, a hit breaks Zeus’s hold on the relic. | Clear contrast between the two scenes. Say Ah-mah-teh-rah-soo. |
+| AD17 | 3404 | In the earlier simulation, the allies face each other again. | Quiet, brief. |
+| AD18 | 3564 | A browser player signs in. A separate payment screen shows Zeus. These Devnet tokens have no cash value. | Articulate Dev-net, stress separate. |
+| AD19 | 3922 | The results put a bot, Ra, first. The player, Zeus, takes second. | Read Ra as Rah. Stress second. |
+| AD20 | 4140 | After one settlement, Zeus gets back just under one point four test U S D C, less than his ticket. | Stress less. Avoid a sales tone. |
+| AD21 | 4281 | Back in the simulation, Athena wins. An Android screen warns that leaving forfeits earnings. | Brief pause after wins. |
+| AD22 | 4502 | Athena turns to Amaterasu, whose face glows in the light of dawn. | Say Ah-mah-teh-rah-soo. Soften the last two words. |
+| AD23 | 4615 | They strike. Sparks scatter into the gold rim of the eclipse. | Brief beat after strike. A firm, quiet ending. |
+
+**Description takes**
+
+`ad01b ad02b ad03b ad04a ad05a ad06b ad07a ad08b ad09a ad10b ad11b ad12a ad13b ad14b ad15b ad16b ad17a ad18b ad19a ad20b ad21a ad22b ad23b`
+
+The [selected recordings](description/takes.json) keep the spoken numbers clear over a quiet room decay. The letter names in the spoken script become “USDC” in captions. The [description timing](description/timing.json) lists how many frames each pause lasts. The spoken action includes the story and the in-game evidence. This version adds a separate voice only when the film pauses.
+
+## Closing sound
+
+The shield rings when Athena first appears opposite Amaterasu at 02:34. A second, lower impact follows 67 frames later when the gold light hits the shield. Keep the choir rising through that second strike. Cut the music back before the narrator speaks the title.

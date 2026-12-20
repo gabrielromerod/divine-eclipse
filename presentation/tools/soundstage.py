@@ -286,6 +286,12 @@ def foley():
     thunder(157.52,-16,-.4);pulse(157.75,36,-12)
     drone(153.56,11.07,36.71,-24)
     steel(160.04,587,-34,.22)
+    # The rising shield rings on the cut. The sun hits the shield boss 67 frames later.
+    contact=154+67/30
+    sweep(contact-.255,.28,1250,6600,-37,.19,1.8)
+    pulse(contact,55,-12.8,.036,1.19)
+    steel(contact+.013,293.66,-19.1,.095)
+    grains(contact+.035,.46,-40.6,2900,8100,-.34)
     fx=biq(fx,'highpass',27)
     fx*=db(-3.4*duck())
     sf.write(D/'effects.wav',fade(fx,.025,.88),R,subtype='FLOAT')

@@ -13,13 +13,18 @@ EXTRA=dict(re.findall(r"^\| L(\d\d) \| (.+?) \|$",SCRIPT,re.M))
 LAYERS={m:q.strip() for m,q in re.findall(r"^### (Bronze|Thunder)\n\n([^\n]+)",SCRIPT,re.M)}
 BASE='https://generativelanguage.googleapis.com/v1beta/interactions'
 LOG=AUDIO/'requests.jsonl'
-def speech(name,text,style):
+def speech(name,text,style,voice=None):
     content={'type':'text','text':text}
     if style:content['annotations']=[{'type':'speech_metadata','style':style}]
     return {'model':'gemini-3.8-flash-tts','input':[{'type':'user_input','content':[content]}],
-            'generation_config':{'speech_config':[{'voice':SPEAKERS[name]}]},
+            'generation_config':{'speech_config':[{'voice':voice or SPEAKERS[name]}]},
             'response_format':{'type':'audio','mime_type':'audio/wav'}}
+DESCRIPTIONS = re.findall(r'^\| AD(\d\d) \| (\d+) \| (.+?) \| (.+?) \|$',SCRIPT,re.M)
+AD_BASE = SCRIPT.split('**Base delivery.** ')[1].split('\n')[0]
 def cues():
+    for idx,frame,words,direction in DESCRIPTIONS:
+        yield 'ad'+idx+'a',speech(None,words,AD_BASE,'Sulafat')
+        yield 'ad'+idx+'b',speech(None,words,AD_BASE+' '+direction,'Sulafat')
     for name,cue in LAYERS.items():
         yield name.lower(),{'model':'lyria-4','input':cue,'response_format':{'type':'audio','mime_type':'audio/wav'}}
     for i,cue in enumerate(CUES,1):
