@@ -1,0 +1,36 @@
+{
+  "time": "2026-12-20T06:39:51.865Z",
+  "cluster": "devnet",
+  "last": "write-1888",
+  "finalizedSlot": 535054449,
+  "written": 2832,
+  "next": "write-2832",
+  "pending": [],
+  "lamports": 1504734925,
+  "receipts": [
+    {
+      "id": "buffer",
+      "signature": "2de3cbswCMpKzSd9ciAar9U1u4CnErMvdXxSnUnW6VvxqdJ6MjTkPJNktSsoHjQRXjhKhwUE3MsKzqBj7KpksKcu",
+      "slot": 535054426,
+      "link": "https://explorer.solana.com/tx/2de3cbswCMpKzSd9ciAar9U1u4CnErMvdXxSnUnW6VvxqdJ6MjTkPJNktSsoHjQRXjhKhwUE3MsKzqBj7KpksKcu?cluster=devnet"
+    },
+    {
+      "id": "write-0",
+      "signature": "GEFRN7BgTt2wkbkTxCkTZPzsAga2YBzWp9b45Guce6vVtVW1MBRULomqVXajwXPw45aya9KZ7TA557pwKrrSnf1",
+      "slot": 535054433,
+      "link": "https://explorer.solana.com/tx/GEFRN7BgTt2wkbkTxCkTZPzsAga2YBzWp9b45Guce6vVtVW1MBRULomqVXajwXPw45aya9KZ7TA557pwKrrSnf1?cluster=devnet"
+    },
+    {
+      "id": "write-944",
+      "signature": "3Xu7MMWSEahH9Zqa86M2eF9TgggTEVy2USG3BjnDjXgdEDHXTGgcxuH44nGx6HRqsic7G6PJiGsH5zHLeT3byrqZ",
+      "slot": 535054440,
+      "link": "https://explorer.solana.com/tx/3Xu7MMWSEahH9Zqa86M2eF9TgggTEVy2USG3BjnDjXgdEDHXTGgcxuH44nGx6HRqsic7G6PJiGsH5zHLeT3byrqZ?cluster=devnet"
+    },
+    {
+      "id": "write-1888",
+      "signature": "2KGYaBPdUUrAgib8YjVgxnH9JekrhBihpiLz1m5u2hJjuwbSwrCxUUE7uPErsNEYE4RbgHGbr7jmRgUY5rzgpD47",
+      "slot": 535054449,
+      "link": "https://explorer.solana.com/tx/2KGYaBPdUUrAgib8YjVgxnH9JekrhBihpiLz1m5u2hJjuwbSwrCxUUE7uPErsNEYE4RbgHGbr7jmRgUY5rzgpD47?cluster=devnet"
+    }
+  ]
+}

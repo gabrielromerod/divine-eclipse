@@ -15,3 +15,7 @@ A dropped packet can be retried within the original validity window. Acceptance 
 ## Source section
 
 [Devnet release checks](../devnet-evidence.md) and [Solana transaction retries](https://solana.com/developers/guides/advanced/retry).
+
+## Read recovery
+
+After the buffer and three writes confirmed, the next unsigned operation stopped. The [loader transport](../../server/tools/chain/loader-rpc.mjs) retries a named read once on transient transport failure, honors short Retry-After intervals and stops on a longer quota hold. It never repeats a send. The existing journal reconciles signatures and verifies the buffer before resuming.

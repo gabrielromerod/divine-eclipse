@@ -2,7 +2,7 @@
 import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {setTimeout as wait} from 'node:timers/promises';
-import {base} from './rpc.mjs';
+import {base} from './loader-rpc.mjs';
 import {program,treasury,genesis,check} from './layout.mjs';
 import {binaryHash,binaryLength,checkBinary,programData} from './program-identity.mjs';
 import {deployment,chunk,sizes,budget,deploymentId,verifyStaged} from './loader.mjs';
