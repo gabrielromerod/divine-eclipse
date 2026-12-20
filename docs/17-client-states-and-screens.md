@@ -2,7 +2,7 @@
 
 Open [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) in Unity 6000.7.0f1 and press **Play**. The default [MockBackend](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/MockBackend.cs) runs on this device. No server, Solana account, signing key or setup command is needed to play.
 
-**The default journey simulates test USDC with no real value.** In the [future wallet design](decisions/2026-12-16-wallet-usdc.md), the ticket and optional stake would come from a linked Solana wallet. One settlement could return more or less than the player paid. The player could lose the entire entry. The optional [phone wallet](17-wallet-and-solana-sdk.md) uses Devnet test tokens only. Neither adapter handles real funds.
+**The default journey simulates test USDC with no real value.** In the [funded WebGL queue](devnet-evidence.md#match-receipts), Phantom signs the entry from a linked Devnet wallet. The [ticket and optional stake](07-economy.md) can exceed the final payout. The player can lose the entire entry. Both verified runs used zero stake. The [phone flow](17-wallet-and-solana-sdk.md#limits) still needs a dedicated test device wallet. No game mode handles real funds.
 
 [Screen gallery](../art/evidence/ui/index.html) · [First match](16-gameplay-script.md) · [Narrated course](../art/evidence/ui/tutorial.mp4) · [Opening film](../art/renders/cinematic/intro.mp4) · [Connect to the API](#switch-to-livebackend)
 
@@ -173,7 +173,7 @@ Live uses player-visible data only. Store the tutorial and portrait preferences 
 
 The [Forge warning](decisions/2026-12-17-mobile-earnings.md) refers to provisional earnings during play. A shortfall at entry refers to the ticket and stake. The altar card reports the contract total across all players. The HUD balance belongs to the current player.
 
-The [physical Android rehearsal](22-diagnosis.md#physical-android-rehearsal) covers all 37 training steps, the map, the simulated wallet and champion draft on a Huawei MNA-LX9. A [physical cross-play test](22-diagnosis.md#physical-three-client-rehearsal) reached simulated results and settlement with WebGL and a Mac QA player. Mobile Phantom approval and Devnet settlement remain unverified.
+The [physical Android rehearsal](22-diagnosis.md#physical-android-rehearsal) covers all 37 training steps, the map, the simulated wallet and champion draft on a Huawei MNA-LX9. A [physical cross-play test](22-diagnosis.md#physical-three-client-rehearsal) reached simulated results and settlement with WebGL and a Mac QA player. The [WebGL release](devnet-evidence.md#match-receipts) verified both a payout and a refund on Devnet. Phone approval and funded mobile play remain unverified.
 
 The [online client check](22-diagnosis.md#unity-online-client) covers selection from 16 champions, custom armor, simulated payment, reconnect, settlement, stats and rankings. The [two-platform rehearsal](22-diagnosis.md#webgl-and-native-rehearsal) and [browser wallet check](22-diagnosis.md#phantom-browser-sign-in) cover the release branch. The gallery and earlier build evidence below predate these changes.
 

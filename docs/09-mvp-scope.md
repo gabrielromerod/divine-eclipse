@@ -20,7 +20,7 @@ The original design specified four champions, one per pantheon. The [approved on
 
 ## MVP acceptance criteria
 
-**Two funded WebGL rooms on macOS are required. Neither has a verified ticket yet.** The [release decision](decisions/2026-12-17-online-web-release.md) supersedes the earlier 20-match allocation. The [seven simulated runs](22-diagnosis.md#four-seat-network-acceptance) remain useful regression evidence.
+**Both [funded WebGL checks](devnet-evidence.md#match-receipts) passed on macOS with Phantom on Devnet.** The [release decision](decisions/2026-12-17-online-web-release.md) supersedes the earlier 20-match allocation. The [seven simulated runs](22-diagnosis.md#four-seat-network-acceptance) remain useful regression evidence.
 
 ### Verified before funded play
 
@@ -35,8 +35,8 @@ The original design specified four champions, one per pantheon. The [approved on
 - [x] Fund the [shared deployment payer](devnet-evidence.md#deployment) with test SOL, deploy the reviewed binary and verify the executable and authority.
 - [x] [Open, delegate and close a Devnet journal without a deposit](devnet-evidence.md#unpaid-diagnostic--m2). Verify the validator receipt and zero token movement.
 - [x] **[W01 · Winner payout](devnet-evidence.md#w01-winner-payout).** Confirmed one Phantom ticket and three server-funded bot tickets. Verified the 53-event journal, 14 checkpoints, undelegation and all four token credits in one settlement.
-- [ ] **W02 · Refund.** Confirm a paid entry, then leave while the room is still in Funding. Verify cancellation, full return of paid entries and zero reserve. [Abandonment after play begins](10-reconnection-and-failures.md#disconnections) follows the forfeit rules.
-- [ ] Record [public receipts](devnet-evidence.md#match-receipts) for both rooms. Verify no duplicate payment, no distribution above the pot, no critical settlement error and a zero residual for each room.
+- [x] **[W02 · Refund](devnet-evidence.md#w02-funding-refund).** After an unpaid participant left during funding, the program returned the entire 2.00 test USDC ticket to the paying wallet with zero reserve. [Leaving during play](10-reconnection-and-failures.md#disconnections) follows the forfeit rules.
+- [x] Recorded [public receipts](devnet-evidence.md#match-receipts) for both rooms. [The joint check](../art/evidence/online/blitz/funded-rooms.json) found five unique deposits and five wallet credits, one settlement per room and zero undistributed units. The [delay in W02](22-diagnosis.md#w02-cancellation-before-play) cleared automatically.
 
 ### Wider validation
 

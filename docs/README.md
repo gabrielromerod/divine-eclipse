@@ -4,14 +4,14 @@ The [Spanish design](source/Divine_Eclipse.es.md) is the historical baseline. Se
 
 ## Release status
 
-December 20, 2026 · **The four-seat game is playable with simulated balances. The [Devnet program](devnet-evidence.md#deployment) is deployed.** [Run the game](../README.md#run-the-release-on-a-mac) or review the [acceptance checklist](09-mvp-scope.md#mvp-acceptance-criteria).
+December 20, 2026 · **The four-seat game supports simulated play. Both [funded WebGL checks](devnet-evidence.md#match-receipts) passed on Solana Devnet.** [Run the game](../README.md#run-the-release-on-a-mac) or review the [acceptance checklist](09-mvp-scope.md#mvp-acceptance-criteria).
 
 | Area | Verified | Still missing |
 | --- | --- | --- |
 | Unity and server | [Offline training and bot play](17-client-states-and-screens.md), [online draft, combat, reconnect and simulated settlement](../art/evidence/online/unity-network.txt), [server restart](22-diagnosis.md#recovery-checks) | Broader [human playtests and performance checks](11-open-items.md#playtesting-and-release) |
 | Builds and tests | [Mac, WebGL and APK builds](22-diagnosis.md#blitz-builds) and a [Huawei reconnect](22-diagnosis.md#blitz-on-the-huawei). [286 server tests per configuration, 141 Edit Mode and 4 Play Mode tests passed](../art/evidence/online/blitz/final.json) | Funded Android play is unverified. No signed iPhone build or device. |
-| Wallet | [Phantom sign-in](devnet-evidence.md#verified) and [four funded tickets](devnet-evidence.md#w01-winner-payout) | Verify [phone wallet approval](17-wallet-and-solana-sdk.md#limits) on a dedicated test installation |
-| Ledger and settlement | [W01 winner payout](devnet-evidence.md#w01-winner-payout) and [local refund correction](22-diagnosis.md#cancellation-after-a-provisional-result) | [W02 pre-match refund](devnet-evidence.md#match-receipts) |
+| Wallet | [Phantom sign-in and signed deposits](22-diagnosis.md#blitz-webgl-approvals) on WebGL with zero initial stake | Check [phone wallet approval](17-wallet-and-solana-sdk.md#limits) on a dedicated installation and test a funded armor stake |
+| Ledger and settlement | [Deployment](devnet-evidence.md#deployment), [W01 winner payout](devnet-evidence.md#w01-winner-payout), [W02 refund](devnet-evidence.md#w02-funding-refund) and [zero residual in both rooms](../art/evidence/online/blitz/funded-rooms.json) | Test recovery from an [interrupted funded match](10-reconnection-and-failures.md#server-downtime) on Devnet |
 
 ## Documentation map
 
@@ -60,9 +60,9 @@ The December 17 online release decisions cover [game rules](decisions/2026-12-17
 
 [Champion selection](decisions/2026-12-16-champion-pick.md) covers locking a pick before payment, and the [16-champion pick](decisions/2026-12-17-sixteen-champion-pick.md) widens it to all 16 under the [approved rules](decisions/2026-12-17-online-rules.md). [Short preparation and armor caches](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) records the origin of the approved timing and budget changes. The [server proposal](decisions/2026-12-16-fake-first-server.md) explains the simulated adapters.
 
-December 16, 2026 · [Wallet USDC and settlement](decisions/2026-12-16-wallet-usdc.md) updates the competitive economy. The planned hackathon build uses Devnet test USDC only. Practice and Sun Trial have no payment step. The Menu scene starts offline. The server uses a simulated bank by default.
+December 16, 2026 · [Wallet USDC and settlement](decisions/2026-12-16-wallet-usdc.md) updates the competitive economy. The hackathon build uses Devnet test USDC only. Practice and Sun Trial have no payment step. The Menu scene starts offline. The server uses a simulated bank by default.
 
-December 18, 2026 · [Wallet return, cancelable sign-in and winner payout screen](decisions/2026-12-18-wallet-return-and-payout-screen.md) adds a cancel button while Phantom answers and the winner and payouts on Results. After merging the online multiplayer, the iOS return scheme and the Android bring-to-front fallback were not carried over: the wallet session code is the one on main. Client only; needs a phone to confirm.
+December 18, 2026 · [Wallet return, cancelable sign-in and winner payouts](decisions/2026-12-18-wallet-return-and-payout-screen.md) added cancellation and the winner panel. The [December 20 Android change](decisions/2026-12-20-android-wallet-return.md) restored the foreground fallback for the current wallet session. [Phone approval](22-diagnosis.md#blitz-on-the-huawei) still requires a dedicated test installation.
 
 December 17, 2026 · [Wallet apps only hold the keys](decisions/2026-12-17-wallet-app-only.md) removes the in-game wallet. Phantom signs the challenge and the Devnet entry. See the [current flow](17-wallet-and-solana-sdk.md).
 

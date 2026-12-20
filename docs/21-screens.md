@@ -18,12 +18,12 @@ The [screen map](diagrams/screens.excalidraw) uses the original Spanish labels b
 | Cola | Built | Wait for four players or bots | `POST /queue` |
 | Campeón | Built | Pick one of 16 champions on the practice layout | `/matches/{id}/champions`, `/pick` |
 | Elige tu equipo | Built | **Customize armor** sets head, torso and legs. Preview breaks, then **Review total** | `GET /matches/{id}/armor`, `POST /matches/{id}/loadout` |
-| Pago | Simulated payment verified | Review ticket plus stake. The funded path requires a separate wallet signature | `/payment-intent`, `/payment-confirm` |
+| Pago | [WebGL ticket verified](devnet-evidence.md#w01-winner-payout) and [simulated entry tested](../art/evidence/online/android-devnet/SimTicket.jpg) | Review ticket plus stake. The funded path requires a separate wallet signature | `/payment-intent`, `/payment-confirm` |
 | Preparación | Built | Wait through **Funding** for all entries. Preparation starts after payment and lasts two minutes. | `GET /matches/{id}`, WebSocket phases |
 | Arena | Built | Combat HUD, map, actions, relic | WebSocket |
 | Tienda y contratos | Built | Themed plates and contracts on screen | `/shop`, `/contracts` |
-| Resultado | [Simulated result verified](../art/evidence/online/menu/Results.jpg) | Placement, prize, net change and settlement status | `/result`, `/settlement`, `/proof` |
-| Partida cancelada | [Offline refund checks](22-diagnosis.md#cancellation-after-a-provisional-result) | Refund amount and status after cancellation | `/result`, `/settlement`, `/proof` |
+| Resultado | [Simulated result](../art/evidence/online/menu/Results.jpg) and [WebGL settlement](../art/evidence/online/blitz/browser/W01Settlement.jpg) | Placement, prize, net change and settlement status | `/result`, `/settlement`, `/proof` |
+| Partida cancelada | [Pending](../art/evidence/online/blitz/browser/W02Cancel.jpg) and [confirmed Devnet refund](../art/evidence/online/blitz/browser/W02Refund.jpg) | Refund amount and status after cancellation | `/result`, `/settlement`, `/proof` |
 
 ## Look
 

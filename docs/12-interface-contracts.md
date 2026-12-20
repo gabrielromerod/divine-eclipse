@@ -68,7 +68,7 @@ flowchart LR
 | `Wallets` | Out | Prove that a player owns a wallet | Signature check | Fixed test wallets |
 | `Clock`, `Random`, `EventLog` | Out | Time, seeded randomness, audit trail | System | Controlled |
 
-Payoff: local arena practice exercises combat without payments. The server uses [SQLite adapters](../server/src/Divine.Persistence) for the simulated economy. Devnet adapters remain planned. The core tests need no blockchain.
+Payoff: local arena practice exercises combat without payments. The server uses [SQLite adapters](../server/src/Divine.Persistence) for the simulated economy. The [Devnet adapters](19-solution-architecture.md) handled the [funded WebGL rooms](devnet-evidence.md#match-receipts). The core tests need no blockchain.
 
 ## Services and who talks to whom
 

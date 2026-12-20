@@ -16,7 +16,7 @@
 
 **In this [mobile battle royale](docs/01-concept.md), entry tickets fund the rewards players can secure while the fight is still underway.**
 
-Choose from [16 champions](art/evidence/online/menu/Draft.jpg) in a four-seat server match. Combat elimination preserves [secured earnings](docs/07-economy.md). [Leaving during play](docs/10-reconnection-and-failures.md) forfeits them. [Play offline or join a server](#run-the-release-on-a-mac) with simulated balances. [Devnet evidence](docs/devnet-evidence.md) covers the separate Phantom queue.
+Choose from [16 champions](art/evidence/online/menu/Draft.jpg) in a four-seat server match. Combat elimination preserves [secured earnings](docs/07-economy.md). [Leaving during play](docs/10-reconnection-and-failures.md) forfeits them. [Play offline or join a server](#run-the-release-on-a-mac) with simulated balances. [WebGL with Phantom](docs/devnet-evidence.md#match-receipts) also supports tickets, payouts and refunds on Solana Devnet.
 
 [Watch the opening film](art/renders/cinematic/intro.mp4) · [Play offline](docs/17-client-states-and-screens.md#first-match) · [Explore all 16 champions in practice](docs/06-match-flow.md#local-arena-practice)
 
@@ -32,9 +32,9 @@ Choose from [16 champions](art/evidence/online/menu/Draft.jpg) in a four-seat se
 
 | Theme requirement | How Divine Eclipse meets it |
 | --- | --- |
-| **Ownership** | The design lets players [pay from their own Solana wallets](docs/07-economy.md#ticket-and-shared-pot) and can reuse settled USDC for a later entry. |
-| **Game mechanics** | The design lets players [negotiate a cooperative split](docs/07-economy.md#divine-contracts) before taking an objective. Everyone must agree before the contract starts. |
-| **MagicBlock stack** | The [delegated journal](programs/README.md) commits the sequence of rewards and checks the final balances before settlement. [Live verification status](docs/devnet-evidence.md). |
+| **Ownership** | The [WebGL player signed a ticket](docs/devnet-evidence.md#w01-winner-payout) with Phantom and [received test USDC](art/evidence/online/blitz/browser/W01Balance.jpg) in the same wallet. |
+| **Game mechanics** | Players [agree on a split](docs/07-economy.md#divine-contracts) before taking a cooperative objective. In W01, Zeus and Ra [agreed to share 50/50](art/evidence/online/blitz/browser/W01Agreed.jpg). |
+| **MagicBlock stack** | The [delegated journal](programs/README.md) commits the sequence of rewards and checks the final balances before settlement. [Fourteen checkpoints and a final return](docs/devnet-evidence.md#w01-winner-payout) preserved 53 events in W01. |
 
 **The [current server](docs/08-architecture.md#current-implementation) simulates balances in SQLite by default. The optional [Devnet wallet flow](docs/17-wallet-and-solana-sdk.md) uses test USDC only. Neither carries real monetary value.**
 
@@ -50,7 +50,7 @@ The [server](docs/16-gameplay-script.md) uses the [approved two-minute preparati
 
 ## The Divine Treasury
 
-Four tickets of 2.00 USDC fund the [8.00 USDC pot](docs/07-economy.md). Armor stakes are separate. The server simulates custody in SQLite. Solana program custody is planned.
+Four tickets of 2.00 USDC fund the [8.00 USDC pot](docs/07-economy.md). Armor stakes are separate. The [simulated queue](docs/18-money-flow.md#two-ways-to-play) uses SQLite. In a funded room, the [Devnet program](docs/18-money-flow.md) records deposits to the treasury and distributes the final payouts.
 
 | MVP destination | Share | Test amount |
 | --- | ---: | ---: |
@@ -60,7 +60,7 @@ Four tickets of 2.00 USDC fund the [8.00 USDC pot](docs/07-economy.md). Armor st
 | [Platform operating reserve](docs/07-economy.md#ticket-and-shared-pot) | 10% | 0.80 USDC |
 | **Total** | **100%** | **8.00 USDC** |
 
-[Final prizes](docs/07-economy.md#divine-ascension) come from the 2.40 USDC Divine Ascension fund. First place earns **1.68 USDC**, second **0.48 USDC**, and third **0.24 USDC**. The [pot must close at zero](docs/07-economy.md#the-final-eclipse-and-pot-closure) after net rewards, refunds, and the applicable reserve.
+The initial [Divine Ascension](docs/07-economy.md#divine-ascension) allocation of 2.40 USDC splits into **1.68 USDC**, **0.48 USDC** and **0.24 USDC** for the top three. [Final wallet credits](docs/devnet-evidence.md#w01-winner-payout) include the other rewards earned during play. The [pot must close at zero](docs/07-economy.md#the-final-eclipse-and-pot-closure) after net rewards, refunds, and the applicable reserve.
 
 [Altar of Faith](docs/07-economy.md#divine-contracts) credits 0.05 USDC every 15 seconds of control, up to 0.40 per contract. [Forfeited earnings](docs/07-economy.md#abandonment-and-redistribution) go equally to the other participants who did not abandon.
 
@@ -70,7 +70,7 @@ The [Devnet program](programs/README.md) records deposits and checks the final d
 
 ```mermaid
 flowchart LR
-    P["Solana Devnet<br/>Hold the pot"] --> D["Delegate match state<br/>and reward ledger"]
+    P["Solana Devnet<br/>Hold the pot"] --> D["Delegate the match journal"]
     D --> E["MagicBlock<br/>Record events"]
     E --> C["Commit checkpoints<br/>every 30 s"]
     C -->|During play| E
@@ -90,8 +90,8 @@ flowchart LR
 | [Unity client](docs/08-architecture.md#planned-components) | Render the 3D arena and handle the camera, animation, and touch interface in C#. |
 | [Game server](docs/08-architecture.md#multiplayer-synchronization) | Validate movement, combat, and objectives with an initial authoritative simulation rate of 30 Hz. |
 | [Anchor programs](docs/08-architecture.md#planned-components) | Handle test USDC, pot custody, rules, and final settlement on Solana Devnet in Rust. |
-| [Ephemeral Rollups](docs/08-architecture.md#planned-components) | Track delegated state, contract progress, balances, and rewards. |
-| [Solana Unity SDK](docs/17-wallet-and-solana-sdk.md#wallet-initialization) | Connect a phone wallet and request Devnet test USDC payments. |
+| [Ephemeral Rollups](docs/08-architecture.md#planned-components) | Record ordered economic events and commit the journal to Solana every 30 seconds. |
+| [Solana Unity SDK](docs/17-wallet-and-solana-sdk.md#wallet-initialization) | Request phone wallet signatures. WebGL uses the [Phantom extension](docs/17-wallet-and-solana-sdk.md#browser-connection). |
 
 ## Project status
 
@@ -110,9 +110,20 @@ flowchart LR
 
 ### Devnet and known limits
 
-The [deployment transaction](https://explorer.solana.com/tx/fCLkk19wYC5ProY5Gbu4xJ2gsWiTMe1uR392xq18fzwGWXYxXBQRu7RoLMpvTJq9whTWxNZ8aeoRQbqctTJj4GK?cluster=devnet) installed the [match program](https://explorer.solana.com/address/A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9?cluster=devnet) on Solana Devnet. We verified the [deployed binary and 412 installation receipts](docs/devnet-evidence.md#deployment), [20.00 test USDC of funding](docs/devnet-evidence.md#verified) and [Phantom sign-in](docs/22-diagnosis.md#phantom-browser-sign-in).
+The [deployment transaction](https://explorer.solana.com/tx/fCLkk19wYC5ProY5Gbu4xJ2gsWiTMe1uR392xq18fzwGWXYxXBQRu7RoLMpvTJq9whTWxNZ8aeoRQbqctTJj4GK?cluster=devnet) installed the [match program](https://explorer.solana.com/address/A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9?cluster=devnet) on Solana Devnet. We verified the [deployed binary and 412 installation receipts](docs/devnet-evidence.md#deployment), [20.00 test USDC of funding](docs/devnet-evidence.md#verified) and [Phantom sign-in](docs/22-diagnosis.md#blitz-webgl-approvals).
 
-**[Funded matches](docs/devnet-evidence.md#match-receipts) · 1 of 2 verified.** [W01](docs/devnet-evidence.md#w01-winner-payout) closed an 8.00 test USDC match with one Phantom player and three funded bots. The [winner payout](art/evidence/online/blitz/W01-deltas.json) reached Ra’s wallet. The separate cancellation refund is pending.
+**[Both funded checks passed](docs/devnet-evidence.md#match-receipts) on WebGL with Phantom on macOS.** Each used the same isolated Devnet account and zero armor stake.
+
+| Check | What happened | Solana Explorer |
+| --- | --- | --- |
+| [W01 · Winner payout](docs/devnet-evidence.md#w01-winner-payout) | The browser player and three funded bots paid 8.00 test USDC in total. Ra, a bot, placed first and received 3.544997. Zeus, the browser player, placed second and received 1.394999. | [Browser ticket](https://explorer.solana.com/tx/59nPFFkZUfyBktf5ejxbnj6ftJxeZHkKd5Ag3PiwXsPxymhiyNVDGbYoTLr7L6PakNYxFb9VPmT6VZZYHrnBbN4M?cluster=devnet) · [All four payouts](https://explorer.solana.com/tx/5BWySNdJ6mTzzw2tg14N3pSiPgihtgDhLXzfTgxb5Kb1EV1xAdD6CghoNHpHC6p6q8qCzQeCcFEJXeYRug4CzFbZ?cluster=devnet) |
+| [W02 · Funding cancellation](docs/devnet-evidence.md#w02-funding-refund) | An unpaid participant left before play. The browser player received the entire 2.00 test USDC ticket back. | [Ticket](https://explorer.solana.com/tx/44KXv9ffZU2TxRco7kd33Z18uj43xDY3zo6TWz1XwVCE2kUR2NZANECwzv2RyJC9jJXVQTUm5ByNWULBqg8dbpHT?cluster=devnet) · [Refund](https://explorer.solana.com/tx/3tezGcw5TczzxUpXd1oBhtcR88UxqLV4eVCohf11oaFk9WgLDKMCRDR5bDvByd3ab2gG964SQARyTK3M9LFtRABF?cluster=devnet) |
+
+[Both rooms closed at zero](art/evidence/online/blitz/funded-rooms.json). Each settlement signature covers the whole room. [Leaving after play starts](docs/10-reconnection-and-failures.md#disconnections) forfeits earnings and does not refund the ticket.
+
+[See the match results](art/evidence/online/blitz/browser/W01ResultsFinal.jpg) · [Compare the refund and ticket in WebGL](art/evidence/online/blitz/browser/W02Transactions.jpg)
+
+**Known limits.** [Phantom could not preview the deposits](docs/22-diagnosis.md#blitz-webgl-approvals) in the restricted test profile. The tester independently simulated each transaction on Devnet and obtained approval for those two tickets only. A balance refresh briefly failed after the first payment. The second room [showed a pending refund](art/evidence/online/blitz/browser/W02Cancel.jpg) until the validator returned the journal. Check the [existing receipt](art/evidence/online/blitz/browser/W02Links.jpg) before retrying. Do not approve an unverified request.
 
 Offline play, the [landing page](docs/16-gameplay-script.md#landing-page) and the **Simulated** queue move no tokens. The [operator console](docs/14-screens-operator-console-and-fakes.md) remains a proposal. Some [practice abilities](docs/04-pantheons-and-champions.md#provisional-abilities-for-local-practice) have provisional tuning. **All test balances have no monetary value.**
 
@@ -222,7 +233,7 @@ divine-eclipse/
 | [Devnet evidence](docs/devnet-evidence.md) | Public receipts, deployment status and the two funded room checks |
 | [Documentation index](docs/README.md) | Design, decisions, implementation and QA |
 | [Unity player journey](docs/17-client-states-and-screens.md) | First launch, training, bot matches, recovery, developer tools and screen evidence |
-| [API guide](docs/15-api-guide-for-unity.md) and [walkthrough](docs/16-gameplay-script.md) | Server setup, simulated payments and known gaps |
+| [API guide](docs/15-api-guide-for-unity.md) and [walkthrough](docs/16-gameplay-script.md) | Server setup, simulated payments, wallet verification and known gaps |
 | [Event rules](docs/reference/blitz-v11-rules.md) | Theme, stack requirement, awards, and submission |
 | [Story](docs/02-story.md) and [game mode](docs/03-game-mode.md) | The four realms and the full match format |
 | [Champions](docs/04-pantheons-and-champions.md) and [glossary](docs/glossary.md) | Class stats, ability parameters, and original names |

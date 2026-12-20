@@ -6,7 +6,7 @@ Source: design doc §8 · [Spanish original](source/Divine_Eclipse.es.md)
 
 ## Current implementation
 
-The [program and wire format](../programs/README.md) compile and pass [local SBPFv3 checks](22-diagnosis.md#program-verification). The [two-VM replay](22-diagnosis.md#delegation-replay) tests the public delegation program, schedule requests and ownership return with synthetic accounts. The [Devnet check](devnet-evidence.md#verified) confirmed validator identity. Deployment, live commits, account return and wallet settlement still need receipts.
+The [program and wire format](../programs/README.md) compile and pass [local SBPFv3 checks](22-diagnosis.md#program-verification). The [two-VM replay](22-diagnosis.md#delegation-replay) tests the public delegation program, schedule requests and ownership return with synthetic accounts. The [Devnet check](devnet-evidence.md#verified) confirmed validator identity. The [deployed program](devnet-evidence.md#deployment) recorded deposits, delegated the journal and settled after its return. [W01](devnet-evidence.md#w01-winner-payout) verified 14 checkpoints and four payouts. [W02](devnet-evidence.md#w02-funding-refund) verified the refund of a single paid ticket.
 
 The Unity [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) defaults to an offline four-player simulation. The [shared backend interface](17-client-states-and-screens.md#screen-to-backend-map) also supports the [.NET 10 API](../server/src/Divine.Api/Program.cs) through LiveBackend. HTTP handles login, matchmaking, champion selection and payment confirmation. The server simulates wallets by default. The funded path requires `Wallet=solana` and `Ledger=magicblock`. The [WebGL provider](17-wallet-and-solana-sdk.md#browser-connection) verified a Phantom sign-in on macOS. Payment is a separate signature over a treasury-approved deposit. The server alone submits the signed transaction. Native macOS uses simulation. The [connected client](../client/Divine%20Eclipse/Assets/Scripts/Experience/Backend/LiveFeed.cs) sends commands over WebSocket and mirrors server snapshots in Arena_MVP. The [combat server](../server/src/Divine.Combat) runs the fight at 30 Hz. [World rules](../server/src/Divine.Combat/World/WorldRules.cs) check most objectives once per second and altar control every step. Online movement uses the [scene export](22-diagnosis.md#navigation-and-visibility). The server computes visibility, masks unseen rivals, and limits aim compensation to six ticks.
 
@@ -55,7 +55,7 @@ The [paid armor decision](decisions/2026-12-16-paid-armor.md) adds four ledger e
 
 On [abandonment](10-reconnection-and-failures.md), move all match earnings from the player’s balance to a forfeit entry with its own unique event ID. Retry without duplicating the debit or distribution. Include [equal shares for non-abandoning participants](07-economy.md#abandonment-and-redistribution) in the same settlement.
 
-The planned MVP uses a delegated ledger with the pot held on Solana. It does not make a separate SPL transfer for each combat action. The in-match balance display must distinguish credited rewards from final settlement. The Ephemeral SPL Token variant is outside the approved scope.
+The funded queue uses a delegated journal with the pot held on Solana. It does not make a separate SPL transfer for each combat action. The in-match balance display must distinguish credited rewards from final settlement. The Ephemeral SPL Token variant is outside the approved scope.
 
 ## Protection against manipulation and collusion
 

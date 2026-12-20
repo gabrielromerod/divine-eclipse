@@ -7,7 +7,7 @@ All token amounts are **Devnet test USDC**. One unit in the API is one millionth
 | Match mode | Entry and custody | Ledger and payment |
 | --- | --- | --- |
 | `simulated` | Development sign-in and a simulated balance. No token transfers. | SQLite closes the pot. The judge configuration can request a simulated MagicBlock journal. The [verified local runs](22-diagnosis.md#four-seat-network-acceptance) used SQLite alone. |
-| `solana` | Each human signs in and pays from Phantom. Each bot uses its own server test wallet. The treasury holds the tickets and stakes. | The worker verifies the returned ledger, closes the match once and sends all funded payouts in a single program transaction. Deployment and funded play still need [Devnet evidence](22-diagnosis.md#devnet-operations). |
+| `solana` | Each human signs in and pays from Phantom. Each bot uses its own server test wallet. The treasury holds the tickets and stakes. | The worker verifies the returned ledger, closes the match once and sends all funded payouts in a single program transaction. [Both funded rooms](devnet-evidence.md#match-receipts) closed on Devnet. |
 
 A room has one mode. A missing wallet or a low treasury cannot convert a funded seat to a simulated one. Native desktop offers simulated play. [WebGL on macOS](devnet-evidence.md#verified) passed the wallet challenge. A successful login moves no tokens. An [unpaid room](devnet-evidence.md#unpaid-diagnostic--m2) can have a finalized settlement signature even when every deposit is zero. Verify the individual token amounts before reporting any payout or refund.
 
@@ -68,6 +68,6 @@ A mismatch or 15 minutes without verification places the room on hold. An operat
 
 Players keep their own keys in their wallets. Only the server has the Devnet custody key. The treasury address belongs to that key. Keep all lab keypairs, passwords and the program key in the ignored `server/secrets/` directory. No client file should supply a treasury, mint or private key. See the [program instructions](../programs/README.md) and [recovery decision](decisions/2026-12-17-online-reconciliation.md).
 
-## What is missing to close the cycle
+## Verified money flow
 
-The [treasury and deployment payer](devnet-evidence.md#deployment) received 20.00 test USDC and 2.5 Devnet SOL. [W01](devnet-evidence.md#w01-winner-payout) verified all four deposits, the MagicBlock journal, 14 checkpoints, return, one settlement and the winner's wallet credit. W02 still needs to demonstrate the refund of a paid seat during funding.
+The [treasury and deployment payer](devnet-evidence.md#deployment) received 20.00 test USDC and 2.5 Devnet SOL. [W01](devnet-evidence.md#w01-winner-payout) verified all four deposits, the MagicBlock journal, 14 checkpoints, return, one settlement and the winner's wallet credit. [W02](devnet-evidence.md#w02-funding-refund) returned one paid entry after an unpaid participant left during funding. One [transaction list](../art/evidence/online/blitz/browser/W02Transactions.jpg) shows the most recent operations from both rooms. Each room has one settlement signature.

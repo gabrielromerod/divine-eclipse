@@ -47,6 +47,8 @@ erDiagram
 
 ## How data moves
 
+The [schema 6 release check](../art/evidence/online/blitz/funded-rooms.json) matched five distinct `chain_payments` rows with five paid `chain_transfers` rows across two rooms. W01 recorded 53 events and W02 recorded two. Each room had one completed settlement job. No ledger balance remained open. The four unpaid diagnostic rooms had no transfer.
+
 1. Sign in writes `challenges` then `sessions`. The nickname goes to `profile_info`.
 2. A ticket confirmation writes `chain_payments` and the match ledger (`ledger_events`).
 3. At the end of play the authority closes the pot. Simulated wallet credits and the local result commit together. Devnet wins and stats wait for the verified settlement receipt.

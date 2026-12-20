@@ -30,7 +30,7 @@ flowchart TD
 
 The [four-player room](decisions/2026-12-16-champion-pick.md) assigns each participant a random champion. Keep it or lock an available champion before paying. A pick swaps unlocked assignments. All four tickets must clear within the [60-second funding window](15-api-guide-for-unity.md#4-from-queue-to-match).
 
-Each participant pays a simulated [2.00 USDC ticket](07-economy.md) plus an optional armor stake of 0.00–15.00 USDC. The planned Devnet version will take test USDC from linked wallets into program custody.
+Each participant pays a [2.00 USDC ticket](07-economy.md) plus an optional armor stake of 0.00–15.00 USDC. The default queue simulates the balance. In the [WebGL tests](devnet-evidence.md#match-receipts), Phantom signed two separate tickets on Solana Devnet. Both used zero initial stake.
 
 ## 2. Preparation · minutes 0–2
 

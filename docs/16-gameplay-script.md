@@ -1,6 +1,6 @@
 # 16 · Gameplay script and what works today
 
-Start with [Menu](17-client-states-and-screens.md#first-match). **Local simulation** runs without a service. To test **Dev server**, follow [Switch to LiveBackend](17-client-states-and-screens.md#switch-to-livebackend) first. The default server and local simulation use simulated balances. The [WebGL sign-in](22-diagnosis.md#phantom-browser-sign-in) used Phantom on Devnet. Native Mac play uses simulation. All paths use test USDC with no real value. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are [approved](decisions/2026-12-17-online-rules.md).
+Start with [Menu](17-client-states-and-screens.md#first-match). **Local simulation** runs without a service. To test **Dev server**, follow [Switch to LiveBackend](17-client-states-and-screens.md#switch-to-livebackend) first. The default server and local simulation use simulated balances. The [funded WebGL rooms](devnet-evidence.md#match-receipts) used Phantom on Devnet. Native Mac play uses simulation. All paths use test USDC with no real value. The [two-minute preparation and cache funding](decisions/2026-12-16-armor-caches-shop-and-short-preparation.md) are [approved](decisions/2026-12-17-online-rules.md).
 
 The [Huawei rehearsal](22-diagnosis.md#physical-android-rehearsal) covers the upgraded game, the 37-step tutorial, wallet loading and selection using the simulated queue. A [three-client match](22-diagnosis.md#physical-three-client-rehearsal) on the local server covers the altar split, a Forge purchase and settlement with one bot. The [Unity gallery](../art/evidence/ui/index.html) covers the current screens. The [loopback run](../art/evidence/online/unity-network.txt) uses one Unity client, three bots and a disposable service on the same Mac.
 
@@ -55,10 +55,12 @@ From `landing-gods/`, run `npm ci` with the committed lockfile. The [package scr
 
 - [Automatic contract completion and standings](../server/tests/Divine.Tests/OnlineRuleTests.cs) cover Divine Alliance partners meeting at one altar, survivor ranking and tied prizes.
 - [Server recovery](22-diagnosis.md#recovery-checks) restores a match from SQLite, checks the stored economic events and preserves reconnect windows. The [Unity Menu run](../art/evidence/online/unity-network.txt) rejoined over WebSocket and settled once.
+- In [W01](devnet-evidence.md#w01-winner-payout), Zeus earned altar ticks, secured loot and placed second. The four tickets funded one settlement. Ra won the match.
+- In [W02](devnet-evidence.md#w02-funding-refund), the unpaid player left during funding. WebGL showed [a pending refund](../art/evidence/online/blitz/browser/W02Cancel.jpg), then [one debit and one refund](../art/evidence/online/blitz/browser/W02Transactions.jpg).
 
 ## What is not built or not checked
 
-- [W01](devnet-evidence.md#w01-winner-payout) verified all four Devnet tickets and payouts. [W02](devnet-evidence.md#match-receipts) still needs a pre-match refund.
+- [Funded Android play](22-diagnosis.md#blitz-on-the-huawei) and an initial armor stake paid with Phantom are unverified.
 - [Guided previews](17-client-states-and-screens.md#guided-demos) also show rules and scenarios outside the current server rotation.
 - The armor ring shows piece count. The champion mesh does not change with purchased armor.
 - The three layout sets are Unity render targets. The [Huawei rehearsal](22-diagnosis.md#physical-four-seat-recovery) includes measured Android frame intervals, memory and battery temperature. Other devices and a broader human playtest remain open.

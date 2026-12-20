@@ -6,7 +6,7 @@ Source: design doc §7 · [Spanish original](source/Divine_Eclipse.es.md)
 
 ## Server prototype
 
-The [current server](08-architecture.md#current-implementation) accounts for simulated USDC in integer base units. Four tickets fund 8.00 USDC. Optional armor stakes are separate from the ticket split. The wallet and settlement sections below describe the target on-chain design.
+The [current server](08-architecture.md#current-implementation) uses integer base units in both queues. Four tickets fund 8.00 USDC. Optional armor stakes are separate from the ticket split. Simulated rooms use SQLite. The [Devnet runs](devnet-evidence.md#match-receipts) exercised a complete match and a cancellation during funding, both with zero initial armor stake.
 
 - Each of [four starting caches](../server/src/Divine.Core/Objectives/CacheBook.cs) converts 0.50 USDC of contract funds directly into armor for the first eligible arrival. Four claims consume up to 2.00 of the 4.00 USDC contract allocation. No cash reward is credited. [Approved for online play](decisions/2026-12-17-online-rules.md).
 - [Bounty waves](../server/src/Divine.Combat/World/WorldRules.cs) release two 0.10 USDC pickups at each of minutes 1, 2, 3 and 4. The total remains 0.80 USDC. Reach a sanctuary to secure carried loot.
@@ -14,7 +14,7 @@ The [current server](08-architecture.md#current-implementation) accounts for sim
 
 ## Ticket and shared pot
 
-Under the [approved wallet design](decisions/2026-12-16-wallet-usdc.md), each player links their own Solana wallet through the Solana Unity SDK and pays **2.00 USDC**. The program holds the pooled tickets on Solana. The hackathon build will use Devnet test USDC only. Mainnet with real funds is a future target. Program custody and wallet settlement are planned.
+Under the [approved wallet design](decisions/2026-12-16-wallet-usdc.md), each player pays **2.00 USDC** from their linked Solana wallet. [WebGL uses the Phantom extension](17-wallet-and-solana-sdk.md#browser-connection). Phone builds use the Solana Unity SDK. The [Devnet program](18-money-flow.md) records the deposit to the treasury and enforces the final distribution. The hackathon build uses only test USDC. Mainnet with real funds remains a future target.
 
 The [delegated ledger](08-architecture.md) credits validated rewards immediately and shows the changing match balance live. Secured earnings survive combat elimination but are forfeited on abandonment. Only settlement moves earnings to the wallet. Players may use settled USDC for future tickets.
 
@@ -138,7 +138,7 @@ For example, a 5.00 USDC piece splits into 3,500,000 / 1,000,000 / 500,000 base 
 - Power earned in one match does not carry into the next.
 - Contracts and prizes have limited budgets and verifiable rules.
 - Training is free.
-- The MVP will use only Devnet test USDC with no real monetary value.
+- The MVP uses only Devnet test USDC with no real monetary value.
 
 ---
 

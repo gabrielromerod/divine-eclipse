@@ -4,7 +4,7 @@ This section defines player recovery, abandonment, and how to return USDC after 
 
 Source: design doc §10 · [Spanish original](source/Divine_Eclipse.es.md)
 
-The server enforces the grace period and restores local match state using [SQLite](20-database.md). [Restart evidence](22-diagnosis.md#recovery-checks) covers local simulated play. The [Huawei rehearsal](22-diagnosis.md#server-restart-on-the-huawei) verified the same simulation step and 60 seconds of fresh grace after 74 seconds of downtime. Devnet cancellation and physical device verification remain separate checks.
+The server enforces the grace period and restores local match state using [SQLite](20-database.md). [Restart evidence](22-diagnosis.md#recovery-checks) covers local simulated play. The [Huawei rehearsal](22-diagnosis.md#server-restart-on-the-huawei) verified the same simulation step and 60 seconds of fresh grace after 74 seconds of downtime. The [WebGL cancellation](devnet-evidence.md#w02-funding-refund) verified a refund before play. Recovery from a crash during a funded fight and Android wallet approval remain unverified.
 
 ## Disconnections
 

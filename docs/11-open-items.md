@@ -6,12 +6,12 @@ Source: design doc §11 · [Spanish original](source/Divine_Eclipse.es.md)
 
 ## Current release blockers
 
-The [release checklist](09-mvp-scope.md#mvp-acceptance-criteria) separates the completed simulation and sign-in tests from the two funded rooms. [Devnet evidence](devnet-evidence.md) records the balance check, addresses and public receipts.
+Both [funded WebGL checks](09-mvp-scope.md#mvp-acceptance-criteria) passed. The [Huawei](22-diagnosis.md#blitz-on-the-huawei) completed a simulated match. The existing Phantom installation was left untouched, so a dedicated Android test wallet is still needed to verify sign-in, payment and return to the game.
 
-[Program deployment](devnet-evidence.md#deployment) finalized. The following checks require separate evidence.
+The [deployed Devnet program](devnet-evidence.md#deployment) settled both rooms. The following limitations matter for any repeat run.
 
 1. **[W01 verified](devnet-evidence.md#w01-winner-payout).** The wallet refresh briefly [reported an error after payment](../art/evidence/online/blitz/browser/W01Paid.jpg). The final balance matched the confirmed ticket and payout.
-2. **W02** needs a paid entry followed by cancellation during funding and a confirmed refund. The usual [forfeit rules](10-reconnection-and-failures.md#disconnections) still apply once play has begun.
+2. **[W02 verified](devnet-evidence.md#w02-funding-refund).** The validator delay cleared without another payment. Both tests used zero initial stake. Verify a paid stake and a loss of service during combat separately. [Forfeit rules](10-reconnection-and-failures.md#disconnections) apply to abandonment after play begins.
 
 ## Server follow-up
 
@@ -39,7 +39,7 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 ## Security and integration
 
 - Validate the [30 Hz authoritative fight](../server/src/Divine.Combat/Match/MatchCombat.cs) under latency and packet loss. Check prediction, interpolation, abandonment and recovery.
-- Compare each [Devnet transfer](18-money-flow.md) with the matched ledger event, amount, signature and wallet balance. The [offline refund checks](22-diagnosis.md#cancellation-after-a-provisional-result) cover receipt correction and duplicate prevention. Both funded rooms still require independent verification.
+- Compare each [Devnet transfer](18-money-flow.md) with the matched ledger event, amount, signature and wallet balance. The [offline refund checks](22-diagnosis.md#cancellation-after-a-provisional-result) cover receipt correction and duplicate prevention. The [release audit](../art/evidence/online/blitz/funded-rooms.json) covers the first two funded checks.
 - Validate protections against objective manipulation, duplicate payments and collusion, including coordinated abandonment.
 
 ## Playtesting and release
@@ -47,7 +47,7 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 - The [historical test matrix](22-diagnosis.md#four-seat-network-acceptance) was replaced by the [two WebGL rooms](decisions/2026-12-17-online-web-release.md). Further device testing is deferred. [Huawei multiplayer and restart](22-diagnosis.md#server-restart-on-the-huawei) used simulated funds. Funded Android play, a signed iPhone build and hardware verification remain untested.
 - Measure performance on supported devices against the 60 FPS target and in 30 FPS mode. Measure network stability and assess combat balance, XP, objectives, and the economy.
 - Adjust initial parameters using test evidence. Changes to core decisions require consensus.
-- Evaluate distribution and regulatory requirements before considering an economy with real monetary value. The hackathon build will use only test USDC on Devnet. Real-money mainnet play is a future target.
+- Evaluate distribution and regulatory requirements before considering an economy with real monetary value. The hackathon build uses only test USDC on Devnet. Real-money mainnet play is a future target.
 - Future work outside the MVP includes buying cosmetic skins with match earnings. Armor bought with earnings is [part of the MVP](decisions/2026-12-16-paid-armor.md).
 
 ## Wallet economy questions
