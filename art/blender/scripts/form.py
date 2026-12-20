@@ -202,11 +202,11 @@ def init():
     sc.render.fps=30
     sc.unit_settings.system='METRIC'
     return sc
-def fbx(objects,p,animate=False,rigged=False):
+def fbx(objects,p,animate=False,rigged=False,*,scratch=None):
     bpy.ops.object.select_all(action='DESELECT')
     for obj in objects:obj.select_set(True)
     bpy.context.view_layer.objects.active=objects[0]
-    temp=path(TMP/p.name)
+    temp=path((scratch or TMP)/p.name)
     # A stationary Euler channel need not be zero. The FBX exporter
     # otherwise discards constant lower-arm and grip angles in slow idles.
     preserve=animate and objects[0].type=='ARMATURE' and 'GripR' in objects[0].pose.bones
