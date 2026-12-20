@@ -12,6 +12,10 @@ Use the [Solana getTransaction version 1 option](https://solana.com/developers/d
 
 The worker can reconcile an existing commit after restart. An unrelated validator still fails verification. Waiting on a wallet no longer schedules an idle Devnet read on every 200 ms worker tick. No game timer, token amount, settlement threshold or hold policy changes.
 
+## Receipt audit
+
+The funded W01 check needed 22 base receipts. The Devnet RPC reported a ten-request budget for `getTransaction`. The first bulk read stopped without a detailed error. [The verifier](../../server/tools/chain/verify-run.mjs) now waits 1.25 seconds between transaction reads, independent of the game worker. All 22 receipts then passed [the full check](../../art/evidence/online/blitz/W01-proof.json). The change affects only post-match auditing.
+
 ## Source section
 
 [Delegation and verification](../08-architecture.md), [receipt reader](../../server/tools/chain/commit-proof.mjs), [funding poll](../../server/src/Divine.Api/Chain/SeatFunding.cs) and [regression checks](../../art/evidence/online/blitz/final.json).

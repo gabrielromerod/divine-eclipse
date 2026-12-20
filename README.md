@@ -112,7 +112,7 @@ flowchart LR
 
 The [deployment transaction](https://explorer.solana.com/tx/fCLkk19wYC5ProY5Gbu4xJ2gsWiTMe1uR392xq18fzwGWXYxXBQRu7RoLMpvTJq9whTWxNZ8aeoRQbqctTJj4GK?cluster=devnet) installed the [match program](https://explorer.solana.com/address/A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9?cluster=devnet) on Solana Devnet. We verified the [deployed binary and 412 installation receipts](docs/devnet-evidence.md#deployment), [20.00 test USDC of funding](docs/devnet-evidence.md#verified) and [Phantom sign-in](docs/22-diagnosis.md#phantom-browser-sign-in).
 
-**[Funded matches](docs/devnet-evidence.md#match-receipts) · 0 of 2 verified.** [Two unpaid rooms](docs/devnet-evidence.md#unpaid-diagnostic--m1) completed MagicBlock delegation, journal return and zero-value closure on Devnet. The winner payout and cancellation refund still require separate receipts.
+**[Funded matches](docs/devnet-evidence.md#match-receipts) · 1 of 2 verified.** [W01](docs/devnet-evidence.md#w01-winner-payout) closed an 8.00 test USDC match with one Phantom player and three funded bots. The [winner payout](art/evidence/online/blitz/W01-deltas.json) reached Ra’s wallet. The separate cancellation refund is pending.
 
 Offline play, the [landing page](docs/16-gameplay-script.md#landing-page) and the **Simulated** queue move no tokens. The [operator console](docs/14-screens-operator-console-and-fakes.md) remains a proposal. Some [practice abilities](docs/04-pantheons-and-champions.md#provisional-abilities-for-local-practice) have provisional tuning. **All test balances have no monetary value.**
 

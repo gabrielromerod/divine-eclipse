@@ -10,7 +10,7 @@ The [release checklist](09-mvp-scope.md#mvp-acceptance-criteria) separates the c
 
 [Program deployment](devnet-evidence.md#deployment) finalized. The following checks require separate evidence.
 
-1. **W01** needs a completed four-seat WebGL match, ticket receipts, the MagicBlock journal and checkpoints, undelegation and the winner's confirmed wallet credit.
+1. **[W01 verified](devnet-evidence.md#w01-winner-payout).** The wallet refresh briefly [reported an error after payment](../art/evidence/online/blitz/browser/W01Paid.jpg). The final balance matched the confirmed ticket and payout.
 2. **W02** needs a paid entry followed by cancellation during funding and a confirmed refund. The usual [forfeit rules](10-reconnection-and-failures.md#disconnections) still apply once play has begun.
 
 ## Server follow-up

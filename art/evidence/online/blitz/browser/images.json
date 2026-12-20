@@ -51,6 +51,10 @@
     "sha256": "7a2e682dc57aa58ee754a4a767ed5bc9879f43dc3c768b4dd4009bac292a22a3",
     "sourcePngSha256": "d48938bc8a9f896d1ffba0c66d38a3a79d0e09f81be4601c3490b520dc71a622"
   },
+  "M3Closed.jpg": {
+    "sha256": "96a464ed722bc09bad3887bfceac4189ddfdb4ef7676e255e2933c739338ef35",
+    "sourcePngSha256": "431ac606c4a9b024ac17fc008d2efcbd2ae1821354bc08c7047d52561e14fdcd"
+  },
   "Menu.jpg": {
     "sha256": "f2bd8ba50b5b21e96c8265f5fa9f3ac7c4eae6a3324ba504bdfb6821b880e3a2",
     "sourcePngSha256": "4c1ad59ba32c269acdb96da6e89a6136ecf6606c465f3c14c95d416f2b92339d"
@@ -79,29 +83,133 @@
     "sha256": "87be3c65c38cff16f1702e78b5153e4e0110c8361d01fbbcd6d983bfd1800d47",
     "sourcePngSha256": "268de7a2ee96f9c2e855860f84c3757a00b90ff7cd4e38ceaa4e4031484a60ff"
   },
+  "SimConnected.jpg": {
+    "sha256": "659b9936ba86425eecb9d9bc208e3402db144abd2d92bb1ae8895d2a5bf0e23d",
+    "sourcePngSha256": "b6678fd7fdb0ebeb3143fac8748c9962958550a14c7ccc2d5b12a18ec8aa4493"
+  },
+  "SimMap.jpg": {
+    "sha256": "08dfeee83d42b3163a3638ffb1dd5ef8a7769f57e06c710cb3a105028c436aa9",
+    "sourcePngSha256": "2438a8ec5c7dc1a1a67c8554a9c16f182700815b61905fbc4103d461c341f7c1"
+  },
+  "SimNotice.jpg": {
+    "sha256": "235321a5dbcc349326cad4f24089050be5e7977fe2a43b4afff05fc05d19b202",
+    "sourcePngSha256": "c136d4e07ed24f30d93a818729b40223389f8160599f683085bdf2949f44e576"
+  },
   "Training24.jpg": {
     "sha256": "0b8578c8650d1f037a86d4870bd9d10e72d157e58816e961f823c33eead030d7",
     "sourcePngSha256": "aea573a0f824b0c57aa4f2dcf348e68507e0c4acc038ba558087ee1e56f62bf5"
+  },
+  "W01Agreed.jpg": {
+    "sha256": "ba90cf23067d1904aa9bd61922f8543113254870ed7cb39d428a3209bcc090a5",
+    "sourcePngSha256": "9377809685a1fe1134691f7c793f27a4c573347816c4813fe75603201d9020c5"
+  },
+  "W01Allies.jpg": {
+    "sha256": "1aef2ee0f51552843dac96da462b84318a11a1e89564616f704bf6e6bd6cc959",
+    "sourcePngSha256": "5ac349df3076c6df91a0d2ef31f13a022242a91850838de0ec836961b15e843a"
+  },
+  "W01Arena.jpg": {
+    "sha256": "b1734a910f75b2f86ae79279805e023a45781fff678771879ad9c84e5c6fec3a",
+    "sourcePngSha256": "b05ba4b16c706c61f97ef4e2a0a224a9c8cc090b21548ee47de2d865a80a900f"
+  },
+  "W01Balance.jpg": {
+    "sha256": "8e44f55dfe92a9933e1b778b712b69fc3eb1d23b9e35aeeb20dc0d3d666b2cb6",
+    "sourcePngSha256": "16a57053070bfd5b23aabe739dcb8c1df4f567f7e727102bb2c6e22dc8033313"
+  },
+  "W01Carrying.jpg": {
+    "sha256": "27736f6ef5ca3b38d62dce7f939d20abe436fc1e2ec8380e50e19073c1dfa798",
+    "sourcePngSha256": "85fdc06d36cdca6e44fdd84a836047e81d6d97b9b3ab6b29e4a9aefad76c7fc2"
   },
   "W01Champion.jpg": {
     "sha256": "5427d6387e91c950f33cbae4f61687eab56ecc4924fc5519182eb9c14eacfe57",
     "sourcePngSha256": "194f251089573d1c6079ebf6d2037671c0ec83a873c0f0394b4f953c09c940e8"
   },
+  "W01Combat.jpg": {
+    "sha256": "cb60ee78c7b2ff20cde367e7cad69b65f86121616116b328d64704dabf4ad528",
+    "sourcePngSha256": "d4f4372097172eb9ac8e11302b10d319f7671da09f252d520fb56c2b1a23a40c"
+  },
+  "W01Defeat.jpg": {
+    "sha256": "daf2f0613ea37156c9ec85728ff75817e1b46e7bc8a6f6aaf11ba9263702f590",
+    "sourcePngSha256": "dc0a53cf3131aa91ed0340b0d2cd0727e1ae0b072eb99d7a3d99e10898f07460"
+  },
+  "W01Draft4.jpg": {
+    "sha256": "00bee867994e4d4cfa2e95412e19dd61a96e7eb123b1b5d89e918dca276eb5ff",
+    "sourcePngSha256": "6c1bea88bb4ec3360fed7cedcf3f4b68e396723092240cdf77e61c9a95fbd401"
+  },
   "W01Entry.jpg": {
     "sha256": "577d6adfd8becad84f9365125c1ce900663daa3fc2e11e6c6bfa5e7c8df0c0ea",
     "sourcePngSha256": "bfb98ff5218b54c4fe6062c197e3156513b3692a6dc93e5e8cd5f3910bf038a9"
+  },
+  "W01Entry4.jpg": {
+    "sha256": "a5bdccaf3b4ab672cfae404bda39addd2d1040eed0c1dc7661b1f783e6353b8a",
+    "sourcePngSha256": "c3322e3a5c932ef409a2bce652418c3a40b2bf0afa6e4b87c101efc70b330c67"
+  },
+  "W01FourTicks.jpg": {
+    "sha256": "78822c0be7fb4974c4b00a59197c6178a1087b435f8ad56cd44b09460e5ba8c6",
+    "sourcePngSha256": "099b42849ebb6c84e5f05705faa3cd3cfe284ba200e3787c575f3c72092cfdef"
+  },
+  "W01Home.jpg": {
+    "sha256": "d2e2b21d6a1626bf09a6e7c442dc2d3b23aea362ab7d26e95d9430238ebfcde0",
+    "sourcePngSha256": "25e18b38c86388f371808b0cc77e7ff34db5ed3ef05ad16ca84291307b117c42"
+  },
+  "W01Links.jpg": {
+    "sha256": "c4fec6ca967ce249ffdac22f46bea668dc436e1c5975b6114502633497cde86f",
+    "sourcePngSha256": "abdbdfe00d9db779300f0fd934f969d53a1610192cb339ab7788be3c72ee73a7"
   },
   "W01Loadout.jpg": {
     "sha256": "218f4f8e4900e316b977b603f2e5f3dce0d4ce9cfcca0e10b9bd841d591a336a",
     "sourcePngSha256": "912f74412b9b6d44d5036d515d945fcada5d088b26d2f8ab067fb5941b72f295"
   },
+  "W01OpenContract.jpg": {
+    "sha256": "fd2382a92d2196d1a89f6eab8cd88c70e0a25b051b26da58dcfea8fbb126d046",
+    "sourcePngSha256": "7078de14006a32571f93f42a86ceafae7e69c08f76bd09e52e7442cb4be0b610"
+  },
+  "W01Paid.jpg": {
+    "sha256": "0d5db4714e379c5b3cb24c55f21b9bf364f9aec624959339a76906ae5bdcf6cc",
+    "sourcePngSha256": "5cf576599b475c8ef4cbf6361933982eccd0109185fe5cef340f013ade0eaa83"
+  },
   "W01Request.jpg": {
     "sha256": "960399ce3a9e0f1410e7d3956256132d3ee3c822af0f596ff37a192782f587f4",
     "sourcePngSha256": "a62edf6ff8a88550fba493ad7f897fc8ad987815896a6d1bde4f8be974b74caf"
   },
+  "W01ResultsFinal.jpg": {
+    "sha256": "cdfd2e2c27a040a9ca9ec2b23676c4bf171c112abb9044013f07cccd1ca87b12",
+    "sourcePngSha256": "1f96bf506e7fc6c6f4fa1fd6113b646aab4442f8fb837e789dcf1584ebc92ed3"
+  },
+  "W01Settlement.jpg": {
+    "sha256": "44291ca2684120b23915e60d9839c9a4089a5f383072d1d96ac1f3b1d4accaf7",
+    "sourcePngSha256": "d530e415a778c564cd9e021cc23810517cf3ab32a88ad602766069b57bea9fc7"
+  },
+  "W01Share.jpg": {
+    "sha256": "ba5e67035b775fb6b6e049cb6b3ac3b4134beb2c71ded9b1fadd00b963524f08",
+    "sourcePngSha256": "b9d7367f23d29aae7b163c86cf39c3bfc0bdc002cbd864cd0de6c44917f4e65b"
+  },
+  "W01Shrine.jpg": {
+    "sha256": "49505b3b9a499489a565dfe32998435cd74390cab7bda33de5fb6fb06f87674b",
+    "sourcePngSha256": "7ea219d473b4a98cbb0a5c4d5794d679b7dd3c4b72dd1ff2386a0812da88760e"
+  },
   "W01Signing.jpg": {
     "sha256": "63ea3f2e4b3b222ba07737161ff19a298c9bc514d5cd1fa09a32dd2a2b6baab0",
     "sourcePngSha256": "44baf4b6a19ac2bada40a961ec5baa602012844ec89b04b0a8053a90a17c9d2a"
+  },
+  "W01Tick.jpg": {
+    "sha256": "50c1d1c9dc9f4f4e56d8d202c92e20262eb0f96ac64264c05ca44660c7f510cd",
+    "sourcePngSha256": "4d53b3fda72a7b87661306939565f40ed6c8f169935af598f9ee1f0c11738829"
+  },
+  "W01Ticks2.jpg": {
+    "sha256": "fb43389cd5d19d90989d6cc0a742f79e989378348f57c383cf2e2992b48771b8",
+    "sourcePngSha256": "ab3bd5f34a0dfcee397ebf6503771dff230f72b28cc46ad4cbebdf21b1e10318"
+  },
+  "W01TicksFinal.jpg": {
+    "sha256": "75f6e74a91f3ec3eca53c56606d39028bdf4aa33418a24594f3a0abf0611abf0",
+    "sourcePngSha256": "d6193bcca9cbe82765689316bcf21d723fedee3d2d279df682d272b3ed82ee3d"
+  },
+  "W01Transactions.jpg": {
+    "sha256": "50c7c94a277331da61d7832a1288e27e257144c890f8278c688b81917e8672c0",
+    "sourcePngSha256": "f4ddd9b984d7faf8c2367373a6dbacbc493f9bef802b88e685b17ff443e939bc"
+  },
+  "W01Waiting.jpg": {
+    "sha256": "92c3e791cb45d9cd70e23a6e8f96401f56e92a7cb0e5f4e337e59ebccb6a8099",
+    "sourcePngSha256": "f432921e9f15c68c590b969c79db6d3661bfd54694fc7b065b8ebf8e7c8b4be8"
   },
   "WalletReady.jpg": {
     "sha256": "7b9eba8504dd324122aedacb0060d083fd3617613590b52f44924fe78b2b29b9",

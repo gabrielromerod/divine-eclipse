@@ -1,0 +1,74 @@
+{
+  "batch": "W01",
+  "at": "2026-12-20T08:19:50.990Z",
+  "approval": {
+    "at": "2026-12-20T08:11:34.119Z",
+    "event": "clicked",
+    "mode": "solana",
+    "cluster": "devnet",
+    "origin": "http://127.0.0.1:8174",
+    "owner": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+    "purpose": "ticket",
+    "scenario": "W01",
+    "independentSimulationSlot": 535077509,
+    "simulationWarning": true,
+    "id": "m4",
+    "op": "deposit",
+    "seat": 0,
+    "treasury": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9",
+    "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+    "program": "A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9",
+    "amount": 2000000,
+    "until": 1797754335,
+    "messageHash": "1899a7d1aca899c590ccf652a557b1c07c628e4fe1dc4c1b50b823ace481291e"
+  },
+  "phases": [
+    {
+      "at": "2026-12-20T08:11:14.341Z",
+      "phase": "Funding",
+      "match": "m4"
+    },
+    {
+      "at": "2026-12-20T08:12:11.653Z",
+      "phase": "Preparation",
+      "match": "m4"
+    },
+    {
+      "at": "2026-12-20T08:19:17.911Z",
+      "phase": "Settled",
+      "match": "m4"
+    }
+  ],
+  "ticketSignature": "59nPFFkZUfyBktf5ejxbnj6ftJxeZHkKd5Ag3PiwXsPxymhiyNVDGbYoTLr7L6PakNYxFb9VPmT6VZZYHrnBbN4M",
+  "paymentAcknowledged": true,
+  "api": {
+    "GET /matches/m4 200": 51,
+    "GET /matches/m4/champions 200": 2,
+    "POST /matches/m4/pick 200": 1,
+    "POST /matches/m4/payment-intent 200": 2,
+    "POST /matches/m4/payment-confirm 202": 3,
+    "POST /matches/m4/payment-confirm 200": 1,
+    "GET /matches/m4/proof 200": 3,
+    "GET /matches/m4/result 200": 1,
+    "GET /matches/m4/ledger 200": 3,
+    "GET /matches/m4/settlement 200": 2
+  },
+  "approvedScope": {
+    "userScope": "W01",
+    "id": "m4",
+    "at": "2026-12-20T08:11:34.834Z",
+    "messageHash": "1899a7d1aca899c590ccf652a557b1c07c628e4fe1dc4c1b50b823ace481291e",
+    "amount": 2000000,
+    "fee": 10000,
+    "preflightSlots": [
+      535077509,
+      535077511
+    ]
+  },
+  "walletPreview": "Phantom did not preview the transaction. The owner authorized the additional warning for this verified test ticket.",
+  "websocket": {
+    "connections": 1,
+    "received": 4346,
+    "inputs": 250
+  }
+}

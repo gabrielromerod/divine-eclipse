@@ -53,6 +53,10 @@ The following recordings predate the release wallet changes. Keep the simulated 
 | [Declined ticket](../art/evidence/online/blitz/browser/M1Declined.jpg) | Phantom did not sign and the seat was never charged. |
 | [Zero collection](../art/evidence/online/blitz/browser/M2Closed.jpg) | MagicBlock returned an empty journal. No refund was owed. |
 
+## Funded gameplay on WebGL
+
+Use these December 20 shots together and keep the Devnet labels visible. [Zeus enters](../art/evidence/online/blitz/browser/W01Entry4.jpg), [earns a tick](../art/evidence/online/blitz/browser/W01Tick.jpg), [carries loot](../art/evidence/online/blitz/browser/W01Carrying.jpg), [secures it](../art/evidence/online/blitz/browser/W01Shrine.jpg) and [agrees to a 50/50 split](../art/evidence/online/blitz/browser/W01Agreed.jpg) with Ra. They [meet at an Andean altar](../art/evidence/online/blitz/browser/W01Allies.jpg). Ra wins, Zeus finishes second. Compare [results](../art/evidence/online/blitz/browser/W01ResultsFinal.jpg), [confirmed settlement](../art/evidence/online/blitz/browser/W01Settlement.jpg) and [Zeus's balance](../art/evidence/online/blitz/browser/W01Balance.jpg). [W01](devnet-evidence.md#w01-winner-payout) used one browser player and three funded bots.
+
 ## Explorer evidence
 
 - [Deployed program](https://explorer.solana.com/address/A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9?cluster=devnet) and [installation transaction](https://explorer.solana.com/tx/fCLkk19wYC5ProY5Gbu4xJ2gsWiTMe1uR392xq18fzwGWXYxXBQRu7RoLMpvTJq9whTWxNZ8aeoRQbqctTJj4GK?cluster=devnet).

@@ -1,0 +1,25 @@
+{
+  "id": "m3",
+  "op": "deposit",
+  "seat": 0,
+  "cluster": "devnet",
+  "owner": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+  "treasury": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9",
+  "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+  "program": "A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9",
+  "amount": 2000000,
+  "until": 1797754195,
+  "messageHash": "d662911ac47f1ce5e68cc38e9a1a0ba6d9173ef761f7f24b973b1ed759dd3c91",
+  "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  "simulatedAt": "2026-12-20T08:09:23.162Z",
+  "slot": 535076965,
+  "amounts": [
+    -2000000,
+    2000000
+  ],
+  "fee": 10000,
+  "room": "2YqzfJhGrpKS9f5buDMZ5BKAHB6A2MG34mBkaWTDzb8v",
+  "instruction": "deposit",
+  "recipient": "MqBShfP5XR4QXDUcy6KMTHKRp43gS6WPviFVNGc4xEA",
+  "payerAta": "ziEST8S5E7JcnW7YMqbKzKiPtmyrhHfHvvUbY6wxnXr"
+}

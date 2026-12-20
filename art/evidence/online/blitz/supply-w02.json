@@ -1,0 +1,92 @@
+{
+  "plan": {
+    "id": "W02",
+    "cluster": "devnet",
+    "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+    "treasury": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9",
+    "start": 13150004,
+    "ataRent": 754475,
+    "rows": [
+      {
+        "name": "bot3",
+        "address": "6iZgpgiMgVf3NxgzSPxmQMDHMkbGej7BYGjw5ema5PAZ",
+        "before": 3544997,
+        "beforeSol": 1990000,
+        "units": -1544997,
+        "lamports": 10000,
+        "create": false,
+        "wallet": false,
+        "source": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9"
+      },
+      {
+        "name": "bot1",
+        "address": "HqrCzbxU3syouSYGLZT1kQxWgr8Up2eSfGMb6PKKcS5B",
+        "before": 425000,
+        "beforeSol": 1990000,
+        "units": 2180001,
+        "lamports": 20000,
+        "create": false,
+        "wallet": false,
+        "source": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9"
+      },
+      {
+        "name": "bot2",
+        "address": "DYY5EAyLJoEChPG8nJrP1wQyB99bo4ZmZKHobfmc635",
+        "before": 1485000,
+        "beforeSol": 1990000,
+        "units": 515000,
+        "lamports": 10000,
+        "create": false,
+        "wallet": false,
+        "source": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9"
+      },
+      {
+        "name": "browser",
+        "address": "12gbygii2vGBZwMccJSA7mQaj1YL4keGNHNMqB4FtY3H",
+        "before": 1394999,
+        "beforeSol": 1990000,
+        "units": 605001,
+        "lamports": 10000,
+        "create": false,
+        "wallet": true,
+        "source": "HqrCzbxU3syouSYGLZT1kQxWgr8Up2eSfGMb6PKKcS5B"
+      }
+    ],
+    "remaining": 12000000,
+    "minLamports": 1469147290
+  },
+  "receipts": [
+    {
+      "id": "supply-w02-bot3",
+      "purpose": "Return unused server test funds from bot3",
+      "signature": "5btV3xRHTHWaqB6Nd9Jg8EiUSxfvEFUhuMoYcgTZjm334E2aqP1p9JNGm5QxZzb8aH3CMhh1wTE3AfRy2hMBusKt",
+      "link": "https://explorer.solana.com/tx/5btV3xRHTHWaqB6Nd9Jg8EiUSxfvEFUhuMoYcgTZjm334E2aqP1p9JNGm5QxZzb8aH3CMhh1wTE3AfRy2hMBusKt?cluster=devnet",
+      "slot": 535080520,
+      "fee": 10000
+    },
+    {
+      "id": "supply-w02-bot1",
+      "purpose": "Supply test funds to bot1",
+      "signature": "4jbyTjB3wiWXCuHaNvHXXsxkMuGcKNuH7D4wR9h29wyRUBQzSUYqtoMJxVrQDyCeJT1oQwduwZhzeyidXP6GxGN3",
+      "link": "https://explorer.solana.com/tx/4jbyTjB3wiWXCuHaNvHXXsxkMuGcKNuH7D4wR9h29wyRUBQzSUYqtoMJxVrQDyCeJT1oQwduwZhzeyidXP6GxGN3?cluster=devnet",
+      "slot": 535080527,
+      "fee": 5000
+    },
+    {
+      "id": "supply-w02-bot2",
+      "purpose": "Supply test funds to bot2",
+      "signature": "3peCcGmFqvsrUVrJTPsgLCb68P3kYvykCWVGwCBMQXGNMVsGE9kUhtPz2J895xToYKQ2p2UvkrwDyEufzqT3JxbE",
+      "link": "https://explorer.solana.com/tx/3peCcGmFqvsrUVrJTPsgLCb68P3kYvykCWVGwCBMQXGNMVsGE9kUhtPz2J895xToYKQ2p2UvkrwDyEufzqT3JxbE?cluster=devnet",
+      "slot": 535080535,
+      "fee": 5000
+    },
+    {
+      "id": "supply-w02-browser",
+      "purpose": "Supply test funds to browser",
+      "signature": "47e7s5UqJRNbT2ZautFcwo1dEPRRKNE5TXB31fF7BDs8Mumfx3kzkuhRe5gNDbPm8aLn2JQnbwjJ65ZsUc5mJG4W",
+      "link": "https://explorer.solana.com/tx/47e7s5UqJRNbT2ZautFcwo1dEPRRKNE5TXB31fF7BDs8Mumfx3kzkuhRe5gNDbPm8aLn2JQnbwjJ65ZsUc5mJG4W?cluster=devnet",
+      "slot": 535080542,
+      "fee": 10000
+    }
+  ]
+}

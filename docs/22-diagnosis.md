@@ -48,6 +48,16 @@ The [verified gateway](../art/evidence/online/blitz/gateway.json) served the [We
 | 07:29:35 | Sign the one-time Divine Eclipse Devnet challenge | [Message signature digest and HTTP 200 responses](../art/evidence/online/blitz/browser/auth.json) for challenge, verification and profile. No transaction. |
 | 07:41 | Decline the first ticket request in m1 | [No player signature or charge](devnet-evidence.md#unpaid-diagnostic--m1). After restart, all four base receipts finalized. |
 | 07:50 | Review the m2 ticket and stop before the final risk acknowledgment | [Two successful independent simulations, no wallet signature](devnet-evidence.md#unpaid-diagnostic--m2). The server closed the empty room automatically. |
+| 08:09 | Check the additional warning for m3 after the owner approved two verified test tickets | The final control was a text link. [The first attempt expired](devnet-evidence.md#unpaid-diagnostic--m3) without a signature. |
+| 08:11:34 | Verify m4 and accept the warning for W01 | Three simulations of the same message agreed on a 2.00 test USDC deposit and a 0.00001 test SOL fee. [Checks](../art/evidence/online/blitz/m4-simulation.json) and [finalized ticket](https://explorer.solana.com/tx/59nPFFkZUfyBktf5ejxbnj6ftJxeZHkKd5Ag3PiwXsPxymhiyNVDGbYoTLr7L6PakNYxFb9VPmT6VZZYHrnBbN4M?cluster=devnet). |
+
+The test profile blocked external services beyond the two Devnet endpoints and the game. [Phantom’s preview warning](https://help.phantom.com/articles/43483612411411) remained visible. Owner approval applied only to W01 and W02 on this dedicated test wallet. Each check validated the website, wallet, selected network, genesis hash, installed program, treasury, mint, one-instruction transaction, co-signature, 2,000,000-unit change on both token accounts, room state and 10,000-lamport fee. Auto-confirm stayed off.
+
+### Browser rehearsal and W01
+
+A separate browser context [connected to the local simulation](../art/evidence/online/blitz/browser/SimConnected.jpg) on a second port. The [notice](../art/evidence/online/blitz/browser/SimNotice.jpg) restricted that server to simulated play. The session reached [map training](../art/evidence/online/blitz/browser/SimMap.jpg), then closed without joining a room.
+
+The funded player [drafted Zeus](../art/evidence/online/blitz/browser/W01Draft4.jpg) with [zero stake](../art/evidence/online/blitz/browser/W01Entry4.jpg). WebGL showed [a balance refresh error alongside the confirmed ticket](../art/evidence/online/blitz/browser/W01Paid.jpg). The server retried its chain reads and all four entries finalized. The browser received HTTP 202 followed by 200 for the same deposit. No second charge. After [arena entry](../art/evidence/online/blitz/browser/W01Arena.jpg), the [altar contract](../art/evidence/online/blitz/browser/W01OpenContract.jpg) paid [one tick](../art/evidence/online/blitz/browser/W01Tick.jpg) every 15 seconds. Zeus earned [0.20](../art/evidence/online/blitz/browser/W01FourTicks.jpg) of [0.40 test USDC across all players](../art/evidence/online/blitz/browser/W01TicksFinal.jpg). [Carrying loot](../art/evidence/online/blitz/browser/W01Carrying.jpg) left that amount unchanged. [Delivery at Olympus](../art/evidence/online/blitz/browser/W01Shrine.jpg) increased it to 0.30. These in-game credits were provisional.
 
 ## Baseline
 

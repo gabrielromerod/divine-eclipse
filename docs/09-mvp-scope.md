@@ -34,7 +34,7 @@ The original design specified four champions, one per pantheon. The [approved on
 
 - [x] Fund the [shared deployment payer](devnet-evidence.md#deployment) with test SOL, deploy the reviewed binary and verify the executable and authority.
 - [x] [Open, delegate and close a Devnet journal without a deposit](devnet-evidence.md#unpaid-diagnostic--m2). Verify the validator receipt and zero token movement.
-- [ ] **W01 · Winner payout.** Verify a Phantom ticket and three server-funded bot tickets against the configured test mint. Finish the match, reconcile events and 30-second checkpoints, verify undelegation and confirm the winner's credit in one settlement.
+- [x] **[W01 · Winner payout](devnet-evidence.md#w01-winner-payout).** Confirmed one Phantom ticket and three server-funded bot tickets. Verified the 53-event journal, 14 checkpoints, undelegation and all four token credits in one settlement.
 - [ ] **W02 · Refund.** Confirm a paid entry, then leave while the room is still in Funding. Verify cancellation, full return of paid entries and zero reserve. [Abandonment after play begins](10-reconnection-and-failures.md#disconnections) follows the forfeit rules.
 - [ ] Record [public receipts](devnet-evidence.md#match-receipts) for both rooms. Verify no duplicate payment, no distribution above the pot, no critical settlement error and a zero residual for each room.
 

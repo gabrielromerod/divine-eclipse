@@ -58,7 +58,7 @@ From `landing-gods/`, run `npm ci` with the committed lockfile. The [package scr
 
 ## What is not built or not checked
 
-- [W01 and W02](devnet-evidence.md#match-receipts) still need a funded payout and a cancellation refund. Simulated receipts prove neither.
+- [W01](devnet-evidence.md#w01-winner-payout) verified all four Devnet tickets and payouts. [W02](devnet-evidence.md#match-receipts) still needs a pre-match refund.
 - [Guided previews](17-client-states-and-screens.md#guided-demos) also show rules and scenarios outside the current server rotation.
 - The armor ring shows piece count. The champion mesh does not change with purchased armor.
 - The three layout sets are Unity render targets. The [Huawei rehearsal](22-diagnosis.md#physical-four-seat-recovery) includes measured Android frame intervals, memory and battery temperature. Other devices and a broader human playtest remain open.

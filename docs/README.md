@@ -10,8 +10,8 @@ December 20, 2026 · **The four-seat game is playable with simulated balances. T
 | --- | --- | --- |
 | Unity and server | [Offline training and bot play](17-client-states-and-screens.md), [online draft, combat, reconnect and simulated settlement](../art/evidence/online/unity-network.txt), [server restart](22-diagnosis.md#recovery-checks) | Broader [human playtests and performance checks](11-open-items.md#playtesting-and-release) |
 | Builds and tests | [Mac, WebGL and APK builds](22-diagnosis.md#blitz-builds) and a [Huawei reconnect](22-diagnosis.md#blitz-on-the-huawei). [286 server tests per configuration, 141 Edit Mode and 4 Play Mode tests passed](../art/evidence/online/blitz/final.json) | Funded Android play is unverified. No signed iPhone build or device. |
-| Wallet | [20.00 test USDC received and Phantom sign-in verified](devnet-evidence.md#verified) | [Paid ticket receipts](devnet-evidence.md#match-receipts) |
-| Ledger and settlement | [Two unpaid Devnet cancellations](devnet-evidence.md#unpaid-diagnostic--m1) and [local refund correction](22-diagnosis.md#cancellation-after-a-provisional-result) | [W01 winner payout and W02 pre-match refund](devnet-evidence.md#match-receipts) with public receipts |
+| Wallet | [Phantom sign-in](devnet-evidence.md#verified) and [four funded tickets](devnet-evidence.md#w01-winner-payout) | Verify [phone wallet approval](17-wallet-and-solana-sdk.md#limits) on a dedicated test installation |
+| Ledger and settlement | [W01 winner payout](devnet-evidence.md#w01-winner-payout) and [local refund correction](22-diagnosis.md#cancellation-after-a-provisional-result) | [W02 pre-match refund](devnet-evidence.md#match-receipts) |
 
 ## Documentation map
 
