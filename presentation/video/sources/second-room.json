@@ -1,0 +1,114 @@
+{
+  "scope": "Second isolated WebGL simulation. Separate from the earlier webgl.json rehearsal and Devnet.",
+  "build": "../../locomotion/checks/web-build.json",
+  "motionPackageSHA256": "4d1b4cc861c20e6cf736b500f3d4b16a48384ea8a107450bd6d68e8824ee107d",
+  "sourceRevision": "5b1a50da1c8f6d601972fe6b3e2fb39ce761bbee",
+  "units": "Millionths of one simulated test USDC. No token transfers.",
+  "id": "m1",
+  "state": "Settled",
+  "mode": "simulated",
+  "pot": 18000000,
+  "reserve": 2550000,
+  "players": [
+    {
+      "champion": "Pachamama",
+      "pantheon": "Inca",
+      "stake": 0,
+      "place": 1,
+      "payout": 11906364,
+      "control": "easy"
+    },
+    {
+      "champion": "Amaterasu",
+      "pantheon": "Japanese",
+      "stake": 9000000,
+      "place": 2,
+      "payout": 1379999,
+      "control": "player"
+    },
+    {
+      "champion": "Athena",
+      "pantheon": "Greek",
+      "stake": 0,
+      "place": 3,
+      "payout": 1963637,
+      "control": "easy"
+    },
+    {
+      "champion": "Horus",
+      "pantheon": "Egyptian",
+      "stake": 1000000,
+      "place": 4,
+      "payout": 200000,
+      "control": "easy"
+    }
+  ],
+  "events": {
+    "break_armor": 24,
+    "buy_armor": 10,
+    "credit_altar_tick": 6,
+    "credit_contract": 2,
+    "grant_armor": 4,
+    "join": 4,
+    "release_reserve": 1,
+    "reserve_contract": 3,
+    "secure_loot": 3,
+    "settle_distribute": 1,
+    "settle_payout": 1,
+    "start": 1
+  },
+  "uniqueEventIds": 60,
+  "paymentsOnChain": 0,
+  "transfersOnChain": 0,
+  "frames": {
+    "second-room-place.png": "1846fc414c7937ec37c759f058bf97a863085a295427be3c62d3e6943e4cbf80",
+    "second-room-results.png": "c19352b47dd9f28b1a051ca62cc60d141dfae506a38cc12e822b1e07de1a8f5a",
+    "second-room-settlement.png": "908c9b48b0250ab6af3b25055e9963517f73097c47491e8da7e3eca7d6666ae5"
+  },
+  "clock": "system",
+  "player": "Amaterasu",
+  "ticksPerSecond": 30,
+  "bots": [
+    {
+      "seat": 1,
+      "difficulty": "easy",
+      "role": "Tank",
+      "decisions": 63,
+      "lastStep": 4496
+    },
+    {
+      "seat": 2,
+      "difficulty": "easy",
+      "role": "Support",
+      "decisions": 307,
+      "lastStep": 13376
+    },
+    {
+      "seat": 3,
+      "difficulty": "easy",
+      "role": "Support",
+      "decisions": 356,
+      "lastStep": 15840
+    }
+  ],
+  "clips": [
+    {
+      "source": "selection.webm",
+      "sourceSHA256": "cf3c43a88b947bad5462cf2d1df53e3ead543fa0a68cb8d9bc37307faca6224b",
+      "inSeconds": 0.0,
+      "frames": 182,
+      "fps": 30,
+      "file": "draft-web.mp4",
+      "selectSHA256": "856c4e02ce8fe908cedc308688a51eaa06104b57422881a7ab2cd75132c4531c"
+    },
+    {
+      "source": "approach.webm",
+      "sourceSHA256": "20d5d3cededa9ad31fc8285842652b43b969bb076e16775d5f53881084a5c96d",
+      "inSeconds": 0.45,
+      "frames": 180,
+      "fps": 30,
+      "file": "zone-web.mp4",
+      "selectSHA256": "d2c35eedf368682d7ce4cc27bdeb1add2c005705aefdd221028ff688a7279897"
+    }
+  ]
+}

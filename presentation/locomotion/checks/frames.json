@@ -1,0 +1,546 @@
+{
+  "Zeus": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 39,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 38,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Poseidon": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 34,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 35,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Ares": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 39,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 50,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Athena": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 36,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 35,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Ra": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 36,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 33,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Horus": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 31,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 35,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Neith": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 35,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 35,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Anubis": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 34,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 35,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Inti": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 39,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 30,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Pachamama": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 34,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 35,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Viracocha": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 34,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 34,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Supay": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 38,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 38,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Amaterasu": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 39,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 38,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Susanoo": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 35,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 35,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Tsukuyomi": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 36,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 35,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  },
+  "Raijin": {
+    "Run": {
+      "frames": 19,
+      "renders": 38,
+      "minEdgePx": 33,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    },
+    "Walk": {
+      "frames": 33,
+      "renders": 66,
+      "minEdgePx": 30,
+      "clipped": [],
+      "seamPx": {
+        "-52 GripR": 0.0,
+        "-52 GripL": 0.0,
+        "-52 LeftFoot": 0.0,
+        "-52 RightFoot": 0.0,
+        "53 GripR": 0.0,
+        "53 GripL": 0.0,
+        "53 LeftFoot": 0.0,
+        "53 RightFoot": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+# Run and Walk visual review
+
+I reviewed the full figure and enlarged views of both hands in sequence at −52° and +53°. Each champion has 19 Run pairs and 33 Walk pairs, including the repeated opening pose. Left and right refer to the champion.
+
+The elbows stay bent as the arms swing opposite the legs. The hands travel lower in Walk. Where visible, the thumb sits above the curled fingers on the forward swing and the palm faces inward. I saw no sudden wrist roll, sliding grip or jump at the repeat.
+
+Open [the local viewer](index.html) to step through a cycle. The gait links below open full sheets. Each number links to the corresponding pose in the viewer.
+
+| Champion | Run | Walk |
+| --- | --- | --- |
+| **Zeus**<br>[Run](frames/Zeus-Run.jpg) · [Walk](frames/Zeus-Walk.jpg) | [07](index.html#Zeus/Run/07) · The free thumb sits high as the bolt sweeps back along the sash. | [19](index.html#Zeus/Walk/19) · The free hand hangs lower. The other fist follows the bolt across the belt. |
+| **Poseidon**<br>[Run](frames/Poseidon-Run.jpg) · [Walk](frames/Poseidon-Walk.jpg) | [07](index.html#Poseidon/Run/07) · The trident masks the face at −52°. The other view separates the prongs from the crown. | [17](index.html#Poseidon/Walk/17) · The right elbow stays bent as the trident tilts and the left hand advances. |
+| **Ares**<br>[Run](frames/Ares-Run.jpg) · [Walk](frames/Ares-Walk.jpg) | [16](index.html#Ares/Run/16) · The blade crosses the visor at −52°. At +53° the hilt and trailing fist are distinct. | [09](index.html#Ares/Walk/09) · The knuckles overlap the thigh plate at +53°. A gap shows at −52°. |
+| **Athena**<br>[Run](frames/Athena-Run.jpg) · [Walk](frames/Athena-Walk.jpg) | [08](index.html#Athena/Run/08) · The shield hides the left hand at +53°. The other view shows fingers around the handle. | [18](index.html#Athena/Walk/18) · The shield swings forward as the spear lowers across the body. |
+| **Ra**<br>[Run](frames/Ra-Run.jpg) · [Walk](frames/Ra-Walk.jpg) | [17](index.html#Ra/Run/17) · The raised ankh blends into the collar at −52°. Its loop stands clear at +53°. | [19](index.html#Ra/Walk/19) · The ankh tips low across the belt as the left fist moves ahead. |
+| **Horus**<br>[Run](frames/Horus-Run.jpg) · [Walk](frames/Horus-Walk.jpg) | [17](index.html#Horus/Run/17) · At +53° the blade clears the beak and the bent left arm sits below the wing. | [19](index.html#Horus/Walk/19) · The sword crosses the far forearm at −52°. The hands separate clearly at +53°. |
+| **Neith**<br>[Run](frames/Neith-Run.jpg) · [Walk](frames/Neith-Walk.jpg) | [07](index.html#Neith/Run/07) · The string lines up with the free fingers at +53°. At −52° the free fist is well ahead of the bow. | [20](index.html#Neith/Walk/20) · The bow drops toward the hip. The fingers stay curled around the dark grip. |
+| **Anubis**<br>[Run](frames/Anubis-Run.jpg) · [Walk](frames/Anubis-Walk.jpg) | [16](index.html#Anubis/Run/16) · The scales clear the muzzle at +53°. The right fist stays between the gold bands. | [02](index.html#Anubis/Walk/02)–[17](index.html#Anubis/Walk/17) · The dark left hand is hard to see against the cape until it swings over the turquoise armor at +53°. |
+| **Inti**<br>[Run](frames/Inti-Run.jpg) · [Walk](frames/Inti-Walk.jpg) | [16](index.html#Inti/Run/16) · The gold handle blends into the tunic at −52°. At +53° the right hand and shaft stand out against the dark ground. | [18](index.html#Inti/Walk/18) · The weapon drops beside the right thigh and the curled left fingers swing forward. |
+| **Pachamama**<br>[Run](frames/Pachamama-Run.jpg) · [Walk](frames/Pachamama-Walk.jpg) | [07](index.html#Pachamama/Run/07), [16](index.html#Pachamama/Run/16) · The free fist rises above the waist, then drops beside the skirt. The staff tip lines up with the toe at +53° in 16. | [02](index.html#Pachamama/Walk/02), [17](index.html#Pachamama/Walk/17) · The trailing left hand is hidden at −52° but visible against the cape at +53°. It swings into view as the staff tilts back. |
+| **Viracocha**<br>[Run](frames/Viracocha-Run.jpg) · [Walk](frames/Viracocha-Walk.jpg) | [07](index.html#Viracocha/Run/07) · One staff masks the face at −52°. The other view shows both upright grips below the carvings. | [02](index.html#Viracocha/Walk/02), [18](index.html#Viracocha/Walk/18) · The staves alternate through short arcs. The fingers keep their position between the gold bands. |
+| **Supay**<br>[Run](frames/Supay-Run.jpg) · [Walk](frames/Supay-Walk.jpg) | [07](index.html#Supay/Run/07), [16](index.html#Supay/Run/16) · The left blade rises with the right knee, then the right blade rises with the left. Both grips stay closed. | [11](index.html#Supay/Walk/11), [26](index.html#Supay/Walk/26) · The near blade briefly covers the far knuckles. The reverse view separates them. |
+| **Amaterasu**<br>[Run](frames/Amaterasu-Run.jpg) · [Walk](frames/Amaterasu-Walk.jpg) | [08](index.html#Amaterasu/Run/08) · The free fist rises beyond the striped sleeve as the mirror angles back toward the waist. | [17](index.html#Amaterasu/Walk/17) · The white skirt panel hides part of the mirror grip at +53°. The fingers show at −52°. |
+| **Susanoo**<br>[Run](frames/Susanoo-Run.jpg) · [Walk](frames/Susanoo-Walk.jpg) | [17](index.html#Susanoo/Run/17) · The upright sword covers the face at −52°. The other view shows the fingers tucked below the guard. | [29](index.html#Susanoo/Walk/29) · The red skirt hides the free hand at −52°. It hangs beside the thigh at +53°. |
+| **Tsukuyomi**<br>[Run](frames/Tsukuyomi-Run.jpg) · [Walk](frames/Tsukuyomi-Walk.jpg) | [17](index.html#Tsukuyomi/Run/17) · The ring hides the face at −52°. The +53° view separates the face, handle and trailing fist. | [18](index.html#Tsukuyomi/Walk/18) · The ring lowers to belt height as the left hand swings ahead of the wide sleeve. |
+| **Raijin**<br>[Run](frames/Raijin-Run.jpg) · [Walk](frames/Raijin-Walk.jpg) | [07](index.html#Raijin/Run/07), [16](index.html#Raijin/Run/16) · The drumsticks take turns rising. Each tip briefly lines up with a drum in one view. | [08](index.html#Raijin/Walk/08) · Both fists sit lower. The entire drum arc remains inside the frame. |
+
+## Matched pose
+
+The [three Run 07 comparisons](before-after.png) use the [branch start](running-pose-history.png) as the earlier pose. All three revised free hands show a tighter curl and a higher thumb. [Zeus’s bolt](zeus-comparison.png) clears his beard, [Neith’s bow](neith-comparison.png) angles away from her cheek and [Anubis’s staff](anubis-comparison.png) tilts back below the fist.
+
+## Checks and limits
+
+All 1,664 camera views matched their expected positions on the 32 sheets. Every silhouette cleared the edge of its 592 × 592 source image by at least 30 pixels. The first and last images matched pixel for pixel in all 64 camera sequences.
+
+An overlap in one view cannot establish contact. The [mesh checks](checks/skin.json) report no intersections in the tested pairs across 1,632 Run and Walk poses. The [Unity traces](checks/unity.csv) show inward palms and an upward thumb direction in 12,864 hand samples. The [grip measurements](checks/fingers.csv) show zero pivot drift. This visual review covers the two rendered cycles. It excludes transitions and gameplay cameras.

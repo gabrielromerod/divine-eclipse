@@ -1,0 +1,516 @@
+{
+  "frames": 4950,
+  "shots": 52,
+  "reveals": 16,
+  "secondsPerReveal": 3.5,
+  "selectedLines": 37,
+  "voices": 17,
+  "musicalRecordings": 5,
+  "spokenWords": 233,
+  "EnglishCues": 44,
+  "scriptMatchesCaptions": true,
+  "srtSHA256": "c1535136b9238844e76300957f31d27c720ae1237a21bffdbc75e82e266d9439",
+  "vttSHA256": "2ddb1f4ec45ce0382154304706e0533893e2bb0d5f6842988ecbd08d123d3e67",
+  "guestFootage": [
+    {
+      "shot": "Crossroads",
+      "atFrame": 135,
+      "inSeconds": 5.32,
+      "frames": 84,
+      "capture": "presentation/locomotion/films/intro.mp4",
+      "mode": "Unity prologue",
+      "sha256": "73ac7ccb638c9f6e09774587ccd8077655ababfd0015b1adcf488b1a1c8cd19f"
+    },
+    {
+      "shot": "Steps",
+      "atFrame": 219,
+      "inSeconds": 60.26667,
+      "frames": 58,
+      "capture": "presentation/locomotion/films/intro.mp4",
+      "mode": "Unity prologue",
+      "sha256": "73ac7ccb638c9f6e09774587ccd8077655ababfd0015b1adcf488b1a1c8cd19f"
+    },
+    {
+      "shot": "River",
+      "atFrame": 277,
+      "inSeconds": 62.76667,
+      "frames": 57,
+      "capture": "presentation/locomotion/films/intro.mp4",
+      "mode": "Unity prologue",
+      "sha256": "73ac7ccb638c9f6e09774587ccd8077655ababfd0015b1adcf488b1a1c8cd19f"
+    },
+    {
+      "shot": "Gates",
+      "atFrame": 334,
+      "inSeconds": 65.26667,
+      "frames": 58,
+      "capture": "presentation/locomotion/films/intro.mp4",
+      "mode": "Unity prologue",
+      "sha256": "73ac7ccb638c9f6e09774587ccd8077655ababfd0015b1adcf488b1a1c8cd19f"
+    },
+    {
+      "shot": "Storm",
+      "atFrame": 392,
+      "inSeconds": 67.76667,
+      "frames": 58,
+      "capture": "presentation/locomotion/films/intro.mp4",
+      "mode": "Unity prologue",
+      "sha256": "73ac7ccb638c9f6e09774587ccd8077655ababfd0015b1adcf488b1a1c8cd19f"
+    },
+    {
+      "shot": "Draft",
+      "atFrame": 870,
+      "inSeconds": 2.4,
+      "frames": 63,
+      "capture": "presentation/site/media/draft.mp4",
+      "mode": "Android   /   Simulated",
+      "sha256": "410c58ff15719fef1e8e603206f5ba1bc46630efd5c3a3eb478623998897f0f8"
+    },
+    {
+      "shot": "Roster",
+      "atFrame": 933,
+      "inSeconds": 0.77,
+      "frames": 127,
+      "capture": "presentation/video/sources/draft-web.mp4",
+      "mode": "WebGL   /   Simulated",
+      "sha256": "856c4e02ce8fe908cedc308688a51eaa06104b57422881a7ab2cd75132c4531c"
+    },
+    {
+      "shot": "Sun",
+      "atFrame": 1060,
+      "inSeconds": 8.73,
+      "frames": 65,
+      "capture": "presentation/site/media/draft.mp4",
+      "mode": "Android   /   Simulated",
+      "sha256": "410c58ff15719fef1e8e603206f5ba1bc46630efd5c3a3eb478623998897f0f8"
+    },
+    {
+      "shot": "Offer",
+      "atFrame": 1545,
+      "inSeconds": 0,
+      "frames": 111,
+      "capture": "presentation/site/media/proof-terms.webp",
+      "mode": "WebGL   /   Simulated",
+      "sha256": "9cc1a7ecad9e983821bc727ade9f04d32b61c3ba7cd636bfa7ae946f46bbcafe"
+    },
+    {
+      "shot": "Truce",
+      "atFrame": 1656,
+      "inSeconds": 0,
+      "frames": 74,
+      "capture": "presentation/site/media/proof-agreed.webp",
+      "mode": "WebGL   /   Simulated",
+      "sha256": "113a24d3a8f30155d71830ac0f2705e147d792ace23d9056d591490a0aa47426"
+    },
+    {
+      "shot": "Altar",
+      "atFrame": 1730,
+      "inSeconds": 0,
+      "frames": 115,
+      "capture": "presentation/site/media/proof-together.webp",
+      "mode": "WebGL   /   Simulated",
+      "sha256": "84f1ca7cc6bdc565fecc4bf4e697de112730fbbb97c8e305610ef455f2903712"
+    },
+    {
+      "shot": "Control",
+      "atFrame": 2265,
+      "inSeconds": 12.77,
+      "frames": 162,
+      "capture": "presentation/site/media/altar.mp4",
+      "mode": "WebGL   /   Guided demo",
+      "sha256": "95197491aa74cc822eb1ee28d8ea78ee3db3e2241fc53d8d203380ce9c87e5c0"
+    },
+    {
+      "shot": "Return",
+      "atFrame": 2427,
+      "inSeconds": 0.08,
+      "frames": 153,
+      "capture": "presentation/site/media/relic.mp4",
+      "mode": "WebGL   /   Guided demo",
+      "sha256": "c749a7790898c6054b09d5e69330908608df8533fec0bdcb0e9e4c8eeb89ee81"
+    },
+    {
+      "shot": "Rivals",
+      "atFrame": 3000,
+      "inSeconds": 0.5,
+      "frames": 153,
+      "capture": "presentation/video/sources/zone-web.mp4",
+      "mode": "WebGL   /   Simulated",
+      "sha256": "d2c35eedf368682d7ce4cc27bdeb1add2c005705aefdd221028ff688a7279897"
+    },
+    {
+      "shot": "Final",
+      "atFrame": 3153,
+      "inSeconds": 2.06,
+      "frames": 156,
+      "capture": "presentation/site/media/eclipse.mp4",
+      "mode": "WebGL   /   Guided demo",
+      "sha256": "63f6cad089096497f24191ec9698ef3f87461d6f1c7f28dc240409f809476ebc"
+    },
+    {
+      "shot": "Witness",
+      "atFrame": 3309,
+      "inSeconds": 0,
+      "frames": 54,
+      "capture": "art/evidence/online/trio/Duel-Android.jpg",
+      "mode": "Android emulator   /   Simulated",
+      "sha256": "229532719612a5a811b780683bf73c82a4b83332852573eb8914168c47d766e8"
+    },
+    {
+      "shot": "Duel",
+      "atFrame": 3363,
+      "inSeconds": 0,
+      "frames": 87,
+      "capture": "presentation/site/media/proof-duel.webp",
+      "mode": "WebGL   /   Simulated",
+      "sha256": "baedaf82c341b2f06d68e3a3077a067ff9c054431c0ab42f4577429cb59db395"
+    },
+    {
+      "shot": "Link",
+      "atFrame": 3450,
+      "inSeconds": 0,
+      "frames": 60,
+      "capture": "presentation/site/media/proof-connect.webp",
+      "mode": "WebGL   /   Devnet sign-in",
+      "sha256": "0fa4bc41a99ed35967434f0d9fd77f29387b2f6dd6ace01e8d8f96858d0383e2"
+    },
+    {
+      "shot": "Challenge",
+      "atFrame": 3510,
+      "inSeconds": 0,
+      "frames": 39,
+      "capture": "presentation/site/media/proof-connecting.webp",
+      "mode": "WebGL   /   Devnet sign-in",
+      "sha256": "27d8da0380bde4a2ebda7fc0a6bf7cf605723ea0d6a3bc35c4ac36d01a9e81b5"
+    },
+    {
+      "shot": "Profile",
+      "atFrame": 3549,
+      "inSeconds": 0,
+      "frames": 51,
+      "capture": "presentation/site/media/proof-session.webp",
+      "mode": "WebGL   /   Devnet sign-in",
+      "sha256": "bd617612ca1079f0768b609e503e5af426135707291e4f64c3095120e9ce70d2"
+    },
+    {
+      "shot": "Entry",
+      "atFrame": 3600,
+      "inSeconds": 0,
+      "frames": 96,
+      "capture": "presentation/site/media/proof-w01-entry.webp",
+      "mode": "WebGL   /   Devnet W01",
+      "sha256": "0541b4b5c4340172f7d2f5b1965d0c94445230f57955e82e9405f8d42a1a2b52"
+    },
+    {
+      "shot": "FirstTick",
+      "atFrame": 3696,
+      "inSeconds": 0,
+      "frames": 54,
+      "capture": "presentation/site/media/proof-w01-tick.webp",
+      "mode": "WebGL   /   Devnet W01",
+      "sha256": "441607b7f45308396bd8144291bb21fafbabc9d9434db299adc15a0bbb1f8f62"
+    },
+    {
+      "shot": "Partners",
+      "atFrame": 3750,
+      "inSeconds": 0,
+      "frames": 45,
+      "capture": "presentation/site/media/proof-w01-agreed.webp",
+      "mode": "WebGL   /   Devnet W01",
+      "sha256": "13e0d7580741fbba5b32aeadb4b4edccb71261f35ed077b5061635b04891ebd6"
+    },
+    {
+      "shot": "Andes",
+      "atFrame": 3795,
+      "inSeconds": 0,
+      "frames": 42,
+      "capture": "presentation/site/media/proof-w01-allies.webp",
+      "mode": "WebGL   /   Devnet W01",
+      "sha256": "fe29742d6973b0fbc136cb9e31495346484e32e91b06382cbc0db132e5839b59"
+    },
+    {
+      "shot": "Standings",
+      "atFrame": 3837,
+      "inSeconds": 0,
+      "frames": 93,
+      "capture": "presentation/site/media/proof-w01-results.webp",
+      "mode": "WebGL   /   Devnet W01",
+      "sha256": "53eab50976dff8019875865ab66a6eb8bda329f1064a4736487f083ec22788d9"
+    },
+    {
+      "shot": "Journal",
+      "atFrame": 3930,
+      "inSeconds": 0,
+      "frames": 88,
+      "capture": "presentation/site/media/proof-w01-links.webp",
+      "mode": "WebGL   /   Devnet W01",
+      "sha256": "c604665eca680419b3725d62ec979a11ac0b4cfd682220db08bddbbc7e366615"
+    },
+    {
+      "shot": "Wallets",
+      "atFrame": 4018,
+      "inSeconds": 0,
+      "frames": 72,
+      "capture": "presentation/site/media/proof-w01-settlement.webp",
+      "mode": "WebGL   /   Devnet W01",
+      "sha256": "b843e5b200bd0b0dcfce8c3d600546b9da85c4d5632d31d86bb78523a3203008"
+    },
+    {
+      "shot": "Account",
+      "atFrame": 4090,
+      "inSeconds": 0,
+      "frames": 50,
+      "capture": "presentation/site/media/proof-w01-balance.webp",
+      "mode": "Devnet   /   −0.605001 test USDC",
+      "sha256": "cdb60f54849404d4b35f749f426179b9dc52aef80846daa472b7bd4d825dcd04"
+    },
+    {
+      "shot": "Defeat",
+      "atFrame": 4140,
+      "inSeconds": 0,
+      "frames": 70,
+      "capture": "art/evidence/online/trio/Finale-Web.jpg",
+      "mode": "WebGL   /   Simulated",
+      "sha256": "81a68724810d3a017d9651ce7319ef80c55e6b3ad753520a9fcd697657c3c260"
+    },
+    {
+      "shot": "Result",
+      "atFrame": 4210,
+      "inSeconds": 0,
+      "frames": 80,
+      "capture": "presentation/site/media/proof-result.webp",
+      "mode": "WebGL   /   Simulated",
+      "sha256": "e8dfa3fe0304c2de9659b6423ac4fc6edf3c9e0987ec9d656746e82c4b87b47e"
+    },
+    {
+      "shot": "Leave",
+      "atFrame": 4290,
+      "inSeconds": 28.24,
+      "frames": 120,
+      "capture": "art/evidence/online/phone/m9/review.mp4",
+      "mode": "Android   /   Simulated",
+      "sha256": "236df24b2e7cb598fe07c9c48f455a5babc9e8c06cadca4d6011832304dba8aa"
+    }
+  ],
+  "masters": [
+    {
+      "name": "the-pact.mp4",
+      "sha256": "93c1c8624638e421610f2fcff2faed2e561a8df602862a7f24e0c41cae7f2265",
+      "bytes": 90857361,
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "r_frame_rate": "30/1",
+        "start_time": "0.000000",
+        "duration": "165.000000",
+        "nb_frames": "4950",
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "encoder": "Lavc63.1.102 libx264"
+        }
+      },
+      "audio": {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "165.000000",
+        "nb_frames": "7736",
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler"
+        }
+      },
+      "moovBeforeMdat": true,
+      "darkFrames": [
+        4940,
+        4941,
+        4942,
+        4943,
+        4944,
+        4945,
+        4946,
+        4947,
+        4948,
+        4949
+      ],
+      "longestNearStill": {
+        "length": 59,
+        "lastFrame": 3896
+      },
+      "comparedToLosslessEdit": {
+        "framesChecked": 4950,
+        "thumbnail": [
+          320,
+          180
+        ],
+        "meanAbsolute8BitError": 2.2698,
+        "worstFrame": 1106,
+        "worstFrameMean": 2.8888
+      },
+      "levels": {
+        "integratedLUFS": -14.07,
+        "truePeakDBTP": -1.44,
+        "rangeLU": 4.3
+      }
+    },
+    {
+      "name": "the-pact-social.mp4",
+      "sha256": "b0a5ede0ae4b4a84db492cd76e73515fca310a7e5935eada28fb48a4a56adf7d",
+      "bytes": 91054861,
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1350,
+        "pix_fmt": "yuv420p",
+        "color_space": "bt709",
+        "r_frame_rate": "30/1",
+        "start_time": "0.000000",
+        "duration": "165.000000",
+        "nb_frames": "4950",
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "encoder": "Lavc63.1.102 libx264"
+        }
+      },
+      "audio": {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0",
+        "start_time": "0.000000",
+        "duration": "165.000000",
+        "nb_frames": "7736",
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler"
+        }
+      },
+      "moovBeforeMdat": true,
+      "darkFrames": [
+        4941,
+        4942,
+        4943,
+        4944,
+        4945,
+        4946,
+        4947,
+        4948,
+        4949
+      ],
+      "longestNearStill": {
+        "length": 59,
+        "lastFrame": 3896
+      },
+      "comparedToLosslessEdit": {
+        "framesChecked": 4950,
+        "thumbnail": [
+          216,
+          270
+        ],
+        "meanAbsolute8BitError": 2.2255,
+        "worstFrame": 2954,
+        "worstFrameMean": 2.9704
+      },
+      "levels": {
+        "integratedLUFS": -14.07,
+        "truePeakDBTP": -1.44,
+        "rangeLU": 4.3
+      }
+    }
+  ]
+}

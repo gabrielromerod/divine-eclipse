@@ -1,0 +1,59 @@
+{
+  "cast": 16,
+  "gaits": 32,
+  "bones": 22,
+  "gait": {
+    "samples": 12864,
+    "traces": 64,
+    "maxUp": -0.09288,
+    "minThumb": 0.17407,
+    "minInward": 0.96622
+  },
+  "transition": {
+    "samples": 101504,
+    "traces": 192,
+    "maxUp": -0.01448,
+    "minThumb": 0.17428,
+    "minInward": 0.90149
+  },
+  "Run": {
+    "minElbow": 81.701,
+    "maxElbow": 88.599,
+    "worstWrist": 3.584,
+    "pairing": -0.98624,
+    "loopMm": 0.0,
+    "maxSlideMm": 0.0149,
+    "lean": [
+      7.952682,
+      13.813021
+    ],
+    "bounceCm": [
+      6.996882,
+      6.996882
+    ]
+  },
+  "Walk": {
+    "minElbow": 33.6,
+    "maxElbow": 62.477,
+    "worstWrist": 5.286,
+    "pairing": -0.96089,
+    "loopMm": 0.0,
+    "maxSlideMm": 0.0144,
+    "lean": [
+      2.578015,
+      4.233959
+    ],
+    "bounceCm": [
+      6.800002,
+      6.800002
+    ]
+  },
+  "handDistanceMm": 3.00076,
+  "thumbDistanceMm": 5.141802,
+  "plantedFootGapMm": 0.00632,
+  "ferruleGapMm": 0.00703,
+  "allMeshes": 5556,
+  "bodyPairChecks": 378348,
+  "otherActions": 144,
+  "collisions": 0
+}

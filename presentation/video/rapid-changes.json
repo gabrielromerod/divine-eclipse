@@ -1,0 +1,254 @@
+[
+  {
+    "file": "alliance.mp4",
+    "frames": 226,
+    "raster": [
+      192,
+      108
+    ],
+    "maxWindowFraction": {
+      "general": 0.176758,
+      "redSwitch": 0,
+      "union": 0.176758
+    },
+    "inspectFrame": 110,
+    "reviewPeaks": [
+      {
+        "frame": 110,
+        "fraction": 0.176758
+      }
+    ]
+  },
+  {
+    "file": "altar.mp4",
+    "frames": 574,
+    "raster": [
+      192,
+      108
+    ],
+    "maxWindowFraction": {
+      "general": 0.164388,
+      "redSwitch": 0.000651,
+      "union": 0.164388
+    },
+    "inspectFrame": 63,
+    "reviewPeaks": [
+      {
+        "frame": 63,
+        "fraction": 0.164388
+      },
+      {
+        "frame": 59,
+        "fraction": 0.159505
+      }
+    ]
+  },
+  {
+    "file": "combat.mp4",
+    "frames": 182,
+    "raster": [
+      192,
+      108
+    ],
+    "maxWindowFraction": {
+      "general": 0.000326,
+      "redSwitch": 0,
+      "union": 0.000326
+    },
+    "inspectFrame": 30,
+    "reviewPeaks": []
+  },
+  {
+    "file": "draft.mp4",
+    "frames": 346,
+    "raster": [
+      192,
+      87
+    ],
+    "maxWindowFraction": {
+      "general": 0,
+      "redSwitch": 0.000326,
+      "union": 0.000326
+    },
+    "inspectFrame": 128,
+    "reviewPeaks": []
+  },
+  {
+    "file": "eclipse.mp4",
+    "frames": 564,
+    "raster": [
+      192,
+      108
+    ],
+    "maxWindowFraction": {
+      "general": 0.064453,
+      "redSwitch": 0.000977,
+      "union": 0.064453
+    },
+    "inspectFrame": 28,
+    "reviewPeaks": []
+  },
+  {
+    "file": "relic.mp4",
+    "frames": 170,
+    "raster": [
+      192,
+      108
+    ],
+    "maxWindowFraction": {
+      "general": 0.163086,
+      "redSwitch": 0.001302,
+      "union": 0.163086
+    },
+    "inspectFrame": 45,
+    "reviewPeaks": [
+      {
+        "frame": 45,
+        "fraction": 0.163086
+      }
+    ]
+  },
+  {
+    "file": "rivals.mp4",
+    "frames": 204,
+    "raster": [
+      192,
+      108
+    ],
+    "maxWindowFraction": {
+      "general": 0.110352,
+      "redSwitch": 0.000651,
+      "union": 0.110352
+    },
+    "inspectFrame": 65,
+    "reviewPeaks": []
+  },
+  {
+    "file": "the-pact-described.mp4",
+    "frames": 8757,
+    "raster": [
+      192,
+      108
+    ],
+    "maxWindowFraction": {
+      "general": 0.225911,
+      "redSwitch": 0.114583,
+      "union": 0.225911
+    },
+    "inspectFrame": 1470,
+    "reviewPeaks": [
+      {
+        "frame": 1470,
+        "fraction": 0.225911
+      },
+      {
+        "frame": 1469,
+        "fraction": 0.223307
+      },
+      {
+        "frame": 980,
+        "fraction": 0.124349
+      }
+    ]
+  },
+  {
+    "file": "the-pact.mp4",
+    "frames": 4950,
+    "raster": [
+      192,
+      108
+    ],
+    "maxWindowFraction": {
+      "general": 0.227214,
+      "redSwitch": 0.110352,
+      "union": 0.227214
+    },
+    "inspectFrame": 840,
+    "reviewPeaks": [
+      {
+        "frame": 840,
+        "fraction": 0.227214
+      },
+      {
+        "frame": 839,
+        "fraction": 0.223633
+      },
+      {
+        "frame": 511,
+        "fraction": 0.127279
+      },
+      {
+        "frame": 509,
+        "fraction": 0.123047
+      }
+    ]
+  },
+  {
+    "file": "the-pact-social.mp4",
+    "frames": 4950,
+    "raster": [
+      115,
+      144
+    ],
+    "maxWindowFraction": {
+      "general": 0.234701,
+      "redSwitch": 0.184245,
+      "union": 0.234701
+    },
+    "inspectFrame": 514,
+    "reviewPeaks": [
+      {
+        "frame": 514,
+        "fraction": 0.234701
+      },
+      {
+        "frame": 842,
+        "fraction": 0.230469
+      },
+      {
+        "frame": 509,
+        "fraction": 0.219401
+      },
+      {
+        "frame": 839,
+        "fraction": 0.21875
+      },
+      {
+        "frame": 377,
+        "fraction": 0.184896
+      },
+      {
+        "frame": 736,
+        "fraction": 0.167969
+      },
+      {
+        "frame": 446,
+        "fraction": 0.148438
+      },
+      {
+        "frame": 1416,
+        "fraction": 0.148112
+      },
+      {
+        "frame": 256,
+        "fraction": 0.144206
+      },
+      {
+        "frame": 540,
+        "fraction": 0.137044
+      },
+      {
+        "frame": 277,
+        "fraction": 0.134766
+      },
+      {
+        "frame": 392,
+        "fraction": 0.133138
+      },
+      {
+        "frame": 303,
+        "fraction": 0.128255
+      }
+    ]
+  }
+]

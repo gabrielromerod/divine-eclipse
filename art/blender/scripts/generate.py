@@ -15,7 +15,7 @@ def build(g,quick):
     expression(obj,m,rig,g)
     clips,report=animate(rig,g)
     data=dict(champion=g,triangles=len(obj.data.loop_triangles),vertices=len(obj.data.vertices),materials=len(obj.data.materials),
-        speed=speed(g),releaseFrames=releases(g) if g not in MVP else {},maxWeights=max(len(v.groups) for v in obj.data.vertices),texture=list(bpy.data.images.get(tex.name).size),animation=report)
+        speed=speed(g),releaseFrames=releases(g) if g not in MVP else {},maxWeights=max(len(v.groups) for v in obj.data.vertices),texture=list(bpy.data.images.get(tex.name).size),animation={name:report[name] for name in CLIPS},walk=report['Walk'])
     write_json(CHECK/f'{g}.json',data)
     if type(quick)==list:
         studio.sequence(g,sc,rig,clips,quick)
@@ -74,8 +74,10 @@ def main(argv):
     elif task in ('motion','show'):
         bpy.ops.wm.open_mainfile(filepath=str(SRC/(g+'.blend')))
         rig=bpy.data.objects['Armature']
-        clips={n:bpy.data.actions[f'DE_{g}_Anim_{n}'] for n in CLIPS}
-        if task=='motion':studio.sequence(g,bpy.context.scene,rig,clips,options or CLIPS)
+        # Walk is a separate source action, outside the ten legacy model takes.
+        keys = options if task == 'motion' and options else CLIPS
+        clips={n:bpy.data.actions[f'DE_{g}_Anim_{n}'] for n in keys}
+        if task=='motion':studio.sequence(g,bpy.context.scene,rig,clips,keys)
         else:studio.show(g,bpy.context.scene,rig,clips)
     elif task=='export':
         bpy.ops.wm.open_mainfile(filepath=str(SRC/(g+'.blend')))

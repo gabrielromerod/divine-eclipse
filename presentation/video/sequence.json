@@ -1,0 +1,1466 @@
+{
+  "frames": 4950,
+  "fps": 30,
+  "lengthSeconds": 165.0,
+  "mix": "59bd9693ebbcb7bb9fbec0f436ddfa86345304cfd4d5b8ad80529d42a6d61539",
+  "cuts": [
+    "the-pact",
+    "the-pact-social"
+  ],
+  "shots": [
+    {
+      "key": "Omen",
+      "start": 0,
+      "frames": 135,
+      "source": "",
+      "in": 0,
+      "type": "cinema",
+      "caption": null,
+      "subtitles": [
+        [
+          16,
+          132,
+          [
+            "Would you trust the god",
+            "who has to kill you?"
+          ]
+        ],
+        [
+          132,
+          152,
+          [
+            "[Thunder]"
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "62e487f0e1ff35fdd215e3f70312b26c6fb864109bbebe4783c53edb57040806"
+      },
+      "plates": "6bc66d45ce221b2249b02a45153b115ba051850b54ccc002416b212a7c0218f6"
+    },
+    {
+      "key": "Crossroads",
+      "start": 135,
+      "frames": 84,
+      "source": "",
+      "in": 5.32,
+      "type": "story",
+      "caption": null,
+      "subtitles": [
+        [
+          132,
+          152,
+          [
+            "[Thunder]"
+          ]
+        ],
+        [
+          153,
+          291,
+          [
+            "At noon, four worlds fell into shadow."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "8c005ccfd27edb11b790c7cbfce80bfaa52595631265ba064994f5ee601f3a34",
+        "intro.mp4": "73ac7ccb638c9f6e09774587ccd8077655ababfd0015b1adcf488b1a1c8cd19f"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Steps",
+      "start": 219,
+      "frames": 58,
+      "source": "",
+      "in": 60.26667,
+      "type": "story",
+      "caption": null,
+      "subtitles": [
+        [
+          153,
+          291,
+          [
+            "At noon, four worlds fell into shadow."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "8c005ccfd27edb11b790c7cbfce80bfaa52595631265ba064994f5ee601f3a34",
+        "intro.mp4": "73ac7ccb638c9f6e09774587ccd8077655ababfd0015b1adcf488b1a1c8cd19f"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "River",
+      "start": 277,
+      "frames": 57,
+      "source": "",
+      "in": 62.76667,
+      "type": "story",
+      "caption": null,
+      "subtitles": [
+        [
+          153,
+          291,
+          [
+            "At noon, four worlds fell into shadow."
+          ]
+        ],
+        [
+          300,
+          415,
+          [
+            "Each sent its gods",
+            "to bring the daylight home."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "8c005ccfd27edb11b790c7cbfce80bfaa52595631265ba064994f5ee601f3a34",
+        "intro.mp4": "73ac7ccb638c9f6e09774587ccd8077655ababfd0015b1adcf488b1a1c8cd19f"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Gates",
+      "start": 334,
+      "frames": 58,
+      "source": "",
+      "in": 65.26667,
+      "type": "story",
+      "caption": null,
+      "subtitles": [
+        [
+          300,
+          415,
+          [
+            "Each sent its gods",
+            "to bring the daylight home."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "8c005ccfd27edb11b790c7cbfce80bfaa52595631265ba064994f5ee601f3a34",
+        "intro.mp4": "73ac7ccb638c9f6e09774587ccd8077655ababfd0015b1adcf488b1a1c8cd19f"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Storm",
+      "start": 392,
+      "frames": 58,
+      "source": "",
+      "in": 67.76667,
+      "type": "story",
+      "caption": null,
+      "subtitles": [
+        [
+          300,
+          415,
+          [
+            "Each sent its gods",
+            "to bring the daylight home."
+          ]
+        ],
+        [
+          442,
+          464,
+          [
+            "[Lightning]"
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "8c005ccfd27edb11b790c7cbfce80bfaa52595631265ba064994f5ee601f3a34",
+        "intro.mp4": "73ac7ccb638c9f6e09774587ccd8077655ababfd0015b1adcf488b1a1c8cd19f"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Zeus",
+      "start": 450,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          442,
+          464,
+          [
+            "[Lightning]"
+          ]
+        ],
+        [
+          465,
+          545,
+          [
+            "Let the mountain answer."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "20f37fba3cbdec278055f8b69ed69604ce184aa3d7854b6a627779bbc7956baf"
+      },
+      "plates": "35af5588a52c444d919cb542a30a4c8b6effcfce3fb794a7bf1b66ea1176e6eb"
+    },
+    {
+      "key": "Poseidon",
+      "start": 555,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          570,
+          649,
+          [
+            "The sea will climb it."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "6cd3703cf27898ae5af7800fb9b07e8c3aac8b4073a9e7de9a9dfd69ae2aa947"
+      },
+      "plates": "ce55a2e7ade9c931306a1e3e8cb6acddba0fa97368a9083f1aae26bc75362cca"
+    },
+    {
+      "key": "Ares",
+      "start": 660,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          670,
+          727,
+          [
+            "Give me a name."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "e3c9ad2e5c39822901a7c9e229ae4dbf9be058abf5ad6b797984f37189bc3627"
+      },
+      "plates": "96d655039ba7824ac3c3c008ca2fe92db94f157c50b34b530e53fc9bf1d3f4a2"
+    },
+    {
+      "key": "Athena",
+      "start": 765,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          775,
+          852,
+          [
+            "A truce. Until dawn."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "8c7edec67bc73d15ab9a79997af8cb6b86c1337a9cf6e1ce6504b0d2d40b3352"
+      },
+      "plates": "a3d75522baf1854a859a000efab04bd38c78b684935416850fc3ba712730b574"
+    },
+    {
+      "key": "Draft",
+      "start": 870,
+      "frames": 63,
+      "source": "draft.mp4",
+      "in": 2.4,
+      "type": "game",
+      "caption": "Choose a champion|Android   /   Simulated",
+      "subtitles": [
+        [
+          885,
+          967,
+          [
+            "Four players choose their champions."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "016846ec895f4a4b2d4e0de6f613ff47417db125ac382b600e59f42629aeff36",
+        "draft.mp4": "410c58ff15719fef1e8e603206f5ba1bc46630efd5c3a3eb478623998897f0f8"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Roster",
+      "start": 933,
+      "frames": 127,
+      "source": "take:draft-web.mp4",
+      "in": 0.77,
+      "type": "game",
+      "caption": "Choose a champion|WebGL   /   Simulated",
+      "subtitles": [
+        [
+          885,
+          967,
+          [
+            "Four players choose their champions."
+          ]
+        ],
+        [
+          1000,
+          1107,
+          [
+            "Only one can take the arena."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "016846ec895f4a4b2d4e0de6f613ff47417db125ac382b600e59f42629aeff36",
+        "draft-web.mp4": "856c4e02ce8fe908cedc308688a51eaa06104b57422881a7ab2cd75132c4531c"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Sun",
+      "start": 1060,
+      "frames": 65,
+      "source": "draft.mp4",
+      "in": 8.73,
+      "type": "game",
+      "caption": "Choose a champion|Android   /   Simulated",
+      "subtitles": [
+        [
+          1000,
+          1107,
+          [
+            "Only one can take the arena."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "016846ec895f4a4b2d4e0de6f613ff47417db125ac382b600e59f42629aeff36",
+        "draft.mp4": "410c58ff15719fef1e8e603206f5ba1bc46630efd5c3a3eb478623998897f0f8"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Ra",
+      "start": 1125,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          1136,
+          1221,
+          [
+            "Who dares eclipse me?"
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "b3ed45b700549312dafc6087e6c13b8f73a75c806bbbfe4047346a22170878ed"
+      },
+      "plates": "39cfa678a9b5bf4db322a6f2e7b3b7c0a16a90c0d8476e6589cc825dd4343947"
+    },
+    {
+      "key": "Horus",
+      "start": 1230,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          1240,
+          1313,
+          [
+            "I see two at the altar."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "d6e5b876b7956cd72152b16ce72016aee69b54141150b3e1bb9a2c553edc2525"
+      },
+      "plates": "57bc215a3834201e0e769da959bf08eb36503835b58248e908176417c379c10d"
+    },
+    {
+      "key": "Neith",
+      "start": 1335,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          1346,
+          1407,
+          [
+            "One arrow could end this."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "ce42f0e519ca983323a0e6873b0c7eee251c45d480108222a50a738c40a17417"
+      },
+      "plates": "a0fe21c15cc37f4c5570b07942deedbdab14becb4b5fdad952d431455d452d0b"
+    },
+    {
+      "key": "Anubis",
+      "start": 1440,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          1454,
+          1520,
+          [
+            "I will weigh your oath."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "14e03ca399fc25b4477693584dab696108786575860d8fd47cb3f8a5066894ce"
+      },
+      "plates": "803022d673e7c521b48c27f0b330d74379b6e458acbb9c6bf64561149606837b"
+    },
+    {
+      "key": "Offer",
+      "start": 1545,
+      "frames": 111,
+      "source": "proof-terms.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "Divine Alliance|WebGL   /   Simulated",
+      "subtitles": [
+        [
+          1560,
+          1665,
+          [
+            "Two rivals agree how to divide a reward."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "e0242df66df668d7b145fb3730a9e078ba5f7abf8554b7ab89a20db4211a48bd",
+        "proof-terms.webp": "9cc1a7ecad9e983821bc727ade9f04d32b61c3ba7cd636bfa7ae946f46bbcafe"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Truce",
+      "start": 1656,
+      "frames": 74,
+      "source": "proof-agreed.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "An even split|WebGL   /   Simulated",
+      "subtitles": [
+        [
+          1560,
+          1665,
+          [
+            "Two rivals agree how to divide a reward."
+          ]
+        ],
+        [
+          1680,
+          1833,
+          [
+            "To collect, they must",
+            "meet at the same altar."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "28bab54ec1ed88ba1c56415a8866b579ec16865f0de6b4c0757c872da7cfb5f0",
+        "proof-agreed.webp": "113a24d3a8f30155d71830ac0f2705e147d792ace23d9056d591490a0aa47426"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Altar",
+      "start": 1730,
+      "frames": 115,
+      "source": "proof-together.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "At the same altar|WebGL   /   Simulated",
+      "subtitles": [
+        [
+          1680,
+          1833,
+          [
+            "To collect, they must",
+            "meet at the same altar."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "8a1d1a75da050285e5e4253420f6ff16e2af9e542135170c1838ce159eaef298",
+        "proof-together.webp": "84f1ca7cc6bdc565fecc4bf4e697de112730fbbb97c8e305610ef455f2903712"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Inti",
+      "start": 1845,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          1857,
+          1942,
+          [
+            "I can still feel the sun."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "1a3219045eadbe631646c84be2b0952b479c5831ab07716b09af1b1bc546347e"
+      },
+      "plates": "8faa66ee5d6f463299273e4f45f15cafe6357ba3a9d87dc9d286c0ceccaf5374"
+    },
+    {
+      "key": "Pachamama",
+      "start": 1950,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          1961,
+          2033,
+          [
+            "Stand where I can hold you."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "d4e5c75a53a7cdf5e7f5dd57d732f6b0247afb69bd19daa856e4ea036aa9fc52"
+      },
+      "plates": "1cf2cc413a5752e4d05cd2ac4fe69478cb639cb4315e330d0396052b8a5fea46"
+    },
+    {
+      "key": "Viracocha",
+      "start": 2055,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          2066,
+          2154,
+          [
+            "Before light, there was water."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "e18c5d1d917951f83d6e50bf1105fe26538f327fdf8968b0ee3b83587390e9c2"
+      },
+      "plates": "eda9c9f8e924b04e69f9cb7ae9a71060e0996e937c68b6443784d7ca1fa285e5"
+    },
+    {
+      "key": "Supay",
+      "start": 2160,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          2171,
+          2253,
+          [
+            "And beneath it, my world."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "20ed82139da9a715232465b50f134fa08096af9ae016c9b04fbcefa27566cef2"
+      },
+      "plates": "2b00756c6cc97e1ce428af4c2e146c23963bc2354c92d2a19b847f060c4911e1"
+    },
+    {
+      "key": "Control",
+      "start": 2265,
+      "frames": 162,
+      "source": "altar.mp4",
+      "in": 12.77,
+      "type": "game",
+      "caption": "Altar of Faith|WebGL   /   Guided demo",
+      "subtitles": [
+        [
+          2279,
+          2389,
+          [
+            "Hold an altar alone.",
+            "Every fifteen seconds counts."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "016846ec895f4a4b2d4e0de6f613ff47417db125ac382b600e59f42629aeff36",
+        "altar.mp4": "95197491aa74cc822eb1ee28d8ea78ee3db3e2241fc53d8d203380ce9c87e5c0"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Return",
+      "start": 2427,
+      "frames": 153,
+      "source": "relic.mp4",
+      "in": 0.08,
+      "type": "game",
+      "caption": "The Lost Relic|WebGL   /   Guided demo",
+      "subtitles": [
+        [
+          2429,
+          2518,
+          [
+            "Carry the lost relic back to a sanctuary."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "016846ec895f4a4b2d4e0de6f613ff47417db125ac382b600e59f42629aeff36",
+        "relic.mp4": "c749a7790898c6054b09d5e69330908608df8533fec0bdcb0e9e4c8eeb89ee81"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Amaterasu",
+      "start": 2580,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          2592,
+          2663,
+          [
+            "I accept your terms."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "42d70fc559769a1e39c3c79cad73c2d5bb7f6784e3350ec7859e21213585dd47"
+      },
+      "plates": "1bf8a605fee9b1595ab45e9c2bf68d92282fe29b82b3302dbf5bd0f528e931a3"
+    },
+    {
+      "key": "Susanoo",
+      "start": 2685,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          2696,
+          2751,
+          [
+            "Let it fight the tide!"
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "233e11ba685e02a27777eac1b7b5589d9e292bd6d74d48bc221197070f75b206"
+      },
+      "plates": "b873b9e744c99ee0290992aaba2f10454311a9e2ee28c57265a6822fb146e630"
+    },
+    {
+      "key": "Tsukuyomi",
+      "start": 2790,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          2801,
+          2859,
+          [
+            "Give me one more night."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "134f027a2e8daa1e36d99a23e69224a2d6ac5fe64ef4c75b987249af5274a6e4"
+      },
+      "plates": "b7bbf1d2d9afea5d4b6742d6f3f454763a11ad5b62e0ba525185ae84a43ac9b0"
+    },
+    {
+      "key": "Raijin",
+      "start": 2895,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          2906,
+          2988,
+          [
+            "Hear the second beat."
+          ]
+        ],
+        [
+          2995,
+          3013,
+          [
+            "[Drums]"
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "92a439673fbfc43c7775167f03dd90357025087f1e7c7d7e21f47665f3750ef5"
+      },
+      "plates": "09035dda4268058c7d43d26225898b186cad8408fbe29092becb2a5076c3f8fb"
+    },
+    {
+      "key": "Rivals",
+      "start": 3000,
+      "frames": 153,
+      "source": "take:zone-web.mp4",
+      "in": 0.5,
+      "type": "game",
+      "caption": "The circle closes|WebGL   /   Simulated",
+      "subtitles": [
+        [
+          2995,
+          3013,
+          [
+            "[Drums]"
+          ]
+        ],
+        [
+          3014,
+          3094,
+          [
+            "Now the eclipse drives them together."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "7ae463ef28e6a0cce37d6be54485b7fb4dda21086dde412a990157a8c1ab14b6",
+        "zone-web.mp4": "d2c35eedf368682d7ce4cc27bdeb1add2c005705aefdd221028ff688a7279897"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Final",
+      "start": 3153,
+      "frames": 156,
+      "source": "eclipse.mp4",
+      "in": 2.06,
+      "type": "game",
+      "caption": "The Final Eclipse|WebGL   /   Guided demo",
+      "subtitles": [
+        [
+          3158,
+          3255,
+          [
+            "At minute twelve,",
+            "the final relic appears."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "016846ec895f4a4b2d4e0de6f613ff47417db125ac382b600e59f42629aeff36",
+        "eclipse.mp4": "63f6cad089096497f24191ec9698ef3f87461d6f1c7f28dc240409f809476ebc"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Witness",
+      "start": 3309,
+      "frames": 54,
+      "source": "@../trio/Duel-Android.jpg",
+      "in": 0,
+      "type": "game",
+      "caption": "A spectator watches|Android emulator   /   Simulated",
+      "subtitles": [
+        [
+          3312,
+          3378,
+          [
+            "What was their promise worth?"
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "c5527bf3683616e536fa701fcfb6969b134cace070baef7077a1091e95f05c2e",
+        "Duel-Android.jpg": "229532719612a5a811b780683bf73c82a4b83332852573eb8914168c47d766e8"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Duel",
+      "start": 3363,
+      "frames": 87,
+      "source": "proof-duel.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "Rivals again|WebGL   /   Simulated",
+      "subtitles": [
+        [
+          3312,
+          3378,
+          [
+            "What was their promise worth?"
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "b5c4106af5a85f08edb0a786ac7cd4a2eccb6c08bc5171451659c7f06de82ea3",
+        "proof-duel.webp": "baedaf82c341b2f06d68e3a3077a067ff9c054431c0ab42f4577429cb59db395"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Link",
+      "start": 3450,
+      "frames": 60,
+      "source": "proof-connect.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "Connect Phantom|WebGL   /   Devnet sign-in",
+      "subtitles": [
+        [
+          3467,
+          3532,
+          [
+            "On the web, sign in with Phantom."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "016846ec895f4a4b2d4e0de6f613ff47417db125ac382b600e59f42629aeff36",
+        "proof-connect.webp": "0fa4bc41a99ed35967434f0d9fd77f29387b2f6dd6ace01e8d8f96858d0383e2"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Challenge",
+      "start": 3510,
+      "frames": 39,
+      "source": "proof-connecting.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "Sign the challenge|WebGL   /   Devnet sign-in",
+      "subtitles": [
+        [
+          3467,
+          3532,
+          [
+            "On the web, sign in with Phantom."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "016846ec895f4a4b2d4e0de6f613ff47417db125ac382b600e59f42629aeff36",
+        "proof-connecting.webp": "27d8da0380bde4a2ebda7fc0a6bf7cf605723ea0d6a3bc35c4ac36d01a9e81b5"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Profile",
+      "start": 3549,
+      "frames": 51,
+      "source": "proof-session.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "Signed in|WebGL   /   Devnet sign-in",
+      "subtitles": [],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "016846ec895f4a4b2d4e0de6f613ff47417db125ac382b600e59f42629aeff36",
+        "proof-session.webp": "bd617612ca1079f0768b609e503e5af426135707291e4f64c3095120e9ce70d2"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Entry",
+      "start": 3600,
+      "frames": 96,
+      "source": "proof-w01-entry.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "Zeus enters|WebGL   /   Devnet W01",
+      "subtitles": [
+        [
+          3600,
+          3711,
+          [
+            "Four tickets at two test USDC each",
+            "fund the pot."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "c2b6428afa07327f7c2f6a04f0041fe64205150192c5b585531f5e3c7e34c13b",
+        "proof-w01-entry.webp": "0541b4b5c4340172f7d2f5b1965d0c94445230f57955e82e9405f8d42a1a2b52"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "FirstTick",
+      "start": 3696,
+      "frames": 54,
+      "source": "proof-w01-tick.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "First altar tick|WebGL   /   Devnet W01",
+      "subtitles": [
+        [
+          3600,
+          3711,
+          [
+            "Four tickets at two test USDC each",
+            "fund the pot."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "19a1fe303e1abed63b5d547cb195fd5235eecf29fce9b8016071e8e6a12bd920",
+        "proof-w01-tick.webp": "441607b7f45308396bd8144291bb21fafbabc9d9434db299adc15a0bbb1f8f62"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Partners",
+      "start": 3750,
+      "frames": 45,
+      "source": "proof-w01-agreed.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "A second pact|WebGL   /   Devnet W01",
+      "subtitles": [
+        [
+          3759,
+          3833,
+          [
+            "Zeus and Ra shared the altar."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "e8bd071f94b9f4a955d8072e926060fc0a8ea9b2510086955e29f00cef93fb8b",
+        "proof-w01-agreed.webp": "13e0d7580741fbba5b32aeadb4b4edccb71261f35ed077b5061635b04891ebd6"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Andes",
+      "start": 3795,
+      "frames": 42,
+      "source": "proof-w01-allies.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "An Andean altar|WebGL   /   Devnet W01",
+      "subtitles": [
+        [
+          3759,
+          3833,
+          [
+            "Zeus and Ra shared the altar."
+          ]
+        ],
+        [
+          3833,
+          3913,
+          [
+            "Ra won the match."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "8a1d1a75da050285e5e4253420f6ff16e2af9e542135170c1838ce159eaef298",
+        "proof-w01-allies.webp": "fe29742d6973b0fbc136cb9e31495346484e32e91b06382cbc0db132e5839b59"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Standings",
+      "start": 3837,
+      "frames": 93,
+      "source": "proof-w01-results.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "Ra wins as a server bot|WebGL   /   Devnet W01",
+      "subtitles": [
+        [
+          3833,
+          3913,
+          [
+            "Ra won the match."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "48a28e6f8dbf7c25bb0040a0c75fd9cc32c732af8fe5ecdb3f2e42427c478533",
+        "proof-w01-results.webp": "53eab50976dff8019875865ab66a6eb8bda329f1064a4736487f083ec22788d9"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Journal",
+      "start": 3930,
+      "frames": 88,
+      "source": "proof-w01-links.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "MagicBlock return|WebGL   /   Devnet W01",
+      "subtitles": [
+        [
+          3932,
+          4022,
+          [
+            "MagicBlock returned the ledger."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "a540f262a4f049283cd94736ee6896a22d589a470f535f81aabb8bb72b566921",
+        "proof-w01-links.webp": "c604665eca680419b3725d62ec979a11ac0b4cfd682220db08bddbbc7e366615"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Wallets",
+      "start": 4018,
+      "frames": 72,
+      "source": "proof-w01-settlement.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "One settlement|WebGL   /   Devnet W01",
+      "subtitles": [
+        [
+          3932,
+          4022,
+          [
+            "MagicBlock returned the ledger."
+          ]
+        ],
+        [
+          4022,
+          4140,
+          [
+            "Four wallets were paid on Solana Devnet."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "bf01e507b009e69415d8c69806297c9048134da07d938395d0367d5b182d6407",
+        "proof-w01-settlement.webp": "b843e5b200bd0b0dcfce8c3d600546b9da85c4d5632d31d86bb78523a3203008"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Account",
+      "start": 4090,
+      "frames": 50,
+      "source": "proof-w01-balance.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "Zeus after the ticket|Devnet   /   −0.605001 test USDC",
+      "subtitles": [
+        [
+          4022,
+          4140,
+          [
+            "Four wallets were paid on Solana Devnet."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "f4b235d03c30a022e6cb0ba8db8a5804df8557520aa4ca7ee36a0abe65b88f4f",
+        "proof-w01-balance.webp": "cdb60f54849404d4b35f749f426179b9dc52aef80846daa472b7bd4d825dcd04"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Defeat",
+      "start": 4140,
+      "frames": 70,
+      "source": "@../trio/Finale-Web.jpg",
+      "in": 0,
+      "type": "game",
+      "caption": "Defeated in combat|WebGL   /   Simulated",
+      "subtitles": [
+        [
+          4148,
+          4259,
+          [
+            "Fall in combat,",
+            "and you keep what you secured."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "bb473f4d68256139993b7a1f2e78b82bf017aa0eacb2817dae61af53310bb2c5",
+        "Finale-Web.jpg": "81a68724810d3a017d9651ce7319ef80c55e6b3ad753520a9fcd697657c3c260"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Result",
+      "start": 4210,
+      "frames": 80,
+      "source": "proof-result.webp",
+      "in": 0,
+      "type": "game",
+      "caption": "Athena wins|WebGL   /   Simulated",
+      "subtitles": [
+        [
+          4148,
+          4259,
+          [
+            "Fall in combat,",
+            "and you keep what you secured."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "1c034098001cf2513439c030c76e4e175142112f63bffeb52b1a3b7f573223e7",
+        "proof-result.webp": "e8dfa3fe0304c2de9659b6423ac4fc6edf3c9e0987ec9d656746e82c4b87b47e"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Leave",
+      "start": 4290,
+      "frames": 120,
+      "source": "@m9/review.mp4",
+      "in": 28.24,
+      "type": "game",
+      "caption": "Leaving the fight|Android   /   Simulated",
+      "subtitles": [
+        [
+          4292,
+          4398,
+          [
+            "Walk away, and your rivals share it."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "016846ec895f4a4b2d4e0de6f613ff47417db125ac382b600e59f42629aeff36",
+        "review.mp4": "236df24b2e7cb598fe07c9c48f455a5babc9e8c06cadca4d6011832304dba8aa"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "key": "Oath",
+      "start": 4410,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          4413,
+          4461,
+          [
+            "You kept your word."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "4fec2daaed49664c63a132c3bb1d7a9d41aecdcc07b0ba0e58389caa66fd7996"
+      },
+      "plates": "e15254cc7030927fbe27d77c74fc55bd77342af2263e6634e94f080cd7f57255"
+    },
+    {
+      "key": "Price",
+      "start": 4515,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "portrait",
+      "caption": null,
+      "subtitles": [
+        [
+          4534,
+          4596,
+          [
+            "I am the dawn."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "4fec2daaed49664c63a132c3bb1d7a9d41aecdcc07b0ba0e58389caa66fd7996"
+      },
+      "plates": "2cb480874063159f76af9e6db4a72dd1af7bc5833f4275df93a2707d6e7ae4af"
+    },
+    {
+      "key": "Clash",
+      "start": 4620,
+      "frames": 105,
+      "source": "",
+      "in": 0,
+      "type": "cinema",
+      "caption": null,
+      "subtitles": [
+        [
+          4621,
+          4663,
+          [
+            "[Steel rings out]"
+          ]
+        ],
+        [
+          4677,
+          4742,
+          [
+            "[Choir rises]"
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "posters": "d0c497e90c92f4660ad694c88d99f02b1038728236c57f44a0cc7bad669ff5f2",
+        "portrait": "bc03b772857a106f24ece935aa078ddb9045a62766f4abe432c924c9eb9fc42e",
+        "powers": "7d87442fa70d061fc3057dfcfabeaf41f41ca33de3f17f3289407506073fc057",
+        "water": "76d23736637c679f8d3e1bb5591a6ba5003caff23e13c19337d4760dac218511",
+        "edit": "d567511b5aeff36b65d57c872406bcccddba69260cfe9248067d09160738b48b"
+      },
+      "plates": "9a6451db35a6edf036b7a471345391e06a500af9ce15b961679e97350e881e6c"
+    },
+    {
+      "key": "Totality",
+      "start": 4725,
+      "frames": 225,
+      "source": "",
+      "in": 0,
+      "type": "cinema",
+      "caption": null,
+      "subtitles": [
+        [
+          4677,
+          4742,
+          [
+            "[Choir rises]"
+          ]
+        ],
+        [
+          4743,
+          4886,
+          [
+            "Divine Eclipse. War of the Pantheons."
+          ]
+        ]
+      ],
+      "code": {
+        "inscriptions": "4b038f46a4a0bec241edd1c7f77d747335fac6b788c605fddbeef4ca55b4c615",
+        "sky": "da734fd442a10b132d60a6fa460cb9a1fccb4cacb177052027c65c7bd2e9f2d2",
+        "edit": "b98c7c40c4c98d33400704c1254aac499db8a7141ad9cdb1189dae15d995cec6"
+      },
+      "plates": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+  ]
+}

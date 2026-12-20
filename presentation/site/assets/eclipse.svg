@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <title>Divine Eclipse</title>
+  <defs>
+    <linearGradient id="limb" x2="0" y2="1">
+      <stop stop-color="#fff5d5"/>
+      <stop offset=".34" stop-color="#f0c478"/>
+      <stop offset="1" stop-color="#b38343"/>
+    </linearGradient>
+    <path id="ray" d="m40 0 1.6 11-1.6 4-1.6-4z"/>
+    <path id="side" d="m40 4 1 7-1 2-1-2z"/>
+  </defs>
+  <g fill="url(#limb)">
+    <use href="#ray"/><use href="#ray" transform="rotate(90 40 40)"/>
+    <use href="#ray" transform="rotate(180 40 40)"/><use href="#ray" transform="rotate(270 40 40)"/>
+    <use href="#side" transform="rotate(45 40 40)"/><use href="#side" transform="rotate(135 40 40)"/>
+    <use href="#side" transform="rotate(225 40 40)"/><use href="#side" transform="rotate(315 40 40)"/>
+    <circle cx="40" cy="40" r="30.5" fill="none" stroke="#dab471" stroke-width="3" stroke-dasharray="1.1 2.89"/>
+    <circle cx="40" cy="40" r="24.5" fill="#090a0d" stroke="url(#limb)" stroke-width="2.7"/>
+    <path d="M17 44a23.3 23.3 0 0 1 46-7C56 16 27 14 17 44Z"/>
+    <path fill="#fff3cb" d="m54 9 1.8 9L65 20l-9.2 1.75L54 31l-1.8-9.25L43 20l9.2-2Z"/>
+  </g>
+</svg>

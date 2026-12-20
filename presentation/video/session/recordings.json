@@ -1,0 +1,254 @@
+{
+  "01b.wav": {
+    "rate": 24000,
+    "frames": 90000,
+    "channels": 1,
+    "sha256": "607a0e3bbfd9f2e4ea36918d35634dba658ef1e3bbeb15f73d68255c6144b1e9"
+  },
+  "02b.wav": {
+    "rate": 24000,
+    "frames": 135360,
+    "channels": 1,
+    "sha256": "1292ed21fb02367c12375b4de5bd3366df9122de81bbd1d2055647254a53fb91"
+  },
+  "03b.wav": {
+    "rate": 24000,
+    "frames": 85440,
+    "channels": 1,
+    "sha256": "d711f00fafe8d8deb1874266a915ad0b7bd6da1c2ff70e1c259ed17186148477"
+  },
+  "04c.wav": {
+    "rate": 24000,
+    "frames": 63120,
+    "channels": 1,
+    "sha256": "2300d7a94d1986d5f7588be25ac905c857a62925236f670a8996691358733af3"
+  },
+  "05b.wav": {
+    "rate": 24000,
+    "frames": 57360,
+    "channels": 1,
+    "sha256": "a9b25bd07b84db8375337338458d53b92d99dea8b9d8f03aa209193fcbc88202"
+  },
+  "06b.wav": {
+    "rate": 24000,
+    "frames": 38400,
+    "channels": 1,
+    "sha256": "031cae868ad01756a7379b0313ce2e42661f7f9d5380a8b16a0c1fb02083a93c"
+  },
+  "07a.wav": {
+    "rate": 24000,
+    "frames": 52320,
+    "channels": 1,
+    "sha256": "d43af93be16da0c080b98c311b58859a62f2ec98e55a711d044fcdc56d3c5baf"
+  },
+  "08b.wav": {
+    "rate": 24000,
+    "frames": 59280,
+    "channels": 1,
+    "sha256": "044d7284442a555c891303666f27135c5d14bcbe8e96d309af3cb4784e8668c5"
+  },
+  "09b.wav": {
+    "rate": 24000,
+    "frames": 80160,
+    "channels": 1,
+    "sha256": "ec0ddb5290a46bfc002f39a594606499081a5d4858fd7b2e11fb63a022d34c9b"
+  },
+  "10a.wav": {
+    "rate": 24000,
+    "frames": 66000,
+    "channels": 1,
+    "sha256": "97668de168814ac4062ef46b3ea61d47e393b25fa0baa542b60aac84cdc30cbf"
+  },
+  "11b.wav": {
+    "rate": 24000,
+    "frames": 51360,
+    "channels": 1,
+    "sha256": "8d96f9a20a46c38500ffb380d851870b9cfafbd286cab7b6d697a088a9952a01"
+  },
+  "12b.wav": {
+    "rate": 24000,
+    "frames": 41760,
+    "channels": 1,
+    "sha256": "eaa10760d9ac7119e52b2d2ee5efc0677c671cda4444c8001a4acdc3e385c5be"
+  },
+  "13e.wav": {
+    "rate": 24000,
+    "frames": 54000,
+    "channels": 1,
+    "sha256": "5fa1d79a48f0e26e36bdcf79c41cdeebd00e0d9c8e640926ee508d368e964e4b"
+  },
+  "14b.wav": {
+    "rate": 24000,
+    "frames": 91440,
+    "channels": 1,
+    "sha256": "054b2a21bd20a1982d32f0f1d9e28f46625cfe72011ec256a53167822b411fed"
+  },
+  "15b.wav": {
+    "rate": 24000,
+    "frames": 124320,
+    "channels": 1,
+    "sha256": "af662665e44673ad388ec6a4042b794c8ba04fa7f9d85ff5f0752861d8081735"
+  },
+  "16c.wav": {
+    "rate": 24000,
+    "frames": 71280,
+    "channels": 1,
+    "sha256": "1c1443e1a144f2f757044fe2d690ae496b1e473464110e20047bfda65a99e9df"
+  },
+  "17a.wav": {
+    "rate": 24000,
+    "frames": 55200,
+    "channels": 1,
+    "sha256": "dd5af2f6e2a0ed4943339dc62d92df018d31833d5556b9d729d6232d3149f447"
+  },
+  "18b.wav": {
+    "rate": 24000,
+    "frames": 97680,
+    "channels": 1,
+    "sha256": "779e85a60827d95fe2ab69873c4b3c4dfb20a05dd4ca16b1ed5129303d717584"
+  },
+  "19b.wav": {
+    "rate": 24000,
+    "frames": 65760,
+    "channels": 1,
+    "sha256": "f56f6e01c07bc4c7844ad21e3384d4764eb0f0b7163e2218faeea9e7fc9eba7d"
+  },
+  "20c.wav": {
+    "rate": 24000,
+    "frames": 81840,
+    "channels": 1,
+    "sha256": "8c76b5bd8be8ec9a0d40ef3a67e5c014858cfe35818ce80468f7d69132895c6c"
+  },
+  "21a.wav": {
+    "rate": 24000,
+    "frames": 64800,
+    "channels": 1,
+    "sha256": "e1496f68bb3758c6c2927897c8d0627edcacbfd0416e08c69abe8a45d96e68c8"
+  },
+  "22e.wav": {
+    "rate": 24000,
+    "frames": 59280,
+    "channels": 1,
+    "sha256": "820eb0a0918733edf64dca5b81c333dba3b11d8046a62dfce5f85360db0bb3de"
+  },
+  "23b.wav": {
+    "rate": 24000,
+    "frames": 36960,
+    "channels": 1,
+    "sha256": "8532615f6f665526468a468535f71315980b59fe130a27709f36a9378f4a2cb2"
+  },
+  "24b.wav": {
+    "rate": 24000,
+    "frames": 40080,
+    "channels": 1,
+    "sha256": "a42a50109083a6bbfeb98f0f5a58c6866e589f718c01fd9f10cc1bece25835c4"
+  },
+  "25c.wav": {
+    "rate": 24000,
+    "frames": 58560,
+    "channels": 1,
+    "sha256": "02e4a0b5aecdb09e9442cc307c997012e4caed03f05c9614ae1e0ee0125f45b1"
+  },
+  "26b.wav": {
+    "rate": 24000,
+    "frames": 57840,
+    "channels": 1,
+    "sha256": "62802d65588a1df13088796d4ed6ea44221cf0173eba754926839acb8a8a36f1"
+  },
+  "27a.wav": {
+    "rate": 24000,
+    "frames": 68880,
+    "channels": 1,
+    "sha256": "6f38b464a3b71f6077d989dec0c22e65b326b8884ffd622c2c32b8c0667e6780"
+  },
+  "28b.wav": {
+    "rate": 24000,
+    "frames": 45120,
+    "channels": 1,
+    "sha256": "dc6332d436a7f715cadcd7c93b82b67fba0c6f79ece963a179e7125c66c22a21"
+  },
+  "29b.wav": {
+    "rate": 24000,
+    "frames": 46560,
+    "channels": 1,
+    "sha256": "13b9a84fe11332fcebd2fa072a041dbd464d2321eed8fe7ef0724bf08360c118"
+  },
+  "30a.wav": {
+    "rate": 24000,
+    "frames": 82560,
+    "channels": 1,
+    "sha256": "8a60d6830158d8eb3af3622f46983cb504170471a4ce891b1e1bdcfb6d7a8709"
+  },
+  "31g.wav": {
+    "rate": 24000,
+    "frames": 112560,
+    "channels": 1,
+    "sha256": "2513c6fbcd69c11edb8c24dae797e067da6fcf7e291cd337b71a47216a3f8e2c"
+  },
+  "32g.wav": {
+    "rate": 24000,
+    "frames": 189840,
+    "channels": 1,
+    "sha256": "0267f433419cdbe7bb5b5fc8d69776f61afab7b2735c0d7762b5a6e9900a17b5"
+  },
+  "33b.wav": {
+    "rate": 24000,
+    "frames": 87120,
+    "channels": 1,
+    "sha256": "c05843e3da42b285b221e9dc0e202e913b4134fbba85711c2d8b6af8753f9d20"
+  },
+  "34b.wav": {
+    "rate": 24000,
+    "frames": 77760,
+    "channels": 1,
+    "sha256": "1db4b7943bc880186c37e6e81c1f69f4e422b730b1c2d699e6ca5713ee2ab15b"
+  },
+  "35b.wav": {
+    "rate": 24000,
+    "frames": 30480,
+    "channels": 1,
+    "sha256": "24155f950998679d481439ea2277fc6491eed67e62bbde02bfc52292563eb3af"
+  },
+  "36d.wav": {
+    "rate": 24000,
+    "frames": 50640,
+    "channels": 1,
+    "sha256": "708fd134eb748a5c41e454eb3a83b082f26e21505136438d2225509258c8ea4f"
+  },
+  "37b.wav": {
+    "rate": 24000,
+    "frames": 105360,
+    "channels": 1,
+    "sha256": "93bc5603f81932be2ad68c4691a7a9dacf195d67ca0f3b3fa740bc4736c75b50"
+  },
+  "bronze.wav": {
+    "rate": 48000,
+    "frames": 965760,
+    "channels": 2,
+    "sha256": "4a2ff0262be441543960e7258dfd81e0caf928b7d04fc4c479b4903f316ab375"
+  },
+  "music1.wav": {
+    "rate": 48000,
+    "frames": 2655360,
+    "channels": 2,
+    "sha256": "62d3b42cb3cb4945742f13d42617f1496f647c0cc53e9a603e11c34774daed3f"
+  },
+  "music2.wav": {
+    "rate": 48000,
+    "frames": 2655360,
+    "channels": 2,
+    "sha256": "98185f18fdb063348f5f74aacd0102a8f858063eed90b182446b8b917c7ece4a"
+  },
+  "music3.wav": {
+    "rate": 48000,
+    "frames": 2670720,
+    "channels": 2,
+    "sha256": "389eb670c04799c38d190a9f4d3645b8e301339c1e0053d033576292b51ef6d8"
+  },
+  "thunder.wav": {
+    "rate": 48000,
+    "frames": 960000,
+    "channels": 2,
+    "sha256": "d9af293b718f35d034587f6b151742f4fef9c7ace3c8a1e11df5e490e3193002"
+  }
+}

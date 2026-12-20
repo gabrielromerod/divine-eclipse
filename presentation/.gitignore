@@ -1,0 +1,11 @@
+.work/
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+.env*
+*.raw
+*.tmp
+*.blend1
+site/.DS_Store
+output/

@@ -1,0 +1,341 @@
+{
+  "host": "Local HTTP/1.1, gzip for text, byte ranges for film",
+  "scope": "Two headless Chrome playbacks with hardware audio output disabled. Two muted WebKit landscape screenings, one concurrent with the general browser checks and the other isolated. A zero total frame count makes the dropped-frame rate unavailable.",
+  "screenings": {
+    "desktop": {
+      "chrome": "159.0.8154.108",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "scriptErrors": [],
+      "events": [
+        [
+          "waiting",
+          0
+        ],
+        [
+          "playing",
+          0
+        ],
+        [
+          "pause",
+          165
+        ],
+        [
+          "ended",
+          165
+        ]
+      ],
+      "seconds": 169.689,
+      "width": 1920,
+      "height": 1080,
+      "duration": 165,
+      "rate": 1,
+      "firstMuted": false,
+      "muted": false,
+      "audioBytes": 4800825,
+      "allCues": 44,
+      "observedCues": 44,
+      "frames": 4950,
+      "dropped": 7,
+      "corrupted": 0
+    },
+    "small-muted": {
+      "chrome": "159.0.8154.108",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "scriptErrors": [],
+      "events": [
+        [
+          "waiting",
+          0
+        ],
+        [
+          "playing",
+          0.001
+        ],
+        [
+          "pause",
+          165
+        ],
+        [
+          "ended",
+          165
+        ]
+      ],
+      "seconds": 169.688,
+      "width": 1920,
+      "height": 1080,
+      "duration": 165,
+      "rate": 1,
+      "firstMuted": false,
+      "muted": true,
+      "audioBytes": 4800825,
+      "allCues": 44,
+      "observedCues": 44,
+      "frames": 4950,
+      "dropped": 2,
+      "corrupted": 0
+    },
+    "webkitLandscape": {
+      "engine": "WebKit",
+      "version": "26.5",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "scriptErrors": [],
+      "events": [
+        [
+          "waiting",
+          0
+        ],
+        [
+          "playing",
+          0
+        ],
+        [
+          "stalled",
+          3.89
+        ],
+        [
+          "stalled",
+          27.097
+        ],
+        [
+          "stalled",
+          30.609
+        ],
+        [
+          "stalled",
+          42.372
+        ],
+        [
+          "stalled",
+          52.209
+        ],
+        [
+          "stalled",
+          59.936
+        ],
+        [
+          "stalled",
+          76.574
+        ],
+        [
+          "stalled",
+          86.764
+        ],
+        [
+          "pause",
+          165
+        ],
+        [
+          "ended",
+          165
+        ]
+      ],
+      "seconds": 165.17,
+      "width": 1920,
+      "height": 1080,
+      "duration": 165,
+      "rate": 1,
+      "firstMuted": true,
+      "muted": true,
+      "allCues": 44,
+      "observedCues": 44,
+      "frames": 4926,
+      "dropped": 1785,
+      "corrupted": 0
+    },
+    "webkitIsolated": {
+      "engine": "WebKit",
+      "version": "26.5",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "scriptErrors": [],
+      "events": [
+        [
+          "waiting",
+          0
+        ],
+        [
+          "playing",
+          0
+        ],
+        [
+          "stalled",
+          3.699
+        ],
+        [
+          "stalled",
+          28.536
+        ],
+        [
+          "stalled",
+          33.445
+        ],
+        [
+          "stalled",
+          40.463
+        ],
+        [
+          "stalled",
+          53.251
+        ],
+        [
+          "stalled",
+          74.461
+        ],
+        [
+          "stalled",
+          77.972
+        ],
+        [
+          "stalled",
+          83.582
+        ],
+        [
+          "pause",
+          165
+        ],
+        [
+          "ended",
+          165
+        ]
+      ],
+      "fetchPauses": [
+        {
+          "at": 3.699,
+          "buffered": 40.501,
+          "state": 4
+        },
+        {
+          "at": 28.536,
+          "buffered": 53.698,
+          "state": 4
+        },
+        {
+          "at": 33.445,
+          "buffered": 53.621,
+          "state": 4
+        },
+        {
+          "at": 40.463,
+          "buffered": 49.037,
+          "state": 4
+        },
+        {
+          "at": 53.251,
+          "buffered": 44.849,
+          "state": 4
+        },
+        {
+          "at": 74.461,
+          "buffered": 56.539,
+          "state": 4
+        },
+        {
+          "at": 77.972,
+          "buffered": 66.128,
+          "state": 4
+        },
+        {
+          "at": 83.582,
+          "buffered": 65.951,
+          "state": 4
+        }
+      ],
+      "presented": 4809,
+      "callbacks": 4798,
+      "largestFrameStep": 0.4,
+      "seconds": 165.166,
+      "width": 1920,
+      "height": 1080,
+      "duration": 165,
+      "rate": 1,
+      "firstMuted": true,
+      "muted": true,
+      "allCues": 44,
+      "observedCues": 44,
+      "frames": 0,
+      "dropped": 0,
+      "corrupted": 0
+    }
+  },
+  "openingComparison": {
+    "scope": "Three isolated WebKit openings in the same 844 \u00d7 390 viewport. The middle test used a temporary 720p encode from the same lossless picture with the same AAC audio. Kept the original 1080p file.",
+    "passes": [
+      {
+        "width": 1920,
+        "elapsed": 23.232,
+        "mediaTime": 23.09,
+        "presented": 673,
+        "frameCallbacks": 672,
+        "largestStepMs": 267,
+        "fetchPauses": [
+          {
+            "at": 16.57,
+            "buffered": 50.93,
+            "state": 4
+          }
+        ]
+      },
+      {
+        "width": 1280,
+        "elapsed": 23.173,
+        "mediaTime": 23.03,
+        "presented": 671,
+        "frameCallbacks": 663,
+        "largestStepMs": 267,
+        "fetchPauses": [
+          {
+            "at": 5.83,
+            "buffered": 69.24,
+            "state": 4
+          },
+          {
+            "at": 9.68,
+            "buffered": 72.68,
+            "state": 4
+          },
+          {
+            "at": 13.89,
+            "buffered": 74.11,
+            "state": 4
+          },
+          {
+            "at": 18.1,
+            "buffered": 73.46,
+            "state": 4
+          },
+          {
+            "at": 22.17,
+            "buffered": 74.09,
+            "state": 4
+          }
+        ]
+      },
+      {
+        "width": 1920,
+        "elapsed": 23.248,
+        "mediaTime": 23.1,
+        "presented": 674,
+        "frameCallbacks": 673,
+        "largestStepMs": 267,
+        "fetchPauses": [
+          {
+            "at": 3.71,
+            "buffered": 40.49,
+            "state": 4
+          }
+        ]
+      }
+    ]
+  }
+}
