@@ -31,7 +31,9 @@ function setup(){
       const live=JSON.parse(readFileSync(join(dir,op.id+'.signed.json')));
       assert.equal(live.wire,b.toString('base64'));
       assert.equal(live.purpose,op.purpose);
-      assert.ok(!cfg.skipPreflight&&cfg.maxRetries===0);
+      assert.equal(cfg.skipPreflight,false);
+      assert.equal(cfg.preflightCommitment,'confirmed');
+      assert.equal(cfg.maxRetries,undefined,'permit RPC delivery retries of these same bytes');
       this.submits++;
       if(this.missing)throw Error('NO_RESPONSE');
       this.ok={slot:123,err:null,confirmationStatus:'confirmed'};
