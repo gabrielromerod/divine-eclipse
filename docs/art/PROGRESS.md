@@ -2712,3 +2712,8 @@ Each entry links to its artifact or validation evidence. For example, animation 
 | Practice checks · TravelReview.cs | In-engine contact checks | [TravelReview.cs](../../client/Divine%20Eclipse/ArenaTools/TravelReview.cs) |
 | Presentation · Creature support summary | 6,630 poses on flat ground, stairs and incline | [CreatureTravel.json](../../art/evidence/Presentation/CreatureTravel.json) |
 | Integration · Local integrity | Both arm64 players and the local copy passed codesign | [Signatures.json](../../art/evidence/Presentation/Signatures.json) |
+
+## December 20 · Blitz release
+
+- [Merged UI and receipt tests](../agent-log.md) passed with 141 Edit Mode and 4 Play Mode cases. The [new Menu test](../../art/evidence/online/blitz/menu-loopback.txt) completed a simulated room and closed every balance.
+- [WebGL, macOS and Android](../22-diagnosis.md#blitz-builds) compiled with zero build errors. The [build handoff](../handoff-presentation.md) lists the local files. The installed Huawei APK matched the build hash and [reconnected over USB](../../art/evidence/online/android-devnet/Rejoined.jpg). These phone captures use the simulated server.

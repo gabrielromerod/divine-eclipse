@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-20T07:17:24.762320+00:00",
+  "gateway": "http://127.0.0.1:8174",
+  "config": {
+    "modes": [
+      "simulated",
+      "solana"
+    ],
+    "cluster": "devnet",
+    "program": "A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9",
+    "treasury": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9",
+    "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+    "ledger": "magicblock",
+    "ticket": 2000000,
+    "roomSize": 4
+  },
+  "files": {
+    "index.html": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 6789,
+      "sha256": "6cea3b3eb48a4cc2469c13b333d6cc23567ff5b2b1af9dd790d78a9b8a0c56da"
+    },
+    "phantom.js": {
+      "status": 200,
+      "contentType": "application/javascript",
+      "bytes": 3975,
+      "sha256": "df31669bf7ace79171f45098f5a787a6ccb87722396b9bca95271f612a43eed8"
+    },
+    "Build/JourneyWeb.data.br": {
+      "status": 200,
+      "contentType": "application/octet-stream",
+      "bytes": 77755139,
+      "sha256": "8379b8b6394836713dbd38e4f40c27c9d32a71fe1189f306c20cc40b543a0d62"
+    },
+    "Build/JourneyWeb.framework.js.br": {
+      "status": 200,
+      "contentType": "application/javascript",
+      "bytes": 75354,
+      "sha256": "6d1925cf0c7e4d129a40b2b75eb0abed9d15a669396545b03c437679eac75830"
+    },
+    "Build/JourneyWeb.loader.js": {
+      "status": 200,
+      "contentType": "application/javascript",
+      "bytes": 28192,
+      "sha256": "68b0e46eddd128669e191064f1e0b86af2069d443bad0f33facb2e27034accec"
+    },
+    "Build/JourneyWeb.wasm.br": {
+      "status": 200,
+      "contentType": "application/wasm",
+      "bytes": 12446048,
+      "sha256": "509165bb4352b12838ad07dbe8ffe9cf6ffb9d81a6d79a149efa5ae97d241400"
+    }
+  }
+}

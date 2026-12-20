@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-20T07:05:24.581854+00:00",
+  "command": "adb devices -l (serial numbers omitted)",
+  "deviceStates": [
+    "device"
+  ],
+  "model": "MNA-LX9",
+  "sdk": "31",
+  "abi": "arm64-v8a",
+  "gameInstalled": true,
+  "phantomInstalled": true
+}

@@ -1,0 +1,37 @@
+{
+  "base": "b17b0f0210911c7412a5f9eda9dfcbce29911205",
+  "entries": 4233,
+  "trackedInputsSha256": "b1599f1745043aac1ec38e68c84148bfc1d87f1994293f252bb6367e5d5373e9",
+  "playerLogic": {
+    "Assets/Scripts/Chain/SolanaWallet.Android.cs": "9c39b0426632c5c2796d20ff17f8d3296dcc70c4828cf9d6e8650e5e969d9b66",
+    "Assets/Scripts/Chain/SolanaWallet.cs": "4d2afbdf26160c2421e92f5eb858cb83658db1c86e198048c7dd6188d296ddd8",
+    "Assets/Scripts/Experience/Backend/LiveRecords.cs": "c30248a93a82d12ee411ec062976a2cdd0a77d3cdaa80c55f525fbd19e0b5d76",
+    "Assets/Scripts/Experience/Backend/ReceiptProof.cs": "64fe4eabf1009a06d0eac78bb0f6e40ce4ad7fed4659cfe4940da29b3ea49359",
+    "Assets/WebGLTemplates/Eclipse/phantom.js": "df31669bf7ace79171f45098f5a787a6ccb87722396b9bca95271f612a43eed8"
+  },
+  "targets": {
+    "web": {
+      "matched": 4231,
+      "afterUnityImportDifferences": [
+        "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset",
+        "ProjectSettings/UnityConnectSettings.asset"
+      ],
+      "allPlayerScriptsMatch": true
+    },
+    "mac": {
+      "matched": 4232,
+      "afterUnityImportDifferences": [
+        "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset"
+      ],
+      "allPlayerScriptsMatch": true
+    },
+    "android": {
+      "matched": 4231,
+      "afterUnityImportDifferences": [
+        "Assets/Settings/UniversalRenderPipelineGlobalSettings.asset",
+        "ProjectSettings/ProjectSettings.asset"
+      ],
+      "allPlayerScriptsMatch": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "command": "adb install -r DivineEclipse.apk",
+  "clientResult": "nonzero exit",
+  "oldVersionAt": "2026-12-20T07:07:49.076851+00:00",
+  "oldPackageSha256": "b1c2e75b2aca4b219cc94e0263d2430b7b58b63a9b7fa392d62e268946009fe9",
+  "package": "com.divineeclipse.game",
+  "observedAt": "2026-12-20T07:08:41.459446+00:00",
+  "installedSha256": "375dddbfd5a3339ae55aa3ed7fe765d0b1b8017fb580d82593e2d2c3fde2b37d",
+  "hashMatchesBuild": true,
+  "installRetry": false
+}

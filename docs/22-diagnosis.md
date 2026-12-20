@@ -6,7 +6,27 @@ The release branch starts at `42474a78` on 2026-12-17. All token amounts refer t
 
 **December 20 status.** [The release summary](README.md#release-status) tracks playable builds and the funded browser tests. [Program installation](devnet-evidence.md#deployment) and [validator identity](../art/evidence/online/blitz/validator.json) are verified. See [current test counts](../art/evidence/online/blitz/final.json) and the [release log](agent-log.md). The [two-room release decision](decisions/2026-12-17-online-web-release.md) replaces the earlier 20-room target. See [Devnet evidence](devnet-evidence.md) for the public receipts and funding requirement. The earlier counts below describe the tests that ran.
 
-The December 18 [release checks](../art/evidence/online/release-checks.txt) passed both .NET configurations and the two Unity suites. The offline bridge suite also passed the [browser-only funding case](../server/tools/chain/supply.test.mjs). From the repository root, `client/Divine Eclipse/Build/OnlineRelease/` holds the verified local players. Build outputs are ignored by Git.
+The December 18 [release checks](../art/evidence/online/release-checks.txt) passed both .NET configurations and the two Unity suites. The offline bridge suite also passed the [browser-only funding case](../server/tools/chain/supply.test.mjs). The December 18 players were in `Build/OnlineRelease/`. Use [the Blitz players](handoff-presentation.md#local-players) for the current build.
+
+### Blitz builds
+
+Unity 6000.7.0f1 built Menu, SunTrial and Arena_MVP from separate copies of the December 20 client. Compared [4,233 tracked inputs](../art/evidence/online/blitz/inputs.json) against b17b0f02. All player scripts matched. Unity changed generated render settings in each copy, connection settings for WebGL and player settings for Android during import. Those local changes stay outside Git.
+
+| Player | Build errors / warnings | Verification |
+| --- | --- | --- |
+| [WebGL](../art/evidence/online/blitz/web-build.json) | 0 / 44 | 1,606 matched imports. The [gateway](../art/evidence/online/blitz/gateway.json) served the exact six requested files and the configured Devnet program. |
+| [Mac](../art/evidence/online/blitz/mac-build.json) | 0 / 50 | 1,599 matched imports. The app passed deep, strict code signature verification. |
+| [Android](../art/evidence/online/blitz/android-build.json) | 0 / 43 | The debug APK passed v2 signature validation and the IL2CPP, ARM64 and cleartext policy checks. |
+
+[Package inspection](../client/Tools/audit_player.py) found no matching plaintext keys in 11 Web files, 248 Mac files or 1,373 APK entries. This scan covers the encodings in the script. All three build reports record the default offline simulation.
+
+### Blitz on the Huawei
+
+The [MNA-LX9](../art/evidence/online/android-devnet/recheck.json) authorized USB debugging on Android API 31. `adb install -r` returned a failure before the phone finished updating. [Rechecking the installed SHA-256](../art/evidence/online/android-devnet/install.json) established that the debug build landed, so the controller skipped a second install. The phone used a dedicated local simulation on port 5299 behind the USB relay. No wallet prompt was approved on this phone.
+
+In [the new draft](../art/evidence/online/android-devnet/Draft.jpg) the player locked Amaterasu. The [simulated entry](../art/evidence/online/android-devnet/SimTicket.jpg) charged 2.00 test USDC and zero armor stake. The controller cut the game relay for [5.698 seconds](../art/evidence/online/android-devnet/index.json). The [countdown](../art/evidence/online/android-devnet/Interrupted.jpg) returned to the [same arena](../art/evidence/online/android-devnet/Rejoined.jpg) and [play continued](../art/evidence/online/android-devnet/ReturnToFight.jpg). The debug overlay reported an empty HTTP reply during the deliberate cut. Unity shut down ADB when the WebGL build finished. The controller restored only its own USB route and returned to the spectator view.
+
+The existing phone installation of Phantom had previously been opened. It stayed closed. The four [Android foreground tests](../art/evidence/online/blitz/final.json) check session and callback handling. A dedicated phone wallet must still prove sign-in, ticket signing and return to the game.
 
 ## Baseline
 
@@ -39,7 +59,7 @@ The [exit and recovery revision](decisions/2026-12-17-online-abandoned-seats.md)
 
 The [mobile earnings fix](decisions/2026-12-17-mobile-earnings.md) separates an entry shortfall from a Forge shortfall and labels the whole altar contract. All [102 Unity Edit Mode tests](../art/evidence/online/phone/updated/edit-mode.jsonl) passed after this change. The [UI audit](../art/evidence/ui/strings.json) includes the updated English labels.
 
-The three release players use the same 4,227 [project inputs](../art/evidence/online/web/inputs.json), with SHA-256 `f408db6f57f463f572155843e4af0037e6f1bb72a90b953d348b8ab890026568`. The [earlier unsigned iOS check](../art/evidence/online/iphone/inputs.json) is historical. Only the APK, Mac app and WebGL player are included in this handoff. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
+The earlier release players used the same 4,227 [project inputs](../art/evidence/online/web/inputs.json), with SHA-256 `f408db6f57f463f572155843e4af0037e6f1bb72a90b953d348b8ab890026568`. The [earlier unsigned iOS check](../art/evidence/online/iphone/inputs.json) is historical. Only the APK, Mac app and WebGL player are included in this handoff. Each build includes Menu, SunTrial and Arena_MVP. The offline mock is the default. Use **Play online** for the server. Build warnings remain. A package scan covers known plaintext encodings and cannot rule out every possible secret.
 
 | Platform | Unity errors / warnings | Release verification |
 | --- | --- | --- |

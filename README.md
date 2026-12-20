@@ -16,11 +16,11 @@
 
 **In this [mobile battle royale](docs/01-concept.md), entry tickets fund the rewards players can secure while the fight is still underway.**
 
-Choose from [16 champions](art/evidence/online/menu/Draft.jpg) in a four-seat server match. Combat elimination preserves [secured earnings](docs/07-economy.md). [Leaving during play](docs/10-reconnection-and-failures.md) forfeits them. The default game uses simulated balances.
+Choose from [16 champions](art/evidence/online/menu/Draft.jpg) in a four-seat server match. Combat elimination preserves [secured earnings](docs/07-economy.md). [Leaving during play](docs/10-reconnection-and-failures.md) forfeits them. [Play offline or join a server](#run-the-release-on-a-mac) with simulated balances. [Devnet evidence](docs/devnet-evidence.md) covers the separate Phantom queue.
 
 [Watch the opening film](art/renders/cinematic/intro.mp4) · [Play offline](docs/17-client-states-and-screens.md#first-match) · [Explore all 16 champions in practice](docs/06-match-flow.md#local-arena-practice)
 
-**[The challenge](#the-challenge)** · **[How a match plays](#how-a-match-plays)** · **[The Divine Treasury](#the-divine-treasury)** · **[How we use MagicBlock](#how-we-use-magicblock)** · **[Get started](#get-started)** · **[Team](#team)** · **[Documentation](#documentation)**
+**[Run the game](#run-the-release-on-a-mac)** · **[Project status](#project-status)** · **[The challenge](#the-challenge)** · **[How a match plays](#how-a-match-plays)** · **[The Divine Treasury](#the-divine-treasury)** · **[How we use MagicBlock](#how-we-use-magicblock)** · **[Get started](#get-started)** · **[Team](#team)** · **[Documentation](#documentation)**
 
 </div>
 
@@ -95,80 +95,66 @@ flowchart LR
 
 ## Project status
 
-**Playable offline and on a simulated multiplayer server** · [Verified and missing](docs/README.md#release-status) · [Devnet evidence](docs/devnet-evidence.md)
-
-Open [Menu](docs/17-client-states-and-screens.md#first-match) to play a four-seat match against three bots without a server. [The walkthrough](docs/16-gameplay-script.md) covers controls, objectives and payouts. **The offline game simulates test USDC with no real value.** The [results screen](docs/decisions/2026-12-20-blitz-receipts.md) shows the winner and each payout. A confirmed settlement stays visible even when a player has no separate payout.
-
-[Opening film](art/renders/cinematic/intro.mp4) · [Narrated training run](art/evidence/ui/tutorial.mp4) · [Compare screen layouts](art/evidence/ui/index.html) · [Evidence guide](docs/17-client-states-and-screens.md#verification-results)
+**December 20, 2026 · [Playable builds](docs/22-diagnosis.md#blitz-builds) · [Devnet receipts](docs/devnet-evidence.md#match-receipts) · [Open checks](docs/11-open-items.md)**
 
 [![The 160 m arena at the eclipse, from the isometric camera](art/renders/Practice/Map/Isometric.png)](docs/art/qa-report.md#arena)
 
 | Area | Current state |
 | --- | --- |
-| [Game design](docs/README.md) | Complete and documented |
-| [Unity client](docs/06-match-flow.md#playing-in-unity) | [Apple Silicon](art/evidence/online/mac/check.json) and [WebGL](art/evidence/online/web/check.json) players built with zero errors. Both include Menu, SunTrial and Arena_MVP. |
-| [Champion art](docs/art/asset-manifest.md#champions) | [16 Humanoid prefabs, 16 portraits and 160 clips](docs/art/qa-report.md#character-budgets). All 16 have [individual faces and revised attacks](docs/art/qa-report.md#champion-identities), [animated shadows](docs/art/qa-report.md#contacts-and-shadows) and [secondary motion](docs/art/qa-report.md#secondary-motion-and-magic). The [online draft](art/evidence/online/menu/Draft.jpg) offers all 16 for four seats. |
-| [Abilities](docs/art/asset-manifest.md#ability-previews-and-icons) | 64 standalone [effect previews](docs/art/qa-report.md#effect-budgets) and 64 icons |
-| [Local arena practice](docs/06-match-flow.md#local-arena-practice) | Play any champion with 11 or 3 AI. [All 64 actions](docs/art/qa-report.md#local-practice) tested with both groups. [36 special abilities](docs/04-pantheons-and-champions.md#provisional-abilities-for-local-practice) have provisional tuning. |
-| [Arena_MVP](docs/art/qa-report.md#arena) | 160 × 160 m with [Andean terraces](docs/art/qa-report.md#andean-ridge), [targeted lightning](docs/art/qa-report.md#olympus-storm), [regional terrain](docs/05-map-and-eclipse.md#terrain-and-trails), [12 camps and four bosses](docs/art/asset-manifest.md#jungle-encounters), [baked routes](docs/art/qa-report.md#navigation-and-sightlines) and a [shrinking eclipse](docs/05-map-and-eclipse.md#safe-zone) |
-| [Online release](docs/22-diagnosis.md) | [285 server tests in each of Debug and Release, 137 Unity Edit Mode tests and 4 Play Mode tests](art/evidence/online/blitz/integration.json) passed. [Settlement review](docs/22-diagnosis.md#cancellation-after-a-provisional-result) passed offline. |
-| [Server and multiplayer](docs/08-architecture.md#current-implementation) | .NET 10 runs a 30 Hz simulation with [three bot difficulties](docs/22-diagnosis.md#bot-calibration) and separate queues. [WebGL and Mac clients shared a simulated room](docs/22-diagnosis.md#three-unity-clients-in-one-room). |
-| [Unity player journey](docs/17-client-states-and-screens.md) | [37 screens in four states at three aspect ratios](art/evidence/ui/gallery.json). [A first-time player](art/evidence/ui/proof/player-desktop.txt) completed training, played a match, reviewed a receipt and reopened the account. [Guided demos](docs/17-client-states-and-screens.md#guided-demos) isolate planned rules. |
-| [Training and story](docs/17-client-states-and-screens.md#first-match) | [37 narrated steps](art/evidence/ui/tutorial-capture.json), an [80-second Timeline film](art/renders/cinematic/intro-capture.json) and [licensed fonts and AI narration](docs/art/licenses.md). |
-| [Connection and recovery](docs/17-client-states-and-screens.md#match-recovery) | [Two clients recovered after a process restart](docs/22-diagnosis.md#recovery-checks). [The latest Menu run](art/evidence/online/unity-network.txt) rejoined, settled once and closed all 16 ledger balances at zero in simulation. |
-| [Wallet](docs/17-wallet-and-solana-sdk.md) | [Phantom signed a Devnet challenge](art/evidence/online/web/web-auth-001.json) using the desktop extension in WebGL on a Mac. The native Mac player uses simulated funds. |
-| [Treasury and armor](docs/07-economy.md#server-prototype) | [Simulated tickets, armor, rewards and settlement](docs/18-money-flow.md) are recorded in [SQLite](docs/20-database.md). [Test USDC funding](docs/devnet-evidence.md#verified) is confirmed on Devnet. |
-| [Landing page](docs/16-gameplay-script.md#landing-page) | React and Vite site with champion selection, an altar demo and simulated entry. |
-| [Interfaces and gaps](docs/13-system-map-and-endpoints.md#10-implementation-status) | HTTP and WebSocket routes exist. The [operator console](docs/14-screens-operator-console-and-fakes.md) remains a proposal. |
-| [Anchor program](programs/README.md) | [Local tests](docs/22-diagnosis.md#program-verification) cover deposits, atomic settlement and refunds. [Deployment finalized](docs/devnet-evidence.md#deployment). The program, authority and all 412 receipts verified. |
-| [MagicBlock integration](docs/22-diagnosis.md#program-verification) | [Delegation replay](docs/22-diagnosis.md#delegation-replay) and [outage recovery](docs/22-diagnosis.md#outages-in-the-release-process) passed in local test environments. Live commits and undelegation remain unverified. |
-| [Android](art/evidence/online/android/build.json) | [Simulated multiplayer, reconnect and restart tested on a Huawei](docs/22-diagnosis.md#server-restart-on-the-huawei). The [wallet return checks](art/evidence/online/blitz/final.json) passed in the Editor. Funded phone play is unverified. The local APK is `DivineEclipse.apk`. |
-| [iPhone](docs/22-diagnosis.md#player-builds) | No signed build or device available. |
-| [Playtesting](docs/11-open-items.md#playtesting-and-release) | [Local simulation checks](docs/art/qa-report.md#local-practice) completed. Balance and competitive acceptance tests pending. |
+| Game | [16 champions](art/evidence/online/android-devnet/Draft.jpg), [four regions and a central sanctuary](docs/05-map-and-eclipse.md), [narrated training](art/evidence/ui/tutorial.mp4) and [local practice](docs/06-match-flow.md#local-arena-practice). |
+| Online | The [.NET 10 server](docs/08-architecture.md#current-implementation) runs combat at 30 Hz. [WebGL, Mac and Android](docs/22-diagnosis.md#three-unity-clients-in-one-room) have shared a simulated match. [Bot difficulty](docs/22-diagnosis.md#bot-calibration), [reconnect and recovery](docs/22-diagnosis.md#recovery-checks) work in simulation. |
+| Tests | [285 server tests each in Debug and Release, 141 Unity Edit Mode and 4 Play Mode tests passed](art/evidence/online/blitz/final.json). The [Menu loopback](art/evidence/online/blitz/menu-loopback.txt) closed all 16 balances at zero. |
+| Mac and WebGL | [Native Apple Silicon](art/evidence/online/blitz/mac-build.json) plays with simulated funds. [WebGL](art/evidence/online/blitz/web-build.json) also supports the [Phantom extension](docs/17-wallet-and-solana-sdk.md#browser-connection) on a Devnet server. |
+| Android | [Simulated multiplayer and reconnect](docs/22-diagnosis.md#blitz-on-the-huawei) and [server restart](docs/22-diagnosis.md#server-restart-on-the-huawei) tested on a Huawei. Funded play unverified. |
+| iPhone | [No signed build or device available](docs/22-diagnosis.md#player-builds). |
 
 ### Devnet and known limits
 
-The [Circle faucet transfer](https://explorer.solana.com/tx/2skx12hEvyT1waNr3HWYHHfqni4vCdSSwEdtUpgqqTZMM7mR2HAJfcCYgX3tmvH8xFdyP51HnDzzNKVSeqjNYnkK?cluster=devnet) delivered **20.00 test USDC**. [Phantom authentication](docs/22-diagnosis.md#phantom-browser-sign-in) signed a message. No ticket was paid during sign-in.
+The [deployment transaction](https://explorer.solana.com/tx/fCLkk19wYC5ProY5Gbu4xJ2gsWiTMe1uR392xq18fzwGWXYxXBQRu7RoLMpvTJq9whTWxNZ8aeoRQbqctTJj4GK?cluster=devnet) installed the [match program](https://explorer.solana.com/address/A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9?cluster=devnet) on Solana Devnet. We verified the [deployed binary and 412 installation receipts](docs/devnet-evidence.md#deployment), [20.00 test USDC of funding](docs/devnet-evidence.md#verified) and [Phantom sign-in](docs/22-diagnosis.md#phantom-browser-sign-in).
 
-**0 of 2 [funded WebGL rooms](docs/devnet-evidence.md#match-receipts) verified.** The [shared deployment wallet](docs/devnet-evidence.md#deployment) received [2.5 Devnet SOL](art/evidence/online/blitz/inbound-sol.json). W01 must prove a paid match and winner payout. W02 must prove the return of a paid ticket when a room is cancelled during funding. Leaving an active match follows the [forfeit rules](docs/10-reconnection-and-failures.md#disconnections). All test tokens have no monetary value.
+**[Funded matches](docs/devnet-evidence.md#match-receipts) · 0 of 2 verified.** The winner payout and cancellation refund still require separate receipts.
+
+Offline play, the [landing page](docs/16-gameplay-script.md#landing-page) and the **Simulated** queue move no tokens. The [operator console](docs/14-screens-operator-console-and-fakes.md) remains a proposal. Some [practice abilities](docs/04-pantheons-and-champions.md#provisional-abilities-for-local-practice) have provisional tuning. **All test balances have no monetary value.**
 
 ## Get started
 
 ### Run the release on a Mac
 
-The [verified local builds](docs/22-diagnosis.md#release-handoff) are under `client/Divine Eclipse/Build/OnlineRelease/`. Build outputs are excluded from Git. For a fresh checkout, [build the players](docs/17-client-states-and-screens.md#build-the-players) and use their output paths.
+The [local release files](docs/handoff-presentation.md#local-players) are under `client/Divine Eclipse/Build/Blitz/` on the build Mac. Git excludes builds. In a fresh checkout, [build the players](docs/17-client-states-and-screens.md#build-the-players) or open [Menu](client/Divine%20Eclipse/Assets/Scenes/Menu.unity) in Unity 6000.7.0f1. Use the paths Unity prints for a new build.
 
-From the repository root, open the app for offline play.
-
-```sh
-open "client/Divine Eclipse/Build/OnlineRelease/Divine Eclipse.app"
-```
-
-For online simulation, start the [local API](docs/15-api-guide-for-unity.md#1-start-the-server) with .NET 10 if it is not already running.
+**1. Start the local multiplayer server.** From the repository root, run the following with [.NET 10](docs/15-api-guide-for-unity.md#1-start-the-server). This uses a [separate SQLite database](art/evidence/online/blitz/demo-server.json) for the demo.
 
 ```sh
 if ! command -v dotnet >/dev/null && test -x art/.scratch/journey/live/sdk/dotnet; then
   export DOTNET_ROOT="$PWD/art/.scratch/journey/live/sdk"
   export PATH="$DOTNET_ROOT:$PATH"
 fi
-test -f server/.env || cp server/.env.example server/.env
-DIVINE_HOST=127.0.0.1 DIVINE_PORT=5199 Wallet=simulated Ledger=local \
+DIVINE_HOST=127.0.0.1 DIVINE_PORT=5199 Wallet=simulated Ledger=local Clock=system \
+  Database="Data Source=$PWD/server/blitz-demo.db" \
   dotnet run --project server/src/Divine.Api --no-launch-profile
 ```
 
-For WebGL, use a second terminal with Node 24 and open [the local player](http://127.0.0.1:8174/) in a browser. The [gateway](server/tools/online/gateway.mjs) serves the compressed build and forwards game requests to the API.
+**2. Open one player.** Use a second terminal from the same directory. For native Mac, run this command.
 
 ```sh
-node server/tools/online/gateway.mjs "client/Divine Eclipse/Build/OnlineRelease/JourneyWeb"
+open "client/Divine Eclipse/Build/Blitz/Divine Eclipse.app"
 ```
 
-Choose **Play online**. Connect to `http://127.0.0.1:8174` in the browser or `http://127.0.0.1:5199` in the Mac app. Choose **Simulated**, enter a development name and finish training. In **Wallet**, request test funds. Select a zero stake and **Play now with bots**. [Choose a champion and confirm entry](docs/15-api-guide-for-unity.md#4-from-queue-to-match).
+For WebGL, start the [player gateway](server/tools/online/gateway.mjs) with Node 24 and open [the local game](http://127.0.0.1:8174/).
 
-### 1. Read the project context
+```sh
+node server/tools/online/gateway.mjs "client/Divine Eclipse/Build/Blitz/JourneyWeb"
+```
+
+**3. Join the simulated queue.** From **Menu → Play online**, connect to `http://127.0.0.1:5199` in the Mac app or `http://127.0.0.1:8174` in the browser. Returning players can open **Settings → Play online**. Select **Play on this server → Simulated**, enter a development name, set up your profile and finish [training](docs/17-client-states-and-screens.md#first-match).
+
+**4. Play a match.** Open **Wallet → Get 20.00 test USDC → Choose an armor stake**. Leave all three pieces at zero. Select **Play now with bots**, [lock a champion and confirm entry](docs/15-api-guide-for-unity.md#4-from-queue-to-match). For friends on the same server, use **Find a match** instead. This demo needs no wallet or Devnet faucet.
+
+### Contributor setup
 
 Start with the [documentation index](docs/README.md), [MVP acceptance checklist](docs/09-mvp-scope.md#mvp-acceptance-criteria), and [working instructions](AGENTS.md). Review the [open items](docs/11-open-items.md) and record a short plan before implementation.
 
-### 2. Play the arena
+### Play the arena in Unity
 
 Open [the Unity project](client/Divine%20Eclipse) in Unity 6000.7.0f1. With Unity CLI installed, run this from the repository root.
 
@@ -186,13 +172,13 @@ For free practice, select **Practice** on Home or open [Arena_MVP](client/Divine
 
 [Champion selection](art/renders/Practice/HUD/roster.png) · [In play](art/renders/Practice/HUD/local.png) · [Landmarks](art/renders/Practice/Map/LandmarkComparison.png) · [Editor preview](docs/art/pipeline.md#preview-the-arena)
 
-### 3. Play Sun Trial
+### Play Sun Trial
 
 Open [SunTrial](client/Divine%20Eclipse/Assets/Scenes/SunTrial.unity) in the Project window and press **Play**, then **Begin trial**. Click or tap the golden relic and then the turquoise gate. You can also move with WASD or the arrow keys. Use Escape to pause or resume.
 
 Read the [training notes](docs/11-open-items.md#training-prototype) for the time limit, Cloud services, and test coverage.
 
-### 4. Preview the landing page
+### Preview the landing page
 
 From the repository root run `cd landing-gods`, then `npm ci` and `npm run dev`. Open the URL printed by Vite. The [entry demo](docs/16-gameplay-script.md#landing-page) runs independently of the match server.
 
@@ -232,6 +218,7 @@ divine-eclipse/
 
 | Read this | To understand |
 | --- | --- |
+| [Demo handoff](docs/handoff-presentation.md) | Local build locations, footage, screenshots and scope |
 | [Devnet evidence](docs/devnet-evidence.md) | Public receipts, deployment status and the two funded room checks |
 | [Documentation index](docs/README.md) | Design, decisions, implementation and QA |
 | [Unity player journey](docs/17-client-states-and-screens.md) | First launch, training, bot matches, recovery, developer tools and screen evidence |
@@ -254,7 +241,7 @@ Thanks to [MagicBlock](docs/reference/blitz-v11-rules.md) for Solana Blitz v11 a
 
 **AI assistance** — OpenAI Codex assisted with translation, repository organization, contributor guidance, README presentation, Unity setup, training gameplay, Cloud integration, prototype testing, procedural art, Editor tools, [local gameplay and AI](docs/06-match-flow.md#local-arena-practice), [the Unity player journey](docs/17-client-states-and-screens.md), Timeline direction, local narration tooling, interface design and [validation](docs/art/qa-report.md). The [Credits and licenses](docs/art/licenses.md) identify the AI narrator and fonts.
 
-The [MVP](docs/07-economy.md#competitive-fairness) will use only Solana Devnet test USDC with no real monetary value. Project code is covered by the [MIT License](LICENSE).
+The [Devnet build](docs/07-economy.md#competitive-fairness) uses only test USDC with no real monetary value. Project code is covered by the [MIT License](LICENSE).
 
 ---
 

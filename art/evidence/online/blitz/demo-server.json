@@ -1,0 +1,14 @@
+{
+  "checkedUtc": "2026-12-20T07:19:09.760955+00:00",
+  "command": "dotnet run --project server/src/Divine.Api --no-launch-profile",
+  "overrides": "Port 5399 and an isolated SQLite file. The active WebGL API used 5199.",
+  "schema": 6,
+  "roomSize": 4,
+  "modes": [
+    "simulated"
+  ],
+  "ledger": "local",
+  "cluster": null,
+  "preparationSeconds": 120,
+  "ticket": 2000000
+}

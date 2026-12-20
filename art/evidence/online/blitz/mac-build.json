@@ -1,0 +1,48 @@
+{
+  "build": {
+    "engine": "6000.7.0f1",
+    "platform": "StandaloneOSX",
+    "artifact": "Build/Journey/Divine Eclipse.app",
+    "result": "Succeeded",
+    "sha256": "a3fbce77e610f7ac9c0b6af002eb37af3e0a9444c93c7962cee584bbc0ba0dc7",
+    "scenes": [
+      "Assets/Scenes/Menu.unity",
+      "Assets/Scenes/SunTrial.unity",
+      "Assets/Scenes/Arena_MVP.unity"
+    ],
+    "errors": 0,
+    "warnings": 50,
+    "bytes": 314984608,
+    "seconds": 693.4297419999999,
+    "mockDefault": true
+  },
+  "inspection": {
+    "engine": "6000.7.0f1",
+    "target": "StandaloneOSX",
+    "sha256": "a3fbce77e610f7ac9c0b6af002eb37af3e0a9444c93c7962cee584bbc0ba0dc7",
+    "rebuiltLibrary": true,
+    "uniqueProjectImports": 1599,
+    "matchedImports": 1599,
+    "importOrCompilerErrors": 0,
+    "buildWarnings": 50,
+    "prologueShaderPrograms": {
+      "GaussianDepthOfField": 12,
+      "Bloom": 16,
+      "UberPost": 145
+    },
+    "checks": {
+      "successfulExit": true,
+      "buildMethodCompleted": true,
+      "expectedScenesOpened": true,
+      "targetMatches": true,
+      "success": true,
+      "defaultMock": true,
+      "verifiedBinary": true
+    },
+    "cloudTokenUnavailable": true,
+    "servicesUnlinked": true,
+    "nativeSymbolsSkipped": true
+  },
+  "audit": "Inspected 248 entries. Plaintext key candidates: 0",
+  "codesign": "Verified with codesign --verify --deep --strict"
+}

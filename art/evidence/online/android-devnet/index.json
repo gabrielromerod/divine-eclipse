@@ -1,0 +1,95 @@
+{
+  "mode": "simulated",
+  "network": "USB relay to 127.0.0.1:5299",
+  "device": "Huawei MNA-LX9",
+  "wallet": "local development alias",
+  "onChain": false,
+  "interruptionMillis": 5698,
+  "gameOnly": true,
+  "screenshots": [
+    {
+      "file": "Online.jpg",
+      "utc": "2026-12-20T07:09:26.940000+00:00",
+      "sourceSha256": "3960da63cac6a73661b1fbf6940f8e62be718ecd9a6789b5a7156fc124935db1",
+      "sha256": "eda1e20cb4bce4fe19534cd88802baaa89ecb221de2851e980f098724d7576cf"
+    },
+    {
+      "file": "Mode.jpg",
+      "utc": "2026-12-20T07:09:35.562000+00:00",
+      "sourceSha256": "7b7c3521788bbeefaf9555c8ba383e07410e80e74914f8ce1f80c666cd2863f1",
+      "sha256": "61f186d99a95b272e570af3ac1385eda56b3548639030f4a0a9bc879be449dc9"
+    },
+    {
+      "file": "SimBalance.jpg",
+      "utc": "2026-12-20T07:10:36.303000+00:00",
+      "sourceSha256": "d433e8e7708cb0cf1a934e66e278472f4c0ecbfcd7e7d2eb262d3debcaa2971e",
+      "sha256": "dba393f0cee42a6ac7d985fac3788f5e9d5795c0bb7a1578e805dae8c77c9312"
+    },
+    {
+      "file": "Stake.jpg",
+      "utc": "2026-12-20T07:10:42.957000+00:00",
+      "sourceSha256": "3b374ce8bdc314b25d177b15841266c12c30f2073a090dd25be6cccae1169d36",
+      "sha256": "f741c3fb182523ba0c3e9d1bd9959e7f02ada0011141e9c75c1360d5e0c48c1e"
+    },
+    {
+      "file": "Queue.jpg",
+      "utc": "2026-12-20T07:10:53.815000+00:00",
+      "sourceSha256": "8f4a800d111a1adf2a64192f4efa06c63d27dfe502b5665017a8c67ffdebc2b5",
+      "sha256": "daeeb56d8118aadb781ce2f5c3adda0187cef004e9a84b4df82fd8bbbd9d3ddf"
+    },
+    {
+      "file": "Draft.jpg",
+      "utc": "2026-12-20T07:11:22.350000+00:00",
+      "sourceSha256": "e4cfe99bedc4431ace1de1adc61364e304abee37d1df06d414c624d8533d7e03",
+      "sha256": "87c455e5df44b434829e75d75d600f20d7f7629ae95e3c6fa2099ec0f8656d64"
+    },
+    {
+      "file": "Entry.jpg",
+      "utc": "2026-12-20T07:11:31.301000+00:00",
+      "sourceSha256": "741fd1379d2845b922cc57fbd94f60b1500bdbf693a9994bd5cafc2717d0aaf1",
+      "sha256": "15b8ef378227064dcbfc95aec04c12e93090d611bf46c6b544beae339c049cfc"
+    },
+    {
+      "file": "SimTicket.jpg",
+      "utc": "2026-12-20T07:11:38.645000+00:00",
+      "sourceSha256": "e28cefd4c570291703ee89560ad9c8cd3a2c7ac118838cc729547b43f5008544",
+      "sha256": "89d8d64176641f4b95af573bac391e03b1decc7dbeef27e80e2487d728dbb585"
+    },
+    {
+      "file": "Arena.jpg",
+      "utc": "2026-12-20T07:11:53.634000+00:00",
+      "sourceSha256": "f6959dd7c6f860eae518c50f62eb3396f157d49a2f7e3b358ea67571b421406e",
+      "sha256": "5f1205ca92ae30fb830079ebf87c96a2760e9920e696039040efb6b471ebec20"
+    },
+    {
+      "file": "InPlay.jpg",
+      "utc": "2026-12-20T07:12:07.692000+00:00",
+      "sourceSha256": "fd28f25386c912b67d0121d58b540b729f668b70981cb739807c269fc4816c3b",
+      "sha256": "a7034271e56011c33f1a9e14e1e6d3cadb1b901dddea9833f9d5443f19b41245"
+    },
+    {
+      "file": "Interrupted.jpg",
+      "utc": "2026-12-20T07:12:17.898000+00:00",
+      "sourceSha256": "f721e26e3f765328ed43d7795cae73912534f84247b1804cce3a210e6fd899aa",
+      "sha256": "2d1c7d32a8f8b0e892eaf3093014069723bd2b2efe8c03395bbec6ad2450717b"
+    },
+    {
+      "file": "Rejoined.jpg",
+      "utc": "2026-12-20T07:12:26.494000+00:00",
+      "sourceSha256": "4540c5452c3b132d831edf09e0eb8c013c6ec41ee7424b156473d74a4f6a0f18",
+      "sha256": "14d74b2240578ebfcc3501816325381d4db2f99b1af5f24b4fed0b59fb900697"
+    },
+    {
+      "file": "ReturnToFight.jpg",
+      "utc": "2026-12-20T07:12:44.795000+00:00",
+      "sourceSha256": "30537831e07f5f90069e6516c57b72b586e492d765d674ec88d59cc1d0d54e39",
+      "sha256": "fd91b330c2e98f3617085e2d0d110a76d5dd7fb60a99f3c03e6b4364378007fb"
+    },
+    {
+      "file": "Ability.jpg",
+      "utc": "2026-12-20T07:13:07.259000+00:00",
+      "sourceSha256": "1f587fa4f2aac7632ec9a680a193c6debe789ab4711f999ec3445e1eef933d51",
+      "sha256": "002e0a2e6e34c0e915210fcd97fa5f73243b4914c9dac8beb2f6003c5171c460"
+    }
+  ]
+}
