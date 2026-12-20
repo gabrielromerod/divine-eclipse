@@ -2,7 +2,7 @@
 
 This handoff covers two WebGL rooms on macOS with the Phantom desktop extension. Only Solana Devnet test tokens are in scope. The [native Mac app](../art/evidence/online/mac/check.json) uses simulation. The [earlier test matrix](22-diagnosis.md#four-seat-network-acceptance) is historical.
 
-**Last checked December 18, 2026 at 06:06 UTC.** A read-only query at finalized Devnet slot 534325005 found 0 SOL, 20.00 test USDC and no executable at the reserved program address. The only treasury transaction returned was the Circle transfer below.
+**December 20, 2026, 06:32 UTC.** [Finalized slot 535052800](../art/evidence/online/blitz/devnet-before.json) showed 0 SOL, 20.00 test USDC and no executable. [The local API](../art/evidence/online/blitz/config.json) returned the expected program, treasury, cluster and mint. The Unity deployment pin, Anchor ID, bridge constants and local signer identities agreed. [Deployment check](../art/evidence/online/blitz/installation-quote.json) used the reviewed binary.
 
 ## Verified
 
@@ -24,7 +24,7 @@ The [deployment tool](../server/tools/chain/deployment.mjs) uses the treasury as
 | Binary SHA-256 | `98c91ad549b0f33455b91c3117b06a4f918bdc54cc117e4d2bf7698c2efe12f7` |
 | Installation budget | 1.179822975 Devnet SOL including 0.18 SOL held in reserve. Request 2 SOL once for both roles. |
 
-At the end of the ten-minute funding window on December 18 at 04:50 UTC, finalized slot 534305956 showed zero lamports, 20,000,000 test USDC base units and no executable. The [2 SOL request and smaller retry](22-diagnosis.md#devnet-operations) returned no signature. [Solana documents the closed CLI airdrop](https://solana.com/developers/docs/references/clusters). The [Foundation faucet](https://faucet.solana.com/) requires a manual request.
+The December 20 CLI request for 2 Devnet SOL failed with a possible rate limit and returned no signature. The owner can use the [Foundation faucet](https://faucet.solana.com/) with the treasury address. The [December 18 attempts](22-diagnosis.md#devnet-operations) are historical.
 
 ## Match receipts
 

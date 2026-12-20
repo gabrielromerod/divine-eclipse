@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-20T06:32:51.984Z",
+  "cluster": "devnet",
+  "slot": 535052800,
+  "treasury": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9",
+  "lamports": 0,
+  "usdcBaseUnits": "20000000",
+  "program": "A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9",
+  "executable": false,
+  "localSignersMatch": true
+}

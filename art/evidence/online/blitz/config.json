@@ -1,0 +1,18 @@
+{
+  "program": "A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9",
+  "treasury": "C6sL4cbD5tXUfVk1mzc7ry6HeTQwQkbUMx2pQGcDQGf9",
+  "cluster": "devnet",
+  "mint": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+  "modes": [
+    "simulated",
+    "solana"
+  ],
+  "ledger": "magicblock",
+  "ticket": 2000000,
+  "checkpointSeconds": 30,
+  "maxEntryStake": 15000000,
+  "roomSize": 4,
+  "source": "GET /config on a disposable local API, Wallet=solana and Ledger=magicblock. No sender attached.",
+  "unityDeploymentPinMatches": true,
+  "bridgeAndProgramMatch": true
+}

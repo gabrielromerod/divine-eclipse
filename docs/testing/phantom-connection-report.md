@@ -60,6 +60,6 @@ Build with the same diagnostic or Development APK as round 1. Device, Android ve
 | R12 | Android: tap Pay, leave Phantom unanswered, tap **Stop waiting** | Page frees, Pay stays disabled with the note about a payment still waiting | | |
 | R13 | Then approve in Phantom | The payment still confirms and the room moves to Paid on the next refresh. Only one transfer leaves the wallet | | |
 | R14 | After a match settles with the custody key set: open Settlement | **View payout transaction (Devnet)** enables once the server marks the transfer paid and opens the explorer on that signature | | |
-| R15 | Check the treasury (`95cJjdt6…`) before the run | SOL for fees and test USDC for payouts (5 SOL and 20 USDC on December 18) | | |
+| R15 | Check the [release treasury](../devnet-evidence.md#deployment) against [GET /config](../../art/evidence/online/blitz/config.json) | Check current Devnet SOL for fees and test USDC for payouts. The older balance belonged to a different wallet. | | |
 
 If R1 fails and R2 shows the warning, Android refused to bring the game forward from the background. Record that; the fallback is then a player tap on the app, and a foreground-service or notification approach would need a new decision.

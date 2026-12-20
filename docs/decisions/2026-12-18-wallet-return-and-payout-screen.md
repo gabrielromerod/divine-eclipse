@@ -2,6 +2,8 @@
 
 December 18, 2026 · Client only. The game stays a black box ([§19](../19-solution-architecture.md)).
 
+> December 20 correction. The balance in the addendum belonged to a different address. Follow the [release identity](2026-12-20-blitz-identity.md) and [current receipts](../devnet-evidence.md). The [result map decision](2026-12-20-blitz-receipts.md) extends the endpoint behavior below.
+
 ## Context
 
 The [money-flow diagram](../diagrams/money-flow.excalidraw) ends with the settlement shown to each player. Three gaps remained in the Unity client:
