@@ -4,6 +4,7 @@ using System.Text;
 using Solana.Unity.SDK;
 using Solana.Unity.Wallet;
 using UnityEngine;
+using static DivineEclipse.Arena.Words;
 
 namespace DivineEclipse.Chain.Diagnostics
 {
@@ -46,14 +47,15 @@ namespace DivineEclipse.Chain.Diagnostics
 #if !UNITY_IOS || UNITY_EDITOR
                 adapter = WalletHost.Create();
                 Log("cluster " + Web3.Instance.rpcCluster + (Web3.Instance.rpcCluster == RpcCluster.DevNet ? "" : "  <-- NOT Devnet"));
+                if (adapter.RpcCluster != RpcCluster.DevNet) { Log("Wrong network"); busy = false; return; }
                 var account = await adapter.Login();
 #else
                 Account account = null;
                 Log("iOS uses deep links; this check covers Android only");
 #endif
-                Log(account == null ? "Connect: returned no account" : "Connect OK, address " + account.PublicKey.Key);
+                Log(account == null ? "Connect: returned no account" : "Connected to test account");
             }
-            catch (Exception e) { Log("Connect FAILED: " + e.GetType().Name + ": " + e.Message); Debug.LogException(e); }
+            catch (Exception e) { Log("Connect FAILED: " + e.GetType().Name); }
             busy = false;
         }
 
@@ -76,7 +78,7 @@ namespace DivineEclipse.Chain.Diagnostics
                 Log("Verify last 64 bytes: " + (ok ? "PASSED" : "FAILED"));
 #endif
             }
-            catch (Exception e) { Log("Sign FAILED: " + e.GetType().Name + ": " + e.Message); Debug.LogException(e); }
+            catch (Exception e) { Log("Sign FAILED: " + e.GetType().Name); }
             busy = false;
         }
 
@@ -90,7 +92,7 @@ namespace DivineEclipse.Chain.Diagnostics
 #endif
                 Log("Disconnect: done");
             }
-            catch (Exception e) { Log("Disconnect FAILED: " + e.GetType().Name + ": " + e.Message); }
+            catch (Exception e) { Log("Disconnect FAILED: " + e.GetType().Name); }
         }
 
         void OnGUI()
@@ -101,10 +103,10 @@ namespace DivineEclipse.Chain.Diagnostics
             var button = new GUIStyle(GUI.skin.button) { fontSize = 28 };
             var label = new GUIStyle(GUI.skin.label) { fontSize = 20, wordWrap = true };
             GUILayout.BeginArea(new Rect(16, 48, w - 32, h - 64));
-            GUILayout.Label("Phantom check" + (busy ? "  (waiting...)" : ""), new GUIStyle(label) { fontSize = 30 });
-            if (GUILayout.Button("Connect", button, GUILayout.Height(90))) Connect();
-            if (GUILayout.Button("Sign", button, GUILayout.Height(90))) Sign();
-            if (GUILayout.Button("Disconnect", button, GUILayout.Height(90))) Disconnect();
+            GUILayout.Label(busy ? T("diagnostic.wait") : T("diagnostic.title"), new GUIStyle(label) { fontSize = 30 });
+            if (GUILayout.Button(T("diagnostic.connect"), button, GUILayout.Height(90))) Connect();
+            if (GUILayout.Button(T("diagnostic.sign"), button, GUILayout.Height(90))) Sign();
+            if (GUILayout.Button(T("diagnostic.disconnect"), button, GUILayout.Height(90))) Disconnect();
             scroll = GUILayout.BeginScrollView(scroll);
             foreach (var line in lines) GUILayout.Label(line, label);
             GUILayout.EndScrollView();

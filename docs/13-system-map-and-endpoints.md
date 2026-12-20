@@ -95,8 +95,8 @@ The client calls these. The caller must hold a session token unless noted.
 | `POST /matches/{id}/leave-reviewed` | [Unity exit](15-api-guide-for-unity.md#reviewed-departure) | `kind` and, for abandonment, `loss`, `protectedArmor`, `ticket`, `pickups` | State after cancellation or abandonment | `EXIT_CHANGED` |
 | `POST /matches/{id}/leave` | Legacy exit without amount review | None | Refund before start, abandonment after | `WRONG_STATE` |
 | `GET /matches/{id}/ledger` | Audit view | After `seq` | Event records | `FORBIDDEN` |
-| `GET /matches/{id}/result` | Standings and payouts | None | Places, prizes, forfeits, armor returned | `NOT_ENDED` |
-| `GET /matches/{id}/settlement` | Local allocation | None | Per-wallet amounts and reserve | `NOT_SETTLED` |
+| `GET /matches/{id}/result` | Standings and payouts | None | Places, prizes, forfeits, armor returned and paid transaction signatures | `NOT_ENDED` |
+| `GET /matches/{id}/settlement` | Local allocation | None | Per-wallet amounts, reserve and paid transaction signatures | `NOT_SETTLED` |
 | `GET /matches/{id}/proof` | Settlement progress | Session | Status, pending amount, reason, ticket, ER, settlement and wallet proof links | `FORBIDDEN` |
 | `GET /rankings/pantheons` | Global score | None | Wins by pantheon | None |
 

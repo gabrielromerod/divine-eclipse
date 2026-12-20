@@ -1,15 +1,15 @@
 {
   "table": "client/Divine Eclipse/Assets/Resources/Journey/English.txt",
-  "entries": 1403,
+  "entries": 1415,
   "files": {
-    ".cs": 143,
+    ".cs": 144,
     ".html": 1,
     ".prefab": 263,
     ".txt": 1,
-    ".unity": 4,
+    ".unity": 5,
     ".uxml": 2
   },
-  "checkedKeys": 563,
+  "checkedKeys": 573,
   "missing": [],
   "spanishHits": [],
   "rawPlayerCopy": [],

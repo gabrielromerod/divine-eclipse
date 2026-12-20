@@ -1408,3 +1408,8 @@ error.PAYMENT_PENDING	We are still checking your payment. Retry to check the sam
 error.SESSION_REPLACED	This account opened the match on another device.
 online.risk	Approve only the listed amount in Phantom on Solana Devnet. The first request locks your armor selection. Leaving after play begins forfeits match earnings.
 error.BAD_WALLET	Use a valid nickname in the simulated queue or connect Phantom for Devnet.
+diagnostic.title	Phantom check
+diagnostic.wait	Phantom check · Waiting…
+diagnostic.connect	Connect
+diagnostic.sign	Sign
+diagnostic.disconnect	Disconnect

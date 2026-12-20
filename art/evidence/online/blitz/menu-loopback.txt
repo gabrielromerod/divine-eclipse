@@ -1,0 +1,58 @@
+Integration | Menu UI → LiveBackend → release Divine.Api on loopback
+Temporary SQLite, development signatures and simulated test USDC only.
+No server settings or operator key are stored in this report.
+Advertised rules {"altarSeconds": 15, "altarTick": 50000, "armorTiers": [0, 1000000, 3000000, 5000000], "botFillSeconds": 20, "checkpointSeconds": 30, "cluster": null, "combatEndSeconds": 900, "curve": {"baseDurability": 100, "maxGain": 200, "midpoint": 6000000}, "difficulties": ["easy", "normal", "hard"], "fundingSeconds": 60, "ledger": "local", "maxArmor": 20000000, "maxEntryStake": 15000000, "maxLagMs": 200, "mint": null, "modes": ["simulated"], "negotiationSeconds": 30, "preparationSeconds": 120, "program": "", "reconnectSeconds": 60, "roomSize": 4, "rulesVersion": "2026-12-17-online", "suddenDeathSeconds": 60, "tickCap": 8, "ticket": 2000000, "treasury": null, "walletMode": "simulated"}
+Manual test clock advances from preparation to sudden death. Commands and snapshots are real WebSocket messages.
+Server settled m1 automatically with 4 seats.
+Ledger entries 27. All 16 remaining balances equal zero.
+Starting
+initialized 1280x720 at 10
+fx 0 Touch 0.390
+fx 3 Touch 0.390
+Selected Play online from title. Config, countries, shop loaded.
+still 11 Title
+fx 11 Touch 0.390
+still 15 Modes
+fx 15 Touch 0.390
+fx 15 Touch 0.390
+fx 15 Touch 0.390
+fx 23 Touch 0.390
+fx 23 Touch 0.390
+Challenge, dev verification, profile and tutorial gate confirmed.
+fx 25 Rise 0.520
+Development faucet delivered 20000000 test USDC base units
+fx 29 Touch 0.390
+fx 29 Touch 0.390
+fx 29 Touch 0.390
+still 33 Loadout
+fx 38 Rise 0.520
+fx 38 Touch 0.390
+fx 38 Touch 0.390
+fx 38 Touch 0.390
+still 875 Draft
+fx 875 Touch 0.390
+fx 875 Touch 0.390
+fx 878 Touch 0.390
+fx 880 Touch 0.390
+still 886 Payment
+fx 886 Touch 0.390
+Queue, cancel, bot fill, 16 champions, slot selection (3 + 1 + 0 test USDC) and payment confirmed. Match m1
+Paid champion moved 2.12 m on authoritative snapshots. Seq 9
+still 2203 Playing
+stream rejoined at 9
+received combat
+fx 2503 Cast 0.488
+received sudden
+fx 2913 Rise 0.520
+fx 2913 Touch 0.390
+still 2917 Results
+still 2927 Settlement
+Settlement 5800000 credited once. Balance 19800000 test USDC base units.
+fx 2928 Rise 0.520
+fx 2935 Rise 0.520
+fx 2937 Rise 0.520
+fx 2942 Touch 0.390
+Receipt, activity de-duplication, lifetime stats, 16 plates, pantheon, player and country rankings returned.
+fx 2945 Rise 0.520
+Signed out and returned to an isolated mock with no session token.
+PASS

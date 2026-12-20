@@ -129,6 +129,7 @@ namespace Divine.Tests.Api
             long expected = room.Match.Result!.Payouts[identities[0].Address];
             Assert.Equal(expected, pending.GetProperty("pendingAmount").GetInt64());
             Assert.All(receipts.Room(room.Id), t => Assert.Equal("pending",t.Status));
+            await ReceiptChecks.Compare(first, prefix, receipts.Room(room.Id));
             bridge.DropAfterLanding = true;
             await Until(() => Status().Status == "confirmed");
             var final = await Proof();
@@ -138,6 +139,7 @@ namespace Divine.Tests.Api
             Assert.Equal(1, bridge.Paid);
             Assert.All(bridge.Attempts.Values, n => Assert.Equal(1,n));
             var paid = receipts.Room(room.Id);
+            await ReceiptChecks.Compare(first, prefix, paid);
             Assert.Equal(expected, paid.Single(t => t.Wallet == identities[0].Address).Amount);
             Assert.All(paid, t => Assert.Equal("paid", t.Status));
             Assert.Equal(count*Usdc.Ticket+1_000_000, paid.Sum(t=>t.Amount)+room.Match.Result.PlatformReserve);

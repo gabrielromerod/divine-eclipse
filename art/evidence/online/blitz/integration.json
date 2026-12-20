@@ -1,0 +1,55 @@
+{
+  "engine": "6000.7.0f1",
+  "unity": {
+    "editMode": 137,
+    "playMode": 4,
+    "results": {
+      "total": 141,
+      "passed": 141,
+      "failed": 0,
+      "skipped": 0,
+      "inconclusive": 0
+    },
+    "selectedTests": [
+      "DivineEclipse.Experience.Tests.ReceiptSignatureTests.ConflictingOrInvalidMapCannotReplaceVerifiedProof",
+      "DivineEclipse.Experience.Tests.ReceiptSignatureTests.LateMapCannotConfirmBeforeProofArrives",
+      "DivineEclipse.Experience.Tests.ReceiptSignatureTests.NoPayoutStillHasASettlement",
+      "DivineEclipse.Experience.Tests.ReceiptSignatureTests.SimulatedMapCannotIndicatePayment",
+      "DivineEclipse.Experience.Tests.ReceiptSignatureTests.VerifiedSettlementSurvivesAnOptionalMapEntry(null)",
+      "DivineEclipse.Experience.Tests.ReceiptSignatureTests.VerifiedSettlementSurvivesAnOptionalMapEntry(\"\")",
+      "DivineEclipse.Experience.Tests.ReceiptSignatureTests.VerifiedSettlementSurvivesAnOptionalMapEntry(\"same\")",
+      "DivineEclipse.Arena.Tests.ArenaHudStates.ArenaPractice",
+      "DivineEclipse.Experience.PlayTests.JourneyHudStates.Desktop",
+      "DivineEclipse.Experience.PlayTests.JourneyHudStates.Phone",
+      "DivineEclipse.Experience.PlayTests.JourneyHudStates.Tablet"
+    ]
+  },
+  "server": {
+    "Debug": {
+      "total": 285,
+      "passed": 285,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "Release": {
+      "total": 285,
+      "passed": 285,
+      "failed": 0,
+      "notExecuted": 0
+    },
+    "receiptTests": [
+      "Divine.Tests.Api.SignedSeatTests.SignedSeatsReconcileThroughThePublicApi(timeout: True)",
+      "Divine.Tests.Chain.OutcomeSignatureTests.PendingAndSendingTransfersHaveNoPublicPayout",
+      "Divine.Tests.Api.SignedSeatTests.SignedSeatsReconcileThroughThePublicApi(timeout: False)",
+      "Divine.Tests.Chain.OutcomeSignatureTests.DepositsAndLateRefundsUseOnlyThisRoomsPaidSignatures(cancelled: True)",
+      "Divine.Tests.Chain.OutcomeSignatureTests.DepositsAndLateRefundsUseOnlyThisRoomsPaidSignatures(cancelled: False)"
+    ]
+  },
+  "node": {
+    "bridge": 34,
+    "web-wallet": 6,
+    "online": 10
+  },
+  "rust": 7,
+  "scope": "Offline tests. No live wallet or funded room is proved here."
+}

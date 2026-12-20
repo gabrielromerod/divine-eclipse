@@ -21,7 +21,7 @@ Menu starts offline. Choose **Play online**, enter the API base address and choo
 | 5 | Payment | Review ticket and armor. The [deposit checker](../client/Divine%20Eclipse/Assets/Scripts/Chain/TicketPayment.cs) verifies the complete two-signer message before approval. Unity submits only the player's signature and reuses it for retries. |
 | 6 | Results and settlement | Show the ledger status. The same atomic transfer can prove settlement and payout. Link to receipts only when available. Show the pending amount and reason for delays and holds. |
 
-A held receipt may be replaced by a cancellation. Check **History** for the revised outcome. **Activity** labels the old provisional amount as voided. A confirmed refund has a separate transfer ID. The [receipt checks](decisions/2026-12-17-online-receipt-refresh.md) require a match between the expected wallet, the payout and the confirmed settlement. A delay alone does not require the player to sign another ticket.
+A missing entry in either [transaction map](decisions/2026-12-20-blitz-receipts.md) leaves a verified settlement intact. A held receipt may be replaced by a cancellation. Check **History** for the revised outcome. **Activity** labels the old provisional amount as voided. A confirmed refund has a separate transfer ID. The [receipt checks](decisions/2026-12-17-online-receipt-refresh.md) require a match between the expected wallet, the payout and the confirmed settlement. A delay alone does not require the player to sign another ticket.
 
 ## Wallet initialization
 
