@@ -34,6 +34,15 @@ The [device sample](../art/evidence/online/android-devnet/capture.json) covers 2
 
 The existing phone installation of Phantom had previously been opened. It stayed closed. The four [Android foreground tests](../art/evidence/online/blitz/final.json) check session and callback handling. A dedicated phone wallet must still prove sign-in, ticket signing and return to the game.
 
+### Blitz WebGL approvals
+
+The [verified gateway](../art/evidence/online/blitz/gateway.json) served the [WebGL player](../art/evidence/online/blitz/browser/Menu.jpg) at `http://127.0.0.1:8174`. The isolated Chromium profile held only the project’s Devnet test identity in Phantom 26.48.0. [Testnet Mode](../art/evidence/online/blitz/phantom-devnet.png) was rechecked after restart. The game independently checked the Solana Devnet genesis hash. The [notice](../art/evidence/online/blitz/browser/Notice.jpg) identified the selected queue and test currency. The profile allowed only the game and Devnet endpoints. Phantom could not load its own asset list or simulate the sign-in request. The challenge was plain text, matched the local API exactly and had no spending authority.
+
+| UTC, December 20 | Project action | Evidence |
+| --- | --- | --- |
+| 07:29:22 | Connect the [dedicated account](../art/evidence/online/blitz/browser/Connecting.jpg) to the localhost player | [Expected public address](../art/evidence/online/blitz/browser/auth.json) returned. No transaction. |
+| 07:29:35 | Sign the one-time Divine Eclipse Devnet challenge | [Message signature digest and HTTP 200 responses](../art/evidence/online/blitz/browser/auth.json) for challenge, verification and profile. No transaction. |
+
 ## Baseline
 
 The server passed 168 tests with two NU1903 advisories for System.Text.Json 11.0.0. Unity 6000.7.0f1 built the macOS player. The [Menu loopback](../art/evidence/online/baseline/baseline-menu.txt) moved a champion, rejoined a session and closed 16 accounts after an operator finished the match. These checks do not count toward the online acceptance suite.

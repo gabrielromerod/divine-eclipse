@@ -1,0 +1,34 @@
+{
+  "Connecting.jpg": {
+    "sha256": "ba749d58d10cdd981c52f216c18f30a853af11655c6c95235588f3941cf61c27",
+    "sourcePngSha256": "e79a332b08788a0c9804e1dcd09de2af965b7c417ace9ed6fe3dec2ea9bf1b67"
+  },
+  "FirstLaunch.jpg": {
+    "sha256": "52db15144aeb95add63c461bc55233ef6534331ffcbdd9d1c6b24f03d9c476ad",
+    "sourcePngSha256": "92274c48887b81e08cf728db42360055ec26e212b83cd965203a5dc799a47790"
+  },
+  "Login.jpg": {
+    "sha256": "664d5fcc56273132409928c15df8f2efec697ce439fab9f478692b1fba142a81",
+    "sourcePngSha256": "1148512fe497cbf018ec421b59e75d9ef09323f408347a8c6bd5fb7bb1b5666f"
+  },
+  "Menu.jpg": {
+    "sha256": "f2bd8ba50b5b21e96c8265f5fa9f3ac7c4eae6a3324ba504bdfb6821b880e3a2",
+    "sourcePngSha256": "4c1ad59ba32c269acdb96da6e89a6136ecf6606c465f3c14c95d416f2b92339d"
+  },
+  "Notice.jpg": {
+    "sha256": "517a8f92c85006ccb1f044d903083aff5a1fd8d83d6e7ab08e964d0be800a1f2",
+    "sourcePngSha256": "35f042027bbdcb50927adc236136727ba7c92f77bd117d1a91a3e185c119d04f"
+  },
+  "Onboarding.jpg": {
+    "sha256": "02e79398714d70cb1ed662e4f581120ac8b0cad7270502189f40201841b5b0de",
+    "sourcePngSha256": "e87d4562af9deb378a1666de109a4785a94751158274ce665430f4838b596f6b"
+  },
+  "Profile.jpg": {
+    "sha256": "946b6eaaa1d78436b48642eb3031582af6f7dd272aad57ce35dacbe0f2ba8585",
+    "sourcePngSha256": "697948b2b8dc77295b3fa8d2175b2f45f7018b32c35347f0c5e80a93b462efc7"
+  },
+  "Server.jpg": {
+    "sha256": "87be3c65c38cff16f1702e78b5153e4e0110c8361d01fbbcd6d983bfd1800d47",
+    "sourcePngSha256": "268de7a2ee96f9c2e855860f84c3757a00b90ff7cd4e38ceaa4e4031484a60ff"
+  }
+}
