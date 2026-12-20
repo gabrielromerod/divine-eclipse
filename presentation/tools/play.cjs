@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),readline=require('node:readline')
 const log=console.log
 ;(async()=>{
- const browser=await chromium.launch({headless:true,channel:'chrome',args:['--enable-gpu','--ignore-gpu-blocklist','--enable-webgl','--use-angle=metal','--mute-audio','--disable-background-timer-throttling']})
+ const browser=await chromium.launch({headless:true,channel:'chrome',args:['--enable-gpu','--ignore-gpu-blocklist','--enable-webgl','--use-angle=metal','--mute-audio','--disable-audio-output','--disable-background-timer-throttling']})
  const page=await browser.newPage({viewport:{width:1536,height:864},deviceScaleFactor:1})
  const folder='output/playwright'
  fs.mkdirSync(folder,{recursive:true})

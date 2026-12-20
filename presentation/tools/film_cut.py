@@ -38,6 +38,8 @@ at(4.5,'Crossroads','story',start=5.32)
 for j,n in enumerate(['Steps','River','Gates','Storm']):at(7.3+j*1.925,n,'story',start=60+j*2.5+.26667)
 godblock(15,0)
 screen(29,'Draft','Choose a champion','draft.mp4','Android   /   Simulated',2.4)
+screen(31.1,'Roster','Choose a champion','take:draft-web.mp4','WebGL   /   Simulated',.77)
+screen(35.33,'Sun','Choose a champion','draft.mp4','Android   /   Simulated',8.73)
 godblock(37.5,1)
 screen(51.5,'Offer','Divine Alliance','proof-terms.webp','WebGL   /   Simulated',detail='Half for each rival.')
 screen(55.2,'Truce','An even split','proof-agreed.webp','WebGL   /   Simulated',detail='Both accept.')
@@ -46,7 +48,7 @@ godblock(61.5,2)
 screen(75.5,'Control','Altar of Faith','altar.mp4','WebGL   /   Guided demo',12.77)
 screen(80.9,'Return','The Lost Relic','relic.mp4','WebGL   /   Guided demo',.08)
 godblock(86,3)
-screen(100,'Rivals','Four seats','rivals.mp4','WebGL   /   Simulated',.76,detail='One player and three bots.')
+screen(100,'Rivals','The circle closes','take:zone-web.mp4','WebGL   /   Simulated',.5,detail='One player and three bots.')
 screen(105.1,'Final','The Final Eclipse','eclipse.mp4','WebGL   /   Guided demo',2.06)
 screen(110.3,'Witness','A spectator watches','@../trio/Duel-Android.jpg','Android emulator   /   Simulated',detail='Inti watches Amaterasu.')
 screen(112.1,'Duel','Rivals again','proof-duel.webp','WebGL   /   Simulated',detail='Amaterasu faces Athena.')
@@ -84,6 +86,7 @@ def both(im,cx=.5):
     return wide.copy(),vert.copy()
 def media_file(shot):
     if shot.kind=='story':return INTRO
+    if shot.source.startswith('take:'):return P/'video/sources'/shot.source[5:]
     return RUSHES/shot.source[1:] if shot.source.startswith('@') else SETTINGS/shot.source
 def keys(shot):
     if shot.kind=='portrait':return [shot.key]

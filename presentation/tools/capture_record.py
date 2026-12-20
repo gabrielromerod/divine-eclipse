@@ -22,10 +22,11 @@ def checksum(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
-def rehearsal():
-    if Path(str(DB) + "-wal").exists():
+def rehearsal(database=DB, *, expected_forfeits=1):
+    wal = Path(str(database) + "-wal")
+    if wal.exists() and wal.stat().st_size:
         raise RuntimeError("Shut down the separate rehearsal server before recording its final balances")
-    with sqlite3.connect(DB.resolve().as_uri() + "?mode=ro&immutable=1", uri=True) as db:
+    with sqlite3.connect(database.resolve().as_uri() + "?mode=ro&immutable=1", uri=True) as db:
         db.row_factory = sqlite3.Row
         results = db.execute("""
             SELECT m.id, m.state, s.mode, m.pot, m.reserve
@@ -45,7 +46,7 @@ def rehearsal():
         assert len(seats) == 4 and sum(row["payout"] for row in seats) + match["reserve"] == match["pot"]
         assert set(row["champion"] for row in seats if row["control"] == "player") == {"Amaterasu"}
         events = dict(db.execute("SELECT type, count(*) FROM ledger_events GROUP BY type ORDER BY type"))
-        assert events["forfeit"] == 1
+        assert events.get("forfeit", 0) == expected_forfeits
         count = db.execute("SELECT count(*) FROM ledger_events").fetchone()[0]
         assert count == db.execute("SELECT count(DISTINCT event_id) FROM ledger_events").fetchone()[0]
         payments = db.execute("SELECT count(*) FROM chain_payments").fetchone()[0]

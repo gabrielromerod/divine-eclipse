@@ -8,6 +8,8 @@ Black. One breath. A gold edge emerges from volcanic dust. The camera slips acro
 
 ## Act II | The war, 00:15 to 01:55
 
+The draft moves from the Android rehearsal to [WebGL](sources/draft-web.mp4) and back. At 01:40 the [same WebGL player](sources/zone-web.mp4) runs through the shrine gates as the circle closes. The alliance and duel come from a different simulation, m3. Each change of device or mode is labeled on screen.
+
 Olympus answers first. Zeus splits the clouds. A wave rises behind Poseidon. Ares scatters red cinders. Athena holds up her shield and an owl crosses the flare. She asks for time. Cut to a real draft. Give the player time to see the choice.
 
 Across the Nile, Ra opens the solar disk. Horus sees the field through a golden falcon eye. Neith sends a volley through the dust. A jackal emerges from a spiral of black sand. Anubis weighs the cost. The goddess of dawn accepts Athena’s terms on the captured split screen. Show the alliance and its division on the actual game screen.
