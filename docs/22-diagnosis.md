@@ -8,6 +8,29 @@ The release branch starts at `42474a78` on 2026-12-17. All token amounts refer t
 
 The December 18 [release checks](../art/evidence/online/release-checks.txt) passed both .NET configurations and the two Unity suites. The offline bridge suite also passed the [browser-only funding case](../server/tools/chain/supply.test.mjs). The December 18 players were in `Build/OnlineRelease/`. Use [the Blitz players](handoff-presentation.md#local-players) for the current build.
 
+### Published players
+
+The [GitHub release](https://github.com/gabrielromerod/divine-eclipse/releases/tag/v1.0.0-blitz) contains three players and their checksum manifest. See the [release record](decisions/2026-12-20-blitz-publication.md) for the Git LFS files, access restrictions and version boundaries.
+
+### Server sizing
+
+For a small demo, start with **2 vCPUs, 4 GB RAM and 30 GB persistent SSD**. No GPU is needed. This is a provisioning estimate for one game server with SQLite and the Node gateway. Keep space for the OS, logs, database growth and the optional Devnet worker. The test did not establish minimum hardware or maximum capacity.
+
+On December 20, 2026, a Release build of `1caa5810` ran on an Apple M5 Pro Mac with 24 GiB RAM, .NET SDK 10.0.405 and Node 24.14.1. [Headless players](../server/tools/online/network.mjs) used HTTP and WebSocket through the [gateway](../server/tools/online/gateway.mjs), with [automated movement and combat](../server/tools/online/headless.mjs). The server used a real-time clock, simulated payments and an isolated SQLite database.
+
+| Rooms | Network clients | Server bots | Sample duration | Peak combined RSS | Average CPU cores | Simulation steps/s |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 4 | 0 | 13.22 s | 210.88 MiB | 0.12 | 29.96 |
+| 5 | 11 | 9 | 14.21 s | 336.34 MiB | 0.15 | 30.00 |
+| 10 | 25 | 15 | 16.18 s | 339.66 MiB | 0.22 | 30.02 |
+| 10 | 25 | 15 | 21.34 s | 219.59 MiB | 0.33 | 30.04 |
+
+The first three windows ended in preparation. By the end of the last window all 25 clients reported combat. The [nine recorded windows](references/server-sizing-2026-12-20.json) include startup and the intervening samples. No client reported a failed connection or protocol error.
+
+The measurements sum the API and gateway processes only. Peak resident memory was sampled about twice per second. CPU cores are the change in total CPU seconds divided by elapsed seconds. [Setting the processor count](https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/6.0/environment-processorcount-on-windows) to two told .NET how many processors to expect. The Mac had no CPU quota.
+
+Before promising capacity, repeat the test on the target VM through complete matches. Include HTTPS, simultaneous WebGL downloads, the Devnet worker and settlement. Monitor memory, tick delays and database writes. [Combat updates](../server/src/Divine.Api/Composition/CombatLoop.cs) share a [match lock](../server/src/Divine.Core/Matchmaking/MatchDirector.cs), so adding cores alone may not remove delays.
+
 ### Blitz builds
 
 Unity 6000.7.0f1 built Menu, SunTrial and Arena_MVP from separate copies of the December 20 client. Compared [4,233 tracked inputs](../art/evidence/online/blitz/inputs.json) against b17b0f02. All player scripts matched. Unity changed generated render settings in each copy, connection settings for WebGL and player settings for Android during import. Those local changes stay outside Git.

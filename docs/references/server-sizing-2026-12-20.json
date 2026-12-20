@@ -1,0 +1,190 @@
+{
+  "commit": "1caa581032f15e9827023728ae2a46e56fec7d2e",
+  "platform": "macOS ARM64, Apple M5 Pro, 24 GiB",
+  "dotnetSDK": "10.0.405",
+  "node": "24.14.1",
+  "configuration": "Release, simulated wallet, local ledger, SQLite, real-time clock",
+  "sampleSeconds": 0.5,
+  "scope": "Server and gateway processes only. Client counts by phase at the end of each window.",
+  "windows": [
+    {
+      "label": "idle",
+      "rooms": 0,
+      "players": 0,
+      "bots": 0,
+      "seconds": 3.06,
+      "avgCPUcores": 0.08,
+      "serverCPUcores": 0.08,
+      "halfSecPeakCores": 0.22,
+      "peakMiB": 173.23,
+      "serverPeak": 114.39,
+      "gatewayPeak": 58.84,
+      "meanSteps": 0,
+      "meanFrames": 0,
+      "errors": 0,
+      "failed": 0,
+      "phases": {}
+    },
+    {
+      "label": "single",
+      "rooms": 1,
+      "players": 4,
+      "bots": 0,
+      "seconds": 13.22,
+      "avgCPUcores": 0.12,
+      "serverCPUcores": 0.11,
+      "halfSecPeakCores": 0.51,
+      "peakMiB": 210.88,
+      "serverPeak": 148.09,
+      "gatewayPeak": 62.78,
+      "meanSteps": 29.96,
+      "meanFrames": 9.99,
+      "errors": 0,
+      "failed": 0,
+      "phases": {
+        "Preparation": 4
+      }
+    },
+    {
+      "label": "five",
+      "rooms": 5,
+      "players": 11,
+      "bots": 9,
+      "seconds": 14.21,
+      "avgCPUcores": 0.15,
+      "serverCPUcores": 0.13,
+      "halfSecPeakCores": 0.2,
+      "peakMiB": 336.34,
+      "serverPeak": 269.47,
+      "gatewayPeak": 66.88,
+      "meanSteps": 30,
+      "meanFrames": 9.99,
+      "errors": 0,
+      "failed": 0,
+      "phases": {
+        "Preparation": 11
+      }
+    },
+    {
+      "label": "ten",
+      "rooms": 10,
+      "players": 25,
+      "bots": 15,
+      "seconds": 16.18,
+      "avgCPUcores": 0.22,
+      "serverCPUcores": 0.2,
+      "halfSecPeakCores": 0.32,
+      "peakMiB": 339.66,
+      "serverPeak": 271.86,
+      "gatewayPeak": 69.05,
+      "meanSteps": 30.02,
+      "meanFrames": 10.01,
+      "errors": 0,
+      "failed": 0,
+      "phases": {
+        "Preparation": 25
+      }
+    },
+    {
+      "label": "later-1",
+      "rooms": 10,
+      "players": 25,
+      "bots": 15,
+      "seconds": 21.28,
+      "avgCPUcores": 0.27,
+      "serverCPUcores": 0.26,
+      "halfSecPeakCores": 0.32,
+      "peakMiB": 216.53,
+      "serverPeak": 154.05,
+      "gatewayPeak": 62.48,
+      "meanSteps": 30.05,
+      "meanFrames": 10.01,
+      "errors": 0,
+      "failed": 0,
+      "phases": {
+        "Preparation": 25
+      }
+    },
+    {
+      "label": "later-2",
+      "rooms": 10,
+      "players": 25,
+      "bots": 15,
+      "seconds": 21.29,
+      "avgCPUcores": 0.25,
+      "serverCPUcores": 0.24,
+      "halfSecPeakCores": 0.34,
+      "peakMiB": 217.7,
+      "serverPeak": 155.08,
+      "gatewayPeak": 62.63,
+      "meanSteps": 30,
+      "meanFrames": 10.01,
+      "errors": 0,
+      "failed": 0,
+      "phases": {
+        "Preparation": 25
+      }
+    },
+    {
+      "label": "later-3",
+      "rooms": 10,
+      "players": 25,
+      "bots": 15,
+      "seconds": 21.29,
+      "avgCPUcores": 0.28,
+      "serverCPUcores": 0.27,
+      "halfSecPeakCores": 0.4,
+      "peakMiB": 218.03,
+      "serverPeak": 155.22,
+      "gatewayPeak": 62.83,
+      "meanSteps": 30.01,
+      "meanFrames": 10,
+      "errors": 0,
+      "failed": 0,
+      "phases": {
+        "Preparation": 25
+      }
+    },
+    {
+      "label": "later-4",
+      "rooms": 10,
+      "players": 25,
+      "bots": 15,
+      "seconds": 21.36,
+      "avgCPUcores": 0.35,
+      "serverCPUcores": 0.33,
+      "halfSecPeakCores": 0.39,
+      "peakMiB": 218.88,
+      "serverPeak": 155.94,
+      "gatewayPeak": 62.94,
+      "meanSteps": 29.96,
+      "meanFrames": 9.99,
+      "errors": 0,
+      "failed": 0,
+      "phases": {
+        "Combat": 4,
+        "Preparation": 21
+      }
+    },
+    {
+      "label": "later-5",
+      "rooms": 10,
+      "players": 25,
+      "bots": 15,
+      "seconds": 21.34,
+      "avgCPUcores": 0.33,
+      "serverCPUcores": 0.31,
+      "halfSecPeakCores": 0.39,
+      "peakMiB": 219.59,
+      "serverPeak": 156.33,
+      "gatewayPeak": 63.27,
+      "meanSteps": 30.04,
+      "meanFrames": 10.01,
+      "errors": 0,
+      "failed": 0,
+      "phases": {
+        "Combat": 25
+      }
+    }
+  ]
+}

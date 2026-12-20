@@ -1,6 +1,6 @@
 # Devnet program and receipts
 
-The [Anchor program](divine-ledger/src/lib.rs) uses one immutable room PDA and one delegatable journal per four-seat match. The program ID is `A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9`. This is a development address. [Deployment status](../docs/22-diagnosis.md#program-verification) is tracked separately.
+The [Anchor program](divine-ledger/src/lib.rs) uses one immutable room PDA and one delegatable journal per four-seat match. The program ID is `A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9`. This is a development address. See the [Devnet deployment](../docs/devnet-evidence.md#deployment) and [funded WebGL receipts](../docs/devnet-evidence.md#match-receipts) for the winner payout and cancellation refund.
 
 - A treasury-signed `open_room` fixes the room key, mode, player order and validator. Use a fresh random 32-byte match identifier per database room. Simulated seats are pseudonyms.
 - A Devnet deposit requires both the player and treasury signatures. A checked token transfer between their canonical Circle test USDC accounts sets exactly one room receipt. The amount includes the three-slot loadout, with a 2,000,000-unit ticket. Once delegated, the receipts freeze.

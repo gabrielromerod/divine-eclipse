@@ -6,6 +6,10 @@ Athena and Amaterasu agree to share an altar. Only one can win the match. Their 
 
 ## Show it locally
 
+Use `main` for this showcase. Install Git LFS and run `git lfs pull` from the repository root before playback or packaging. Run `git lfs ls-files` to check the [five video paths](../.gitattributes). An asterisk beside each path indicates the full file is present.
+
+The [published players](https://github.com/gabrielromerod/divine-eclipse/releases/tag/v1.0.0-blitz) require repository access and predate the motion previews. For a fresh checkout use the [release setup](../README.md#run-the-release-on-a-mac) to start the game separately from the site.
+
 For the site alone, run `python3 tools/screening.py site 8484` from `presentation/` and open [the showcase](http://127.0.0.1:8484/). Start the 2:45 film with sound or select [the described edition](site/described.html). Keep `deck/` beside `site/` for the film link on slide 12. The [deck notes](deck/README.md) explain how to read the speaker notes in both formats.
 
 On the screening Mac, double-click `output/Start-Divine-Eclipse.command` or run `python3 tools/rehearse.py` from this folder to start the site and the [simulated WebGL game](http://127.0.0.1:8174/) together. Select **Play in browser → Open local game → Play**. Then choose **Play online → Connect to server → Play on this server → Simulated**. The launcher recognizes a matching site on port 8484. Use `--game-only` to start just the game. Press Control-C in the launcher to close the services it started. This shortcut needs the private `.work/release-audit` copy, Node 24 and .NET 10. A machine without these files can still run the site alone.

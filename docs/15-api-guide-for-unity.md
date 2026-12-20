@@ -13,9 +13,11 @@ Open [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) and press **Pla
 
 ### Remote player gateway
 
-Keep the API bound to `127.0.0.1`. From the repository root with Node 24, run `node server/tools/online/gateway.mjs "client/Divine Eclipse/Build/JourneyWeb"` to serve the compiled player, HTTP and WebSocket together at `http://127.0.0.1:8174`. Omit the build path for API access alone. The API port defaults to 5199. Override it with `DE_API_PORT`.
+For a demo, start with 2 vCPUs, 4 GB RAM and 30 GB persistent SSD. Keep SQLite on persistent storage. Review the [server measurements and limits](22-diagnosis.md#server-sizing) before selecting a larger plan. Extract the [release WebGL ZIP](../README.md#run-the-release-on-a-mac) first.
 
-To open a temporary public test URL, run `node server/tools/online/tunnel.mjs "client/Divine Eclipse/Build/JourneyWeb"` with [cloudflared installed](references/sdk-versions.md). This starts its own gateway on an ephemeral port. Share the printed HTTPS URL with testers. Web uses that origin. Native players enter the same URL. Ctrl+C ends the tunnel. Use a fresh address after a restart.
+Keep the API bound to `127.0.0.1`. From the repository root with Node 24, run `node server/tools/online/gateway.mjs "client/Divine Eclipse/Build/Blitz/JourneyWeb"` to serve the compiled player, HTTP and WebSocket together at `http://127.0.0.1:8174`. Omit the build path for API access alone. The API port defaults to 5199. Override it with `DE_API_PORT`.
+
+To open a temporary public test URL, run `node server/tools/online/tunnel.mjs "client/Divine Eclipse/Build/Blitz/JourneyWeb"` with [cloudflared installed](references/sdk-versions.md). This starts its own gateway on an ephemeral port. Share the printed HTTPS URL with testers. Web uses that origin. Native players enter the same URL. Ctrl+C ends the tunnel. Use a fresh address after a restart.
 
 The [gateway](../server/tools/online/gateway.mjs) checks the assigned host and browser origin, limits bodies to 16 KiB and [lists the permitted player routes](../server/tools/online/routes.mjs). Never expose port 5199, the operator API, the test host or signing tools. A [Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) is temporary and has no uptime guarantee. Use a disposable database and development identities for public simulated tests.
 

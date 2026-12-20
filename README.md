@@ -18,6 +18,8 @@
 
 Choose from [16 champions](art/evidence/online/menu/Draft.jpg) in a four-seat server match. Combat elimination preserves [secured earnings](docs/07-economy.md). [Leaving during play](docs/10-reconnection-and-failures.md) forfeits them. [Play offline or join a server](#run-the-release-on-a-mac) with simulated balances. [WebGL with Phantom](docs/devnet-evidence.md#match-receipts) also supports tickets, payouts and refunds on Solana Devnet.
 
+**[Download v1.0.0-blitz](https://github.com/gabrielromerod/divine-eclipse/releases/tag/v1.0.0-blitz)** · [Watch The Pact](presentation/site/media/the-pact.mp4) · [Pitch deck](presentation/deck/divine-eclipse.pdf) · [Showcase guide](presentation/README.md)
+
 [Watch the opening film](art/renders/cinematic/intro.mp4) · [Play offline](docs/17-client-states-and-screens.md#first-match) · [Explore all 16 champions in practice](docs/06-match-flow.md#local-arena-practice)
 
 **[Run the game](#run-the-release-on-a-mac)** · **[Project status](#project-status)** · **[The challenge](#the-challenge)** · **[How a match plays](#how-a-match-plays)** · **[The Divine Treasury](#the-divine-treasury)** · **[How we use MagicBlock](#how-we-use-magicblock)** · **[Get started](#get-started)** · **[Team](#team)** · **[Documentation](#documentation)**
@@ -101,6 +103,8 @@ flowchart LR
 
 | Area | Current state |
 | --- | --- |
+| Release | [v1.0.0-blitz](https://github.com/gabrielromerod/divine-eclipse/releases/tag/v1.0.0-blitz) includes Android, macOS and WebGL downloads for repository members. The [showcase and revised animation previews](docs/decisions/2026-12-20-blitz-publication.md) are on `main`. |
+| Hosting | Start with **2 vCPUs, 4 GB RAM and 30 GB persistent SSD** for a demo. [Local measurements](docs/22-diagnosis.md#server-sizing) covered ten simultaneous simulated rooms. Cloud capacity remains unverified. |
 | Game | [16 champions](art/evidence/online/android-devnet/Draft.jpg), [four regions and a central sanctuary](docs/05-map-and-eclipse.md), [narrated training](art/evidence/ui/tutorial.mp4) and [local practice](docs/06-match-flow.md#local-arena-practice). |
 | Online | The [.NET 10 server](docs/08-architecture.md#current-implementation) runs combat at 30 Hz. [WebGL, Mac and Android](docs/22-diagnosis.md#three-unity-clients-in-one-room) have shared a simulated match. [Bot difficulty](docs/22-diagnosis.md#bot-calibration), [reconnect and recovery](docs/22-diagnosis.md#recovery-checks) work in simulation. |
 | Tests | [286 server tests each in Debug and Release, 141 Unity Edit Mode and 4 Play Mode tests passed](art/evidence/online/blitz/final.json). The [Menu loopback](art/evidence/online/blitz/menu-loopback.txt) closed all 16 balances at zero. |
@@ -131,7 +135,12 @@ Offline play, the [landing page](docs/16-gameplay-script.md#landing-page) and th
 
 ### Run the release on a Mac
 
-The [local release files](docs/handoff-presentation.md#local-players) are under `client/Divine Eclipse/Build/Blitz/` on the build Mac. Git excludes builds. In a fresh checkout, [build the players](docs/17-client-states-and-screens.md#build-the-players) or open [Menu](client/Divine%20Eclipse/Assets/Scenes/Menu.unity) in Unity 6000.7.0f1. Use the paths Unity prints for a new build.
+Download the players from [v1.0.0-blitz](https://github.com/gabrielromerod/divine-eclipse/releases/tag/v1.0.0-blitz) with a GitHub account that has repository access. Use the same tag for matching server source. The release includes the players. Run the server separately for multiplayer.
+
+1. Download `DivineEclipse-macOS.zip`, `DivineEclipse-WebGL.zip`, `DivineEclipse.apk` and `SHA256SUMS` into one folder. Run `shasum -a 256 -c SHA256SUMS` there to check all three builds.
+2. Extract the ZIPs into `client/Divine Eclipse/Build/Blitz/` so that `Divine Eclipse.app` and `JourneyWeb/` sit side by side. The Mac app is ad hoc signed for Apple Silicon. The APK is an ARM64 development build.
+
+To work from source instead, [build the players](docs/17-client-states-and-screens.md#build-the-players) or open [Menu](client/Divine%20Eclipse/Assets/Scenes/Menu.unity) in Unity 6000.7.0f1.
 
 **1. Start the local multiplayer server.** From the repository root, run the following with [.NET 10](docs/15-api-guide-for-unity.md#1-start-the-server). This uses a [separate SQLite database](art/evidence/online/blitz/demo-server.json) for the demo.
 
@@ -189,6 +198,10 @@ Open [SunTrial](client/Divine%20Eclipse/Assets/Scenes/SunTrial.unity) in the Pro
 
 Read the [training notes](docs/11-open-items.md#training-prototype) for the time limit, Cloud services, and test coverage.
 
+### Preview the showcase
+
+On `main`, follow the [Git LFS and screening instructions](presentation/README.md#show-it-locally) to open the site, film and deck. The game uses a [separate server and gateway](docs/15-api-guide-for-unity.md#remote-player-gateway).
+
 ### Preview the landing page
 
 From the repository root run `cd landing-gods`, then `npm ci` and `npm run dev`. Open the URL printed by Vite. The [entry demo](docs/16-gameplay-script.md#landing-page) runs independently of the match server.
@@ -203,6 +216,7 @@ divine-eclipse/
 ├── client/Divine Eclipse/         Player journey, mock and live matches, practice and Sun Trial
 ├── art/                          Blender scripts, editable sources, renders and measurements
 ├── server/                        Authoritative C# server, SQLite and tests
+├── presentation/                  The Pact, pitch deck, static showcase and motion previews
 ├── landing-gods/                  React and Vite landing page
 ├── programs/                      Devnet Anchor program and tests
 └── docs/
@@ -229,6 +243,7 @@ divine-eclipse/
 
 | Read this | To understand |
 | --- | --- |
+| [Server sizing](docs/22-diagnosis.md#server-sizing) | Suggested host, measured RAM and CPU, and testing limits |
 | [Demo handoff](docs/handoff-presentation.md) | Local build locations, footage, screenshots and scope |
 | [Devnet evidence](docs/devnet-evidence.md) | Public receipts, deployment status and the two funded room checks |
 | [Documentation index](docs/README.md) | Design, decisions, implementation and QA |
