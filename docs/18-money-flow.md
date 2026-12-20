@@ -9,7 +9,7 @@ All token amounts are **Devnet test USDC**. One unit in the API is one millionth
 | `simulated` | Development sign-in and a simulated balance. No token transfers. | SQLite closes the pot. The judge configuration can request a simulated MagicBlock journal. The [verified local runs](22-diagnosis.md#four-seat-network-acceptance) used SQLite alone. |
 | `solana` | Each human signs in and pays from Phantom. Each bot uses its own server test wallet. The treasury holds the tickets and stakes. | The worker verifies the returned ledger, closes the match once and sends all funded payouts in a single program transaction. Deployment and funded play still need [Devnet evidence](22-diagnosis.md#devnet-operations). |
 
-A room has one mode. A missing wallet or a low treasury cannot convert a funded seat to a simulated one. Native desktop offers simulated play. [WebGL on macOS](devnet-evidence.md#verified) passed the wallet challenge. A successful login moves no tokens.
+A room has one mode. A missing wallet or a low treasury cannot convert a funded seat to a simulated one. Native desktop offers simulated play. [WebGL on macOS](devnet-evidence.md#verified) passed the wallet challenge. A successful login moves no tokens. An [unpaid room](devnet-evidence.md#unpaid-diagnostic--m2) can have a finalized settlement signature even when every deposit is zero. Verify the individual token amounts before reporting any payout or refund.
 
 ```mermaid
 flowchart TD

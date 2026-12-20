@@ -45,6 +45,18 @@ The December 20 CLI request for 2 Devnet SOL failed with a possible rate limit a
 
 The [leave endpoint](../server/src/Divine.Api/Endpoints/MatchEndpoints.cs) cancels a room that is still funding. [Leaving after play begins](10-reconnection-and-failures.md#disconnections) forfeits earnings and does not refund an individual ticket. The [local settlement run](../art/evidence/online/unity-network.txt) and [offline cancellation exercise](../art/evidence/online/maintenance/operator-review.json) provide regression coverage only.
 
+### Unpaid diagnostic · m1
+
+The player declined the wallet prompt after Phantom could not simulate it. No player or bot deposited tokens. The [returned journal](../art/evidence/online/blitz/m1-close.json), [player receipt](../art/evidence/online/blitz/browser/M1Settled.jpg) and [finalized wallet balances](../art/evidence/online/blitz/m1-after.json) show zero USDC moved. This exercise exposed a [version 1 receipt lookup issue](decisions/2026-12-20-validator-receipts.md) and counts toward neither funded check.
+
+[open](https://explorer.solana.com/tx/5ewFegLkCxFgGTFZZjmAwr6xbKSY4CF1R8ae1Ks39ghxh5TSPAsRyhg8nPKPaTvWy71u6jMCEAWFQueUz2Yyzbjr?cluster=devnet) · [delegate](https://explorer.solana.com/tx/3a3njpWD9jb7WKLeZPY1BoAs9fF3jKWhajzBRwNEXoevgN1uAnZPcrUwGhkLrZiheEyiRxotDQ9QMWzVMq41ePB5?cluster=devnet) · [return](https://explorer.solana.com/tx/32R23ggwNxcKRCzfNfsfGs5svcXZBuuvT77zfkN5Zdv1JBb2uRmC8aiJvUk36PxpZdxmtaAFSybwL5eT64Vtec7?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app) · [return:base](https://explorer.solana.com/tx/1RDvSDT8e22GPhUARiEWwRnHv7ssxrmLiTZWbtpsriRLFJBvvHGTrC4iCqgDa5a1rgHdqrXHXnnuXWL8Hj6YPzZ?cluster=devnet) · [settle](https://explorer.solana.com/tx/4upywiieKb5jNgTYL1uwn7X2uuLzJAn4qjxjm7Ms1dXmepLW9cdbMsavTjNbNSJcutR6TMUhFFiJBciL9iuUxmyS?cluster=devnet)
+
+### Unpaid diagnostic · m2
+
+The same [2.00 test USDC request](../art/evidence/online/blitz/browser/W01Request.jpg) passed independent Devnet simulation twice, at slots 535072053 and [535072127](../art/evidence/online/blitz/m2-simulation.json). Phantom required a separate risk acknowledgment, which was left unchecked. The [room](../art/evidence/online/blitz/m2-close.json) has four zero deposits. [WebGL](../art/evidence/online/blitz/browser/M2Closed.jpg) and [the wallets](../art/evidence/online/blitz/m2-after.json) confirm no USDC moved. The new reader recognized the commit without intervention. Neither unpaid room counts as a refund.
+
+[open](https://explorer.solana.com/tx/2t4VcRyhcgv4CPmCffiggZW88Etc8znrokEZtr6hAhNdBGQJAu3nCWcoszqcS22Jv5jYWi5Gt41wemMy9W5inQ2w?cluster=devnet) · [delegate](https://explorer.solana.com/tx/64TQ1XwdUj6YEJ99imuSE7CjfwbA25d7ZFZuXGua6bDKhjamwad5jJHNr8xSUQ6ZSU8kso4EAt6XkhXhVq6Kfpn4?cluster=devnet) · [return](https://explorer.solana.com/tx/5beL6svtbdRjVVDGXqCT5YAVffFaR31eZzWpuowZEokTFxpA5QKmkRoKCi5mbXwB32ddpcimDvMk5G5YWZ8XUHN7?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app) · [return:base](https://explorer.solana.com/tx/5rj2C6YvHdFCsVKjwHSpBToFE4K3TqGqubBe162UFDsC9HAMsNpZrgVCZiB5Wb8DeXfaHPuR1oEFPNW8nQDmTJvL?cluster=devnet) · [settle](https://explorer.solana.com/tx/Lz6Z9fEUZS1Qo7DE8Vnsf35K13FVfvtkYesTEANdsoko3NwnGDzsdB3Zz5VkbX2A8bMsmyptUTkTPdFn9qrLd31?cluster=devnet)
+
 ## Loader receipts
 
 <details>

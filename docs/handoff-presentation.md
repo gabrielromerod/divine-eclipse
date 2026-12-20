@@ -36,6 +36,23 @@ The following recordings predate the release wallet changes. Keep the simulated 
 | [Local settlement](../art/evidence/online/phone/m8/Settlement.jpg) | The explicit simulated and unanchored labels. |
 | [Phantom settings](../art/evidence/online/blitz/phantom-devnet.png) | Solana Devnet selected in the isolated test profile. |
 
+### December 20 WebGL captures
+
+| Still | What it shows |
+| --- | --- |
+| [Home after training](../art/evidence/online/blitz/browser/WebHome.jpg) | The dedicated Devnet account on the current WebGL build. |
+| [Practice roster](../art/evidence/online/blitz/browser/IntiPick.jpg) | All 16 portraits, Inti’s abilities and 11 AI rivals. |
+| [Amaru encounter](../art/evidence/online/blitz/browser/AmaruStrike.jpg) | Inti faces the Andean boss during free practice. |
+| [Preparation floor](../art/evidence/online/blitz/browser/AmaruBattle.jpg) | Inti stays alive with 1 HP during the boss fight. |
+| [Vitality](../art/evidence/online/blitz/browser/AmaruEnd.jpg) | The blessing after the fight. Inti is now level 2. |
+| [Terraces](../art/evidence/online/blitz/browser/AndesRun.jpg) | The route across the cultivated hillside. |
+| [Central sanctuary](../art/evidence/online/blitz/browser/Approach.jpg) | Inti crosses the neutral center with Vitality active. |
+| [Olympus combat](../art/evidence/online/blitz/browser/WebCombat.jpg) | Free practice after the two-minute preparation. The safe radius is 113 m. |
+| [Tutorial ledger](../art/evidence/online/blitz/browser/lesson-22.jpg) | The exercise credits two 0.05 entries. This is training only. |
+| [Token balance](../art/evidence/online/blitz/browser/WalletReady.jpg) | 2.00 test USDC and 0.002 Devnet SOL before the ticket. |
+| [Declined ticket](../art/evidence/online/blitz/browser/M1Declined.jpg) | Phantom did not sign and the seat was never charged. |
+| [Zero collection](../art/evidence/online/blitz/browser/M2Closed.jpg) | MagicBlock returned an empty journal. No refund was owed. |
+
 ## Explorer evidence
 
 - [Deployed program](https://explorer.solana.com/address/A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9?cluster=devnet) and [installation transaction](https://explorer.solana.com/tx/fCLkk19wYC5ProY5Gbu4xJ2gsWiTMe1uR392xq18fzwGWXYxXBQRu7RoLMpvTJq9whTWxNZ8aeoRQbqctTJj4GK?cluster=devnet).

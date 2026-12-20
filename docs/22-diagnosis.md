@@ -42,6 +42,8 @@ The [verified gateway](../art/evidence/online/blitz/gateway.json) served the [We
 | --- | --- | --- |
 | 07:29:22 | Connect the [dedicated account](../art/evidence/online/blitz/browser/Connecting.jpg) to the localhost player | [Expected public address](../art/evidence/online/blitz/browser/auth.json) returned. No transaction. |
 | 07:29:35 | Sign the one-time Divine Eclipse Devnet challenge | [Message signature digest and HTTP 200 responses](../art/evidence/online/blitz/browser/auth.json) for challenge, verification and profile. No transaction. |
+| 07:41 | Decline the first ticket request in m1 | [No player signature or charge](devnet-evidence.md#unpaid-diagnostic--m1). After restart, all four base receipts finalized. |
+| 07:50 | Review the m2 ticket and stop before the final risk acknowledgment | [Two successful independent simulations, no wallet signature](devnet-evidence.md#unpaid-diagnostic--m2). The server closed the empty room automatically. |
 
 ## Baseline
 

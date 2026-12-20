@@ -62,4 +62,4 @@ The Solana Unity SDK by MagicBlock is installed as an embedded package at `clien
 ## Limits
 
 - [Anchored payouts](10-reconnection-and-failures.md#settlement-delays) require a verified journal and a closed pot. The [original treasury proposal](decisions/2026-12-17-interim-devnet-treasury.md) predates the [deposit decision](decisions/2026-12-17-online-client.md).
-- **WebGL sign-in verified.** The [isolated browser test](22-diagnosis.md#phantom-browser-sign-in) reached profile setup with a signed Devnet challenge. The [two WebGL rooms](devnet-evidence.md#match-receipts) still need funded transactions. Native desktop uses simulated mode. Phone approvals are deferred.
+- **WebGL sign-in verified.** The [isolated browser test](22-diagnosis.md#phantom-browser-sign-in) reached profile setup with a signed Devnet challenge. The [two unpaid checks](devnet-evidence.md#unpaid-diagnostic--m1) show a zero-value close after declining or leaving a wallet prompt. The [two WebGL rooms](devnet-evidence.md#match-receipts) still need funded transactions. Native desktop uses simulated mode. Phone approvals are deferred.
