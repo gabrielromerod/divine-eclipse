@@ -1,0 +1,17 @@
+{
+    "engine": "6000.7.0f1",
+    "platform": "Android",
+    "artifact": "Build/DivineEclipse.apk",
+    "result": "Succeeded",
+    "sha256": "956ace3e06f9b3861dd03a6a60b0c7ec708296aecdb08b89ca12ccef1c3d724b",
+    "scenes": [
+        "Assets/Scenes/Menu.unity",
+        "Assets/Scenes/SunTrial.unity",
+        "Assets/Scenes/Arena_MVP.unity"
+    ],
+    "errors": 0,
+    "warnings": 43,
+    "bytes": 1809625599,
+    "seconds": 421.616003,
+    "mockDefault": true
+}

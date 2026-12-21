@@ -91,3 +91,7 @@ These notes flag ambiguities in the source. They do not change the design.
 ---
 
 [Pantheons and champions](04-pantheons-and-champions.md) · [The Divine Treasury System](07-economy.md) · [Architecture](08-architecture.md) · [MVP scope](09-mvp-scope.md) · [Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) · [Documentation index](README.md)
+
+## Playtest candidate
+
+The controlled sample still favors ranged champions at 58%. Revisit with human players and check the new controls on Android. See the [decision](decisions/2026-12-21-playtest.md) and [release notes](playtest/README.md).

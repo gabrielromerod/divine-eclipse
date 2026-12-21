@@ -73,3 +73,7 @@ The radius decreases and damage increases gradually between these milestones. Th
 ---
 
 [Pantheons and champions](04-pantheons-and-champions.md) · [Match flow](06-match-flow.md) · [Open items](11-open-items.md) · [Documentation index](README.md)
+
+## Playtest candidate
+
+The local playtest candidate uses narrower trunk capsules, lateral movement and a fresh server grid exported from the Unity bake. See the [decision](decisions/2026-12-21-playtest.md) and [release notes](playtest/README.md).
