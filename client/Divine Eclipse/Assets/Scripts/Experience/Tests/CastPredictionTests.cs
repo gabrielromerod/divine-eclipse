@@ -39,6 +39,22 @@ namespace DivineEclipse.Experience.Tests
             Assert.That(game.Player.Busy,Is.False);
         }
 
+        [Test] public void ARefusedPressIsNotTimedAgainstTheNextCast()
+        {
+            data??=JsonUtility.FromJson<ArenaData>(Resources.Load<TextAsset>("Journey/Simulation").text);
+            var sim=new LinkSimulator(data,new LinkSimulator.Options());
+            var link=sim.Link;
+            link.Take(sim.Frame(),10);link.Settle(10);
+            var aim=sim.Client.Units[1].position;
+            link.Ability(1,aim,true,10);
+            var refused=sim.Frame();
+            refused.you.castId=link.Casts.LastId;refused.you.castState=(int)CastState.Rejected;
+            link.Take(refused,10.2);link.Settle(10.2);
+            link.Ability(1,aim,true,10.9);
+            link.Shown(new Net.EventRow{kind="Start",unit=0,slot=1},11.1);
+            Assert.That(link.ConfirmMs,Is.EqualTo(200f).Within(1f));
+        }
+
         [Test] public void ABufferedCastIsKeptAndARejectedOneIsRolledBack()
         {
             var (game,casts)=Duel();

@@ -112,6 +112,8 @@ namespace DivineEclipse.Match
             Casts.BufferSteps = feed.Net.buffer; Casts.Pace = Mirror.Pace;
             // Cast answers have their own fields. A movement acknowledgment never settles a cast.
             if (Received?.you != null) Casts.Status(Received.you.castId, (CastState)Received.you.castState, now);
+            // A refused request has no Start. Its press must not be timed against a later cast.
+            if (Received?.you != null && Received.you.castId == Casts.LastId && (CastState)Received.you.castState == CastState.Rejected) pressed = -1;
             Casts.Advance(now, Mirror.Moved);
         }
 

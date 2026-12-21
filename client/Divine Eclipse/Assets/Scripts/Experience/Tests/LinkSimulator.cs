@@ -140,7 +140,7 @@ namespace DivineEclipse.Experience.Tests
 
         static float R(float value)=>Mathf.Round(value*100)/100;
 
-        SnapshotMessage Frame()
+        public SnapshotMessage Frame()
         {
             var me=server.Player;
             var cast=opt.abilities?server.CastOf(0):(0,CastState.None);
