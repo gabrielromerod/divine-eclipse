@@ -145,3 +145,19 @@ Plan, in two measured stages behind independent flags (server Netcode section, c
 Targets: movement and ability animation response within 33 ms, own-position correction p95 under 20 cm, stable 60 FPS, zero duplicate ability effects, zero settlement regressions. Network ping is reported as measured and is not claimed as improved.
 
 The .NET SDK is not on PATH on this Mac. Used Unity's bundled SDK 10.0.303 (DotNetSdk under the 6000.7.0f1 Editor). Starting point 324/324 server tests. Baseline at 150 ms steady: Ack p50 151 ms, snapshots 20.0 Hz, input to first authoritative movement p50 207 ms, press to server Start p50 193 ms. Today the cast animation waits for that Start, so the felt delay equals it. Keyboard aim is still uncommitted in the playtest-fixes worktree and was not copied.
+
+### Latency netcode results · 2026-12-21
+
+Stage 1 and Stage 2 are separate commits on net/latency. SnapshotMirror moved from Match/ to Experience/Mirror/ so the Edit Mode tests can reach it. Decision: docs/decisions/2026-12-21-latency-netcode.md. Tables: docs/playtest/latency/README.md.
+
+Checks: server 343/343 in Debug and Release, Unity Edit Mode 170/170 with the on-demand report writer skipped, Node 13/13, prototype sync and UI audit clean. The Stage 1 commit alone passed 334/334 and 167/167. Four simulated matches with ten network players ran to settlement through the gateway: every account closed at zero, payouts plus reserve equaled the pot, no protocol errors, and one player reconnected mid-match in each of two matches. These matches are not seeded, so payouts were not compared with a run of the earlier code. The only change under Divine.Core is MatchDirector.Read.
+
+Found while testing:
+- The 33 ms loop timer drifted against the 33.33 ms step, so steps ran 0–33 ms late in a slow sweep. The loop now wakes on the fight's clock.
+- Sessions that wait for a step signal stopped when a room threw, or when a host stepped fights itself (MatchLab's FastClock). The signal now fires in a finally block, the lab sends it, and the wait is bounded at 100 ms.
+- The interpolation delay assumed 50 ms between samples. The real largest gap is two steps, 67 ms. With on-time frames that caused 4 to 10% late frames until the delay was sized from the real gap.
+- The WebGL player has its own MatchSocket, which Edit Mode never compiles. Its Open lacked the protocol parameter and the player build failed until it was added.
+- Protocol 2 sends cooldowns only when they change. The bench first waited for the next whole frame to see one end, so it cast late. It now counts them down as Unity does, and stage2.csv comes from that version.
+- The Confirmed readout kept the time of a refused press and showed up to 491 ms while the socket measured 204 ms. A refusal now clears it.
+
+A WebGL release build succeeded. It read the pinned web3.js from the playtest-fixes worktree through DE_SOLANA_WEB3, because server/tools/chain has no node_modules here. Browser results at a simulated 177 and 200 ms are in docs/playtest/latency/README.md. No push, deployment or Devnet transaction.

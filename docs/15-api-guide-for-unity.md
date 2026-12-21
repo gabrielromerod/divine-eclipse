@@ -96,16 +96,18 @@ Connect to `ws://<host>:5199/ws/matches/{id}` and send the first message at once
 {"type":"Resume","token":"<bearer token>","lastSeq":0}
 ```
 
+`"compact":true` asks for 20 Hz delta frames. `"net":2` also asks for the smaller [protocol 2 frames](#latency-features).
+
 | Client sends | Fields |
 | --- | --- |
-| `Input` | `mx`, `mz` movement, -1 to 1 on each axis (send `0,0` to stop) |
-| `Attack` | `x`, `z` world point to attack toward |
-| `Ability` | `slot` 1 to 3, `x`, `z` aim, `assist` |
+| `Input` | `mx`, `mz` movement, -1 to 1 on each axis (send `0,0` to stop). Optional `seq`, a growing number the server returns in `you.ack`. |
+| `Attack` | `x`, `z` world point to attack toward. Optional `tick`, `tf`, `target` and `c`, described under [latency features](#latency-features). |
+| `Ability` | `slot` 1 to 3, `x`, `z` aim, `assist`. The same optional fields as `Attack`. |
 | `ForgeStart` | `purchaseId` (unique), `amount` to turn earnings into armor |
 | `ContractAccept`, `CoopPropose`, `CoopRespond` | Contract and split negotiation |
 | `Leave` | Legacy exit without an amount check. Unity uses [reviewed departure](#reviewed-departure). |
 
-The server sends `Welcome` and then full snapshots at 10 Hz by default. The online Unity client requests `"compact":true` in `Resume` for 20 Hz updates over the ordered WebSocket. Simulation stays at 30 Hz.
+The server sends `Welcome` and then full snapshots at 10 Hz by default. The online Unity client requests `"compact":true` and `"net":2` in `Resume` for 20 Hz updates over the ordered WebSocket. Simulation stays at 30 Hz.
 
 Start from a full snapshot on every connection and replace the baseline whenever `delta` is false. For a delta, replace each changed unit **in full** by ID, including masked rows. Keep all other rows. Reuse the last world only when `reuseWorld` is true. The server refreshes world data every fourth update and sends a full snapshot every 40 updates. Process events on every update. Never reuse a previous socket's baseline.
 
@@ -124,7 +126,32 @@ Other messages include `BalanceChanged` (live earnings), `PhaseChanged`, `Ledger
 
 Walking over loot picks it up and entering a sanctuary secures it. Use **Contracts** to accept an offer or negotiate a split. The current world checks can also accept Altar of Faith and Lost Relic on contact. Stay alone at the center to capture the funded relic.
 
-Use the last `Snapshot.step` as `tick` on attack and ability messages. Aim tracking uses at most six observed steps (200 ms). The target must still be visible and the cast must obey the current range, line of sight and cooldown. A `masked` unit has no position, health or animation data. Hide it immediately until a later unmasked sample.
+Send as `tick` the step the player was shown when they attacked. A client that draws the newest snapshot sends the last `Snapshot.step`. A client that interpolates sends the step it is drawing, with `tf` for the thousandths of a step past it. Aim tracking uses at most six observed steps (200 ms). The target must still be visible and the cast must obey the current range, line of sight and cooldown. A `masked` unit has no position, health or animation data. Hide it immediately until a later unmasked sample.
+
+### Latency features
+
+The [latency decision](decisions/2026-12-21-latency-netcode.md) added the fields below. Every one is optional, so an older client keeps working unchanged. `Welcome.net` lists what this room offers: `ack`, `casts`, `target`, `v2` and `buffer` (steps). Use a feature only when its entry is true.
+
+| Field | Meaning |
+| --- | --- |
+| `you.ack`, `you.held` | The last `Input.seq` the server applied and the steps simulated since. Replay local movement for the time the server has not simulated yet. This acknowledges movement only. |
+| `you.castId`, `you.castState` | The answer to the last `Attack` or `Ability` that carried `c`. State 1 is buffered, 2 started, 3 rejected. Roll a predicted animation back only on 3. |
+| `you.pace` | The player's current speed as a share of normal speed, so local movement honors roots, slows and haste. |
+| `target` | The unit the player picked. The server uses it only when the cursor is within formation distance of that unit's position at `tick`, the unit was visible then and is now, and it is a rival in range with a clear line. Otherwise the server searches near the cursor as before. |
+| `Welcome.net.buffer` | A request that arrives up to this many steps before its cooldown, recovery or current action ends is held and starts on the first step it is allowed. Range, sight and line are checked on that step. Nothing starts early. |
+
+The client may show its own windup animation, sound and first effect when the player presses. Damage, impact, healing, death, XP, cooldowns and rewards come only from the server.
+
+Add `"net":2` to `Resume` for protocol 2. Frames then carry `"v":2` and leave out everything that did not change for this viewer.
+
+- Each unit row has `id` and a mask `f`. The row carries only the groups in the mask: 1 `x`, `z`. 2 `dx`, `dz`. 4 `hp`, `shield`. 8 `slot`, `moving`, `hidden`, `alive`. 16 `max`, `level`, `durability`. 32 `name`, `hero`, `team`. Keep the earlier value of every field that is absent.
+- Mask 64 means the unit is concealed. The row has only `hero` and `alive`. Drop everything else you knew about it. A unit that comes back into view arrives whole (mask 63).
+- `zone`, `armor`, `you.cooldowns` and `you.armorLeft` are sent when they change and in every whole frame. Count cooldowns down locally in between. `events` is absent when empty. `shots` and `you.unlocked` are not sent.
+- Whole frames, `reuseWorld` and the 40-update cadence work as in the first protocol.
+
+The server sends a frame right behind two of every three simulation steps, which is still 20 a second, and behind the third when it carries an event for that viewer. Expect gaps of 33 and 67 ms and time movement by `step`, never by arrival.
+
+Operators switch each feature in the `Netcode` configuration section: `InputAck`, `CastStatus`, `CastBufferSteps` (0 turns the buffer off), `TargetHint`, `Protocol2`, `StepAlignedPump` and `ReadPath`. A room journals its buffer and target-hint values when its fight starts and keeps them through [recovery](10-reconnection-and-failures.md). The other switches apply at the next start of the API.
 
 ## 5b. Shop
 

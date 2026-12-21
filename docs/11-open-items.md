@@ -38,7 +38,7 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 
 ## Security and integration
 
-- Validate the [30 Hz authoritative fight](../server/src/Divine.Combat/Match/MatchCombat.cs) under latency and packet loss. Check prediction, interpolation, abandonment and recovery.
+- Validate the [30 Hz authoritative fight](../server/src/Divine.Combat/Match/MatchCombat.cs) under latency and packet loss. Check prediction, interpolation, abandonment and recovery. The [latency measurements](playtest/latency/README.md) cover 50–250 ms on one Mac through a loopback link shaper. Still open: a browser and a phone on real Lima and Tokyo routes, frame rate and memory in a WebGL match with the new client, and whether to raise the 200 ms movement replay cap for players above 200 ms.
 - Compare each [Devnet transfer](18-money-flow.md) with the matched ledger event, amount, signature and wallet balance. The [offline refund checks](22-diagnosis.md#cancellation-after-a-provisional-result) cover receipt correction and duplicate prevention. The [release audit](../art/evidence/online/blitz/funded-rooms.json) covers the first two funded checks.
 - Validate protections against objective manipulation, duplicate payments and collusion, including coordinated abandonment.
 
