@@ -16,11 +16,11 @@ namespace DivineEclipse.Net
     }
 
     // What the realtime channel sends. Field names match the server exactly.
-    [Serializable] public sealed class Typed { public string type, code; }
+    [Serializable] public sealed class Typed { public string type, code; public int seq; public float browserMs; }
 
     [Serializable] public sealed class UnitRow
     {
-        public int id, slot, level, team;
+        public int id, slot, level, team, durability;
         public string name;
         public bool hero, alive, hidden, masked, moving;
         public float x, z, dx, dz, hp, max, shield;
@@ -63,6 +63,7 @@ namespace DivineEclipse.Net
     [Serializable] public sealed class SnapshotMessage
     {
         public long step;
+        public bool delta, reuseWorld;
         public double seconds;
         public ZoneRow zone;
         public UnitRow[] units;

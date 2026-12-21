@@ -47,7 +47,7 @@ namespace DivineEclipse.Experience.Tests
         void Seen()
         {
             app.Play();app.Accept();Run(app.SignIn("sundial"));
-            Run(app.Profile("Nova","PE","Zeus"));Visit(Page.Tutorial);
+            Run(app.Profile("Nova","PE","Zeus"));Visit(Page.Home);app.Tutorial();Visit(Page.Tutorial);
             Run(app.CompleteTutorial());Visit(Page.Home);
             Run(app.OpenWallet());Visit(Page.Wallet);
             Run(app.Grant());Visit(Page.Wallet);

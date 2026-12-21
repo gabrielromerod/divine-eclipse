@@ -50,6 +50,15 @@ namespace DivineEclipse.Experience.Tests
             app.Play();app.Accept();Wait(app.SignIn(Id));
             Wait(app.Profile("Sable","PE","Ra"));
         }
+        [Test] public void FreshProfileCanQueueWithoutCompletingTraining()
+        {
+            Authenticate();
+            Assert.That(app.Flow.Here,Is.EqualTo(Page.Home));
+            Wait(app.OpenWallet());Wait(app.Grant());
+            app.OpenStake();Wait(app.Join(true));
+            Assert.That(app.Found);
+            Assert.False(app.Account.tutorial);
+        }
         void Start()
         {
             Authenticate();Wait(app.CompleteTutorial());
@@ -83,7 +92,7 @@ namespace DivineEclipse.Experience.Tests
             Assert.That(app.Found&&app.Match.Id!=match);
         }
 
-        [Test] public void RetryConfigurationKeepsFirstLaunchAndTutorialGate()
+        [Test] public void RetryConfigurationKeepsFirstLaunchAndOptionalLesson()
         {
             app.Force(Scenario.Unreachable);
             Wait(app.Boot(true));
@@ -92,13 +101,15 @@ namespace DivineEclipse.Experience.Tests
             Assert.That(app.Flow.Here,Is.EqualTo(Page.Intro));
             app.IntroDone();Authenticate();app.SaveLesson(13);
             app.Interrupt("UNKNOWN");Wait(app.RetryBoot());
-            Assert.That(app.Flow.Here,Is.EqualTo(Page.Tutorial));
+            Assert.That(app.Flow.Here,Is.EqualTo(Page.Home));
             Assert.That(app.Account.lesson,Is.EqualTo(13));
-            Assert.Throws<InvalidOperationException>(()=>app.Go(Page.Stake));
-            Assert.Throws<InvalidOperationException>(()=>Wait(offline.Queue(0,true)));
+            app.Go(Page.Stake);
+            Assert.That(app.Flow.Here,Is.EqualTo(Page.Stake));
             app.Dispose();Open();
             app.Force(Scenario.Unreachable);Wait(app.Boot(false,Id));
             app.Force(Scenario.Normal);Wait(app.RetryBoot());
+            Assert.That(app.Flow.Here,Is.EqualTo(Page.Home));
+            app.Tutorial();
             Assert.That(app.Flow.Here,Is.EqualTo(Page.Tutorial));Assert.That(app.Account.lesson,Is.EqualTo(13));
         }
 

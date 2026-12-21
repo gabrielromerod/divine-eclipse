@@ -22,9 +22,11 @@ namespace DivineEclipse.Visuals
         readonly float height;
         int pose;
         bool seen,showDeath;
-        double holdUntil,fallUntil;
+        double holdUntil,fallUntil,releaseUntil;
         VisualElement plate,bar;
         Label caption;
+        int armorSeen=-1;
+        float hitUntil;
         int lastHp=-1,lastLevel=-1,lastSide=-1;
         bool returning;
         public Transform Body=>model.transform;
@@ -107,12 +109,12 @@ namespace DivineEclipse.Visuals
             if(n.kind==Signal.Start)
             {
                 Animate(actions[n.slot],.045f,true);
-                holdUntil=now+n.amount+.23;
+                releaseUntil=now+n.amount;holdUntil=releaseUntil+.23;
                 animator.speed=1;
             }
             if(n.kind==Signal.Damage && n.other>=0 && n.amount>0 && now>=holdUntil && !unit.Busy)
             {
-                Animate(react,.04f,true);holdUntil=now+.19;animator.speed=1;
+                Animate(react,.04f,true);releaseUntil=now+.09;holdUntil=now+.19;animator.speed=1;
             }
             if(n.kind==Signal.Defeat)
             {
@@ -146,16 +148,20 @@ namespace DivineEclipse.Visuals
             var dir=ArenaFooting.World(unit.direction);
             var heading=dir.sqrMagnitude<.001f?Body.rotation:Quaternion.LookRotation(dir);
             // Interpolate the visual, never the authoritative point or its capsule.
-            float k=snap || (Body.position-at).sqrMagnitude>1?1:1-Mathf.Exp(-39*dt);
+            bool local=game.Versus && unit==game.Player;
+            float k=local || snap || (Body.position-at).sqrMagnitude>1?1:1-Mathf.Exp(-39*dt);
             Body.SetPositionAndRotation(Vector3.Lerp(Body.position,at,k),
-                Quaternion.Slerp(Body.rotation,heading,snap?1:1-Mathf.Exp(-25*dt)));
+                Quaternion.Slerp(Body.rotation,heading,snap?1:1-Mathf.Exp(-(local?38:25)*dt)));
             ShowArmor(game);
             springs?.Advance(dt,snap,MotionQuality.Detailed);
             if(support)support.Advance(unit.moving,game.Clock.Now<holdUntil||unit.Busy,!unit.Alive,snap,dt);
             if(!unit.Alive)return;
             if(pose==0 && unit.Busy)Animate(actions[unit.slot]);
-            if(game.Clock.Now<holdUntil || unit.Busy)return;
-            Animate(unit.moving?run:idle);
+            if(unit.Busy)return;
+            bool resumeStride=unit.Hero && unit.moving && game.Clock.Now>=releaseUntil+.055;
+            if(game.Clock.Now<holdUntil && !resumeStride)return;
+            if(resumeStride)holdUntil=0;
+            Animate(unit.moving?run:idle,unit.moving?.105f:.085f);
             animator.speed=unit.moving && unit.Hero?unit.Speed/unit.Stats.speed:1;
         }
         public void FitPose(ArenaStrokes strokes,float now)
@@ -229,8 +235,18 @@ namespace DivineEclipse.Visuals
             placed.Add(slot);
             plate.style.translate=new Translate(slot.x,slot.y);
             int side=game.Ally(game.Player,unit)?1:unit.Kind==Camp.Boss?2:unit.Kind==Camp.Buff?3:0;
-            if(side!=lastSide || returning!=unit.returning || lastLevel!=unit.Xp.Level)
+            bool armorHit=unit.visibleArmor>=0&&unit.visibleArmor<armorSeen;
+            armorSeen=unit.visibleArmor;
+            if(armorHit)hitUntil=Time.unscaledTime+.65f;
+            if(Time.unscaledTime<hitUntil)
             {
+                caption.text=T("hud.armorHit",armorSeen);
+                caption.style.color=(Color)new Color32(90,220,255,255);
+                lastSide=-1;
+            }
+            else if(side!=lastSide || returning!=unit.returning || lastLevel!=unit.Xp.Level)
+            {
+                caption.style.color=StyleKeyword.Null;
                 Color fillColor=unit.returning?Color.gray:side==1?new Color32(68,225,212,255):
                     side==2?new Color32(255,180,72,255):side==3?new Color32(94,176,252,255):new Color32(253,88,85,255);
                 bar.style.backgroundColor=fillColor;

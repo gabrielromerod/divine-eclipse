@@ -83,7 +83,7 @@ namespace DivineEclipse.Tools
             surface.Nickname="N";
             yield return States(Page.Setup,"BAD_NICKNAME");
             app.Profile("Northstar","PE","Zeus").GetAwaiter().GetResult();
-            yield return States(Page.Tutorial,"SCENE_UNAVAILABLE");
+            app.Tutorial();yield return States(Page.Tutorial,"SCENE_UNAVAILABLE");
             // Only the isolated test account has a synthetic completion.
             app.CompleteTutorial().GetAwaiter().GetResult();
             yield return States(Page.Home);

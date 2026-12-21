@@ -9,7 +9,7 @@ namespace DivineEclipse.Experience
         string trackedRoom;
         bool retrying,sawSudden,watching,gettingEnd,notifiedWait;
         long disconnectedAt;
-        float retryIn,suddenVisible,resultPoll;
+        float retryDelay,retryIn,suddenVisible,resultPoll;
         public bool Watching=>watching;
         public bool FieldReady;
         public long ResumeLeft=>Math.Max(0,disconnectedAt+Rules.reconnectSeconds-Now);
@@ -109,7 +109,7 @@ namespace DivineEclipse.Experience
         {
             if(Flow.Here!=Page.Reconnecting)
             {
-                disconnectedAt=Now;retryIn=2;
+                disconnectedAt=Now;retryDelay=1;retryIn=Live?.5f:2;
                 host.Input(default);
                 Flow.Go(Page.Reconnecting);
                 return;
@@ -177,7 +177,7 @@ namespace DivineEclipse.Experience
             }
             finally
             {
-                if(Generation==gen){retryIn=4;retrying=false;}
+                if(Generation==gen){retryIn=Live?retryDelay:4;retryDelay=Math.Min(4,retryDelay*2);retrying=false;}
             }
         }
         void ExplainExit()

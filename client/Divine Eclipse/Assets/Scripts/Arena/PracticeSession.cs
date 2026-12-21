@@ -122,7 +122,7 @@ namespace DivineEclipse.Arena
             Clock.Advance();
             foreach(var u in Units)
             {
-                u.moving=false;
+                u.velocity=default;u.moving=false;
                 if(!u.Alive)
                 {
                     if(u.Kind!=Camp.Buff||Now<u.respawnAt)continue;
@@ -186,7 +186,7 @@ namespace DivineEclipse.Arena
                     slide=slide+new GroundPoint(normal.z,-normal.x)*(u.Speed*Dt*.76f);
                 step=Surface.Move(prior,slide);
             }
-            u.position=step;
+            u.velocity=(step-prior)*(1f/Dt);u.position=step;
             float traveled=step.Distance(prior);
             u.distance+=traveled;
             u.moving=traveled>.0001f;

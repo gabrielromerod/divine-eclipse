@@ -12,7 +12,7 @@ namespace DivineEclipse.Experience
         public async Task<QueueReply> Queue(long stake,bool fillBots,long[] pieces=null)
         {
             await Wait();
-            Require(User!=null&&User.tutorial,"TUTORIAL_REQUIRED");
+            Require(User!=null,"UNAUTHORIZED");
             Require(!User.queued&&run==null,"ALREADY_IN_MATCH");
             Require(stake>=0&&stake<=Rules.maxEntryStake,"STAKE_OUT_OF_RANGE");
             Require(User.balance>=stake+Rules.ticket,"BALANCE_SHORT");
