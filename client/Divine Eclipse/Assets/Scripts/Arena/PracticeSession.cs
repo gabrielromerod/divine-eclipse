@@ -131,6 +131,9 @@ namespace DivineEclipse.Arena
                 }
                 if(!before && Clock.Combat)u.Brain.think=0;
                 if(Now>=u.shieldEnd)u.shield=0;
+                if(u.Kind==Camp.Boss)ScaleBoss(u);
+                if(u.Hero && Now-u.lastDamage>=Combat.regenDelay && u.hp<u.MaxHp)
+                    u.hp+=u.MaxHp*Combat.regenFraction*Dt;
                 u.hp=Math.Min(u.MaxHp,u.hp);
                 Sample(u);
             }
@@ -217,7 +220,11 @@ namespace DivineEclipse.Arena
                 if(Sees(u,from)) Remember(u,from);
                 else u.Brain.think=0;
             }
+            if(u.Hero && from!=null && from.Hero)
+                amount*=from.Kit.role==Role.Mage || from.Kit.role==Role.Support ? Combat.rangedPvP : Combat.meleePvP;
+            if(from!=null && from.Kind==Camp.Boss)amount*=from.bossDamageScale;
             amount*=u.Resistance;
+            if(amount>0)u.lastDamage=Now;
             if(Filter!=null && u.Hero && Clock.Combat)amount=Filter.Absorb(from,u,amount);
             float absorbed=Math.Min(amount,u.shield);
             u.shield-=absorbed;
@@ -233,6 +240,29 @@ namespace DivineEclipse.Arena
             }
             return prior-u.hp;
         }
+        void ScaleBoss(Fighter boss)
+        {
+            int count=0;
+            for(int i=0;i<Population;i++)
+                if(Units[i].Alive && Units[i].position.Distance(boss.position)<=Combat.bossJoinRadius)count++;
+            int extra=Math.Max(0,count-1);
+            float scale=1+extra*Combat.bossExtraHp;
+            if(scale==boss.bossHealthScale)return;
+            boss.hp*=scale/boss.bossHealthScale;
+            boss.bossHealthScale=scale;
+            boss.bossDamageScale=1+extra*Combat.bossExtraDamage;
+        }
+
+        public void CaptureHeal(int holder)
+        {
+            var u=Units[holder];
+            if(!u.Alive || !u.Hero)return;
+            float amount=Math.Min(u.MaxHp-u.hp,u.MaxHp*Combat.altarHeal);
+            if(amount<=0)return;
+            u.hp+=amount;
+            Tell(Signal.Heal,u,amount:amount,other:u);
+        }
+
         void Award(Fighter source,Fighter victim)
         {
             if(victim.Hero)

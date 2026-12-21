@@ -42,6 +42,7 @@ namespace DivineEclipse.Match
                 if (hiddenBefore) unit.position = goal[index];
                 if (!unit.Alive && row.hp > 0) unit.position = goal[index];
                 unit.direction = new GroundPoint(row.dx, row.dz);
+                if(unit.Kind==Camp.Boss && row.max>0)unit.bossHealthScale=row.max/unit.Creature.hp;
                 unit.hp = row.hp;
                 unit.shield = row.shield;
                 unit.slot = row.slot;

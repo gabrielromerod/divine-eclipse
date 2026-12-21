@@ -108,9 +108,9 @@ namespace Divine.Combat
                 if (!Game.Surface.Path(Here,destination,route))
                 { fight.Steer(wallet,default); return; }
             }
-            while (corner < route.Count && Here.Distance(route[corner]) < stride*.75f) corner++;
+            while (corner < route.Count && Here.Distance(route[corner]) < .005f) corner++;
             var towards = (corner < route.Count ? route[corner] : destination) - Here;
-            fight.Steer(wallet,towards.Unit);
+            fight.Steer(wallet,stride>0 && towards.Length<stride ? towards*(1f/stride) : towards.Unit);
         }
     }
 }

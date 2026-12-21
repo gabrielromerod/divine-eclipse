@@ -22,6 +22,12 @@ namespace DivineEclipse.Experience
         }
         void ApplyRoom(MatchReply info)
         {
+            if(info?.players!=null && info.mode=="simulated" && Current.Phase==Phase.Funding &&
+                !info.players.Any(p=>p.wallet==User.wallet))
+            {
+                User.openMatchId=null;
+                throw new InvalidOperationException("FUNDING_CLOSED");
+            }
             if(info?.players==null||info.mode!=PaymentMode||info.players.Length!=Rules.roomSize||!info.players.Any(p=>p.wallet==User.wallet))
                 throw new InvalidOperationException("BAD_RESPONSE");
             clockOffset=info.now-DateTimeOffset.UtcNow.ToUnixTimeSeconds();

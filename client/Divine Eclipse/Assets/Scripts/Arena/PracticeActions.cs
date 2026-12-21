@@ -77,7 +77,7 @@ namespace DivineEclipse.Arena
                     && u.position.Distance(selected.position)<=range && Surface.Clear(u.position,selected.position)
                     ?selected:Assisted(u,range);
                 if(target==null && slot==0)return false;
-                aim=target?.position??u.position;
+                aim=target?.position??u.position+u.direction*range;
             }
             aim=ClampAim(u.position,aim,range);
             if(spec.shape==Shape.Bolt && u.position.Distance(aim)<.01f)

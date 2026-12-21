@@ -1,4 +1,5 @@
 using Divine.Core;
+using Divine.Api.Composition;
 
 namespace Divine.Api.Endpoints
 {
@@ -34,7 +35,8 @@ namespace Divine.Api.Endpoints
                 curve = new { baseDurability = ArmorCurve.BaseDurability, maxGain = ArmorCurve.MaxGain, midpoint = ArmorCurve.Midpoint },
                 roomSize = MatchDirector.RoomSize,
                 botFillSeconds = config.GetValue<int>("BotFillSeconds"),
-                fundingSeconds = MatchTiming.FundingSeconds,
+                fundingSeconds = config.Sign(),
+                receiptGraceSeconds = config.Grace(),
                 preparationSeconds = MatchTiming.PreparationSeconds,
                 combatEndSeconds = MatchTiming.CombatEndSeconds,
                 suddenDeathSeconds = MatchTiming.SuddenDeathSeconds,

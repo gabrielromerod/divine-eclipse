@@ -13,6 +13,7 @@ namespace DivineEclipse.Experience
     public sealed partial class JourneySurface
     {
         public PracticeSession FieldGame;
+        public Camera FieldCamera;
         public Action LeaveBattle;
         public Action NextView;
         public Func<string> Watching;
@@ -34,6 +35,7 @@ namespace DivineEclipse.Experience
                 Btn(card,"go.home",()=>App.Go(Page.Home));return;
             }
             back=MatchMenu;
+            var arrows=new FieldArrows(page);
             var armor=Box(page,"hud-armor row","pieces");
             void SizeArmor()=>armor.EnableInClassList("trimmed",safe.resolvedStyle.width<1050);
             SizeArmor();
@@ -74,6 +76,7 @@ namespace DivineEclipse.Experience
                 next=age+.09f;SizeArmor();
                 if(FieldGame==null)return;
                 var world=match.World;
+                arrows.Draw(FieldCamera,FieldGame,App);
                 for(int i=0;i<values.Length;i++)
                 {
                     long remaining=match.Pieces.ElementAtOrDefault(i);

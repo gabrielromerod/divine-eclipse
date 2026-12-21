@@ -4,6 +4,9 @@ namespace Divine.Core
     internal sealed class PhaseClock
     {
         private long _fundingStart;
+        private long _fundingDuration = MatchTiming.FundingSeconds;
+
+        public void FundingWindow(long seconds) => _fundingDuration = seconds;
         private long _matchStart;
         private long _suddenDeathStart;
 
@@ -19,7 +22,7 @@ namespace Divine.Core
             switch (state)
             {
                 case MatchState.Funding:
-                    return now - _fundingStart >= MatchTiming.FundingSeconds ? MatchState.Cancelled : state;
+                    return now - _fundingStart >= _fundingDuration ? MatchState.Cancelled : state;
                 case MatchState.Preparation:
                     return now - _matchStart >= MatchTiming.PreparationSeconds ? MatchState.Combat : state;
                 case MatchState.Combat:
@@ -36,7 +39,7 @@ namespace Divine.Core
         {
             switch (state)
             {
-                case MatchState.Funding: return _fundingStart + MatchTiming.FundingSeconds;
+                case MatchState.Funding: return _fundingStart + _fundingDuration;
                 case MatchState.Preparation: return _matchStart + MatchTiming.PreparationSeconds;
                 case MatchState.Combat: return _matchStart + MatchTiming.CombatEndSeconds;
                 case MatchState.SuddenDeath: return _suddenDeathStart + MatchTiming.SuddenDeathSeconds;

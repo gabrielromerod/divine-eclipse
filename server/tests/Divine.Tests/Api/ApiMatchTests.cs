@@ -47,15 +47,19 @@ namespace Divine.Tests.Api
         }
 
         [Fact]
-        public async Task LatePaymentCancelsAndRefundsThoseWhoPaid()
+        public async Task SimulatedTimeoutReplacesOnlyUnpaidSeats()
         {
             using ApiTable t = await ApiTable.SeatFour();
             await t.PayAll("zeus", "pacha");
             await t.Rig.Advance(MatchTiming.FundingSeconds);
 
-            Assert.Equal("Cancelled", await t.State());
-            var me = await ApiRig.Json(await t.Players["pacha"].GetAsync("/me"));
-            Assert.Equal(30_000_000, me.GetProperty("balance").GetInt64());
+            Assert.Equal("Preparation", await t.State());
+            var me = await ApiRig.Json(await t.Players["ra"].GetAsync("/me"));
+            Assert.Equal(JsonValueKind.Null,me.GetProperty("openMatchId").ValueKind);
+            Assert.Equal(30_000_000,me.GetProperty("balance").GetInt64());
+            var paid = await ApiRig.Json(await t.Players["pacha"].GetAsync("/me"));
+            Assert.Equal(t.MatchId,paid.GetProperty("openMatchId").GetString());
+            Assert.Equal(13_000_000,paid.GetProperty("balance").GetInt64());
         }
 
         [Fact]

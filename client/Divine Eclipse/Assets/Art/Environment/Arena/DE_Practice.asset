@@ -1491,7 +1491,7 @@ MonoBehaviour:
       specialDamage: 0
       specialCooldown: 0
     boss:
-      hp: 1375
+      hp: 1525
       damage: 53
       speed: 3.5
       attackRange: 2.5
@@ -1525,6 +1525,14 @@ MonoBehaviour:
     engageRange: 10
     castRecovery: 0.21
     arrival: 0.36
+    regenDelay: 10
+    regenFraction: 0.0075
+    altarHeal: 0.03
+    rangedPvP: 0.65
+    meleePvP: 1.4
+    bossJoinRadius: 10
+    bossExtraHp: 0.45
+    bossExtraDamage: 0.15
   climate:
     ticksPerSecond: 30
     preparation: 120

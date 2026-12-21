@@ -121,6 +121,11 @@ namespace DivineEclipse.Visuals
             var human=game.Player;
             Ring(human.position,.65f,human.Hidden?Friendly:Gold,.095f);
             if(aimSlot>0 && human.Xp.Unlocked(aimSlot))Outline(game,human,aimSlot,point,Aim);
+            if(aimSlot>0 && human.Xp.Unlocked(aimSlot) && human.Kit.actions[aimSlot].Offensive)
+            {
+                var lockOn=game.Assisted(human,game.Reach(human,aimSlot));
+                if(lockOn!=null && point.Distance(lockOn.position)<.1f)Ring(lockOn.position,.8f,Danger,.115f);
+            }
             if(attacking)
             {
                 Ring(human.position,human.Stats.range,new Color(1,.83f,.48f,.71f),.05f);

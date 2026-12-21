@@ -64,11 +64,28 @@ namespace Divine.Combat
                 if (Step(start,grid.Cell(candidate))) { from = candidate; continue; }
                 var slideX = new GroundPoint(candidate.x,from.z);
                 var slideZ = new GroundPoint(from.x,candidate.z);
-                if (d.x != 0 && Step(start,grid.Cell(slideX))) from = slideX;
-                else if (d.z != 0 && Step(start,grid.Cell(slideZ))) from = slideZ;
+                if (d.x != 0 && Step(start,grid.Cell(slideX)) && Math.Abs(d.x)>=Math.Abs(d.z)*.15f) from = slideX;
+                else if (d.z != 0 && Step(start,grid.Cell(slideZ)) && Math.Abs(d.z)>=Math.Abs(d.x)*.15f) from = slideZ;
+                else if (Tangent(from,d,out var next)) from=next;
                 else break;
             }
             return from;
+        }
+
+        // On a head-on collision the projected step is zero. Probe one whole cell
+        // to either side so a short stride cannot oscillate within a blocked cell.
+        private bool Tangent(GroundPoint from,GroundPoint d,out GroundPoint next)
+        {
+            var side = new GroundPoint(-d.z,d.x).Unit;
+            foreach (int sign in new[]{1,-1})
+            {
+                var dir=side*sign;
+                if (!Along(from,from+dir*Math.Max(d.Length,1f/grid.Scale),true)) continue;
+                next=from+dir*d.Length;
+                return true;
+            }
+            next=from;
+            return false;
         }
 
         public bool Path(GroundPoint from,GroundPoint to,List<GroundPoint> corners)

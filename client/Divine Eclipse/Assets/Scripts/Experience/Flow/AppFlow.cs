@@ -42,8 +42,8 @@ namespace DivineEclipse.Experience
             Add(Page.Wallet,Page.Home,Page.Activity,Page.Stake);
             Add(Page.Stake,Page.Queue,Page.Home,Page.Wallet,Page.Tutorial);
             Add(Page.Queue,Page.Home,Page.Stake,Page.Draft,Page.Payment,Page.Loading,Page.Cancelled);
-            Add(Page.Draft,Page.Payment,Page.Home,Page.Loading,Page.Cancelled);
-            Add(Page.Payment,Page.Draft,Page.Home,Page.Loading,Page.Cancelled);
+            Add(Page.Draft,Page.Queue,Page.Payment,Page.Home,Page.Loading,Page.Cancelled);
+            Add(Page.Payment,Page.Queue,Page.Draft,Page.Home,Page.Loading,Page.Cancelled);
             Add(Page.Loading,Page.Match,Page.Reconnecting,Page.Abandoned,Page.Cancelled,Page.Home,Page.Eliminated,
                 Page.SuddenDeath,Page.Victory,Page.Defeat,Page.Results,Page.Draft,Page.Payment);
             Add(Page.Match,Page.Reconnecting,Page.Abandoned,Page.Eliminated,Page.SuddenDeath,

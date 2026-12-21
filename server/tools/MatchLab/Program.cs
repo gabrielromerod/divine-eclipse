@@ -7,6 +7,7 @@ using Divine.Fakes;
 using Divine.MatchLab;
 
 // Disposable process, compiled separately. No .env discovery, operator routes or environment-based service overrides.
+if(args.Length==1 && args[0]=="sanity"){Sanity.Run();return;}
 var lab=FundedLab.Parse(args);
 if (!int.TryParse(args[1],out int port) || port < 1024 || port > 65535 ||
     !Path.IsPathRooted(args[2])) throw new ArgumentException("Expected local <port> <absolute database path>.");

@@ -57,6 +57,13 @@ namespace Divine.Core
             _roster.SetLoadout(player, pieces);
         }
 
+        // Absolute deadline from room creation, never extended by retries.
+        public void FundingWindow(long seconds)
+        {
+            Guard.Require(State == MatchState.Funding, "WRONG_STATE");
+            _phases.FundingWindow(seconds);
+        }
+
         public void Join(string player, long stake)
         {
             Guard.Require(State == MatchState.Open, "WRONG_STATE");

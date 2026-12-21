@@ -107,6 +107,8 @@ error.EXIT_CHANGED	The match changed. Review your current status before leaving.
 error.WRONG_STATE	The match has moved on. Refresh your status to continue.
 error.PAYMENT_REJECTED	Your signature was declined. You have not been charged.
 error.PAYMENT_EXPIRED	The funding deadline passed. Check the refund below.
+error.FUNDING_CLOSED	Your funding window closed. Paid tickets in cancelled rooms are refunded automatically. Queue again when ready.
+hud.edgeDistance	{0} m
 error.QUEUE_TIMEOUT	No match was found. Join the queue again.
 error.BAD_REQUEST	Check the information you entered and try again.
 error.BAD_NICKNAME	Use 2 to 20 characters for your nickname.
@@ -619,7 +621,7 @@ hud.carry	Carrying {0}   ·   {1}   ·   Find green
 hud.relic	Center   {0}/{1} s   ·   {2}
 hud.options	Match menu
 hud.unpaused	The match keeps running while this panel is open.
-hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Aim with Q, E and R or drag a skill. On a controller use the left stick, X, the bumpers and Y.
+hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Aim with the mouse and release Q, E or R (2–4). Tap a skill to target the nearest enemy or drag to aim. On a controller use the left stick, X, the bumpers and Y.
 hud.abandon	Abandon match
 hud.abandonQuestion	Leave your champion behind?
 hud.risk	The match continues. Other players split your {0} in earnings and excess armor. You get back up to {1} in intact armor at settlement. Your {2} ticket is nonrefundable.{3}

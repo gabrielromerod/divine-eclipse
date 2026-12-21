@@ -255,7 +255,7 @@ namespace DivineEclipse.Visuals
             float range=Session.Reach(p,slot);
             if(motion.sqrMagnitude>.01f)return p.position+Direction(motion)*range;
             if(p.Kit.actions[slot].shape==Arena.Shape.Aid)return p.position;
-            return Session.Assisted(p,range)?.position??p.position;
+            return Session.Assisted(p,range)?.position??p.position+p.direction*range;
         }
         void ReleaseTouch(int slot,Vector2 motion)
         {
@@ -266,6 +266,9 @@ namespace DivineEclipse.Visuals
         void Request(int slot,GroundPoint target,bool assist)
         {
             var p=Session.Player;
+            var delta=target-p.position;
+            float reach=Session.Reach(p,slot);
+            if(delta.Length>reach)target=p.position+delta.Unit*reach;
             if(Link!=null){Link.Ability(slot,target,assist);return;}
             if(Session.Cast(p,slot,target,assist)){hud.Refresh();return;}
             if(!p.Xp.Unlocked(slot))hud.Toast(T("practice.need",Session.Awards.thresholds[slot==2?1:3]),1.1f);
@@ -281,9 +284,9 @@ namespace DivineEclipse.Visuals
                 if(keyboard.wKey.isPressed||keyboard.upArrowKey.isPressed)input.y+=1;
                 if(keyboard.sKey.isPressed||keyboard.downArrowKey.isPressed)input.y-=1;
                 if(keyboard.spaceKey.wasPressedThisFrame)attackTap=true;
-                if(keyboard.qKey.wasPressedThisFrame)aimKey=1;
-                if(keyboard.eKey.wasPressedThisFrame)aimKey=2;
-                if(keyboard.rKey.wasPressedThisFrame)aimKey=3;
+                if(keyboard.qKey.wasPressedThisFrame||keyboard.digit2Key.wasPressedThisFrame)aimKey=1;
+                if(keyboard.eKey.wasPressedThisFrame||keyboard.digit3Key.wasPressedThisFrame)aimKey=2;
+                if(keyboard.rKey.wasPressedThisFrame||keyboard.digit4Key.wasPressedThisFrame)aimKey=3;
             }
             var pad=Gamepad.current;
             if(pad!=null)
@@ -312,10 +315,15 @@ namespace DivineEclipse.Visuals
             {
                 selectedSlot=aimKey;
                 hud.Hint(aimKey);
-                bool assist=AssistKeyboard || mouse==null || hud.OverControl(pixel) || OverOverlay?.Invoke(pixel)==true || !GroundUnder(pixel,out aim);
+                bool assist=AssistKeyboard || mouse==null;
+                var caster=Session.Player;
+                float reach=Session.Reach(caster,aimKey);
                 if(assist)aim=TouchTarget(aimKey,default);
+                else if(!GroundUnder(pixel,out aim))aim=caster.position+caster.direction*reach;
+                else if(aim.Distance(caster.position)>reach)aim=caster.position+(aim-caster.position).Unit*reach;
                 var key=keyboard==null?null:aimKey==1?keyboard.qKey:aimKey==2?keyboard.eKey:keyboard.rKey;
-                if(key==null || !key.isPressed)
+                var digit=keyboard==null?null:aimKey==1?keyboard.digit2Key:aimKey==2?keyboard.digit3Key:keyboard.digit4Key;
+                if(key==null || (!key.isPressed && !digit.isPressed))
                 {
                     Request(aimKey,aim,assist);aimKey=selectedSlot=-1;hud.Hint(-1);
                 }

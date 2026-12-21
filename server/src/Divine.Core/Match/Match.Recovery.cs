@@ -7,6 +7,11 @@ namespace Divine.Core
     {
         public MatchTime? Timeline => _clock as MatchTime;
         public long Now => _clock.NowSeconds;
+        internal void Substitute(string player,string bot)
+        {
+            Guard.Require(State==MatchState.Funding,"WRONG_STATE");
+            _roster.Substitute(player,bot);
+        }
         public bool Live => IsPlaying;
 
         // A single clock edge can expire all remaining humans. Decide the winner after the batch.
