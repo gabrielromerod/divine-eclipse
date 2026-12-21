@@ -26,6 +26,26 @@ public partial class CombatTests
         return me.locked;
     }
 
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(2)]
+    public void FractionalAimCannotUseAConcealedSecondSample(int hint)
+    {
+        var (fight, me) = Crowd();
+        var game = fight.Game;
+        var history = new AimHistory(game);
+        var rival = game.Units[2];
+        var cursor = rival.position;
+        game.Units[1].position = new GroundPoint(79, -79);
+        history.Save(game, 1);
+        rival.position = new GroundPoint(79, 79);
+        history.Save(game, 2);
+        rival.position = cursor;
+        history.Save(game, 3);
+        Assert.Equal(2, history.Resolve(game, me, cursor, 1, 3, hint).target);
+        Assert.Equal(-1, history.Resolve(game, me, cursor, 1, 3, hint, 1).target);
+    }
+
     [Fact]
     public void ATargetHintOnlyChoosesAmongTargetsTheCursorAlreadyAccepts()
     {

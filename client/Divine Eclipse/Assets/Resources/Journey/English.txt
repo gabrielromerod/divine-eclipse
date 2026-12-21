@@ -1648,3 +1648,7 @@ wallet.extension	Only installed desktop extensions are available.
 wallet.phantom	Phantom
 wallet.metamask	MetaMask
 hud.armorHit	Armor {0}
+hud.socketMs	   Socket {0:0} ms
+hud.feltMs	   Felt {0:0} ms
+hud.confirmedMs	   Confirmed {0:0} ms
+hud.networkStats	{0:0} FPS   Network {1:0} ms{2}{3}{4}   Jitter {5:0} ms

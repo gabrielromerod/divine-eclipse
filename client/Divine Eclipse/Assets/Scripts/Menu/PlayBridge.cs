@@ -68,10 +68,10 @@ namespace DivineEclipse.Menu
             stats.style.display=UnityEngine.UIElements.DisplayStyle.Flex;
             sampleTime+=Time.unscaledDeltaTime;sampleFrames++;
             if(sampleTime<.5f)return;
-            var socket=live.BrowserMs>0?$"   Socket {live.BrowserMs:0} ms":"";
-            var response=felt!=null&&felt.FeltMs>0?$"   Felt {felt.FeltMs:0} ms":"";
-            var confirmed=felt!=null&&felt.ConfirmMs>0?$"   Confirmed {felt.ConfirmMs:0} ms":"";
-            stats.text=$"{sampleFrames/sampleTime:0} FPS   Network {live.PingMs:0} ms{socket}{response}{confirmed}   Jitter {live.JitterMs:0} ms";
+            var socket=live.BrowserMs>0?Words.T("hud.socketMs",live.BrowserMs):"";
+            var response=felt!=null&&felt.FeltMs>0?Words.T("hud.feltMs",felt.FeltMs):"";
+            var confirmed=felt!=null&&felt.ConfirmMs>0?Words.T("hud.confirmedMs",felt.ConfirmMs):"";
+            stats.text=Words.T("hud.networkStats",sampleFrames/sampleTime,live.PingMs,socket,response,confirmed,live.JitterMs);
             sampleTime=0;sampleFrames=0;
         }
         float connectingTime;

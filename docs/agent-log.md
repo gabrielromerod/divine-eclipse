@@ -177,3 +177,11 @@ Added two Edit Mode tests for a quick and a held key with prediction on. Unity E
 With the user's approval, merged main ca17aebe before opening a pull request. The only conflict was this log, and both sides were kept. Main brought no server change and one client change, the website intro film.
 
 Rechecked on the merged tree: server 343/343 in Debug and Release, Node 13/13, Unity Edit Mode 172/172 with the report writer skipped, Play Mode 5/5 in the graphical Editor, UI audit and prototype sync clean. Four simulated matches settled with zero residue and no errors. The WebGL release build finished in 237 s with zero errors and six warnings, and a match at a simulated 200 ms ran at 60 FPS. The intro film plays only on the public site, so it was not exercised here. No deployment or Devnet transaction.
+
+### PR 1 review · 2026-12-21
+
+Plan to test fractional targeting across concealment, correct any visibility leak, and rerun server, transport, Unity and sync checks before merging. No deployment.
+
+Both cursor search and explicit target hints accepted a concealed second sample in a fractional rewind. Both regression cases failed before the fix and passed after requiring visibility at both endpoints. The HUD audit caught literal network labels in PlayBridge. Moved all four formats into English.txt and refreshed the audit.
+
+Final local checks passed on December 21. Server Debug and Release each passed 345 tests. Node passed 13 online and 37 offline ledger tests using the matching locked dependencies and existing compiled ledger fixture. Unity passed 172 Edit Mode tests (explicit WriteLatencyReport skipped) and 5 Play Mode tests. The Editor returned zero before a shutdown EPIPE in its helper log. Prototype sync, UI audit and whitespace checks passed. No new WebGL build, deployment, physical device or international route test in this review.

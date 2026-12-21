@@ -47,7 +47,8 @@ namespace Divine.Combat
             float blend = tick < now && _at[next] == tick+1 ? Math.Clamp(fraction,0,999)/1000f : 0;
             GroundPoint Seen(int id) => blend > 0 ? _positions[n,id]+(_positions[next,id]-_positions[n,id])*blend : _positions[n,id];
             // Visible to this player then and now, a rival, and reachable in a straight line.
-            bool Valid(Fighter target) => _seen[n,who.Id,target.Id] && game.Rival(who,target) && game.Sees(who,target);
+            bool Valid(Fighter target) => _seen[n,who.Id,target.Id] &&
+                (blend == 0 || _seen[next,who.Id,target.Id]) && game.Rival(who,target) && game.Sees(who,target);
             int unit = -1;
             float best = game.Combat.formation;
             if (hint >= 0 && hint < game.Units.Length && hint != who.Id && Valid(game.Units[hint]) &&

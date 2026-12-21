@@ -139,7 +139,7 @@ The [latency decision](decisions/2026-12-21-latency-netcode.md) added the fields
 | `you.ack`, `you.held` | The last `Input.seq` the server applied and the steps simulated since. Replay local movement for the time the server has not simulated yet. This acknowledges movement only. |
 | `you.castId`, `you.castState` | The answer to the last `Attack` or `Ability` that carried `c`. State 1 is buffered, 2 started, 3 rejected. Roll a predicted animation back only on 3. |
 | `you.pace` | The player's current speed as a share of normal speed, so local movement honors roots, slows and haste. |
-| `target` | The unit the player picked. The server uses it only when the cursor is within formation distance of that unit's position at `tick`, the unit was visible then and is now, and it is a rival in range with a clear line. Otherwise the server searches near the cursor as before. |
+| `target` | The unit the player picked. The server uses it only when the cursor is within formation distance of that unit's position at `tick`, the unit was visible at every sample used for interpolation and is visible now, and it is a rival in range with a clear line. Otherwise the server searches near the cursor as before. |
 | `Welcome.net.buffer` | A request that arrives up to this many steps before its cooldown, recovery or current action ends is held and starts on the first step it is allowed. Range, sight and line are checked on that step. Nothing starts early. |
 
 The client may show its own windup animation, sound and first effect when the player presses. Damage, impact, healing, death, XP, cooldowns and rewards come only from the server.
