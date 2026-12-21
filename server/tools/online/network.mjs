@@ -58,10 +58,10 @@ export class Player {
     return room;
   }
   post(row){if(this.ws?.readyState===1){this.ws.send(JSON.stringify(row));this.orders++;}}
-  async resume(brain) {
+  async resume(brain,options={}) {
     const ws=this.ws=new WebSocket(this.base.replace(/^http/,'ws')+'/ws/matches/'+this.id);
     let ready=false;
-    ws.onopen=()=>this.post({type:'Resume',token:this.#token,lastSeq:this.events.size});
+    ws.onopen=()=>this.post({...options,type:'Resume',token:this.#token,lastSeq:this.events.size});
     ws.onerror=()=>{this.failed=true;};
     ws.onmessage=e=>{
       if(ws!==this.ws)return;

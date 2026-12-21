@@ -56,13 +56,16 @@ namespace DivineEclipse.Arena
         static GroundPoint ClampAim(GroundPoint from,GroundPoint to,float range)
             => (to-from).Norm2>range*range ? from+(to-from).Unit*range:to;
 
-        public bool Cast(Fighter u,int slot,GroundPoint aim,bool assist=false,int preferred=-1)
+        // Every check a cast must pass, with no side effects. Cast uses it, and a networked client
+        // uses it to start its own animation before the server answers.
+        // With timing off, cooldown and recovery are left to the caller, which knows its own delay.
+        public bool Preview(Fighter u,int slot,ref GroundPoint aim,bool assist,int preferred,out Fighter target,bool timing=true)
         {
-            if(Finished||!u.Hero||!u.Ready(slot))return false;
+            target=null;
+            if(Finished||!u.Hero||(timing?!u.Ready(slot):!u.Alive||!u.Xp.Unlocked(slot)))return false;
             ActionSpec spec=u.Kit.actions[slot];
             if(spec.shape==Shape.Dash && Now<u.rootEnd)return false;
             float range=Reach(u,slot);
-            Fighter target=null;
             if(spec.self)aim=u.position;
             else if(spec.shape==Shape.Aid && !spec.group)
             {
@@ -82,8 +85,14 @@ namespace DivineEclipse.Arena
             aim=ClampAim(u.position,aim,range);
             if(spec.shape==Shape.Bolt && u.position.Distance(aim)<.01f)
                 aim=u.position+u.direction*range;
-            if((spec.shape==Shape.Area||spec.shape==Shape.Trap||spec.shape==Shape.Aid)
-                && !Surface.Clear(u.position,aim))return false;
+            return !((spec.shape==Shape.Area||spec.shape==Shape.Trap||spec.shape==Shape.Aid)
+                && !Surface.Clear(u.position,aim));
+        }
+
+        public bool Cast(Fighter u,int slot,GroundPoint aim,bool assist=false,int preferred=-1)
+        {
+            if(!Preview(u,slot,ref aim,assist,preferred,out var target))return false;
+            ActionSpec spec=u.Kit.actions[slot];
             u.slot=slot;
             u.aim=aim;
             u.locked=target?.Id??-1;

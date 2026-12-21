@@ -29,7 +29,9 @@ namespace DivineEclipse.Menu
         public string JournalFolder=>Path.Combine(Application.persistentDataPath,"Journey","offline");
         IGameBackend Create(Adapter mode)
         {
-            return mode==Adapter.Live?new LiveBackend(Settings.address):
+            return mode==Adapter.Live?new LiveBackend(Settings.address){PredictMovement=Settings.predictMovement,
+                    PredictAbilities=Settings.predictAbilities,AdaptiveInterpolation=Settings.adaptiveInterpolation,
+                    Protocol2=Settings.protocol2}:
                 new MockBackend(new JournalStore(JournalFolder),latency:Settings.delayMilliseconds);
         }
 #if UNITY_WEBGL && !UNITY_EDITOR

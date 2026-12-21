@@ -21,6 +21,8 @@ namespace DivineEclipse.Net
     [Serializable] public sealed class UnitRow
     {
         public int id, slot, level, team, durability;
+        // Protocol 2: which groups of fields this row carries. See UnitState on the server.
+        public int f;
         public string name;
         public bool hero, alive, hidden, masked, moving;
         public float x, z, dx, dz, hp, max, shield;
@@ -37,6 +39,10 @@ namespace DivineEclipse.Net
     [Serializable] public sealed class YouRow
     {
         public int unit, xp;
+        // Movement acknowledgment and cast status are separate channels.
+        public int ack, castId, castState;
+        public long held;
+        public float pace;
         public float[] cooldowns;
         public long[] armorLeft;
     }
@@ -63,6 +69,8 @@ namespace DivineEclipse.Net
     [Serializable] public sealed class SnapshotMessage
     {
         public long step;
+        // 2 when the frame carries only what changed, field by field. Absent on the first protocol.
+        public int v;
         public bool delta, reuseWorld;
         public double seconds;
         public ZoneRow zone;
@@ -73,7 +81,10 @@ namespace DivineEclipse.Net
         public int[] armor;
     }
 
-    [Serializable] public sealed class WelcomeMessage { public long armor, earnings; }
+    // What the server's latency features allow. Absent on an older server, so everything reads false.
+    [Serializable] public sealed class NetRow { public bool ack, casts, target, v2; public int buffer; }
+
+    [Serializable] public sealed class WelcomeMessage { public long armor, earnings; public NetRow net; }
 
     [Serializable] public sealed class BalanceMessage { public long armor, earnings; }
 

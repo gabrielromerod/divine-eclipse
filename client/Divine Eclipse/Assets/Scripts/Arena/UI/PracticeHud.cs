@@ -12,6 +12,16 @@ namespace DivineEclipse.Arena.UI
     [RequireComponent(typeof(PanelRenderer))]
     public sealed class PracticeHud : MonoBehaviour
     {
+        // Use the same visibility, obstruction and range checks as a touch tap.
+        public static Fighter QuickTarget(PracticeSession game,int slot,double elapsed,float tapWindow)
+        {
+            if(elapsed>tapWindow)return null;
+            var caster=game.Player;
+            var spec=caster.Kit.actions[slot];
+            if(spec.self || spec.shape==Shape.Aid || !spec.Offensive)return null;
+            return game.Assisted(caster,game.Reach(caster,slot));
+        }
+
         public PracticeCatalog catalog;
         public event Action<string,int> Enter;
         public event Action Skip,Pause,Resume,Exit;
@@ -394,7 +404,7 @@ namespace DivineEclipse.Arena.UI
             for(int i=0;i<4;i++)
             {
                 bool locked=!u.Xp.Unlocked(i);
-                float left=u.Remaining(i);
+                float left=Prediction!=null?Prediction.Remaining(i):u.Remaining(i);
                 Toggle(times[i],locked || left>0);
                 if(!locked && left<=0){casts[i].RemoveFromClassList("dim");continue;}
                 times[i].EnableInClassList("locked",locked);
@@ -404,6 +414,8 @@ namespace DivineEclipse.Arena.UI
             Region(u,clock);
             radar.MarkDirtyRepaint();
         }
+        /// <summary>Set in a networked match: the cooldown shown is the larger of the server's and the predicted one.</summary>
+        [NonSerialized] public CastPrediction Prediction;
         void Region(Fighter u,PracticeClock clock)
         {
             var g=u.ground;

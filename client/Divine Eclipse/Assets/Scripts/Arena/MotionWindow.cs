@@ -8,6 +8,8 @@ namespace DivineEclipse.Arena
         readonly GroundPoint[] distances=new GroundPoint[64];
         readonly float[] spans=new float[64];
         int end,count;
+        // Longest stretch of own movement replayed on top of a server position.
+        public float Limit=.20f;
         public void Clear(){end=count=0;}
         public void Record(GroundPoint distance,float seconds)
         {
@@ -17,7 +19,7 @@ namespace DivineEclipse.Arena
         }
         public GroundPoint Recent(float seconds)
         {
-            float left=Mathf.Clamp(seconds,0,.20f);
+            float left=Mathf.Clamp(seconds,0,Limit);
             GroundPoint moved=default;
             for(int i=1;i<=count && left>0;i++)
             {

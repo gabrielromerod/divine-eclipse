@@ -36,9 +36,11 @@ namespace Divine.Api.Realtime
         }
 
         /// <summary>The first message after Resume: rules, roster and the player's full state.</summary>
-        public object Welcome(MatchEntry entry) => new
+        public object Welcome(MatchEntry entry, Divine.Combat.NetcodeOptions? net = null) => new
         {
             type = "Welcome",
+            // The latency features this server offers. A client uses one only when its own switch is on too.
+            net = net == null ? null : new { ack = net.InputAck, casts = net.CastStatus, buffer = net.CastBufferSteps, target = net.TargetHint, v2 = net.Protocol2 },
             rulesVersion = Endpoints.PublicEndpoints.RulesVersion,
             match = MatchViews.Describe(entry),
             you = _wallet,

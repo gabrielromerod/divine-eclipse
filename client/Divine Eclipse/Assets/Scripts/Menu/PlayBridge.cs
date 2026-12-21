@@ -15,7 +15,6 @@ namespace DivineEclipse.Menu
         bool attached;
         float sampleTime;
         int sampleFrames;
-        string transportStats;
         readonly FrameBudget budget=new FrameBudget();
 #if UNITY_WEBGL && !UNITY_EDITOR
         UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset webAsset;
@@ -48,18 +47,32 @@ namespace DivineEclipse.Menu
             Debug.Log($"Web quality {budget.Tier} scale {current.renderScale:F2} shadows {current.shadowDistance:F1}");
 #endif
         }
-        void OnGUI()
+        UnityEngine.UIElements.Label stats;
+        PredictedLink felt;
+        // One retained label, rewritten twice a second. "Network" is the round trip the connection gives.
+        // "Felt" is press to first response on screen and "Confirmed" is press to the server's own Start.
+        void ShowStats()
         {
-            if(!attached||App==null||App.Flow.Here!=Page.Match||!(App.Controls is LiveBackend live))return;
-            if(Event.current.type!=EventType.Repaint)return;
-            sampleTime+=Time.unscaledDeltaTime;sampleFrames++;
-            if(sampleTime>=.5f)
+            bool shown=attached&&App!=null&&App.Flow.Here==Page.Match&&App.Controls is LiveBackend&&ArenaView?.hud?.Root!=null;
+            if(!shown){if(stats!=null)stats.style.display=UnityEngine.UIElements.DisplayStyle.None;return;}
+            var live=(LiveBackend)App.Controls;
+            if(stats==null)
             {
-                var socket=live.BrowserMs>0?$"   Socket {live.BrowserMs:0} ms":"";
-                transportStats=$"{sampleFrames/sampleTime:0} FPS   Ping {live.PingMs:0} ms{socket}   Jitter {live.JitterMs:0} ms";
-                sampleTime=0;sampleFrames=0;
+                stats=new UnityEngine.UIElements.Label{pickingMode=UnityEngine.UIElements.PickingMode.Ignore};
+                var look=stats.style;
+                look.position=UnityEngine.UIElements.Position.Absolute;look.right=8;look.bottom=4;look.fontSize=12;
+                look.color=new Color(1,1,1,.85f);look.unityTextAlign=TextAnchor.LowerRight;
+                look.textShadow=new UnityEngine.UIElements.TextShadow{offset=new Vector2(1,1),blurRadius=1,color=new Color(0,0,0,.8f)};
             }
-            GUI.Label(new Rect(Mathf.Max(0,Screen.width-335),Screen.height-24,330,22),transportStats??"");
+            if(stats.parent!=ArenaView.hud.Root)ArenaView.hud.Root.Add(stats);
+            stats.style.display=UnityEngine.UIElements.DisplayStyle.Flex;
+            sampleTime+=Time.unscaledDeltaTime;sampleFrames++;
+            if(sampleTime<.5f)return;
+            var socket=live.BrowserMs>0?Words.T("hud.socketMs",live.BrowserMs):"";
+            var response=felt!=null&&felt.FeltMs>0?Words.T("hud.feltMs",felt.FeltMs):"";
+            var confirmed=felt!=null&&felt.ConfirmMs>0?Words.T("hud.confirmedMs",felt.ConfirmMs):"";
+            stats.text=Words.T("hud.networkStats",sampleFrames/sampleTime,live.PingMs,socket,response,confirmed,live.JitterMs);
+            sampleTime=0;sampleFrames=0;
         }
         float connectingTime;
         public event Action OnFieldOpened;
@@ -117,6 +130,7 @@ namespace DivineEclipse.Menu
                 }
             }
             GuideFrame(dt);
+            ShowStats();
         }
         partial void ResetPresentation(){LeaveGuide();}
         partial void DisposePresentation(){RestoreBudget();StopGuide();}
@@ -152,6 +166,7 @@ namespace DivineEclipse.Menu
             yield return null;
             if(ticket!=revision||view!=ArenaView)yield break;
             var link=new RoomLink(this);
+            felt=link.Net;
             var build=view.AttachField(link.Game,link,(index,count)=>{
                 ScreenUI.Placed=index;ScreenUI.FieldTotal=count;
             });
@@ -204,9 +219,11 @@ namespace DivineEclipse.Menu
             readonly MenuController host;
             PlayerJourney app=>host.App;
             readonly SnapshotMirror mirror;
-            SnapshotMessage received;
             WorldRow seen;
-            float stamp;
+            readonly PredictedLink net;
+            public PredictedLink Net=>net;
+            public CastPrediction Casts=>net?.Casts;
+            static double Clock=>Time.realtimeSinceStartupAsDouble;
             public RoomLink(MenuController owner)
             {
                 host=owner;
@@ -228,23 +245,24 @@ namespace DivineEclipse.Menu
                 Game=PracticeSession.ForMatch(view.world.Map,new UnitySurface(),climate,data.progression,data.combat,
                     ids.Select(i=>roster[i].champion).ToArray());
                 mirror=new SnapshotMirror(Game,Enumerable.Range(0,roster.Length).Select(i=>Array.IndexOf(ids,i)).ToArray());
+                if(app.Controls is INetFeed feed)net=new PredictedLink(Game,mirror,feed);
+            }
+            void Take(SnapshotMessage frame,double now)
+            {
+                net.Take(frame,now);
+                WorldMirror.Armor(Game,mirror,frame.armor);
             }
             public void Advance(float dt)
             {
                 var model=app.Match;
-                if(model.Snapshot!=null&&mirror!=null)
+                double now=Clock;
+                if(model.Snapshot!=null&&net!=null)
                 {
-                    var frame=model.Snapshot;
-                    if(received!=frame)
-                    {
-                        received=frame;stamp=Time.unscaledTime;
-                        if(frame.seconds>=Game.Climate.preparation&&!Game.Clock.Combat)Game.Skip();
-                        SyncTime(frame.seconds);
-                        mirror.Apply(frame,(app.Controls as LiveBackend)?.PingMs??0);
-                        WorldMirror.Armor(Game,mirror,frame.armor);
-                    }
-                    SyncTime(received.seconds+Math.Min(.3,Time.unscaledTime-stamp));
-                    mirror.Smooth(dt);
+                    // A burst after a stall keeps every sample for interpolation. Only its newest frame sets the state.
+                    while(model.Frames.Count>1)net.Sample(model.Frames.Dequeue(),now);
+                    if(model.Frames.Count>0)model.Frames.Clear();
+                    if(net.Received!=model.Snapshot)Take(model.Snapshot,now);
+                    net.Smooth(dt,now);
                 }
                 if(model.World!=seen)
                 {
@@ -254,25 +272,29 @@ namespace DivineEclipse.Menu
                 while(model.Notices.Count>0)
                 {
                     var item=model.Notices.Dequeue();
-                    if(mirror!=null&&item.unit>=0)mirror.Replay(item);
+                    // A Start or Release the prediction already showed for the local champion is not played twice.
+                    if(net!=null&&item.unit>=0&&!net.Shown(item,now))mirror.Replay(item);
                     host.MatchNotice(item);
                 }
-            }
-            void SyncTime(double time)
-            {
-                var target=Math.Min(time,Game.Clock.DurationSeconds);
-                while(!Game.Clock.Finished&&target-Game.Clock.MatchSeconds+.00001>=Game.Clock.Step)
-                    Game.Clock.Advance();
+                net?.Settle(now);
             }
             public void Steer(GroundPoint axis)
             {
                 if(host.steering)return;
                 if(axis.Norm2>.01f&&app.Forging)app.Interrupt();
-                mirror?.Steer(axis);
-                app.Controls.Input(axis);
+                if(net!=null)net.Steer(axis);else app.Controls.Input(axis);
             }
-            public void Attack(GroundPoint at){app.Interrupt();app.Controls.Attack(at);}
-            public void Ability(int slot,GroundPoint at,bool assist){app.Interrupt();app.Controls.Ability(slot,at,assist);}
+            public void Attack(GroundPoint at)=>Attack(at,-1);
+            public void Attack(GroundPoint at,int target)
+            {
+                app.Interrupt();
+                if(net!=null)net.Attack(at,target,Clock);else app.Controls.Attack(at);
+            }
+            public void Ability(int slot,GroundPoint at,bool assist)
+            {
+                app.Interrupt();
+                if(net!=null)net.Ability(slot,at,assist,Clock);else app.Controls.Ability(slot,at,assist);
+            }
             public void Quit()=>host.ScreenUI.Back();
         }
     }
