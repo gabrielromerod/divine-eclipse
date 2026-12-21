@@ -21,6 +21,8 @@ namespace DivineEclipse.Net
     [Serializable] public sealed class UnitRow
     {
         public int id, slot, level, team, durability;
+        // Protocol 2: which groups of fields this row carries. See UnitState on the server.
+        public int f;
         public string name;
         public bool hero, alive, hidden, masked, moving;
         public float x, z, dx, dz, hp, max, shield;
@@ -67,6 +69,8 @@ namespace DivineEclipse.Net
     [Serializable] public sealed class SnapshotMessage
     {
         public long step;
+        // 2 when the frame carries only what changed, field by field. Absent on the first protocol.
+        public int v;
         public bool delta, reuseWorld;
         public double seconds;
         public ZoneRow zone;

@@ -19,6 +19,7 @@ namespace Divine.Api.Realtime
         private readonly CombatHub _hub;
         private long _lastEvent;
         private CombatFrame.Stream? _compact;
+        private FrameWriter.Baseline? _v2;
         private readonly string _matchId;
         private readonly SemaphoreSlim _sendLock = new SemaphoreSlim(1, 1);
         private ServerFeed? _feed;
@@ -70,7 +71,9 @@ namespace Divine.Api.Realtime
                 var room = _hub.Of(_matchId)?.Net ?? _hub.Net;
                 var all = new List<object> { feed.Welcome(entry, _hub.Net.For(room.CastBufferSteps, room.TargetHint)) };
                 all.AddRange(feed.Poll(entry));
-                if (message.TryGetProperty("compact",out var compact) && compact.ValueKind == JsonValueKind.True)
+                if (_hub.Net.Protocol2 && message.TryGetProperty("net", out var version) && version.ValueKind == JsonValueKind.Number && version.GetInt32() >= 2)
+                    _v2 = new FrameWriter.Baseline();
+                else if (message.TryGetProperty("compact",out var compact) && compact.ValueKind == JsonValueKind.True)
                     _compact = new CombatFrame.Stream();
                 _wallet = wallet;
                 _feed = feed;
@@ -82,6 +85,13 @@ namespace Divine.Api.Realtime
         private async Task Apply(string type, JsonElement message)
         {
             if (_wallet == null) throw new InvalidOperationException("UNAUTHORIZED");
+            _hub.Stats.Command();
+            if (type == "Ack" && _hub.Net.ReadPath)
+            {
+                // A ping probe changes nothing, so it is answered at once and measures the network alone.
+                await Send(new { type = "Acked", seq = message.TryGetProperty("seq", out var n) ? n.GetInt32() : 0 });
+                return;
+            }
             object? reply = _director.Run(() =>
             {
                 var e = _director.Get(_matchId);
@@ -89,50 +99,6 @@ namespace Divine.Api.Realtime
                 return RoomCommand.Apply(type, message, e, _wallet, _hub);
             });
             if (reply != null) await Send(reply);
-        }
-
-        private async Task Pump(CancellationToken stop)
-        {
-            using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(50));
-            int round = 0;
-            try
-            {
-                while (await timer.WaitForNextTickAsync(stop) && _socket.State == WebSocketState.Open)
-                {
-                    if (_feed == null) continue;
-                    try
-                    {
-                        if (!_director.Run(() => _director.Get(_matchId).Connections.Owns(_wallet!, _lease)))
-                        {
-                            _socket.Abort();
-                            return;
-                        }
-                        round++;
-                        if (_compact == null && round % 2 != 0) continue;
-                        object? frame = _director.Run(Frame);
-                        if (frame != null) await Send(frame);
-                        if (round % 10 != 0) continue;
-                        var news = _director.Run(() => _feed.Poll(_director.Get(_matchId)));
-                        foreach (object message in news) await Send(message);
-                    }
-                    catch (Exception error) when (error is not OperationCanceledException && error is not WebSocketException)
-                    {
-                        // One bad frame must not silence the player's connection.
-                        Console.Error.WriteLine("Realtime frame failed: " + error);
-                    }
-                }
-            }
-            catch (OperationCanceledException) { }
-            catch (WebSocketException) { }
-        }
-
-        private object? Frame()
-        {
-            MatchCombat? fight = _hub.Of(_matchId);
-            if (fight == null || _wallet == null) return null;
-            object frame = CombatFrame.For(fight, _director.Get(_matchId).Match, _wallet, _lastEvent, _compact);
-            _lastEvent = fight.Events.Count == 0 ? _lastEvent : fight.Events[^1].N;
-            return frame;
         }
 
         private async Task Send(object message)

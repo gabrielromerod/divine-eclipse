@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Linq;
 using Divine.Core;
@@ -23,8 +24,42 @@ namespace Divine.Combat
 
         public MatchCombat Of(string matchId) => _fights.TryGetValue(matchId, out var fight) ? fight.Fight : null;
 
+        private TaskCompletionSource<bool> _stepped = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public NetStats Stats { get; } = new NetStats();
+
+        private string _lead;
+
+        /// <summary>
+        /// Seconds until one live fight owes its next step, or null when none is live. The loop wakes on
+        /// that fight's own clock, so its steps run on time. Other rooms keep a fixed offset to it.
+        /// </summary>
+        public double? UntilNextStep()
+        {
+            if (_lead == null || !_fights.ContainsKey(_lead)) _lead = _fights.Keys.FirstOrDefault();
+            return _lead == null ? (double?)null : _fights[_lead].Fight.UntilNextStep;
+        }
+
+        /// <summary>Completes after the next pass over the fights, so a session can send right behind a step.</summary>
+        public Task NextStep => _stepped.Task;
+
         /// <summary>Steps every active fight. Call it many times a second under the match lock.</summary>
         public void Update(IEnumerable<MatchEntry> matches)
+        {
+            try { Step(matches); }
+            // Every session waits for this. A room that fails to step must not stop the frames of the others.
+            finally { Signal(); }
+        }
+
+        /// <summary>Wakes the sessions. A host that steps fights itself, like the match lab, calls it after each pass.</summary>
+        public void Signal()
+        {
+            var done = _stepped;
+            _stepped = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            done.TrySetResult(true);
+        }
+
+        private void Step(IEnumerable<MatchEntry> matches)
         {
             foreach (MatchEntry entry in matches)
             {

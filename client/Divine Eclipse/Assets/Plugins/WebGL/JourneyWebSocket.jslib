@@ -6,7 +6,8 @@ mergeInto(LibraryManager.library, {
         var events = [];
         s.onmessage = function(e) {
             var raw=e.data;
-            if(raw.indexOf('"type":"Acked"')>=0 && list[id]){
+            // Only a ping reply is inspected. Its type leads the message, so frames are not searched.
+            if(raw.charCodeAt(9)===65 && raw.lastIndexOf('{"type":"Acked"',0)===0 && list[id]){
                 var reply=JSON.parse(raw);
                 if(reply.seq===list[id].seq){
                     reply.browserMs=performance.now()-list[id].sent;
@@ -15,7 +16,7 @@ mergeInto(LibraryManager.library, {
             }
             events.push(raw);
         };
-        list[id] = { socket: s, pending: events };
+        list[id] = { socket: s, pending: events, head: 0 };
         return id;
     },
     JourneyState: function(id) {
@@ -26,7 +27,7 @@ mergeInto(LibraryManager.library, {
         var r = Module.journeySockets[id];
         if (r && r.socket.readyState === 1) {
             var raw=UTF8ToString(ptr);
-            if(raw.indexOf('"type":"Ack"')>=0){
+            if(raw.lastIndexOf('{"type":"Ack"',0)===0){
                 r.seq=JSON.parse(raw).seq;
                 r.sent=performance.now();
             }
@@ -35,8 +36,11 @@ mergeInto(LibraryManager.library, {
     },
     JourneyRead: function(id) {
         var r = Module.journeySockets[id];
-        if (!r || !r.pending.length) return 0;
-        var raw = r.pending.shift();
+        if (!r || r.head >= r.pending.length) return 0;
+        // Reading by index keeps a backlog after a hidden tab from shifting the whole array per message.
+        var raw = r.pending[r.head];
+        r.pending[r.head++] = null;
+        if (r.head === r.pending.length) { r.pending.length = 0; r.head = 0; }
         var size = lengthBytesUTF8(raw) + 1;
         var ptr = _malloc(size);
         stringToUTF8(raw, ptr, size);

@@ -15,7 +15,6 @@ namespace DivineEclipse.Menu
         bool attached;
         float sampleTime;
         int sampleFrames;
-        string transportStats;
         readonly FrameBudget budget=new FrameBudget();
 #if UNITY_WEBGL && !UNITY_EDITOR
         UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset webAsset;
@@ -48,18 +47,32 @@ namespace DivineEclipse.Menu
             Debug.Log($"Web quality {budget.Tier} scale {current.renderScale:F2} shadows {current.shadowDistance:F1}");
 #endif
         }
-        void OnGUI()
+        UnityEngine.UIElements.Label stats;
+        PredictedLink felt;
+        // One retained label, rewritten twice a second. "Network" is the round trip the connection gives.
+        // "Felt" is press to first response on screen and "Confirmed" is press to the server's own Start.
+        void ShowStats()
         {
-            if(!attached||App==null||App.Flow.Here!=Page.Match||!(App.Controls is LiveBackend live))return;
-            if(Event.current.type!=EventType.Repaint)return;
-            sampleTime+=Time.unscaledDeltaTime;sampleFrames++;
-            if(sampleTime>=.5f)
+            bool shown=attached&&App!=null&&App.Flow.Here==Page.Match&&App.Controls is LiveBackend&&ArenaView?.hud?.Root!=null;
+            if(!shown){if(stats!=null)stats.style.display=UnityEngine.UIElements.DisplayStyle.None;return;}
+            var live=(LiveBackend)App.Controls;
+            if(stats==null)
             {
-                var socket=live.BrowserMs>0?$"   Socket {live.BrowserMs:0} ms":"";
-                transportStats=$"{sampleFrames/sampleTime:0} FPS   Ping {live.PingMs:0} ms{socket}   Jitter {live.JitterMs:0} ms";
-                sampleTime=0;sampleFrames=0;
+                stats=new UnityEngine.UIElements.Label{pickingMode=UnityEngine.UIElements.PickingMode.Ignore};
+                var look=stats.style;
+                look.position=UnityEngine.UIElements.Position.Absolute;look.right=8;look.bottom=4;look.fontSize=12;
+                look.color=new Color(1,1,1,.85f);look.unityTextAlign=TextAnchor.LowerRight;
+                look.textShadow=new UnityEngine.UIElements.TextShadow{offset=new Vector2(1,1),blurRadius=1,color=new Color(0,0,0,.8f)};
             }
-            GUI.Label(new Rect(Mathf.Max(0,Screen.width-335),Screen.height-24,330,22),transportStats??"");
+            if(stats.parent!=ArenaView.hud.Root)ArenaView.hud.Root.Add(stats);
+            stats.style.display=UnityEngine.UIElements.DisplayStyle.Flex;
+            sampleTime+=Time.unscaledDeltaTime;sampleFrames++;
+            if(sampleTime<.5f)return;
+            var socket=live.BrowserMs>0?$"   Socket {live.BrowserMs:0} ms":"";
+            var response=felt!=null&&felt.FeltMs>0?$"   Felt {felt.FeltMs:0} ms":"";
+            var confirmed=felt!=null&&felt.ConfirmMs>0?$"   Confirmed {felt.ConfirmMs:0} ms":"";
+            stats.text=$"{sampleFrames/sampleTime:0} FPS   Network {live.PingMs:0} ms{socket}{response}{confirmed}   Jitter {live.JitterMs:0} ms";
+            sampleTime=0;sampleFrames=0;
         }
         float connectingTime;
         public event Action OnFieldOpened;
@@ -117,6 +130,7 @@ namespace DivineEclipse.Menu
                 }
             }
             GuideFrame(dt);
+            ShowStats();
         }
         partial void ResetPresentation(){LeaveGuide();}
         partial void DisposePresentation(){RestoreBudget();StopGuide();}
@@ -152,6 +166,7 @@ namespace DivineEclipse.Menu
             yield return null;
             if(ticket!=revision||view!=ArenaView)yield break;
             var link=new RoomLink(this);
+            felt=link.Net;
             var build=view.AttachField(link.Game,link,(index,count)=>{
                 ScreenUI.Placed=index;ScreenUI.FieldTotal=count;
             });
@@ -206,6 +221,7 @@ namespace DivineEclipse.Menu
             readonly SnapshotMirror mirror;
             WorldRow seen;
             readonly PredictedLink net;
+            public PredictedLink Net=>net;
             public CastPrediction Casts=>net?.Casts;
             static double Clock=>Time.realtimeSinceStartupAsDouble;
             public RoomLink(MenuController owner)

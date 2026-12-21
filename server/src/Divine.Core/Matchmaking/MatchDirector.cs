@@ -46,6 +46,15 @@ namespace Divine.Core
             lock (_gate) return Execute(action);
         }
 
+        /// <summary>
+        /// The same lock for work that only reads match state, such as building a frame. It skips the
+        /// store transaction, so sixty reads a second per player no longer wait on the database.
+        /// </summary>
+        public T Read<T>(Func<T> action)
+        {
+            lock (_gate) return action();
+        }
+
         public IReadOnlyCollection<MatchEntry> Matches => _matches.Values.ToList();
 
         public bool IsQueued(string wallet) => _queues.Values.Any(q => q.Contains(wallet));

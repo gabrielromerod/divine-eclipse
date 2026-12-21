@@ -66,7 +66,7 @@ namespace DivineEclipse.Experience
             lastFrameAt=Time.realtimeSinceStartupAsDouble;
             try
             {
-                await channel.Open(id,Api.Token,Math.Min(View(id).Seq,lastSeq),true);
+                await channel.Open(id,Api.Token,Math.Min(View(id).Seq,lastSeq),true,Protocol2?2:0);
                 if(channel!=socket)throw new OperationCanceledException();
                 // A connected transport alone cannot renew a lease. Wait for Welcome.
                 lastFrameAt=Time.realtimeSinceStartupAsDouble;
@@ -118,6 +118,8 @@ namespace DivineEclipse.Experience
         }
         void Handle(string raw)
         {
+            // Frames are most of the traffic. Their type is read from the first bytes, so each is parsed once.
+            if(raw.StartsWith("{\"type\":\"Snapshot\"",StringComparison.Ordinal)){Frame(raw);return;}
             var message=JsonUtility.FromJson<Typed>(raw);
             if(message.type=="Acked")
             {
@@ -130,33 +132,7 @@ namespace DivineEclipse.Experience
                 }
                 return;
             }
-            if(message.type=="Snapshot")
-            {
-                var frame=JsonUtility.FromJson<SnapshotMessage>(raw);
-                if(snapshotAt>0)
-                {
-                    double interval=lastFrameAt-snapshotAt;
-                    if(lastInterval>0)JitterMs=Mathf.Lerp(JitterMs,(float)Math.Abs(interval-lastInterval)*1000,.1f);
-                    lastInterval=interval;
-                }
-                snapshotAt=lastFrameAt;
-                if(frame.delta)
-                {
-                    var rows=(UnitRow[])Current.Snapshot.units.Clone();
-                    foreach(var row in frame.units)rows[row.id]=row;
-                    frame.units=rows;
-                    if(frame.reuseWorld)frame.world=Current.World;
-                }
-                Current.Snapshot=frame;Current.World=frame.world;
-                Current.Frames.Enqueue(frame);
-                while(Current.Frames.Count>16)Current.Frames.Dequeue();
-                if(frame.you!=null&&frame.you.armorLeft!=null)Current.Pieces=frame.you.armorLeft;
-                if(frame.events!=null)foreach(var item in frame.events)
-                    if(item.n>lastEvent){Current.Notice(item);lastEvent=item.n;}
-                var me=frame.you==null?null:frame.units?.FirstOrDefault(u=>u.id==frame.you.unit);
-                if(me!=null&&!me.alive&&!Current.Eliminated){Current.Eliminated=true;Changed?.Invoke();}
-                return;
-            }
+            if(message.type=="Snapshot"){Frame(raw);return;}
             var j=JObject.Parse(raw);
             switch(message.type)
             {
@@ -194,11 +170,23 @@ namespace DivineEclipse.Experience
         }
         static Dictionary<string,int> Shares(JToken o)=>o is JObject shares?
             shares.Properties().ToDictionary(p=>p.Name,p=>(int)p.Value):new Dictionary<string,int>();
-        void Post(JObject packet)
+        void Post(JObject packet)=>Post(packet.ToString(Newtonsoft.Json.Formatting.None));
+        void Post(string packet)
         {
             if(socket==null||!socket.Connected||!Current.Playing||Current.Eliminated||Current.Abandoned)return;
-            socket.Send(packet.ToString(Newtonsoft.Json.Formatting.None));
+            socket.Send(packet);
         }
+        // Movement and casts are the frequent commands. They are written directly, without a JSON tree.
+        readonly System.Text.StringBuilder command=new System.Text.StringBuilder(96);
+        System.Text.StringBuilder Begin(string type)
+        {
+            command.Length=0;
+            return command.Append("{\"type\":\"").Append(type).Append('"');
+        }
+        static System.Text.StringBuilder Field(System.Text.StringBuilder to,string name,float value)=>
+            to.Append(",\"").Append(name).Append("\":").Append(value.ToString("R",System.Globalization.CultureInfo.InvariantCulture));
+        static System.Text.StringBuilder Field(System.Text.StringBuilder to,string name,long value)=>
+            to.Append(",\"").Append(name).Append("\":").Append(value);
         public void Input(GroundPoint axis)
         {
             float now=Time.unscaledTime;
@@ -207,7 +195,9 @@ namespace DivineEclipse.Experience
             // Starting, stopping and sharp turns leave on the next frame. Small stick changes keep the 30 Hz slot.
             if(axis.Norm2>0&&lastMove.Norm2>0&&now<moveAt-(change>.09f?.017f:0))return;
             moveAt=now+.033f;lastMove=axis;
-            Post(new JObject{["type"]="Input",["mx"]=axis.x,["mz"]=axis.z,["seq"]=++MoveSeq});
+            var packet=Begin("Input");
+            Field(packet,"mx",axis.x);Field(packet,"mz",axis.z);Field(packet,"seq",(long)++MoveSeq);
+            Post(packet.Append('}').ToString());
         }
         public void Attack(GroundPoint aim)
         {
@@ -223,12 +213,13 @@ namespace DivineEclipse.Experience
         /// </summary>
         public void Cast(int slot,GroundPoint aim,bool assist,long tick,int fraction=0,int target=-1,int id=0)
         {
-            var packet=new JObject{["type"]=slot==0?"Attack":"Ability",["tick"]=tick,["x"]=aim.x,["z"]=aim.z};
-            if(slot!=0){packet["slot"]=slot;packet["assist"]=assist;}
-            if(fraction>0)packet["tf"]=fraction;
-            if(target>=0)packet["target"]=target;
-            if(id>0)packet["c"]=id;
-            Post(packet);
+            var packet=Begin(slot==0?"Attack":"Ability");
+            Field(packet,"tick",tick);Field(packet,"x",aim.x);Field(packet,"z",aim.z);
+            if(slot!=0){Field(packet,"slot",(long)slot);packet.Append(",\"assist\":").Append(assist?"true":"false");}
+            if(fraction>0)Field(packet,"tf",(long)fraction);
+            if(target>=0)Field(packet,"target",(long)target);
+            if(id>0)Field(packet,"c",(long)id);
+            Post(packet.Append('}').ToString());
         }
         public void ContractAccept(string id)=>Post(new JObject{["type"]="ContractAccept",["contractId"]=id});
         public void CoopPropose(string id,Dictionary<string,int> shares)

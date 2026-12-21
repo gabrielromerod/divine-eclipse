@@ -35,5 +35,15 @@ namespace Divine.Tests
             Assert.False(_hub.Of("m1")!.Net.TargetHint);
             Assert.Equal(MatchState.Combat, Seat.Match.State);
         }
+
+        [Fact]
+        public void ARoomThatFailsToStepDoesNotHoldBackTheFramesOfOthers()
+        {
+            var waiting = _hub.NextStep;
+            IEnumerable<MatchEntry> Broken() { yield return Seat; throw new InvalidOperationException("BROKEN_ROOM"); }
+            Assert.Throws<InvalidOperationException>(() => _hub.Update(Broken()));
+            Assert.True(waiting.IsCompletedSuccessfully);
+            Assert.False(_hub.NextStep.IsCompleted);
+        }
     }
 }

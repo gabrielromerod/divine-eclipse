@@ -6,7 +6,7 @@ import {Player, until} from "./network.mjs";
 import {spawn, execFileSync} from "node:child_process";
 import {once} from "node:events";
 import {createServer} from "node:net";
-import {mkdtempSync, openSync, writeFileSync, existsSync} from "node:fs";
+import {mkdtempSync, openSync, writeFileSync, existsSync, readFileSync} from "node:fs";
 import {join, dirname, resolve} from "node:path";
 import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
@@ -43,9 +43,9 @@ async function start(dir) {
   const server = spawn(dotnet, [dll], {cwd: dir, stdio: ["ignore", log, log], env: {
     PATH: process.env.PATH, HOME: dir, DOTNET_ROOT: process.env.DOTNET_ROOT, DOTNET_CLI_TELEMETRY_OPTOUT: "1",
     DIVINE_HOST: "127.0.0.1", DIVINE_PORT: String(port), Database: "Data Source=" + join(dir, "bench.db"),
-    Clock: "system", BotFillSeconds: "0", ZeroBotStakes: "true", LogLevel: "Warning", ...benchEnv()}});
+    Clock: "system", BotFillSeconds: "0", ZeroBotStakes: "true", LogLevel: process.env.BENCH_LOG || "Warning", ...benchEnv()}});
   await until(() => fetch(`http://127.0.0.1:${port}/config`).then(r => r.ok).catch(() => false), "API did not start", 30);
-  return {server, port};
+  return {server, port, log: join(dir, "api.log")};
 }
 // Forward only explicit netcode switches, so a flag can be measured on and off.
 function benchEnv() {
@@ -76,9 +76,15 @@ function watch(p) {
     if (m.type === "Welcome") view.welcome = m;
     if (m.type === "Acked" && view.acks.has(m.seq)) { view.rtt.push(at - view.acks.get(m.seq)); view.acks.delete(m.seq); }
     if (m.type !== "Snapshot") return;
-    if (m.delta) for (const row of m.units) view.units[row.id] = {...view.units[row.id], ...row};
-    else view.units = m.units.slice();
+    if (!m.delta) view.units = [];
+    for (const row of m.units) {
+      // Protocol 2 rows carry only the groups named in f. Rows of the first protocol are whole.
+      if (m.v >= 2) view.units[row.id] = row.f & 64 ? {...row, masked: true} : row.f === 63 ? row : {...view.units[row.id], ...row};
+      else view.units[row.id] = row;
+    }
     view.you = m.you ? {...view.you, ...m.you} : view.you;
+    // Protocol 2 sends cooldowns only when one changes, so they are counted down here as Unity does.
+    if (m.v >= 2 && m.you?.cooldowns) view.readyAt = m.you.cooldowns.map(left => at + left * 1000);
     view.step = m.step;
     view.frames.push(at);
     for (const event of m.events || []) view.events.push({at, ...event});
@@ -128,7 +134,8 @@ async function measure(view, lag, rtt, jitter, loss, pid) {
         pendingMove = {at: now, ...dir};
         view.send({type: "Input", mx: dir.dx, mz: dir.dz, seq: ++seq});
       }
-      const ready = slot => view.you?.cooldowns?.[slot] <= 0 && (view.you.unlocked?.[slot] ?? slot < 2);
+      const cool = slot => view.readyAt ? now >= view.readyAt[slot] + 50 : view.you?.cooldowns?.[slot] <= 0;
+      const ready = slot => cool(slot) && (view.you.unlocked?.[slot] ?? slot < 2);
       if ((!pendingCast || now - pendingCast.at > 1500) && me.slot < 0) {
         const rival = view.units.find(u => u && !u.masked && u.alive && u.id !== me.id && u.x != null && Math.hypot(u.x - me.x, u.z - me.z) < 6);
         const slot = rival && ready(0) ? 0 : ready(1) ? 1 : -1;
@@ -158,7 +165,7 @@ const columns = ["label", "rttSet", "condition", "champion", "ackP50", "ackP95",
 const rows = [columns.join(",")];
 for (const rtt of rtts) {
   const dir = mkdtempSync(join(tmpdir(), "divine-latency-"));
-  const {server, port} = await start(dir);
+  const {server, port, log} = await start(dir);
   const lag = createLag({target: port}).listen(0, "127.0.0.1");
   await once(lag, "listening");
   try {
@@ -179,6 +186,8 @@ for (const rtt of rtts) {
   } finally {
     lag.close();
     if (server.exitCode === null) { const stopped = once(server, "exit"); server.kill("SIGTERM"); await stopped; }
+    // With BENCH_LOG=Information the API writes its realtime counters every ten seconds.
+    for (const line of readFileSync(log, "utf8").split("\n")) if (line.includes("passes=")) console.log("# counters", rtt, line.slice(line.indexOf("passes=")));
   }
 }
 writeFileSync(out, rows.join("\n") + "\n");

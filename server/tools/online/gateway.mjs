@@ -39,6 +39,8 @@ function relay(req,socket,head,port){
   upstream.on("upgrade",(r,peer,bytes)=>{
     if(socket.destroyed||r.statusCode!==101){peer.destroy();return socket.destroy();}
     peer.setTimeout(0);
+    // Small realtime messages must not wait for Nagle's algorithm on either leg.
+    peer.setNoDelay(true);socket.setNoDelay(true);
     socket.write("HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: websocket\r\n"+
       "Sec-WebSocket-Accept: "+r.headers["sec-websocket-accept"]+"\r\n\r\n");
     if(bytes.length)socket.write(bytes);

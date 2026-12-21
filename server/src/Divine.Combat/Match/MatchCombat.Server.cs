@@ -7,6 +7,27 @@ namespace Divine.Combat
     public sealed partial class MatchCombat
     {
         private AimHistory _history;
+        private UnitState[] _rows;
+        private long _rowsStep = -1;
+
+        /// <summary>Seconds until the wall clock owes this fight its next step.</summary>
+        public double UntilNextStep
+        {
+            get
+            {
+                double steps = _wall.Elapsed.TotalSeconds * StepsPerSecond;
+                return (System.Math.Floor(steps) + 1 - steps) / StepsPerSecond;
+            }
+        }
+
+        /// <summary>Every unit's state for the current step, built once and shared by all viewers.</summary>
+        public UnitState[] Rows(bool fresh = false)
+        {
+            if (!fresh && _rowsStep == _steps && _rows != null) return _rows;
+            _rows = Game.Units.Select(u => UnitState.Of(u, this)).ToArray();
+            _rowsStep = _steps;
+            return _rows;
+        }
         private int[] _moveSeq;
         private long[] _moveStep;
         public NetcodeOptions Net { get; set; } = new NetcodeOptions();
