@@ -848,7 +848,7 @@ hud.carry	Carrying {0}   ·   {1}   ·   Find green
 hud.relic	Center   {0}/{1} s   ·   {2}
 hud.options	Match menu
 hud.unpaused	The match keeps running while this panel is open.
-hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Aim with the mouse and release Q, E or R (2–4). Tap a skill to target the nearest enemy or drag to aim. On a controller use the left stick, X, the bumpers and Y.
+hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Tap Q, E or R (2–4) to auto-aim offensive skills. Hold and release to aim with the mouse. Tap a skill to target the nearest enemy or drag to aim. On a controller use the left stick, X, the bumpers and Y.
 hud.abandon	Abandon match
 hud.abandonQuestion	Leave your champion behind?
 hud.risk	The match continues. Other players split your {0} in earnings and excess armor. You get back up to {1} in intact armor at settlement. Your {2} ticket is nonrefundable.{3}
@@ -1263,7 +1263,7 @@ practice.ai	AI champions
 practice.few	3
 practice.many	11
 practice.enter	Enter arena
-practice.keyboard	WASD or arrows to move    ·    Hold Space to attack    ·    Aim with the pointer and press Q, E or R
+practice.keyboard	WASD or arrows to move    ·    Hold Space to attack    ·    Tap Q/E/R to auto-aim · Hold to aim manually
 practice.drag	Drag a skill to aim    ·    Tap to assist
 practice.skip	Skip to combat
 practice.west	DESERT
@@ -1648,3 +1648,7 @@ wallet.extension	Only installed desktop extensions are available.
 wallet.phantom	Phantom
 wallet.metamask	MetaMask
 hud.armorHit	Armor {0}
+hud.socketMs	   Socket {0:0} ms
+hud.feltMs	   Felt {0:0} ms
+hud.confirmedMs	   Confirmed {0:0} ms
+hud.networkStats	{0:0} FPS   Network {1:0} ms{2}{3}{4}   Jitter {5:0} ms

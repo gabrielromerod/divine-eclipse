@@ -34,6 +34,7 @@ namespace Divine.MatchLab
                         director.Tick();
                         frame = 0;
                     }
+                    hub.Signal();
                     return 0;
                 });
         }

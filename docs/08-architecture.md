@@ -32,7 +32,8 @@ The [dedicated-server content settings](../client/Divine%20Eclipse/ProjectSettin
 
 - The initial authoritative server simulation rate is 30 Hz.
 - The Unity client targets 60 FPS on supported devices and offers a 30 FPS mode.
-- Predict local movement and interpolate remote states.
+- Predict local movement and interpolate remote states. The [latency decision](decisions/2026-12-21-latency-netcode.md) adds movement acknowledgments, cosmetic ability prediction, a three-step cast buffer and step-timed interpolation. The client shows a windup early. It never decides a hit, a cooldown or a reward.
+- Each step runs when its own clock says it is due and a frame follows two of every three steps. Reading a frame takes the match lock without a database transaction.
 - The server validates positions, damage, combat, and objectives. The client cannot award rewards.
 - MagicBlock records verifiable economic events independently of rendering and simulation rates.
 

@@ -13,6 +13,38 @@ namespace DivineEclipse.Arena.Tests
 {
     public class ArenaHudStates : RuntimeUITestFixture
     {
+        sealed class AimSurface : IArenaSurface
+        {
+            public bool blocked;
+            public float Height(GroundPoint p)=>0;
+            public GroundPoint Move(GroundPoint from,GroundPoint delta)=>from+delta;
+            public bool Clear(GroundPoint from,GroundPoint to)=>!blocked;
+            public bool Path(GroundPoint from,GroundPoint to,System.Collections.Generic.List<GroundPoint> corners)=>false;
+        }
+
+        [Test]
+        public void KeyboardTapFindsNearestRivalWhileHoldPreservesCursor()
+        {
+            var options=LoadAssetAtPath<PracticeCatalog>("Assets/Art/Environment/Arena/DE_PracticeCatalog.asset").settings;
+            var map=JsonUtility.FromJson<ArenaMap>(LoadAssetAtPath<TextAsset>("Assets/Art/Environment/Arena/DE_Eclipse_Layout.json").text);
+            var surface=new AimSurface();
+            var game=new PracticeSession(map,surface,options.climate,options.progression,options.combat,"Zeus",3);
+            game.Skip();
+            var hero=game.Player;
+            hero.position=new GroundPoint(0,0);
+            foreach(var unit in game.Units)if(unit!=hero)unit.position=new GroundPoint(50,50);
+            Assert.IsNull(PracticeHud.QuickTarget(game,1,0,.2f));
+            game.Units[1].position=new GroundPoint(4,0);
+            game.Units[2].position=new GroundPoint(2,0);
+            Assert.AreSame(game.Units[2],PracticeHud.QuickTarget(game,1,.1,.2f));
+            Assert.IsNull(PracticeHud.QuickTarget(game,1,.3,.2f));
+            surface.blocked=true;
+            Assert.IsNull(PracticeHud.QuickTarget(game,1,.1,.2f));
+            surface.blocked=false;
+            Assert.IsTrue(game.Cast(hero,1,game.Units[2].position,true));
+            Assert.AreEqual(game.Units[2].Id,hero.locked);
+        }
+
         Camera backgroundCamera;
         PracticeHud hud;
         GameObject instance;

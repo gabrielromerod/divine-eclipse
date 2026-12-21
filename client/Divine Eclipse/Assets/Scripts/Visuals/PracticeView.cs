@@ -45,6 +45,7 @@ namespace DivineEclipse.Visuals
             ResetStage();
             Session=game;Link=link;
             CreateStage("Journey");
+            Predict(link);
             props=new WorldProps(stage);
             hud.Select(game.Player.Name);hud.Population(game.Population-1);hud.Show(game);
             Present(0,true);
@@ -63,6 +64,12 @@ namespace DivineEclipse.Visuals
         int followed=-1;
         bool mouseBasic,attackTap,ended;
         int aimKey=-1;
+        double aimStarted;
+        void BeginAim(int slot)
+        {
+            aimKey=slot;
+            aimStarted=Time.unscaledTimeAsDouble;
+        }
         GroundPoint aim;
         int selectedSlot=-1;
         const float Distance=29.56f;
@@ -97,6 +104,7 @@ namespace DivineEclipse.Visuals
         {
             if(Session!=null)Session.OnNotice-=Notice;
             Link=null;
+            if(hud)hud.Prediction=null;
             Storm?.Dispose();Storm=null;
             strokes?.Dispose();strokes=null;
             if(stage){stage.gameObject.SetActive(false);Destroy(stage.gameObject);}
@@ -125,6 +133,7 @@ namespace DivineEclipse.Visuals
                 yield return null;
             }
             Session=game;Link=link;
+            Predict(link);
             props=new WorldProps(stage);
             hud.Select(game.Player.Name);hud.Population(game.Population-1);hud.Show(game);
             Present(0,true);
@@ -209,6 +218,24 @@ namespace DivineEclipse.Visuals
                 hud.CancelGestures();
             }
         }
+        /// <summary>A predicted windup or release for the local champion. Sound follows it. Never an outcome.</summary>
+        public event Action<Notice> Predicted;
+        // The local champion's pose, facing and cooldown display read the prediction. Nothing else does.
+        void Predict(IMatchLink link)
+        {
+            var casts=link?.Casts;
+            hud.Prediction=casts;
+            if(casts==null||actors==null)return;
+            actors[0].Prediction=casts;
+            casts.OnCue+=n=>
+            {
+                if(actors==null)return;
+                actors[0].Cue(n,Session.Clock.Now);
+                if(n.kind==Signal.Release)marks.Cue(Session,n);
+                Predicted?.Invoke(n);
+            };
+            casts.Cancelled+=()=>{if(actors!=null)actors[0].CancelCast();};
+        }
         void Notice(Notice n)
         {
             actors[n.subject].Cue(n,Session.Clock.Now);
@@ -286,9 +313,9 @@ namespace DivineEclipse.Visuals
                 if(keyboard.wKey.isPressed||keyboard.upArrowKey.isPressed)input.y+=1;
                 if(keyboard.sKey.isPressed||keyboard.downArrowKey.isPressed)input.y-=1;
                 if(keyboard.spaceKey.wasPressedThisFrame)attackTap=true;
-                if(keyboard.qKey.wasPressedThisFrame||keyboard.digit2Key.wasPressedThisFrame)aimKey=1;
-                if(keyboard.eKey.wasPressedThisFrame||keyboard.digit3Key.wasPressedThisFrame)aimKey=2;
-                if(keyboard.rKey.wasPressedThisFrame||keyboard.digit4Key.wasPressedThisFrame)aimKey=3;
+                if(keyboard.qKey.wasPressedThisFrame||keyboard.digit2Key.wasPressedThisFrame)BeginAim(1);
+                if(keyboard.eKey.wasPressedThisFrame||keyboard.digit3Key.wasPressedThisFrame)BeginAim(2);
+                if(keyboard.rKey.wasPressedThisFrame||keyboard.digit4Key.wasPressedThisFrame)BeginAim(3);
             }
             var pad=Gamepad.current;
             if(pad!=null)
@@ -317,10 +344,14 @@ namespace DivineEclipse.Visuals
             {
                 selectedSlot=aimKey;
                 hud.Hint(aimKey);
-                bool assist=AssistKeyboard || mouse==null;
+                bool automatic=AssistKeyboard || mouse==null;
+                var target=automatic?null:PracticeHud.QuickTarget(Session,aimKey,
+                    Time.unscaledTimeAsDouble-aimStarted,InputSystem.settings.defaultTapTime);
+                bool assist=automatic || target!=null;
                 var caster=Session.Player;
                 float reach=Session.Reach(caster,aimKey);
-                if(assist)aim=TouchTarget(aimKey,default);
+                if(target!=null)aim=target.position;
+                else if(automatic)aim=TouchTarget(aimKey,default);
                 else if(!GroundUnder(pixel,out aim))aim=caster.position+caster.direction*reach;
                 else if(aim.Distance(caster.position)>reach)aim=caster.position+(aim-caster.position).Unit*reach;
                 var key=keyboard==null?null:aimKey==1?keyboard.qKey:aimKey==2?keyboard.eKey:keyboard.rKey;
@@ -402,7 +433,7 @@ namespace DivineEclipse.Visuals
                             if(distance<best){best=distance;target=unit;}
                         }
                     }
-                    Link.Attack(target?.position??me.position);
+                    Link.Attack(target?.position??me.position,target?.Id??-1);
                 }
                 attackTap=false;
                 Link.Advance(Time.deltaTime);

@@ -136,3 +136,52 @@ The team deferred physical Android testing and approved integration, push and de
 Release correction and verification. The UI audit exited nonzero on three accented country names, two imported SDK prefabs and a raw armor caption. Moved the caption into the table and explicitly scoped the proper-name and vendor exceptions. Recheck passed, including 580 keys and 53 recordings. Final Unity rerun passed 151 Edit Mode and 4 Play Mode tests. The [production WebGL build](playtest/web-sfo3.json) finished in 242 s with zero errors and six warnings. The previous manual sessions predate this string-table adjustment.
 
 Pushed playtest-fixes 6fe5d4cc and merged into main 9d92c46b. The only conflict was the README status table. Kept both the release information and the playtest results. Client and server trees matched the branch. Switched SFO3 at 04:20:17 UTC on December 21, 2026. Three checks found no active room or outstanding entry, chain job, transfer or confirmation. Kept a database snapshot and prior binaries and game files in the private release area. Existing gateway, bot settings, ledger and service configuration remained in place. All 49 deployed API files matched the staging hashes. All 11 browser files fetched over public HTTPS matched the build. Both services were active with zero API restarts. Public /config returned four seats, simulated and Solana Devnet queues, MagicBlock, 60 seconds to sign and 15 seconds of conditional confirmation grace. No post-deployment wallet transaction or multiplayer round was performed.
+
+## Latency netcode · 2026-12-21
+
+Branch net/latency in its own worktree, cut from playtest-fixes 6fe5d4cc. Goal: make a 150–200 ms connection feel immediate with SFO3 hosting unchanged and the server fully authoritative. Extend SnapshotMirror, MotionWindow, CombatFrame and AimHistory. No rewrite. Economy, ledger, settlement, Solana, MagicBlock, wallet screens, combat numbers and the 30 Hz simulation stay as they are. No push, deploy or Devnet transaction.
+
+Plan, in two measured stages behind independent flags (server Netcode section, client GameSettings, advertised in Welcome.net):
+- Stage 0. Loopback link shaper (server/tools/online/lag.mjs), end-to-end bench (latency-bench.mjs) and a Unity Edit Mode link simulator. Baseline on unchanged behavior in docs/playtest/latency/before.csv for 50, 100, 150, 200 and 250 ms, each steady, with 15% jitter and with jitter plus 2% loss. WebSocket runs on TCP, so loss is a retransmission stall, never a reorder.
+- Stage 1, gameplay. Movement sequence acks for exact replay. Cosmetic-only ability prediction that never writes to the mirrored Fighter, confirmed by its own cast status channel. A 3-step server cast buffer. Step-timed interpolation with a 67–100 ms delay. Render-step aim rewind and a validated target hint inside the existing 200 ms window.
+- Stage 2, infrastructure. Lock-only read path for frames and Ack. Protocol 2 frames with a field mask that still sends max HP and level on change. Step-aligned pump. Client parse and merge without per-frame garbage.
+
+Targets: movement and ability animation response within 33 ms, own-position correction p95 under 20 cm, stable 60 FPS, zero duplicate ability effects, zero settlement regressions. Network ping is reported as measured and is not claimed as improved.
+
+The .NET SDK is not on PATH on this Mac. Used Unity's bundled SDK 10.0.303 (DotNetSdk under the 6000.7.0f1 Editor). Starting point 324/324 server tests. Baseline at 150 ms steady: Ack p50 151 ms, snapshots 20.0 Hz, input to first authoritative movement p50 207 ms, press to server Start p50 193 ms. Today the cast animation waits for that Start, so the felt delay equals it. Keyboard aim is still uncommitted in the playtest-fixes worktree and was not copied.
+
+### Latency netcode results · 2026-12-21
+
+Stage 1 and Stage 2 are separate commits on net/latency. SnapshotMirror moved from Match/ to Experience/Mirror/ so the Edit Mode tests can reach it. Decision: docs/decisions/2026-12-21-latency-netcode.md. Tables: docs/playtest/latency/README.md.
+
+Checks: server 343/343 in Debug and Release, Unity Edit Mode 170/170 with the on-demand report writer skipped, Node 13/13, prototype sync and UI audit clean. The Stage 1 commit alone passed 334/334 and 167/167. Four simulated matches with ten network players ran to settlement through the gateway: every account closed at zero, payouts plus reserve equaled the pot, no protocol errors, and one player reconnected mid-match in each of two matches. These matches are not seeded, so payouts were not compared with a run of the earlier code. The only change under Divine.Core is MatchDirector.Read.
+
+Found while testing:
+- The 33 ms loop timer drifted against the 33.33 ms step, so steps ran 0–33 ms late in a slow sweep. The loop now wakes on the fight's clock.
+- Sessions that wait for a step signal stopped when a room threw, or when a host stepped fights itself (MatchLab's FastClock). The signal now fires in a finally block, the lab sends it, and the wait is bounded at 100 ms.
+- The interpolation delay assumed 50 ms between samples. The real largest gap is two steps, 67 ms. With on-time frames that caused 4 to 10% late frames until the delay was sized from the real gap.
+- The WebGL player has its own MatchSocket, which Edit Mode never compiles. Its Open lacked the protocol parameter and the player build failed until it was added.
+- Protocol 2 sends cooldowns only when they change. The bench first waited for the next whole frame to see one end, so it cast late. It now counts them down as Unity does, and stage2.csv comes from that version.
+- The Confirmed readout kept the time of a refused press and showed up to 491 ms while the socket measured 204 ms. A refusal now clears it.
+
+A WebGL release build succeeded. It read the pinned web3.js from the playtest-fixes worktree through DE_SOLANA_WEB3, because server/tools/chain has no node_modules here. Browser results at a simulated 177 and 200 ms are in docs/playtest/latency/README.md. No push, deployment or Devnet transaction.
+
+### Laptop ability targeting on net/latency · 2026-12-21
+
+With the user's approval, copied the uncommitted keyboard-aim change from the playtest-fixes worktree: PracticeHud.QuickTarget, PracticeView.BeginAim, two English strings, its Play Mode test, its row in docs/17 and its decision. The browser intro film in the same worktree is separate work and was not copied. That worktree was only read.
+
+Added two Edit Mode tests for a quick and a held key with prediction on. Unity Edit Mode 172/172 with the report writer skipped, Play Mode 5/5 in the graphical Editor, server 343/343, UI audit and prototype sync clean. Batch Play Mode stalled at WaitForEndOfFrame again, so that run was stopped. A WebGL release build at a simulated 200 ms sent four taps to the nearest rival and three holds to the cursor. The server accepted all seven.
+
+### Merge of main into net/latency · 2026-12-21
+
+With the user's approval, merged main ca17aebe before opening a pull request. The only conflict was this log, and both sides were kept. Main brought no server change and one client change, the website intro film.
+
+Rechecked on the merged tree: server 343/343 in Debug and Release, Node 13/13, Unity Edit Mode 172/172 with the report writer skipped, Play Mode 5/5 in the graphical Editor, UI audit and prototype sync clean. Four simulated matches settled with zero residue and no errors. The WebGL release build finished in 237 s with zero errors and six warnings, and a match at a simulated 200 ms ran at 60 FPS. The intro film plays only on the public site, so it was not exercised here. No deployment or Devnet transaction.
+
+### PR 1 review · 2026-12-21
+
+Plan to test fractional targeting across concealment, correct any visibility leak, and rerun server, transport, Unity and sync checks before merging. No deployment.
+
+Both cursor search and explicit target hints accepted a concealed second sample in a fractional rewind. Both regression cases failed before the fix and passed after requiring visibility at both endpoints. The HUD audit caught literal network labels in PlayBridge. Moved all four formats into English.txt and refreshed the audit.
+
+Final local checks passed on December 21. Server Debug and Release each passed 345 tests. Node passed 13 online and 37 offline ledger tests using the matching locked dependencies and existing compiled ledger fixture. Unity passed 172 Edit Mode tests (explicit WriteLatencyReport skipped) and 5 Play Mode tests. The Editor returned zero before a shutdown EPIPE in its helper log. Prototype sync, UI audit and whitespace checks passed. No new WebGL build, deployment, physical device or international route test in this review.

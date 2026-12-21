@@ -20,7 +20,7 @@ The server enforces the grace period and restores local match state using [SQLit
 
 ### Server downtime
 
-Freeze every active clock, including reconnect windows. A player who was already offline keeps their remaining time. A previously connected player gets a fresh 60 seconds after restoration. Downtime never counts toward abandonment. Cancel under the rules below if downtime exceeds ten minutes or if recovery cannot preserve money exactly. See the [recovery decision](decisions/2026-12-17-online-recovery.md).
+A room journals the cast buffer and target hint values its fight started with, and recovery replays the room with those values even if the [server switches](decisions/2026-12-21-latency-netcode.md#switches) changed in between. Freeze every active clock, including reconnect windows. A player who was already offline keeps their remaining time. A previously connected player gets a fresh 60 seconds after restoration. Downtime never counts toward abandonment. Cancel under the rules below if downtime exceeds ten minutes or if recovery cannot preserve money exactly. See the [recovery decision](decisions/2026-12-17-online-recovery.md).
 
 The [simulated phone test](22-diagnosis.md#physical-four-seat-recovery) resumed after a USB interruption. The handset accepted a contract after reconnecting and received its earnings at settlement.
 

@@ -100,6 +100,10 @@ The dates record when the decisions were documented. The source incorporates rou
 | [§9 · MVP scope](09-mvp-scope.md) | [Hackathon MVP](decisions/2026-12-16-mvp-scope.md) · [MVP acceptance criteria](decisions/2026-12-16-acceptance.md) |
 | [§10 · Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) | [Reconnection and abandonment](decisions/2026-12-16-reconnection.md) · [Server failure and refunds](decisions/2026-12-16-cancellation-refunds.md) |
 
+## Latency netcode
+
+The `net/latency` branch makes a 150–200 ms connection respond on the press while the server keeps authority. See the [decision](decisions/2026-12-21-latency-netcode.md) and the [measurements](playtest/latency/README.md). It includes the [laptop ability targeting](decisions/2026-12-21-keyboard-aim.md) change.
+
 ## Playtest candidate
 
 See the local playtest candidate for timing, movement, controls, boss scaling and the balance sample. See the [decision](decisions/2026-12-21-playtest.md) and [release notes](playtest/README.md).

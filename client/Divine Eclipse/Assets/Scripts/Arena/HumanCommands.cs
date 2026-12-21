@@ -8,12 +8,18 @@ namespace DivineEclipse.Arena
         float Absorb(Fighter from,Fighter victim,float amount);
     }
 
+    // What became of a networked cast request. Only the player who sent it is told.
+    public enum CastState { None, Buffered, Started, Rejected }
+
     // What one human asked for since the last step: where to move and at most one cast.
     public sealed class UnitCommand
     {
         public GroundPoint move,aim;
         public int cast=-1,preferred=-1;
         public bool assist;
+        // A request that arrives just before its cooldown ends may wait this many steps.
+        public int id,hold;
+        public CastState state;
     }
 
     public enum MarkerKind { Loot, Altar, Sanctuary, Relic, LostRelic, Cache, Shop }
@@ -52,12 +58,25 @@ namespace DivineEclipse.Arena
             if(Humans.Contains(unit))Of(unit).move=move;
         }
 
-        // A cast request, consumed by the next step.
-        public void Order(int unit,int slot,GroundPoint aim,bool assist,int preferred=-1)
+        // A cast request, consumed by the next step. With hold it may wait for its cooldown instead of being dropped.
+        public void Order(int unit,int slot,GroundPoint aim,bool assist,int preferred=-1,int id=0,int hold=0)
         {
             if(!Humans.Contains(unit))return;
             var c=Of(unit);
             c.cast=slot;c.aim=aim;c.preferred=preferred;c.assist=assist;
+            c.id=id;c.hold=hold;c.state=CastState.Buffered;
+        }
+
+        // The newest request id from this unit and what happened to it.
+        public (int id,CastState state) CastOf(int unit)=>
+            commands.TryGetValue(unit,out var c)&&c.id!=0?(c.id,c.state):(0,CastState.None);
+
+        // True when the cast fails only because its cooldown, recovery or current cast ends within the hold.
+        bool Soon(Fighter u,int slot,int steps)
+        {
+            if(Finished||!u.Alive||!u.Xp.Unlocked(slot))return false;
+            double open=System.Math.Max(u.ready[slot],u.Busy?u.release+Combat.castRecovery:u.recovery);
+            return open>Now && open-Now<=steps*Dt+.000001;
         }
 
         // A client mirror of a server match replays what the server reports through the same event.
@@ -70,7 +89,11 @@ namespace DivineEclipse.Arena
                 if(!commands.TryGetValue(id,out var c))continue;
                 var u=Units[id];
                 Move(u,c.move);
-                if(c.cast>=0)Cast(u,c.cast,c.aim,c.assist,c.preferred);
+                if(c.cast<0)continue;
+                // Range, sight and line of sight are checked on the step the cast fires. Nothing fires early.
+                if(Cast(u,c.cast,c.aim,c.assist,c.preferred))c.state=CastState.Started;
+                else if(c.hold>0&&Soon(u,c.cast,c.hold)){c.hold--;c.state=CastState.Buffered;continue;}
+                else c.state=CastState.Rejected;
                 c.cast=-1;
             }
         }

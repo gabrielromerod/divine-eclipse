@@ -89,7 +89,8 @@ namespace Divine.Api.Composition
                 return director;
             });
 
-            services.AddSingleton(_ => new CombatHub(ArenaData.Load()));
+            services.AddSingleton(sp => sp.GetRequiredService<IConfiguration>().GetSection("Netcode").Get<NetcodeOptions>() ?? new NetcodeOptions());
+            services.AddSingleton(sp => new CombatHub(ArenaData.Load(), sp.GetRequiredService<NetcodeOptions>()));
             services.AddHostedService<CombatLoop>();
 
             services.AddHostedService<TickService>();
