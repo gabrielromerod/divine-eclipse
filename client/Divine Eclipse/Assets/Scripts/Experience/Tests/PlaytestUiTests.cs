@@ -21,6 +21,14 @@ namespace DivineEclipse.Experience.Tests
                 Assert.AreEqual(y<0,edge.y>h/2);
             }
         }
+        [Test] public void ArrowLabelsAvoidHealthAndMenu()
+        {
+            var size=new Vector2(1400,720);
+            Assert.IsFalse(FieldArrows.ClearOfHud(new Vector2(278,102),size));
+            Assert.IsFalse(FieldArrows.ClearOfHud(new Vector2(1355,295),size));
+            Assert.IsTrue(FieldArrows.ClearOfHud(new Vector2(1355,375),size));
+            Assert.IsTrue(FieldArrows.ClearOfHud(new Vector2(45,280),size));
+        }
         [Test] public void ExpiredFundingReturnsToQueueWithoutAnotherPayment()
         {
             var flow=new AppFlow();

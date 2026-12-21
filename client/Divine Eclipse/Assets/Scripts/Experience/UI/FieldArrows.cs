@@ -27,6 +27,18 @@ namespace DivineEclipse.Experience
             return true;
         }
 
+        // Keep the bearing even when a label must move around the HUD.
+        public static bool ClearOfHud(Vector2 center,Vector2 size)
+        {
+            float scale=Mathf.Min(1f,size.y/720f);
+            float x=center.x/scale,y=center.y/scale;
+            size/=scale;
+            if(x<380 && y<242 || x>size.x-218 && y<354)return false;
+            if(Mathf.Abs(x-size.x*.5f)<190 && y<124)return false;
+            if(y>size.y-183 && (x<226 || x>size.x-470))return false;
+            return true;
+        }
+
         public void Draw(Camera camera,PracticeSession game,PlayerJourney app)
         {
             used.Clear();
@@ -40,11 +52,13 @@ namespace DivineEclipse.Experience
                     var v=camera.WorldToViewportPoint(new Vector3(p.x,game.Surface.Height(p),p.z));
                     if(!Project(v,size,out var edge))return;
                     var dir=(edge-size*.5f).normalized;
-                    var offset=new Vector2(-dir.y,dir.x);
-                    for(int j=0;j<=used.Count*2;j++)
+                    bool side=edge.x<46||edge.x>size.x-46;
+                    var offset=side?new Vector2(0,40):new Vector2(66,0);
+                    for(int j=0;j<=2*(used.Count+10);j++)
                     {
-                        var at=edge+offset*((j+1)/2*(j%2==1?1:-1)*66);
+                        var at=edge+offset*((j+1)/2*(j%2==1?1:-1));
                         if(at.x<34||at.y<22||at.x>size.x-34||at.y>size.y-22)continue;
+                        if(!ClearOfHud(at,size))continue;
                         if(used.Exists(o=>Mathf.Abs(o.x-at.x)<64&&Mathf.Abs(o.y-at.y)<38))continue;
                         if(used.Count==labels.Count)Add();
                         var l=labels[used.Count];used.Add(at);
