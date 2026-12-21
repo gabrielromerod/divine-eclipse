@@ -10,6 +10,11 @@ namespace DivineEclipse.Menu
     {
         public PrologueStage Prologue {get;private set;}
         public bool CutReady=>Prologue&&Prologue.gameObject.activeInHierarchy;
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        static extern int JourneyFilm(int command,int captions,float volume);
+        bool webFilm;
+#endif
         double cursor;
         bool wasStopped;
         partial void StartIntro()
@@ -22,6 +27,18 @@ namespace DivineEclipse.Menu
             ArenaView.enabled=false;
             ArenaView.hud.Root.style.display=UnityEngine.UIElements.DisplayStyle.None;
             ArenaView.boundary.Hide();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if(JourneyFilm(1,Options.subtitles?1:0,Options.voice)==1)
+            {
+                webFilm=true;
+                music.mute=true;
+                return;
+            }
+#endif
+            StartTimeline();
+        }
+        void StartTimeline()
+        {
             var set=new GameObject("DE_TheFirstEclipse");
             set.transform.SetParent(ArenaView.transform,false);
             Prologue=set.AddComponent<PrologueStage>();
@@ -42,6 +59,17 @@ namespace DivineEclipse.Menu
         }
         partial void StepIntro(float dt)
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if(webFilm)
+            {
+                int state=JourneyFilm(0,0,0);
+                if(state==1)return;
+                CloseFilmPlayer();
+                if(state==2)CompleteFilm();
+                else StartTimeline();
+                return;
+            }
+#endif
             if(!Prologue)return;
 #if UNITY_WEBGL && !UNITY_EDITOR
             if(waitingForLine)return;
@@ -72,8 +100,20 @@ namespace DivineEclipse.Menu
             }
             App.IntroDone();
         }
+#if UNITY_WEBGL && !UNITY_EDITOR
+        void CloseFilmPlayer()
+        {
+            if(!webFilm)return;
+            JourneyFilm(-1,0,0);
+            webFilm=false;
+            if(music)music.mute=false;
+        }
+#endif
         partial void StopIntro()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            CloseFilmPlayer();
+#endif
             if(Prologue)Prologue.Disarm();
             Prologue=null;
             ScreenUI.FilmLength=ScreenUI.FilmTime=0;
