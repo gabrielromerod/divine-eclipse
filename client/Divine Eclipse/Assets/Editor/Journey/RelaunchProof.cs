@@ -138,7 +138,7 @@ namespace DivineEclipse.Tools
                 Do(app.Boot(false,Who));
                 clock.Stop();
                 var user=app.Account;
-                Check(user!=null&&app.Flow.Here==(name=="lesson"?Page.Tutorial:Page.Home),name+" boot "+app.Flow.Here+" "+app.Flow.Message);
+                Check(user!=null&&app.Flow.Here==Page.Home,name+" boot "+app.Flow.Here+" "+app.Flow.Message);
                 string stamp=Stamp(user);
                 Check(stamp==File.ReadAllText(Path.Combine(source,"expected")),name+" parity");
                 Check(user.activity.Select(e=>e.eventId).Distinct().Count()==user.activity.Count,name+" unique activity");
@@ -146,6 +146,7 @@ namespace DivineEclipse.Tools
                 long sum=user.activity.Where(e=>e.type is "ticket" or "stake" or "faucet" or "settlement" or "refund").Sum(e=>e.amount);
                 Check(user.balance>=0&&user.balance==sum,name+" wallet reconciliation");
                 if(user.queued||app.InRoom||!string.IsNullOrEmpty(user.pendingResult))Do(app.ResumeRoom());
+                if(name=="lesson")app.Tutorial();
                 var expected=name switch{
                     "lesson"=>Page.Tutorial,"waiting"=>Page.Queue,"assigned" or "intent" or "repeat"=>Page.Draft,
                     "expired" or "refund"=>Page.Cancelled,"receipt"=>Page.Home,"foregone"=>Page.Abandoned,

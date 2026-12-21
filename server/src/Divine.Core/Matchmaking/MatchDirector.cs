@@ -51,7 +51,7 @@ namespace Divine.Core
         public bool IsQueued(string wallet) => _queues.Values.Any(q => q.Contains(wallet));
 
         public string? OpenMatchOf(string wallet) =>
-            _openMatchOf.TryGetValue(wallet, out string? id) && IsLive(_matches[id]) ? id : null;
+            _openMatchOf.TryGetValue(wallet, out string? id) && IsLive(_matches[id]) && _matches[id].Match.Roster.Contains(wallet) ? id : null;
 
         public MatchEntry Get(string id) =>
             _matches.TryGetValue(id, out MatchEntry? entry) ? entry : throw new InvalidOperationException("NOT_FOUND");

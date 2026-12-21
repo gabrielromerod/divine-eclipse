@@ -1,0 +1,76 @@
+sweepFalse.txt
+357041 cells 22188 contacts 0 stuck
+
+
+sweepTrue.txt
+356295 cells 22356 contacts 0 stuck
+
+
+sweeproutesFalse.txt
+192 routes 0 stalls
+
+
+sweeproutesTrue.txt
+192 routes 0 stalls
+
+
+sweepboss.txt
+Inti 20.50s health 89 boss 0
+
+sweepcast6.txt
+0.0667s Start 6.000,0.000
+0.6333s Release 6.000,0.000
+0.6333s Impact 6.000,0.000
+
+
+sweepcast24.txt
+0.0667s Start 12.000,0.000
+0.6333s Release 12.000,0.000
+0.6333s Impact 12.000,0.000
+
+
+suite-Debug.log
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   324, Skipped:     0, Total:   324, Duration: 11 s - Divine.Tests.dll (net10.0)
+
+suite-Release.log
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   324, Skipped:     0, Total:   324, Duration: 6 s - Divine.Tests.dll (net10.0)
+
+node2.log
+ℹ tests 58
+ℹ suites 0
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4603.825375
+
+python.log
+Ran 32 tests in 0.020s
+
+OK
+
+supply.log
+Ran 2 tests in 0.033s
+
+OK
+
+Isolated index export of 9fea6fa6
+Passed!  - Failed:     0, Passed:   317, Skipped:     0, Total:   317, Duration: 9 s - Divine.Tests.dll (net10.0)
+
+Edit Mode {'id': '2', 'testcasecount': '151', 'result': 'Passed', 'total': '151', 'passed': '151', 'failed': '0', 'inconclusive': '0', 'skipped': '0', 'asserts': '0', 'engine-version': '3.5.0.0', 'clr-version': '4.0.30319.42000', 'start-time': '2026-12-21 04:01:25Z', 'end-time': '2026-12-21 04:01:44Z', 'duration': '19.3933479'}
+DivineEclipse.Experience.Tests.PlaytestUiTests.ArrowLabelsAvoidHealthAndMenu Passed
+DivineEclipse.Experience.Tests.PlaytestUiTests.ExpiredFundingReturnsToQueueWithoutAnotherPayment Passed
+DivineEclipse.Experience.Tests.PlaytestUiTests.PointersStayInsideViewport(844,390) Passed
+DivineEclipse.Experience.Tests.PlaytestUiTests.PointersStayInsideViewport(1024,768) Passed
+DivineEclipse.Experience.Tests.PlaytestUiTests.PointersStayInsideViewport(1920,1080) Passed
+
+Play Mode {'id': '2', 'testcasecount': '4', 'result': 'Passed', 'total': '4', 'passed': '4', 'failed': '0', 'inconclusive': '0', 'skipped': '0', 'asserts': '0', 'engine-version': '3.5.0.0', 'clr-version': '4.0.30319.42000', 'start-time': '2026-12-21 04:02:23Z', 'end-time': '2026-12-21 04:02:26Z', 'duration': '3.2149196'}
+DivineEclipse.Arena.Tests.ArenaHudStates.ArenaPractice Passed
+DivineEclipse.Experience.PlayTests.JourneyHudStates.Desktop Passed
+DivineEclipse.Experience.PlayTests.JourneyHudStates.Phone Passed
+DivineEclipse.Experience.PlayTests.JourneyHudStates.Tablet Passed

@@ -51,6 +51,14 @@ progress{width:min(53vw,292px);height:4px;appearance:none;border:none;background
 progress::-webkit-progress-bar{background:#514052}
 progress::-webkit-progress-value{background:#ffd27f}
 progress::-moz-progress-bar{background:#ffd27f}
+#wallet-choice{background:linear-gradient(145deg,#282041,#100f24);color:#ffe2ae;border:1px solid #ba9358;
+ width:min(92vw,430px);padding:clamp(14px,4vmin,32px);text-align:center;box-shadow:0 12px 64px #000b}
+#wallet-choice::backdrop{background:#070714cc}
+#wallet-choice h2{margin:0 0 8px;font-size:24px}
+#wallet-choice p{font:16px/1.4 system-ui,sans-serif;color:#f4dfc8;margin-bottom:12px}
+#wallet-choice button{display:block;width:100%;margin:9px auto;min-height:42px;font-size:16px}
+#wallet-choice button:disabled{opacity:.46;cursor:default}
+#wallet-choice [value=cancel]{background:transparent;color:#ffe2ae}
 </style>
 </head>
 <body>
@@ -65,6 +73,16 @@ progress::-moz-progress-bar{background:#ffd27f}
       <div id="failure" role="alert" hidden><p>@@state.error@@</p><button id="retry">@@go.retry@@</button></div>
     </div>
   </section>
+  <dialog id="wallet-choice" aria-labelledby="wallet-title">
+    <form method="dialog">
+      <h2 id="wallet-title">@@wallet.choice@@</h2>
+      <p>@@wallet.network@@</p>
+      <button value="phantom">@@wallet.phantom@@</button>
+      <button value="metamask">@@wallet.metamask@@</button>
+      <p>@@wallet.extension@@</p>
+      <button value="cancel">@@devnet.cancel@@</button>
+    </form>
+  </dialog>
 </main>
 <script src="TemplateData/solana-web3.js"></script>
 <script src="phantom.js"></script>
@@ -128,7 +146,7 @@ const settings={
   streamingAssetsUrl:"StreamingAssets",
   fullscreenElementID:"player",
   autoSyncPersistentDataPath:true,
-  devicePixelRatio:Math.min(devicePixelRatio||1,1.5)
+  devicePixelRatio:Math.min(devicePixelRatio||1,1,1920/innerWidth,1080/innerHeight)
 };
 const loader=document.createElement("script");
 loader.src="Build/{{{ LOADER_FILENAME }}}";

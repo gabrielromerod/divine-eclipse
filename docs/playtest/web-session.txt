@@ -1,0 +1,5 @@
+Local SQLite snapshot at review. Room (id, state, mode, saved_at UTC epoch), then actions (kind, count, first step, last step, time span in seconds). Ticks include spectators and bots.
+('m2', 'Combat', 'simulated', 1797826144)
+[('Ability', 13, 423, 6368, 198), ('Attack', 136, 113, 4882, 159), ('Input', 82, 197, 7041, 228), ('Stop', 3, 7402, 9118, 57), ('Tick', 330, 12, 9883, 329)]
+('m1', 'Settled', 'simulated', 1797824830)
+[('Ability', 26, 270, 7221, 231), ('Attack', 245, 78, 6458, 213), ('Input', 88, 178, 7851, 256), ('Tick', 523, 0, 15658, 522)]

@@ -107,11 +107,12 @@ error.EXIT_CHANGED	The match changed. Review your current status before leaving.
 error.WRONG_STATE	The match has moved on. Refresh your status to continue.
 error.PAYMENT_REJECTED	Your signature was declined. You have not been charged.
 error.PAYMENT_EXPIRED	The funding deadline passed. Check the refund below.
+error.FUNDING_CLOSED	Your funding window closed. Paid tickets in cancelled rooms are refunded automatically. Queue again when ready.
+hud.edgeDistance	{0} m
 error.QUEUE_TIMEOUT	No match was found. Join the queue again.
 error.BAD_REQUEST	Check the information you entered and try again.
 error.BAD_NICKNAME	Use 2 to 20 characters for your nickname.
 error.BAD_COUNTRY	Choose a country from the list.
-error.TUTORIAL_REQUIRED	Finish training before joining a match.
 error.OFFLINE	Check your network connection and try again.
 error.MAINTENANCE	The server is being updated. Please try again shortly.
 error.UPDATE_REQUIRED	Install the current version of Divine Eclipse to continue.
@@ -150,17 +151,17 @@ signin.kicker	DEVELOPMENT WALLET
 signin.wallet	Wallet name
 signin.hint	Choose a name to create or resume a test wallet on this device.
 signin.server	Sign in to the development server with a test identity.
-devnet.safe	Check that Phantom shows Solana Devnet. Never enter a private key or recovery phrase here.
+devnet.safe	Check that your wallet shows Solana Devnet. Never enter a private key or recovery phrase here.
 signin.safe	Use a nickname. Never enter a private key or recovery phrase.
 signin.go	Sign in
-signin.phantom	Connect with Phantom
+signin.phantom	Connect wallet
 signin.sdk	Connect wallet
-signin.future	Choose Play online to find a Devnet server. Phantom needs a supported mobile device or browser.
+signin.future	Choose Play online to find a Devnet server.
 signin.prompt	3–64 characters
 setup.name	Nickname
 setup.country	Country
 setup.avatar	Champion portrait
-setup.start	Enter training
+setup.start	Continue to Home
 setup.save	Save profile
 setup.prompt	2–20 characters
 setup.kicker	YOUR CHAMPION
@@ -197,27 +198,255 @@ common.today	CURRENT BUILD
 common.future	FUTURE DESIGN
 common.progress	{0} of {1}
 common.dot	•
-country.PE	Peru
+country.AF	Afghanistan
+country.AX	Åland Islands
+country.AL	Albania
+country.DZ	Algeria
+country.AS	American Samoa
+country.AD	Andorra
+country.AO	Angola
+country.AI	Anguilla
+country.AQ	Antarctica
+country.AG	Antigua & Barbuda
 country.AR	Argentina
+country.AM	Armenia
+country.AW	Aruba
+country.AU	Australia
+country.AT	Austria
+country.AZ	Azerbaijan
+country.BS	Bahamas
+country.BH	Bahrain
+country.BD	Bangladesh
+country.BB	Barbados
+country.BY	Belarus
+country.BE	Belgium
+country.BZ	Belize
+country.BJ	Benin
+country.BM	Bermuda
+country.BT	Bhutan
 country.BO	Bolivia
+country.BA	Bosnia & Herzegovina
+country.BW	Botswana
+country.BV	Bouvet Island
 country.BR	Brazil
+country.IO	British Indian Ocean Territory
+country.VG	British Virgin Islands
+country.BN	Brunei
+country.BG	Bulgaria
+country.BF	Burkina Faso
+country.BI	Burundi
+country.KH	Cambodia
+country.CM	Cameroon
+country.CA	Canada
+country.CV	Cape Verde
+country.BQ	Caribbean Netherlands
+country.KY	Cayman Islands
+country.CF	Central African Republic
+country.TD	Chad
 country.CL	Chile
+country.CN	China
+country.CX	Christmas Island
+country.CC	Cocos (Keeling) Islands
 country.CO	Colombia
+country.KM	Comoros
+country.CG	Congo - Brazzaville
+country.CD	Congo - Kinshasa
+country.CK	Cook Islands
 country.CR	Costa Rica
+country.CI	Côte d’Ivoire
+country.HR	Croatia
 country.CU	Cuba
-country.EC	Ecuador
-country.SV	El Salvador
-country.ES	Spain
-country.US	United States
-country.GT	Guatemala
-country.HN	Honduras
-country.MX	Mexico
-country.NI	Nicaragua
-country.PA	Panama
-country.PY	Paraguay
+country.CW	Curaçao
+country.CY	Cyprus
+country.CZ	Czechia
+country.DK	Denmark
+country.DJ	Djibouti
+country.DM	Dominica
 country.DO	Dominican Republic
+country.EC	Ecuador
+country.EG	Egypt
+country.SV	El Salvador
+country.GQ	Equatorial Guinea
+country.ER	Eritrea
+country.EE	Estonia
+country.SZ	Eswatini
+country.ET	Ethiopia
+country.FK	Falkland Islands
+country.FO	Faroe Islands
+country.FJ	Fiji
+country.FI	Finland
+country.FR	France
+country.GF	French Guiana
+country.PF	French Polynesia
+country.TF	French Southern Territories
+country.GA	Gabon
+country.GM	Gambia
+country.GE	Georgia
+country.DE	Germany
+country.GH	Ghana
+country.GI	Gibraltar
+country.GR	Greece
+country.GL	Greenland
+country.GD	Grenada
+country.GP	Guadeloupe
+country.GU	Guam
+country.GT	Guatemala
+country.GG	Guernsey
+country.GN	Guinea
+country.GW	Guinea-Bissau
+country.GY	Guyana
+country.HT	Haiti
+country.HM	Heard & McDonald Islands
+country.HN	Honduras
+country.HK	Hong Kong SAR China
+country.HU	Hungary
+country.IS	Iceland
+country.IN	India
+country.ID	Indonesia
+country.IR	Iran
+country.IQ	Iraq
+country.IE	Ireland
+country.IM	Isle of Man
+country.IL	Israel
+country.IT	Italy
+country.JM	Jamaica
+country.JP	Japan
+country.JE	Jersey
+country.JO	Jordan
+country.KZ	Kazakhstan
+country.KE	Kenya
+country.KI	Kiribati
+country.KW	Kuwait
+country.KG	Kyrgyzstan
+country.LA	Laos
+country.LV	Latvia
+country.LB	Lebanon
+country.LS	Lesotho
+country.LR	Liberia
+country.LY	Libya
+country.LI	Liechtenstein
+country.LT	Lithuania
+country.LU	Luxembourg
+country.MO	Macao SAR China
+country.MG	Madagascar
+country.MW	Malawi
+country.MY	Malaysia
+country.MV	Maldives
+country.ML	Mali
+country.MT	Malta
+country.MH	Marshall Islands
+country.MQ	Martinique
+country.MR	Mauritania
+country.MU	Mauritius
+country.YT	Mayotte
+country.MX	Mexico
+country.FM	Micronesia
+country.MD	Moldova
+country.MC	Monaco
+country.MN	Mongolia
+country.ME	Montenegro
+country.MS	Montserrat
+country.MA	Morocco
+country.MZ	Mozambique
+country.MM	Myanmar (Burma)
+country.NA	Namibia
+country.NR	Nauru
+country.NP	Nepal
+country.NL	Netherlands
+country.NC	New Caledonia
+country.NZ	New Zealand
+country.NI	Nicaragua
+country.NE	Niger
+country.NG	Nigeria
+country.NU	Niue
+country.NF	Norfolk Island
+country.KP	North Korea
+country.MK	North Macedonia
+country.MP	Northern Mariana Islands
+country.NO	Norway
+country.OM	Oman
+country.PK	Pakistan
+country.PW	Palau
+country.PS	Palestinian Territories
+country.PA	Panama
+country.PG	Papua New Guinea
+country.PY	Paraguay
+country.PE	Peru
+country.PH	Philippines
+country.PN	Pitcairn Islands
+country.PL	Poland
+country.PT	Portugal
+country.PR	Puerto Rico
+country.QA	Qatar
+country.RE	Réunion
+country.RO	Romania
+country.RU	Russia
+country.RW	Rwanda
+country.WS	Samoa
+country.SM	San Marino
+country.ST	São Tomé & Príncipe
+country.SA	Saudi Arabia
+country.SN	Senegal
+country.RS	Serbia
+country.SC	Seychelles
+country.SL	Sierra Leone
+country.SG	Singapore
+country.SX	Sint Maarten
+country.SK	Slovakia
+country.SI	Slovenia
+country.SB	Solomon Islands
+country.SO	Somalia
+country.ZA	South Africa
+country.GS	South Georgia & South Sandwich Islands
+country.KR	South Korea
+country.SS	South Sudan
+country.ES	Spain
+country.LK	Sri Lanka
+country.BL	St. Barthélemy
+country.SH	St. Helena
+country.KN	St. Kitts & Nevis
+country.LC	St. Lucia
+country.MF	St. Martin
+country.PM	St. Pierre & Miquelon
+country.VC	St. Vincent & Grenadines
+country.SD	Sudan
+country.SR	Suriname
+country.SJ	Svalbard & Jan Mayen
+country.SE	Sweden
+country.CH	Switzerland
+country.SY	Syria
+country.TW	Taiwan
+country.TJ	Tajikistan
+country.TZ	Tanzania
+country.TH	Thailand
+country.TL	Timor-Leste
+country.TG	Togo
+country.TK	Tokelau
+country.TO	Tonga
+country.TT	Trinidad & Tobago
+country.TN	Tunisia
+country.TR	Türkiye
+country.TM	Turkmenistan
+country.TC	Turks & Caicos Islands
+country.TV	Tuvalu
+country.UM	U.S. Outlying Islands
+country.VI	U.S. Virgin Islands
+country.UG	Uganda
+country.UA	Ukraine
+country.AE	United Arab Emirates
+country.GB	United Kingdom
+country.US	United States
 country.UY	Uruguay
+country.UZ	Uzbekistan
+country.VU	Vanuatu
+country.VA	Vatican City
 country.VE	Venezuela
+country.VN	Vietnam
+country.WF	Wallis & Futuna
+country.EH	Western Sahara
+country.YE	Yemen
+country.ZM	Zambia
+country.ZW	Zimbabwe
 country.OT	Other
 hero.Zeus	Zeus
 hero.Ra	Ra
@@ -468,7 +697,7 @@ train.unsecured	Carrying {0}   ·   At risk
 train.secured	Secured {0}
 train.outside	Outside the eclipse   ·   Return to safety
 train.stop	Save and leave training?
-train.restore	This exercise restarts when you sign in again. Finish the course before entering the queue.
+train.restore	You can pick up this exercise from Home whenever you like.
 train.exit	Leave this replay?
 train.home	Practice and training never charge your wallet.
 train.end	End training
@@ -619,7 +848,7 @@ hud.carry	Carrying {0}   ·   {1}   ·   Find green
 hud.relic	Center   {0}/{1} s   ·   {2}
 hud.options	Match menu
 hud.unpaused	The match keeps running while this panel is open.
-hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Aim with Q, E and R or drag a skill. On a controller use the left stick, X, the bumpers and Y.
+hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Aim with the mouse and release Q, E or R (2–4). Tap a skill to target the nearest enemy or drag to aim. On a controller use the left stick, X, the bumpers and Y.
 hud.abandon	Abandon match
 hud.abandonQuestion	Leave your champion behind?
 hud.risk	The match continues. Other players split your {0} in earnings and excess armor. You get back up to {1} in intact armor at settlement. Your {2} ticket is nonrefundable.{3}
@@ -826,7 +1055,7 @@ bookpage.5	Camps and bosses
 bookpage.6	Armor
 bookpage.7	Leaving a match
 topic.wallet	What a ticket buys
-codex.wallet	Each of {1} players pays {0} to enter, funding a {2} pot. Armor stakes are separate. Simulated play uses a test balance. Phantom matches use test USDC on Solana Devnet. Neither has real value.
+codex.wallet	Each of {1} players pays {0} to enter, funding a {2} pot. Armor stakes are separate. Simulated play uses a test balance. Wallet matches use test USDC on Solana Devnet. Neither has real value.
 topic.pot	Follow the pot
 codex.pot	Tickets set aside {0} for contracts, {1} for loot, {2} for final prizes and {3} for the platform reserve. Players share a limited pool. One credit cannot be paid twice.
 topic.credits	Where earnings come from
@@ -1265,14 +1494,14 @@ hud.operator	Awaiting the host’s final result
 hud.waitResult	The battle has ended. You can wait here or check your match from Home. Returning Home after battle doesn’t forfeit your earnings.
 error.TREASURY_RESERVE	New Devnet entries are paused while the server checks its test funds. No ticket has been charged.
 error.TREASURY_NOT_SET	The server has no Devnet treasury address. Contact the operator.
-error.PHONE_REQUIRED	Use Phantom on Android, iPhone or in a supported browser. The desktop app uses simulated play.
+error.PHONE_REQUIRED	Use Phantom on mobile or a supported desktop browser extension. The desktop app uses simulated play.
 error.WALLET_CONNECT	Open your wallet, select Solana Devnet and approve the connection.
 error.WALLET_TIMEOUT	Your wallet did not respond. Open it on Devnet and try again.
 error.USE_DEVNET_FAUCET	Request test USDC from the Circle faucet on Solana Devnet.
 error.BAD_LOADOUT	Choose one available tier for each armor slot.
 devnet.lead	Solana Devnet wallet
 devnet.today	Use test USDC only. Switch your wallet to Solana Devnet. Your keys stay in the wallet app, where you approve sign-in and payment. These test tokens have no real value.
-devnet.connect	Connect with Phantom
+devnet.connect	Connect wallet
 devnet.cancel	Cancel connection
 devnet.balance	{0:0.#########} test SOL available for fees
 devnet.faucet	The faucet buttons copy your public address. Paste it into the site and select Solana Devnet. You need test SOL and test USDC.
@@ -1348,7 +1577,7 @@ draft.inspect	Compare abilities
 atlas.altar	Altar
 atlas.shrine	Sanctuary
 atlas.road	Trail
-eclipse.connecting	Connecting to Phantom
+eclipse.connecting	Connecting wallet
 eclipse.signing	Waiting for your signature
 eclipse.confirming	Confirming on Solana Devnet
 eclipse.signIn	Signing in
@@ -1358,15 +1587,15 @@ online.heading	Online play
 online.join	Play online
 online.play	Play on this server
 online.address	Game server
-online.connectInfo	Join the same server as your friends. You can play with a simulated balance or use Phantom on supported devices.
+online.connectInfo	Play with a simulated balance or use a Solana Devnet wallet. Desktop browsers support Phantom and MetaMask.
 online.secure	Use an HTTPS address. A local server can use HTTP on localhost or 127.0.0.1.
 online.connect	Connect to server
 online.offline	Switch to local practice
 online.mode	CHOOSE A QUEUE
 online.simulated	Simulated
-online.solana	Phantom · Devnet
+online.solana	Wallet · Devnet
 online.disabled	This server offers simulated play only. No wallet is required.
-online.browser	Open the Phantom extension in this browser, select Solana Devnet in Testnet Mode and reconnect.
+online.browser	Enable the MetaMask or Phantom desktop extension, then reload. Only Solana Devnet is supported.
 online.unverified	The wallet or Devnet configuration could not be verified. Reconnect or choose simulated play.
 online.desktop	The desktop app uses the simulated queue. Phantom is available in supported browsers and mobile builds.
 online.loadout	ARMOR   /   CHOOSE A PRICE PER PIECE
@@ -1376,7 +1605,7 @@ online.botRule	The first player in the queue sets bot difficulty. A full human r
 online.easy	Easy
 online.normal	Normal
 online.hard	Hard
-online.authorize	Sign for {0} in Phantom
+online.authorize	Sign for {0} in your wallet
 online.rejoin	Reconnect before time runs out to keep your earnings. The server pauses this clock during an outage.
 online.rejoinWait	Checking your place with the server. A server outage never counts as abandonment.
 proof.ticket	Ticket   ·   {0}   ↗
@@ -1399,17 +1628,23 @@ eclipse.verifying	Verifying the signed challenge
 error.QUOTE_LOCKED	The requested payment already includes your armor. Your loadout is locked.
 error.SOL_NEEDED	You need test SOL for the transaction fee. Open Wallet to get test SOL.
 error.DEVNET_UNAVAILABLE	Could not verify your balance on Solana Devnet. Reconnect and try again.
-error.WALLET_BUSY	Complete the open request in Phantom before starting another.
+error.WALLET_BUSY	Complete the open request in your wallet before starting another.
 error.BOTS_UNAVAILABLE	No funded test bots are available. Wait for other players or choose the simulated queue.
 error.MODE_MISMATCH	The account and the room use different queues. Sign out and select the correct queue.
 error.MODE_UNAVAILABLE	That queue is unavailable on this server.
-error.WALLET_MODE	Use a nickname in the simulated queue. Connect through Phantom for Devnet.
+error.WALLET_MODE	Use a nickname in the simulated queue. Connect through a wallet for Devnet.
 error.PAYMENT_PENDING	We are still checking your payment. Retry to check the same signature.
 error.SESSION_REPLACED	This account opened the match on another device.
-online.risk	Approve only the listed amount in Phantom on Solana Devnet. The first request locks your armor selection. Leaving after play begins forfeits match earnings.
-error.BAD_WALLET	Use a valid nickname in the simulated queue or connect Phantom for Devnet.
+online.risk	Approve only the listed amount in your wallet on Solana Devnet. The first request locks your armor selection. Leaving after play begins forfeits match earnings.
+error.BAD_WALLET	Use a valid nickname in the simulated queue or connect a wallet for Devnet.
 diagnostic.title	Phantom check
 diagnostic.wait	Phantom check · Waiting…
 diagnostic.connect	Connect
 diagnostic.sign	Sign
 diagnostic.disconnect	Disconnect
+wallet.choice	Choose a wallet
+wallet.network	Solana Devnet · Test USDC only
+wallet.extension	Only installed desktop extensions are available.
+wallet.phantom	Phantom
+wallet.metamask	MetaMask
+hud.armorHit	Armor {0}

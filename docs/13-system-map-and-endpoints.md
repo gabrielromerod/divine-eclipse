@@ -126,7 +126,7 @@ One connection per player during a match. The server owns all outcomes.
 | Message | Meaning |
 | --- | --- |
 | `Welcome` | Rules version, roster, champion, full state on join or resume |
-| `Snapshot` | Positions, health, shields, effects, armor durability, at the tick rate |
+| `Snapshot` | Positions, health, shields, effects, armor durability, at the negotiated snapshot rate |
 | `Hit`, `ArmorBroken`, `PlayerEliminated` | Combat outcomes with event IDs |
 | `BalanceChanged` | Live balance, with the cause event ID. Marked provisional until settlement. |
 | `ForgeResult` | Purchase outcome and new durability |
@@ -230,7 +230,7 @@ The [.NET 10 server](../server/src/Divine.Api/Program.cs) defaults to a simulate
 
 **Objectives.** [World rules](../server/src/Divine.Combat/World/WorldRules.cs) check caches, loot and sanctuary delivery once per second. [Altar and central relic control](../server/src/Divine.Combat/World/WorldRules.Contracts.cs) run each simulation step. Operator routes can also drive test scenarios. The [Unity HUD](17-client-states-and-screens.md#screen-to-backend-map) accepts contracts and negotiates Divine Alliance splits. The [server completes Divine Alliance](../server/tests/Divine.Tests/OnlineRuleTests.cs) when every partner in the locked split is alive and within the same altar ring.
 
-**Realtime.** Connect to `/ws/matches/{id}` with `Resume`. The server sends `Welcome` and [snapshots at 10 Hz](15-api-guide-for-unity.md#5-playing-over-the-websocket). The [message handler](../server/src/Divine.Api/Realtime/ClientMessages.cs) accepts `Input`, `Attack`, `Ability`, `Ack`, `Leave`, `ForgeStart`, `ForgeCancel`, `ContractAccept`, `CoopPropose` and `CoopRespond`. Generic `Interact` still returns `NOT_IMPLEMENTED`. Position checks handle automatic pickups. The 30 Hz simulation and the snapshot stream use different rates.
+**Realtime.** Connect to `/ws/matches/{id}` with `Resume`. The server sends `Welcome` and [compact snapshots at 20 Hz or full snapshots at 10 Hz](15-api-guide-for-unity.md#5-playing-over-the-websocket). The [message handler](../server/src/Divine.Api/Realtime/ClientMessages.cs) accepts `Input`, `Attack`, `Ability`, `Ack`, `Leave`, `ForgeStart`, `ForgeCancel`, `ContractAccept`, `CoopPropose` and `CoopRespond`. Generic `Interact` still returns `NOT_IMPLEMENTED`. Position checks handle automatic pickups. The 30 Hz simulation and the snapshot stream use different rates.
 
 **Defaults chosen where the rules were silent.** Contracts issue every 90 seconds from the match start until minute 12, cycling Altar, Lost Relic and Alliance, all public. The relic funds itself at minute 12 from the unreserved contract and loot money, and an uncaptured fund is shared equally at the end. A contract must be accepted before its reward can pay. Buying armor spreads equally across the three pieces.
 

@@ -57,3 +57,7 @@ The [atomic program](../programs/README.md) has no partial state. An unsettled c
 ---
 
 [The Divine Treasury System](07-economy.md) · [Architecture](08-architecture.md) · [MVP scope](09-mvp-scope.md) · [Open items](11-open-items.md) · [Documentation index](README.md)
+
+## Playtest candidate
+
+The local candidate gives humans 60 seconds to sign and up to 15 seconds for submitted tickets to confirm. An incomplete funded room follows the existing refund path. Simulated rooms replace unpaid players with bots when a human has paid. See the [decision](decisions/2026-12-21-playtest.md) and [release notes](playtest/README.md).

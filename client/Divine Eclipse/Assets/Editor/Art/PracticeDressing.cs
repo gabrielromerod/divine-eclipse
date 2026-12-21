@@ -115,7 +115,7 @@ namespace DivineEclipse.Art
                 else if(part.style=="Leaves" && part.boxes.Length==1)
                 {
                     if(CurvedStem(part.id))center.z=CanopyCenterZ;
-                    RoundSupport(obj,center,(b.w+b.d)*.25f,b.h);
+                    RoundSupport(obj,center,(b.w+b.d)*.20f,b.h);
                 }
                 else Solid(obj,center,new Vector3(b.w,b.h,b.d));
             }

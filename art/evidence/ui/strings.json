@@ -1,15 +1,15 @@
 {
   "table": "client/Divine Eclipse/Assets/Resources/Journey/English.txt",
-  "entries": 1415,
+  "entries": 1650,
   "files": {
-    ".cs": 145,
+    ".cs": 147,
     ".html": 1,
-    ".prefab": 263,
+    ".prefab": 266,
     ".txt": 1,
-    ".unity": 7,
+    ".unity": 8,
     ".uxml": 2
   },
-  "checkedKeys": 573,
+  "checkedKeys": 580,
   "missing": [],
   "spanishHits": [],
   "rawPlayerCopy": [],
@@ -18,5 +18,5 @@
   "spokenLines": 53,
   "checkedRecordings": 53,
   "issues": [],
-  "scope": "Runtime C# string literals, UXML, serialized text fields, Web host, English table, WAV digests and exported captions. Checks direct text assignments, literal keys and menu control constructors. Structured identifiers, player data, timestamps, numeric formats and original license texts are data. Computed labels also need Play Mode review."
+  "scope": "Excludes two imported Solana SDK adapter prefabs. Runtime C# string literals, UXML, serialized text fields, Web host, English table, WAV digests and exported captions. Checks direct text assignments, literal keys and menu control constructors. Structured identifiers, player data, timestamps, numeric formats and original license texts are data. Computed labels also need Play Mode review."
 }

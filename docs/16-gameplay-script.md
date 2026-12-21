@@ -8,7 +8,7 @@ The [Huawei rehearsal](22-diagnosis.md#physical-android-rehearsal) covers the up
 | --- | --- | --- | --- |
 | 1 | Launch | Watch the opening film or skip after three seconds. Choose Play and read the test-funds notice. | [First launch and replay](../art/evidence/ui/proof/cinema-desktop.txt) |
 | 2 | Sign in | Enter a development wallet name. First sign-in adds a nickname, country and portrait. | [Live sign-in](../art/evidence/ui/live-api.txt) |
-| 3 | Tutorial and Home | Complete training before queueing. Review wins and balance. In Wallet request 20 test USDC. Sign out from Settings. | [One account](../art/evidence/ui/proof/player-tablet.txt) · [Narrated tutorial](../art/evidence/ui/tutorial.mp4) |
+| 3 | Tutorial and Home | Start playing immediately or choose Tutorial on Home. Review wins and balance. In Wallet request 20 test USDC. Sign out from Settings. | [One account](../art/evidence/ui/proof/player-tablet.txt) · [Narrated tutorial](../art/evidence/ui/tutorial.mp4) |
 | 4 | Stake and queue | Choose 0 to 15 test USDC, then wait or fill with bots. | [Wallet and queue](../art/evidence/ui/proof/control-phone.txt). Earlier server checks used four humans and one human with bots. |
 | 5 | Champion pick | Choose from [16 champions](decisions/2026-12-17-sixteen-champion-pick.md) or keep the assignment. A lock reserves the entire pantheon. | [Draft and loadout](../art/evidence/ui/live-api.txt) · [Tested controls](../art/evidence/ui/proof/control-desktop.txt) |
 | 6 | Payment | Optionally select **Customize armor**, then **Review total**. Confirm 2 test USDC plus stake within the shared 60 s deadline. Unfunded rooms cancel and refund. | [Payment and cancellation](../art/evidence/ui/proof/control-tablet.txt) |

@@ -76,6 +76,13 @@ namespace Divine.Api.Composition
                     sp.GetRequiredService<IConfiguration>().GetValue<long>("BotFillSeconds"),
                     sp.GetRequiredService<MatchStore>().NextAfter,
                     sp.GetRequiredService<IMatchHistory>());
+                var pair = sp.GetRequiredService<IConfiguration>().GetSection("DevnetPair");
+                director.RepeatDevPair = pair.GetValue<bool>("Repeat");
+                director.ReservedHumans = pair.GetValue<int>("Humans", 2);
+                director.PairWallet = pair["Wallet"];
+                director.PairPartner = pair["Partner"];
+                director.PairRoom = pair["Room"];
+                director.PairUntil = pair.GetValue<long>("Until");
                 director.UseStore(sp.GetRequiredService<RoomRuntime>());
                 director.Seats = sp.GetRequiredService<BotSeats>();
                 sp.GetRequiredService<RoomRestore>().Load(director);

@@ -74,7 +74,7 @@ namespace DivineEclipse.Experience
         }
         void Setup()
         {
-            bool edit=App.Account?.tutorial==true;
+            bool edit=!string.IsNullOrEmpty(App.Account?.name);
             if(string.IsNullOrEmpty(Nickname)&&!string.IsNullOrEmpty(App.Account?.name))
             {
                 Nickname=App.Account.name;Country=App.Account.country;Avatar=App.Account.avatar;

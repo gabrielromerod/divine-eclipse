@@ -20,13 +20,13 @@ namespace DivineEclipse.Net
         public string Failure=>id!=0&&JourneyState(id)>1?"NO_CONNECTION":null;
         public bool Connected=>id!=0&&JourneyState(id)==1;
         public string State=>JourneyState(id).ToString();
-        public async Task Open(string matchId,string token,int lastSeq=0)
+        public async Task Open(string matchId,string token,int lastSeq=0,bool compact=false)
         {
             id=JourneyOpen(ServerAddress.Socket(matchId));
             double timeout=Time.realtimeSinceStartupAsDouble+15;
             while(id!=0&&JourneyState(id)==0&&Time.realtimeSinceStartupAsDouble<timeout)await Awaitable.NextFrameAsync();
             if(!Connected)throw new ApiException("NO_CONNECTION",null);
-            Send(new JObject{["type"]="Resume",["token"]=token,["lastSeq"]=lastSeq}.ToString());
+            Send(new JObject{["type"]="Resume",["token"]=token,["lastSeq"]=lastSeq,["compact"]=compact}.ToString());
         }
         public void Send(string payload){if(Connected)JourneySend(id,payload);}
         public bool TryRead(out string message)

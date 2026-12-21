@@ -42,6 +42,15 @@ namespace Divine.Core
             _stakes[player] = stake;
         }
 
+        public void Substitute(string player,string bot)
+        {
+            Guard.Require(Contains(player) && !HasPaid(player) && !Contains(bot), "BAD_ROSTER");
+            _players[_players.IndexOf(player)]=bot;
+            _pieces.Remove(player);
+            _stakes.Remove(player);
+            _stakes.Add(bot,0);
+        }
+
         public void MarkPaid(string player) => _paid.Add(player);
     }
 }

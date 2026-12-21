@@ -11,7 +11,7 @@ Open [Menu](../client/Divine%20Eclipse/Assets/Scenes/Menu.unity) in Unity 6000.7
 In a browser, select **Play** on the loading page to activate audio. Keep the same browser profile and site address to resume. Clearing site data also removes local matches. In the Mac player, the first film starts after boot.
 
 1. The [opening film](../art/renders/cinematic/contact-sheet.jpg) plays once. After three seconds **Skip intro** becomes available. Choose **Play** on the title screen, accept the test-funds notice and sign in with a development name. Never enter a secret or seed phrase.
-2. Choose a nickname, country and portrait. Complete the interactive tutorial. The sample wallet is free and separate. Replay from Home or Settings. **Practice** opens the original free arena with all 16 champions. [Sun Trial](../client/Divine%20Eclipse/Assets/Scenes/SunTrial.unity) is a separate short game.
+2. Choose a nickname, country or territory, and portrait. The [global profile list](decisions/2026-12-20-global-demo.md) offers 249 ISO entries plus Other. Continue to Home. [Training is optional](decisions/2026-12-20-optional-training.md). The sample wallet is free and separate. Replay from Home or Settings. **Practice** opens the original free arena with all 16 champions. [Sun Trial](../client/Divine%20Eclipse/Assets/Scenes/SunTrial.unity) is a separate short game.
 3. On Home, open **Wallet** and request test funds. Choose an armor stake, then **Find a match** to wait for seats or **Play now with bots** for immediate bot fill. In the mock, three bots fill the other seats. Choose among [16 champions](decisions/2026-12-17-sixteen-champion-pick.md) or keep your assignment. Use **Customize armor** to change the initial split by slot, then **Review total**. Selection and payment share one deadline. The expanded roster and [slot pricing](decisions/2026-12-17-armor-items-per-slot.md) are [approved](decisions/2026-12-17-online-rules.md).
 4. Review the ticket and stake together. Approve one simulated payment. Watch the champion reveal while the client opens the arena. Movement, combat, contracts, armor and the remaining players determine the result.
 5. Select **View results**. Compare the provisional total with the net wallet change after ticket and stake. **Check settlement** retrieves the final receipt. From Home use **History** for that match, **Wallet** for activity, **Profile** for career statistics and **Rankings** for the pantheon table.
@@ -37,10 +37,10 @@ flowchart TD
     Boot --> Blocked[Offline / maintenance / update / error]
     Blocked -->|Retry| Boot
     Title --> Notice --> SignIn[Sign in]
-    SignIn -->|New| Setup[Profile setup] --> Tutorial
-    Restore -->|Training unfinished| Tutorial
+    SignIn -->|New| Setup[Profile setup] --> Home
+    Home -->|Optional| Tutorial
     Restore -->|Ready| Home
-    SignIn -->|Trained| Home
+    SignIn -->|Existing profile| Home
     Tutorial --> Home
     Home --> Wallet --> Stake
     Home --> Stake
@@ -90,9 +90,9 @@ The match lifecycle is **Open → Funding → Delegating → Preparation → Com
 | Intro | [Unity Timeline](../client/Divine%20Eclipse/Assets/Resources/Journey/TheFirstEclipse.playable), Menu audio, camera and Arena_MVP actors. First-view preference is local. |
 | Title | Local animated art. Play starts consent. Settings and Credits work before sign-in. |
 | Notice | Local acknowledgement required before signing in. |
-| SignIn | `Challenge` and `Verify` with a development identity. In Solana mode, **Connect with Phantom** requests a Devnet signature on a supported phone or in WebGL with the Phantom extension. Retry expired challenges and rejected signatures. |
+| SignIn | `Challenge` and `Verify` with a development identity. In Solana mode, **Connect wallet** requests a Devnet signature through Phantom on supported phones or through the chosen Phantom or MetaMask desktop extension. Retry expired challenges and rejected signatures. |
 | Setup | `SaveProfile`. Country list from configuration. Live stores avatar and tutorial progress on the device per address and wallet. |
-| Tutorial | `SaveLesson` and `CompleteTutorial`. The player completes an action or answers a question at each step. A fallback appears after repeated failures. Both adapters enforce the tutorial gate in the client. |
+| Tutorial | `SaveLesson` and `CompleteTutorial`. The player completes an action or answers a question at each step. A fallback appears after repeated failures. Leaving returns to Home or Settings. A saved lesson resumes only when the player opens training again. |
 | Home | `Me`, `Match`, `Result` and the current queue, room or unacknowledged result. A saved ID alone cannot determine whether the player can fight. |
 | Wallet | `Me`, `Faucet`, recent `Ledger` rows. Grant limits, unavailable funds and simulated SOL warning have separate messages. Solana mode shows the address, Devnet balances and faucet links. |
 | Stake | Local durability preview checked against `Quote` before `Queue`. Zero is allowed. Invalid and unaffordable amounts remain on the form. |
@@ -161,7 +161,7 @@ Open **Developer tools** on the title screen or Home while using Mock. Choose **
 
 1. Follow the [local service setup](15-api-guide-for-unity.md#1-start-the-server). Verify the base URL serves `GET /config`. Use the development service only. Keep its operator key outside the player.
 2. Finish or leave the current room or queue and close any guided session. Choose **Play online** at the title or open the online settings. Enter the loopback or HTTPS address and select **Connect to server**. The saved address contains no credentials.
-3. Choose **Simulated** or, on a supported platform with a trusted Devnet configuration, **Phantom · Devnet**. [Wallet setup](17-wallet-and-solana-sdk.md#the-flow) explains the two paths. Local mock balances stay separate. WebGL explains when the extension is missing. On a simulated-only server no extension is needed. An unverified Devnet configuration keeps payment disabled.
+3. Choose **Simulated** or, on a supported platform with a trusted Devnet configuration, **Wallet · Devnet**. [Wallet setup](17-wallet-and-solana-sdk.md#the-flow) explains the two paths. Local mock balances stay separate. WebGL explains when the extension is missing. On a simulated-only server no extension is needed. An unverified Devnet configuration keeps payment disabled.
 4. Confirm the configuration, country list and shop load. Fill a bot room, pick, pay once, watch for `Welcome` and a usable `Snapshot`, move, then reconnect with the last sequence. Compare the result, ledger, settlement and refreshed wallet. Multi-survivor matches finish automatically. Inspect the anchoring status and pending amount.
 5. Sign out when done. Choose **Mock** in Developer tools or restore the asset default. Never commit a private endpoint, token or player data.
 

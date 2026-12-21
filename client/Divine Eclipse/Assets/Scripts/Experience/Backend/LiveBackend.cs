@@ -158,7 +158,7 @@ namespace DivineEclipse.Experience
         }
         public async Task<QueueReply> Queue(long stake,bool fillBots,long[] pieces=null)
         {
-            if(User==null||!User.tutorial)throw new InvalidOperationException("TUTORIAL_REQUIRED");
+            if(User==null)throw new InvalidOperationException("UNAUTHORIZED");
             var r=await Gate(Calls.Queue(stake,fillBots,PaymentMode,Rules.difficulty,pieces));
             User.queued=r.status=="queued";User.queuedAt=Now;User.queueStake=stake;
             User.openMatchId=r.matchId;

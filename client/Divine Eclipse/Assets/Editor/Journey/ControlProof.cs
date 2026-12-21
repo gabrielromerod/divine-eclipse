@@ -110,16 +110,13 @@ namespace DivineEclipse.Tools
             UI.Root.Q<TextField>("setup.name").value="Northstar";
             Submit("portrait-Athena");yield return Shot("Setup-portrait");
             Submit("setup.start");
-            yield return WaitFor(()=>App.Flow.Here==Page.Tutorial,"start training");
+            yield return WaitFor(()=>App.Flow.Here==Page.Home,"home");App.Tutorial();
             yield return WaitFor(()=>host.Course!=null,"training scene",4000);
             yield return Shot("Tutorial-ready");
-            var queue=((IGameBackend)App.Controls).Queue(0,true);
-            yield return WaitFor(()=>queue.IsCompleted,"gated request");
-            Expect(queue.IsFaulted&&queue.Exception.GetBaseException().Message=="TUTORIAL_REQUIRED","direct queue bypass");
             UI.Back();yield return Shot("Tutorial-quitPrompt");
             Submit("decline");
             // The separate recorded course verifies every action. Here the
-            // temporary account exercises the replay and gate controls.
+            // temporary account exercises the optional training controls.
             yield return Await(App.CompleteTutorial(),"end training fixture");
             yield return Frames(6);
             Submit("go.settings");yield return Shot("Settings-member");

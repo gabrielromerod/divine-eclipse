@@ -69,18 +69,33 @@ namespace Divine.Core
             return free;
         }
 
+        public string? PairWallet { get; set; }
+        public string? PairPartner { get; set; }
+        public string? PairRoom { get; set; }
+        public int ReservedHumans { get; set; } = 2;
+        public bool RepeatDevPair { get; set; }
+        public long PairUntil { get; set; }
+
         private void FillStaleRoom()
         {
-            if (_botFillSeconds <= 0 || _faucet == null) return;
+            bool reserved = PairWallet != null && PairRoom == "m" + (_counter + 1)
+                && _clock.NowSeconds < PairUntil;
+            bool recurring = RepeatDevPair && !string.IsNullOrWhiteSpace(PairWallet)
+                && !string.IsNullOrWhiteSpace(PairPartner) && PairWallet != PairPartner;
+            if (_faucet == null || (_botFillSeconds <= 0 && !reserved && !recurring)) return;
             foreach (var pair in _queues)
             {
+                bool test = (recurring || reserved) && pair.Key == "solana" && pair.Value.Contains(PairWallet!);
+                if (test && PairPartner != null && !pair.Value.Contains(PairPartner)) continue;
+                int target = recurring ? 2 : ReservedHumans;
+                if (test ? (target != 2 && target != 3) || pair.Value.Count != target : _botFillSeconds <= 0) continue;
                 string level = pair.Value.Difficulty;
                 if (pair.Key == "solana" && pair.Value.Count > 0)
                 {
                     try { ChainSeats(RoomSize - pair.Value.Count); }
                     catch (InvalidOperationException e) when (e.Message == "BOTS_UNAVAILABLE") { continue; }
                 }
-                var room = pair.Value.TakeIfWaitedLongerThan(_botFillSeconds, _clock.NowSeconds);
+                var room = pair.Value.TakeIfWaitedLongerThan(test ? 2 : _botFillSeconds, _clock.NowSeconds);
                 if (room != null) Create(room, pair.Key, level);
             }
         }

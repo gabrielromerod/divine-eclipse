@@ -1021,6 +1021,11 @@ using System.Linq;
     {
         public MatchTime? Timeline => _clock as MatchTime;
         public long Now => _clock.NowSeconds;
+        internal void Substitute(string player,string bot)
+        {
+            Guard.Require(State==MatchState.Funding,"WRONG_STATE");
+            _roster.Substitute(player,bot);
+        }
         public bool Live => IsPlaying;
 
         // A single clock edge can expire all remaining humans. Decide the winner after the batch.
@@ -1136,6 +1141,13 @@ using System.Collections.Generic;
             Guard.Require(!_roster.HasPaid(player), "ALREADY_PAID");
             ArmorTiers.Validate(pieces);
             _roster.SetLoadout(player, pieces);
+        }
+
+        // Absolute deadline from room creation, never extended by retries.
+        public void FundingWindow(long seconds)
+        {
+            Guard.Require(State == MatchState.Funding, "WRONG_STATE");
+            _phases.FundingWindow(seconds);
         }
 
         public void Join(string player, long stake)
@@ -1374,6 +1386,15 @@ using System.Collections.Generic;
             _stakes[player] = stake;
         }
 
+        public void Substitute(string player,string bot)
+        {
+            Guard.Require(Contains(player) && !HasPaid(player) && !Contains(bot), "BAD_ROSTER");
+            _players[_players.IndexOf(player)]=bot;
+            _pieces.Remove(player);
+            _stakes.Remove(player);
+            _stakes.Add(bot,0);
+        }
+
         public void MarkPaid(string player) => _paid.Add(player);
     }
 }
@@ -1523,6 +1544,7 @@ namespace Divine.Core
     public static class MatchTiming
     {
         public const long FundingSeconds = 60;
+        public const long ReceiptGraceSeconds = 15;
         public const long PreparationSeconds = 2 * 60;
         public const long CombatEndSeconds = 15 * 60;
         public const long SuddenDeathSeconds = 60;
@@ -1539,6 +1561,9 @@ namespace Divine.Core
     internal sealed class PhaseClock
     {
         private long _fundingStart;
+        private long _fundingDuration = MatchTiming.FundingSeconds;
+
+        public void FundingWindow(long seconds) => _fundingDuration = seconds;
         private long _matchStart;
         private long _suddenDeathStart;
 
@@ -1554,7 +1579,7 @@ namespace Divine.Core
             switch (state)
             {
                 case MatchState.Funding:
-                    return now - _fundingStart >= MatchTiming.FundingSeconds ? MatchState.Cancelled : state;
+                    return now - _fundingStart >= _fundingDuration ? MatchState.Cancelled : state;
                 case MatchState.Preparation:
                     return now - _matchStart >= MatchTiming.PreparationSeconds ? MatchState.Combat : state;
                 case MatchState.Combat:
@@ -1571,7 +1596,7 @@ namespace Divine.Core
         {
             switch (state)
             {
-                case MatchState.Funding: return _fundingStart + MatchTiming.FundingSeconds;
+                case MatchState.Funding: return _fundingStart + _fundingDuration;
                 case MatchState.Preparation: return _matchStart + MatchTiming.PreparationSeconds;
                 case MatchState.Combat: return _matchStart + MatchTiming.CombatEndSeconds;
                 case MatchState.SuddenDeath: return _suddenDeathStart + MatchTiming.SuddenDeathSeconds;
@@ -1789,6 +1814,13 @@ using System.Linq;
             return holder != null && _locked.Contains(holder) ? holder : null;
         }
 
+        internal void Substitute(string player,string bot)
+        {
+            _draws.Add(bot,_draws[player]);
+            _draws.Remove(player);
+            _locked.Remove(player);
+        }
+
         public Draw Pick(string player, string champion)
         {
             if (!_draws.ContainsKey(player)) throw new InvalidOperationException("FORBIDDEN");
@@ -1886,18 +1918,33 @@ using System.Linq;
             return free;
         }
 
+        public string? PairWallet { get; set; }
+        public string? PairPartner { get; set; }
+        public string? PairRoom { get; set; }
+        public int ReservedHumans { get; set; } = 2;
+        public bool RepeatDevPair { get; set; }
+        public long PairUntil { get; set; }
+
         private void FillStaleRoom()
         {
-            if (_botFillSeconds <= 0 || _faucet == null) return;
+            bool reserved = PairWallet != null && PairRoom == "m" + (_counter + 1)
+                && _clock.NowSeconds < PairUntil;
+            bool recurring = RepeatDevPair && !string.IsNullOrWhiteSpace(PairWallet)
+                && !string.IsNullOrWhiteSpace(PairPartner) && PairWallet != PairPartner;
+            if (_faucet == null || (_botFillSeconds <= 0 && !reserved && !recurring)) return;
             foreach (var pair in _queues)
             {
+                bool test = (recurring || reserved) && pair.Key == "solana" && pair.Value.Contains(PairWallet!);
+                if (test && PairPartner != null && !pair.Value.Contains(PairPartner)) continue;
+                int target = recurring ? 2 : ReservedHumans;
+                if (test ? (target != 2 && target != 3) || pair.Value.Count != target : _botFillSeconds <= 0) continue;
                 string level = pair.Value.Difficulty;
                 if (pair.Key == "solana" && pair.Value.Count > 0)
                 {
                     try { ChainSeats(RoomSize - pair.Value.Count); }
                     catch (InvalidOperationException e) when (e.Message == "BOTS_UNAVAILABLE") { continue; }
                 }
-                var room = pair.Value.TakeIfWaitedLongerThan(_botFillSeconds, _clock.NowSeconds);
+                var room = pair.Value.TakeIfWaitedLongerThan(test ? 2 : _botFillSeconds, _clock.NowSeconds);
                 if (room != null) Create(room, pair.Key, level);
             }
         }
@@ -1994,7 +2041,7 @@ using System.Linq;
         public bool IsQueued(string wallet) => _queues.Values.Any(q => q.Contains(wallet));
 
         public string? OpenMatchOf(string wallet) =>
-            _openMatchOf.TryGetValue(wallet, out string? id) && IsLive(_matches[id]) ? id : null;
+            _openMatchOf.TryGetValue(wallet, out string? id) && IsLive(_matches[id]) && _matches[id].Match.Roster.Contains(wallet) ? id : null;
 
         public MatchEntry Get(string id) =>
             _matches.TryGetValue(id, out MatchEntry? entry) ? entry : throw new InvalidOperationException("NOT_FOUND");
@@ -2048,7 +2095,21 @@ using System.Collections.Generic;
             if (Match.Result != null && EndedAt == 0) EndedAt = seconds;
         }
         public Dictionary<string, string> StakeReasons { get; } = new Dictionary<string, string>();
-        public IReadOnlyList<string> Bots { get; }
+        public IReadOnlyList<string> Bots { get; private set; }
+        public void FillUnpaid()
+        {
+            Guard.Require(Mode=="simulated" && Match.State==MatchState.Funding && Match.Now>=Match.PhaseEndsAt,"WRONG_STATE");
+            var bots=new List<string>(Bots);
+            foreach(string player in new List<string>(Match.Roster))
+            {
+                if(System.Linq.Enumerable.Contains(Match.Paid,player)||bots.Contains(player))continue;
+                string bot=BotRoster.Prefix+Id+"-fill-"+bots.Count;
+                Match.Substitute(player,bot);
+                Picks.Substitute(player,bot);
+                bots.Add(bot);
+            }
+            Bots=bots;
+        }
         public SeatConnections Connections { get; } = new SeatConnections();
         public System.Action<string,string,string>? Journal { get; set; }
         public void Record(string wallet, string action, string args) => Journal?.Invoke(wallet, action, args);

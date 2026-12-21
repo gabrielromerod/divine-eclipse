@@ -2,6 +2,8 @@
 
 The [Spanish design](source/Divine_Eclipse.es.md) is the historical baseline. Sections 1–11 incorporate later [approved decisions](#decision-records). Sections 12–14 distinguish the target integrations from the running server.
 
+[Global latency proposal and player retest](global-latency-proposal.md)
+
 ## Release status
 
 Download [v1.0.0-blitz](https://github.com/gabrielromerod/divine-eclipse/releases/tag/v1.0.0-blitz) with repository access. The [publication record](decisions/2026-12-20-blitz-publication.md) lists the tagged builds. Find the [film, slides and updated motion previews](../presentation/README.md) on `main`.
@@ -97,3 +99,7 @@ The dates record when the decisions were documented. The source incorporates rou
 | [§8 · Architecture](08-architecture.md) | [Component responsibilities](decisions/2026-12-16-architecture.md) · [Multiplayer synchronization](decisions/2026-12-16-multiplayer-sync.md) · [Delegated match ledger](decisions/2026-12-16-delegated-ledger.md) · [Manipulation and collusion](decisions/2026-12-16-integrity.md) |
 | [§9 · MVP scope](09-mvp-scope.md) | [Hackathon MVP](decisions/2026-12-16-mvp-scope.md) · [MVP acceptance criteria](decisions/2026-12-16-acceptance.md) |
 | [§10 · Reconnection, failures, and safe settlement](10-reconnection-and-failures.md) | [Reconnection and abandonment](decisions/2026-12-16-reconnection.md) · [Server failure and refunds](decisions/2026-12-16-cancellation-refunds.md) |
+
+## Playtest candidate
+
+See the local playtest candidate for timing, movement, controls, boss scaling and the balance sample. See the [decision](decisions/2026-12-21-playtest.md) and [release notes](playtest/README.md).

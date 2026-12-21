@@ -93,7 +93,7 @@ flowchart LR
 | [Game server](docs/08-architecture.md#multiplayer-synchronization) | Validate movement, combat, and objectives with an initial authoritative simulation rate of 30 Hz. |
 | [Anchor programs](docs/08-architecture.md#planned-components) | Handle test USDC, pot custody, rules, and final settlement on Solana Devnet in Rust. |
 | [Ephemeral Rollups](docs/08-architecture.md#planned-components) | Record ordered economic events and commit the journal to Solana every 30 seconds. |
-| [Solana Unity SDK](docs/17-wallet-and-solana-sdk.md#wallet-initialization) | Request phone wallet signatures. WebGL uses the [Phantom extension](docs/17-wallet-and-solana-sdk.md#browser-connection). |
+| [Solana Unity SDK](docs/17-wallet-and-solana-sdk.md#wallet-initialization) | Request phone wallet signatures. WebGL offers [Phantom and MetaMask](docs/17-wallet-and-solana-sdk.md#browser-connection). |
 
 ## Project status
 
@@ -105,10 +105,12 @@ flowchart LR
 | --- | --- |
 | Release | [v1.0.0-blitz](https://github.com/gabrielromerod/divine-eclipse/releases/tag/v1.0.0-blitz) includes Android, macOS and WebGL downloads for repository members. The [showcase and revised animation previews](docs/decisions/2026-12-20-blitz-publication.md) are on `main`. |
 | Hosting | Start with **2 vCPUs, 4 GB RAM and 30 GB persistent SSD** for a demo. [Local measurements](docs/22-diagnosis.md#server-sizing) covered ten simultaneous simulated rooms. Cloud capacity remains unverified. |
+| Playtest candidate | [Local changes and measurements](docs/playtest/README.md) cover movement, controls, funding, healing and PvP. All three builds compiled. Physical Android testing is deferred. |
 | Game | [16 champions](art/evidence/online/android-devnet/Draft.jpg), [four regions and a central sanctuary](docs/05-map-and-eclipse.md), [narrated training](art/evidence/ui/tutorial.mp4) and [local practice](docs/06-match-flow.md#local-arena-practice). |
 | Online | The [.NET 10 server](docs/08-architecture.md#current-implementation) runs combat at 30 Hz. [WebGL, Mac and Android](docs/22-diagnosis.md#three-unity-clients-in-one-room) have shared a simulated match. [Bot difficulty](docs/22-diagnosis.md#bot-calibration), [reconnect and recovery](docs/22-diagnosis.md#recovery-checks) work in simulation. |
-| Tests | [286 server tests each in Debug and Release, 141 Unity Edit Mode and 4 Play Mode tests passed](art/evidence/online/blitz/final.json). The [Menu loopback](art/evidence/online/blitz/menu-loopback.txt) closed all 16 balances at zero. |
-| Mac and WebGL | [Native Apple Silicon](art/evidence/online/blitz/mac-build.json) plays with simulated funds. [WebGL](art/evidence/online/blitz/web-build.json) also supports the [Phantom extension](docs/17-wallet-and-solana-sdk.md#browser-connection) on a Devnet server. |
+| Tests | [324 server tests, 151 Unity Edit Mode and 4 Play Mode tests passed](docs/playtest/checks.txt). The [Menu loopback](art/evidence/online/blitz/menu-loopback.txt) closed all 16 balances at zero. |
+| [San Francisco browser demo](https://solareclipse.website/play/) | Choose **Play online → Connect to server → Play on this server**. [Both queues](https://solareclipse.website/config) are enabled. [Online controls](docs/decisions/2026-12-20-responsive-combat.md) show FPS, game ping, browser socket time and jitter. See the [global latency proposal](docs/global-latency-proposal.md). Select **Simulated** or **Wallet · Devnet** with your friends. [Global profiles](docs/decisions/2026-12-20-global-demo.md) accept 249 countries and territories plus Other. |
+| Mac and WebGL | [Native Apple Silicon](art/evidence/online/blitz/mac-build.json) plays with simulated funds. [WebGL](art/evidence/online/blitz/web-build.json) offers [Phantom and MetaMask](docs/17-wallet-and-solana-sdk.md#browser-connection) on a Devnet server. MetaMask has fixture coverage only. Funded receipts are from Phantom. |
 | Android | [Simulated multiplayer, reconnect](docs/22-diagnosis.md#blitz-on-the-huawei), [settlement](art/evidence/online/android-devnet/Receipt.jpg) and [restart](docs/22-diagnosis.md#server-restart-on-the-huawei) tested on a Huawei. Funded play unverified. |
 | iPhone | [No signed build or device available](docs/22-diagnosis.md#player-builds). |
 
@@ -166,7 +168,7 @@ For WebGL, start the [player gateway](server/tools/online/gateway.mjs) with Node
 node server/tools/online/gateway.mjs "client/Divine Eclipse/Build/Blitz/JourneyWeb"
 ```
 
-**3. Join the simulated queue.** From **Menu → Play online**, connect to `http://127.0.0.1:5199` in the Mac app or `http://127.0.0.1:8174` in the browser. Returning players can open **Settings → Play online**. Select **Play on this server → Simulated**, enter a development name, set up your profile and finish [training](docs/17-client-states-and-screens.md#first-match).
+**3. Join the simulated queue.** From **Menu → Play online**, connect to `http://127.0.0.1:5199` in the Mac app or `http://127.0.0.1:8174` in the browser. Returning players can open **Settings → Play online**. Select **Play on this server → Simulated**, enter a development name, and set up your profile. [Training](docs/17-client-states-and-screens.md#first-match) is optional on Home.
 
 **4. Play a match.** Open **Wallet → Get 20.00 test USDC → Choose an armor stake**. Leave all three pieces at zero. Select **Play now with bots**, [lock a champion and confirm entry](docs/15-api-guide-for-unity.md#4-from-queue-to-match). For friends on the same server, use **Find a match** instead. This demo needs no wallet or Devnet faucet.
 
@@ -182,7 +184,7 @@ Open [the Unity project](client/Divine%20Eclipse) in Unity 6000.7.0f1. With Unit
 unity open "client/Divine Eclipse"
 ```
 
-Open [Menu](client/Divine%20Eclipse/Assets/Scenes/Menu.unity) and press **Play**. Watch or skip the intro, accept the test-funds notice and use a development name. Complete [training](docs/17-client-states-and-screens.md#first-match), then open **Wallet** on Home to request test funds. Choose an armor stake, select **Play now with bots**, choose a champion and review the entry before paying. Use [**Customize armor**](docs/21-screens.md) to change individual pieces.
+Open [Menu](client/Divine%20Eclipse/Assets/Scenes/Menu.unity) and press **Play**. Watch or skip the intro, accept the test-funds notice and use a development name. Open **Wallet** on Home to request test funds. Choose an armor stake, select **Play now with bots**, choose a champion and review the entry before paying. Use [**Customize armor**](docs/21-screens.md) to change individual pieces.
 
 For free practice, select **Practice** on Home or open [Arena_MVP](client/Divine%20Eclipse/Assets/Scenes/Arena_MVP.unity) and press **Play**. Choose a champion and select **Enter arena**. The [practice controls](docs/06-match-flow.md#playing-in-unity) support keyboard, mouse and touch.
 

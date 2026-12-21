@@ -18,6 +18,7 @@ namespace Divine.Api.Realtime
         private readonly AuthService _auth;
         private readonly CombatHub _hub;
         private long _lastEvent;
+        private CombatFrame.Stream? _compact;
         private readonly string _matchId;
         private readonly SemaphoreSlim _sendLock = new SemaphoreSlim(1, 1);
         private ServerFeed? _feed;
@@ -67,6 +68,8 @@ namespace Divine.Api.Realtime
                 var feed = new ServerFeed(wallet, Math.Clamp(lastSeq, 0, entry.Ledger.Events.Count));
                 var all = new List<object> { feed.Welcome(entry) };
                 all.AddRange(feed.Poll(entry));
+                if (message.TryGetProperty("compact",out var compact) && compact.ValueKind == JsonValueKind.True)
+                    _compact = new CombatFrame.Stream();
                 _wallet = wallet;
                 _feed = feed;
                 return all;
@@ -88,7 +91,7 @@ namespace Divine.Api.Realtime
 
         private async Task Pump(CancellationToken stop)
         {
-            using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(100));
+            using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(50));
             int round = 0;
             try
             {
@@ -102,9 +105,11 @@ namespace Divine.Api.Realtime
                             _socket.Abort();
                             return;
                         }
+                        round++;
+                        if (_compact == null && round % 2 != 0) continue;
                         object? frame = _director.Run(Frame);
                         if (frame != null) await Send(frame);
-                        if (++round % 5 != 0) continue;
+                        if (round % 10 != 0) continue;
                         var news = _director.Run(() => _feed.Poll(_director.Get(_matchId)));
                         foreach (object message in news) await Send(message);
                     }
@@ -123,7 +128,7 @@ namespace Divine.Api.Realtime
         {
             MatchCombat? fight = _hub.Of(_matchId);
             if (fight == null || _wallet == null) return null;
-            object frame = CombatFrame.For(fight, _director.Get(_matchId).Match, _wallet, _lastEvent);
+            object frame = CombatFrame.For(fight, _director.Get(_matchId).Match, _wallet, _lastEvent, _compact);
             _lastEvent = fight.Events.Count == 0 ? _lastEvent : fight.Events[^1].N;
             return frame;
         }

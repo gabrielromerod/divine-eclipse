@@ -160,3 +160,7 @@ Basic attack ranges by class stay unchanged. Individual abilities may have confi
 ---
 
 [Ability glossary](glossary.md) · [Game mode](03-game-mode.md) · [MVP scope](09-mvp-scope.md) · [Open items](11-open-items.md) · [Documentation index](README.md)
+
+## Playtest candidate
+
+The local playtest candidate adds PvP multipliers, out-of-combat healing, first altar tick healing and nearby-player boss scaling. See the [decision](decisions/2026-12-21-playtest.md) and [release notes](playtest/README.md).

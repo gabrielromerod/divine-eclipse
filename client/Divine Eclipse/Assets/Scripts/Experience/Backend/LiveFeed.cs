@@ -15,6 +15,11 @@ namespace DivineEclipse.Experience
         double lastFrameAt;
         float moveAt,attackAt;
         long lastEvent;
+        double pingSent, snapshotAt, lastInterval;
+        int probe;
+        public float BrowserMs { get; private set; }
+        public float PingMs { get; private set; }
+        public float JitterMs { get; private set; }
         GroundPoint lastMove;
         void StartRoom(string id)
         {
@@ -22,6 +27,12 @@ namespace DivineEclipse.Experience
         }
         void ApplyRoom(MatchReply info)
         {
+            if(info?.players!=null && info.mode=="simulated" && Current.Phase==Phase.Funding &&
+                !info.players.Any(p=>p.wallet==User.wallet))
+            {
+                User.openMatchId=null;
+                throw new InvalidOperationException("FUNDING_CLOSED");
+            }
             if(info?.players==null||info.mode!=PaymentMode||info.players.Length!=Rules.roomSize||!info.players.Any(p=>p.wallet==User.wallet))
                 throw new InvalidOperationException("BAD_RESPONSE");
             clockOffset=info.now-DateTimeOffset.UtcNow.ToUnixTimeSeconds();
@@ -42,7 +53,7 @@ namespace DivineEclipse.Experience
             lastFrameAt=Time.realtimeSinceStartupAsDouble;
             try
             {
-                await channel.Open(id,Api.Token,Math.Min(View(id).Seq,lastSeq));
+                await channel.Open(id,Api.Token,Math.Min(View(id).Seq,lastSeq),true);
                 if(channel!=socket)throw new OperationCanceledException();
                 // A connected transport alone cannot renew a lease. Wait for Welcome.
                 lastFrameAt=Time.realtimeSinceStartupAsDouble;
@@ -55,6 +66,7 @@ namespace DivineEclipse.Experience
         public void Detach()
         {
             socket?.Dispose();socket=null;lastMove=default;attackAt=moveAt=0;
+            pingSent=snapshotAt=lastInterval=0;BrowserMs=PingMs=JitterMs=0;
         }
         public void Step(float seconds)
         {
@@ -66,9 +78,15 @@ namespace DivineEclipse.Experience
                     lastFrameAt=Time.realtimeSinceStartupAsDouble;
                     Handle(raw);
                 }
+                double now=Time.realtimeSinceStartupAsDouble;
+                if(socket!=null&&socket.Connected&&Current.Snapshot!=null&&now-pingSent>=2)
+                {
+                    pingSent=now;
+                    socket.Send("{\"type\":\"Ack\",\"seq\":"+ (++probe) +"}");
+                }
                 // A half-open TCP connection can outlive a lost radio link.
                 if(socket!=null&&!Current.Terminal&&(socket.Failure!=null||
-                    socket.Connected&&Time.realtimeSinceStartupAsDouble-lastFrameAt>10))Lost("NO_CONNECTION");
+                    socket.Connected&&Time.realtimeSinceStartupAsDouble-lastFrameAt>5))Lost("NO_CONNECTION");
             }
             catch(Exception e)
             {
@@ -87,9 +105,32 @@ namespace DivineEclipse.Experience
         void Handle(string raw)
         {
             var message=JsonUtility.FromJson<Typed>(raw);
+            if(message.type=="Acked")
+            {
+                if(message.seq==probe)
+                {
+                    PingMs=(float)((lastFrameAt-pingSent)*1000);
+                    BrowserMs=message.browserMs;
+                }
+                return;
+            }
             if(message.type=="Snapshot")
             {
                 var frame=JsonUtility.FromJson<SnapshotMessage>(raw);
+                if(snapshotAt>0)
+                {
+                    double interval=lastFrameAt-snapshotAt;
+                    if(lastInterval>0)JitterMs=Mathf.Lerp(JitterMs,(float)Math.Abs(interval-lastInterval)*1000,.1f);
+                    lastInterval=interval;
+                }
+                snapshotAt=lastFrameAt;
+                if(frame.delta)
+                {
+                    var rows=(UnitRow[])Current.Snapshot.units.Clone();
+                    foreach(var row in frame.units)rows[row.id]=row;
+                    frame.units=rows;
+                    if(frame.reuseWorld)frame.world=Current.World;
+                }
                 Current.Snapshot=frame;Current.World=frame.world;
                 if(frame.you!=null&&frame.you.armorLeft!=null)Current.Pieces=frame.you.armorLeft;
                 if(frame.events!=null)foreach(var item in frame.events)
@@ -142,8 +183,8 @@ namespace DivineEclipse.Experience
         public void Input(GroundPoint axis)
         {
             float now=Time.unscaledTime;
-            if((now<moveAt&&axis.Norm2>0)||(axis-lastMove).Norm2<.0004f)return;
-            moveAt=now+.066f;lastMove=axis;
+            if((now<moveAt&&axis.Norm2>0&&lastMove.Norm2>0)||(axis-lastMove).Norm2<.0004f)return;
+            moveAt=now+.033f;lastMove=axis;
             Post(new JObject{["type"]="Input",["mx"]=axis.x,["mz"]=axis.z});
         }
         public void Attack(GroundPoint aim)
