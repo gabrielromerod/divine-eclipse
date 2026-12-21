@@ -76,4 +76,4 @@ Three local simulated clients joined the shared queue after deployment. The queu
 
 ## Software update · December 21, 2026
 
-The [latency netcode](decisions/2026-12-21-latency-netcode.md) hides more of the round trip without moving the host. It adds local ability animation, exact movement replay, step-timed interpolation and frames sent right behind each step. The [measurements](playtest/latency/README.md) separate network time from what the player feels. A region closer to the player is still the only way to lower the round trip itself. This work is on a branch and is not deployed, so a retest with Cristian needs a new build.
+The [latency netcode](decisions/2026-12-21-latency-netcode.md) hides more of the round trip without moving the host. It adds local ability animation, exact movement replay, step-timed interpolation and frames sent right behind each step. The [measurements](playtest/latency/README.md) separate network time from what the player feels. A region closer to the player is still the only way to lower the round trip itself. The December 21 SFO3 deployment includes the new client and server. A retest with Cristian is pending.

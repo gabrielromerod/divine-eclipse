@@ -1,6 +1,6 @@
 # Latency netcode for 150–200 ms players · December 21, 2026
 
-Branch `net/latency`. Not deployed.
+Branch `net/latency`. Deployed to SFO3 on December 21, 2026. See the [deployment log](../agent-log.md).
 
 ## Context
 
