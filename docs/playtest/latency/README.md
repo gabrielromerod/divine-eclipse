@@ -78,6 +78,15 @@ A release WebGL build of this branch, played with scripted keys in the desktop a
 - At 200 ms the socket was closed by hand. The client resumed by itself and had a whole frame 1.2 seconds after the cut.
 - Browser frames were timed with `requestAnimationFrame` on a 120 Hz display. They show stalls of the page, not the garbage Unity allocates per frame, which was not measured.
 
+### Keyboard aim at 200 ms
+
+Zeus, Chain Lightning on Q, with the pointer parked away from every rival.
+
+| Press | Casts | Sent to the server | Accepted |
+| --- | ---: | --- | ---: |
+| Quick tap, 80 ms | 4 | Nearest rival, by position and target | 4 |
+| Hold, 650 ms, rivals in range | 3 | Cursor point, no target | 3 |
+
 ## Cost
 
 | Measure, steady rows | Before | Stage 1 | Stage 2 |

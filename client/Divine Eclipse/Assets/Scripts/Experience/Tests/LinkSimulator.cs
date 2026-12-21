@@ -135,8 +135,13 @@ namespace DivineEclipse.Experience.Tests
             Up(_=>{server.Steer(0,axis);moveSeq=seq;moveStep=steps;});
         }
 
-        public void Cast(int slot,GroundPoint aim,bool assist,long tick,int fraction=0,int target=-1,int id=0)=>
+        // The newest cast request as it left the client.
+        public (int slot,GroundPoint aim,bool assist,int target,int id) Sent{get;private set;}
+        public void Cast(int slot,GroundPoint aim,bool assist,long tick,int fraction=0,int target=-1,int id=0)
+        {
+            Sent=(slot,aim,assist,target,id);
             Up(_=>server.Order(0,slot,aim,assist||slot==0,target,id,Net.buffer));
+        }
 
         static float R(float value)=>Mathf.Round(value*100)/100;
 

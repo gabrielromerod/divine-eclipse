@@ -1,6 +1,7 @@
 using System.Linq;
 using Divine.Combat;
 using DivineEclipse.Arena;
+using DivineEclipse.Arena.UI;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -37,6 +38,42 @@ namespace DivineEclipse.Experience.Tests
             Assert.That(Mirrored(game.Player),Is.EqualTo(before));
             Assert.That((starts,releases),Is.EqualTo((1,1)));
             Assert.That(game.Player.Busy,Is.False);
+        }
+
+        static LinkSimulator Aiming(GroundPoint rival)
+        {
+            data??=JsonUtility.FromJson<ArenaData>(Resources.Load<TextAsset>("Journey/Simulation").text);
+            var sim=new LinkSimulator(data,new LinkSimulator.Options());
+            foreach(var game in new[]{sim.Server,sim.Client}){game.Units[0].position=new GroundPoint(0,0);game.Units[1].position=rival;}
+            sim.Link.Take(sim.Frame(),10);sim.Link.Settle(10);
+            return sim;
+        }
+
+        // A quick press picks the nearest rival, as PracticeView does with the key released inside the tap window.
+        [Test] public void AQuickKeyIsShownAtOnceAndNamesTheRivalItPicked()
+        {
+            var sim=Aiming(new GroundPoint(4,0));
+            string before=Mirrored(sim.Client.Player);
+            var picked=PracticeHud.QuickTarget(sim.Client,1,.1,.2f);
+            Assert.That(picked,Is.SameAs(sim.Client.Units[1]));
+            sim.Link.Ability(1,picked.position,true,10);
+            Assert.That(sim.Link.Casts.Posing,Is.True);
+            Assert.That(sim.Link.Casts.Heading.x,Is.EqualTo(1f).Within(.01f));
+            Assert.That((sim.Sent.slot,sim.Sent.assist,sim.Sent.target),Is.EqualTo((1,true,1)));
+            Assert.That(sim.Sent.id,Is.EqualTo(sim.Link.Casts.LastId));
+            Assert.That(Mirrored(sim.Client.Player),Is.EqualTo(before));
+        }
+
+        [Test] public void AHeldKeyIsShownTowardTheCursorAndNamesNobody()
+        {
+            var sim=Aiming(new GroundPoint(4,0));
+            Assert.That(PracticeHud.QuickTarget(sim.Client,1,.3,.2f),Is.Null);
+            var cursor=new GroundPoint(0,3);
+            sim.Link.Ability(1,cursor,false,10);
+            Assert.That(sim.Link.Casts.Posing,Is.True);
+            Assert.That(sim.Link.Casts.Heading.z,Is.EqualTo(1f).Within(.01f));
+            Assert.That((sim.Sent.assist,sim.Sent.target),Is.EqualTo((false,-1)));
+            Assert.That(sim.Sent.aim.Distance(cursor),Is.LessThan(.001f));
         }
 
         [Test] public void ARefusedPressIsNotTimedAgainstTheNextCast()

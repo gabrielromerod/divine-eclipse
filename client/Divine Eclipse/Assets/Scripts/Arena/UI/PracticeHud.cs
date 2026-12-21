@@ -12,6 +12,16 @@ namespace DivineEclipse.Arena.UI
     [RequireComponent(typeof(PanelRenderer))]
     public sealed class PracticeHud : MonoBehaviour
     {
+        // Use the same visibility, obstruction and range checks as a touch tap.
+        public static Fighter QuickTarget(PracticeSession game,int slot,double elapsed,float tapWindow)
+        {
+            if(elapsed>tapWindow)return null;
+            var caster=game.Player;
+            var spec=caster.Kit.actions[slot];
+            if(spec.self || spec.shape==Shape.Aid || !spec.Offensive)return null;
+            return game.Assisted(caster,game.Reach(caster,slot));
+        }
+
         public PracticeCatalog catalog;
         public event Action<string,int> Enter;
         public event Action Skip,Pause,Resume,Exit;

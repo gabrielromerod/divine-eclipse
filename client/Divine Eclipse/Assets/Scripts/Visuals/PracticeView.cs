@@ -64,6 +64,12 @@ namespace DivineEclipse.Visuals
         int followed=-1;
         bool mouseBasic,attackTap,ended;
         int aimKey=-1;
+        double aimStarted;
+        void BeginAim(int slot)
+        {
+            aimKey=slot;
+            aimStarted=Time.unscaledTimeAsDouble;
+        }
         GroundPoint aim;
         int selectedSlot=-1;
         const float Distance=29.56f;
@@ -307,9 +313,9 @@ namespace DivineEclipse.Visuals
                 if(keyboard.wKey.isPressed||keyboard.upArrowKey.isPressed)input.y+=1;
                 if(keyboard.sKey.isPressed||keyboard.downArrowKey.isPressed)input.y-=1;
                 if(keyboard.spaceKey.wasPressedThisFrame)attackTap=true;
-                if(keyboard.qKey.wasPressedThisFrame||keyboard.digit2Key.wasPressedThisFrame)aimKey=1;
-                if(keyboard.eKey.wasPressedThisFrame||keyboard.digit3Key.wasPressedThisFrame)aimKey=2;
-                if(keyboard.rKey.wasPressedThisFrame||keyboard.digit4Key.wasPressedThisFrame)aimKey=3;
+                if(keyboard.qKey.wasPressedThisFrame||keyboard.digit2Key.wasPressedThisFrame)BeginAim(1);
+                if(keyboard.eKey.wasPressedThisFrame||keyboard.digit3Key.wasPressedThisFrame)BeginAim(2);
+                if(keyboard.rKey.wasPressedThisFrame||keyboard.digit4Key.wasPressedThisFrame)BeginAim(3);
             }
             var pad=Gamepad.current;
             if(pad!=null)
@@ -338,10 +344,14 @@ namespace DivineEclipse.Visuals
             {
                 selectedSlot=aimKey;
                 hud.Hint(aimKey);
-                bool assist=AssistKeyboard || mouse==null;
+                bool automatic=AssistKeyboard || mouse==null;
+                var target=automatic?null:PracticeHud.QuickTarget(Session,aimKey,
+                    Time.unscaledTimeAsDouble-aimStarted,InputSystem.settings.defaultTapTime);
+                bool assist=automatic || target!=null;
                 var caster=Session.Player;
                 float reach=Session.Reach(caster,aimKey);
-                if(assist)aim=TouchTarget(aimKey,default);
+                if(target!=null)aim=target.position;
+                else if(automatic)aim=TouchTarget(aimKey,default);
                 else if(!GroundUnder(pixel,out aim))aim=caster.position+caster.direction*reach;
                 else if(aim.Distance(caster.position)>reach)aim=caster.position+(aim-caster.position).Unit*reach;
                 var key=keyboard==null?null:aimKey==1?keyboard.qKey:aimKey==2?keyboard.eKey:keyboard.rKey;

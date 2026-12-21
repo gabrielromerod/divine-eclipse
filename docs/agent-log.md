@@ -161,3 +161,9 @@ Found while testing:
 - The Confirmed readout kept the time of a refused press and showed up to 491 ms while the socket measured 204 ms. A refusal now clears it.
 
 A WebGL release build succeeded. It read the pinned web3.js from the playtest-fixes worktree through DE_SOLANA_WEB3, because server/tools/chain has no node_modules here. Browser results at a simulated 177 and 200 ms are in docs/playtest/latency/README.md. No push, deployment or Devnet transaction.
+
+### Laptop ability targeting on net/latency · 2026-12-21
+
+With the user's approval, copied the uncommitted keyboard-aim change from the playtest-fixes worktree: PracticeHud.QuickTarget, PracticeView.BeginAim, two English strings, its Play Mode test, its row in docs/17 and its decision. The browser intro film in the same worktree is separate work and was not copied. That worktree was only read.
+
+Added two Edit Mode tests for a quick and a held key with prediction on. Unity Edit Mode 172/172 with the report writer skipped, Play Mode 5/5 in the graphical Editor, server 343/343, UI audit and prototype sync clean. Batch Play Mode stalled at WaitForEndOfFrame again, so that run was stopped. A WebGL release build at a simulated 200 ms sent four taps to the nearest rival and three holds to the cursor. The server accepted all seven.

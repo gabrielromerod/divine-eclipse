@@ -21,7 +21,7 @@ In a browser, select **Play** on the loading page to activate audio. Keep the sa
 | Navigate | Tap a control, drag a list | Tab or arrows, submit and Escape | Directional pad, submit and cancel |
 | Move | Lower left stick | WASD or arrows | Left stick |
 | Basic | Tap or hold attack, or click in the arena | Space | West face button |
-| H1 / H2 / Ultimate | Drag for direction, release or tap to assist | Hold Q / E / R, aim, release | Aim with right stick, use left shoulder / right shoulder / north button |
+| H1 / H2 / Ultimate | Drag for direction, release or tap to assist | Tap Q / E / R or 2 / 3 / 4 for the nearest valid offensive target. Hold and release for mouse aim | Aim with right stick, use left shoulder / right shoulder / north button |
 | Match options | Match menu | Escape | Cancel |
 | Developer tools | Tap the mode label five times in quick succession | F8 | Select |
 

@@ -97,7 +97,7 @@ The dates record when the decisions were documented. The source incorporates rou
 
 ## Latency netcode
 
-The `net/latency` branch makes a 150–200 ms connection respond on the press while the server keeps authority. See the [decision](decisions/2026-12-21-latency-netcode.md) and the [measurements](playtest/latency/README.md).
+The `net/latency` branch makes a 150–200 ms connection respond on the press while the server keeps authority. See the [decision](decisions/2026-12-21-latency-netcode.md) and the [measurements](playtest/latency/README.md). It includes the [laptop ability targeting](decisions/2026-12-21-keyboard-aim.md) change.
 
 ## Playtest candidate
 

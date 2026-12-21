@@ -52,6 +52,7 @@ Measured at 50, 100, 150, 200 and 250 ms on one Mac, each steady, with jitter an
 | Bytes down per second, steady | 20,341 | 6,381 | — |
 
 - **In a real WebGL build** at a simulated 177 and 200 ms the screen showed 60 FPS and 17 ms from press to windup. The server confirmed the same casts after 204 and 227 ms. All 49 casts that were shown early were accepted.
+- **Keyboard aim works with prediction.** A quick Q, E or R from the [laptop targeting change](2026-12-21-keyboard-aim.md) is shown at once and names the rival it picked, which the server then validates. A held key is shown toward the cursor and names nobody.
 - **Two targets are missed under packet loss.** A lost packet stalls a TCP stream for 200 ms or more. Own-position correction p95 passes 20 cm from 150 ms up, and the worst movement response passes 33 ms from 100 ms up because prediction still pauses when no frame has arrived for 200 ms.
 - **At 250 ms the correction stays at 25 cm** because the 200 ms replay cap applies.
 - **Server CPU did not fall.** One room used 6.8% of a core before and 9.1% after in the steady rows. The bench also landed more casts after the change, so the cause is not isolated. A pass over the fight averages 0.7 ms and a frame takes 0.09 ms to build.
@@ -66,7 +67,7 @@ Measured at 50, 100, 150, 200 and 250 ms on one Mac, each steady, with jitter an
 
 ## Not verified
 
-Physical Android and iPhone, real routes from Lima or Tokyo, loss in the WebGL player, managed garbage per frame, and keyboard aim, which is still uncommitted on another branch.
+Physical Android and iPhone, real routes from Lima or Tokyo, loss in the WebGL player, and managed garbage per frame.
 
 ## Source
 
