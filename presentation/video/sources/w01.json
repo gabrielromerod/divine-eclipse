@@ -1,0 +1,52 @@
+{
+    "match": "W01",
+    "cluster": "devnet",
+    "unit": "test USDC base unit",
+    "events": 53,
+    "checkpoints": 14,
+    "zeroBalances": 15,
+    "baseTransactions": 22,
+    "ticket": 2000000,
+    "pot": 8000000,
+    "treasury": 1150004,
+    "residual": 0,
+    "proof": {
+        "ticket": "https://explorer.solana.com/tx/59nPFFkZUfyBktf5ejxbnj6ftJxeZHkKd5Ag3PiwXsPxymhiyNVDGbYoTLr7L6PakNYxFb9VPmT6VZZYHrnBbN4M?cluster=devnet",
+        "delegation": "https://explorer.solana.com/tx/V8jbt96db2sZ7MASNYg6QrseMPH64efDiNXLThg9Pwc8tGvgadzvYX2ZNYeBq1hjZf3VJ7R16Daw3NrpAvEL6MY?cluster=devnet",
+        "return": "https://explorer.solana.com/tx/32oUXfnMAQgN8rjyaJQo4uFgZ6znurGyq7HTn98HSmd1ZK39MHpJkZeKuGsGUyYBAV9yfryShkTCTmsdtCxryTud?cluster=custom&customUrl=https%3A%2F%2Fdevnet-us.magicblock.app",
+        "confirmation": "https://explorer.solana.com/tx/3FF2Btv9tsCbTmAyxmGMU8gUYfXWuyV6tag6L5zZ3gKDB7ckn4r5rTkDHqoTQencrfpJXzURLX29yCfRdqRTNojg?cluster=devnet",
+        "settlement": "https://explorer.solana.com/tx/5BWySNdJ6mTzzw2tg14N3pSiPgihtgDhLXzfTgxb5Kb1EV1xAdD6CghoNHpHC6p6q8qCzQeCcFEJXeYRug4CzFbZ?cluster=devnet"
+    },
+    "paidWallets": 4,
+    "payouts": 6849996,
+    "seats": [
+        {
+            "place": 1,
+            "champion": "Ra",
+            "role": "bot",
+            "payout": 3544997,
+            "net": 1544997
+        },
+        {
+            "place": 2,
+            "champion": "Zeus",
+            "role": "browser",
+            "payout": 1394999,
+            "net": -605001
+        },
+        {
+            "place": 3,
+            "champion": "Pachamama",
+            "role": "bot",
+            "payout": 1485000,
+            "net": -515000
+        },
+        {
+            "place": 4,
+            "champion": "Susanoo",
+            "role": "bot",
+            "payout": 425000,
+            "net": -1575000
+        }
+    ]
+}

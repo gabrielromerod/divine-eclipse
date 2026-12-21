@@ -1,7 +1,7 @@
 """Sample skinned vertices at authored frames. Exclude intentional joins and grip contacts."""
 from motion import *
 from mathutils.bvhtree import BVHTree
-def geometry_check(sc,obj,rig,clips):
+def geometry_check(sc,obj,rig,clips,*,subsamples=1,extra_pairs=()):
     group={g.index:g.name for g in obj.vertex_groups}
     names=[]
     for v in obj.data.vertices:
@@ -15,13 +15,19 @@ def geometry_check(sc,obj,rig,clips):
         a,b,c=[names[i] for i in tri.vertices]
         if b==c:a=b
         faces.setdefault(a,[]).append(tuple(tri.vertices))
-    pairs=intersections()
+    local={}
+    for key, triangles in faces.items():
+        ids, indices=np.unique(np.asarray(triangles).reshape(-1),return_inverse=True)
+        local[key]=ids,indices.reshape((-1,3)).tolist()
+    pairs=list(dict.fromkeys(intersections()+list(extra_pairs)))
     report={}
     for n,clip in clips.items():
         rig.animation_data.action=clip
         stats=[];overlap={}
-        for i in range(CLIPS[n]+1):
-            sc.frame_set(i+1)
+        count=round(clip.frame_range[1]-clip.frame_range[0])
+        for tick in range(count*subsamples+1):
+            i=tick/subsamples if subsamples!=1 else tick
+            sc.frame_set(1+tick//subsamples,subframe=(tick%subsamples)/subsamples)
             mesh=obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
             a=np.empty(len(mesh.vertices)*3,dtype=np.float32)
             mesh.vertices.foreach_get('co',a)
@@ -29,9 +35,11 @@ def geometry_check(sc,obj,rig,clips):
             stats.append((i+1,names[np.argmin(a[:,2])],round(float(np.min(a[:,2]))*1000,2)))
             if n=='Death' and i==CLIPS[n]:
                 print("GROUND", {b:round(float(a[[j for j,g in enumerate(names) if g==b],2].min()),3) for b in set(names)})
-            verts=a.tolist();cache={}
+            verts=a;cache={}
             def tree(b):
-                if b not in cache:cache[b]=BVHTree.FromPolygons(verts,faces[b],all_triangles=True)
+                if b not in cache:
+                    ids,indices=local[b]
+                    cache[b]=BVHTree.FromPolygons(verts[ids].tolist(),indices,all_triangles=True)
                 return cache[b]
             for a1,a2 in pairs:
                 if a1 in faces and a2 in faces:
@@ -39,7 +47,7 @@ def geometry_check(sc,obj,rig,clips):
                     if hit and a1+'-'+a2 not in overlap:
                         print('CONTACT',n,i+1,a1,a2,*[tuple(round(v,3) for v in obj.data.vertices[faces[b][hit[0][idx]][0]].co)
                                                      for idx,b in enumerate((a1,a2))],tuple(tuple(round(q,2) for q in verts[x]) for x in faces[a1][hit[0][0]]))
-                    if hit and i==CLIPS[n]:
+                    if hit and i==count:
                         print('JOIN',a1,a2, [tuple(round(v,3) for v in obj.data.vertices[idx].co) for idx in faces[a1][hit[0][0]]])
                     if hit:overlap.setdefault(a1+'-'+a2,[]).append(i+1)
         report[n]=dict(deepest=min(stats,key=lambda s:s[2]),groups=overlap)

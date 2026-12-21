@@ -52,3 +52,7 @@ The [test summary](checks.txt) covers 324 server tests in both Debug and Release
 The [local WebGL sessions](web-session.txt) used Edge with a loopback server and simulated tickets. Inti reached all four regions and earned two altar ticks in the [first build](web-initial.json). The second run used Poseidon after adjusting label placement. The 300.6 seconds included about four minutes alive and one minute checking elimination, resume and spectator controls. Across the two matches active control exceeded eight minutes. Rechecked marker clearance and observed HP return from 1,215 to 1,250 after retreat.
 
 **Android hardware check deferred by request.** ADB returned an empty device list. Install the APK on a debug phone and play for five minutes, including touch targeting, objective indicators and obstacle sliding. The pending wallet integration, profile, movement and onboarding changes used for these tests were included in the release branch. The server and WebGL deployment does not certify the APK on a physical device.
+
+## San Francisco deployment
+
+The [hosted player](https://solareclipse.website/play/) and API were updated to 9d92c46b on December 21, 2026 at 04:20 UTC. The [final WebGL build](web-sfo3.json) includes the localized armor caption. All 11 public files and 49 server files matched their release checksums. [Public configuration](https://solareclipse.website/config) advertised both queues. Developers should reload the page before testing. Funded gameplay on this specific build awaits a new developer match.

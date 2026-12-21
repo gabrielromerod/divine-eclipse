@@ -6,10 +6,13 @@ The [Spanish design](source/Divine_Eclipse.es.md) is the historical baseline. Se
 
 ## Release status
 
+Download [v1.0.0-blitz](https://github.com/gabrielromerod/divine-eclipse/releases/tag/v1.0.0-blitz) with repository access. The [publication record](decisions/2026-12-20-blitz-publication.md) lists the tagged builds. Find the [film, slides and updated motion previews](../presentation/README.md) on `main`.
+
 December 20, 2026 · **The four-seat game supports simulated play. Both [funded WebGL checks](devnet-evidence.md#match-receipts) passed on Solana Devnet.** [Run the game](../README.md#run-the-release-on-a-mac) or review the [acceptance checklist](09-mvp-scope.md#mvp-acceptance-criteria).
 
 | Area | Verified | Still missing |
 | --- | --- | --- |
+| Hosting | [Ten simultaneous simulated rooms](22-diagnosis.md#server-sizing) with 25 network clients and 15 bots on a Mac | Sustained cloud load, concurrent downloads and funded settlement under load |
 | Unity and server | [Offline training and bot play](17-client-states-and-screens.md), [online draft, combat, reconnect and simulated settlement](../art/evidence/online/unity-network.txt), [server restart](22-diagnosis.md#recovery-checks) | Broader [human playtests and performance checks](11-open-items.md#playtesting-and-release) |
 | Builds and tests | [Mac, WebGL and APK builds](22-diagnosis.md#blitz-builds) and a [Huawei reconnect](22-diagnosis.md#blitz-on-the-huawei). [286 server tests per configuration, 141 Edit Mode and 4 Play Mode tests passed](../art/evidence/online/blitz/final.json) | Funded Android play is unverified. No signed iPhone build or device. |
 | Wallet | [Phantom sign-in and signed deposits](22-diagnosis.md#blitz-webgl-approvals) on WebGL with zero initial stake | Check [phone wallet approval](17-wallet-and-solana-sdk.md#limits) on a dedicated installation and test a funded armor stake |
@@ -53,6 +56,8 @@ December 20, 2026 · **The four-seat game supports simulated play. Both [funded 
 | [Project overview](../README.md) | Match summary, team, and implementation status |
 
 ## Decision records
+
+December 20, 2026 · [Blitz release and showcase distribution](decisions/2026-12-20-blitz-publication.md)
 
 December 20, 2026 · [Validator receipt versions](decisions/2026-12-20-validator-receipts.md) · [Wallet receipt consistency and release targets](decisions/2026-12-20-blitz-receipts.md) · [Devnet identities](decisions/2026-12-20-blitz-identity.md) · [Deployment delivery](decisions/2026-12-20-deployment-delivery.md) · [Android foreground return](decisions/2026-12-20-android-wallet-return.md) · [Execution log](agent-log.md)
 

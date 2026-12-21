@@ -44,6 +44,8 @@ The following tasks concern the competitive game. [Local practice](06-match-flow
 
 ## Playtesting and release
 
+- Repeat the [local server sizing test](22-diagnosis.md#server-sizing) on the chosen cloud host with full matches, concurrent WebGL downloads and Devnet settlement. Measure tick delays and memory across repeated rooms.
+
 - The [historical test matrix](22-diagnosis.md#four-seat-network-acceptance) was replaced by the [two WebGL rooms](decisions/2026-12-17-online-web-release.md). Further device testing is deferred. [Huawei multiplayer and restart](22-diagnosis.md#server-restart-on-the-huawei) used simulated funds. Funded Android play, a signed iPhone build and hardware verification remain untested.
 - Measure performance on supported devices against the 60 FPS target and in 30 FPS mode. Measure network stability and assess combat balance, XP, objectives, and the economy.
 - Adjust initial parameters using test evidence. Changes to core decisions require consensus.

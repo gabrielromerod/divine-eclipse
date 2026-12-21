@@ -1,0 +1,208 @@
+{
+  "bandHz": [
+    250,
+    5000
+  ],
+  "format": "Mono stems before the final limiter, 20 ms blocks within 20 dB of each line peak.",
+  "lines": [
+    {
+      "line": "01",
+      "speaker": "Athena",
+      "voiceAboveScoreAndFXdB": 27.82
+    },
+    {
+      "line": "02",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 15.29
+    },
+    {
+      "line": "03",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 14.95
+    },
+    {
+      "line": "04",
+      "speaker": "Zeus",
+      "voiceAboveScoreAndFXdB": 7.91
+    },
+    {
+      "line": "05",
+      "speaker": "Poseidon",
+      "voiceAboveScoreAndFXdB": 8.53
+    },
+    {
+      "line": "06",
+      "speaker": "Ares",
+      "voiceAboveScoreAndFXdB": 9.47
+    },
+    {
+      "line": "07",
+      "speaker": "Athena",
+      "voiceAboveScoreAndFXdB": 13.07
+    },
+    {
+      "line": "08",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 16.31
+    },
+    {
+      "line": "09",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 12.86
+    },
+    {
+      "line": "10",
+      "speaker": "Ra",
+      "voiceAboveScoreAndFXdB": 7.11
+    },
+    {
+      "line": "11",
+      "speaker": "Horus",
+      "voiceAboveScoreAndFXdB": 9.84
+    },
+    {
+      "line": "12",
+      "speaker": "Neith",
+      "voiceAboveScoreAndFXdB": 7.25
+    },
+    {
+      "line": "13",
+      "speaker": "Anubis",
+      "voiceAboveScoreAndFXdB": 11.19
+    },
+    {
+      "line": "14",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 15.67
+    },
+    {
+      "line": "15",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 16.96
+    },
+    {
+      "line": "16",
+      "speaker": "Inti",
+      "voiceAboveScoreAndFXdB": 10.4
+    },
+    {
+      "line": "17",
+      "speaker": "Pachamama",
+      "voiceAboveScoreAndFXdB": 10.72
+    },
+    {
+      "line": "18",
+      "speaker": "Viracocha",
+      "voiceAboveScoreAndFXdB": 10.7
+    },
+    {
+      "line": "19",
+      "speaker": "Supay",
+      "voiceAboveScoreAndFXdB": 12.26
+    },
+    {
+      "line": "20",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 11.97
+    },
+    {
+      "line": "21",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 18.22
+    },
+    {
+      "line": "22",
+      "speaker": "Amaterasu",
+      "voiceAboveScoreAndFXdB": 10.62
+    },
+    {
+      "line": "23",
+      "speaker": "Susanoo",
+      "voiceAboveScoreAndFXdB": 11.33
+    },
+    {
+      "line": "24",
+      "speaker": "Tsukuyomi",
+      "voiceAboveScoreAndFXdB": 7.52
+    },
+    {
+      "line": "25",
+      "speaker": "Raijin",
+      "voiceAboveScoreAndFXdB": 6.71
+    },
+    {
+      "line": "26",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 15.2
+    },
+    {
+      "line": "27",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 11.2
+    },
+    {
+      "line": "28",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 19.65
+    },
+    {
+      "line": "29",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 18.13
+    },
+    {
+      "line": "30",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 17.22
+    },
+    {
+      "line": "31",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 13.66
+    },
+    {
+      "line": "32",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 13.85
+    },
+    {
+      "line": "33",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 8.99
+    },
+    {
+      "line": "34",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 13.7
+    },
+    {
+      "line": "35",
+      "speaker": "Athena",
+      "voiceAboveScoreAndFXdB": 25.56
+    },
+    {
+      "line": "36",
+      "speaker": "Amaterasu",
+      "voiceAboveScoreAndFXdB": 29.63
+    },
+    {
+      "line": "37",
+      "speaker": "Narrator",
+      "voiceAboveScoreAndFXdB": 11.02
+    }
+  ],
+  "stereo": [
+    {
+      "print": "the-pact.mp4",
+      "sampleFrames": 7920000,
+      "maxAbsSample": 0.843456,
+      "minimumOneSecondChannelCorrelation": 0.99762
+    },
+    {
+      "print": "the-pact-social.mp4",
+      "sampleFrames": 7920000,
+      "maxAbsSample": 0.843456,
+      "minimumOneSecondChannelCorrelation": 0.99762
+    }
+  ]
+}

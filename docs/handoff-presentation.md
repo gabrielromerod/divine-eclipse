@@ -4,6 +4,10 @@
 
 Unity connects to an authoritative four-seat server for combat, bots and reconnection. WebGL on macOS used Phantom and MagicBlock to [pay the winner and refund a cancelled entry](devnet-evidence.md#match-receipts) in Devnet test USDC with no monetary value. Native Mac and the tested Huawei multiplayer sessions used simulated balances and moved no tokens.
 
+## Release and showcase
+
+The [published release](https://github.com/gabrielromerod/divine-eclipse/releases/tag/v1.0.0-blitz) requires GitHub repository access. Check that judges can access the files before sharing a download link. For the screening, open [The Pact and the pitch deck](../presentation/README.md) from `main` with Git LFS. The [tagged players](decisions/2026-12-20-blitz-publication.md) predate the revised motion previews. The release includes no hosted game URL.
+
 ## Local players
 
 Use the [release checkout](../README.md#run-the-release-on-a-mac) on the build Mac. Files under `client/Divine Eclipse/Build/` stay local. The [WebGL URL](http://127.0.0.1:8174/) is loopback only and needs the player gateway running. Use **Play online → Connect to server → Simulated** for a repeatable demonstration.

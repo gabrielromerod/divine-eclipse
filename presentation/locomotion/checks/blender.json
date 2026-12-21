@@ -1,0 +1,4497 @@
+{
+  "Zeus": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.887647,
+            "maxPalmUp": 0.05754,
+            "minThumbUp": 0.595159,
+            "minElbowDeg": 63.656263,
+            "maxElbowDeg": 88.696802,
+            "peakWristDeg": 3.24721,
+            "handAnkleCorrelation": -0.671006,
+            "handTravelCm": 74.823184,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.98711,
+            "maxPalmUp": -0.003734,
+            "minThumbUp": 0.975848,
+            "minElbowDeg": 68.653387,
+            "maxElbowDeg": 82.879469,
+            "peakWristDeg": 1.580286,
+            "handAnkleCorrelation": -0.453834,
+            "handTravelCm": 31.911778,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              6.468523,
+              6.452179,
+              6.476661,
+              6.567054,
+              5.351381
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 10.534908,
+        "maxLeanDeg": 14.244444,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.976733,
+            "maxPalmUp": -0.100213,
+            "minThumbUp": 0.551058,
+            "minElbowDeg": 82.000075,
+            "maxElbowDeg": 88.599957,
+            "peakWristDeg": 3.581351,
+            "handAnkleCorrelation": -0.987037,
+            "handTravelCm": 66.289032,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977895,
+            "maxPalmUp": -0.135645,
+            "minThumbUp": 0.786667,
+            "minElbowDeg": 82.000075,
+            "maxElbowDeg": 88.599943,
+            "peakWristDeg": 3.584356,
+            "handAnkleCorrelation": -0.990967,
+            "handTravelCm": 43.455629,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              2.868776,
+              2.846944,
+              2.879737,
+              3.00076,
+              3.672621
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.189389,
+        "maxLeanDeg": 13.155713,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.986206,
+            "maxPalmUp": -0.108486,
+            "minThumbUp": 0.205153,
+            "minElbowDeg": 33.600183,
+            "maxElbowDeg": 40.399835,
+            "peakWristDeg": 2.786075,
+            "handAnkleCorrelation": -0.98179,
+            "handTravelCm": 52.19571,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986214,
+            "maxPalmUp": -0.122671,
+            "minThumbUp": 0.552454,
+            "minElbowDeg": 48.000073,
+            "maxElbowDeg": 57.999938,
+            "peakWristDeg": 2.788392,
+            "handAnkleCorrelation": -0.961966,
+            "handTravelCm": 35.174996,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              2.686966,
+              2.665472,
+              2.697614,
+              2.81608,
+              3.220394
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0138,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.49,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 8.301,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.1,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 2.947,
+        "peakTurnFrame": 29
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "fcd4baa9e5e89795f041865e43b4b45d9de32a46639dea02720e65b7ecbbf948"
+  },
+  "Poseidon": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.802275,
+            "maxPalmUp": 0.074944,
+            "minThumbUp": 0.644623,
+            "minElbowDeg": 58.872822,
+            "maxElbowDeg": 82.016194,
+            "peakWristDeg": 3.066693,
+            "handAnkleCorrelation": -0.628395,
+            "handTravelCm": 69.140291,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.982413,
+            "maxPalmUp": 0.044555,
+            "minThumbUp": 0.978303,
+            "minElbowDeg": 58.145476,
+            "maxElbowDeg": 76.948057,
+            "peakWristDeg": 3.57878,
+            "handAnkleCorrelation": 0.140612,
+            "handTravelCm": 26.630783,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              5.365201,
+              5.354989,
+              5.370216,
+              5.427812,
+              4.57073
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.119008,
+        "maxLeanDeg": 12.834195,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": 1.803875
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.97673,
+            "maxPalmUp": -0.099771,
+            "minThumbUp": 0.552164,
+            "minElbowDeg": 82.000089,
+            "maxElbowDeg": 88.599943,
+            "peakWristDeg": 3.581351,
+            "handAnkleCorrelation": -0.986184,
+            "handTravelCm": 65.995805,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.987936,
+            "maxPalmUp": -0.103875,
+            "minThumbUp": 0.950022,
+            "minElbowDeg": 81.699991,
+            "maxElbowDeg": 87.499989,
+            "peakWristDeg": 2.19062,
+            "handAnkleCorrelation": -0.995339,
+            "handTravelCm": 22.315755,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.262341,
+              1.250183,
+              1.268534,
+              1.336074,
+              3.197561
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 7.952682,
+        "maxLeanDeg": 11.909034,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": 0.000715
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.986247,
+            "maxPalmUp": -0.108296,
+            "minThumbUp": 0.199894,
+            "minElbowDeg": 33.60017,
+            "maxElbowDeg": 40.399842,
+            "peakWristDeg": 2.786145,
+            "handAnkleCorrelation": -0.98183,
+            "handTravelCm": 52.192099,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.988308,
+            "maxPalmUp": -0.106632,
+            "minThumbUp": 0.915977,
+            "minElbowDeg": 53.523029,
+            "maxElbowDeg": 62.47697,
+            "peakWristDeg": 5.278154,
+            "handAnkleCorrelation": -0.985567,
+            "handTravelCm": 18.594295,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.224713,
+              1.212356,
+              1.230814,
+              1.298662,
+              3.164723
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": 0.000596
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0126,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.5,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 1.355,
+        "peakTurnFrame": 5
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.11,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 0.882,
+        "peakTurnFrame": 14
+      }
+    },
+    "atRest": {
+      "frames": 73,
+      "hands": {
+        "Left": {
+          "loaded": false,
+          "samples": 577,
+          "minInward": 0.901576,
+          "maxPalmUp": -0.362451,
+          "minThumbUp": 0.417494,
+          "minElbowDeg": 13.288136,
+          "maxElbowDeg": 19.527757,
+          "peakWristDeg": 0.638884,
+          "handAnkleCorrelation": 0.007957,
+          "handTravelCm": 3.012601,
+          "shaftAxisError": 0.0,
+          "pivotErrorMm": 0.0
+        },
+        "Right": {
+          "loaded": true,
+          "samples": 577,
+          "minInward": 0.979922,
+          "maxPalmUp": -0.091828,
+          "minThumbUp": 0.983673,
+          "minElbowDeg": 68.389147,
+          "maxElbowDeg": 72.507185,
+          "peakWristDeg": 5.330243,
+          "handAnkleCorrelation": 0.015528,
+          "handTravelCm": 4.77756,
+          "shaftAxisError": 1e-06,
+          "pivotErrorMm": 0.0,
+          "digitToItemMm": [
+            1.156293,
+            1.143894,
+            1.162517,
+            1.230761,
+            3.105172
+          ]
+        }
+      },
+      "maxJointSeamMm": 0.0,
+      "minLeanDeg": -1.352794,
+      "maxLeanDeg": 1.949031,
+      "bounceCm": 2.199996,
+      "maxStaffGapMm": 0.021219
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "Sign",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "d49f9d3ead2bbacf58b1470ee0d7fed677cd3ba331f3ee80db520ec6fe50cd5d"
+  },
+  "Ares": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.888731,
+            "maxPalmUp": 0.065928,
+            "minThumbUp": 0.560554,
+            "minElbowDeg": 63.656072,
+            "maxElbowDeg": 88.688108,
+            "peakWristDeg": 3.246969,
+            "handAnkleCorrelation": -0.679243,
+            "handTravelCm": 77.606301,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.987191,
+            "maxPalmUp": -0.018797,
+            "minThumbUp": 0.798397,
+            "minElbowDeg": 57.413983,
+            "maxElbowDeg": 69.733486,
+            "peakWristDeg": 3.259246,
+            "handAnkleCorrelation": -0.592529,
+            "handTravelCm": 49.283251,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              5.578629,
+              5.557477,
+              5.589207,
+              5.706343,
+              3.927698
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 11.281835,
+        "maxLeanDeg": 14.988366,
+        "bounceCm": 6.890583,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.974004,
+            "maxPalmUp": -0.097267,
+            "minThumbUp": 0.580575,
+            "minElbowDeg": 82.000068,
+            "maxElbowDeg": 88.599937,
+            "peakWristDeg": 3.566394,
+            "handAnkleCorrelation": -0.987725,
+            "handTravelCm": 62.674763,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977895,
+            "maxPalmUp": -0.135645,
+            "minThumbUp": 0.786667,
+            "minElbowDeg": 82.000075,
+            "maxElbowDeg": 88.599943,
+            "peakWristDeg": 3.584356,
+            "handAnkleCorrelation": -0.99149,
+            "handTravelCm": 43.454969,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.071724,
+              1.050596,
+              1.082236,
+              1.19866,
+              3.143024
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.841737,
+        "maxLeanDeg": 13.813021,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.983938,
+            "maxPalmUp": -0.142275,
+            "minThumbUp": 0.177983,
+            "minElbowDeg": 33.600183,
+            "maxElbowDeg": 40.399842,
+            "peakWristDeg": 2.774176,
+            "handAnkleCorrelation": -0.982368,
+            "handTravelCm": 51.404507,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986214,
+            "maxPalmUp": -0.122671,
+            "minThumbUp": 0.552454,
+            "minElbowDeg": 48.000073,
+            "maxElbowDeg": 57.999938,
+            "peakWristDeg": 2.788392,
+            "handAnkleCorrelation": -0.961966,
+            "handTravelCm": 35.174996,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              0.818421,
+              0.79786,
+              0.828724,
+              0.94176,
+              3.156533
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0149,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.21,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 8.301,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.08,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 2.947,
+        "peakTurnFrame": 29
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "86242a2235bc56a2c8dda5342ea32f895557f8b531bcb28461fbc3e92383f04c"
+  },
+  "Athena": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.969889,
+            "maxPalmUp": -0.028282,
+            "minThumbUp": 0.798397,
+            "minElbowDeg": 55.565583,
+            "maxElbowDeg": 68.164598,
+            "peakWristDeg": 3.201857,
+            "handAnkleCorrelation": -0.585326,
+            "handTravelCm": 48.94796,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              7.424662,
+              7.401044,
+              7.436393,
+              7.567081,
+              3.90243
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.96952,
+            "maxPalmUp": -0.029156,
+            "minThumbUp": 0.798397,
+            "minElbowDeg": 55.565587,
+            "maxElbowDeg": 68.198141,
+            "peakWristDeg": 3.201857,
+            "handAnkleCorrelation": -0.584487,
+            "handTravelCm": 48.949504,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              6.176278,
+              6.152406,
+              6.188138,
+              6.320305,
+              5.048826
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 10.534908,
+        "maxLeanDeg": 14.244444,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.966159,
+            "maxPalmUp": -0.10948,
+            "minThumbUp": 0.804489,
+            "minElbowDeg": 82.000068,
+            "maxElbowDeg": 88.59995,
+            "peakWristDeg": 3.533023,
+            "handAnkleCorrelation": -0.990873,
+            "handTravelCm": 41.78392,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.388359,
+              1.369515,
+              1.391563,
+              1.476155,
+              2.020824
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977899,
+            "maxPalmUp": -0.135938,
+            "minThumbUp": 0.786032,
+            "minElbowDeg": 82.000061,
+            "maxElbowDeg": 88.59995,
+            "peakWristDeg": 3.584302,
+            "handAnkleCorrelation": -0.991003,
+            "handTravelCm": 43.659344,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.591309,
+              1.578955,
+              1.597247,
+              1.664149,
+              3.177101
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.189389,
+        "maxLeanDeg": 13.155713,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.973681,
+            "maxPalmUp": -0.182059,
+            "minThumbUp": 0.572818,
+            "minElbowDeg": 48.000063,
+            "maxElbowDeg": 57.999911,
+            "peakWristDeg": 2.748514,
+            "handAnkleCorrelation": -0.960844,
+            "handTravelCm": 34.432615,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.199842,
+              1.179623,
+              1.209961,
+              1.321085,
+              1.914679
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986177,
+            "maxPalmUp": -0.122809,
+            "minThumbUp": 0.555412,
+            "minElbowDeg": 48.000073,
+            "maxElbowDeg": 57.999924,
+            "peakWristDeg": 2.788463,
+            "handAnkleCorrelation": -0.962331,
+            "handTravelCm": 35.246059,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.31204,
+              1.299382,
+              1.318216,
+              1.386957,
+              2.922017
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0138,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          8.37,
+          3,
+          "LeftHand"
+        ],
+        "maxSignRotationDeg": 8.293,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          2.95,
+          12,
+          "LeftHand"
+        ],
+        "maxSignRotationDeg": 2.941,
+        "peakTurnFrame": 29
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "afc6cd5450fa976f973f694b4e5e23b808354c8bc8332200002ddcdaeb0eb8a1"
+  },
+  "Ra": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.887647,
+            "maxPalmUp": 0.05754,
+            "minThumbUp": 0.595159,
+            "minElbowDeg": 63.656263,
+            "maxElbowDeg": 88.696802,
+            "peakWristDeg": 3.24721,
+            "handAnkleCorrelation": -0.671006,
+            "handTravelCm": 74.823184,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.98711,
+            "maxPalmUp": -0.003734,
+            "minThumbUp": 0.975848,
+            "minElbowDeg": 68.653387,
+            "maxElbowDeg": 82.879469,
+            "peakWristDeg": 1.580286,
+            "handAnkleCorrelation": -0.453834,
+            "handTravelCm": 31.911778,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              4.599473,
+              4.589206,
+              4.604601,
+              4.663173,
+              9.669688
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 10.534908,
+        "maxLeanDeg": 14.244444,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.976733,
+            "maxPalmUp": -0.100213,
+            "minThumbUp": 0.551058,
+            "minElbowDeg": 82.000075,
+            "maxElbowDeg": 88.599957,
+            "peakWristDeg": 3.581351,
+            "handAnkleCorrelation": -0.987037,
+            "handTravelCm": 66.289032,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977914,
+            "maxPalmUp": -0.137076,
+            "minThumbUp": 0.783303,
+            "minElbowDeg": 82.000061,
+            "maxElbowDeg": 88.599923,
+            "peakWristDeg": 3.584302,
+            "handAnkleCorrelation": -0.991129,
+            "handTravelCm": 44.409026,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.122924,
+              1.100712,
+              1.130283,
+              1.199321,
+              5.141802
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.189389,
+        "maxLeanDeg": 13.155713,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.986206,
+            "maxPalmUp": -0.108486,
+            "minThumbUp": 0.205153,
+            "minElbowDeg": 33.600183,
+            "maxElbowDeg": 40.399835,
+            "peakWristDeg": 2.786075,
+            "handAnkleCorrelation": -0.98179,
+            "handTravelCm": 52.19571,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986063,
+            "maxPalmUp": -0.123232,
+            "minThumbUp": 0.564582,
+            "minElbowDeg": 48.000059,
+            "maxElbowDeg": 57.999938,
+            "peakWristDeg": 2.788392,
+            "handAnkleCorrelation": -0.963468,
+            "handTravelCm": 35.51909,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.121809,
+              1.103207,
+              1.132144,
+              1.217287,
+              4.877422
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0138,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.49,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 8.265,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.1,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 2.927,
+        "peakTurnFrame": 13
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "7c7da5c7b4545a60f36d201b336d99f9fe544a3e1a2b7737f9dd5474169eb890"
+  },
+  "Horus": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.802275,
+            "maxPalmUp": 0.074944,
+            "minThumbUp": 0.644623,
+            "minElbowDeg": 58.872822,
+            "maxElbowDeg": 82.016194,
+            "peakWristDeg": 3.066693,
+            "handAnkleCorrelation": -0.628395,
+            "handTravelCm": 69.140291,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.987187,
+            "maxPalmUp": -0.01873,
+            "minThumbUp": 0.798397,
+            "minElbowDeg": 57.413969,
+            "maxElbowDeg": 69.733486,
+            "peakWristDeg": 3.259306,
+            "handAnkleCorrelation": -0.59225,
+            "handTravelCm": 49.288,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              4.882859,
+              4.861006,
+              4.893835,
+              5.015354,
+              4.55452
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.119008,
+        "maxLeanDeg": 12.834195,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.97673,
+            "maxPalmUp": -0.099771,
+            "minThumbUp": 0.552164,
+            "minElbowDeg": 82.000089,
+            "maxElbowDeg": 88.599943,
+            "peakWristDeg": 3.581351,
+            "handAnkleCorrelation": -0.986184,
+            "handTravelCm": 65.995805,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.97791,
+            "maxPalmUp": -0.136796,
+            "minThumbUp": 0.784014,
+            "minElbowDeg": 82.000068,
+            "maxElbowDeg": 88.599937,
+            "peakWristDeg": 3.584356,
+            "handAnkleCorrelation": -0.990389,
+            "handTravelCm": 44.232605,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              0.826008,
+              0.80211,
+              0.838209,
+              0.971974,
+              3.624331
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 7.952682,
+        "maxLeanDeg": 11.909034,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.986247,
+            "maxPalmUp": -0.108296,
+            "minThumbUp": 0.199894,
+            "minElbowDeg": 33.60017,
+            "maxElbowDeg": 40.399842,
+            "peakWristDeg": 2.786145,
+            "handAnkleCorrelation": -0.98183,
+            "handTravelCm": 52.192099,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986087,
+            "maxPalmUp": -0.123145,
+            "minThumbUp": 0.56267,
+            "minElbowDeg": 48.000073,
+            "maxElbowDeg": 57.999924,
+            "peakWristDeg": 2.788463,
+            "handAnkleCorrelation": -0.963228,
+            "handTravelCm": 35.452719,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              0.839893,
+              0.815947,
+              0.85202,
+              0.985746,
+              3.629595
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0126,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.5,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 8.271,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.11,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 2.929,
+        "peakTurnFrame": 13
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "a5bf46d77e5d3c0ed79e0efcd9401c63f3b21558ab74a993f0efa97c859068fc"
+  },
+  "Neith": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.888731,
+            "maxPalmUp": 0.065928,
+            "minThumbUp": 0.560554,
+            "minElbowDeg": 63.656072,
+            "maxElbowDeg": 88.688108,
+            "peakWristDeg": 3.246969,
+            "handAnkleCorrelation": -0.679243,
+            "handTravelCm": 77.606301,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.987139,
+            "maxPalmUp": -0.003769,
+            "minThumbUp": 0.975775,
+            "minElbowDeg": 67.794668,
+            "maxElbowDeg": 82.695573,
+            "peakWristDeg": 1.580286,
+            "handAnkleCorrelation": -0.429929,
+            "handTravelCm": 31.941983,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              7.509088,
+              7.484911,
+              7.521217,
+              7.655639,
+              7.063236
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 11.281835,
+        "maxLeanDeg": 14.988366,
+        "bounceCm": 6.890583,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.976728,
+            "maxPalmUp": -0.099325,
+            "minThumbUp": 0.553244,
+            "minElbowDeg": 82.000061,
+            "maxElbowDeg": 88.599937,
+            "peakWristDeg": 3.581296,
+            "handAnkleCorrelation": -0.987462,
+            "handTravelCm": 65.688689,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977892,
+            "maxPalmUp": -0.135348,
+            "minThumbUp": 0.787282,
+            "minElbowDeg": 82.000082,
+            "maxElbowDeg": 88.59995,
+            "peakWristDeg": 3.584356,
+            "handAnkleCorrelation": -0.991449,
+            "handTravelCm": 43.244779,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.364477,
+              1.34074,
+              1.376346,
+              1.507911,
+              3.713334
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.841737,
+        "maxLeanDeg": 13.813021,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.986293,
+            "maxPalmUp": -0.108085,
+            "minThumbUp": 0.194026,
+            "minElbowDeg": 33.600176,
+            "maxElbowDeg": 40.399824,
+            "peakWristDeg": 2.786075,
+            "handAnkleCorrelation": -0.981873,
+            "handTravelCm": 52.194999,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986254,
+            "maxPalmUp": -0.122517,
+            "minThumbUp": 0.549208,
+            "minElbowDeg": 48.000073,
+            "maxElbowDeg": 57.999938,
+            "peakWristDeg": 2.788392,
+            "handAnkleCorrelation": -0.961563,
+            "handTravelCm": 35.103092,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.371602,
+              1.34785,
+              1.383417,
+              1.515079,
+              3.684612
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0149,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.51,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 8.31,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.12,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 2.952,
+        "peakTurnFrame": 29
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "9204742c5836c16a31d322dec6d2a20115f284017588a5c0107b9ee13347c17a"
+  },
+  "Anubis": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.887647,
+            "maxPalmUp": 0.05754,
+            "minThumbUp": 0.595159,
+            "minElbowDeg": 63.656263,
+            "maxElbowDeg": 88.696802,
+            "peakWristDeg": 3.24721,
+            "handAnkleCorrelation": -0.671006,
+            "handTravelCm": 74.823184,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.982401,
+            "maxPalmUp": 0.044142,
+            "minThumbUp": 0.97829,
+            "minElbowDeg": 60.119578,
+            "maxElbowDeg": 80.092615,
+            "peakWristDeg": 5.9329,
+            "handAnkleCorrelation": 0.139504,
+            "handTravelCm": 26.636037,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              5.36516,
+              5.355069,
+              5.370334,
+              5.427821,
+              4.570757
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 10.534908,
+        "maxLeanDeg": 14.244444,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": 1.733661
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.976733,
+            "maxPalmUp": -0.100213,
+            "minThumbUp": 0.551058,
+            "minElbowDeg": 82.000075,
+            "maxElbowDeg": 88.599957,
+            "peakWristDeg": 3.581351,
+            "handAnkleCorrelation": -0.987037,
+            "handTravelCm": 66.289032,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.987936,
+            "maxPalmUp": -0.103875,
+            "minThumbUp": 0.950022,
+            "minElbowDeg": 81.700004,
+            "maxElbowDeg": 87.499989,
+            "peakWristDeg": 2.19062,
+            "handAnkleCorrelation": -0.996042,
+            "handTravelCm": 22.423711,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.262405,
+              1.250025,
+              1.268562,
+              1.336074,
+              3.197464
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.189389,
+        "maxLeanDeg": 13.155713,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": 0.000596
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.986206,
+            "maxPalmUp": -0.108486,
+            "minThumbUp": 0.205153,
+            "minElbowDeg": 33.600183,
+            "maxElbowDeg": 40.399835,
+            "peakWristDeg": 2.786075,
+            "handAnkleCorrelation": -0.98179,
+            "handTravelCm": 52.19571,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.988308,
+            "maxPalmUp": -0.106632,
+            "minThumbUp": 0.915977,
+            "minElbowDeg": 53.523029,
+            "maxElbowDeg": 62.47697,
+            "peakWristDeg": 5.278154,
+            "handAnkleCorrelation": -0.985567,
+            "handTravelCm": 18.594295,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.224627,
+              1.212347,
+              1.230832,
+              1.298695,
+              3.164705
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": 0.000596
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0138,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.49,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 1.355,
+        "peakTurnFrame": 5
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.1,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 0.882,
+        "peakTurnFrame": 14
+      }
+    },
+    "atRest": {
+      "frames": 73,
+      "hands": {
+        "Left": {
+          "loaded": false,
+          "samples": 577,
+          "minInward": 0.929555,
+          "maxPalmUp": -0.306133,
+          "minThumbUp": 0.416465,
+          "minElbowDeg": 13.2098,
+          "maxElbowDeg": 19.923704,
+          "peakWristDeg": 0.657301,
+          "handAnkleCorrelation": 0.005852,
+          "handTravelCm": 2.58739,
+          "shaftAxisError": 0.0,
+          "pivotErrorMm": 0.0
+        },
+        "Right": {
+          "loaded": true,
+          "samples": 577,
+          "minInward": 0.979921,
+          "maxPalmUp": -0.091828,
+          "minThumbUp": 0.983673,
+          "minElbowDeg": 66.033927,
+          "maxElbowDeg": 71.252731,
+          "peakWristDeg": 7.700107,
+          "handAnkleCorrelation": 0.018172,
+          "handTravelCm": 4.715699,
+          "shaftAxisError": 1e-06,
+          "pivotErrorMm": 0.0,
+          "digitToItemMm": [
+            1.15625,
+            1.143865,
+            1.162453,
+            1.230683,
+            3.105172
+          ]
+        }
+      },
+      "maxJointSeamMm": 0.0,
+      "minLeanDeg": -0.358509,
+      "maxLeanDeg": 2.943131,
+      "bounceCm": 2.199996,
+      "maxStaffGapMm": 0.014663
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "Sign",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "6812c02a6cb79e391b1bca9111ccc83c073cd4ea02e2a26d2bfa5520316c3ea5"
+  },
+  "Inti": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.887647,
+            "maxPalmUp": 0.05754,
+            "minThumbUp": 0.595159,
+            "minElbowDeg": 63.656263,
+            "maxElbowDeg": 88.696802,
+            "peakWristDeg": 3.24721,
+            "handAnkleCorrelation": -0.671006,
+            "handTravelCm": 74.823184,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.98711,
+            "maxPalmUp": -0.003734,
+            "minThumbUp": 0.975848,
+            "minElbowDeg": 68.653387,
+            "maxElbowDeg": 82.879469,
+            "peakWristDeg": 1.580286,
+            "handAnkleCorrelation": -0.453834,
+            "handTravelCm": 31.911778,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              6.17528,
+              5.953333,
+              5.773891,
+              5.663051,
+              4.577
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 10.534908,
+        "maxLeanDeg": 14.244444,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.976733,
+            "maxPalmUp": -0.100213,
+            "minThumbUp": 0.551058,
+            "minElbowDeg": 82.000075,
+            "maxElbowDeg": 88.599957,
+            "peakWristDeg": 3.581351,
+            "handAnkleCorrelation": -0.987037,
+            "handTravelCm": 66.289032,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977914,
+            "maxPalmUp": -0.137076,
+            "minThumbUp": 0.783303,
+            "minElbowDeg": 82.000061,
+            "maxElbowDeg": 88.599923,
+            "peakWristDeg": 3.584302,
+            "handAnkleCorrelation": -0.991129,
+            "handTravelCm": 44.409026,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              2.241144,
+              2.013783,
+              1.842551,
+              1.747945,
+              3.568437
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.189389,
+        "maxLeanDeg": 13.155713,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.986206,
+            "maxPalmUp": -0.108486,
+            "minThumbUp": 0.205153,
+            "minElbowDeg": 33.600183,
+            "maxElbowDeg": 40.399835,
+            "peakWristDeg": 2.786075,
+            "handAnkleCorrelation": -0.98179,
+            "handTravelCm": 52.19571,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986063,
+            "maxPalmUp": -0.123232,
+            "minThumbUp": 0.564582,
+            "minElbowDeg": 48.000059,
+            "maxElbowDeg": 57.999938,
+            "peakWristDeg": 2.788392,
+            "handAnkleCorrelation": -0.963468,
+            "handTravelCm": 35.51909,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              2.001681,
+              1.784493,
+              1.598051,
+              1.46055,
+              3.572647
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0138,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.49,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 8.265,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.1,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 2.927,
+        "peakTurnFrame": 13
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "5a83b53cc05c313ab3a5fa75275a7f30e9b0964b6cb1e1168ce86e2e693b600c"
+  },
+  "Pachamama": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.794578,
+            "maxPalmUp": 0.104477,
+            "minThumbUp": 0.580189,
+            "minElbowDeg": 58.248092,
+            "maxElbowDeg": 81.145338,
+            "peakWristDeg": 3.041244,
+            "handAnkleCorrelation": -0.645914,
+            "handTravelCm": 74.186446,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.982401,
+            "maxPalmUp": 0.044142,
+            "minThumbUp": 0.97829,
+            "minElbowDeg": 60.119578,
+            "maxElbowDeg": 80.092615,
+            "peakWristDeg": 5.9329,
+            "handAnkleCorrelation": 0.139504,
+            "handTravelCm": 26.636037,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              5.541329,
+              5.531097,
+              5.546586,
+              5.604776,
+              4.523892
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 10.534908,
+        "maxLeanDeg": 14.244444,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": 1.956701
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.976723,
+            "maxPalmUp": -0.098417,
+            "minThumbUp": 0.555332,
+            "minElbowDeg": 82.000082,
+            "maxElbowDeg": 88.599937,
+            "peakWristDeg": 3.581351,
+            "handAnkleCorrelation": -0.986708,
+            "handTravelCm": 65.046122,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.987936,
+            "maxPalmUp": -0.103875,
+            "minThumbUp": 0.950022,
+            "minElbowDeg": 81.699984,
+            "maxElbowDeg": 87.500003,
+            "peakWristDeg": 2.19062,
+            "handAnkleCorrelation": -0.99604,
+            "handTravelCm": 22.42268,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.380099,
+              1.367786,
+              1.386138,
+              1.453801,
+              3.142456
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.189389,
+        "maxLeanDeg": 13.155713,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": 0.000715
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.9864,
+            "maxPalmUp": -0.107607,
+            "minThumbUp": 0.180321,
+            "minElbowDeg": 33.600176,
+            "maxElbowDeg": 40.399831,
+            "peakWristDeg": 2.786145,
+            "handAnkleCorrelation": -0.981968,
+            "handTravelCm": 52.224386,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.988308,
+            "maxPalmUp": -0.106632,
+            "minThumbUp": 0.915977,
+            "minElbowDeg": 53.523046,
+            "maxElbowDeg": 62.476963,
+            "peakWristDeg": 5.278154,
+            "handAnkleCorrelation": -0.985568,
+            "handTravelCm": 18.596223,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.344606,
+              1.332204,
+              1.350729,
+              1.418669,
+              3.11108
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": 0.000715
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0138,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.52,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 1.355,
+        "peakTurnFrame": 5
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.14,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 0.882,
+        "peakTurnFrame": 14
+      }
+    },
+    "atRest": {
+      "frames": 73,
+      "hands": {
+        "Left": {
+          "loaded": false,
+          "samples": 577,
+          "minInward": 0.929555,
+          "maxPalmUp": -0.306133,
+          "minThumbUp": 0.416465,
+          "minElbowDeg": 13.2098,
+          "maxElbowDeg": 19.923704,
+          "peakWristDeg": 0.657301,
+          "handAnkleCorrelation": 0.005852,
+          "handTravelCm": 2.58739,
+          "shaftAxisError": 0.0,
+          "pivotErrorMm": 0.0
+        },
+        "Right": {
+          "loaded": true,
+          "samples": 577,
+          "minInward": 0.979921,
+          "maxPalmUp": -0.091829,
+          "minThumbUp": 0.983672,
+          "minElbowDeg": 65.985576,
+          "maxElbowDeg": 71.222918,
+          "peakWristDeg": 7.749017,
+          "handAnkleCorrelation": 0.01818,
+          "handTravelCm": 4.715005,
+          "shaftAxisError": 0.0,
+          "pivotErrorMm": 0.0,
+          "digitToItemMm": [
+            1.280779,
+            1.268322,
+            1.286833,
+            1.355112,
+            3.054039
+          ]
+        }
+      },
+      "maxJointSeamMm": 0.0,
+      "minLeanDeg": -0.358509,
+      "maxLeanDeg": 2.943131,
+      "bounceCm": 2.199996,
+      "maxStaffGapMm": 0.014782
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "Sign",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "223bbb46b8293c1946af2706597f6b059d055bbdbb56349d548214c68405e90e"
+  },
+  "Viracocha": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.982742,
+            "maxPalmUp": 0.04378,
+            "minThumbUp": 0.978333,
+            "minElbowDeg": 58.147463,
+            "maxElbowDeg": 76.948037,
+            "peakWristDeg": 3.578835,
+            "handAnkleCorrelation": 0.140001,
+            "handTravelCm": 26.631242,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              5.365295,
+              5.355129,
+              5.370314,
+              5.427893,
+              2.576552
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.982413,
+            "maxPalmUp": 0.044555,
+            "minThumbUp": 0.978304,
+            "minElbowDeg": 58.145476,
+            "maxElbowDeg": 76.948057,
+            "peakWristDeg": 3.578835,
+            "handAnkleCorrelation": 0.140612,
+            "handTravelCm": 26.630777,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              5.365145,
+              5.355,
+              5.370205,
+              5.427763,
+              4.570727
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.119008,
+        "maxLeanDeg": 12.834195,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": 1.803994
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.987932,
+            "maxPalmUp": -0.10381,
+            "minThumbUp": 0.950551,
+            "minElbowDeg": 81.700011,
+            "maxElbowDeg": 87.500003,
+            "peakWristDeg": 2.19062,
+            "handAnkleCorrelation": -0.995309,
+            "handTravelCm": 22.24398,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.26299,
+              1.250749,
+              1.269239,
+              1.336729,
+              1.240972
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.987932,
+            "maxPalmUp": -0.10381,
+            "minThumbUp": 0.950551,
+            "minElbowDeg": 81.700011,
+            "maxElbowDeg": 87.500003,
+            "peakWristDeg": 2.19062,
+            "handAnkleCorrelation": -0.995309,
+            "handTravelCm": 22.243977,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.262877,
+              1.250558,
+              1.269117,
+              1.336732,
+              3.197866
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 7.952682,
+        "maxLeanDeg": 11.909034,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": 0.000834
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.988313,
+            "maxPalmUp": -0.106694,
+            "minThumbUp": 0.915538,
+            "minElbowDeg": 53.523032,
+            "maxElbowDeg": 62.47697,
+            "peakWristDeg": 5.278154,
+            "handAnkleCorrelation": -0.985592,
+            "handTravelCm": 18.538779,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.224465,
+              1.212162,
+              1.231734,
+              1.301104,
+              1.205569
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.988313,
+            "maxPalmUp": -0.106694,
+            "minThumbUp": 0.915538,
+            "minElbowDeg": 53.523032,
+            "maxElbowDeg": 62.47697,
+            "peakWristDeg": 5.278154,
+            "handAnkleCorrelation": -0.985592,
+            "handTravelCm": 18.538782,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.224107,
+              1.211793,
+              1.230286,
+              1.29809,
+              3.164373
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": 0.000715
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0126,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          1.35,
+          13,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 1.349,
+        "peakTurnFrame": 5
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          0.88,
+          29,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 0.878,
+        "peakTurnFrame": 14
+      }
+    },
+    "atRest": {
+      "frames": 73,
+      "hands": {
+        "Left": {
+          "loaded": true,
+          "samples": 577,
+          "minInward": 0.979921,
+          "maxPalmUp": -0.091828,
+          "minThumbUp": 0.983673,
+          "minElbowDeg": 70.47258,
+          "maxElbowDeg": 71.201491,
+          "peakWristDeg": 3.300492,
+          "handAnkleCorrelation": 0.011229,
+          "handTravelCm": 4.864907,
+          "shaftAxisError": 1e-06,
+          "pivotErrorMm": 0.0,
+          "digitToItemMm": [
+            1.157909,
+            1.147086,
+            1.16632,
+            1.239573,
+            1.145768
+          ]
+        },
+        "Right": {
+          "loaded": true,
+          "samples": 577,
+          "minInward": 0.979922,
+          "maxPalmUp": -0.091828,
+          "minThumbUp": 0.983673,
+          "minElbowDeg": 68.389147,
+          "maxElbowDeg": 72.507185,
+          "peakWristDeg": 5.330243,
+          "handAnkleCorrelation": 0.015528,
+          "handTravelCm": 4.77756,
+          "shaftAxisError": 1e-06,
+          "pivotErrorMm": 0.0,
+          "digitToItemMm": [
+            1.156278,
+            1.1439,
+            1.162483,
+            1.23074,
+            3.105172
+          ]
+        }
+      },
+      "maxJointSeamMm": 0.0,
+      "minLeanDeg": -1.352794,
+      "maxLeanDeg": 1.949031,
+      "bounceCm": 2.199996,
+      "maxStaffGapMm": 0.021219
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftSign",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "Sign",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "61911c5706ef3e3f1a252ef231e32196a70d7062770299f070b1bd52e9c156c3"
+  },
+  "Supay": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.98743,
+            "maxPalmUp": -0.018178,
+            "minThumbUp": 0.798397,
+            "minElbowDeg": 57.260754,
+            "maxElbowDeg": 69.933603,
+            "peakWristDeg": 3.259246,
+            "handAnkleCorrelation": -0.585788,
+            "handTravelCm": 49.007981,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              7.083947,
+              7.062327,
+              7.094872,
+              7.214642,
+              4.358909
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.987199,
+            "maxPalmUp": -0.018829,
+            "minThumbUp": 0.79839,
+            "minElbowDeg": 57.264286,
+            "maxElbowDeg": 69.954982,
+            "peakWristDeg": 3.259306,
+            "handAnkleCorrelation": -0.58504,
+            "handTravelCm": 49.011825,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              7.083947,
+              7.062317,
+              7.094818,
+              7.214627,
+              6.054683
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 11.281835,
+        "maxLeanDeg": 14.988366,
+        "bounceCm": 6.890583,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977899,
+            "maxPalmUp": -0.135938,
+            "minThumbUp": 0.786032,
+            "minElbowDeg": 82.000061,
+            "maxElbowDeg": 88.599943,
+            "peakWristDeg": 3.584356,
+            "handAnkleCorrelation": -0.991528,
+            "handTravelCm": 43.65869,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              2.676873,
+              2.655297,
+              2.687633,
+              2.80649,
+              3.20181
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977899,
+            "maxPalmUp": -0.135938,
+            "minThumbUp": 0.786032,
+            "minElbowDeg": 82.000068,
+            "maxElbowDeg": 88.599943,
+            "peakWristDeg": 3.584356,
+            "handAnkleCorrelation": -0.991528,
+            "handTravelCm": 43.658689,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              2.676753,
+              2.655178,
+              2.687515,
+              2.806413,
+              5.010903
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.841737,
+        "maxLeanDeg": 13.813021,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986177,
+            "maxPalmUp": -0.122809,
+            "minThumbUp": 0.555412,
+            "minElbowDeg": 48.000073,
+            "maxElbowDeg": 57.999924,
+            "peakWristDeg": 2.788463,
+            "handAnkleCorrelation": -0.962331,
+            "handTravelCm": 35.246059,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              2.472755,
+              2.451627,
+              2.483241,
+              2.598997,
+              3.204287
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986177,
+            "maxPalmUp": -0.122809,
+            "minThumbUp": 0.555412,
+            "minElbowDeg": 48.000073,
+            "maxElbowDeg": 57.999924,
+            "peakWristDeg": 2.788463,
+            "handAnkleCorrelation": -0.962331,
+            "handTravelCm": 35.246059,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              2.47271,
+              2.451575,
+              2.483217,
+              2.598997,
+              5.014942
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0149,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          8.36,
+          12,
+          "RightHand"
+        ],
+        "maxSignRotationDeg": 8.293,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          2.94,
+          28,
+          "RightHand"
+        ],
+        "maxSignRotationDeg": 2.941,
+        "peakTurnFrame": 29
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "d37e2a826f06ed49139c5d371ebf4b0385bded3bfe4e0a1e33d511e8cf315935"
+  },
+  "Amaterasu": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.887647,
+            "maxPalmUp": 0.05754,
+            "minThumbUp": 0.595159,
+            "minElbowDeg": 63.656263,
+            "maxElbowDeg": 88.696802,
+            "peakWristDeg": 3.24721,
+            "handAnkleCorrelation": -0.671006,
+            "handTravelCm": 74.823184,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.98711,
+            "maxPalmUp": -0.003734,
+            "minThumbUp": 0.975848,
+            "minElbowDeg": 68.653387,
+            "maxElbowDeg": 82.879469,
+            "peakWristDeg": 1.580286,
+            "handAnkleCorrelation": -0.453834,
+            "handTravelCm": 31.911778,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              6.157743,
+              6.140681,
+              6.166243,
+              6.260262,
+              5.036476
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 10.534908,
+        "maxLeanDeg": 14.244444,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.976733,
+            "maxPalmUp": -0.100213,
+            "minThumbUp": 0.551058,
+            "minElbowDeg": 82.000075,
+            "maxElbowDeg": 88.599957,
+            "peakWristDeg": 3.581351,
+            "handAnkleCorrelation": -0.987037,
+            "handTravelCm": 66.289032,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977914,
+            "maxPalmUp": -0.137076,
+            "minThumbUp": 0.783303,
+            "minElbowDeg": 82.000061,
+            "maxElbowDeg": 88.599923,
+            "peakWristDeg": 3.584302,
+            "handAnkleCorrelation": -0.991129,
+            "handTravelCm": 44.409026,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.854217,
+              1.831609,
+              1.865602,
+              1.990986,
+              3.869051
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.189389,
+        "maxLeanDeg": 13.155713,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.986206,
+            "maxPalmUp": -0.108486,
+            "minThumbUp": 0.205153,
+            "minElbowDeg": 33.600183,
+            "maxElbowDeg": 40.399835,
+            "peakWristDeg": 2.786075,
+            "handAnkleCorrelation": -0.98179,
+            "handTravelCm": 52.19571,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986063,
+            "maxPalmUp": -0.123232,
+            "minThumbUp": 0.564582,
+            "minElbowDeg": 48.000059,
+            "maxElbowDeg": 57.999938,
+            "peakWristDeg": 2.788392,
+            "handAnkleCorrelation": -0.963468,
+            "handTravelCm": 35.51909,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.775942,
+              1.763677,
+              1.78209,
+              1.849418,
+              3.871538
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0138,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.49,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 8.265,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.1,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 2.927,
+        "peakTurnFrame": 13
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          40,
+          "RightFoot",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "ed1b0cd325dbc988dafa47f42b3d26c10d5d8809040afc8d83142265a0c8f41d"
+  },
+  "Susanoo": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.888731,
+            "maxPalmUp": 0.065928,
+            "minThumbUp": 0.560554,
+            "minElbowDeg": 63.656072,
+            "maxElbowDeg": 88.688108,
+            "peakWristDeg": 3.246969,
+            "handAnkleCorrelation": -0.679243,
+            "handTravelCm": 77.606301,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.987191,
+            "maxPalmUp": -0.018797,
+            "minThumbUp": 0.798397,
+            "minElbowDeg": 57.413983,
+            "maxElbowDeg": 69.733486,
+            "peakWristDeg": 3.259306,
+            "handAnkleCorrelation": -0.592529,
+            "handTravelCm": 49.283251,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              4.847126,
+              4.823628,
+              4.85896,
+              4.989794,
+              4.752402
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 11.281835,
+        "maxLeanDeg": 14.988366,
+        "bounceCm": 6.890583,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.976733,
+            "maxPalmUp": -0.100213,
+            "minThumbUp": 0.551058,
+            "minElbowDeg": 82.000075,
+            "maxElbowDeg": 88.599943,
+            "peakWristDeg": 3.581351,
+            "handAnkleCorrelation": -0.987619,
+            "handTravelCm": 66.288384,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977914,
+            "maxPalmUp": -0.137076,
+            "minThumbUp": 0.783303,
+            "minElbowDeg": 82.000075,
+            "maxElbowDeg": 88.59993,
+            "peakWristDeg": 3.584356,
+            "handAnkleCorrelation": -0.991657,
+            "handTravelCm": 44.408381,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.247707,
+              1.223833,
+              1.259694,
+              1.393118,
+              3.708947
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.841737,
+        "maxLeanDeg": 13.813021,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.986206,
+            "maxPalmUp": -0.108486,
+            "minThumbUp": 0.205153,
+            "minElbowDeg": 33.600183,
+            "maxElbowDeg": 40.399835,
+            "peakWristDeg": 2.786075,
+            "handAnkleCorrelation": -0.98179,
+            "handTravelCm": 52.19571,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986063,
+            "maxPalmUp": -0.123232,
+            "minThumbUp": 0.564582,
+            "minElbowDeg": 48.000059,
+            "maxElbowDeg": 57.999938,
+            "peakWristDeg": 2.788392,
+            "handAnkleCorrelation": -0.963468,
+            "handTravelCm": 35.51909,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.259388,
+              1.235594,
+              1.271358,
+              1.404858,
+              3.712085
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0149,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.49,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 8.265,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.1,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 2.927,
+        "peakTurnFrame": 13
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "ea8aa2a55cb15b3595bca793c2656bc14b07f9df6e550ea73d812b4b5043b924"
+  },
+  "Tsukuyomi": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.887647,
+            "maxPalmUp": 0.05754,
+            "minThumbUp": 0.595159,
+            "minElbowDeg": 63.656263,
+            "maxElbowDeg": 88.696802,
+            "peakWristDeg": 3.24721,
+            "handAnkleCorrelation": -0.671006,
+            "handTravelCm": 74.823184,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.98719,
+            "maxPalmUp": -0.018774,
+            "minThumbUp": 0.798397,
+            "minElbowDeg": 57.413969,
+            "maxElbowDeg": 69.733486,
+            "peakWristDeg": 3.259246,
+            "handAnkleCorrelation": -0.592395,
+            "handTravelCm": 49.285042,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              5.560802,
+              5.545233,
+              5.568621,
+              5.655516,
+              4.854561
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 10.534908,
+        "maxLeanDeg": 14.244444,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 145,
+            "minInward": 0.976733,
+            "maxPalmUp": -0.100213,
+            "minThumbUp": 0.551058,
+            "minElbowDeg": 82.000075,
+            "maxElbowDeg": 88.599957,
+            "peakWristDeg": 3.581351,
+            "handAnkleCorrelation": -0.987037,
+            "handTravelCm": 66.289032,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977914,
+            "maxPalmUp": -0.137076,
+            "minThumbUp": 0.783303,
+            "minElbowDeg": 82.000061,
+            "maxElbowDeg": 88.599923,
+            "peakWristDeg": 3.584302,
+            "handAnkleCorrelation": -0.991129,
+            "handTravelCm": 44.409026,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.476831,
+              1.464551,
+              1.482824,
+              1.549736,
+              3.227554
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.189389,
+        "maxLeanDeg": 13.155713,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": false,
+            "samples": 257,
+            "minInward": 0.986206,
+            "maxPalmUp": -0.108486,
+            "minThumbUp": 0.205153,
+            "minElbowDeg": 33.600183,
+            "maxElbowDeg": 40.399835,
+            "peakWristDeg": 2.786075,
+            "handAnkleCorrelation": -0.98179,
+            "handTravelCm": 52.19571,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986063,
+            "maxPalmUp": -0.123232,
+            "minThumbUp": 0.564582,
+            "minElbowDeg": 48.000059,
+            "maxElbowDeg": 57.999938,
+            "peakWristDeg": 2.788392,
+            "handAnkleCorrelation": -0.963468,
+            "handTravelCm": 35.51909,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.184155,
+              1.171606,
+              1.190333,
+              1.259231,
+              2.967013
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0138,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          13.49,
+          12,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 8.265,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          4.1,
+          25,
+          "LeftSign"
+        ],
+        "maxSignRotationDeg": 2.927,
+        "peakTurnFrame": 13
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "65b9493757f0d6ffcbd8108dfd4460a1e1b243b56355edf43a7aa9ea8bb61398"
+  },
+  "Raijin": {
+    "before": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.969888,
+            "maxPalmUp": -0.028183,
+            "minThumbUp": 0.798397,
+            "minElbowDeg": 55.565556,
+            "maxElbowDeg": 68.164605,
+            "peakWristDeg": 3.201857,
+            "handAnkleCorrelation": -0.585088,
+            "handTravelCm": 48.952617,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              5.762953,
+              5.738434,
+              5.775269,
+              5.911511,
+              3.26895
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.969515,
+            "maxPalmUp": -0.029111,
+            "minThumbUp": 0.798397,
+            "minElbowDeg": 55.565587,
+            "maxElbowDeg": 68.198148,
+            "peakWristDeg": 3.201857,
+            "handAnkleCorrelation": -0.584346,
+            "handTravelCm": 48.952752,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              5.762935,
+              5.7384,
+              5.775209,
+              5.911471,
+              5.055659
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 9.119008,
+        "maxLeanDeg": 12.834195,
+        "bounceCm": 6.890577,
+        "maxStaffGapMm": null
+      }
+    },
+    "after": {
+      "Run": {
+        "frames": 19,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977895,
+            "maxPalmUp": -0.135645,
+            "minThumbUp": 0.786667,
+            "minElbowDeg": 82.000068,
+            "maxElbowDeg": 88.599937,
+            "peakWristDeg": 3.584302,
+            "handAnkleCorrelation": -0.990262,
+            "handTravelCm": 43.456776,
+            "shaftAxisError": 1e-06,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.609529,
+              1.586277,
+              1.621428,
+              1.751419,
+              1.744601
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 145,
+            "minInward": 0.977895,
+            "maxPalmUp": -0.135645,
+            "minThumbUp": 0.786667,
+            "minElbowDeg": 82.000075,
+            "maxElbowDeg": 88.599937,
+            "peakWristDeg": 3.584302,
+            "handAnkleCorrelation": -0.990262,
+            "handTravelCm": 43.456773,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.609605,
+              1.586366,
+              1.621483,
+              1.751448,
+              3.554168
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 7.952682,
+        "maxLeanDeg": 11.909034,
+        "bounceCm": 6.996882,
+        "maxStaffGapMm": null
+      },
+      "Walk": {
+        "frames": 33,
+        "hands": {
+          "Left": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986214,
+            "maxPalmUp": -0.122671,
+            "minThumbUp": 0.552454,
+            "minElbowDeg": 48.000073,
+            "maxElbowDeg": 57.999938,
+            "peakWristDeg": 2.788463,
+            "handAnkleCorrelation": -0.961966,
+            "handTravelCm": 35.174997,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.61242,
+              1.58903,
+              1.62421,
+              1.75411,
+              1.611578
+            ]
+          },
+          "Right": {
+            "loaded": true,
+            "samples": 257,
+            "minInward": 0.986214,
+            "maxPalmUp": -0.122671,
+            "minThumbUp": 0.552454,
+            "minElbowDeg": 48.000073,
+            "maxElbowDeg": 57.999938,
+            "peakWristDeg": 2.788392,
+            "handAnkleCorrelation": -0.961966,
+            "handTravelCm": 35.174996,
+            "shaftAxisError": 0.0,
+            "pivotErrorMm": 0.0,
+            "digitToItemMm": [
+              1.612449,
+              1.589108,
+              1.624313,
+              1.754128,
+              3.439045
+            ]
+          }
+        },
+        "maxJointSeamMm": 0.0,
+        "minLeanDeg": 2.578015,
+        "maxLeanDeg": 4.233959,
+        "bounceCm": 6.800002,
+        "maxStaffGapMm": null
+      }
+    },
+    "motion": {
+      "Run": {
+        "frames": 19,
+        "seconds": 0.6,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0126,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          8.38,
+          12,
+          "RightHand"
+        ],
+        "maxSignRotationDeg": 8.301,
+        "peakTurnFrame": 4
+      },
+      "Walk": {
+        "frames": 33,
+        "seconds": 1.06667,
+        "loopJointGapMm": 0.0,
+        "stanceSlideMm": 0.0144,
+        "reachOverflowMm": 0,
+        "maxSocketTurn": [
+          2.95,
+          28,
+          "RightHand"
+        ],
+        "maxSignRotationDeg": 2.947,
+        "peakTurnFrame": 29
+      }
+    },
+    "geometry": {
+      "Run": {
+        "deepest": [
+          1.0,
+          "LeftFoot",
+          0.0
+        ],
+        "groups": {}
+      },
+      "Walk": {
+        "deepest": [
+          1.0,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "otherActions": {
+      "Idle": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "BasicAttack": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H1": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "H2": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Ultimate": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "HitReact": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Death": {
+        "deepest": [
+          29,
+          "LeftFoot",
+          -0.01
+        ],
+        "groups": {}
+      },
+      "Victory": {
+        "deepest": [
+          1,
+          "RightFoot",
+          -0.0
+        ],
+        "groups": {}
+      },
+      "Channel": {
+        "deepest": [
+          1,
+          "LeftFoot",
+          -0.0
+        ],
+        "groups": {}
+      }
+    },
+    "sourceSha256": "2beb8042c231b161a150592dc8689545a9175d14d123cf0f2a43b672bfa2f003"
+  }
+}

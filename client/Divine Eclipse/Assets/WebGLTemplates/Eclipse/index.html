@@ -59,6 +59,10 @@ progress::-moz-progress-bar{background:#ffd27f}
 #wallet-choice button{display:block;width:100%;margin:9px auto;min-height:42px;font-size:16px}
 #wallet-choice button:disabled{opacity:.46;cursor:default}
 #wallet-choice [value=cancel]{background:transparent;color:#ffe2ae}
+#film{position:absolute;inset:0;background:#000;display:grid;place-items:center;z-index:10}
+#film video{position:absolute;width:100%;height:100%;object-fit:contain}
+#film button{position:relative;background:#110e20eb;color:#ffe2ae;border:1px solid #ddb470;min-height:44px}
+#film-skip{position:absolute!important;top:12px;right:12px}
 </style>
 </head>
 <body>
@@ -83,6 +87,11 @@ progress::-moz-progress-bar{background:#ffd27f}
       <button value="cancel">@@devnet.cancel@@</button>
     </form>
   </dialog>
+  <section id="film" hidden aria-label="@@screen.Intro@@">
+    <video playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload"></video>
+    <button id="film-play" hidden>@@title.action@@</button>
+    <button id="film-skip" hidden>@@intro.skip@@</button>
+  </section>
 </main>
 <script src="TemplateData/solana-web3.js"></script>
 <script src="phantom.js"></script>
@@ -126,6 +135,90 @@ document.addEventListener("keydown",e=>{
     enter();
   }
 });
+// 0 uses the bundled Timeline, 1 is active, 2 returns through Unity's normal completion path.
+const film=document.getElementById("film"), resume=document.getElementById("film-play");
+const skip=document.getElementById("film-skip");
+let filmState=0, disposeFilm;
+window["journeyFilm"]=function(command,captions,volume){
+  if(command===0){
+    if(!skip.hidden && navigator.getGamepads && window.isSecureContext &&
+       Array.from(navigator.getGamepads()).some(p=>p && p.buttons[9]?.pressed))filmState=2;
+    return filmState;
+  }
+  if(disposeFilm)disposeFilm();
+  if(command!==1 || !["solareclipse.website","www.solareclipse.website"].includes(location.hostname))return 0;
+  const video=film.querySelector("video").cloneNode(false);
+  film.querySelector("video").replaceWith(video);
+  film.hidden=false;
+  skip.hidden=resume.hidden=true;
+  filmState=1;
+  const active=()=>filmState===1 && film.contains(video);
+  const fail=()=>{if(active())filmState=0;};
+  const finish=()=>{if(active())filmState=2;};
+  const start=()=>{
+    resume.hidden=true;
+    video.play().catch(err=>{
+      if(!active())return;
+      if(err.name!=="NotAllowedError"){fail();return;}
+      resume.hidden=false;
+      resume.focus();
+    });
+  };
+  const key=e=>{
+    if(![" ","Escape","Enter"].includes(e.key))return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if(!resume.hidden && e.key!=="Escape")start();
+    else if(!skip.hidden)finish();
+  };
+  window.addEventListener("keydown",key,true);
+  let stall;
+  const watch=()=>{clearTimeout(stall);stall=setTimeout(()=>{if(active() && resume.hidden && !document.hidden)fail();},18000);};
+  video.onwaiting=watch;
+  video.ontimeupdate=()=>{if(video.currentTime>=3)skip.hidden=false;watch();};
+  video.onpause=()=>{if(active() && !video.ended)resume.hidden=false;};
+  video.onplaying=()=>{resume.hidden=true;watch();};
+  video.oncontextmenu=video.ondragstart=()=>false;
+  video.onerror=fail;
+  video.onended=finish;
+  skip.onclick=finish;
+  resume.onclick=start;
+  disposeFilm=()=>{
+    filmState=0;
+    clearTimeout(stall);
+    window.removeEventListener("keydown",key,true);
+    film.hidden=true;
+    video.onpause=video.ontimeupdate=video.onwaiting=video.onplaying=null;
+    video.pause();
+    video.removeAttribute("src");
+    video.replaceChildren();
+    video.load();
+    canvas.focus({preventScroll:true});
+    disposeFilm=null;
+  };
+  video.volume=Math.min(1,Math.max(0,volume));
+  video.poster="/media/convergence-1200.webp";
+  if(captions){
+    const track=document.createElement("track");
+    track.kind="captions";track.srclang="en";track.default=true;
+    track.src="/media/convergence.vtt";
+    // The published master already contains dialogue subtitles. Add sound cues only.
+    track.onload=()=>{
+      if(!active())return;
+      const text=track.track;
+      for(const cue of Array.from(text.cues||[])){
+        if(!cue.text.startsWith("["))text.removeCue(cue);
+      }
+      text.mode="showing";
+    };
+    video.appendChild(track);
+    track.track.mode="hidden";
+  }
+  video.src="/media/convergence.mp4";
+  watch();
+  start();
+  return 1;
+};
 const settings={
   companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
   productName: {{{ JSON.stringify(PRODUCT_NAME) }}},

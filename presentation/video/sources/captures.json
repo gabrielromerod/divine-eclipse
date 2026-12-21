@@ -1,0 +1,105 @@
+{
+  "revision": "e9b781b4",
+  "reencoded": {
+    "proof-w01-results.webp": {
+      "path": "art/evidence/online/blitz/browser/W01ResultsFinal.jpg",
+      "sourceSHA256": "cdfd2e2c27a040a9ca9ec2b23676c4bf171c112abb9044013f07cccd1ca87b12",
+      "webpSHA256": "53eab50976dff8019875865ab66a6eb8bda329f1064a4736487f083ec22788d9"
+    },
+    "proof-w01-settlement.webp": {
+      "path": "art/evidence/online/blitz/browser/W01Settlement.jpg",
+      "sourceSHA256": "44291ca2684120b23915e60d9839c9a4089a5f383072d1d96ac1f3b1d4accaf7",
+      "webpSHA256": "b843e5b200bd0b0dcfce8c3d600546b9da85c4d5632d31d86bb78523a3203008"
+    },
+    "proof-w01-entry.webp": {
+      "path": "art/evidence/online/blitz/browser/W01Entry4.jpg",
+      "sourceSHA256": "a5bdccaf3b4ab672cfae404bda39addd2d1040eed0c1dc7661b1f783e6353b8a",
+      "webpSHA256": "0541b4b5c4340172f7d2f5b1965d0c94445230f57955e82e9405f8d42a1a2b52"
+    },
+    "proof-w01-paid.webp": {
+      "path": "art/evidence/online/blitz/browser/W01Paid.jpg",
+      "sourceSHA256": "0d5db4714e379c5b3cb24c55f21b9bf364f9aec624959339a76906ae5bdcf6cc",
+      "webpSHA256": "9f2ba806363163f7369218a633a1b0f719a4dc63dc797802980d20d382b11d5f"
+    },
+    "proof-w01-allies.webp": {
+      "path": "art/evidence/online/blitz/browser/W01Allies.jpg",
+      "sourceSHA256": "1aef2ee0f51552843dac96da462b84318a11a1e89564616f704bf6e6bd6cc959",
+      "webpSHA256": "fe29742d6973b0fbc136cb9e31495346484e32e91b06382cbc0db132e5839b59"
+    },
+    "proof-w01-balance.webp": {
+      "path": "art/evidence/online/blitz/browser/W01Balance.jpg",
+      "sourceSHA256": "8e44f55dfe92a9933e1b778b712b69fc3eb1d23b9e35aeeb20dc0d3d666b2cb6",
+      "webpSHA256": "cdb60f54849404d4b35f749f426179b9dc52aef80846daa472b7bd4d825dcd04"
+    },
+    "proof-w01-links.webp": {
+      "path": "art/evidence/online/blitz/browser/W01Links.jpg",
+      "sourceSHA256": "c4fec6ca967ce249ffdac22f46bea668dc436e1c5975b6114502633497cde86f",
+      "webpSHA256": "c604665eca680419b3725d62ec979a11ac0b4cfd682220db08bddbbc7e366615"
+    },
+    "proof-w01-tick.webp": {
+      "path": "art/evidence/online/blitz/browser/W01Tick.jpg",
+      "sourceSHA256": "50c1d1c9dc9f4f4e56d8d202c92e20262eb0f96ac64264c05ca44660c7f510cd",
+      "webpSHA256": "441607b7f45308396bd8144291bb21fafbabc9d9434db299adc15a0bbb1f8f62"
+    },
+    "proof-w01-agreed.webp": {
+      "path": "art/evidence/online/blitz/browser/W01Agreed.jpg",
+      "sourceSHA256": "ba90cf23067d1904aa9bd61922f8543113254870ed7cb39d428a3209bcc090a5",
+      "webpSHA256": "13e0d7580741fbba5b32aeadb4b4edccb71261f35ed077b5061635b04891ebd6"
+    },
+    "proof-w02-entry.webp": {
+      "path": "art/evidence/online/blitz/browser/W02Entry6.jpg",
+      "sourceSHA256": "0ebad42cd6fe24a9da732ab62b35b78852e9abbd4d01f4ba9659750f274eb230",
+      "webpSHA256": "d6bb60e55d0560455521c5acbfa3cf8939743f8f14e5d0238e30e9e2963f2b5c"
+    },
+    "proof-w02-cancel.webp": {
+      "path": "art/evidence/online/blitz/browser/W02Cancel.jpg",
+      "sourceSHA256": "6d076061090896b654b10eb8486c543b8681e9c3206e4363610574c1b09eb9c0",
+      "webpSHA256": "1ab2415dc5994f94d76e341470e57e07e1bf51c7074c7d19f860a3f2341324df"
+    },
+    "proof-w02-refund.webp": {
+      "path": "art/evidence/online/blitz/browser/W02Refund.jpg",
+      "sourceSHA256": "b74bbb03264be5a2898a1de06bc841700b1fbcaa6302215da46a845d73f12f67",
+      "webpSHA256": "2bc072643ab5f24e868fa3da859d5ce6ca536151c9f8166442487ff15402a776"
+    },
+    "proof-w02-transactions.webp": {
+      "path": "art/evidence/online/blitz/browser/W02Transactions.jpg",
+      "sourceSHA256": "c995179fd0707f68272b37eaaaaab2d1d75a53da669888457389f426c5f77e1d",
+      "webpSHA256": "163bbfd5b6a46b52b2dcd2d3f4303589f62c2204c0d2697a396464365ef716eb"
+    },
+    "proof-connect.webp": {
+      "path": "art/evidence/online/blitz/browser/Login.jpg",
+      "sourceSHA256": "664d5fcc56273132409928c15df8f2efec697ce439fab9f478692b1fba142a81",
+      "webpSHA256": "0fa4bc41a99ed35967434f0d9fd77f29387b2f6dd6ace01e8d8f96858d0383e2"
+    },
+    "proof-connecting.webp": {
+      "path": "art/evidence/online/blitz/browser/Connecting.jpg",
+      "sourceSHA256": "ba749d58d10cdd981c52f216c18f30a853af11655c6c95235588f3941cf61c27",
+      "webpSHA256": "27d8da0380bde4a2ebda7fc0a6bf7cf605723ea0d6a3bc35c4ac36d01a9e81b5"
+    },
+    "proof-session.webp": {
+      "path": "art/evidence/online/blitz/browser/Profile.jpg",
+      "sourceSHA256": "946b6eaaa1d78436b48642eb3031582af6f7dd272aad57ce35dacbe0f2ba8585",
+      "webpSHA256": "bd617612ca1079f0768b609e503e5af426135707291e4f64c3095120e9ce70d2"
+    },
+    "proof-wallet.webp": {
+      "path": "art/evidence/online/blitz/browser/WalletReady.jpg",
+      "sourceSHA256": "7b9eba8504dd324122aedacb0060d083fd3617613590b52f44924fe78b2b29b9",
+      "webpSHA256": "7f44e7c890e3eab2e8e705d2eb2ff19c35c7e8704441bf22fe6cb45dd205e9ed"
+    },
+    "proof-request.webp": {
+      "path": "art/evidence/online/blitz/browser/W01Request.jpg",
+      "sourceSHA256": "960399ce3a9e0f1410e7d3956256132d3ee3c822af0f596ff37a192782f587f4",
+      "webpSHA256": "50c67abbcadd442f74b8bd953fc73bfd5cc5e4f039802f8d91ba68937a9373e5"
+    },
+    "proof-signing.webp": {
+      "path": "art/evidence/online/blitz/browser/W01Signing.jpg",
+      "sourceSHA256": "63ea3f2e4b3b222ba07737161ff19a298c9bc514d5cd1fa09a32dd2a2b6baab0",
+      "webpSHA256": "03966bc17ad4e6bc49e039aa5494e03e6ede61fd2db4451b9215d357bb688580"
+    },
+    "proof-close.webp": {
+      "path": "art/evidence/online/blitz/browser/M2Closed.jpg",
+      "sourceSHA256": "7a2e682dc57aa58ee754a4a767ed5bc9879f43dc3c768b4dd4009bac292a22a3",
+      "webpSHA256": "1e4d3c06a7f314fc7e1338af6b89192188c4c39445b6861415155e1f15b1a9fc"
+    }
+  }
+}

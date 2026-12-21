@@ -1,0 +1,178 @@
+{
+  "fps": 30,
+  "originalFrames": 4950,
+  "additionalFrames": 3807,
+  "captionCues": 88,
+  "durationSeconds": 291.9,
+  "interruptions": [
+    {
+      "take": "ad01b",
+      "pauseBeforeFrame": 9,
+      "holdFrames": 139,
+      "starts": 0.3,
+      "ends": 4.933
+    },
+    {
+      "take": "ad02b",
+      "pauseBeforeFrame": 295,
+      "holdFrames": 160,
+      "starts": 14.467,
+      "ends": 19.8
+    },
+    {
+      "take": "ad03b",
+      "pauseBeforeFrame": 431,
+      "holdFrames": 169,
+      "starts": 24.333,
+      "ends": 29.967
+    },
+    {
+      "take": "ad04a",
+      "pauseBeforeFrame": 662,
+      "holdFrames": 162,
+      "starts": 37.667,
+      "ends": 43.067
+    },
+    {
+      "take": "ad05a",
+      "pauseBeforeFrame": 877,
+      "holdFrames": 150,
+      "starts": 50.233,
+      "ends": 55.233
+    },
+    {
+      "take": "ad06b",
+      "pauseBeforeFrame": 1129,
+      "holdFrames": 171,
+      "starts": 63.633,
+      "ends": 69.333
+    },
+    {
+      "take": "ad07a",
+      "pauseBeforeFrame": 1339,
+      "holdFrames": 139,
+      "starts": 76.333,
+      "ends": 80.967
+    },
+    {
+      "take": "ad08b",
+      "pauseBeforeFrame": 1552,
+      "holdFrames": 159,
+      "starts": 88.067,
+      "ends": 93.367
+    },
+    {
+      "take": "ad09a",
+      "pauseBeforeFrame": 1672,
+      "holdFrames": 159,
+      "starts": 97.367,
+      "ends": 102.667
+    },
+    {
+      "take": "ad10b",
+      "pauseBeforeFrame": 1852,
+      "holdFrames": 156,
+      "starts": 108.667,
+      "ends": 113.867
+    },
+    {
+      "take": "ad11b",
+      "pauseBeforeFrame": 2059,
+      "holdFrames": 175,
+      "starts": 120.767,
+      "ends": 126.6
+    },
+    {
+      "take": "ad12a",
+      "pauseBeforeFrame": 2271,
+      "holdFrames": 253,
+      "starts": 133.667,
+      "ends": 142.1
+    },
+    {
+      "take": "ad13b",
+      "pauseBeforeFrame": 2545,
+      "holdFrames": 112,
+      "starts": 151.233,
+      "ends": 154.967
+    },
+    {
+      "take": "ad14b",
+      "pauseBeforeFrame": 2587,
+      "holdFrames": 212,
+      "starts": 156.367,
+      "ends": 163.433
+    },
+    {
+      "take": "ad15b",
+      "pauseBeforeFrame": 2796,
+      "holdFrames": 155,
+      "starts": 170.4,
+      "ends": 175.567
+    },
+    {
+      "take": "ad16b",
+      "pauseBeforeFrame": 3125,
+      "holdFrames": 216,
+      "starts": 186.533,
+      "ends": 193.733
+    },
+    {
+      "take": "ad17a",
+      "pauseBeforeFrame": 3404,
+      "holdFrames": 123,
+      "starts": 203.033,
+      "ends": 207.133
+    },
+    {
+      "take": "ad18b",
+      "pauseBeforeFrame": 3564,
+      "holdFrames": 199,
+      "starts": 212.467,
+      "ends": 219.1
+    },
+    {
+      "take": "ad19a",
+      "pauseBeforeFrame": 3922,
+      "holdFrames": 145,
+      "starts": 231.033,
+      "ends": 235.867
+    },
+    {
+      "take": "ad20b",
+      "pauseBeforeFrame": 4140,
+      "holdFrames": 187,
+      "starts": 243.133,
+      "ends": 249.367
+    },
+    {
+      "take": "ad21a",
+      "pauseBeforeFrame": 4281,
+      "holdFrames": 193,
+      "starts": 254.067,
+      "ends": 260.5
+    },
+    {
+      "take": "ad22b",
+      "pauseBeforeFrame": 4502,
+      "holdFrames": 135,
+      "starts": 267.867,
+      "ends": 272.367
+    },
+    {
+      "take": "ad23b",
+      "pauseBeforeFrame": 4615,
+      "holdFrames": 138,
+      "starts": 276.133,
+      "ends": 280.733
+    }
+  ],
+  "levels": {
+    "integratedLUFS": -14.35,
+    "truePeakDBTP": -1.61,
+    "rangeLU": 3.4
+  },
+  "bytes": 68795968,
+  "sha256": "455c3d4f161029bf8cb75c56ce00d0d7c9f85b18c7c9c0b0eb41e3c18cf8544b",
+  "captionsSHA256": "c83709027519389ace3ee7c18bde59981e4812cc1ba987e6a152a55e84c4d199"
+}

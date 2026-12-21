@@ -87,6 +87,8 @@ Zeus, Chain Lightning on Q, with the pointer parked away from every rival.
 | Quick tap, 80 ms | 4 | Nearest rival, by position and target | 4 |
 | Hold, 650 ms, rivals in range | 3 | Cursor point, no target | 3 |
 
+After merging `main`, a second build repeated this with Q and the 2 key: three taps went to the nearest rival, three holds went to the cursor, and the server accepted all six.
+
 ## Cost
 
 | Measure, steady rows | Before | Stage 1 | Stage 2 |

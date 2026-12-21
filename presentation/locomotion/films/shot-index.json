@@ -1,0 +1,114 @@
+[
+  {
+    "frame": 8,
+    "shot": "Opening"
+  },
+  {
+    "shot": "Penumbra",
+    "frame": 62
+  },
+  {
+    "shot": "Confluence",
+    "frame": 182
+  },
+  {
+    "shot": "Realm0",
+    "frame": 271
+  },
+  {
+    "shot": "Council0",
+    "frame": 347
+  },
+  {
+    "shot": "Chosen0",
+    "frame": 455
+  },
+  {
+    "shot": "Realm1",
+    "frame": 511
+  },
+  {
+    "shot": "Council1",
+    "frame": 587
+  },
+  {
+    "shot": "Chosen1",
+    "frame": 695
+  },
+  {
+    "shot": "Realm2",
+    "frame": 751
+  },
+  {
+    "shot": "Council2",
+    "frame": 827
+  },
+  {
+    "shot": "Chosen2",
+    "frame": 935
+  },
+  {
+    "shot": "Realm3",
+    "frame": 991
+  },
+  {
+    "shot": "Council3",
+    "frame": 1067
+  },
+  {
+    "shot": "Chosen3",
+    "frame": 1175
+  },
+  {
+    "shot": "Power0",
+    "frame": 1216
+  },
+  {
+    "shot": "Power1",
+    "frame": 1246
+  },
+  {
+    "shot": "Power2",
+    "frame": 1276
+  },
+  {
+    "shot": "Power3",
+    "frame": 1306
+  },
+  {
+    "shot": "FourRoads",
+    "frame": 1382
+  },
+  {
+    "shot": "Journey3",
+    "frame": 1471
+  },
+  {
+    "shot": "Journey1",
+    "frame": 1531
+  },
+  {
+    "shot": "Journey2",
+    "frame": 1591
+  },
+  {
+    "shot": "Journey0",
+    "frame": 1651
+  },
+  {
+    "shot": "Approach",
+    "frame": 1711
+  },
+  {
+    "shot": "LastStand",
+    "frame": 1771
+  },
+  {
+    "shot": "Seal",
+    "frame": 1862
+  },
+  {
+    "shot": "Close",
+    "frame": 1908
+  }
+]

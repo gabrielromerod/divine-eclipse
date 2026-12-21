@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090a0d">
+    <title>Divine Eclipse · War of the Pantheons</title>
+    <meta name="description" content="Would you trust the god who has to kill you? Choose one of sixteen gods in a four-player battle royale. Split a reward with a rival, then fight to survive the eclipse.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Divine Eclipse">
+    <meta property="og:title" content="Divine Eclipse · War of the Pantheons">
+    <meta property="og:description" content="Would you trust the god who has to kill you? Choose one of sixteen gods in a four-player battle royale. Split a reward with a rival, then fight to survive the eclipse.">
+    <meta property="og:url" content="https://solareclipse.website/">
+    <meta property="og:image" content="https://solareclipse.website/assets/social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Anubis stands against the gold rim of an eclipse, beside the title Divine Eclipse, War of the Pantheons.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://solareclipse.website/">
+    <link rel="icon" href="assets/eclipse.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon.png" sizes="48x48">
+    <link rel="apple-touch-icon" href="assets/touch-icon.png">
+    <link rel="preload" as="image" fetchpriority="high" type="image/webp" media="(max-width: 47.99em) and (orientation: portrait)"
+          imagesrcset="media/anubis-square-480.webp 480w, media/anubis-square-820.webp 820w, media/anubis-square-1170.webp 1170w" imagesizes="100vw">
+    <link rel="preload" as="image" fetchpriority="high" type="image/webp" media="(min-width: 48em), (orientation: landscape)"
+          imagesrcset="media/poster-anubis-960.webp 960w, media/poster-anubis-1440.webp 1440w, media/poster-anubis-1920.webp 1920w, media/poster-anubis-2400.webp 2400w" imagesizes="100vw">
+    <link rel="stylesheet" href="style.css?v=groups1">
+    <script src="site.js?v=hero3" defer></script>
+    <script src="playback.js" defer></script>
+  </head>
+  <body id="top">
+    <svg aria-hidden="true" class="symbols" width="0" height="0">
+      <symbol id="glyph-play" viewBox="0 0 24 24"><path fill="currentColor" d="M5.75 2.5 21 12 5.75 21.5Z"/></symbol>
+      <symbol id="glyph-out" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.7" fill="none" d="m4 20 15-15M6 5h13v13"/></symbol>
+      <symbol id="glyph-down" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M12 1v21m-7-7 7 7 7-7"/></symbol>
+      <symbol id="glyph-right" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M1 12h21m-7-7 7 7-7 7"/></symbol>
+      <symbol id="glyph-prev" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.7" fill="none" d="m15 4-8 8 8 8"/></symbol>
+      <symbol id="glyph-next" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.7" fill="none" d="m9 4 8 8-8 8"/></symbol>
+      <symbol id="glyph-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.7" fill="none" d="M1 5.5h22M1 12h22M8 18.5h15"/></symbol>
+      <symbol id="glyph-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.7" fill="none" d="m4 4 16 16M20 4 4 20"/></symbol>
+      <symbol id="glyph-expand" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.6" fill="none" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    </svg>
+    <header class="mast">
+      <a href="#title" class="skip">Skip to the game</a>
+      <div class="navigation">
+        <a class="brand" href="#top"><img src="assets/eclipse.svg" width="48" height="48" alt="">Divine Eclipse</a>
+        <button class="menu-toggle" type="button" aria-controls="chapters" aria-expanded="false" hidden>
+          Menu <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-menu"></use></svg><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-close"></use></svg>
+        </button>
+        <nav id="chapters" aria-label="Chapters">
+          <ul>
+            <li><a href="#story">The myth</a></li>
+            <li><a href="#pantheons">Pantheons</a></li>
+            <li><a href="#gameplay">Gameplay</a></li>
+            <li><a href="#wallet">Wallet</a></li>
+            <li><a href="#proof">Proof</a></li>
+            <li><a href="#team">Team</a></li>
+            <li class="mobile-source"><a href="https://github.com/gabrielromerod/divine-eclipse">GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a></li>
+          </ul>
+        </nav>
+        <a class="source-link" href="https://github.com/gabrielromerod/divine-eclipse">GitHub <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+      </div>
+    </header>
+    <script>
+      // Set the menu height before the hero paints. Without scripts the links remain visible.
+      (() => {
+        "use strict";
+        const toggle = document.querySelector(".menu-toggle");
+        const chapters = document.querySelector("#chapters");
+        const narrow = matchMedia("(max-width: 58em)");
+        const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
+        const close = () => toggle.setAttribute("aria-expanded", "false");
+        toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(!isOpen())));
+        chapters.addEventListener("click", close);
+        narrow.addEventListener("change", () => {
+          if (!narrow.matches) close();
+        });
+        document.addEventListener("keydown", event => {
+          if (event.key === "Escape" && isOpen()) {
+            close();
+            toggle.focus();
+          }
+        });
+        function dismiss(event) {
+          if (isOpen() && !toggle.contains(event.target) && !chapters.contains(event.target)) close();
+        }
+        document.addEventListener("pointerdown", dismiss);
+        document.addEventListener("focusin", dismiss);
+        toggle.hidden = false;
+      })();
+    </script>
+    <main>
+      <section class="hero">
+        <picture class="key-art">
+          <source media="(max-width: 47.99em) and (orientation: portrait)" width="1170" height="1188"
+                  srcset="media/anubis-square-480.webp 480w, media/anubis-square-820.webp 820w, media/anubis-square-1170.webp 1170w" sizes="100vw">
+          <img src="media/poster-anubis-1440.webp" width="2400" height="1350" fetchpriority="high"
+               srcset="media/poster-anubis-960.webp 960w, media/poster-anubis-1440.webp 1440w, media/poster-anubis-1920.webp 1920w, media/poster-anubis-2400.webp 2400w"
+               sizes="100vw" alt="Anubis holds his scales against the golden rim of an eclipsed sun.">
+        </picture>
+        <div class="wrap hero-body">
+          <div class="hero-copy">
+            <h1 id="title" tabindex="-1">
+              <span class="inscription">Divine <span>Eclipse</span></span>
+              <span class="subtitle">War of the Pantheons</span>
+            </h1>
+            <p class="question">Would you trust the god <span>who has to kill you?</span></p>
+            <div class="actions">
+              <a class="gold-action" data-film href="the-pact.html"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-play"></use></svg>Watch trailer <span>3:00</span></a>
+              <a class="ghost-action" data-play href="/play/"><span>Play in browser</span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+            </div>
+          </div>
+          <div class="hero-foot">
+            <a class="descend" href="#story"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-down"></use></svg>Four-player battle royale</a>
+            <div class="portraits">
+              <a class="chosen" href="#nile" aria-live="polite" aria-atomic="true">
+                <img src="media/seal-anubis.webp" width="40" height="40" alt="">
+                <span><strong>Anubis</strong> <span class="eyebrow">Egyptian pantheon</span></span>
+              </a>
+              <div class="pager" hidden>
+                <button class="disc" type="button" aria-label="Previous god"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-prev"></use></svg></button>
+                <button class="disc" type="button" aria-label="Next god"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-next"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="story" id="story">
+        <div class="wrap">
+          <div class="story-text">
+            <p class="eyebrow rule">The myth</p>
+            <h2>Four worlds, one arena</h2>
+            <ol class="beats" role="list">
+              <li><span aria-hidden="true">I</span>The Moon covers the sun. Four lights rise from Olympus, the Andes, Japan and Egypt.</li>
+              <li><span aria-hidden="true">II</span>A bridge joins the four realms. Each pantheon sends a champion across.</li>
+              <li><span aria-hidden="true">III</span>Two rivals can share an altar’s reward. Only one can win the battle.</li>
+            </ol>
+            <div class="links">
+              <a class="line-link" href="the-pact.html#transcript">Read the film transcript <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+              <a class="line-link" href="described.html">The Pact · Earlier film with audio description <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+            </div>
+          </div>
+          <a class="story-film" data-film href="the-pact.html">
+            <img class="pact-art" src="media/convergence-1200.webp" alt="Zeus raises a bolt as lightning branches across the sky." width="1920" height="1080" loading="lazy"
+               srcset="media/convergence-720.webp 720w, media/convergence-1200.webp 1200w, media/convergence-1920.webp 1920w" sizes="(max-width: 52em) 120vw, 75vw">
+            <span class="film-caption"><span class="film-ring"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-play"></use></svg></span>
+              <span>Convergence <span class="eyebrow">Watch trailer · 3:00</span></span>
+            </span>
+          </a>
+        </div>
+      </section>
+      <section id="pantheons" class="pantheons">
+        <div class="wrap chapter">
+          <div>
+            <p class="eyebrow rule">Four pantheons · Sixteen gods</p>
+            <h2>Choose your god</h2>
+          </div>
+          <nav class="realms" aria-label="Pantheons">
+            <a href="#olympus">Olympus</a>
+            <a href="#nile">The Nile</a>
+            <a href="#andes">The Andes</a>
+            <a href="#japan">Japan</a>
+          </nav>
+        </div>
+        <article class="realm" id="olympus">
+          <img class="landscape" src="media/realm0-768.webp" width="1532" height="669" alt=""
+               srcset="media/realm0-768.webp 768w, media/realm0-1532.webp 1532w" sizes="100vw" loading="lazy">
+          <div class="wrap horizon">
+            <div class="place">
+              <p class="eyebrow rule">Greek pantheon</p>
+              <h3>Olympus</h3>
+              <p>Storms rake the northern slopes. Stay on the marble road to keep clear of the lightning fields.</p>
+            </div>
+            <ul class="roster" role="list">
+              <li>
+                <a href="media/zeus-1760.webp" data-god="zeus" data-power="Fury of Olympus"
+                   data-quote="Let the mountain answer." data-description="Zeus lifts a lightning bolt high above his crown.">
+                  <img src="media/zeus-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Zeus</strong> <span class="role">Mage</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/poseidon-1760.webp" data-god="poseidon" data-power="Wrath of the Ocean"
+                   data-quote="The sea will climb it." data-description="Poseidon raises his trident above a breaking wave.">
+                  <img src="media/poseidon-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Poseidon</strong> <span class="role">Tank</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/ares-1760.webp" data-god="ares" data-power="Spartan Fury"
+                   data-quote="Give me a name." data-description="Ares extends his sword through a shower of embers.">
+                  <img src="media/ares-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Ares</strong> <span class="role">Assassin</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/athena-1760.webp" data-god="athena" data-power="Protection of Olympus"
+                   data-quote="A truce. Until dawn." data-description="Athena braces her shield as an owl crosses the sky.">
+                  <img src="media/athena-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Athena</strong> <span class="role">Support</span></span>
+                </a>
+              </li>
+            </ul>
+            <div role="group" class="champion">
+              <img class="reveal" src="media/zeus-1120.webp" width="1760" height="990" alt="Zeus lifts a lightning bolt high above his crown." loading="lazy"
+                   srcset="media/zeus-640.webp 640w, media/zeus-1120.webp 1120w, media/zeus-1760.webp 1760w" sizes="(max-width: 55em) 100vw, 64vw">
+              <div class="figure-caption" aria-live="polite" aria-atomic="true">
+                <p><span class="speaker">Zeus</span> <span class="quote">“Let the mountain answer.”</span></p>
+                <div class="ultimate">
+                  <img src="media/seal-zeus.webp" alt="" width="44" height="44" loading="lazy">
+                  <span><span class="eyebrow">Ultimate</span> <strong>Fury of Olympus</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="realm" id="nile">
+          <img class="landscape" src="media/realm1-768.webp" width="1532" height="669" alt=""
+               srcset="media/realm1-768.webp 768w, media/realm1-1532.webp 1532w" sizes="100vw" loading="lazy">
+          <div class="wrap horizon">
+            <div class="place">
+              <p class="eyebrow rule">Egyptian pantheon</p>
+              <h3>The Nile</h3>
+              <p>The western sands slow every god. Follow the trail past the obelisk or slip into the reeds for cover.</p>
+            </div>
+            <ul class="roster" role="list">
+              <li>
+                <a href="media/ra-1760.webp" data-god="ra" data-power="Crown of the Sun"
+                   data-quote="Who dares eclipse me?" data-description="Ra brandishes an ankh in front of the blazing sun.">
+                  <img src="media/ra-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Ra</strong> <span class="role">Mage</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/horus-1760.webp" data-god="horus" data-power="Guardian of the Sky"
+                   data-quote="I see two at the altar." data-description="A golden eye shines beside the falcon-headed Horus.">
+                  <img src="media/horus-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Horus</strong> <span class="role">Tank</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/neith-1760.webp" data-god="neith" data-power="Threads of Fate"
+                   data-quote="One arrow could end this." data-description="Neith draws her bow as arrows fly overhead.">
+                  <img src="media/neith-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Neith</strong> <span class="role">Assassin</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/anubis-1760.webp" data-god="anubis" data-power="Judgment of Souls"
+                   data-quote="I will weigh your oath." data-description="Anubis holds up his scales in a cloud of black sand.">
+                  <img src="media/anubis-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Anubis</strong> <span class="role">Support</span></span>
+                </a>
+              </li>
+            </ul>
+            <div role="group" class="champion">
+              <img class="reveal" src="media/ra-1120.webp" width="1760" height="990" alt="Ra brandishes an ankh in front of the blazing sun." loading="lazy"
+                   srcset="media/ra-640.webp 640w, media/ra-1120.webp 1120w, media/ra-1760.webp 1760w" sizes="(max-width: 55em) 100vw, 64vw">
+              <div class="figure-caption" aria-live="polite" aria-atomic="true">
+                <p><span class="speaker">Ra</span> <span class="quote">“Who dares eclipse me?”</span></p>
+                <div class="ultimate">
+                  <img src="media/seal-ra.webp" alt="" width="44" height="44" loading="lazy">
+                  <span><span class="eyebrow">Ultimate</span> <strong>Crown of the Sun</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="realm" id="andes">
+          <img class="landscape" src="media/realm3-768.webp" width="1532" height="669" alt=""
+               srcset="media/realm3-768.webp 768w, media/realm3-1532.webp 1532w" sizes="100vw" loading="lazy">
+          <div class="wrap horizon">
+            <div class="place">
+              <p class="eyebrow rule">Inca pantheon</p>
+              <h3>The Andes</h3>
+              <p>Climb the southern terraces for a longer view. A landslide can close the stairway behind you.</p>
+            </div>
+            <ul class="roster" role="list">
+              <li>
+                <a href="media/inti-1760.webp" data-god="inti" data-power="Fury of the Sun"
+                   data-quote="I can still feel the sun." data-description="Sunlight radiates from the golden crown of Inti.">
+                  <img src="media/inti-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Inti</strong> <span class="role">Mage</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/pachamama-1760.webp" data-god="pachamama" data-power="Rebirth of Nature"
+                   data-quote="Stand where I can hold you." data-description="Vines rise around Pachamama and her staff of maize.">
+                  <img src="media/pachamama-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Pachamama</strong> <span class="role">Support</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/viracocha-1760.webp" data-god="viracocha" data-power="Genesis of the World"
+                   data-quote="Before light, there was water." data-description="Viracocha lifts two staffs over a crest of white foam.">
+                  <img src="media/viracocha-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Viracocha</strong> <span class="role">Tank</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/supay-1760.webp" data-god="supay" data-power="Descent into Ukhu Pacha"
+                   data-quote="And beneath it, my world." data-description="Two embers glow behind the mask of Supay.">
+                  <img src="media/supay-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Supay</strong> <span class="role">Assassin</span></span>
+                </a>
+              </li>
+            </ul>
+            <div role="group" class="champion">
+              <img class="reveal" src="media/inti-1120.webp" width="1760" height="990" alt="Sunlight radiates from the golden crown of Inti." loading="lazy"
+                   srcset="media/inti-640.webp 640w, media/inti-1120.webp 1120w, media/inti-1760.webp 1760w" sizes="(max-width: 55em) 100vw, 64vw">
+              <div class="figure-caption" aria-live="polite" aria-atomic="true">
+                <p><span class="speaker">Inti</span> <span class="quote">“I can still feel the sun.”</span></p>
+                <div class="ultimate">
+                  <img src="media/seal-inti.webp" alt="" width="44" height="44" loading="lazy">
+                  <span><span class="eyebrow">Ultimate</span> <strong>Fury of the Sun</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="realm" id="japan">
+          <img class="landscape" src="media/realm2-768.webp" width="1532" height="669" alt=""
+               srcset="media/realm2-768.webp 768w, media/realm2-1532.webp 1532w" sizes="100vw" loading="lazy">
+          <div class="wrap horizon">
+            <div class="place">
+              <p class="eyebrow rule">Japanese pantheon</p>
+              <h3>Japan</h3>
+              <p>East of the sanctuary, bamboo hides the path to the shrine. Attack once and you give away your position.</p>
+            </div>
+            <ul class="roster" role="list">
+              <li>
+                <a href="media/amaterasu-1760.webp" data-god="amaterasu" data-power="Celestial Dawn"
+                   data-quote="I accept your terms." data-description="Amaterasu holds her mirror against the light of dawn.">
+                  <img src="media/amaterasu-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Amaterasu</strong> <span class="role">Support</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/susanoo-1760.webp" data-god="susanoo" data-power="Divine Tempest"
+                   data-quote="Let it fight the tide!" data-description="Susanoo sweeps his blade into a sea gale.">
+                  <img src="media/susanoo-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Susanoo</strong> <span class="role">Assassin</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/tsukuyomi-1760.webp" data-god="tsukuyomi" data-power="Eternal Night"
+                   data-quote="Give me one more night." data-description="Tsukuyomi holds a dark orb against the full moon.">
+                  <img src="media/tsukuyomi-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Tsukuyomi</strong> <span class="role">Mage</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="media/raijin-1760.webp" data-god="raijin" data-power="Storm of the Heavens"
+                   data-quote="Hear the second beat." data-description="Lightning forks around the thunder drums of Raijin.">
+                  <img src="media/raijin-192.webp" loading="lazy" decoding="async" width="192" height="108" alt="">
+                  <span><strong>Raijin</strong> <span class="role">Tank</span></span>
+                </a>
+              </li>
+            </ul>
+            <div role="group" class="champion">
+              <img class="reveal" src="media/amaterasu-1120.webp" width="1760" height="990" alt="Amaterasu holds her mirror against the light of dawn." loading="lazy"
+                   srcset="media/amaterasu-640.webp 640w, media/amaterasu-1120.webp 1120w, media/amaterasu-1760.webp 1760w" sizes="(max-width: 55em) 100vw, 64vw">
+              <div class="figure-caption" aria-live="polite" aria-atomic="true">
+                <p><span class="speaker">Amaterasu</span> <span class="quote">“I accept your terms.”</span></p>
+                <div class="ultimate">
+                  <img src="media/seal-amaterasu.webp" alt="" width="44" height="44" loading="lazy">
+                  <span><span class="eyebrow">Ultimate</span> <strong>Celestial Dawn</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="gameplay" class="gameplay">
+        <img class="landscape" src="media/realm6-768.webp" width="1532" height="669" alt=""
+               srcset="media/realm6-768.webp 768w, media/realm6-1532.webp 1532w" sizes="100vw" loading="lazy">
+        <div class="wrap">
+          <div class="chapter">
+            <div>
+              <p class="eyebrow rule">Gameplay</p>
+              <h2>Inside the arena</h2>
+            </div>
+            <p>Four players have two minutes to prepare. The safe zone starts shrinking at minute five. At minute twelve, the final relic appears. Hold it for twenty uninterrupted seconds.</p>
+          </div>
+          <div class="reel">
+            <ol class="scenes" role="list">
+              <li>
+                <a href="#current-clip" data-scene="draft" data-mode="Android · Simulated match"
+                   data-summary="Four seats fill. The player moves from Amaterasu to Ra in the sixteen-god draft.">
+                  <span class="take">01</span><strong>The draft</strong> <span class="length">0:12</span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-play"></use></svg>
+                </a>
+                <noscript>
+                  <p><strong>Android · Simulated match.</strong> Four seats fill. The player moves from Amaterasu to Ra in the sixteen-god draft.</p>
+                  <a class="line-link" download href="media/draft.vtt">Download The draft captions</a>
+                </noscript>
+              </li>
+              <li>
+                <a href="#current-clip" data-scene="rivals" data-mode="WebGL · Simulated"
+                   data-summary="Amaterasu nears the Eclipse Sanctuary during preparation. Three server bots play Pachamama, Horus and Athena.">
+                  <span class="take">02</span><strong>Three rivals</strong> <span class="length">0:07</span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-play"></use></svg>
+                </a>
+                <noscript>
+                  <p><strong>WebGL · Simulated.</strong> Amaterasu nears the Eclipse Sanctuary during preparation. Three server bots play Pachamama, Horus and Athena.</p>
+                  <a class="line-link" download href="media/rivals.vtt">Download Three rivals captions</a>
+                </noscript>
+              </li>
+              <li>
+                <a href="#current-clip" data-scene="combat" data-mode="WebGL · Guided demo"
+                   data-summary="Zeus strikes Ra across the sanctuary. A final bolt brings Ra down and earns Zeus 0.50 test USDC.">
+                  <span class="take">03</span><strong>Combat</strong> <span class="length">0:06</span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-play"></use></svg>
+                </a>
+                <noscript>
+                  <p><strong>WebGL · Guided demo.</strong> Zeus strikes Ra across the sanctuary. A final bolt brings Ra down and earns Zeus 0.50 test USDC.</p>
+                  <a class="line-link" download href="media/combat.vtt">Download Combat captions</a>
+                </noscript>
+              </li>
+              <li>
+                <a href="#current-clip" data-scene="altar" data-mode="WebGL · Guided demo"
+                   data-summary="Zeus holds the altar while Ra waits outside the circle. After fifteen seconds alone, Zeus secures 0.05 test USDC.">
+                  <span class="take">04</span><strong>Altar of Faith</strong> <span class="length">0:19</span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-play"></use></svg>
+                </a>
+                <noscript>
+                  <p><strong>WebGL · Guided demo.</strong> Zeus holds the altar while Ra waits outside the circle. After fifteen seconds alone, Zeus secures 0.05 test USDC.</p>
+                  <a class="line-link" download href="media/altar.vtt">Download Altar of Faith captions</a>
+                </noscript>
+              </li>
+              <li>
+                <a href="#current-clip" data-scene="alliance" data-mode="WebGL · Guided demo"
+                   data-summary="Zeus and Ra enter the same circle. Their 60/40 split gives Zeus 0.48 of the 0.80 test USDC reward.">
+                  <span class="take">05</span><strong>Divine Alliance</strong> <span class="length">0:08</span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-play"></use></svg>
+                </a>
+                <noscript>
+                  <p><strong>WebGL · Guided demo.</strong> Zeus and Ra enter the same circle. Their 60/40 split gives Zeus 0.48 of the 0.80 test USDC reward.</p>
+                  <a class="line-link" download href="media/alliance.vtt">Download Divine Alliance captions</a>
+                </noscript>
+              </li>
+              <li>
+                <a href="#current-clip" data-scene="relic" data-mode="WebGL · Guided demo"
+                   data-summary="Zeus collects the Lost Relic. Carrying it back to a sanctuary secures 0.60 test USDC.">
+                  <span class="take">06</span><strong>Lost Relic</strong> <span class="length">0:06</span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-play"></use></svg>
+                </a>
+                <noscript>
+                  <p><strong>WebGL · Guided demo.</strong> Zeus collects the Lost Relic. Carrying it back to a sanctuary secures 0.60 test USDC.</p>
+                  <a class="line-link" download href="media/relic.vtt">Download Lost Relic captions</a>
+                </noscript>
+              </li>
+              <li>
+                <a href="#current-clip" data-scene="eclipse" data-mode="WebGL · Guided demo"
+                   data-summary="A hit interrupts Zeus at the final relic. He starts again, needing twenty uninterrupted seconds to claim it.">
+                  <span class="take">07</span><strong>Final Eclipse</strong> <span class="length">0:19</span><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-play"></use></svg>
+                </a>
+                <noscript>
+                  <p><strong>WebGL · Guided demo.</strong> A hit interrupts Zeus at the final relic. He starts again, needing twenty uninterrupted seconds to claim it.</p>
+                  <a class="line-link" download href="media/eclipse.vtt">Download Final Eclipse captions</a>
+                </noscript>
+              </li>
+            </ol>
+            <div role="group" class="cut">
+              <video controlslist="nodownload" draggable="false" width="1200" height="542" controls playsinline preload="none" loading="lazy"
+                     aria-labelledby="current-clip" aria-describedby="clip-description" poster="media/draft.webp" src="media/draft.mp4">
+                <track kind="captions" label="English" srclang="en" src="media/draft.vtt" default>
+                This clip requires a browser with video playback.
+              </video>
+              <div class="figure-caption" aria-live="polite" aria-atomic="true">
+                <div><strong id="current-clip">The draft</strong> <span class="eyebrow">Android · Simulated match</span></div>
+                <p id="clip-description">Four seats fill. The player moves from Amaterasu to Ra in the sixteen-god draft.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="wallet" class="wallet">
+        <div class="wrap journey">
+          <div class="guide">
+            <div class="guide-intro">
+              <p class="eyebrow rule">The wallet</p>
+              <h2>Follow a ticket</h2>
+              <p>Follow a WebGL player from Phantom sign-in to a funded match against three server bots. Solana Devnet uses test USDC with no monetary value.</p>
+            </div>
+            <nav aria-label="Wallet steps">
+              <a href="#connect"><span>01</span> Connect</a>
+              <a href="#sign"><span>02</span> Sign</a>
+              <a href="#ticket"><span>03</span> Ticket</a>
+              <a href="#play"><span>04</span> Play</a>
+              <a href="#settle"><span>05</span> Settle</a>
+            </nav>
+          </div>
+          <ol class="steps" role="list">
+            <li id="connect">
+              <p class="eyebrow"><span>01</span> WebGL · Devnet sign-in</p>
+              <h3>Connect Phantom</h3>
+              <p>In the WebGL player, “Connect with Phantom” links the browser extension. This session uses Solana Devnet.</p>
+              <a class="capture" href="media/proof-connect.webp" data-capture="Connect Phantom · WebGL · Devnet sign-in">
+                <img src="media/proof-connect.webp" width="1280" height="720" alt="Link your identity offers Connect with Phantom on Solana Devnet." loading="lazy">
+                <span class="show-image"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg>View capture</span>
+              </a>
+              <div class="links">
+                <a class="line-link" href="media/proof-connecting.webp" data-capture="Connecting to Phantom · Solana Devnet">View connection screen <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg></a>
+              </div>
+            </li>
+            <li id="sign">
+              <p class="eyebrow"><span>02</span> WebGL · Verified session</p>
+              <h3>Sign the challenge</h3>
+              <p>A signed message proves control of the wallet and opens profile setup. This signature moves no tokens.</p>
+              <a class="capture" href="media/proof-session.webp" data-capture="Sign the challenge · WebGL · Verified session">
+                <img src="media/proof-session.webp" width="1280" height="720" alt="Choose your identity shows Inti as the selected portrait after sign-in." loading="lazy">
+                <span class="show-image"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg>View capture</span>
+              </a>
+              <div class="links">
+                <a class="line-link" href="media/proof-wallet.webp" data-capture="Available balance before entry · 2.00 test USDC">View wallet balance <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg></a>
+              </div>
+            </li>
+            <li id="ticket">
+              <p class="eyebrow"><span>03</span> Devnet · Room m4</p>
+              <h3>Review Zeus’s ticket</h3>
+              <p>Phantom could not preview the separate 2.00 test USDC payment. The team checked it independently and the owner approved it for this test. The game confirmed payment with a balance warning. Solana finalized the ticket.</p>
+              <a class="capture" href="media/proof-w01-entry.webp" data-capture="Zeus · 2.00 test USDC ticket · Room m4">
+                <img src="media/proof-w01-entry.webp" width="1280" height="720" alt="Zeus’s entry request shows a 2.00 test USDC ticket and 0.00 armor stake." loading="lazy">
+                <span class="show-image"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg>View capture</span>
+              </a>
+              <div class="links">
+                <a class="line-link" href="media/proof-w01-paid.webp" data-capture="Ticket confirmed · Balance warning · Room m4">Payment confirmation <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg></a>
+                <a class="line-link" href="https://explorer.solana.com/tx/59nPFFkZUfyBktf5ejxbnj6ftJxeZHkKd5Ag3PiwXsPxymhiyNVDGbYoTLr7L6PakNYxFb9VPmT6VZZYHrnBbN4M?cluster=devnet">Finalized ticket <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+                <a class="line-link" href="media/proof-ticket.webp" data-capture="Separate match · Simulated ticket" data-height="800">Compare simulated entry <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg></a>
+              </div>
+            </li>
+            <li id="play">
+              <p class="eyebrow"><span>04</span> Devnet · Room m4</p>
+              <h3>Keep the promise</h3>
+              <p>Zeus agrees to split a contract evenly with Ra, a server bot. They meet at the altar and Zeus’s provisional balance rises by 0.40 test USDC. His ally will go on to win the match.</p>
+              <a class="capture" href="media/proof-w01-allies.webp" data-capture="Zeus and Ra · Contract credit · Room m4">
+                <img src="media/proof-w01-allies.webp" width="1280" height="720" alt="The contract adds 0.40 test USDC, bringing Zeus’s provisional balance to 0.70." loading="lazy">
+                <span class="show-image"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg>View capture</span>
+              </a>
+              <div class="links">
+                <a class="line-link" href="media/proof-w01-agreed.webp" data-capture="Zeus and Ra · 50/50 split · Room m4">Agreed split <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg></a>
+                <a class="line-link" href="media/proof-w01-tick.webp" data-capture="Preparation · 0.05 test USDC · Room m4">Earlier altar credit <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg></a>
+                <a class="line-link" href="evidence.html#m3">Simulated alliance <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+              </div>
+            </li>
+            <li id="settle">
+              <p class="eyebrow"><span>05</span> Devnet · Room m4</p>
+              <h3>Check the payout</h3>
+              <p>Ra won 3.544997 test USDC. Zeus took second and received 1.394999, a net loss of 0.605001 after the ticket.</p>
+              <a class="capture" href="media/proof-w01-settlement.webp" data-capture="Zeus · Confirmed settlement · Room m4">
+                <img src="media/proof-w01-settlement.webp" width="1280" height="720" alt="Settlement confirms 1.394999 test USDC returned to Zeus. The payout and settlement links share a signature." loading="lazy">
+                <span class="show-image"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg>View capture</span>
+              </a>
+              <div class="links">
+                <a class="line-link" href="media/proof-w01-results.webp" data-capture="Ra wins · Zeus places second · Room m4">Results <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg></a>
+                <a class="line-link" href="media/proof-w01-balance.webp" data-capture="Zeus · 1.394999 test USDC after settlement">Wallet after play <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg></a>
+                <a class="line-link" href="https://explorer.solana.com/tx/5BWySNdJ6mTzzw2tg14N3pSiPgihtgDhLXzfTgxb5Kb1EV1xAdD6CghoNHpHC6p6q8qCzQeCcFEJXeYRug4CzFbZ?cluster=devnet">Solana settlement <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+              </div>
+              <div class="refund">
+                <h4>What if the room closes before play?</h4>
+                <p>In room m6, an unpaid player left during funding. Amaterasu’s player received a full 2.00 test USDC refund. The test SOL network fee was separate. Leaving after play begins forfeits earnings.</p>
+                <a class="capture" href="media/proof-w02-refund.webp" data-capture="Room m6 · Confirmed refund · 2.00 test USDC">
+                  <img src="media/proof-w02-refund.webp" width="1280" height="720" alt="Entry reversed. The canceled room confirms the full 2.00 test USDC ticket refund with zero armor stake." loading="lazy">
+                  <span class="show-image"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg>View refund</span>
+                </a>
+                <div class="links">
+                  <a class="line-link" href="media/proof-w02-entry.webp" data-capture="Amaterasu · 2.00 test USDC ticket · Room m6">Entry request <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg></a>
+                  <a class="line-link" href="https://explorer.solana.com/tx/3tezGcw5TczzxUpXd1oBhtcR88UxqLV4eVCohf11oaFk9WgLDKMCRDR5bDvByd3ab2gG964SQARyTK3M9LFtRABF?cluster=devnet">Refund receipt <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section id="treasury" class="treasury">
+        <img class="landscape" src="media/realm5-768.webp" width="1532" height="669" alt=""
+               srcset="media/realm5-768.webp 768w, media/realm5-1532.webp 1532w" sizes="100vw" loading="lazy">
+        <div class="wrap">
+          <div class="chapter">
+            <div>
+              <p class="eyebrow rule">Solana Devnet</p>
+              <h2>Where the pot goes</h2>
+            </div>
+            <p>In room m4, the treasury held the tickets on Solana Devnet while MagicBlock recorded 53 economic events. The ledger returned to Solana before one settlement paid all four seats.</p>
+          </div>
+          <ol class="flow" role="list">
+            <li>
+              <h3>Player wallets</h3>
+              <p>Four tickets at 2.00 test USDC each</p>
+            </li>
+            <li>
+              <h3>Treasury custody</h3>
+              <p>The program records 8.00 test USDC in deposits</p>
+            </li>
+            <li>
+              <h3>MagicBlock</h3>
+              <p>The rollup records rewards and returns the ledger</p>
+            </li>
+            <li>
+              <h3>Solana settlement</h3>
+              <p>6.849996 paid out and 1.150004 retained by the treasury</p>
+            </li>
+          </ol>
+          <div role="group" class="funds">
+            <div class="figure-caption">Ticket allocation <span>Test USDC · Armor stakes are separate</span></div>
+            <dl>
+              <div><dt>Contracts</dt><dd>50% <span>4.00</span></dd></div>
+              <div><dt>Loot</dt><dd>10% <span>0.80</span></dd></div>
+              <div><dt>Placement prizes</dt><dd>30% <span>2.40</span></dd></div>
+              <div><dt>Operating reserve</dt><dd>10% <span>0.80</span></dd></div>
+            </dl>
+          </div>
+          <div class="links">
+            <a class="line-link" href="evidence.html#w01">Trace the payouts <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+            <a class="line-link" href="#proof">See what’s verified <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-down"></use></svg></a>
+          </div>
+        </div>
+      </section>
+      <section class="architecture" id="technology">
+        <div class="wrap">
+          <div class="architecture-title">
+            <p class="eyebrow rule">Under the hood</p>
+            <h2>Who calls the fight?</h2>
+            <img src="media/realm7-768.webp" width="1532" height="669" alt="Aerial view of the neutral sanctuary and the four regional approaches."
+               srcset="media/realm7-768.webp 768w, media/realm7-1532.webp 1532w" sizes="(max-width: 52em) 100vw, 44vw" loading="lazy">
+          </div>
+          <div class="layers">
+            <h3>Unity</h3>
+            <p>The client draws the arena and sends player inputs. WebGL, Mac and Android clients have shared a simulated room.</p>
+            <h3>Authoritative .NET server</h3>
+            <p>The server runs combat at 30 Hz and checks each objective. Bots fill open seats. If the connection drops, you have 60 seconds to rejoin.</p>
+            <h3>MagicBlock Ephemeral Rollup</h3>
+            <p>MagicBlock recorded the match ledger with 14 checkpoints at 30-second intervals. The server checked the final event sequence when control returned to Solana.</p>
+            <h3>Solana program</h3>
+            <p>The Anchor program checks the final distribution. Rewards, refunds and the reserve must account for the entire pot before settlement.</p>
+            <div class="links">
+              <a class="line-link" href="evidence.html#demo">Run the server <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+              <a class="line-link" href="evidence.html#m3">Three-client match <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="proof" class="proof">
+        <div class="wrap">
+          <div class="proof-intro">
+            <img class="landscape" src="media/halo-800.webp" width="1600" height="900" alt=""
+               srcset="media/halo-800.webp 800w, media/halo-1600.webp 1600w" sizes="(max-width: 52em) 185vw, 100vw" loading="lazy">
+            <p class="eyebrow rule">Solana Devnet</p>
+            <h2>What’s verified</h2>
+            <p>As of <time datetime="2026-12-20">December 20, 2026</time></p>
+          </div>
+          <div class="checks">
+            <div>
+              <h3>Funded match · W01</h3>
+              <p>Zeus and three server bots paid 2.00 test USDC each in room m4. One transaction paid all four seats. All 15 ledger balances closed at zero.</p>
+              <div class="links">
+                <a class="line-link" href="https://explorer.solana.com/tx/32oUXfnMAQgN8rjyaJQo4uFgZ6znurGyq7HTn98HSmd1ZK39MHpJkZeKuGsGUyYBAV9yfryShkTCTmsdtCxryTud?cluster=custom&amp;customUrl=https%3A%2F%2Fdevnet-us.magicblock.app">MagicBlock return <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+                <a class="line-link" href="https://explorer.solana.com/tx/5BWySNdJ6mTzzw2tg14N3pSiPgihtgDhLXzfTgxb5Kb1EV1xAdD6CghoNHpHC6p6q8qCzQeCcFEJXeYRug4CzFbZ?cluster=devnet">Solana settlement <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+                <a class="line-link" href="evidence.html">Review match evidence <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+              </div>
+            </div>
+            <div>
+              <h3>Funding refund · W02</h3>
+              <p>Room m6 closed before play began. The transaction history shows a 2.00 test USDC ticket followed by a matching refund to the payer.</p>
+              <div class="links">
+                <a class="line-link" href="media/proof-w02-transactions.webp" data-capture="Room m6 · Ticket and refund · 2.00 test USDC">Transactions <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg></a>
+                <a class="line-link" href="https://explorer.solana.com/tx/3tezGcw5TczzxUpXd1oBhtcR88UxqLV4eVCohf11oaFk9WgLDKMCRDR5bDvByd3ab2gG964SQARyTK3M9LFtRABF?cluster=devnet">Solana refund <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+                <a class="line-link" href="evidence.html#w02">Refund evidence <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+              </div>
+            </div>
+            <div>
+              <h3>Deployment and sign-in</h3>
+              <p>Phantom signed a login challenge. The treasury received 20.00 test USDC. The program deployment finalized in slot 535057940.</p>
+              <div class="links">
+                <a class="line-link" href="evidence.html#signin">Sign-in <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+                <a class="line-link" href="media/proof-close.webp" data-capture="Room m2 · No charge or refund">Earlier unpaid room <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-expand"></use></svg></a>
+                <a class="line-link" href="https://explorer.solana.com/address/A3QVtTVCg1dSbuVbbWqeQu2prb7viU2XUoAQjLXV42v9?cluster=devnet">Program<svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+                <a class="line-link" href="https://explorer.solana.com/tx/fCLkk19wYC5ProY5Gbu4xJ2gsWiTMe1uR392xq18fzwGWXYxXBQRu7RoLMpvTJq9whTWxNZ8aeoRQbqctTJj4GK?cluster=devnet">Deployment<svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="team" class="credits">
+      <img class="landscape" src="media/poster-inti-1440.webp" width="2400" height="1350" alt="" loading="lazy"
+           srcset="media/poster-inti-960.webp 960w, media/poster-inti-1440.webp 1440w, media/poster-inti-1920.webp 1920w, media/poster-inti-2400.webp 2400w" sizes="100vw">
+      <div class="wrap">
+        <p class="eyebrow rule">Solana Blitz v11 · MagicBlock</p>
+        <h2>The team</h2>
+        <ul role="list">
+          <li>
+            <strong>Renzo Josimar Felix Aponte</strong>
+            <span>
+              <a href="https://github.com/RenzoFelixAponte">GitHub<span class="visually-hidden"> of Renzo Josimar Felix Aponte</span></a>
+              <a href="https://pe.linkedin.com/in/renzo-josimar-felix-aponte-85b858352">LinkedIn<span class="visually-hidden"> of Renzo Josimar Felix Aponte</span></a>
+            </span>
+          </li>
+          <li>
+            <strong>Christian Maxim Ricardo Frisancho Mayorga</strong>
+            <span>
+              <a href="https://github.com/ChristianFrisancho">GitHub<span class="visually-hidden"> of Christian Maxim Ricardo Frisancho Mayorga</span></a>
+              <a href="https://pe.linkedin.com/in/christian-frisancho-41198428b">LinkedIn<span class="visually-hidden"> of Christian Maxim Ricardo Frisancho Mayorga</span></a>
+            </span>
+          </li>
+          <li>
+            <strong>Gabriel Eduardo Romero Diez</strong>
+            <span>
+              <a href="https://github.com/gabrielromerod">GitHub<span class="visually-hidden"> of Gabriel Eduardo Romero Diez</span></a>
+              <a href="https://www.linkedin.com/in/gabriel-eduardo-romero-diez">LinkedIn<span class="visually-hidden"> of Gabriel Eduardo Romero Diez</span></a>
+            </span>
+          </li>
+          <li>
+            <strong>Juan Aquino Espinoza</strong>
+            <span>
+              <a href="https://github.com/Lavacacharles">GitHub<span class="visually-hidden"> of Juan Aquino Espinoza</span></a>
+              <a href="https://pe.linkedin.com/in/juan-aquino-espinoza-300319315">LinkedIn<span class="visually-hidden"> of Juan Aquino Espinoza</span></a>
+            </span>
+          </li>
+        </ul>
+        <div class="actions">
+          <a class="gold-action" data-film href="the-pact.html"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-play"></use></svg>Watch trailer <span>3:00</span></a>
+          <a class="ghost-action" href="https://github.com/gabrielromerod/divine-eclipse">View source <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+        </div>
+        <div class="endmark">
+          <a class="brand" href="#top"><img src="assets/eclipse.svg" width="48" height="48" alt="">Divine Eclipse</a>
+          <a href="#top">Back to top <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-down"></use></svg></a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="cinema" aria-labelledby="film-title" closedby="any">
+      <div class="modal-inner">
+        <div class="modal-top">
+          <h2 id="film-title">Convergence</h2>
+          <form method="dialog"><button class="disc" type="submit" aria-label="Close"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-close"></use></svg></button></form>
+        </div>
+        <template><video controlslist="nodownload" draggable="false" class="feature" controls playsinline preload="none" width="1920" height="1080" poster="media/convergence-1200.webp"
+               aria-label="Convergence, Divine Eclipse trailer" src="media/convergence.mp4">
+          <track kind="captions" label="English" srclang="en" src="media/convergence.vtt">
+          <a href="the-pact.html#transcript">Read the film transcript</a>
+        </video></template>
+        <div class="screen"></div>
+        <div class="links">
+          <a class="line-link" href="the-pact.html#transcript">Read the film transcript <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+          <a class="line-link" href="described.html">The Pact · Earlier film with audio description <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="caption" closedby="any">
+      <div class="modal-inner">
+        <div class="modal-top">
+          <h2 id="caption"></h2>
+          <form method="dialog"><button class="disc" type="submit" aria-label="Close"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-close"></use></svg></button></form>
+        </div>
+        <div class="screen"></div>
+        <a class="line-link" id="original">Open full size <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+      </div>
+    </dialog>
+    <dialog id="launch" aria-labelledby="launch-title" closedby="any">
+      <div class="modal-inner">
+        <div class="modal-top">
+          <h2 id="launch-title">Play in browser</h2>
+          <form method="dialog"><button class="disc" type="submit" aria-label="Close"><svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-close"></use></svg></button></form>
+        </div>
+        <p>Choose the same mode as your friends. All balances are for testing and have no monetary value.</p>
+        <ol>
+          <li>Select <strong>Open game → Play → Play online</strong>. Connect to the San Francisco server and choose <strong>Play on this server</strong>.</li>
+          <li><strong>Simulated</strong> needs no wallet. Use a unique nickname and get test funds in Wallet.</li>
+          <li><strong>Phantom · Devnet</strong> needs the browser extension in Testnet Mode on Solana Devnet, test SOL for fees and 2.00 test USDC per ticket. Keep armor at zero for a 2.00 entry. Verify the network and amount before signing.</li>
+        </ol>
+        <p>Training is optional. Choose <strong>Find a match</strong> together or <strong>Play now with bots</strong> when seats are available.</p>
+        <div class="links">
+          <a class="gold-action" id="local-game" href="/play/">Open game <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+          <a class="line-link" href="https://faucet.circle.com/" target="_blank" rel="noopener noreferrer">Test USDC <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-right"></use></svg></a>
+          <a class="line-link" href="https://faucet.solana.com/" target="_blank" rel="noopener noreferrer">Test SOL <svg class="icon" aria-hidden="true" width="20" height="20"><use href="#glyph-out"></use></svg></a>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

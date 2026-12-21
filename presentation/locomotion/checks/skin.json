@@ -1,0 +1,802 @@
+{
+  "Ares": {
+    "Run": {
+      "poses": 37,
+      "triangles": 12524,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 12524,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 12524,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 12524,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 12524,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 504,
+      "triangles": 12524,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 12524,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 12524,
+      "pairs": 61,
+      "contacts": {}
+    }
+  },
+  "Zeus": {
+    "Run": {
+      "poses": 37,
+      "triangles": 12214,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 12214,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 12214,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 12214,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 12214,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 12214,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 12214,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 12214,
+      "pairs": 61,
+      "contacts": {}
+    }
+  },
+  "Poseidon": {
+    "Run": {
+      "poses": 37,
+      "triangles": 13336,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 13336,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 13336,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 13336,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 13336,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 13336,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 13336,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 13336,
+      "pairs": 61,
+      "contacts": {}
+    }
+  },
+  "Athena": {
+    "Run": {
+      "poses": 37,
+      "triangles": 12814,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 12814,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 12814,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 12814,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 12814,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 12814,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 12814,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 12814,
+      "pairs": 86,
+      "contacts": {}
+    }
+  },
+  "Ra": {
+    "Run": {
+      "poses": 37,
+      "triangles": 13516,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 13516,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 13516,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 13516,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 13516,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 13516,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 13516,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 13516,
+      "pairs": 61,
+      "contacts": {}
+    }
+  },
+  "Horus": {
+    "Run": {
+      "poses": 37,
+      "triangles": 12332,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 12332,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 12332,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 12332,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 12332,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 12332,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 12332,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 12332,
+      "pairs": 61,
+      "contacts": {}
+    }
+  },
+  "Neith": {
+    "Run": {
+      "poses": 37,
+      "triangles": 10704,
+      "pairs": 85,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 10704,
+      "pairs": 85,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 10704,
+      "pairs": 85,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 10704,
+      "pairs": 85,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 10704,
+      "pairs": 85,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 10704,
+      "pairs": 85,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 10704,
+      "pairs": 85,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 10704,
+      "pairs": 85,
+      "contacts": {}
+    }
+  },
+  "Anubis": {
+    "Run": {
+      "poses": 37,
+      "triangles": 10010,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 10010,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 10010,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 10010,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 10010,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 10010,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 10010,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 10010,
+      "pairs": 61,
+      "contacts": {}
+    }
+  },
+  "Tsukuyomi": {
+    "Run": {
+      "poses": 37,
+      "triangles": 12962,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 12962,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 12962,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 12962,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 12962,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 12962,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 12962,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 12962,
+      "pairs": 61,
+      "contacts": {}
+    }
+  },
+  "Raijin": {
+    "Run": {
+      "poses": 37,
+      "triangles": 14860,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 14860,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 14860,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 14860,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 14860,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 14860,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 14860,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 14860,
+      "pairs": 86,
+      "contacts": {}
+    }
+  },
+  "Susanoo": {
+    "Run": {
+      "poses": 37,
+      "triangles": 12712,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 12712,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 12712,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 12712,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 12712,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 12712,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 12712,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 12712,
+      "pairs": 61,
+      "contacts": {}
+    }
+  },
+  "Amaterasu": {
+    "Run": {
+      "poses": 37,
+      "triangles": 13194,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 13194,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 13194,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 13194,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 13194,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 13194,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 13194,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 13194,
+      "pairs": 61,
+      "contacts": {}
+    }
+  },
+  "Inti": {
+    "Run": {
+      "poses": 37,
+      "triangles": 11856,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 11856,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 11856,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 11856,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 11856,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 11856,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 11856,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 11856,
+      "pairs": 61,
+      "contacts": {}
+    }
+  },
+  "Viracocha": {
+    "Run": {
+      "poses": 37,
+      "triangles": 14174,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 14174,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 14174,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 14174,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 14174,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 14174,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 14174,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 14174,
+      "pairs": 86,
+      "contacts": {}
+    }
+  },
+  "Supay": {
+    "Run": {
+      "poses": 37,
+      "triangles": 9386,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 9386,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 9386,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 9386,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 9386,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 9386,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 9386,
+      "pairs": 86,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 9386,
+      "pairs": 86,
+      "contacts": {}
+    }
+  },
+  "Pachamama": {
+    "Run": {
+      "poses": 37,
+      "triangles": 14926,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk": {
+      "poses": 65,
+      "triangles": 14926,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Run": {
+      "poses": 36,
+      "triangles": 14926,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Idle->Walk": {
+      "poses": 36,
+      "triangles": 14926,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Idle": {
+      "poses": 36,
+      "triangles": 14926,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Run->Walk": {
+      "poses": 36,
+      "triangles": 14926,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Idle": {
+      "poses": 36,
+      "triangles": 14926,
+      "pairs": 61,
+      "contacts": {}
+    },
+    "Walk->Run": {
+      "poses": 36,
+      "triangles": 14926,
+      "pairs": 61,
+      "contacts": {}
+    }
+  }
+}

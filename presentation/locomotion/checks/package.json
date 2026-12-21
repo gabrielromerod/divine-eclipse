@@ -1,0 +1,368 @@
+{
+  "base": "5b1a50da1c8f6d601972fe6b3e2fb39ce761bbee",
+  "package": "divine-eclipse-motion.unitypackage",
+  "sha256": "4d1b4cc861c20e6cf736b500f3d4b16a48384ea8a107450bd6d68e8824ee107d",
+  "assets": [
+    {
+      "path": "Assets/Art/Characters/Japanese/Tsukuyomi/Models/DE_Tsukuyomi_Humanoid.fbx",
+      "guid": "059bce8b2dc3d4f2d9f8ab63ed1f4157",
+      "sha256": "23fb8d1dde151c77a6066de20f6437533601a5f0c04f1e2e5cef4d118724c9bd"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Zeus/Animations/DE_Zeus_Controller.controller",
+      "guid": "0e303001a0eff4ea6904f5667694693c",
+      "sha256": "0c7eb1043d977162910185617415c217924ac45313af2a42e7b4740801e75c1b"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Amaterasu/Models/DE_Amaterasu_Humanoid.fbx",
+      "guid": "0ec81c449a36a4fef83aeb90955f17d6",
+      "sha256": "c1d7996197c192f37f3d9fbd05cc6ab946b9b611c806f991bdf14be3b95e05a6"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Neith/Models/DE_Neith_Humanoid.fbx",
+      "guid": "12504fbd8b1e44192a1dca7d267de93a",
+      "sha256": "1dd66439f959a98d549a0a91afc0c7023b292b6fbed12d9830b7150c2398f73f"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Amaterasu/Animations/DE_Amaterasu_Anim_Walk.anim",
+      "guid": "203ae6c76e48b4436ab45a7a203185fc",
+      "sha256": "eb144c02f5d4733dbadf463d28f99584969d2413e0b1cc2f324e94e2f9a692ae"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Neith/Animations/DE_Neith_Anim_Walk.anim",
+      "guid": "250a491055e3842d9a59b78ee7a973cd",
+      "sha256": "e0868d09f5459e993f01e5125e59b4cc3e08b328b4af5f52ab47c7045073945d"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Viracocha/Animations/DE_Viracocha_Anim_Run.anim",
+      "guid": "26fd3cefd5260403daf282f3d101a87e",
+      "sha256": "9b0f4cc5898e6f5c801107721652c9357e6b9da4c45ad4f2f4b7999537f676d0"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Ares/Animations/DE_Ares_Controller.controller",
+      "guid": "2eb6ed47b6b6f41b8a88836b7eee85c1",
+      "sha256": "cfb58c42ed0eb630db6f50bb4514d72493c1759740e1a504062f3242c6d33bc2"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Susanoo/Animations/DE_Susanoo_Controller.controller",
+      "guid": "3104c83cf94e347f38c0acd10fa2e0b5",
+      "sha256": "541f45900cfcb0a68c4b13a71d0170c20359dbfa285c978ababbe5f9e8e51af3"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Inti/Animations/DE_Inti_Anim_Run.anim",
+      "guid": "325572c750bb84656adb5c0c5fdf6676",
+      "sha256": "2959595a46bde7c7242a7b82b1f13e44f1f0e21e14745fa2db58e2e23e4dd71f"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Pachamama/Animations/DE_Pachamama_Anim_Idle.anim",
+      "guid": "344581b58359347498e3282e704331bf",
+      "sha256": "82311020a40b5cc1a1e39f893e75cb47ce8dfb6271d2e5f20661e9766ad09a5b"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Zeus/Animations/DE_Zeus_Anim_Walk.anim",
+      "guid": "355fadd15695a4d88ba2f169f5db3596",
+      "sha256": "a4e783322ef17b1207bc6f9ceb51933e31473b3a40f7accbc52be52c00b59b76"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Poseidon/Prefabs/DE_Poseidon_Champion.prefab",
+      "guid": "36c913b88a4b947409ee37d910913cee",
+      "sha256": "8fb3dc5b90786a4f48d4c976b393cddd835bd3ba476769222e7f3a2a118486d2"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Horus/Animations/DE_Horus_Anim_Walk.anim",
+      "guid": "3c81be93479aa4e9490c5bb3cf8fad7e",
+      "sha256": "2881995a9482716aedf478903440b1156f31a735f2b4d6fa6e70c71cbccf445e"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Poseidon/Animations/DE_Poseidon_Controller.controller",
+      "guid": "44806a130e8394d0faa9a0728cdecae6",
+      "sha256": "e1ad4d207020b2ae23effc8e0888ec66117e628c0f6e7db1051fac0f7079b625"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Poseidon/Animations/DE_Poseidon_Anim_Walk.anim",
+      "guid": "45ab14eadee2c48fa8ea6745e442c425",
+      "sha256": "d7ef6c064c15cf40a405d91b38da12ce8d6d5f5f16d89309be56adb2932c7826"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Poseidon/Animations/DE_Poseidon_Anim_Run.anim",
+      "guid": "463bdffa78e894054a55b8281fee6219",
+      "sha256": "4bd0734fc8667aea736eacaef08a11dbdbf0d58c06b149fda987fd7b32e5976b"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Horus/Animations/DE_Horus_Anim_Run.anim",
+      "guid": "4cca6c072bd9a48d587aaa84ad8299c9",
+      "sha256": "6360b8bf345d730c655c9ed5733e6e32766453cfef97e1a647865d5f20a1877e"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Viracocha/Prefabs/DE_Viracocha_Champion.prefab",
+      "guid": "4d44994ddcd1e4ced9fc5a2fb9075432",
+      "sha256": "4302966da58f48ec379a0e566ce7dcd6b23dbc4cd85a9cfad3b6877df911a7cf"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Supay/Animations/DE_Supay_Anim_Run.anim",
+      "guid": "4e0576eeca58548bd80f63384accb7d4",
+      "sha256": "2886b3e97a0619325685d2a0eae84d01c5e84d2a6296492b6def5f9860cb93ca"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Supay/Animations/DE_Supay_Anim_Walk.anim",
+      "guid": "4ff158087e73d46d09519341e10a1731",
+      "sha256": "a5d08faee271c2adc6c8385a36ee5227f34f8d5361cbd66ca7f7346a0123a89f"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Susanoo/Animations/DE_Susanoo_Anim_Run.anim",
+      "guid": "50b4117db0dfb442d9a56ecf04213763",
+      "sha256": "c60cd0d45f88701dc8b20c64a32a14ec1d7131604f0b576f432103b038b446e6"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Tsukuyomi/Animations/DE_Tsukuyomi_Anim_Walk.anim",
+      "guid": "50f2db7a17cb9413e8632bf7e0277d25",
+      "sha256": "da91de4803650fbb98b76ef056c52b0718e9089292078041a02de18997d97306"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Ra/Animations/DE_Ra_Anim_Walk.anim",
+      "guid": "527ccb135538148a3857a6051038368a",
+      "sha256": "cfc25dd2a22a1777a0e8e6ff6cba3e3e5dad87b0048646e80ee4e11054cdbedf"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Supay/Animations/DE_Supay_Controller.controller",
+      "guid": "5800eb827cf0a450f94d9a2d1ef08644",
+      "sha256": "1429537600bfe0b3649934bd14d8445b6a9022e3be84b1daadcc33c4f298f433"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Poseidon/Models/DE_Poseidon_Humanoid.fbx",
+      "guid": "58ca39c75d862440698e7d7da0bd47e2",
+      "sha256": "d9d7ec687c3b31dc16b51426ae5f673c4513ef4189304b6c8ad1ca282c9f2117"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Pachamama/Animations/DE_Pachamama_Anim_Walk.anim",
+      "guid": "5d8af171eaf7a4453bd944b803202d1c",
+      "sha256": "78494d01718f273849545f6f3201706fec436efe1d5db7c83ffc05cdab62071b"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Anubis/Animations/DE_Anubis_Anim_Run.anim",
+      "guid": "5f38822f7ad464c2da42fc075c7a802d",
+      "sha256": "6f2b354396d6a06de624f6c4b5f60db2b9b262f6618ceda7e75f6b15cf4127a5"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Pachamama/Animations/DE_Pachamama_Anim_Run.anim",
+      "guid": "607988e6d8bc3494e9476f29306dd813",
+      "sha256": "d6d659640358c2d2ea557872a908da3408262d3d0fcf7c088f4c47c329d0aecd"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Susanoo/Models/DE_Susanoo_Humanoid.fbx",
+      "guid": "61e332d88dc95426691603b45ffa2718",
+      "sha256": "b61eba13948b46fb7d272edf225560c3da0a6e5867498f74715f8e6f68a47351"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Inti/Animations/DE_Inti_Controller.controller",
+      "guid": "629280524789c4383a0da7265e937b81",
+      "sha256": "383bab301c16a240bf79bdf1b8c5859b36bb2b135d87af4712d36e41cf168718"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Neith/Animations/DE_Neith_Controller.controller",
+      "guid": "62948fe06df5643a1b05d2f3a2fbbb47",
+      "sha256": "59e569e3ad34c9a3ed23259666962717aa2839b0c11c859fb612592f2fd7247a"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Raijin/Animations/DE_Raijin_Anim_Run.anim",
+      "guid": "62fc38546810a4d7c95dbb1856f9441e",
+      "sha256": "fab3f8f4b18e6f18a60cca82314eb71c71bbcf90038c42297d9807e0cfe56fce"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Tsukuyomi/Animations/DE_Tsukuyomi_Controller.controller",
+      "guid": "65dae0c3cc7b84aeb940d60527a8d474",
+      "sha256": "5c1dc463b686e4a5fcc9ec4d7ea402c4366d8c69ff004d9fa1fd9ec7b982231e"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Pachamama/Animations/DE_Pachamama_Controller.controller",
+      "guid": "683746238db66467893f2fa5105ca70c",
+      "sha256": "9b2d1bb3578737a1d2c202e7de07b3bf53b14cabcad702c3872f0530ea35d1ad"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Pachamama/Models/DE_Pachamama_Humanoid.fbx",
+      "guid": "6ce71f6c7a23046429b80dcca9886c83",
+      "sha256": "18f1556c9ac0e0d5aff8099f86c682487a18dae86d430b937926ee278901f673"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Viracocha/Models/DE_Viracocha_Humanoid.fbx",
+      "guid": "6e28553e794184c7d98aa320fcb3f2e4",
+      "sha256": "1d96239ee1243b236edbbc0047b1a6f7926d6c074b8009cd9408b88da0693b68"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Tsukuyomi/Animations/DE_Tsukuyomi_Anim_Run.anim",
+      "guid": "70c56096e13ad4b95a04da2838901ccf",
+      "sha256": "e18b50ff07310eed630024d48c100a337bb0a43709d0e9ea826da1e8168e40d3"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Neith/Animations/DE_Neith_Anim_Run.anim",
+      "guid": "72e0e47ae787843af8a310b244b829ce",
+      "sha256": "e7dfe39ef1e9548c726ac28cbf3b476220516cd20e928b4881d4a8831931b34c"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Poseidon/Animations/DE_Poseidon_Anim_Idle.anim",
+      "guid": "7499101ba1d1947138511667a53c5d66",
+      "sha256": "804a91c4320f1e258f953c1725fa091dafb9c3db60e4403bb09c71ccfe432c90"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Inti/Animations/DE_Inti_Anim_Walk.anim",
+      "guid": "76d0d32cfdfaa4506a0600c1b38f7245",
+      "sha256": "1abdcf875c984e23369d575efa1c450ab93cc63ca5fc7f107327ed21c16e6f5f"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Viracocha/Animations/DE_Viracocha_Controller.controller",
+      "guid": "77c9b1f0b7b8b480799587145db2bf83",
+      "sha256": "4d801b7df2321e3fa2adf9e73d8d3abf5d006b9fe468d518040dddc41ae84897"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Horus/Animations/DE_Horus_Controller.controller",
+      "guid": "78003e28855af4178aafa9e95292b8a4",
+      "sha256": "7aebf9f37f836453ba0f560c0ea8d040f0e457e27dde600ecc98cf2530c9f0e4"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Ra/Models/DE_Ra_Humanoid.fbx",
+      "guid": "7a0bc78aa8c6b420fa5db0a7e3b8d0a4",
+      "sha256": "f27be3552600d8653efb9e38f83181b1fb9d494e343a870861c25d5f86f2c6d7"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Amaterasu/Animations/DE_Amaterasu_Anim_Run.anim",
+      "guid": "7faca4933c2e047dc844bdc95ce62018",
+      "sha256": "15a29aa20fc9f0d03bcd3818e8556504da22401c6b9407e8f6139081173b71d3"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Athena/Models/DE_Athena_Humanoid.fbx",
+      "guid": "81fa99611dbdc48cd9f8de91362e09d9",
+      "sha256": "2c029dbd7b995c178546c47e16bcd4358e64218ceae3da3a9807df90b9bfce7f"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Anubis/Models/DE_Anubis_Humanoid.fbx",
+      "guid": "84b608af04db54a63b08bf9b13df4383",
+      "sha256": "897da9edad7e05bf9afd5ed6e1921e8bd342ad492f30db57a867e09823a0f921"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Viracocha/Animations/DE_Viracocha_Anim_Walk.anim",
+      "guid": "8575cb8028e264f2ea9ec6d9350c6ce8",
+      "sha256": "3d1fa772da0950c7773c9d3cf8e81ee736ccd36bdb434f62bf4b3dee42fd5f29"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Amaterasu/Animations/DE_Amaterasu_Controller.controller",
+      "guid": "8de3f2e98e7c14fa4a97a56f4f0e8d23",
+      "sha256": "d972d66d53244fca79665e8cc653be60c974a789bc686f23073410fb5909fc13"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Anubis/Animations/DE_Anubis_Anim_Idle.anim",
+      "guid": "9265816ba59a34fe0a097582ac589f17",
+      "sha256": "316fcf1867bee5607a44e13e11db5159be7002bd0ecc1bbddd0a827b8ded738c"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Anubis/Animations/DE_Anubis_Anim_Walk.anim",
+      "guid": "929e08d5c43d14dacb625b397e6a94db",
+      "sha256": "3a17840e2611f4b38e5f395359ba3cf19fad05efefba718c5dd8d0c455ff52dd"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Athena/Animations/DE_Athena_Controller.controller",
+      "guid": "963154b114688474c9546b9c51809dfb",
+      "sha256": "f3da40a9bd3abcfc8cf719f9c4c952a8aef882dffc52c3193f72faafd109c50c"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Zeus/Animations/DE_Zeus_Anim_Run.anim",
+      "guid": "a3f9708b68ce64cf0bed500136d1da08",
+      "sha256": "f62deb5f8dc30099952b0faca4d58b6129d9eabf317ca72df50afe3ffbb96814"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Anubis/Prefabs/DE_Anubis_Champion.prefab",
+      "guid": "a4de15f778f55439b977cd39339e39ab",
+      "sha256": "6fed7c7167cf7063b499d85b349f37a04cc9e1e9e0f7dedff3ce1a6fe6c62e6a"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Athena/Animations/DE_Athena_Anim_Run.anim",
+      "guid": "b2d5234dae5d34cc49369ad083b38c71",
+      "sha256": "bc9a464ee1fe9f88443eabfa4e21501e9bb558569d30489aabaa783c8fe2a501"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Ares/Models/DE_Ares_Humanoid.fbx",
+      "guid": "c04605b75f4694dbc95134b3f63c16b5",
+      "sha256": "a16a9ed7b6777076bd0f0d16093d7f30ed4eb0c85aa4744ea1459060140dcde8"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Ares/Animations/DE_Ares_Anim_Walk.anim",
+      "guid": "c47f3f180c1e94575a10908824a2230c",
+      "sha256": "9ba034d966ae558cb55c5993101f2c8e61d35575a685efcfd32d98cfbd921f40"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Viracocha/Animations/DE_Viracocha_Anim_Idle.anim",
+      "guid": "c67c87ed262024640b821caf42c4821b",
+      "sha256": "71973bb84e5a5f0fa4a2a5ddc4f1b73ed45c839abcd7b3b906043e10c768689b"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Supay/Models/DE_Supay_Humanoid.fbx",
+      "guid": "d51a4314bd57d4c40a9a0c5f31be7cc7",
+      "sha256": "f4286450ae6f25d36636efa2f36cf7868656f907991f5a730a95181951575653"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Ra/Animations/DE_Ra_Anim_Run.anim",
+      "guid": "d58bdda85b5e14a56b72c4738b7f018d",
+      "sha256": "a1ba9b3e3de69af46f3e5c66eb2046315a42990f4278c8f5304752c300d04432"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Ra/Animations/DE_Ra_Controller.controller",
+      "guid": "d6ccf25f864094a6b9c5e1153dfdc5b8",
+      "sha256": "a8f6085ce2ca68cd61f6f7615d422bc373aba7967757eec055ccc4c18708123a"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Raijin/Animations/DE_Raijin_Anim_Walk.anim",
+      "guid": "d9e9c53c6963e41248ce3c784ab66919",
+      "sha256": "4b725ff62f95bc99a2cd7333cd8149c79e162cc1b414c7d0315806d4ef0b318a"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Susanoo/Animations/DE_Susanoo_Anim_Walk.anim",
+      "guid": "df5ae549c12174d139174b22802b8caa",
+      "sha256": "2d637b2077bcedc1a766d0810a4440ba80d5a90566726bd8614c25d24ec877c1"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Raijin/Models/DE_Raijin_Humanoid.fbx",
+      "guid": "e4270d03cd0b84f61a5140cf0b8e0999",
+      "sha256": "22cd785fca757a61714fc36ae4f46b666b4dab5f80a658ee404c20c4be5384a5"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Ares/Animations/DE_Ares_Anim_Run.anim",
+      "guid": "e5983553290fe495b9a339195a9448e0",
+      "sha256": "7351af67ba2f12e32fa7fb3d55fee23ada648c5f14f06c2a9db1e8a23250e9fe"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Zeus/Models/DE_Zeus_Humanoid.fbx",
+      "guid": "e5ae68e192edc408dbe922abc87a6ad0",
+      "sha256": "30ddda36475cb584fe046e11e13465c6889dc7717619cb7a68338ead56ae9e9f"
+    },
+    {
+      "path": "Assets/Art/Characters/Japanese/Raijin/Animations/DE_Raijin_Controller.controller",
+      "guid": "e6e1d88f7cd2548c0a9c102df50b955b",
+      "sha256": "59eba2f6a247a325ed02bbf56ce5beb58c0593c9a71fd800e5e6a35a293aefc0"
+    },
+    {
+      "path": "Assets/Art/Characters/Greek/Athena/Animations/DE_Athena_Anim_Walk.anim",
+      "guid": "ec2c73ff13f5c43468b8d2a3a8930ce5",
+      "sha256": "6871bb5217dca7397f61134f0435f2c791915eac93ad1c4c83d99af7a78d9e89"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Horus/Models/DE_Horus_Humanoid.fbx",
+      "guid": "ec7e669784c244929a5cf4ed88f494de",
+      "sha256": "b03116f6abe8e8c887a3caf2bac1186e5a7a005747e187292dc3c9ca28effbec"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Pachamama/Prefabs/DE_Pachamama_Champion.prefab",
+      "guid": "eeed3e4318aae4b4aa61a2374a4d1d35",
+      "sha256": "f3714eee93d125a935f7446584d5c9f1ae3811acc135c76fa91827d058a6a31c"
+    },
+    {
+      "path": "Assets/Art/Characters/Inca/Inti/Models/DE_Inti_Humanoid.fbx",
+      "guid": "f0164c172c45344d5b2ef909affa6dd1",
+      "sha256": "a5a185e604795cc2a01125b7208ba4783e243b2d0b5566c24e6aa1e249ffae8d"
+    },
+    {
+      "path": "Assets/Art/Characters/Egyptian/Anubis/Animations/DE_Anubis_Controller.controller",
+      "guid": "f514d2128fe0e4f9399fbf4171b86a33",
+      "sha256": "ceafe71d70d17a945709214920cda7ef4221aade7a2d361ade6112cd1f0d4ba3"
+    }
+  ],
+  "states": 16
+}
