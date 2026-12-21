@@ -3,3 +3,4 @@ presentation/site/media/the-pact.mp4 filter=lfs diff=lfs merge=lfs -text
 presentation/locomotion/films/intro.mp4 filter=lfs diff=lfs merge=lfs -text
 presentation/locomotion/motion-review.mp4 filter=lfs diff=lfs merge=lfs -text
 presentation/site/media/the-pact-described.mp4 filter=lfs diff=lfs merge=lfs -text
+presentation/site/media/convergence.mp4 filter=lfs diff=lfs merge=lfs -text

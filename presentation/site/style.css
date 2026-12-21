@@ -384,7 +384,7 @@
     mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent), linear-gradient(transparent, black 10%, black 78%, transparent);
     mask-composite: intersect;
   }
-  .champion figcaption {
+  .champion :is(figcaption, .figure-caption) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -399,7 +399,7 @@
   .ultimate img { inline-size: clamp(2.6rem, 7cqi, 3.6rem); }
   .ultimate strong { display: block; font-size: .95em; margin-block-start: .14rem; }
   @container portrait (max-width: 33rem) {
-    .champion figcaption { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .champion :is(figcaption, .figure-caption) { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
     .ultimate { padding-block-start: .9rem; border-block-start: 1px solid var(--edge); }
     .ultimate img { inline-size: 2rem; }
     .ultimate .eyebrow, .ultimate strong { display: inline; margin-inline-end: .45em; }
@@ -424,8 +424,8 @@
   .cut { grid-area: cut; }
   .cut video { aspect-ratio: 16 / 9; outline: 1px solid var(--edge); }
   .cut video::cue { font-size: clamp(.82rem, 1.2vw, 1.7rem); background-color: rgb(4 5 6 / .86); }
-  .cut figcaption { padding-block-start: 1.3rem; }
-  .cut figcaption > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .cut :is(figcaption, .figure-caption) { padding-block-start: 1.3rem; }
+  .cut :is(figcaption, .figure-caption) > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1.25rem; }
   .cut .eyebrow { letter-spacing: .11em; }
   .cut strong { font-family: var(--display); font-size: 1.35em; font-weight: 550; }
   .cut p { margin-block-start: .45rem; max-inline-size: 58ch; }
@@ -530,8 +530,8 @@
   }
   .flow p { font-size: .95em; max-inline-size: 25ch; }
   .funds { border-block: 1px solid var(--edge); padding-block: 1.6rem; margin-block-end: 1.25rem; }
-  .funds figcaption { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: space-between; align-items: center; color: var(--paper); font-weight: 600; font-size: 1.175em; }
-  .funds figcaption span { font-size: .8em; color: var(--stone); font-weight: 400; }
+  .funds :is(figcaption, .figure-caption) { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: space-between; align-items: center; color: var(--paper); font-weight: 600; font-size: 1.175em; }
+  .funds :is(figcaption, .figure-caption) span { font-size: .8em; color: var(--stone); font-weight: 400; }
   .funds dl { display: grid; grid-template-columns: 5fr 1fr 3fr 1fr; margin-block-start: 1.45rem; gap: .4rem; }
   .funds dl > div { border-block-start: .38rem solid var(--budget, var(--gold)); padding-block-start: .75rem; }
   .funds dl > div:nth-child(2) { --budget: #f38c64; }
@@ -779,7 +779,7 @@
     .roster button[aria-pressed=true]::after { display: none; }
     .place p:last-child { max-inline-size: 58ch; margin-block-start: .5rem; }
     .realm .landscape { opacity: .22; mask-image: linear-gradient(to bottom, black, transparent 55%); }
-    .champion figcaption { margin-inline: 0; }
+    .champion :is(figcaption, .figure-caption) { margin-inline: 0; }
     .reveal { inline-size: 110%; margin-inline: -5%; }
   }
   @media (max-width: 52em) and (min-height: 31.01em) {
@@ -962,10 +962,58 @@
 }
 
 @layer motion {
+  /* Keep the portrait switcher within reach on short phones. */
+  @media (orientation: portrait) and (max-width: 30em) and (max-height: 44em) {
+    .hero-body { padding-block: calc(var(--image-height) - 3.25rem) .55rem; row-gap: .6rem; }
+    .hero .question { margin-block: .75rem .9rem; }
+    .hero .subtitle { margin-block-start: .3rem; }
+    .hero .inscription { font-size: clamp(2.95rem, 13.7vw, 3.5rem); }
+    .hero-foot { justify-content: center; }
+  }
+
   :root { view-transition-name: none; }
   .changing { view-transition-name: reveal; }
   ::view-transition-old(reveal), ::view-transition-new(reveal) { height: 100%; animation-duration: .32s; }
   @media (prefers-reduced-motion: no-preference) {
+    /* The dial turns once. The title rules draw out from the center. */
+    .mast .brand img { animation: solar-turn 1.4s cubic-bezier(.18,.7,.25,1) backwards; }
+    @keyframes solar-turn {
+      from { transform: rotate(-38deg) scale(.91); opacity: .68; }
+    }
+    .hero .subtitle::before, .hero .subtitle::after {
+      animation: solar-line .78s .24s cubic-bezier(.2,.7,.26,1) backwards;
+    }
+    .hero .subtitle::before { transform-origin: right; }
+    .hero .subtitle::after { transform-origin: left; }
+    @keyframes solar-line { from { transform: scaleX(0); } }
+    .hero .inscription, .hero .question, .hero .portraits {
+      animation: solar-rise .72s cubic-bezier(.22,.72,.18,1) backwards;
+    }
+    .hero .question { animation-delay: .14s; }
+    .hero .portraits { animation-delay: .28s; }
+    @keyframes solar-rise {
+      from { transform: translateY(.5rem); opacity: .62; }
+    }
+    .hero .gold-action { position: relative; overflow: hidden; }
+    .hero .gold-action::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 31%, #fff5c952 49%, transparent 67%);
+      transform: translateX(100%);
+      animation: rim-light 1.05s .58s ease-in-out backwards;
+    }
+    @keyframes rim-light { from { transform: translateX(-100%); } }
+    .hero .ghost-action .icon, .pager .disc .icon, .film-ring {
+      transition: transform .24s ease-out;
+    }
+    .hero .ghost-action:is(:hover,:focus-visible) .icon,
+    .pager .disc:last-child:is(:hover,:focus-visible) .icon { transform: translateX(3px); }
+    .pager .disc:first-child:is(:hover,:focus-visible) .icon { transform: translateX(-3px); }
+    .story-film:is(:hover,:focus-visible) .film-ring { transform: scale(1.09); }
+    .menu-toggle[aria-expanded="true"] ~ #chapters,
+    #cinema[open] .modal-top { animation: solar-rise .26s ease-out; }
     .key-art img[fetchpriority="high"] { animation: first-light 1.45s cubic-bezier(.2,.72,.25,1) both; }
     @keyframes first-light {
       from { transform: scale(1.035); opacity: .78; }

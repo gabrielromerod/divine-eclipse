@@ -48,7 +48,8 @@
   ];
 
   function portraits() {
-    const picture = one(".key-art");
+    let picture = one(".key-art");
+    let outgoing;
     const original = one("source", picture).cloneNode();
     const chosen = one(".chosen");
     const pager = one(".pager");
@@ -75,16 +76,28 @@
         return;
       }
       if (order !== turn) return;
-      dissolve(picture, () => {
-        if (order !== turn) return;
-        displayed = id;
-        picture.replaceChildren(photo);
-        if (id === "anubis") picture.prepend(original);
-        one("img", chosen).src = `media/seal-${id}.webp`;
-        one("strong", chosen).textContent = one("strong", hero).textContent;
-        one(".eyebrow", chosen).textContent = one(".eyebrow", realm).textContent;
-        chosen.hash = realm.id;
-      });
+      // Keep both pictures below the shade and title, even while scrolling.
+      // A document view transition would paint the picture over the entire hero.
+      outgoing?.remove();
+      const previous = picture;
+      picture = previous.cloneNode(false);
+      picture.append(photo);
+      if (id === "anubis") picture.prepend(original.cloneNode());
+      previous.before(picture);
+      displayed = id;
+      one("img", chosen).src = `media/seal-${id}.webp`;
+      one("strong", chosen).textContent = one("strong", hero).textContent;
+      one(".eyebrow", chosen).textContent = one(".eyebrow", realm).textContent;
+      chosen.hash = realm.id;
+
+      outgoing = previous;
+      previous.setAttribute("aria-hidden", "true");
+      if (!previous.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        previous.remove();
+        return;
+      }
+      const fade = previous.animate({ opacity: [1, 0] }, { duration: 320, easing: "ease-out", fill: "forwards" });
+      fade.onfinish = fade.oncancel = () => previous.remove();
     }
 
     chosen.addEventListener("click", () => one(`[data-god="${displayed}"]`).click());
