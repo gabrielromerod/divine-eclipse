@@ -77,6 +77,7 @@ namespace Divine.Api.Composition
                     sp.GetRequiredService<MatchStore>().NextAfter,
                     sp.GetRequiredService<IMatchHistory>());
                 var pair = sp.GetRequiredService<IConfiguration>().GetSection("DevnetPair");
+                director.SimulatedPair = sp.GetRequiredService<IConfiguration>().GetValue<bool>("SimulatedPair");
                 director.RepeatDevPair = pair.GetValue<bool>("Repeat");
                 director.ReservedHumans = pair.GetValue<int>("Humans", 2);
                 director.PairWallet = pair["Wallet"];

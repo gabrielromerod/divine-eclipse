@@ -1922,6 +1922,7 @@ using System.Linq;
         public string? PairPartner { get; set; }
         public string? PairRoom { get; set; }
         public int ReservedHumans { get; set; } = 2;
+        public bool SimulatedPair { get; set; }
         public bool RepeatDevPair { get; set; }
         public long PairUntil { get; set; }
 
@@ -1931,12 +1932,14 @@ using System.Linq;
                 && _clock.NowSeconds < PairUntil;
             bool recurring = RepeatDevPair && !string.IsNullOrWhiteSpace(PairWallet)
                 && !string.IsNullOrWhiteSpace(PairPartner) && PairWallet != PairPartner;
-            if (_faucet == null || (_botFillSeconds <= 0 && !reserved && !recurring)) return;
+            if (_faucet == null || (_botFillSeconds <= 0 && !reserved && !recurring && !SimulatedPair)) return;
             foreach (var pair in _queues)
             {
                 bool test = (recurring || reserved) && pair.Key == "solana" && pair.Value.Contains(PairWallet!);
                 if (test && PairPartner != null && !pair.Value.Contains(PairPartner)) continue;
-                int target = recurring ? 2 : ReservedHumans;
+                bool simulated = SimulatedPair && pair.Key == "simulated";
+                test |= simulated;
+                int target = simulated || recurring ? 2 : ReservedHumans;
                 if (test ? (target != 2 && target != 3) || pair.Value.Count != target : _botFillSeconds <= 0) continue;
                 string level = pair.Value.Difficulty;
                 if (pair.Key == "solana" && pair.Value.Count > 0)

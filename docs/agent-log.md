@@ -185,3 +185,9 @@ Plan to test fractional targeting across concealment, correct any visibility lea
 Both cursor search and explicit target hints accepted a concealed second sample in a fractional rewind. Both regression cases failed before the fix and passed after requiring visibility at both endpoints. The HUD audit caught literal network labels in PlayBridge. Moved all four formats into English.txt and refreshed the audit.
 
 Final local checks passed on December 21. Server Debug and Release each passed 345 tests. Node passed 13 online and 37 offline ledger tests using the matching locked dependencies and existing compiled ledger fixture. Unity passed 172 Edit Mode tests (explicit WriteLatencyReport skipped) and 5 Play Mode tests. The Editor returned zero before a shutdown EPIPE in its helper log. Prototype sync, UI audit and whitespace checks passed. No new WebGL build, deployment, physical device or international route test in this review.
+
+### SFO3 latency deployment · 2026-12-21
+
+Plan to enable two simulated bot seats for pairs independently of the existing restricted Devnet pair. Refresh the snapshot, test both paths, preserve the production host check and deploy after verifying no active rooms. Keep rollback copies and compare public configuration.
+
+Release tests passed 348/348, including simulated pairs, recurring approved Devnet pairs and rejection of unapproved pairings. The production gateway variant passed 4/4 tests. Two isolated clients on loopback saw exactly two simulated bots in one four-seat match. Both reached Preparation and received protocol 2 movement acknowledgments with zero errors. A read-only check of the Devnet mint confirmed two prior bot wallets met the ticket and fee thresholds and the treasury met its reserve requirements. No ticket signed. Refreshed the shared Unity rules with sync_prototype.py and checked digest 9dacf96041a225b5.
