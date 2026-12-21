@@ -17,6 +17,8 @@ namespace DivineEclipse.Experience
         public Adapter backend;
         public string address="http://localhost:5199";
         [Min(0)] public int delayMilliseconds=325;
+        // Latency features. Each works alone and only when the server offers its side of it.
+        public bool predictMovement=true,predictAbilities=true,adaptiveInterpolation=true,protocol2=true;
         public static GameSettings Load()
         {
             var asset=Resources.Load<GameSettings>("Journey/GameSettings");

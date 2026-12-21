@@ -58,6 +58,8 @@ namespace DivineEclipse.Menu
             if(heard!=null)heard.OnNotice-=Listen;
             heard=current;
             if(heard!=null)heard.OnNotice+=Listen;
+            // A predicted release sounds when the local windup ends. The server's copy of it is not replayed.
+            if(ArenaView){ArenaView.Predicted-=Listen;ArenaView.Predicted+=Listen;}
             Volume();
         }
         int damageFrame=-1;

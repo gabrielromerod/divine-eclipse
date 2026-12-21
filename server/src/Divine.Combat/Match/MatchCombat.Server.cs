@@ -7,6 +7,28 @@ namespace Divine.Combat
     public sealed partial class MatchCombat
     {
         private AimHistory _history;
+        private int[] _moveSeq;
+        private long[] _moveStep;
+        public NetcodeOptions Net { get; set; } = new NetcodeOptions();
+        public long ClampedRewinds => _history?.Clamped ?? 0;
+
+        /// <summary>Movement with the client's own sequence number, so the reply can say how long it has applied.</summary>
+        public void Steer(string wallet, GroundPoint move, int seq)
+        {
+            int unit = IndexOf(wallet);
+            if (unit >= 0 && seq > 0)
+            {
+                _moveSeq ??= new int[_wallets.Count];
+                _moveStep ??= new long[_wallets.Count];
+                _moveSeq[unit] = seq;
+                _moveStep[unit] = _steps;
+            }
+            Steer(wallet, move);
+        }
+
+        /// <summary>The last movement sequence applied and the steps simulated with it. Movement only, never casts.</summary>
+        public (int seq, long held) MoveAck(int unit) =>
+            _moveSeq == null || unit < 0 || unit >= _moveSeq.Length ? (0, 0) : (_moveSeq[unit], _steps - _moveStep[unit]);
         private MatchBot[] _bots = System.Array.Empty<MatchBot>();
         private readonly List<BotDecision> _decisions = new();
         public IReadOnlyList<BotDecision> Decisions => _decisions;
@@ -25,15 +47,17 @@ namespace Divine.Combat
 
         partial void AfterStep() => _history.Save(Game,Steps);
 
-        public void Submit(string wallet,int slot,GroundPoint aim,bool assist,long observed)
+        public void Submit(string wallet,int slot,GroundPoint aim,bool assist,long observed,int target = -1,int cast = 0,int fraction = 0)
         {
             int index = IndexOf(wallet);
             if (index < 0 || !Game.Units[index].Alive) return;
             var u = Game.Units[index];
             var spec = u.Kit.actions[slot];
-            if (spec.self || spec.shape == Shape.Aid || _history == null) { Order(wallet,slot,aim,assist); return; }
-            var command = _history.Resolve(Game,u,aim,observed,Steps);
-            Game.Order(index,slot,command.aim,assist || slot == 0,command.target);
+            int hold = System.Math.Clamp(Net.CastBufferSteps,0,6);
+            if (spec.self || spec.shape == Shape.Aid || _history == null)
+            { Game.Order(index,slot,aim,assist || slot == 0,-1,cast,hold); return; }
+            var command = _history.Resolve(Game,u,aim,observed,Steps,Net.TargetHint ? target : -1,fraction);
+            Game.Order(index,slot,command.aim,assist || slot == 0,command.target,cast,hold);
         }
 
         public bool VisibleTo(int observer,int id)

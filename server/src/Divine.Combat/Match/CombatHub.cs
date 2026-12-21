@@ -10,7 +10,9 @@ namespace Divine.Combat
         private readonly ArenaData _data;
         private readonly Dictionary<string, GameEngine> _fights = new Dictionary<string, GameEngine>();
 
-        public CombatHub(ArenaData data) { _data = data; }
+        public CombatHub(ArenaData data, NetcodeOptions net = null) { _data = data; Net = net ?? new NetcodeOptions(); }
+
+        public NetcodeOptions Net { get; }
 
         public ArenaData Data => _data;
 
@@ -33,12 +35,16 @@ namespace Divine.Combat
             }
         }
 
-        public GameEngine Ensure(MatchEntry entry)
+        public GameEngine Ensure(MatchEntry entry, bool replay = false)
         {
             if (_fights.TryGetValue(entry.Id, out var current)) return current;
             var engine = new GameEngine(_data);
             engine.Start(new MatchStart(entry));
-            return _fights[entry.Id] = engine;
+            // A replayed room starts with the earlier rules. Its journal then names the values it ran with.
+            engine.Fight.Net = replay ? Net.For(0, false) : Net.For(Net.CastBufferSteps, Net.TargetHint);
+            _fights[entry.Id] = engine;
+            if (!replay) entry.Record("", "Netcode", engine.Fight.Net.Journal());
+            return engine;
         }
 
         public void Forget(string id) => _fights.Remove(id);

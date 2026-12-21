@@ -66,7 +66,9 @@ namespace Divine.Api.Realtime
                 if (entry.Match.HasAbandoned(wallet)) throw new InvalidOperationException("RESUME_EXPIRED");
                 _lease = entry.Connections.Attach(wallet, entry.Match.Now);
                 var feed = new ServerFeed(wallet, Math.Clamp(lastSeq, 0, entry.Ledger.Events.Count));
-                var all = new List<object> { feed.Welcome(entry) };
+                // A restored room can run with other simulation values than new rooms do.
+                var room = _hub.Of(_matchId)?.Net ?? _hub.Net;
+                var all = new List<object> { feed.Welcome(entry, _hub.Net.For(room.CastBufferSteps, room.TargetHint)) };
                 all.AddRange(feed.Poll(entry));
                 if (message.TryGetProperty("compact",out var compact) && compact.ValueKind == JsonValueKind.True)
                     _compact = new CombatFrame.Stream();

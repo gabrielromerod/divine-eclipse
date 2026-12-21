@@ -204,9 +204,10 @@ namespace DivineEclipse.Menu
             readonly MenuController host;
             PlayerJourney app=>host.App;
             readonly SnapshotMirror mirror;
-            SnapshotMessage received;
             WorldRow seen;
-            float stamp;
+            readonly PredictedLink net;
+            public CastPrediction Casts=>net?.Casts;
+            static double Clock=>Time.realtimeSinceStartupAsDouble;
             public RoomLink(MenuController owner)
             {
                 host=owner;
@@ -228,23 +229,24 @@ namespace DivineEclipse.Menu
                 Game=PracticeSession.ForMatch(view.world.Map,new UnitySurface(),climate,data.progression,data.combat,
                     ids.Select(i=>roster[i].champion).ToArray());
                 mirror=new SnapshotMirror(Game,Enumerable.Range(0,roster.Length).Select(i=>Array.IndexOf(ids,i)).ToArray());
+                if(app.Controls is INetFeed feed)net=new PredictedLink(Game,mirror,feed);
+            }
+            void Take(SnapshotMessage frame,double now)
+            {
+                net.Take(frame,now);
+                WorldMirror.Armor(Game,mirror,frame.armor);
             }
             public void Advance(float dt)
             {
                 var model=app.Match;
-                if(model.Snapshot!=null&&mirror!=null)
+                double now=Clock;
+                if(model.Snapshot!=null&&net!=null)
                 {
-                    var frame=model.Snapshot;
-                    if(received!=frame)
-                    {
-                        received=frame;stamp=Time.unscaledTime;
-                        if(frame.seconds>=Game.Climate.preparation&&!Game.Clock.Combat)Game.Skip();
-                        SyncTime(frame.seconds);
-                        mirror.Apply(frame,(app.Controls as LiveBackend)?.PingMs??0);
-                        WorldMirror.Armor(Game,mirror,frame.armor);
-                    }
-                    SyncTime(received.seconds+Math.Min(.3,Time.unscaledTime-stamp));
-                    mirror.Smooth(dt);
+                    // A burst after a stall keeps every sample for interpolation. Only its newest frame sets the state.
+                    while(model.Frames.Count>1)net.Sample(model.Frames.Dequeue(),now);
+                    if(model.Frames.Count>0)model.Frames.Clear();
+                    if(net.Received!=model.Snapshot)Take(model.Snapshot,now);
+                    net.Smooth(dt,now);
                 }
                 if(model.World!=seen)
                 {
@@ -254,25 +256,29 @@ namespace DivineEclipse.Menu
                 while(model.Notices.Count>0)
                 {
                     var item=model.Notices.Dequeue();
-                    if(mirror!=null&&item.unit>=0)mirror.Replay(item);
+                    // A Start or Release the prediction already showed for the local champion is not played twice.
+                    if(net!=null&&item.unit>=0&&!net.Shown(item,now))mirror.Replay(item);
                     host.MatchNotice(item);
                 }
-            }
-            void SyncTime(double time)
-            {
-                var target=Math.Min(time,Game.Clock.DurationSeconds);
-                while(!Game.Clock.Finished&&target-Game.Clock.MatchSeconds+.00001>=Game.Clock.Step)
-                    Game.Clock.Advance();
+                net?.Settle(now);
             }
             public void Steer(GroundPoint axis)
             {
                 if(host.steering)return;
                 if(axis.Norm2>.01f&&app.Forging)app.Interrupt();
-                mirror?.Steer(axis);
-                app.Controls.Input(axis);
+                if(net!=null)net.Steer(axis);else app.Controls.Input(axis);
             }
-            public void Attack(GroundPoint at){app.Interrupt();app.Controls.Attack(at);}
-            public void Ability(int slot,GroundPoint at,bool assist){app.Interrupt();app.Controls.Ability(slot,at,assist);}
+            public void Attack(GroundPoint at)=>Attack(at,-1);
+            public void Attack(GroundPoint at,int target)
+            {
+                app.Interrupt();
+                if(net!=null)net.Attack(at,target,Clock);else app.Controls.Attack(at);
+            }
+            public void Ability(int slot,GroundPoint at,bool assist)
+            {
+                app.Interrupt();
+                if(net!=null)net.Ability(slot,at,assist,Clock);else app.Controls.Ability(slot,at,assist);
+            }
             public void Quit()=>host.ScreenUI.Back();
         }
     }

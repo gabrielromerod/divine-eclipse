@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace DivineEclipse.Experience
 {
-    public sealed partial class LiveBackend
+    public sealed partial class LiveBackend : DivineEclipse.Match.INetFeed
     {
         MatchSocket socket;
         double lastFrameAt;
@@ -20,6 +20,19 @@ namespace DivineEclipse.Experience
         public float BrowserMs { get; private set; }
         public float PingMs { get; private set; }
         public float JitterMs { get; private set; }
+        /// <summary>Smoothed round trip and its mean deviation, from one probe a second.</summary>
+        public float RttMs { get; private set; }
+        public float RttJitterMs { get; private set; }
+        /// <summary>The latency features this server offers. All false on an older server.</summary>
+        public NetRow Net { get; private set; } = new NetRow();
+        // Client switches from GameSettings. A feature runs only when the server offers it too.
+        public bool PredictMovement { get; set; } = true;
+        public bool PredictAbilities { get; set; } = true;
+        public bool AdaptiveInterpolation { get; set; } = true;
+        public bool Protocol2 { get; set; } = true;
+        /// <summary>Sequence and direction of the last Input sent.</summary>
+        public int MoveSeq { get; private set; }
+        public GroundPoint MoveAxis=>lastMove;
         GroundPoint lastMove;
         void StartRoom(string id)
         {
@@ -66,7 +79,8 @@ namespace DivineEclipse.Experience
         public void Detach()
         {
             socket?.Dispose();socket=null;lastMove=default;attackAt=moveAt=0;
-            pingSent=snapshotAt=lastInterval=0;BrowserMs=PingMs=JitterMs=0;
+            pingSent=snapshotAt=lastInterval=0;BrowserMs=PingMs=JitterMs=RttMs=RttJitterMs=0;
+            Current?.Frames.Clear();
         }
         public void Step(float seconds)
         {
@@ -79,7 +93,7 @@ namespace DivineEclipse.Experience
                     Handle(raw);
                 }
                 double now=Time.realtimeSinceStartupAsDouble;
-                if(socket!=null&&socket.Connected&&Current.Snapshot!=null&&now-pingSent>=2)
+                if(socket!=null&&socket.Connected&&Current.Snapshot!=null&&now-pingSent>=1)
                 {
                     pingSent=now;
                     socket.Send("{\"type\":\"Ack\",\"seq\":"+ (++probe) +"}");
@@ -110,6 +124,8 @@ namespace DivineEclipse.Experience
                 if(message.seq==probe)
                 {
                     PingMs=(float)((lastFrameAt-pingSent)*1000);
+                    RttJitterMs=RttMs<=0?0:Mathf.Lerp(RttJitterMs,Mathf.Abs(PingMs-RttMs),.25f);
+                    RttMs=RttMs<=0?PingMs:Mathf.Lerp(RttMs,PingMs,.25f);
                     BrowserMs=message.browserMs;
                 }
                 return;
@@ -132,6 +148,8 @@ namespace DivineEclipse.Experience
                     if(frame.reuseWorld)frame.world=Current.World;
                 }
                 Current.Snapshot=frame;Current.World=frame.world;
+                Current.Frames.Enqueue(frame);
+                while(Current.Frames.Count>16)Current.Frames.Dequeue();
                 if(frame.you!=null&&frame.you.armorLeft!=null)Current.Pieces=frame.you.armorLeft;
                 if(frame.events!=null)foreach(var item in frame.events)
                     if(item.n>lastEvent){Current.Notice(item);lastEvent=item.n;}
@@ -143,6 +161,7 @@ namespace DivineEclipse.Experience
             switch(message.type)
             {
                 case "Welcome":
+                    Net=j["net"] is JObject offered?JsonUtility.FromJson<NetRow>(offered.ToString()):new NetRow();
                     ApplyRoom(JsonUtility.FromJson<MatchReply>(j["match"].ToString()));
                     Current.Disconnected=false;goto case "BalanceChanged";
                 case "BalanceChanged":
@@ -183,18 +202,34 @@ namespace DivineEclipse.Experience
         public void Input(GroundPoint axis)
         {
             float now=Time.unscaledTime;
-            if((now<moveAt&&axis.Norm2>0&&lastMove.Norm2>0)||(axis-lastMove).Norm2<.0004f)return;
+            float change=(axis-lastMove).Norm2;
+            if(change<.0004f)return;
+            // Starting, stopping and sharp turns leave on the next frame. Small stick changes keep the 30 Hz slot.
+            if(axis.Norm2>0&&lastMove.Norm2>0&&now<moveAt-(change>.09f?.017f:0))return;
             moveAt=now+.033f;lastMove=axis;
-            Post(new JObject{["type"]="Input",["mx"]=axis.x,["mz"]=axis.z});
+            Post(new JObject{["type"]="Input",["mx"]=axis.x,["mz"]=axis.z,["seq"]=++MoveSeq});
         }
         public void Attack(GroundPoint aim)
         {
             if(Time.unscaledTime<attackAt)return;
             attackAt=Time.unscaledTime+.12f;
-            Post(new JObject{["type"]="Attack",["tick"]=Current.Snapshot?.step??-1,["x"]=aim.x,["z"]=aim.z});
+            Cast(0,aim,true,Current.Snapshot?.step??-1);
         }
-        public void Ability(int slot,GroundPoint aim,bool assist)=>Post(new JObject{
-            ["type"]="Ability",["tick"]=Current.Snapshot?.step??-1,["slot"]=slot,["x"]=aim.x,["z"]=aim.z,["assist"]=assist});
+        public void Ability(int slot,GroundPoint aim,bool assist)=>Cast(slot,aim,assist,Current.Snapshot?.step??-1);
+        /// <summary>
+        /// A cast request. tick and fraction name the server step the player was shown, target the unit
+        /// they picked and id the request, so its answer cannot be mistaken for a movement acknowledgment.
+        /// The server checks all of them again.
+        /// </summary>
+        public void Cast(int slot,GroundPoint aim,bool assist,long tick,int fraction=0,int target=-1,int id=0)
+        {
+            var packet=new JObject{["type"]=slot==0?"Attack":"Ability",["tick"]=tick,["x"]=aim.x,["z"]=aim.z};
+            if(slot!=0){packet["slot"]=slot;packet["assist"]=assist;}
+            if(fraction>0)packet["tf"]=fraction;
+            if(target>=0)packet["target"]=target;
+            if(id>0)packet["c"]=id;
+            Post(packet);
+        }
         public void ContractAccept(string id)=>Post(new JObject{["type"]="ContractAccept",["contractId"]=id});
         public void CoopPropose(string id,Dictionary<string,int> shares)
         {

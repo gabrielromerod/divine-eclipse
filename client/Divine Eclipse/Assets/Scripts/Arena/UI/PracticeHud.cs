@@ -394,7 +394,7 @@ namespace DivineEclipse.Arena.UI
             for(int i=0;i<4;i++)
             {
                 bool locked=!u.Xp.Unlocked(i);
-                float left=u.Remaining(i);
+                float left=Prediction!=null?Prediction.Remaining(i):u.Remaining(i);
                 Toggle(times[i],locked || left>0);
                 if(!locked && left<=0){casts[i].RemoveFromClassList("dim");continue;}
                 times[i].EnableInClassList("locked",locked);
@@ -404,6 +404,8 @@ namespace DivineEclipse.Arena.UI
             Region(u,clock);
             radar.MarkDirtyRepaint();
         }
+        /// <summary>Set in a networked match: the cooldown shown is the larger of the server's and the predicted one.</summary>
+        [NonSerialized] public CastPrediction Prediction;
         void Region(Fighter u,PracticeClock clock)
         {
             var g=u.ground;

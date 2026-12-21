@@ -97,7 +97,7 @@ namespace Divine.Api.Recovery
         private void Replay(MatchEntry entry, RoomSnapshot saved)
         {
             var game = entry.Match;
-            var engine = hub.Ensure(entry);
+            var engine = hub.Ensure(entry, replay: true);
             var fight = engine.Fight;
             void Reach(long step)
             {
@@ -124,6 +124,10 @@ namespace Divine.Api.Recovery
                         foreach (string wallet in expired) fight.Remove(wallet);
                         break;
                     case "Stop": fight.Steer(input.Wallet, default); break;
+                    case "Netcode":
+                        using (var rules = JsonDocument.Parse(input.Args))
+                            fight.Net = hub.Net.For(rules.RootElement.GetProperty("buffer").GetInt32(), rules.RootElement.GetProperty("target").GetBoolean());
+                        break;
                     default:
                         using (var doc = JsonDocument.Parse(input.Args))
                             ClientMessages.Handle(input.Kind, doc.RootElement, entry, input.Wallet, hub);

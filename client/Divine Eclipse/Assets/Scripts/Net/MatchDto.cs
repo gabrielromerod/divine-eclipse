@@ -37,6 +37,10 @@ namespace DivineEclipse.Net
     [Serializable] public sealed class YouRow
     {
         public int unit, xp;
+        // Movement acknowledgment and cast status are separate channels.
+        public int ack, castId, castState;
+        public long held;
+        public float pace;
         public float[] cooldowns;
         public long[] armorLeft;
     }
@@ -73,7 +77,10 @@ namespace DivineEclipse.Net
         public int[] armor;
     }
 
-    [Serializable] public sealed class WelcomeMessage { public long armor, earnings; }
+    // What the server's latency features allow. Absent on an older server, so everything reads false.
+    [Serializable] public sealed class NetRow { public bool ack, casts, target, v2; public int buffer; }
+
+    [Serializable] public sealed class WelcomeMessage { public long armor, earnings; public NetRow net; }
 
     [Serializable] public sealed class BalanceMessage { public long armor, earnings; }
 

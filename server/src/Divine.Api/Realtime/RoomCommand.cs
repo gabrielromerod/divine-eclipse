@@ -24,7 +24,8 @@ namespace Divine.Api.Realtime
         {
             string[] allowed = type switch
             {
-                "Input" => ["mx", "mz", "tick"], "Ability" or "Attack" => ["x", "z", "slot", "assist", "tick"],
+                "Input" => ["mx", "mz", "tick", "seq"],
+                "Ability" or "Attack" => ["x", "z", "slot", "assist", "tick", "tf", "target", "c"],
                 "ContractAccept" => ["contractId"], "CoopPropose" => ["contractId", "shares"],
                 "CoopRespond" => ["contractId", "agree"], "ForgeStart" => ["purchaseId", "amount"],
                 _ => []

@@ -87,6 +87,15 @@ namespace DivineEclipse.Visuals
             else animator.CrossFadeInFixedTime(state,blend,0,0);
             pose=state;
         }
+        /// <summary>Set for the local champion in a networked match. Display only.</summary>
+        public CastPrediction Prediction;
+        bool Busy=>Prediction!=null?Prediction.Busy(unit):unit.Busy;
+        // The server refused a predicted cast: drop the windup and let the next frame blend to idle or run.
+        public void CancelCast()
+        {
+            if(motion)motion.ResetMotion();
+            releaseUntil=holdUntil=0;
+        }
         public void Cue(Notice n,double now)
         {
             if(n.kind==Signal.Respawn){if(motion)motion.ResetMotion();fallUntil=holdUntil=0;showDeath=false;pose=0;return;}
@@ -145,7 +154,7 @@ namespace DivineEclipse.Visuals
             }
             if(!visible)return;
             ArenaFooting.At(unit.position,out var at);
-            var dir=ArenaFooting.World(unit.direction);
+            var dir=ArenaFooting.World(Prediction!=null&&Prediction.Enabled?Prediction.Heading:unit.direction);
             var heading=dir.sqrMagnitude<.001f?Body.rotation:Quaternion.LookRotation(dir);
             // Interpolate the visual, never the authoritative point or its capsule.
             bool local=game.Versus && unit==game.Player;
@@ -154,10 +163,11 @@ namespace DivineEclipse.Visuals
                 Quaternion.Slerp(Body.rotation,heading,snap?1:1-Mathf.Exp(-(local?38:25)*dt)));
             ShowArmor(game);
             springs?.Advance(dt,snap,MotionQuality.Detailed);
-            if(support)support.Advance(unit.moving,game.Clock.Now<holdUntil||unit.Busy,!unit.Alive,snap,dt);
+            bool busy=Busy;
+            if(support)support.Advance(unit.moving,game.Clock.Now<holdUntil||busy,!unit.Alive,snap,dt);
             if(!unit.Alive)return;
-            if(pose==0 && unit.Busy)Animate(actions[unit.slot]);
-            if(unit.Busy)return;
+            if(pose==0 && busy)Animate(actions[Prediction!=null&&Prediction.Posing?Prediction.Slot:unit.slot]);
+            if(busy)return;
             bool resumeStride=unit.Hero && unit.moving && game.Clock.Now>=releaseUntil+.055;
             if(game.Clock.Now<holdUntil && !resumeStride)return;
             if(resumeStride)holdUntil=0;

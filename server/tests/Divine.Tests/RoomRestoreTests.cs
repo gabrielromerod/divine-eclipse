@@ -8,7 +8,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Divine.Tests
 {
-    public sealed class RoomRestoreTests : IDisposable
+    public sealed partial class RoomRestoreTests : IDisposable
     {
         private readonly SqliteDatabase _db = TestKit.Database();
         private readonly ManualClock _time = new(500);
@@ -18,10 +18,12 @@ namespace Divine.Tests
         private SqliteCustody _bank = null!;
         private MatchEntry Seat => _rooms.Get("m1");
 
+        private NetcodeOptions _net = new();
+
         private void Boot()
         {
             _bank = new SqliteCustody(_db);
-            _hub = new CombatHub(ArenaData.Load());
+            _hub = new CombatHub(ArenaData.Load(), _net);
             var store = new MatchStore(_db);
             var history = new SqliteMatchHistory(_db);
             _rooms = new MatchDirector(_time, _bank, id => new SqliteLedger(_db, id), new SqliteProfileStore(_db),

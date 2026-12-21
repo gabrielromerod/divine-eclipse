@@ -45,6 +45,7 @@ namespace DivineEclipse.Visuals
             ResetStage();
             Session=game;Link=link;
             CreateStage("Journey");
+            Predict(link);
             props=new WorldProps(stage);
             hud.Select(game.Player.Name);hud.Population(game.Population-1);hud.Show(game);
             Present(0,true);
@@ -97,6 +98,7 @@ namespace DivineEclipse.Visuals
         {
             if(Session!=null)Session.OnNotice-=Notice;
             Link=null;
+            if(hud)hud.Prediction=null;
             Storm?.Dispose();Storm=null;
             strokes?.Dispose();strokes=null;
             if(stage){stage.gameObject.SetActive(false);Destroy(stage.gameObject);}
@@ -125,6 +127,7 @@ namespace DivineEclipse.Visuals
                 yield return null;
             }
             Session=game;Link=link;
+            Predict(link);
             props=new WorldProps(stage);
             hud.Select(game.Player.Name);hud.Population(game.Population-1);hud.Show(game);
             Present(0,true);
@@ -208,6 +211,24 @@ namespace DivineEclipse.Visuals
                 aimKey=selectedSlot=-1;mouseBasic=attackTap=false;
                 hud.CancelGestures();
             }
+        }
+        /// <summary>A predicted windup or release for the local champion. Sound follows it. Never an outcome.</summary>
+        public event Action<Notice> Predicted;
+        // The local champion's pose, facing and cooldown display read the prediction. Nothing else does.
+        void Predict(IMatchLink link)
+        {
+            var casts=link?.Casts;
+            hud.Prediction=casts;
+            if(casts==null||actors==null)return;
+            actors[0].Prediction=casts;
+            casts.OnCue+=n=>
+            {
+                if(actors==null)return;
+                actors[0].Cue(n,Session.Clock.Now);
+                if(n.kind==Signal.Release)marks.Cue(Session,n);
+                Predicted?.Invoke(n);
+            };
+            casts.Cancelled+=()=>{if(actors!=null)actors[0].CancelCast();};
         }
         void Notice(Notice n)
         {
@@ -402,7 +423,7 @@ namespace DivineEclipse.Visuals
                             if(distance<best){best=distance;target=unit;}
                         }
                     }
-                    Link.Attack(target?.position??me.position);
+                    Link.Attack(target?.position??me.position,target?.Id??-1);
                 }
                 attackTap=false;
                 Link.Advance(Time.deltaTime);

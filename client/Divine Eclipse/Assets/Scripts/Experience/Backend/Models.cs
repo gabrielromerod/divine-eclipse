@@ -140,6 +140,8 @@ namespace DivineEclipse.Experience
         public List<Objective> Contracts=new List<Objective>();
         public Receipt Result;
         public readonly Queue<EventRow> Notices=new Queue<EventRow>();
+        // Every snapshot in arrival order, so a burst after a stall still fills the interpolation buffer.
+        public readonly Queue<SnapshotMessage> Frames=new Queue<SnapshotMessage>();
         public bool Playing=>Phase==Phase.Preparation||Phase==Phase.Combat||Phase==Phase.SuddenDeath;
         public bool Terminal=>Phase==Phase.Settled||Phase==Phase.Cancelled;
         public static bool Allows(Phase a,Phase b)
