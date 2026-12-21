@@ -64,7 +64,10 @@ namespace DivineEclipse.Experience.PlayTests
             rootVisualElement.Q<TextField>("setup.name").value="Nova";
             Click("portrait-Ra");
             yield return Capture("Setup","setup.start","portrait-Ra");
-            Click("setup.start");Assert.That(app.Flow.Here,Is.EqualTo(Page.Tutorial));
+            Click("setup.start");
+            // Optional onboarding enters Home first. Exercise the same lesson in both flows.
+            if(app.Flow.Here==Page.Home)Click("go.tutorial");
+            Assert.That(app.Flow.Here,Is.EqualTo(Page.Tutorial));
             // A player can answer again before the four-second error message times out.
             var data=JsonUtility.FromJson<Divine.Combat.ArenaData>(
                 Resources.Load<TextAsset>("Journey/Simulation").text);

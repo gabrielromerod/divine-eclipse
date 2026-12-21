@@ -77,7 +77,7 @@ namespace DivineEclipse.Arena
                     && u.position.Distance(selected.position)<=range && Surface.Clear(u.position,selected.position)
                     ?selected:Assisted(u,range);
                 if(target==null && slot==0)return false;
-                aim=target?.position??u.position;
+                aim=target?.position??u.position+u.direction*range;
             }
             aim=ClampAim(u.position,aim,range);
             if(spec.shape==Shape.Bolt && u.position.Distance(aim)<.01f)
@@ -111,6 +111,14 @@ namespace DivineEclipse.Arena
                 if(target==null || !Sees(u,target) || !target.Alive || u.position.Distance(target.position)>limit ||
                     !Surface.Clear(u.position,target.position) || (slot==0?!Rival(u,target):!Ally(u,target)))return;
                 point=target.position;
+                // Lead a moving basic target once at release. The bolt still flies straight
+                // and must pass the normal wall, collision, visibility and range checks.
+                if(slot==0 && spec.shape==Shape.Bolt && target.moving && Combat.boltSpeed>0)
+                {
+                    for(int pass=0;pass<3;pass++)
+                        point=target.position+target.velocity*(u.position.Distance(point)/Combat.boltSpeed);
+                    point=ClampAim(u.position,point,limit);
+                }
             }
             if(point.Distance(u.position)>.001f)u.direction=(point-u.position).Unit;
             if(spec.shape!=Shape.Bolt&&spec.shape!=Shape.Dash && !Surface.Clear(u.position,point))return;

@@ -62,7 +62,15 @@ namespace DivineEclipse.Arena
                 normal.y=0;
                 if(normal.sqrMagnitude<.0001f)break;
                 normal.Normalize();
+                float remaining=delta.magnitude-distance;
                 delta=Vector3.ProjectOnPlane(delta-dir*distance,normal);
+                if(pass==0 && delta.magnitude<remaining*.15f)
+                {
+                    Vector3 side=new Vector3(-dir.z,0,dir.x);
+                    if(NavMesh.Raycast(pos,pos+side*Radius,out _,NavMesh.AllAreas) ||
+                        Sweep(Floor(pos),side,Radius,out _))side=-side;
+                    delta=side*remaining;
+                }
                 // Leave a small margin on the walkable side. A precisely tangential
                 // second ray can otherwise hit the same edge at distance zero.
                 float slide=delta.magnitude;

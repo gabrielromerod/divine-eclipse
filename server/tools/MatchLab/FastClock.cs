@@ -7,6 +7,11 @@ namespace Divine.MatchLab
     // 10x wall-time for isolated offline tests. Keep the same number of 30 Hz physics steps.
     public sealed class FastClock(IClock clock,MatchDirector director,CombatHub hub) : BackgroundService
     {
+        internal static void Batch(GameEngine engine,Match match,int steps)
+        {
+            for(int n=0;n<steps && !match.CanFinish;n++) engine.AdvanceStep();
+        }
+
         protected override async Task ExecuteAsync(CancellationToken stop)
         {
             using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(20));
@@ -21,7 +26,7 @@ namespace Divine.MatchLab
                         if (room.Match.Result != null) { hub.Forget(room.Id); continue; }
                         if (!room.Match.Live && room.Match.State != MatchState.Ending) continue;
                         var engine = hub.Ensure(room);
-                        for (int n=0;n<steps && !room.Match.CanFinish;n++) engine.AdvanceStep();
+                        Batch(engine,room.Match,steps);
                     }
                     if (++frame == 5)
                     {

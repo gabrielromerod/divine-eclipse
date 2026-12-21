@@ -59,6 +59,8 @@ namespace DivineEclipse.Visuals
         public OlympusStorm Storm { get; private set; }
         Transform stage,focus;
         float accrued,nextHud,zoom;
+        Vector3 cameraFocus,cameraVelocity;
+        int followed=-1;
         bool mouseBasic,attackTap,ended;
         int aimKey=-1;
         GroundPoint aim;
@@ -255,7 +257,7 @@ namespace DivineEclipse.Visuals
             float range=Session.Reach(p,slot);
             if(motion.sqrMagnitude>.01f)return p.position+Direction(motion)*range;
             if(p.Kit.actions[slot].shape==Arena.Shape.Aid)return p.position;
-            return Session.Assisted(p,range)?.position??p.position;
+            return Session.Assisted(p,range)?.position??p.position+p.direction*range;
         }
         void ReleaseTouch(int slot,Vector2 motion)
         {
@@ -266,6 +268,9 @@ namespace DivineEclipse.Visuals
         void Request(int slot,GroundPoint target,bool assist)
         {
             var p=Session.Player;
+            var delta=target-p.position;
+            float reach=Session.Reach(p,slot);
+            if(delta.Length>reach)target=p.position+delta.Unit*reach;
             if(Link!=null){Link.Ability(slot,target,assist);return;}
             if(Session.Cast(p,slot,target,assist)){hud.Refresh();return;}
             if(!p.Xp.Unlocked(slot))hud.Toast(T("practice.need",Session.Awards.thresholds[slot==2?1:3]),1.1f);
@@ -281,9 +286,9 @@ namespace DivineEclipse.Visuals
                 if(keyboard.wKey.isPressed||keyboard.upArrowKey.isPressed)input.y+=1;
                 if(keyboard.sKey.isPressed||keyboard.downArrowKey.isPressed)input.y-=1;
                 if(keyboard.spaceKey.wasPressedThisFrame)attackTap=true;
-                if(keyboard.qKey.wasPressedThisFrame)aimKey=1;
-                if(keyboard.eKey.wasPressedThisFrame)aimKey=2;
-                if(keyboard.rKey.wasPressedThisFrame)aimKey=3;
+                if(keyboard.qKey.wasPressedThisFrame||keyboard.digit2Key.wasPressedThisFrame)aimKey=1;
+                if(keyboard.eKey.wasPressedThisFrame||keyboard.digit3Key.wasPressedThisFrame)aimKey=2;
+                if(keyboard.rKey.wasPressedThisFrame||keyboard.digit4Key.wasPressedThisFrame)aimKey=3;
             }
             var pad=Gamepad.current;
             if(pad!=null)
@@ -312,10 +317,15 @@ namespace DivineEclipse.Visuals
             {
                 selectedSlot=aimKey;
                 hud.Hint(aimKey);
-                bool assist=AssistKeyboard || mouse==null || hud.OverControl(pixel) || OverOverlay?.Invoke(pixel)==true || !GroundUnder(pixel,out aim);
+                bool assist=AssistKeyboard || mouse==null;
+                var caster=Session.Player;
+                float reach=Session.Reach(caster,aimKey);
                 if(assist)aim=TouchTarget(aimKey,default);
+                else if(!GroundUnder(pixel,out aim))aim=caster.position+caster.direction*reach;
+                else if(aim.Distance(caster.position)>reach)aim=caster.position+(aim-caster.position).Unit*reach;
                 var key=keyboard==null?null:aimKey==1?keyboard.qKey:aimKey==2?keyboard.eKey:keyboard.rKey;
-                if(key==null || !key.isPressed)
+                var digit=keyboard==null?null:aimKey==1?keyboard.digit2Key:aimKey==2?keyboard.digit3Key:keyboard.digit4Key;
+                if(key==null || (!key.isPressed && !digit.isPressed))
                 {
                     Request(aimKey,aim,assist);aimKey=selectedSlot=-1;hud.Hint(-1);
                 }
@@ -378,7 +388,22 @@ namespace DivineEclipse.Visuals
             {
                 Link.Steer(movement);
                 if(held||attackTap)
-                    Link.Attack(Session.Assisted(Session.Player,Session.Reach(Session.Player,0))?.position??Session.Player.position);
+                    {
+                    // Send the clicked rival's location for the server's observed-tick hit check.
+                    var me=Session.Player;
+                    var target=Session.Assisted(me,Session.Reach(me,0));
+                    if(mouseBasic&&Mouse.current!=null&&GroundUnder(Mouse.current.position.ReadValue(),out var cursor))
+                    {
+                        float best=Session.Combat.formation;
+                        foreach(var unit in Session.Units)
+                        {
+                            if(!Session.Rival(me,unit)||!Session.Sees(me,unit))continue;
+                            float distance=cursor.Distance(unit.position);
+                            if(distance<best){best=distance;target=unit;}
+                        }
+                    }
+                    Link.Attack(target?.position??me.position);
+                }
                 attackTap=false;
                 Link.Advance(Time.deltaTime);
                 if(Session==null)return;
@@ -438,7 +463,13 @@ namespace DivineEclipse.Visuals
             var at=actors[CameraUnit].Body.position+Vector3.up*.83f;
             float size=Session.Player.ground.high?11.7f:9.2f;
             zoom=Mathf.Lerp(zoom,size,snap?1:1-Mathf.Exp(-5*dt));
-            PositionCamera(at);
+            if(snap||followed!=CameraUnit||(cameraFocus-at).sqrMagnitude>9)
+            {
+                followed=CameraUnit;cameraFocus=at;cameraVelocity=Vector3.zero;
+            }
+            else if(dt>0)
+                cameraFocus=Vector3.SmoothDamp(cameraFocus,at,ref cameraVelocity,.065f,Mathf.Infinity,dt);
+            PositionCamera(cameraFocus);
             // The Greek peristyle is open. Show its interior during a walk underneath.
             if(templeRoof)
             {

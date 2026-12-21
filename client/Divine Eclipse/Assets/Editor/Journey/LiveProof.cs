@@ -64,14 +64,7 @@ namespace DivineEclipse.Tools
             ExpectPage(Page.Setup);
             UI.Root.Q<TextField>("setup.name").value="Zenith";Submit("portrait-Inti");Submit("setup.start");
             yield return WaitFor(()=>!App.Locked,"save profile");
-            ExpectPage(Page.Tutorial);
-            Log("Challenge, dev verification, profile and tutorial gate confirmed.");
-            var locked=App.Controls as IGameBackend;
-            var queue=locked.Queue(0,true);
-            yield return WaitFor(()=>queue.IsCompleted,"queue gate");
-            Expect(queue.IsFaulted&&queue.Exception?.GetBaseException().Message=="TUTORIAL_REQUIRED","queue was allowed early");
-            // Instrumentation records the gate here. The narrated run verifies all actual actions.
-            yield return Await(App.CompleteTutorial(),"mark tutorial for test fixture");
+            Log("Challenge, verification and profile completed without training.");
             ExpectPage(Page.Home);
             yield return Await(App.OpenWallet(),"load wallet");
             Expect(App.Account.balance==0,"unexpected initial balance");

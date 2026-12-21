@@ -68,6 +68,8 @@ namespace DivineEclipse.Arena
         readonly ProgressionRules rules;
         readonly PracticeClock clock;
         public GroundPoint position,direction,aim;
+        public GroundPoint velocity;
+        public int visibleArmor=-1; // Snapshot display only. No authority over damage.
         public Footing ground;
         public int slot=-1,locked=-1,lastHit=-1,defeats,clears;
         public bool moving,returning,masked;
@@ -75,13 +77,15 @@ namespace DivineEclipse.Arena
         public double release,recovery,shieldEnd,slowEnd,hasteEnd,resistEnd,vulnerableEnd;
         public double revealed,blindEnd,rootEnd,buffEnd,respawnAt=double.PositiveInfinity;
         public float distance;
+        public double lastDamage;
+        public float bossHealthScale=1,bossDamageScale=1;
         public bool Alive=>hp>0;
         public bool Hero=>Kind==Camp.None;
         public bool Busy=>slot>=0;
         public bool Hidden=>ground.cover!=0 && clock.Now>=revealed;
         public bool Blessed(int index)=>clock.Now<blessing[index];
         public float Scale=>Xp.Scale;
-        public float BaseHp=>Hero ? Stats.hp:Creature.hp;
+        public float BaseHp=>Hero ? Stats.hp:Creature.hp*bossHealthScale;
         public float MaxHp=>BaseHp*Scale*(Blessed(2)?1+rules.vitality:1);
         public float Damage=>Scale*(Blessed(0)?1+rules.strength:1);
         public float Healing=>Scale*(Blessed(1)?1+rules.healing:1);

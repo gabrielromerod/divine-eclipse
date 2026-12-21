@@ -113,7 +113,6 @@ namespace DivineEclipse.Experience.Tests
         {
             IGameBackend backend=host;
             Assert.That(Read(backend.Config()).roomSize,Is.EqualTo(4));
-            Refused(host.Queue(0,true),"TUTORIAL_REQUIRED");
             var id=Room();
             Assert.That(host.Current.Roster.Length,Is.EqualTo(4));
             Pay(id);

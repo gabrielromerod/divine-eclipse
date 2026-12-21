@@ -268,6 +268,7 @@ using DivineEclipse.Arena;
                     _control[key] = count;
                     if (count < duration) continue;
                     _match.Objectives.AltarTick(contract.Id, wallet, contract.TicksPaid + 1);
+                    if(contract.TicksPaid==1)_game.CaptureHeal(holder);
                     _control[key] -= duration;
                     if (contract.State == ContractState.Completed)
                         _game.ObjectiveXp(holder,"contract:" + contract.Id,_game.Awards.contract);
