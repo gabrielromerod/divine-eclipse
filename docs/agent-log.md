@@ -132,3 +132,16 @@ Manual local WebGL M2 with Poseidon, easy bots and no stake. Checked health, clo
 ## San Francisco playtest release · 2026-12-21 UTC
 
 The team deferred physical Android testing and approved integration, push and deployment. Include the previously tested global profiles, optional onboarding, browser wallet adapter, movement smoothing and their tests. Exclude SDK-generated templates, Unity services settings, caches and build output. Remote main matched 6356c546. No server or client changes on the main side since the common base. Release recheck passed 324 server and 58 Node tests. The WebGL wallet bridge hash matches the existing SFO3 bridge. Keep the deployment's current secrets, gateway, service settings, SQLite state and two-developer bot policy. Check for active rooms again at cutover and retain prior files for rollback.
+
+## Latency netcode · 2026-12-21
+
+Branch net/latency in its own worktree, cut from playtest-fixes 6fe5d4cc. Goal: make a 150–200 ms connection feel immediate with SFO3 hosting unchanged and the server fully authoritative. Extend SnapshotMirror, MotionWindow, CombatFrame and AimHistory. No rewrite. Economy, ledger, settlement, Solana, MagicBlock, wallet screens, combat numbers and the 30 Hz simulation stay as they are. No push, deploy or Devnet transaction.
+
+Plan, in two measured stages behind independent flags (server Netcode section, client GameSettings, advertised in Welcome.net):
+- Stage 0. Loopback link shaper (server/tools/online/lag.mjs), end-to-end bench (latency-bench.mjs) and a Unity Edit Mode link simulator. Baseline on unchanged behavior in docs/playtest/latency/before.csv for 50, 100, 150, 200 and 250 ms, each steady, with 15% jitter and with jitter plus 2% loss. WebSocket runs on TCP, so loss is a retransmission stall, never a reorder.
+- Stage 1, gameplay. Movement sequence acks for exact replay. Cosmetic-only ability prediction that never writes to the mirrored Fighter, confirmed by its own cast status channel. A 3-step server cast buffer. Step-timed interpolation with a 67–100 ms delay. Render-step aim rewind and a validated target hint inside the existing 200 ms window.
+- Stage 2, infrastructure. Lock-only read path for frames and Ack. Protocol 2 frames with a field mask that still sends max HP and level on change. Step-aligned pump. Client parse and merge without per-frame garbage.
+
+Targets: movement and ability animation response within 33 ms, own-position correction p95 under 20 cm, stable 60 FPS, zero duplicate ability effects, zero settlement regressions. Network ping is reported as measured and is not claimed as improved.
+
+The .NET SDK is not on PATH on this Mac. Used Unity's bundled SDK 10.0.303 (DotNetSdk under the 6000.7.0f1 Editor). Starting point 324/324 server tests. Baseline at 150 ms steady: Ack p50 151 ms, snapshots 20.0 Hz, input to first authoritative movement p50 207 ms, press to server Start p50 193 ms. Today the cast animation waits for that Start, so the felt delay equals it. Keyboard aim is still uncommitted in the playtest-fixes worktree and was not copied.
