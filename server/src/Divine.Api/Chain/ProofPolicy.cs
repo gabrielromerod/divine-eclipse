@@ -6,7 +6,7 @@ namespace Divine.Api.Chain
     {
         public const int MaxDelay=900;
 
-        public void Fail(ProofRecord record,long now,string detail,bool mismatch)
+        public void Fail(ProofRecord record,long now,string detail,bool mismatch,bool funding=false)
         {
             proofs.Atomic(()=>
             {
@@ -15,7 +15,12 @@ namespace Divine.Api.Chain
                 long start=p.FirstFailure??now;
                 int count=p.Failures+1;
                 bool hold=mismatch||now-start>=MaxDelay;
-                long wait=Math.Min(60,1L<<Math.Min(6,count-1));
+                // Waiting for an already submitted transaction is normal across consecutive checkpoints.
+                // Preserve the original escalation clock and full backoff for actual outages.
+                bool pending=detail is "BASE_COMMIT_PENDING" or "AWAITING_REPLICATION" or
+                    "VERIFYING_TRANSACTION" or "CONFIRMATION_PENDING" or "WAITING_FOR_UNDELEGATION" or
+                    "WAITING_FOR_VALIDATOR";
+                long wait=Math.Min(funding||pending?3:60,1L<<Math.Min(6,count-1));
                 var next=p with {Status=hold?"held":"delayed", Reason=detail,
                     FirstFailure=start,Failures=count,RetryAt=Math.Min(start+MaxDelay,now+wait)};
                 proofs.Save(next);

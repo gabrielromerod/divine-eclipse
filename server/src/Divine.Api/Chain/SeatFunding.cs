@@ -1,10 +1,11 @@
 using Divine.Core;
+using Divine.Api.Composition;
 using Divine.Persistence;
 
 namespace Divine.Api.Chain
 {
     public sealed class SeatFunding(MatchDirector director,ChainPaymentLog payments,ChainJobs jobs,
-        ProofStore store,JobPump pump,IRollup bridge,RefundReview refunds,Composition.BotFunds funds)
+        ProofStore store,JobPump pump,IRollup bridge,RefundReview refunds,Composition.BotFunds funds,IConfiguration? config=null)
     {
         public static string Ticket(int seat)=>"deposit:"+seat;
 
@@ -46,11 +47,15 @@ namespace Divine.Api.Chain
                 return true;
             }
             if(f.Room.State!=MatchState.Funding)return false;
-            long remaining=f.Room.Created+MatchTiming.FundingSeconds-f.Room.Now;
-            if(remaining<=0)return true;
+            long remaining=f.Room.Created+config.Sign()-f.Room.Now;
+
             foreach(var quote in f.Quotes)
             {
                 int i=quote.Seat;
+                bool bot=f.Room.Bots.Contains(quote.Wallet);
+                long window=remaining+(bot?config.Grace():0);
+                if(window<=0)continue;
+                if(bot && f.Room.Roster.Except(f.Room.Bots).Except(f.Room.Paid).Any())continue;
                 if(receipts.Received[i]>0)continue;
                 var job=f.Job(Ticket(i));
                 if(job?.State=="complete")throw new IOException("RECEIPT_PENDING");
@@ -61,7 +66,7 @@ namespace Divine.Api.Chain
                 // A reserve failure cannot interrupt already signed receipts or strand a partially paid room.
                 if(f.Room.Paid.Length==0 && !funds.CanStart(f.Id)) throw new IOException("TREASURY_RESERVE");
                 var request=f.For("deposit") with {Amount=quote.Amount,Seat=i,
-                    Until=f.Time+remaining,Bot=f.Room.Bots.Contains(quote.Wallet)};
+                    Until=f.Time+Math.Min(window,config.Sign()),Bot=bot};
                 await pump.Prepare(f,Ticket(i),request,stop);
                 return true;
             }

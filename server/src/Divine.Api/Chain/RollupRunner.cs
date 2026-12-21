@@ -10,6 +10,7 @@ namespace Divine.Api.Chain
     {
         public async Task Step(ProofRecord record,long now,CancellationToken stop)
         {
+            bool isFunding=false;
             if(record.Terminal||now<record.RetryAt)return;
             try
             {
@@ -17,6 +18,7 @@ namespace Divine.Api.Chain
                     recovery.Fail(record,now,record.Reason,true);return;
                 }
                 var frame=ProofFrame.Load(record,now,db,proofs,jobs);
+                isFunding=frame.Funded && frame.Room.State==MatchState.Funding;
                 await Advance(frame,stop);
             }
             catch(InvalidOperationException e) when(e.Message=="PROOF_CHANGED"){ }
@@ -33,7 +35,7 @@ namespace Divine.Api.Chain
             catch(Exception e) when(!stop.IsCancellationRequested)
             {
                 string code=e is IOException && e.Message.All(c=>char.IsAsciiLetterUpper(c)||c=='_')?e.Message:"CHAIN_UNAVAILABLE";
-                recovery.Fail(record,now,code,false);
+                recovery.Fail(record,now,code,false,isFunding);
             }
         }
 

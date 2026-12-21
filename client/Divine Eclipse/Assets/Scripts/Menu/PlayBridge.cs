@@ -137,7 +137,7 @@ namespace DivineEclipse.Menu
             yield return null;
             if(ticket!=revision||view!=ArenaView)yield break;
             attached=true;placing=false;App.FieldReady=true;
-            ScreenUI.FieldGame=link.Game;
+            ScreenUI.FieldGame=link.Game;ScreenUI.FieldCamera=view.lens;
             BlockMatch=()=>steering||!App.CanAct;
             OnFieldOpened?.Invoke();
             if(FlowIsLoading&&!App.Match.Disconnected)App.ShowArena();

@@ -278,6 +278,12 @@ namespace DivineEclipse.Experience
         {
             Selected=Match.Result??Selected;
             bool cancelled=Match.Phase==Phase.Cancelled;
+            if(Live && cancelled && FundingPage)
+            {
+                Account.openMatchId=null;
+                Flow.Go(Page.Queue,PanelState.Error,"FUNDING_CLOSED");
+                return;
+            }
             if(cancelled||Flow.Allows(Page.Results))Flow.Go(cancelled?Page.Cancelled:Page.Results);
             else Flow.Go(Page.Home);
         }
@@ -313,7 +319,16 @@ namespace DivineEclipse.Experience
             }
             catch(Exception e)
             {
-                if(gen==Generation&&visit==Flow.Visit&&!processing&&!(e is OperationCanceledException))Error(Code(e));
+                if(gen==Generation&&visit==Flow.Visit&&!processing&&!(e is OperationCanceledException))
+                {
+                    if(Live && !DevnetWallet && (Code(e)=="FORBIDDEN" || Code(e)=="FUNDING_CLOSED"))
+                    {
+                        await h.Me();
+                        if(gen==Generation&&visit==Flow.Visit&&!InRoom)
+                            Flow.Go(Page.Queue,PanelState.Error,"FUNDING_CLOSED");
+                    }
+                    else Error(Code(e));
+                }
             }
             finally{if(gen==Generation)refreshing=false;}
         }
@@ -323,7 +338,7 @@ namespace DivineEclipse.Experience
                 !a.champions.Select(c=>c.takenBy).SequenceEqual(b.champions.Select(c=>c.takenBy)));
         void FundingTick(float dt)
         {
-            if(!FundingPage||processing||Flow.Busy||Account==null)return;
+            if(!FundingPage||processing||Flow.Busy||Account==null||Flow.Message=="FUNDING_CLOSED")return;
             if(Match.Terminal)
             {
                 if(Live&&Match.Result==null){if(!refreshing)_=RefreshRoom();return;}

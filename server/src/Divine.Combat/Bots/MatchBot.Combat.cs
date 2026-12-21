@@ -13,6 +13,9 @@ namespace Divine.Combat
             foreach (var target in Game.Units)
             {
                 if (!Game.Sees(hero,target) || !Game.Rival(hero,target)) continue;
+                // A distant camp behind a ridge should not override the current route.
+                if(!target.Hero && !Game.Surface.Clear(Here,target.position) &&
+                    target.position.Distance(Here)>target.Creature.aggro)continue;
                 float d = target.position.Distance(Here);
                 if (Combat && target.position.Length > Radius && d > hero.Stats.range) continue;
                 // Before combat, fight for resources. Do not farm rivals stuck on the health floor.

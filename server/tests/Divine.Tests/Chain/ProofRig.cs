@@ -25,7 +25,7 @@ namespace Divine.Tests.Chain
         public ProofRecord Status=>Store.Get("m1")!;
         public long Now=1200;
 
-        public ProofRig(string mode="solana",bool finish=true,bool late=false,bool waiting=false)
+        public ProofRig(string mode="solana",bool finish=true,bool late=false,bool waiting=false,bool pair=false)
         {
             Jobs=new(Db); Store=new(Db);
             Policy=new(Store,Jobs,NullLogger<ProofPolicy>.Instance);
@@ -38,13 +38,20 @@ namespace Divine.Tests.Chain
             var custody=new ChainCustody(bank,log,Transfers,null,_=>mode=="solana",_=>mode=="solana");
             Rooms=new MatchDirector(Time,custody,id=>new SqliteLedger(Db,id),profile,bank,0,0,stats);
             var config=new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string,string?>{{"Ledger","magicblock"}}).Build();
-            Rooms.UseStore(new RoomRuntime(ms,new CombatHub(ArenaData.Load()),Time,config,Store));
+            Rooms.UseStore(new RoomRuntime(ms,new CombatHub(ArenaData.Load()),Time,config,Store,Jobs));
+            var funds=new Divine.Api.Composition.BotFunds(Store);
+            if(pair){
+                funds.Refresh(12_000_000,100_000_000,new Dictionary<string,long>{{"south",2_000_000},{"west",2_000_000}});
+                Rooms.Seats=new Divine.Api.Composition.BotSeats(bank,ms,config,funds);
+                Rooms.PairRoom="m1";Rooms.PairWallet="north";Rooms.PairPartner="east";Rooms.PairUntil=1100;
+            }
             Rooms.Run(()=>
             {
-                foreach(var p in _players){
+                foreach(var p in _players.Take(pair?2:4)){
                     bank.Grant(p,5_000_000,"fixture");
-                    Rooms.Enqueue(p,0,false,mode);
+                    Rooms.Enqueue(p,pair&&p=="east"?3_000_000:0,false,mode);
                 }
+                if(pair){Time.Advance(2);Rooms.Tick();}
                 var e=Rooms.Get("m1");var m=e.Match;
                 if(waiting)return 0;
                 foreach(var w in _players){
@@ -63,9 +70,8 @@ namespace Divine.Tests.Chain
             Seat=ms.All().Single().Snapshot;
             var pump=new JobPump(Jobs,Er);
             var review=new RefundReview(Db,ms,Transfers,Rooms);
-            var funds=new Divine.Api.Composition.BotFunds(Store);
             if(waiting){
-                funds.Refresh(12_000_000,100_000_000,new Dictionary<string,long>());
+                if(!pair)funds.Refresh(12_000_000,100_000_000,new Dictionary<string,long>());
                 Er.Received=new long[4];
             }
             var funding=new SeatFunding(Rooms,log,Jobs,Store,pump,Er,review,funds);

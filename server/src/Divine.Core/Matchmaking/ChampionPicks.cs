@@ -35,6 +35,13 @@ namespace Divine.Core
             return holder != null && _locked.Contains(holder) ? holder : null;
         }
 
+        internal void Substitute(string player,string bot)
+        {
+            _draws.Add(bot,_draws[player]);
+            _draws.Remove(player);
+            _locked.Remove(player);
+        }
+
         public Draw Pick(string player, string champion)
         {
             if (!_draws.ContainsKey(player)) throw new InvalidOperationException("FORBIDDEN");

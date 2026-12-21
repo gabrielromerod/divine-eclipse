@@ -33,7 +33,10 @@ namespace Divine.Tests
             _fight.AdvanceStep();
             Assert.Equal(0, altar.Paid);
             _fight.Game.Units[1].position = default;
+            player.hp=player.MaxHp/2;
+            player.lastDamage=_fight.Game.Clock.Now;
             _fight.AdvanceStep();
+            Assert.Equal(player.MaxHp*(.5f+_fight.Game.Combat.altarHeal),player.hp,2);
             Assert.Equal(50_000, altar.Paid);
             for (int i = 0; i < 150; i++) _fight.World.Step();
             Assert.Equal(400_000, altar.Paid);

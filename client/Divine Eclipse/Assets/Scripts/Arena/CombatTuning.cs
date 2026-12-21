@@ -44,6 +44,8 @@ namespace DivineEclipse.Arena
 
     [Serializable] public sealed class CombatTuning
     {
+        public float regenDelay,regenFraction,altarHeal,bossJoinRadius,bossExtraHp,bossExtraDamage;
+        public float rangedPvP=1,meleePvP=1;
         public Champion[] roster;
         public ClassStats[] classes;
         public CreatureSet[] wildlife;

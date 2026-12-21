@@ -1,10 +1,11 @@
 using Divine.Combat;
 using Divine.Core;
+using Divine.Api.Composition;
 using Divine.Persistence;
 
 namespace Divine.Api.Recovery
 {
-    public sealed class RoomRuntime(MatchStore store, CombatHub hub, IClock clock, IConfiguration config, ProofStore? proofs = null) : IMatchStore
+    public sealed class RoomRuntime(MatchStore store, CombatHub hub, IClock clock, IConfiguration config, ProofStore? proofs = null, ChainJobs? jobs = null, BotSeats? seats = null) : IMatchStore
     {
         private readonly Dictionary<string,int> _cursor = new();
         private readonly Dictionary<string,int> _checkpoint = new();
@@ -51,6 +52,7 @@ namespace Divine.Api.Recovery
 
         public void Attach(MatchEntry e)
         {
+            if(e.Match.State==MatchState.Funding)e.Match.FundingWindow(config.Sign());
             store.Bind(e);
             if(config["Ledger"]=="magicblock" && e.Match.Result==null)proofs?.Track(e.Id,e.Mode);
             foreach (var bot in e.StakeReasons.Keys) store.SaveBot(e, bot);
@@ -94,6 +96,21 @@ namespace Divine.Api.Recovery
                 }
             }
             if (m.Live && m.Now != previous) e.Record("", "Tick", "");
+            if (m.State==MatchState.Funding && m.Now>=m.PhaseEndsAt && e.Mode=="simulated" &&
+                seats!=null && m.Paid.Except(e.Bots).Any())
+            {
+                e.FillUnpaid();
+                seats.OnHumanPayments(e);
+            }
+            if (m.State == MatchState.Funding && e.Mode == "solana" && jobs != null &&
+                m.Now >= m.PhaseEndsAt && config["Ledger"] == "magicblock")
+            {
+                var signed = jobs.All(e.Id).Where(j => j.Kind == "deposit" && (j.InFlight || j.State == "complete"))
+                    .Select(j => j.Id).ToHashSet();
+                if (m.Roster.Select((w,i) => e.Bots.Contains(w) || m.Paid.Contains(w) ||
+                    signed.Contains(Chain.SeatFunding.Ticket(i))).All(ready => ready))
+                    m.FundingWindow(config.Sign()+config.Grace());
+            }
             m.Tick();
         }
     }
