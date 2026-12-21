@@ -60,19 +60,22 @@ public class DevnetPairTests
     }
 
     [Theory]
+    [InlineData("one","two","simulated",true,true)]
+    [InlineData("one","other","solana",false,true)]
+    [InlineData("one","two","solana",true,true)]
     [InlineData("one","two","solana",true)]
     [InlineData("two","one","solana",true)]
     [InlineData("one","other","solana",false)]
     [InlineData("other","two","solana",false)]
     [InlineData("one","two","simulated",false)]
-    public void RepeatOnlyDesignatedWallets(string first,string second,string mode,bool allowed)
+    public void RepeatOnlyDesignatedWallets(string first,string second,string mode,bool allowed,bool simulatedPair=false)
     {
         using var db = TestKit.Database();
         var bank = new SqliteCustody(db);
         var time = new ManualClock(1000);
         var d = new MatchDirector(time,bank,id=>new SqliteLedger(db,id),new SqliteProfileStore(db),
             bank,0,10,new SqliteMatchHistory(db))
-            { Seats=new Seats(),PairWallet="one",PairPartner="two",RepeatDevPair=true };
+            { Seats=new Seats(),PairWallet="one",PairPartner="two",RepeatDevPair=true,SimulatedPair=simulatedPair };
         for(int room=11;room<=12;room++){
             d.Enqueue(first,0,false,mode);
             time.Advance(4);
