@@ -178,7 +178,7 @@ namespace DivineEclipse.Experience
         void AfterLogin()
         {
             Replay=false;
-            Flow.Go(string.IsNullOrEmpty(Account.name)?Page.Setup:NeedsTutorial?Page.Tutorial:Page.Home);
+            Flow.Go(string.IsNullOrEmpty(Account.name)?Page.Setup:Page.Home);
         }
         public Task Profile(string name,string country,string avatar)=>Run(h=>h.SaveProfile(name,country,avatar),AfterLogin);
         public void Tutorial()
@@ -197,8 +197,6 @@ namespace DivineEclipse.Experience
         public Task Home()=>Run(async h=>{await h.Me();},()=>Flow.Go(Page.Home));
         public void Go(Page page)
         {
-            if((page==Page.Stake||page==Page.Queue||page==Page.Draft||page==Page.Payment)&&NeedsTutorial)
-                throw new InvalidOperationException("TUTORIAL_REQUIRED");
             if(page==Page.Activity||page==Page.History||page==Page.Rankings||page==Page.Profile||page==Page.Detail)
             {
                 _=RecordPage(page);return;

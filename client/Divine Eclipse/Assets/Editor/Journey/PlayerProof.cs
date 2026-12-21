@@ -37,13 +37,10 @@ namespace DivineEclipse.Tools
             Expect(countries.choices.Count>1,"country choices");
             countries.index=1;
             Submit("portrait-Inti");Submit("setup.start");
+            yield return WaitFor(()=>App.Flow.Here==Page.Home,"home");App.Tutorial();
             yield return WaitFor(()=>host.Course!=null,"first lesson",4000);
             Expect(App.Account.avatar=="Inti"&&App.Account.country==App.Rules.countries[1],"lost profile");
             Expect(App.NeedsTutorial&&!App.Replay,"account bypass");
-            var block=((IGameBackend)App.Controls).Queue(0,true);
-            yield return WaitFor(()=>block.IsCompleted,"direct queue before training");
-            Expect(block.IsFaulted&&block.Exception.GetBaseException().Message=="TUTORIAL_REQUIRED","missing tutorial guard");
-            Log("Direct queue refused before the course.");
             yield return Train(true);
             ExpectPage(Page.Home);yield return Frames(4);
             var saved=journal.Read(who);

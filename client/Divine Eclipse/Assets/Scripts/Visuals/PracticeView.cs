@@ -59,6 +59,8 @@ namespace DivineEclipse.Visuals
         public OlympusStorm Storm { get; private set; }
         Transform stage,focus;
         float accrued,nextHud,zoom;
+        Vector3 cameraFocus,cameraVelocity;
+        int followed=-1;
         bool mouseBasic,attackTap,ended;
         int aimKey=-1;
         GroundPoint aim;
@@ -386,7 +388,22 @@ namespace DivineEclipse.Visuals
             {
                 Link.Steer(movement);
                 if(held||attackTap)
-                    Link.Attack(Session.Assisted(Session.Player,Session.Reach(Session.Player,0))?.position??Session.Player.position);
+                    {
+                    // Send the clicked rival's location for the server's observed-tick hit check.
+                    var me=Session.Player;
+                    var target=Session.Assisted(me,Session.Reach(me,0));
+                    if(mouseBasic&&Mouse.current!=null&&GroundUnder(Mouse.current.position.ReadValue(),out var cursor))
+                    {
+                        float best=Session.Combat.formation;
+                        foreach(var unit in Session.Units)
+                        {
+                            if(!Session.Rival(me,unit)||!Session.Sees(me,unit))continue;
+                            float distance=cursor.Distance(unit.position);
+                            if(distance<best){best=distance;target=unit;}
+                        }
+                    }
+                    Link.Attack(target?.position??me.position);
+                }
                 attackTap=false;
                 Link.Advance(Time.deltaTime);
                 if(Session==null)return;
@@ -446,7 +463,13 @@ namespace DivineEclipse.Visuals
             var at=actors[CameraUnit].Body.position+Vector3.up*.83f;
             float size=Session.Player.ground.high?11.7f:9.2f;
             zoom=Mathf.Lerp(zoom,size,snap?1:1-Mathf.Exp(-5*dt));
-            PositionCamera(at);
+            if(snap||followed!=CameraUnit||(cameraFocus-at).sqrMagnitude>9)
+            {
+                followed=CameraUnit;cameraFocus=at;cameraVelocity=Vector3.zero;
+            }
+            else if(dt>0)
+                cameraFocus=Vector3.SmoothDamp(cameraFocus,at,ref cameraVelocity,.065f,Mathf.Infinity,dt);
+            PositionCamera(cameraFocus);
             // The Greek peristyle is open. Show its interior during a walk underneath.
             if(templeRoof)
             {

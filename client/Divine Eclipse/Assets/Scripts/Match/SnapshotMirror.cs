@@ -14,6 +14,12 @@ namespace DivineEclipse.Match
         readonly int[] toLocal;
         readonly GroundPoint[] goal;
         int grants;
+        GroundPoint steer;
+        readonly MotionWindow history=new MotionWindow();
+        float latency;
+        float interval=.05f, age;
+        bool initialized;
+        public void Steer(GroundPoint axis)=>steer=axis.Norm2>1?axis.Unit:axis;
 
         /// <param name="toLocal">Local unit index for each server hero index. Creatures keep their index.</param>
         public SnapshotMirror(PracticeSession game, int[] toLocal)
@@ -26,8 +32,13 @@ namespace DivineEclipse.Match
 
         public int Local(int server) => server < toLocal.Length ? toLocal[server] : server;
 
-        public void Apply(SnapshotMessage frame)
+        public void Apply(SnapshotMessage frame,float pingMs=0)
         {
+            bool reset=!initialized||age>.35f;
+            if(!reset)interval=Mathf.Lerp(interval,Mathf.Clamp(age,.033f,.12f),.2f);
+            age=0;initialized=true;
+            if(reset) { history.Clear(); latency=0; }
+            if(pingMs>0)latency=latency<=0?pingMs:Mathf.Lerp(latency,pingMs,.22f);
             foreach (var row in frame.units)
             {
                 int index = Local(row.id);
@@ -35,11 +46,21 @@ namespace DivineEclipse.Match
                 var unit = game.Units[index];
                 bool hiddenBefore = unit.masked;
                 unit.masked = row.masked;
+                unit.visibleArmor=row.masked?-1:row.durability;
                 unit.moving = row.moving;
                 if (row.masked) { unit.hp = row.alive ? Mathf.Max(1,unit.hp) : 0; continue; }
                 unit.revealed = row.hidden ? 0 : game.Clock.Now + .5;
                 goal[index] = new GroundPoint(row.x, row.z);
-                if (hiddenBefore) unit.position = goal[index];
+                if (hiddenBefore||reset) unit.position = goal[index];
+                if(unit==game.Player)
+                {
+                    if(!row.alive||!unit.Alive||goal[index].Distance(unit.position)>2)history.Clear();
+                    else
+                    {
+                        var recent=history.Recent(latency*.001f);
+                        if(recent.Norm2>0)goal[index]=game.Surface.Move(goal[index],recent);
+                    }
+                }
                 if (!unit.Alive && row.hp > 0) unit.position = goal[index];
                 unit.direction = new GroundPoint(row.dx, row.dz);
                 if(unit.Kind==Camp.Boss && row.max>0)unit.bossHealthScale=row.max/unit.Creature.hp;
@@ -54,12 +75,32 @@ namespace DivineEclipse.Match
         /// <summary>Glide each unit toward where the server last put it.</summary>
         public void Smooth(float dt)
         {
-            float blend = 1 - Mathf.Exp(-18 * dt);
+            float blend=Mathf.Clamp01(dt/Mathf.Max(.001f,interval-age));
+            age+=dt;
             for (int i = 0; i < goal.Length; i++)
             {
                 var unit = game.Units[i];
-                var gap = goal[i] - unit.position;
-                unit.position = gap.Length > 6 ? goal[i] : unit.position + gap * blend;
+                if(unit.masked)continue;
+                var prior=unit.position;
+                var gap=goal[i]-prior;
+                if(unit==game.Player&&unit.Alive&&gap.Length<2)
+                {
+                    var delta=age<=.20f?steer*(unit.Speed*Mathf.Min(.05f,dt)):default;
+                    var moved=delta.Norm2>0?game.Surface.Move(prior,delta)-prior:default;
+                    history.Record(moved,dt);
+                    unit.position=prior+moved;
+                    goal[i]+=moved;
+                    if(gap.Norm2>.000625f)
+                    {
+                        var adjust=MotionWindow.Correction(gap,dt);
+                        var corrected=game.Surface.Move(unit.position,adjust);
+                        unit.position=corrected;
+                    }
+                    unit.moving=moved.Norm2>.000001f;
+                    if(unit.moving&&!unit.Busy)unit.direction=moved.Unit;
+                }
+                else unit.position=gap.Length>2?goal[i]:prior+gap*blend;
+                if((unit.position-prior).Norm2==0)continue;
                 game.Sample(unit, false);
             }
         }

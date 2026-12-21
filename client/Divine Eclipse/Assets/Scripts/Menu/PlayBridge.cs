@@ -13,6 +13,54 @@ namespace DivineEclipse.Menu
     public sealed partial class MenuController
     {
         bool attached;
+        float sampleTime;
+        int sampleFrames;
+        string transportStats;
+        readonly FrameBudget budget=new FrameBudget();
+#if UNITY_WEBGL && !UNITY_EDITOR
+        UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset webAsset;
+        float initialScale,initialShadow;
+#endif
+        void RestoreBudget()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if(webAsset)
+            {
+                webAsset.renderScale=initialScale;
+                webAsset.shadowDistance=initialShadow;
+            }
+            webAsset=null;
+#endif
+            budget.Reset();
+        }
+        void AdaptBudget()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var current=UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset;
+            if(current!=webAsset)
+            {
+                RestoreBudget();webAsset=current;
+                if(current){initialScale=current.renderScale;initialShadow=current.shadowDistance;}
+            }
+            if(!current||!Application.isFocused||!budget.Sample(Time.unscaledDeltaTime,Options.fps==30?30:60))return;
+            current.renderScale=Mathf.Min(initialScale,Mathf.Max(.55f,initialScale-.1f*budget.Tier));
+            current.shadowDistance=initialShadow*(1-.15f*budget.Tier);
+            Debug.Log($"Web quality {budget.Tier} scale {current.renderScale:F2} shadows {current.shadowDistance:F1}");
+#endif
+        }
+        void OnGUI()
+        {
+            if(!attached||App==null||App.Flow.Here!=Page.Match||!(App.Controls is LiveBackend live))return;
+            if(Event.current.type!=EventType.Repaint)return;
+            sampleTime+=Time.unscaledDeltaTime;sampleFrames++;
+            if(sampleTime>=.5f)
+            {
+                var socket=live.BrowserMs>0?$"   Socket {live.BrowserMs:0} ms":"";
+                transportStats=$"{sampleFrames/sampleTime:0} FPS   Ping {live.PingMs:0} ms{socket}   Jitter {live.JitterMs:0} ms";
+                sampleTime=0;sampleFrames=0;
+            }
+            GUI.Label(new Rect(Mathf.Max(0,Screen.width-335),Screen.height-24,330,22),transportStats??"");
+        }
         float connectingTime;
         public event Action OnFieldOpened;
         partial void BindJourney();
@@ -62,12 +110,16 @@ namespace DivineEclipse.Menu
             if(inArena&&stagePage==Page.Loading)
             {
                 CheckRoom();
-                if(inArena&&attached)MatchFrame(dt);
+                if(inArena&&attached)
+                {
+                    if(App.Flow.Here==Page.Match)AdaptBudget();
+                    MatchFrame(dt);
+                }
             }
             GuideFrame(dt);
         }
         partial void ResetPresentation(){LeaveGuide();}
-        partial void DisposePresentation(){StopGuide();}
+        partial void DisposePresentation(){RestoreBudget();StopGuide();}
         partial void ResetScene()
         {
             if(stagePage==Page.Intro)StopIntro();
@@ -80,7 +132,7 @@ namespace DivineEclipse.Menu
                 }
                 ClearBattle();
             }
-            attached=placing=false;BlockMatch=null;
+            RestoreBudget();attached=placing=false;BlockMatch=null;
         }
         void CheckRoom()
         {
@@ -188,7 +240,7 @@ namespace DivineEclipse.Menu
                         received=frame;stamp=Time.unscaledTime;
                         if(frame.seconds>=Game.Climate.preparation&&!Game.Clock.Combat)Game.Skip();
                         SyncTime(frame.seconds);
-                        mirror.Apply(frame);
+                        mirror.Apply(frame,(app.Controls as LiveBackend)?.PingMs??0);
                         WorldMirror.Armor(Game,mirror,frame.armor);
                     }
                     SyncTime(received.seconds+Math.Min(.3,Time.unscaledTime-stamp));
@@ -216,6 +268,7 @@ namespace DivineEclipse.Menu
             {
                 if(host.steering)return;
                 if(axis.Norm2>.01f&&app.Forging)app.Interrupt();
+                mirror?.Steer(axis);
                 app.Controls.Input(axis);
             }
             public void Attack(GroundPoint at){app.Interrupt();app.Controls.Attack(at);}

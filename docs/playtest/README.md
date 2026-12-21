@@ -1,6 +1,6 @@
 # Playtest release candidate
 
-Local branch `playtest-fixes`. This report describes the candidate, not the public deployment. See the [decision](../decisions/2026-12-21-playtest.md) for exact behavior.
+Source branch `playtest-fixes`. These measurements describe local tests. See the [decision](../decisions/2026-12-21-playtest.md) for exact behavior.
 
 ## What players will notice
 
@@ -51,4 +51,4 @@ The [test summary](checks.txt) covers 324 server tests in both Debug and Release
 
 The [local WebGL sessions](web-session.txt) used Edge with a loopback server and simulated tickets. Inti reached all four regions and earned two altar ticks in the [first build](web-initial.json). The second run used Poseidon after adjusting label placement. The 300.6 seconds included about four minutes alive and one minute checking elimination, resume and spectator controls. Across the two matches active control exceeded eight minutes. Rechecked marker clearance and observed HP return from 1,215 to 1,250 after retreat.
 
-**Release blocked.** ADB returned an empty device list. Install the APK on a debug phone and play for five minutes, including touch targeting, objective indicators and obstacle sliding. The builds also include pre-existing local changes to wallet integration, movement and onboarding that are outside this branch's commits. Reconcile those changes and verify a clean build before publishing.
+**Android hardware check deferred by request.** ADB returned an empty device list. Install the APK on a debug phone and play for five minutes, including touch targeting, objective indicators and obstacle sliding. The pending wallet integration, profile, movement and onboarding changes used for these tests were included in the release branch. The server and WebGL deployment does not certify the APK on a physical device.

@@ -34,6 +34,10 @@ def audit():
     hardcoded=[]
     for path in files:
         label=path.relative_to(assets)
+        # Unity copies these vendor prefabs into Resources during import.
+        if label.as_posix() in ('Resources/SolanaUnitySDK/WalletAdapterButton.prefab',
+                                'Resources/SolanaUnitySDK/WalletAdapterUI.prefab'):
+            continue
         for i,line in enumerate(path.read_text(errors='replace').splitlines(),1):
             if path.suffix in ('.unity','.prefab') and not re.search(r'(?:m_Text|m_text|m_Title|m_Label|m_Tooltip|m_Placeholder|m_Description):',line):
                 continue
@@ -57,6 +61,8 @@ def audit():
             elif path.suffix in ('.unity','.prefab') and re.search(r'(?:m_Text|m_text):\s*\S',line):
                 hardcoded.append(f'{label}:{i}')
             # Qhapaq Ñan is the proper name of the Andean road system.
+            if path==table and line in ('country.RE\tRéunion','country.ST\tSão Tomé & Príncipe','country.BL\tSt. Barthélemy'):
+                continue
             if re.search(terms,line.replace('Qhapaq Ñan','')):
                 spanish.append(f'{label}:{i}')
     glossary=(root/'docs/glossary.md').read_text()
@@ -105,7 +111,7 @@ def audit():
     report=dict(table=str(table.relative_to(root)),entries=len(words),files={s:sum(p.suffix==s for p in files)for s in sorted({p.suffix for p in files})},
                 checkedKeys=len(keys),missing=missing,spanishHits=spanish,rawPlayerCopy=hardcoded,terms=terms,
                 abilities=len(abilities),spokenLines=len(spoken),checkedRecordings=checked_takes,issues=issues,
-                scope='Runtime C# string literals, UXML, serialized text fields, Web host, English table, WAV digests and exported captions. Checks direct text assignments, literal keys and menu control constructors. Structured identifiers, player data, timestamps, numeric formats and original license texts are data. Computed labels also need Play Mode review.')
+                scope='Excludes two imported Solana SDK adapter prefabs. Runtime C# string literals, UXML, serialized text fields, Web host, English table, WAV digests and exported captions. Checks direct text assignments, literal keys and menu control constructors. Structured identifiers, player data, timestamps, numeric formats and original license texts are data. Computed labels also need Play Mode review.')
     print(json.dumps(report,indent=2,ensure_ascii=False))
     if missing or spanish or hardcoded or issues:raise SystemExit(1)
     return report

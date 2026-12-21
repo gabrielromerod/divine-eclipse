@@ -4,7 +4,17 @@ mergeInto(LibraryManager.library, {
         var id = ++list.next;
         var s = new WebSocket(UTF8ToString(ptr));
         var events = [];
-        s.onmessage = function(e) { events.push(e.data); };
+        s.onmessage = function(e) {
+            var raw=e.data;
+            if(raw.indexOf('"type":"Acked"')>=0 && list[id]){
+                var reply=JSON.parse(raw);
+                if(reply.seq===list[id].seq){
+                    reply.browserMs=performance.now()-list[id].sent;
+                    raw=JSON.stringify(reply);
+                }
+            }
+            events.push(raw);
+        };
         list[id] = { socket: s, pending: events };
         return id;
     },
@@ -14,7 +24,14 @@ mergeInto(LibraryManager.library, {
     },
     JourneySend: function(id, ptr) {
         var r = Module.journeySockets[id];
-        if (r && r.socket.readyState === 1) r.socket.send(UTF8ToString(ptr));
+        if (r && r.socket.readyState === 1) {
+            var raw=UTF8ToString(ptr);
+            if(raw.indexOf('"type":"Ack"')>=0){
+                r.seq=JSON.parse(raw).seq;
+                r.sent=performance.now();
+            }
+            r.socket.send(raw);
+        }
     },
     JourneyRead: function(id) {
         var r = Module.journeySockets[id];

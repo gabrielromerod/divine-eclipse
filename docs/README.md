@@ -2,6 +2,8 @@
 
 The [Spanish design](source/Divine_Eclipse.es.md) is the historical baseline. Sections 1–11 incorporate later [approved decisions](#decision-records). Sections 12–14 distinguish the target integrations from the running server.
 
+[Global latency proposal and player retest](global-latency-proposal.md)
+
 ## Release status
 
 December 20, 2026 · **The four-seat game supports simulated play. Both [funded WebGL checks](devnet-evidence.md#match-receipts) passed on Solana Devnet.** [Run the game](../README.md#run-the-release-on-a-mac) or review the [acceptance checklist](09-mvp-scope.md#mvp-acceptance-criteria).

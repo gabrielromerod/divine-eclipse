@@ -105,9 +105,13 @@ Connect to `ws://<host>:5199/ws/matches/{id}` and send the first message at once
 | `ContractAccept`, `CoopPropose`, `CoopRespond` | Contract and split negotiation |
 | `Leave` | Legacy exit without an amount check. Unity uses [reviewed departure](#reviewed-departure). |
 
-The server sends `Welcome` first, then a **`Snapshot` 10 times a second**:
+The server sends `Welcome` and then full snapshots at 10 Hz by default. The online Unity client requests `"compact":true` in `Resume` for 20 Hz updates over the ordered WebSocket. Simulation stays at 30 Hz.
 
-- `units`: every unit with `id`, `x`, `z`, `hp`, `max`, `shield`, `alive`, `hero`, `level`.
+Start from a full snapshot on every connection and replace the baseline whenever `delta` is false. For a delta, replace each changed unit **in full** by ID, including masked rows. Keep all other rows. Reuse the last world only when `reuseWorld` is true. The server refreshes world data every fourth update and sends a full snapshot every 40 updates. Process events on every update. Never reuse a previous socket's baseline.
+
+Full snapshot fields
+
+- `units`: every visible unit with total remaining armor `durability`, `id`, `x`, `z`, `hp`, `max`, `shield`, `alive`, `hero`, `level`.
 - `armor`: intact armor pieces (0 to 3) per unit.
 - `you`: your unit id, cooldowns, unlocked abilities, XP and armor durability left.
 - `world`: loot, altars, sanctuaries, the lost relic and the relic (position and state), plus `carrying`.

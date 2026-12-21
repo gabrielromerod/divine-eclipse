@@ -26,7 +26,7 @@ namespace DivineEclipse.Net
         int retiring;
         public bool Connected => Volatile.Read(ref retiring)==0 && socket.State == WebSocketState.Open;
 
-        public async Task Open(string matchId, string token, int lastSeq=0)
+        public async Task Open(string matchId, string token, int lastSeq=0,bool compact=false)
         {
             using(var connect=CancellationTokenSource.CreateLinkedTokenSource(stop.Token))
             {
@@ -34,7 +34,7 @@ namespace DivineEclipse.Net
                 await socket.ConnectAsync(new Uri(ServerAddress.Socket(matchId)),connect.Token);
             }
             _ = Listen();
-            Send("{\"type\":\"Resume\",\"token\":\"" + token + "\",\"lastSeq\":"+lastSeq+"}");
+            Send("{\"type\":\"Resume\",\"token\":\"" + token + "\",\"lastSeq\":"+lastSeq+",\"compact\":"+(compact?"true":"false")+"}");
         }
 
         public bool TryRead(out string message) => inbox.TryDequeue(out message);

@@ -74,7 +74,6 @@ namespace DivineEclipse.Experience
         }
         public void OpenStake()
         {
-            if(NeedsTutorial){Tutorial();return;}
             if(InRoom||Account.queued){_=ResumeRoom();return;}
             if(Flow.Here!=Page.Wallet||Live){Stake=0;QueueLoadout=new long[3];}
             Flow.Go(Page.Stake);
@@ -92,7 +91,6 @@ namespace DivineEclipse.Experience
         public Task Join(bool bots)
         {
             if(Flow.Here!=Page.Stake||processing)return Task.CompletedTask;
-            if(NeedsTutorial){Flow.Show(PanelState.Error,"TUTORIAL_REQUIRED");return Task.CompletedTask;}
             var reason=CheckStake(Stake);
             if(reason!=null){Flow.Show(PanelState.Error,reason);return Task.CompletedTask;}
             Equipment=null;LastCharge=null;Intent=null;Selected=null;readyTime=0;

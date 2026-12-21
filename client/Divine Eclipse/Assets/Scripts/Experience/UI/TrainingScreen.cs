@@ -33,7 +33,7 @@ namespace DivineEclipse.Experience
             var bar=Bar(loading,LoadPortion);
             RegisterTick(t=>Meter(bar,LoadPortion));
             Status(loading);
-            if(Flow.State==PanelState.Error)Btn(loading,"go.back",App.NeedsTutorial?QuitTraining:()=>App.Go(Page.Home),"outline");
+            if(Flow.State==PanelState.Error)Btn(loading,"go.back",QuitTraining,"outline");
         }
         void PracticePage()
         {
@@ -43,8 +43,7 @@ namespace DivineEclipse.Experience
         }
         void QuitTraining()
         {
-            if(App.Replay)App.Go(Flow.From==Page.Settings?Page.Settings:Page.Home);
-            else {Prefs.remembered=null;Prefs.Save();App.SignOut();}
+            App.Go(Flow.From==Page.Settings?Page.Settings:Page.Home);
         }
         void TrainingPage()
         {

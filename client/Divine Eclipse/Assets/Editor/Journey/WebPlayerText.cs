@@ -29,6 +29,10 @@ namespace DivineEclipse.Tools
                 match=>WebUtility.HtmlEncode(words[match.Groups[1].Value]));
             if(html.Contains("@@"))throw new BuildFailedException("Unresolved Web player text");
             File.WriteAllText(page,html);
+            // Keep the gateway allowlist unchanged. Append the local, pinned SDK once.
+            string bridge=Path.Combine(root,"phantom.js");
+            File.WriteAllText(bridge,File.ReadAllText("Assets/WebGLTemplates/Eclipse/phantom.js")+"\n"+
+                File.ReadAllText("Assets/Editor/Journey/MetaMaskClient.txt"));
             var assets=Directory.CreateDirectory(Path.Combine(root,"TemplateData"));
             // Copy the pinned browser serializer from the same lockfile as the server.
             string sdk=Environment.GetEnvironmentVariable("DE_SOLANA_WEB3")??

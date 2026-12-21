@@ -68,6 +68,8 @@ namespace DivineEclipse.Arena
         readonly ProgressionRules rules;
         readonly PracticeClock clock;
         public GroundPoint position,direction,aim;
+        public GroundPoint velocity;
+        public int visibleArmor=-1; // Snapshot display only. No authority over damage.
         public Footing ground;
         public int slot=-1,locked=-1,lastHit=-1,defeats,clears;
         public bool moving,returning,masked;
