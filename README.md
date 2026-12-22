@@ -73,7 +73,7 @@ Visit http://127.0.0.1:8174/. Keep the API and log services on loopback. The opt
 
 ## Project status
 
-The local demo includes the Unity client, authoritative server and bot opponents. A local run does not validate wallet signing, hosted latency or settlement. The chain dependencies require security review before funded use. This snapshot excludes production configuration, credentials, private logs, raw recordings and protected films.
+The local demo includes the Unity client, authoritative server and bot opponents. Wallet signing currently works with Solana devnet coins (SOL) and devnet USDC, though a local run does not validate hosted latency or settlement. The chain dependencies require security review before funded use. This snapshot excludes production configuration, credentials, private logs, raw recordings and protected films.
 
 ## How we made the arena
 
