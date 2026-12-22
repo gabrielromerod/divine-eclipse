@@ -1,0 +1,37 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public offline match digest"
+condition = "AND"
+paths = ['^client/Divine Eclipse/Assets/Scripts/Experience/Tests/OnlineWalletTests\.cs$']
+regexTarget = "secret"
+regexes = ['^b1310e3ddf2dc7a0b463eb98a222375f6584d3c6ba43e103af3d55f9d2c7335f$']
+
+[[allowlists]]
+description = "Public offline match digest"
+condition = "AND"
+paths = ['^tests/fixtures/online/phone/m6/audit\.json$']
+regexTarget = "secret"
+regexes = ['^e341fcc488934e2578956254b5b7de15bdcc07eca1ae5d9877aeaaae523e6e19$']
+
+[[allowlists]]
+description = "Public offline match digest"
+condition = "AND"
+paths = ['^tests/fixtures/online/phone/m7/audit\.json$']
+regexTarget = "secret"
+regexes = ['^018c267d72f6381a2ec828ada8fb4995323745e5dce6222890ebac36f5323e68$']
+
+[[allowlists]]
+description = "Public offline match digest"
+condition = "AND"
+paths = ['^tests/fixtures/online/phone/gateway/audit\.json$']
+regexTarget = "secret"
+regexes = ['^ca0df2c95aa144c1d0ff2ff3c8f967fdc1de9ef0c4120b3726416701b519d619$']
+
+[[allowlists]]
+description = "Public offline match digest"
+condition = "AND"
+paths = ['^tests/fixtures/online/phone/m9/audit\.json$']
+regexTarget = "secret"
+regexes = ['^b3af560ffaf071918d8d64d6201533061cc1f9a76c6a2264b670fc1f0032f0d6$']

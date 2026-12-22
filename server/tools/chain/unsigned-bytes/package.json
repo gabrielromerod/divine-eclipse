@@ -1,0 +1,8 @@
+{
+  "name": "bigint-buffer",
+  "version": "1.1.6+divine.local",
+  "private": true,
+  "license": "MIT",
+  "main": "index.cjs",
+  "description": "Private SPL layout adapter implemented using standard JavaScript, independent of the upstream native package."
+}

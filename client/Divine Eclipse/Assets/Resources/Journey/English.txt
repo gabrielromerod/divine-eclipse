@@ -1,0 +1,1656 @@
+game	DIVINE ECLIPSE
+subtitle	WAR OF THE PANTHEONS
+game.brand	DIVINE   /   ECLIPSE
+world	THE ECLIPSE SANCTUARY
+mode.mock	LOCAL SIMULATION
+mode.live	ONLINE   ·   SIMULATED
+mode.demo	GUIDED DEMO
+money.note	Devnet test USDC  ·  No real value
+money.amount	{0} test USDC
+money.short	{0} test
+money.delta	{0}{1} test USDC
+money.unknown	Unavailable
+title.action	Play
+title.begin	Enter the arena
+title.hint	Four pantheons. One eclipse.
+title.footer	SOLANA BLITZ  ·  MAGICBLOCK
+go.back	Back
+go.home	Home
+go.settings	Settings
+go.credits	Credits
+go.play	Play
+go.retry	Try again
+go.next	Continue
+go.resume	Resume
+go.leave	Leave
+go.cancel	Cancel
+go.close	Close
+go.done	Done
+go.ok	Understood
+go.confirm	Confirm
+go.signout	Sign out
+go.end	Return to title
+go.wallet	Wallet
+go.practice	Practice
+go.tutorial	Tutorial
+go.history	History
+go.profile	Profile
+go.rankings	Rankings
+go.codex	How to Play
+go.activity	Transactions
+go.match	Find a match
+go.replay	Replay intro
+go.retrain	Replay tutorial
+go.skip	Skip
+go.watch	Watch
+go.edit	Edit profile
+go.start	Start
+go.prev	Previous
+state.loading	Loading…
+state.empty	No entries yet
+state.error	Something went wrong
+state.ready	Ready
+state.wait	Please wait
+state.saved	Saved
+screen.Boot	Opening the sanctuary
+screen.Offline	Connection lost
+screen.Error	The game needs a moment
+screen.Maintenance	Under maintenance
+screen.Update	Update required
+screen.Notice	Before you enter
+screen.SignIn	Link your identity
+screen.Setup	Choose your identity
+screen.Home	The sanctuary
+screen.Wallet	Wallet
+screen.Stake	Armor stake
+screen.Queue	Matchmaking
+screen.Draft	Choose a champion
+screen.Payment	Confirm your entry
+screen.Loading	The eclipse gathers
+screen.Reconnecting	Reconnecting
+screen.Abandoned	Match abandoned
+screen.Eliminated	Fallen in battle
+screen.SuddenDeath	Sudden death
+screen.Victory	Victory
+screen.Defeat	Defeat
+screen.Results	Match results
+screen.Settlement	Settlement
+screen.Cancelled	Match cancelled
+screen.History	Match history
+screen.Detail	Match details
+screen.Activity	Transactions
+screen.Profile	Profile
+screen.Rankings	Pantheon rankings
+screen.Codex	How to Play
+screen.Settings	Settings
+screen.Credits	Credits
+screen.Tutorial	Training grounds
+screen.Intro	The first eclipse
+screen.Title	Divine Eclipse
+screen.Practice	Practice
+screen.Match	Arena
+error.UNKNOWN	We couldn’t finish that action. Try again.
+error.NO_CONNECTION	Check your connection and the server address, then try again.
+error.UNAUTHORIZED	Your session expired. Sign in again.
+error.BAD_SIGNATURE	The wallet signature was rejected. Sign in again.
+error.CHALLENGE_EXPIRED	This challenge expired. Request another by signing in again.
+error.BALANCE_SHORT	Your balance is too low. Get test USDC or reduce your armor stake.
+error.INSUFFICIENT_FUNDS	You need more test USDC.
+error.ALREADY_IN_MATCH	Finish or resume your current match first.
+error.FAUCET_NOT_NEEDED	Your balance is already at the faucet limit.
+error.FAUCET_FAILED	The test faucet is unavailable. Try again later.
+error.STAKE_OUT_OF_RANGE	Enter an amount within the displayed stake range.
+error.RATE_LIMITED	Too many attempts. Please wait a minute.
+error.CHAMPION_TAKEN	A rival locked that champion first. Pick another.
+error.ALREADY_PICKED	Your champion is already locked.
+error.EXIT_CHANGED	The match changed. Review your current status before leaving.
+error.WRONG_STATE	The match has moved on. Refresh your status to continue.
+error.PAYMENT_REJECTED	Your signature was declined. You have not been charged.
+error.PAYMENT_EXPIRED	The funding deadline passed. Check the refund below.
+error.FUNDING_CLOSED	Your funding window closed. Paid tickets in cancelled rooms are refunded automatically. Queue again when ready.
+hud.edgeDistance	{0} m
+error.QUEUE_TIMEOUT	No match was found. Join the queue again.
+error.BAD_REQUEST	Check the information you entered and try again.
+error.BAD_NICKNAME	Use 2 to 20 characters for your nickname.
+error.BAD_COUNTRY	Choose a country from the list.
+error.OFFLINE	Check your network connection and try again.
+error.MAINTENANCE	The server is being updated. Please try again shortly.
+error.UPDATE_REQUIRED	Install the current version of Divine Eclipse to continue.
+error.NOT_SETTLED	Settlement is taking longer than expected. Check again shortly.
+error.SETTLEMENT_FAILED	We couldn’t verify settlement. Retry the status check. This will never repeat the payment.
+error.TIMEOUT	This request took too long. Check your connection.
+error.PAYMENT_NOT_FOUND	The server could not verify payment yet. Check your wallet before trying again.
+error.PAYMENT_MISMATCH	The signature does not match your payment reference.
+error.RULES_MISMATCH	The current game rules require a client update.
+error.NO_FILE	This content could not be loaded. Check your installation.
+error.SAVE_VERSION	This match belongs to a different rules version. Your save has been preserved.
+error.SAVE_DAMAGED	This account could not be restored safely. Both local copies have been preserved.
+error.REPLAY_DIVERGED	The restored match did not match the saved ledger. No additional payment was made.
+error.RESUME_EXPIRED	This session can no longer be resumed. Check the result before starting another match.
+error.CAP_REACHED	The purchase would exceed the armor cap.
+error.NOT_AT_SHOP	Stand near a village or regional sanctuary to buy armor.
+error.NOT_ENDED	The result is still pending.
+error.NOT_FOUND	This match is no longer available.
+error.BAD_ADDRESS	Enter an HTTPS server address or use HTTP on localhost.
+error.UNSUPPORTED	This feature is unavailable on this server.
+error.HTTP_ERROR	The server could not finish the request.
+error.BAD_RESPONSE	The server sent an unreadable response. Reconnect to refresh the match.
+error.SEQUENCE_GAP	A ledger entry was missed. Reconnect to recover it.
+error.NOT_QUEUED	You are no longer waiting in the queue.
+error.CONTRACT_EXPIRED	That contract has expired.
+error.CONTRACT_NOT_ACTIVE	This contract has closed.
+error.FORBIDDEN	This account cannot join the selected match.
+error.CODE	{0}  ·  {1}
+notice.kicker	TEST FUNDS ONLY
+notice.lead	Play with simulated funds. Nothing here can be cashed out.
+notice.today	In this queue, the server tracks test USDC in a simulated wallet. Nothing has real value and no tokens move between wallets.
+notice.future	ENTRY AND RISK
+notice.risk	Your ticket funds the pot. Broken armor is at risk. Leaving forfeits earnings. In a future real-money version, you could lose your entire entry.
+notice.action	I understand
+signin.kicker	DEVELOPMENT WALLET
+signin.wallet	Wallet name
+signin.hint	Choose a name to create or resume a test wallet on this device.
+signin.server	Sign in to the development server with a test identity.
+devnet.safe	Check that your wallet shows Solana Devnet. Never enter a private key or recovery phrase here.
+signin.safe	Use a nickname. Never enter a private key or recovery phrase.
+signin.go	Sign in
+signin.phantom	Connect wallet
+signin.sdk	Connect wallet
+signin.future	Choose Play online to find a Devnet server.
+signin.prompt	3–64 characters
+setup.name	Nickname
+setup.country	Country
+setup.avatar	Champion portrait
+setup.start	Continue to Home
+setup.save	Save profile
+setup.prompt	2–20 characters
+setup.kicker	YOUR CHAMPION
+home.wins	{0} wins
+home.welcome	Welcome, {0}
+home.active	Match {0} is open
+home.left	You left match {0}. Settlement is pending.
+home.result	Match {0} has ended
+home.queue	Searching for opponents
+home.view	View results
+home.kicker	BATTLE ROYALE   /   FOUR CHAMPIONS
+home.tag	Earn from objectives. Guard your stake.
+home.risk	{0} ticket  ·  Optional armor stake
+home.guide	Where rewards come from
+home.free	Practice is free
+home.end	Confirmed
+home.guest	Guest
+home.scene	Choose your path
+intro.skip	Skip intro
+intro.wait	Skip in {0}
+common.units	{0} / {1}
+common.pair	{0}  ·  {1}
+common.num	{0}
+common.arrow	›
+common.left	‹
+common.time	{0:00}:{1:00}
+common.percentage	{0}%
+common.on	On
+common.off	Off
+common.ok	OK
+common.match	Match {0}
+common.name	{0}   /   {1}
+common.today	CURRENT BUILD
+common.future	FUTURE DESIGN
+common.progress	{0} of {1}
+common.dot	•
+country.AF	Afghanistan
+country.AX	Åland Islands
+country.AL	Albania
+country.DZ	Algeria
+country.AS	American Samoa
+country.AD	Andorra
+country.AO	Angola
+country.AI	Anguilla
+country.AQ	Antarctica
+country.AG	Antigua & Barbuda
+country.AR	Argentina
+country.AM	Armenia
+country.AW	Aruba
+country.AU	Australia
+country.AT	Austria
+country.AZ	Azerbaijan
+country.BS	Bahamas
+country.BH	Bahrain
+country.BD	Bangladesh
+country.BB	Barbados
+country.BY	Belarus
+country.BE	Belgium
+country.BZ	Belize
+country.BJ	Benin
+country.BM	Bermuda
+country.BT	Bhutan
+country.BO	Bolivia
+country.BA	Bosnia & Herzegovina
+country.BW	Botswana
+country.BV	Bouvet Island
+country.BR	Brazil
+country.IO	British Indian Ocean Territory
+country.VG	British Virgin Islands
+country.BN	Brunei
+country.BG	Bulgaria
+country.BF	Burkina Faso
+country.BI	Burundi
+country.KH	Cambodia
+country.CM	Cameroon
+country.CA	Canada
+country.CV	Cape Verde
+country.BQ	Caribbean Netherlands
+country.KY	Cayman Islands
+country.CF	Central African Republic
+country.TD	Chad
+country.CL	Chile
+country.CN	China
+country.CX	Christmas Island
+country.CC	Cocos (Keeling) Islands
+country.CO	Colombia
+country.KM	Comoros
+country.CG	Congo - Brazzaville
+country.CD	Congo - Kinshasa
+country.CK	Cook Islands
+country.CR	Costa Rica
+country.CI	Côte d’Ivoire
+country.HR	Croatia
+country.CU	Cuba
+country.CW	Curaçao
+country.CY	Cyprus
+country.CZ	Czechia
+country.DK	Denmark
+country.DJ	Djibouti
+country.DM	Dominica
+country.DO	Dominican Republic
+country.EC	Ecuador
+country.EG	Egypt
+country.SV	El Salvador
+country.GQ	Equatorial Guinea
+country.ER	Eritrea
+country.EE	Estonia
+country.SZ	Eswatini
+country.ET	Ethiopia
+country.FK	Falkland Islands
+country.FO	Faroe Islands
+country.FJ	Fiji
+country.FI	Finland
+country.FR	France
+country.GF	French Guiana
+country.PF	French Polynesia
+country.TF	French Southern Territories
+country.GA	Gabon
+country.GM	Gambia
+country.GE	Georgia
+country.DE	Germany
+country.GH	Ghana
+country.GI	Gibraltar
+country.GR	Greece
+country.GL	Greenland
+country.GD	Grenada
+country.GP	Guadeloupe
+country.GU	Guam
+country.GT	Guatemala
+country.GG	Guernsey
+country.GN	Guinea
+country.GW	Guinea-Bissau
+country.GY	Guyana
+country.HT	Haiti
+country.HM	Heard & McDonald Islands
+country.HN	Honduras
+country.HK	Hong Kong SAR China
+country.HU	Hungary
+country.IS	Iceland
+country.IN	India
+country.ID	Indonesia
+country.IR	Iran
+country.IQ	Iraq
+country.IE	Ireland
+country.IM	Isle of Man
+country.IL	Israel
+country.IT	Italy
+country.JM	Jamaica
+country.JP	Japan
+country.JE	Jersey
+country.JO	Jordan
+country.KZ	Kazakhstan
+country.KE	Kenya
+country.KI	Kiribati
+country.KW	Kuwait
+country.KG	Kyrgyzstan
+country.LA	Laos
+country.LV	Latvia
+country.LB	Lebanon
+country.LS	Lesotho
+country.LR	Liberia
+country.LY	Libya
+country.LI	Liechtenstein
+country.LT	Lithuania
+country.LU	Luxembourg
+country.MO	Macao SAR China
+country.MG	Madagascar
+country.MW	Malawi
+country.MY	Malaysia
+country.MV	Maldives
+country.ML	Mali
+country.MT	Malta
+country.MH	Marshall Islands
+country.MQ	Martinique
+country.MR	Mauritania
+country.MU	Mauritius
+country.YT	Mayotte
+country.MX	Mexico
+country.FM	Micronesia
+country.MD	Moldova
+country.MC	Monaco
+country.MN	Mongolia
+country.ME	Montenegro
+country.MS	Montserrat
+country.MA	Morocco
+country.MZ	Mozambique
+country.MM	Myanmar (Burma)
+country.NA	Namibia
+country.NR	Nauru
+country.NP	Nepal
+country.NL	Netherlands
+country.NC	New Caledonia
+country.NZ	New Zealand
+country.NI	Nicaragua
+country.NE	Niger
+country.NG	Nigeria
+country.NU	Niue
+country.NF	Norfolk Island
+country.KP	North Korea
+country.MK	North Macedonia
+country.MP	Northern Mariana Islands
+country.NO	Norway
+country.OM	Oman
+country.PK	Pakistan
+country.PW	Palau
+country.PS	Palestinian Territories
+country.PA	Panama
+country.PG	Papua New Guinea
+country.PY	Paraguay
+country.PE	Peru
+country.PH	Philippines
+country.PN	Pitcairn Islands
+country.PL	Poland
+country.PT	Portugal
+country.PR	Puerto Rico
+country.QA	Qatar
+country.RE	Réunion
+country.RO	Romania
+country.RU	Russia
+country.RW	Rwanda
+country.WS	Samoa
+country.SM	San Marino
+country.ST	São Tomé & Príncipe
+country.SA	Saudi Arabia
+country.SN	Senegal
+country.RS	Serbia
+country.SC	Seychelles
+country.SL	Sierra Leone
+country.SG	Singapore
+country.SX	Sint Maarten
+country.SK	Slovakia
+country.SI	Slovenia
+country.SB	Solomon Islands
+country.SO	Somalia
+country.ZA	South Africa
+country.GS	South Georgia & South Sandwich Islands
+country.KR	South Korea
+country.SS	South Sudan
+country.ES	Spain
+country.LK	Sri Lanka
+country.BL	St. Barthélemy
+country.SH	St. Helena
+country.KN	St. Kitts & Nevis
+country.LC	St. Lucia
+country.MF	St. Martin
+country.PM	St. Pierre & Miquelon
+country.VC	St. Vincent & Grenadines
+country.SD	Sudan
+country.SR	Suriname
+country.SJ	Svalbard & Jan Mayen
+country.SE	Sweden
+country.CH	Switzerland
+country.SY	Syria
+country.TW	Taiwan
+country.TJ	Tajikistan
+country.TZ	Tanzania
+country.TH	Thailand
+country.TL	Timor-Leste
+country.TG	Togo
+country.TK	Tokelau
+country.TO	Tonga
+country.TT	Trinidad & Tobago
+country.TN	Tunisia
+country.TR	Türkiye
+country.TM	Turkmenistan
+country.TC	Turks & Caicos Islands
+country.TV	Tuvalu
+country.UM	U.S. Outlying Islands
+country.VI	U.S. Virgin Islands
+country.UG	Uganda
+country.UA	Ukraine
+country.AE	United Arab Emirates
+country.GB	United Kingdom
+country.US	United States
+country.UY	Uruguay
+country.UZ	Uzbekistan
+country.VU	Vanuatu
+country.VA	Vatican City
+country.VE	Venezuela
+country.VN	Vietnam
+country.WF	Wallis & Futuna
+country.EH	Western Sahara
+country.YE	Yemen
+country.ZM	Zambia
+country.ZW	Zimbabwe
+country.OT	Other
+hero.Zeus	Zeus
+hero.Ra	Ra
+hero.Amaterasu	Amaterasu
+hero.Inti	Inti
+hero.Poseidon	Poseidon
+hero.Ares	Ares
+hero.Athena	Athena
+hero.Horus	Horus
+hero.Neith	Neith
+hero.Anubis	Anubis
+hero.Raijin	Raijin
+hero.Susanoo	Susanoo
+hero.Tsukuyomi	Tsukuyomi
+hero.Viracocha	Viracocha
+hero.Supay	Supay
+hero.Pachamama	Pachamama
+realm.Greek	Greek
+realm.Egyptian	Egyptian
+realm.Japanese	Japanese
+realm.Inca	Inca
+role.Mage	Mage
+role.Support	Support
+role.Assassin	Assassin
+role.Tank	Tank
+settings.sound	Audio
+settings.music	Music
+settings.sfx	Effects
+settings.voice	Narrator
+settings.subtitles	Subtitles
+settings.quality	Graphics
+settings.fps	Frame rate
+settings.Mobile	Mobile
+settings.Desktop	Desktop
+settings.Web	Web
+settings.frame	{0} FPS
+settings.replay	Replays
+settings.profile	Player
+settings.exit	Sign out of this device?
+settings.safe	Signing out keeps your saved profile and history. Use the same wallet name to sign in again.
+credits.team	Development team
+credits.people	Renzo Josimar Felix Aponte\nChristian Maxim Ricardo Frisancho Mayorga\nGabriel Eduardo Romero Diez\nJuan Aquino Espinoza
+credits.tech	Built with Unity for Solana Blitz v11. Original models and art from Divine Eclipse.
+credits.voices	AI-generated English narration with Kokoro and the Heart voice, rendered locally.
+credits.licenses	Open licenses
+credits.fonts	Cinzel and Lato are distributed under the SIL Open Font License 1.1.
+credits.font1	Cinzel license
+credits.font2	Lato license
+credits.voice	Kokoro  ·  Apache 2.0
+credits.game	Divine Eclipse code  ·  MIT
+credits.ai	OpenAI Codex assisted with the interface, gameplay simulation, artwork, narration pipeline and testing.
+debug.title	Developer tools
+debug.mode	Backend
+debug.switch	Restart on {0}
+debug.noSwitch	A request, queue or match is open. Finish it before switching.
+debug.server	Development server address
+debug.mock	Mock
+debug.live	Live adapter
+debug.normal	Back to normal
+debug.demo	Guided demo  ·  Choose a chapter
+debug.scenarios	Simulation controls
+debug.safe	Scenarios use a separate test wallet. End the test session to return to normal play.
+debug.session	Test session
+debug.start	Start scenario
+debug.return	End test session
+debug.restart	Return to mock
+debug.Normal	Normal play
+debug.Unreachable	Server unreachable
+debug.UpdateRequired	Update required
+debug.Maintenance	Maintenance
+debug.BadSignature	Invalid signature
+debug.ExpiredChallenge	Expired challenge
+debug.FaucetFailure	Faucet failure
+debug.NeedsSol	SOL required
+debug.QueueTimeout	Queue timeout
+debug.ChampionTaken	Champion taken
+debug.PaymentRejected	Payment declined
+debug.PaymentExpired	Payment expired
+debug.Disconnect	Disconnect
+debug.Reconnected	Reconnect
+debug.ResumeExpired	Window expired
+debug.Abandonment	Leave match
+debug.Cancelled	Verified cancellation
+debug.Duplicate	Replay ledger event
+debug.SettlementDelayed	Delayed settlement
+debug.SettlementFailed	Failed settlement
+debug.sessionNote	Demonstration only  ·  Separate test wallet
+debug.dismiss	End demo
+step.welcome	Enter the training grounds
+voice.training.welcome	The eclipse is gathering over four realms. Here, you command Zeus. You can train at no cost, while we follow a reward from your first objective to your wallet.
+do.welcome	Begin
+step.funds	Which funds can you use today?
+voice.training.funds	In training, the wallet is simulated. Online, you can choose simulation or sign with Phantom on Solana Devnet. All test funds have no real value. Choose the training wallet to continue.
+do.funds	Devnet test USDC
+wrong.funds	Real funds
+step.future	What could you lose in a future match?
+voice.training.future	The proposed mainnet game would take a ticket and optional armor stake from your own wallet. If you earn nothing and your armor breaks, you could lose both.
+do.future	Ticket and stake
+wrong.future	Only the ticket
+step.pot	What funds the prize pool?
+voice.training.pot	Imagine four players paying their tickets. Half the pot funds contracts, a tenth funds loot, and thirty percent funds prizes. The remaining tenth is the platform reserve.
+do.pot	Player tickets
+wrong.pot	Creature kills
+step.stake	Preview a training stake
+voice.training.stake	A stake buys protection. Three pieces absorb damage, with diminishing returns as you spend more. Intact value can come back at settlement. Preview the stake shown here.
+do.stake	Equip training armor
+step.map	Read the field map
+voice.training.map	Read the arena before you move. Select the map to see the four regions around the Eclipse Sanctuary. Your starting point is just north of the center.
+do.map	Explore the map
+step.olympus	Select the northern realm
+voice.training.olympus	Olympus rises in the north. Marked storm clouds can strike you off the trail. Watch the lightning warning and take the road. Find Olympus on the map.
+do.olympus	Olympus
+wrong.olympus	Egypt
+step.desert	Which realm has the western river?
+voice.training.desert	The river cuts through the Egyptian desert to the west. Sand slows you away from roads. Reeds can hide a champion from enemy targeting. Find the desert.
+do.desert	Egypt
+wrong.desert	Japan
+step.shrines	Find eastern cover
+voice.training.shrines	East of the sanctuary, bamboo and tall grass conceal you between Japanese shrines. Attacking reveals you for two seconds. Select the eastern region.
+do.shrines	Japan
+wrong.shrines	Andes
+step.andes	Find the southern high ground
+voice.training.andes	The Inca roads lead south through the Andes. High terraces extend your sight. If a passage collapses, use the alternate route. Select the mountains to return.
+do.andes	Andes
+wrong.andes	Olympus
+step.move	Move to the glowing diamond
+voice.training.move	Move with the left stick, arrow keys, or W A S D. Follow the gold diamond. Reach it to claim a training cache near the center.
+do.move	Move
+step.cache	Did the cache pay your wallet?
+voice.training.cache	A cache gives armor to the first player who reaches it. The armor can protect you now, but the pickup itself puts no money in your wallet.
+do.cache	Armor only
+wrong.cache	Wallet credit
+step.basic	Hit the practice rival
+voice.training.basic	A rival has appeared. Come within range and tap the basic attack, or hold Space. Watch your champion turn, release the bolt and recover.
+do.basic	Basic attack
+step.one	Cast your first ability
+voice.training.one	Now aim at the rival and press Q, or drag and release your first skill. Each ability has its own cooldown. There is no mana cost.
+do.one	Cast H1
+step.two	Cast your second ability
+voice.training.two	Press E or use your second skill. We unlocked every ability for training. In a match, you need level two for this one. Watch the cooldown.
+do.two	Cast H2
+step.ultimate	Cast your Ultimate
+voice.training.ultimate	Your Ultimate becomes available at level four. Use R or the largest skill button. Aim inside the highlighted area. The longer recovery makes timing important.
+do.ultimate	Cast Ultimate
+step.floor	Survive a camp hit at one health
+voice.training.floor	During preparation, even a lethal hit leaves one health. Approach the creature with your training health reduced. Let it hit you once to see the protection.
+do.floor	Approach camp
+step.minor	Clear the minor camp
+voice.training.minor	Your health is restored. Defeat the camp with your basic attack. Creatures grant experience and some grant temporary powers. They never pay test USDC.
+do.minor	Clear camp
+step.boss	Who earns the boss reward?
+voice.training.boss	A buff camp shortens cooldowns. A regional boss grants a blessing and experience. A rival can take that reward with the final hit. Who gets it?
+do.boss	The last hitter
+wrong.boss	The first attacker
+step.accept	Accept Altar of Faith
+voice.training.accept	Open contracts have a shared budget and an expiry time. Accept Altar of Faith. Follow the purple ring to earn a series of small credits.
+do.accept	Accept contract
+step.altar	Hold the purple ring for two credits
+voice.training.altar	Stand inside the purple circle. Every fifteen seconds of control earns five cents in test USDC. Hold for two credits. Stepping away pauses the timer. Your paid ticks stay credited.
+do.altar	Hold altar
+step.ledger	Inspect your provisional credits
+voice.training.ledger	Open the activity log. Each altar credit has a unique event identifier. Repeating a message cannot pay it twice. These funds are still inside the match.
+do.ledger	Inspect activity
+step.pickup	Collect the gold circle
+voice.training.pickup	Loot arrives in waves. Follow the gold circle to pick up a bounty. Carrying a bounty leaves it at risk. Watch the carrying indicator as you approach.
+do.pickup	Collect loot
+step.secure	Reach the green sanctuary
+voice.training.secure	Deliver the bounty to the green sanctuary to secure it. If you fall or leave before delivery, the bounty drops and someone else can pick it up.
+do.secure	Secure loot
+step.lost	Select the Lost Relic objective
+voice.training.lost	The orange marker is the Lost Relic. Carry it to a sanctuary to complete the contract. The center relic is different. Select the orange objective.
+do.lost	Lost Relic
+wrong.lost	Center relic
+step.alliance	Choose a cooperative split
+voice.training.alliance	An alliance can divide a contract. Players propose shares in ten percent steps and must agree before the offer expires. Stand together at the same altar to finish. Pick a valid split.
+do.alliance	60 / 40
+wrong.alliance	65 / 35
+step.trade	Select an armor purchase
+voice.training.trade	The forge spends provisional earnings on replacement armor, reducing the amount you take home. Set aside some training credit. Choose a plate you can afford.
+do.trade	Inspect plates
+step.forge	Buy the plate near the sanctuary
+voice.training.forge	Stand by the regional sanctuary to buy your plate. A village also works. In this prototype, purchases complete immediately. No new money enters the pot.
+do.forge	Buy plate
+step.combat	Begin combat
+voice.training.combat	Enter combat. The health floor is gone and rival champions can eliminate you. Breaking their armor can credit you with a share of its value.
+do.combat	Start combat
+step.exit	Step outside the ring
+voice.training.exit	The eclipse closes in stages. The boundary here is reduced for training. Walk beyond the ring until the danger warning appears. Stay ready to turn back.
+do.exit	Cross the boundary
+step.return	Get back inside
+voice.training.return	Outside the safe zone, damage rises as the eclipse tightens. Move toward the center. Getting caught outside in combat can end your match.
+do.return	Return to safety
+step.relic	How do you capture the center relic?
+voice.training.relic	In the Final Eclipse, hold the center alone for the time shown. Another champion inside contests the capture. Its fund comes from remaining contract and loot resources.
+do.relic	Hold it alone
+wrong.relic	Touch it once
+step.prizes	Inspect the prize split
+voice.training.prizes	Finish among the top three to earn a placement prize. Eligible players may also share unclaimed funds and forfeits. Compare those credits with the original cost of entry.
+do.prizes	Show prize split
+step.leave	What preserves secured earnings?
+voice.training.leave	Combat elimination preserves your earnings. Abandoning forfeits them to eligible players. Your ticket stays spent. Only intact armor up to your original stake can return.
+do.leave	Combat elimination
+wrong.leave	Abandoning
+step.disconnect	Choose a safe response to a lost connection
+voice.training.disconnect	If your connection drops, return within sixty seconds. Missing the deadline counts as leaving. Server downtime pauses that clock. A verified cancellation before settlement refunds your ticket and armor stake.
+do.disconnect	Reconnect
+wrong.disconnect	Leave permanently
+step.settle	Compare your net wallet change
+voice.training.settle	One settlement returns the payout to your test wallet. Subtract your ticket and stake to see what you gained or lost. A positive payout can still mean a loss.
+do.settle	Compare totals
+step.finish	Finish training
+voice.training.finish	Your training balance stays here. On the home screen, open your wallet for test funds, or play a free practice round. Return to this lesson whenever you like.
+do.finish	Finish training
+train.label	TRAINING   /   {0:00} OF {1:00}
+train.free	Free training   ·   Devnet test USDC
+train.again	Try again. Listen to the hint or reset this exercise.
+train.replay	Listen again
+train.working	Follow the cue
+train.reset	Reset step
+train.ok	Complete
+train.goal	{0}   ·   {1:0.0} m
+train.help	Move with the stick or WASD
+train.slot0	Space   /   X
+train.slot1	Q   /   LB
+train.slot2	E   /   RB
+train.slot3	R   /   Y
+train.hold	{0} of 2 credits   ·   {1:0.0} s
+train.ticks	#{0:00}   ·   Altar credit
+train.cost	Ticket
+train.armor	Armor value
+train.stake	Armor stake
+train.cache	Cache armor
+train.balance	Provisional
+train.plate	New plate
+train.earned	Credits left
+train.prize	Third place
+train.prizes	Place {0}
+train.settled	Settlement
+train.net	Net change
+train.ledger	EXERCISE LOG
+train.budget	TRAINING QUOTE
+train.contracts	Contracts
+train.loot	Loot
+train.final	Final prizes
+train.reserve	Reserve
+train.pot	Ticket pool
+train.unsecured	Carrying {0}   ·   At risk
+train.secured	Secured {0}
+train.outside	Outside the eclipse   ·   Return to safety
+train.stop	Save and leave training?
+train.restore	You can pick up this exercise from Home whenever you like.
+train.exit	Leave this replay?
+train.home	Practice and training never charge your wallet.
+train.end	End training
+train.ready	Loading training grounds
+train.zone	Eclipse radius   ·   {0:0} m
+train.skip	Skip step
+train.lesson	Training
+train.map.0	N   ·   Olympus
+train.map.1	E   ·   Japan
+train.map.2	S   ·   Andes
+train.map.3	W   ·   Egypt
+train.lost	Lost Relic
+train.center	Center relic
+train.forge	Available
+train.saved	Saving tutorial progress
+train.diamond	◆
+train.retry	Save again
+train.target	Aim here
+train.action	{0}   /   {1}
+train.hud	{0}   ·   {1}
+practice.ready	Opening practice
+practice.back	Exit practice
+error.SCENE_UNAVAILABLE	The arena could not open. Return to the menu and try again.
+train.meters	{0:0.0} m
+common.short	{0}…{1}
+wallet.available	AVAILABLE BALANCE
+wallet.checking	Checking your test wallet…
+wallet.requesting	Requesting test funds…
+wallet.address	Test wallet   /   {0}
+wallet.sol	Preview only. A connected wallet would need test SOL for network fees. No SOL is needed for this simulation.
+wallet.received	Added {0} to your test wallet.
+wallet.limit	The faucet becomes available below {0}.
+wallet.grant	Get {0}
+wallet.risk	Simulated funds stay in this queue. In a future mainnet match, a loss could cost both your ticket and your armor stake.
+wallet.recent	Recent activity
+wallet.none	No entries yet. Request test funds to add your first transaction.
+wallet.begin	Choose an armor stake
+stake.checking	Confirming the armor quote and joining the queue…
+stake.label	OPTIONAL   /   {0} – {1}
+stake.amount	Armor stake in test USDC
+stake.ticket	Entry ticket
+stake.total	Total from your test wallet
+stake.instant	Play now with bots
+stake.quote	Armor durability
+stake.diminishing	Each extra unit adds less protection. The server quotes the whole stake, then calculates combat durability per piece.
+stake.whole	Whole-stake quote
+stake.individual	IN COMBAT
+stake.durability	{0} durability
+stake.each	{0}   ·   {1} HP
+stake.zero	An unfunded piece absorbs nothing. Armor from all sources is capped at {0}. Broken value is at risk.
+piece.0	Head
+piece.1	Torso
+piece.2	Legs
+record.undated	Time unavailable
+record.format	MMM d, yyyy   HH:mm 'UTC'
+event.ticket	Ticket
+event.stake	Armor stake
+event.altar	Altar tick
+event.contract	Contract
+event.loot	Secured loot
+event.armorBuy	Armor purchase
+event.armorBreak	Break credit
+event.armorLost	Armor lost
+event.forfeit	Forfeited
+event.forfeitShare	Forfeit share
+event.prize	Final prize
+event.refund	Refund
+event.settlement	Settlement
+event.voided	Voided credit
+event.provisional	Provisional payout
+event.pendingRefund	Pending refund
+event.faucet	Test faucet
+event.cache	Cache armor
+event.relic	Final relic
+event.unclaimed	Unclaimed pool
+error.CHAMPION_NOT_FOUND	This champion is unavailable in this room.
+queue.found	ROOM FOUND
+queue.wait	SEEKING RIVALS
+queue.filled	{0} of {1} champions ready
+queue.fill	Forming a room of {0}
+queue.assigned	Initial assignment   ·   {0}
+queue.pair	Two players needed. Bots join after a minimum queue wait of {0}s.
+queue.reserved	Reserved pairs can receive bots after {0}s. Other rooms need four players.
+queue.bots	Empty seats fill with bots in {0}
+queue.humans	Waiting for more players
+queue.cancel	Cancel search
+queue.again	Try another search
+queue.pick	Choose a champion
+draft.assignment	Assigning
+draft.locking	Confirming your champion…
+draft.explain	Select a portrait to inspect abilities, then lock your champion or keep your assignment.
+draft.empty	Waiting for the room’s champion list.
+draft.taken	Locked by {0}
+draft.pick	Choose
+draft.mine	Assigned to you
+draft.locked	Locked for you
+draft.shared	Selection and payment share {0} seconds.
+draft.keep	Skip and keep {0}
+realm.Unknown	Unassigned
+pay.confirmed	PAYMENT CONFIRMED
+pay.heading	PAYMENT REQUEST
+pay.stop	Cancel this entry?
+pay.before	If funding has already closed, we’ll check the room before leaving. Once you have paid, leaving during a match can forfeit your earnings.
+pay.cancel	Cancel entry
+pay.enter	Enter the arena
+pay.pending	Waiting for the test wallet…
+pay.wait	Keep this screen open while we check your payment. Avoid submitting twice.
+pay.stopwait	Stop waiting
+pay.stopped	You stopped waiting. If you approve the payment in your wallet later, it still counts.
+pay.inflight	A payment may still be waiting in your wallet. Approve or reject it there before sending another.
+pay.wallet	From your test wallet   ·   {0}
+pay.risk	Only test funds are used here. In the planned mainnet version, a ticket and any broken armor could be lost. Leaving a paid match forfeits earnings.
+pay.simulate	Pay {0}
+pay.others	Waiting for the other payments. If funding expires, the cancelled room returns your entry.
+load.chosen	YOUR CHAMPION
+load.rivals	RIVALS
+load.identity	{0}   ·   {1}
+load.assets	ENTERING THE ECLIPSE
+load.wait	CONNECTING TO THE MATCH
+load.attach	PREPARING THE FIELD
+load.waiting	Arena ready   ·   Waiting for match
+load.ready	Arena ready   ·   Match ready
+load.percent	Arena assets   ·   {0}%
+tip.0	Carry each {0} bounty to a green sanctuary. Falling or abandoning first drops it.
+tip.1	An active purple altar pays {0} every {1} seconds of control.
+tip.2	Preparation lasts {0}. While its health floor holds, no champion can fall below 1 HP.
+tip.3	Camps and bosses grant XP or temporary powers. They never pay test USDC.
+tip.4	Losing a fight preserves secured earnings. Leaving while alive forfeits them, with no ticket refund.
+tip.5	Hold the center alone for {0} seconds to claim a funded Final Eclipse relic.
+load.actors	Champions and creatures   ·   {0} / {1}
+mode.guided	Guided demo   ·   Test USDC only
+phase.Funding	Funding
+phase.Delegating	Delegating
+phase.Preparation	Preparation
+phase.Combat	Combat
+phase.SuddenDeath	Sudden death
+phase.Ending	Deciding places
+phase.Settling	Settling
+phase.Settled	Settled
+phase.Cancelled	Cancelled
+phase.Open	Open
+hud.wait	Waiting for arena data
+hud.exposed	Empty
+hud.durability	{0} DP
+hud.contracts	Contracts   {0}
+hud.clock	{0}    ·    {1}
+hud.clockZone	{0}    ·    {1}    ·    {2} m
+hud.earnings	{0}   ·   Provisional
+hud.carry	Carrying {0}   ·   {1}   ·   Find green
+hud.relic	Center   {0}/{1} s   ·   {2}
+hud.options	Match menu
+hud.unpaused	The match keeps running while this panel is open.
+hud.inputs	Move with the stick, WASD or arrows. Attack with Space or the large icon. Tap Q, E or R (2–4) to auto-aim offensive skills. Hold and release to aim with the mouse. Tap a skill to target the nearest enemy or drag to aim. On a controller use the left stick, X, the bumpers and Y.
+hud.abandon	Abandon match
+hud.abandonQuestion	Leave your champion behind?
+hud.risk	The match continues. Other players split your {0} in earnings and excess armor. You get back up to {1} in intact armor at settlement. Your {2} ticket is nonrefundable.{3}
+hud.riskOne	You drop one pickup.
+hud.riskMany	You drop {0} pickups.
+hud.purse	Match ledger
+hud.unsettled	Provisional earnings
+hud.gear	Current armor value
+hud.settle	These entries are provisional until the match settles. DP measures durability. Only intact armor up to your initial stake can return if you abandon.
+hud.map	Arena map
+hud.next	Next champion
+hud.spectate	Watching   ·   {0}
+legend.0	You
+legend.1	Loot and armor caches
+legend.2	Secure loot or buy armor
+legend.3	Village forge
+legend.4	Altar of Faith
+legend.5	Lost Relic
+legend.6	Rival or center relic
+legend.7	Camps and bosses
+legend.8	Ally
+name.AltarOfFaith	Altar of Faith
+name.LostRelic	Lost Relic
+name.DivineAlliance	Divine Alliance
+name.Explorer	Explorer
+name.Guardian	Guardian
+name.ChampionHunt	Champion Hunt
+goal.AltarOfFaith	Earn {0} per {1} s on purple. Leaving pauses the clock. Up to {2} payments per contract.
+goal.LostRelic	Carry the orange Lost Relic to a sanctuary.
+goal.DivineAlliance	Agree on a split and stand together at one altar.
+goal.Explorer	Discover the assigned locations.
+goal.Guardian	Protect the marked objective.
+goal.ChampionHunt	Eliminate the assigned rival in combat.
+goal.unknown	Check the objective with the host.
+book.title	Divine Contracts
+book.public	Public
+book.private	Personal
+book.accept	Accept
+book.joined	Accepted
+book.done	Completed
+book.expired	Expired
+book.ticks	{0}   ·   {1}/{2} ticks   ·   {3} across all players
+book.count	{0}   ·   {1} accepted
+book.none	No active contracts. Watch for the next offer.
+book.noPrivate	No personal offers. The prototype issues public contracts automatically.
+book.divide	Share reward
+split.clock	Offer expires in {0}
+split.pool	Contract ends in {0}
+split.expired	Offer expired. Propose another split.
+split.locked	Split locked
+split.rule	Move 10% at a time between your share and a partner’s.
+split.invite	At least one more player must accept this contract. Practice bots do not negotiate. Try a guided alliance to see both sides.
+split.agree	Agree
+split.decline	Decline
+split.wait	Considering
+split.yes	Agreed
+split.none	Outside split
+split.part	{0}%   ·   {1}
+split.less	−10%
+split.more	+10%
+split.send	Propose split
+split.finish	Everyone in the split must agree. Then meet at the same altar.
+error.SPLIT_INVALID	Include yourself and a partner. Use positive shares in steps of 10% that add up to 100%.
+error.NOT_ACCEPTED	A partner must accept the contract first.
+forge.shop	Forge
+forge.near	Forge here
+forge.instant	Choose a plate to buy instantly with provisional earnings. Keep your remaining balance in mind.
+forge.channel	Demo rule. Hold still for {0} s to forge a plate. You can interrupt before it finishes.
+forge.stop	Interrupt forging
+forge.timing	Forging   ·   {0} s
+forge.still	Stay at the forge
+forge.interrupt	Forge interrupted. No test USDC was spent.
+forge.cap	{0}  /  {1}
+forge.ready	You’re in reach of a forge.
+forge.full	Armor cap
+forge.short	Need earnings
+forge.earn	Earn more in this match. The Forge only spends provisional earnings.
+forge.empty	No plates available.
+forge.buy	Buy   ·   {0}
+plate.plate-s	Light plate
+plate.plate-m	Reinforced plate
+plate.plate-l	Heavy plate
+plate.plate-xl	Divine plate
+plate.fallback	Armor plate
+ending.tie	If several champions survive, the prototype ranks survivors by damage dealt. A tie keeps their existing order.
+hud.pickup	Loot carried. Reach a green sanctuary to secure it.
+hud.wave	New loot appeared. Look for gold dots.
+hud.dropped	Carried loot dropped on the map.
+hud.posted	{0}   ·   {1}
+hud.rivalRelic	A rival captured the center relic.
+hud.unlock	Lv {0}
+hud.reviewAgain	Review updated totals
+hud.restored	Reconnected. Your match is up to date.
+rejoin.kicker	CONNECTION INTERRUPTED
+rejoin.try	Reconnect now
+rejoin.home	Check from Home
+rejoin.wait	Recovering the match   ·   {0}
+rejoin.left	Resume window   ·   {0}
+rejoin.risk	Guided scenario. Missing the window forfeits earnings and drops carried loot. Intact armor can return up to your stake.
+rejoin.safe	The arena keeps moving. Try to reconnect before the window ends. Losing a connection alone does not count as leaving this prototype.
+rejoin.expired	The recovery window ended. Check again or return Home. Only an explicit exit counts as abandonment here.
+fallen.kicker	COMBAT ELIMINATION
+fallen.pending	Placement pending
+fallen.safe	You keep your {0} in provisional earnings. Final prizes and armor are calculated at settlement.
+fallen.spectate	Watch the survivors or leave spectator view. Either choice preserves your earnings.
+fallen.exit	Leave spectator view
+abandon.kicker	FORFEITURE
+abandon.timeout	The reconnect window expired.
+abandon.protected	Armor protected for settlement
+abandon.exit	Your champion left the match.
+abandon.rules	Eligible players share your earnings and any armor above your original stake. You lose the ticket. Intact armor can return up to your stake.
+abandon.wait	The return is part of one final settlement. Check Home or match history after the battle.
+ending.rank	Place {0} of {1}
+ending.ascend	DIVINE ASCENSION
+ending.return	THE ECLIPSE PASSES
+ending.crown	{0} holds the sanctuary. Your pantheon takes the field.
+ending.loss	{0} returns to the realm. What you secured in battle still counts.
+ending.paid	{0} provisional payout
+ending.places	View results
+ending.order	STANDINGS   /   PAYOUT
+ending.account	YOUR PROVISIONAL TOTAL
+ending.number	#{0}
+ending.noPlace	Unplaced
+ending.self	You
+ending.winner	WINNER
+ending.payTotal	Total paid to players
+ending.continue	Return to battle
+ending.provisional	The match ledger stays provisional here. Check settlement for the final wallet credit.
+ending.prize	Placement prize
+ending.gear	Armor returned
+ending.other	Other credits
+ending.spent	Other spending
+ending.credit	Payout
+ending.debit	Ticket and stake
+ending.net	Wallet change
+ending.expected	Expected change
+ending.none	Standings are unavailable for this match.
+ending.settle	Check settlement
+cancel.kicker	ENTRY REVERSED
+cancel.wait	We’re waiting for a cancellation receipt.
+cancel.failure	The server reported a verified failure. Cancellation rules apply. There is no abandonment penalty.
+cancel.expired	Funding expired before all entries were confirmed.
+cancel.early	The entry was cancelled before payment.
+cancel.host	The host cancelled this match. Only confirmed refund entries appear below.
+cancel.paid	The prototype returns the ticket and stake together on cancellation.
+cancel.free	No charge was collected from your wallet.
+settle.kicker	ONE MATCH   /   ONE SETTLEMENT
+settle.pending	Checking the payout and wallet credit…
+settle.delayed	Still pending
+settle.failed	Couldn’t verify the receipt
+settle.retry	Check again without paying again. Your result stays in history.
+settle.complete	Settlement confirmed
+settle.amount	{0} returned to your test balance.
+settle.bank	The server credited your simulated balance. You can review the entries in Transactions.
+settle.link	Transaction link unavailable
+settle.empty	No settlement receipt is available yet.
+log.all	ALL ACTIVITY
+log.entry	ID   {0}
+log.unknown	Time unavailable
+log.time	{0:MMM d, yyyy   HH:mm:ss} UTC
+log.hint	Wallet transfers and provisional entries appear separately.
+log.empty	No entries here
+log.begin	A faucet grant or ticket payment will appear here.
+log.filter	Change the filter to see other entries.
+log.tab0	All events
+log.tab1	Wallet
+log.tab2	Armor
+log.tab3	Forfeits
+log.tab4	Rewards
+event.other	Match entry
+history.recent	MATCHES   /   NEWEST FIRST
+history.none	Your first match awaits
+history.start	Finished matches and cancellations will appear here. Training and practice do not affect your record.
+history.cancelled	Cancelled
+history.abandon	Abandoned
+history.summary	SETTLEMENT SUMMARY
+history.unavailable	Receipt unavailable
+profile.record	BATTLE RECORD
+profile.first	No completed battles yet.
+profile.empty	Play a match to see placements, earnings, your most played champion and pantheon. Cancellations do not count.
+profile.games	Matches
+profile.wins	Wins
+profile.favorite	Favorite champion
+profile.faith	Favorite pantheon
+profile.earned	Earnings after purchases
+profile.unconfirmed	Unconfirmed matches are excluded from your totals. Check their status in History.
+profile.placements	Placements   ·   finishes at each rank
+ranking.global	GLOBAL PANTHEON SCORE
+ranking.guide	GUIDED SCOREBOARD
+ranking.local	OFFLINE PANTHEON SCORE
+ranking.note	The winning player earns one win for their pantheon. Bot wins do not count.
+ranking.none	No ranked wins yet
+ranking.start	The first player victory will put a pantheon on this board.
+ranking.score	{0} wins
+guide.next	Next page
+guide.missing	Guide unavailable
+guide.retry	Return to the sanctuary to refresh the rules.
+bookpage.0	Your wallet
+bookpage.1	Divine Contracts
+bookpage.2	Objectives
+bookpage.3	Battle phases
+bookpage.4	The five regions
+bookpage.5	Camps and bosses
+bookpage.6	Armor
+bookpage.7	Leaving a match
+topic.wallet	What a ticket buys
+codex.wallet	Each of {1} players pays {0} to enter, funding a {2} pot. Armor stakes are separate. Simulated play uses a test balance. Wallet matches use test USDC on Solana Devnet. Neither has real value.
+topic.pot	Follow the pot
+codex.pot	Tickets set aside {0} for contracts, {1} for loot, {2} for final prizes and {3} for the platform reserve. Players share a limited pool. One credit cannot be paid twice.
+topic.credits	Where earnings come from
+codex.credits	Hold altars, complete contracts, secure loot, break rival armor, capture the funded relic or place in the top three. Eligible players can share forfeited or unclaimed funds. Caches grant armor only.
+topic.prizes	Divine Ascension
+codex.prizes	The first three places receive {0}%, {1}% and {2}% of the final prize fund. Broken armor can add to that fund. Check the results for the actual amounts. The provisional ledger becomes one wallet credit at settlement.
+topic.mainnet	Your wallet would be at risk
+codex.mainnet	A future mainnet match could take real USDC from your own wallet and pay winnings back to it. This build uses test USDC. If a {0} ticket and {1} stake yield no rewards or intact armor, your loss is {2}. Winnings are never guaranteed.
+topic.contracts	Read the contract board
+codex.contracts	Public offers rotate every {0} s until {2}. Each offer has a {1} s lifetime and a reserved budget. Altar, relic and alliance offers are in the rotation. Personal contracts appear only in guided previews.
+codex.contract	Up to {0}. {1} {2}
+codex.ticks	Moving away stops new payments. You keep earlier credits unless you abandon.
+codex.orange	This is separate from the Final Eclipse relic.
+codex.futurecontract	This objective is part of the design and can be previewed in the guide.
+topic.contractDesign	Planned contract changes
+codex.contractDesign	Altar control pays every {0} s. Carry the Lost Relic to a sanctuary. All partners have {1} s to agree to an alliance split. Meet at the same altar.
+topic.altars	Read the purple rings
+codex.altars	Each realm has a regional altar. Check the contract board before crossing the ring. While the contract is active, stand inside to collect its remaining ticks.
+topic.loot	Bounty waves
+codex.loot	The arena has {0} loot drops worth {1} each. Look for {2} new gold dots every {3} s until all have appeared. Step onto a dot to carry it. A white rim marks your cargo.
+topic.sanctuary	Green is safe delivery
+codex.sanctuary	Enter a green sanctuary to move carried loot into your provisional earnings. Regional sanctuaries also offer armor. The pink villages sell armor but do not secure your loot.
+topic.relic	The Final Eclipse
+codex.relic	At {0}, available contract and loot funds move to the central relic. Red marks its capture area. An uncontested hold needs {1} s. Check the capture ring before committing.
+topic.caches	Armor before combat
+codex.caches	A gold diamond marks a cache. The first champion there gains {0} of armor. It costs nothing to collect and adds no spendable balance.
+topic.prepare	Preparation
+codex.prepare	Your opening window is {0}. Explore new ground, practice fighting and collect resources. H2 unlocks at {1} XP and your Ultimate at {2} XP. Abilities use cooldowns.
+topic.combat	Combat
+codex.combat	Eliminations and armor damage are now possible. Watch regional warnings {1} s before each event. Fight inside the safe zone. The combat deadline is {0} from the start of preparation.
+topic.final	Closing ground
+codex.final	At {0}, the central objective becomes the focus. The ring eventually shrinks to {1} m. Damage outside it increases. Stay mobile and time your return.
+topic.sudden	Sudden death
+codex.sudden	Survivors have up to {0} more seconds. {1} Exact ties share places and split the prizes.
+topic.north	North   /   Olympus
+codex.north	Stick to the paths near storm clouds. A charged patch off the trail costs {0:0%} of maximum health each second. A lightning strike during a regional event costs {1:0%}. Watch the warning.
+topic.east	East   /   Japanese shrines
+codex.east	Bamboo and tall grass break enemy targeting. Attacking reveals you for {0} s. During {1} s of fog, nearby silhouettes are easier to read than distant targets.
+topic.south	South   /   The Andes
+codex.south	Gain {0} m of sight on high ground. Terraces improve vision without changing attack power. If a path collapses, take an alternate stairway during the {1} s closure.
+topic.west	West   /   Egyptian desert
+codex.west	Leaving the road for sand slows you by {0:0%}. Reeds can conceal you. A sandstorm restricts sight for {1} s. Locate the oasis before taking a shortcut.
+topic.heart	Center   /   Eclipse Sanctuary
+codex.heart	Four roads meet at the neutral sanctuary. Learn the routes to the altars and the orange Lost Relic marker. At the end, return to the red center for the funded relic.
+topic.minor	Experience comes from play
+codex.minor	Minor camps give {0} XP once. Discovering a region gives {1} XP. A champion elimination gives {2} XP. Creatures return to their camps if pulled too far.
+topic.buff	The buff camp
+codex.buff	Clear the regional buff camp to cut cooldowns by {0:0%} for {1} s. The first clear pays {2} XP. The camp returns after {3} s.
+topic.boss0	Olympus   /   Cyclops
+codex.boss0	Claim the last hit for {0} XP. Strength raises damage by {1:0%} for {2} s. Dodge its special attack before moving in.
+topic.boss1	Japan   /   Oni
+codex.boss1	Claim the last hit for {0} XP. The blessing raises healing power by {1:0%} for {2} s. A rival can steal the final hit.
+topic.boss2	Andes   /   Amaru
+codex.boss2	Claim the last hit for {0} XP. Vitality raises maximum health by {1:0%} for {2} s. The Amaru appears only once.
+topic.boss3	Egypt   /   Sphinx
+codex.boss3	Claim the last hit for {0} XP. Resistance cuts incoming damage by {1:0%} for {2} s. Save a skill for the last hit.
+topic.stake	What armor protects
+codex.stake	Stake up to {0} at entry. The cap during play is {1}. Each extra unit buys less durability than the one before it. In combat, the head, torso and legs each have a durability meter. Remaining intact value returns at settlement.
+topic.break	When a plate breaks
+codex.break	Attackers share {0}% in proportion to damage. The prize fund receives {1}% and the reserve receives {2}%. If no attacker is credited, the broken plate goes to the prize fund.
+topic.forge	Buy at a forge
+codex.forge	Stand in a pink village or beside a regional sanctuary. Spend provisional earnings to buy a plate immediately. Available prices are {0}. The purchase reduces your spendable earnings.
+codex.join	,
+topic.forgeDesign	Channeling a plate
+codex.forgeDesign	The guided forge takes {0} s. Moving, fighting or cancelling interrupts it. Your earnings stay untouched until the channel finishes.
+topic.leave	Abandonment
+codex.leave	Leaving while alive transfers all credited earnings and excess armor to eligible participants. Only intact armor up to the stake can return. The ticket stays spent and unsecured loot drops.
+topic.fall	Combat elimination
+codex.fall	Secured credits survive combat elimination. Carried loot falls on the map. Watch the survivors or leave spectator view. You can check the final payout in history.
+topic.refund	Cancellation
+codex.refund	When the prototype cancels a funded room, it returns the ticket and stake. Unfunded players have no debit to reverse. A verified failure and a voluntary exit have different outcomes.
+topic.window	Planned reconnect rule
+codex.window	The current prototype accepts an explicit exit. A dropped connection alone does not forfeit earnings. The guided scenario shows what happens under the planned {0} s deadline if a player fails to reconnect.
+guide.traveler	Traveler
+preview.AltarOfFaith	Hold an altar for {0} seconds per tick.
+preview.LostRelic	Bring the orange relic to a green sanctuary.
+preview.Guardian	Approach the shrine and strike its attacker.
+preview.Explorer	Reach the Olympus altar on the north road.
+preview.ChampionHunt	Eliminate the nearby rival in combat.
+preview.split	Both partners must agree before the timer ends. Stand together on the Olympus altar to complete the demonstration.
+demo.title	Guided demo
+demo.scope	Explore planned rules with test USDC. Take control at any time. Choosing a chapter starts a fresh example and leaves your own wallet and history untouched.
+demo.heading	{0:00}   {1}
+demo.status	{0}   /   {1:00}   {2}
+demo.auto	AUTO
+demo.manual	MANUAL
+demo.note	Guided preview  ·  Test USDC only
+demo.fast	Reconnect window shown at 5× speed
+demo.jump	Chapters
+demo.take	Take control
+demo.play	Autoplay
+demo.begin	Start from the wallet
+demo.next	Next chapter
+demo.restart	Restart
+demo.Wallet	Wallet to arena
+demo.Altar	Altar of Faith
+demo.Delivery	Lost Relic
+demo.Alliance	Divine Alliance
+demo.Explorer	Explorer
+demo.Guardian	Guardian
+demo.ChampionHunt	Champion Hunt
+demo.Loot	Secure loot
+demo.Forge	At the forge
+demo.Break	Armor break
+demo.Warning	Regional warning
+demo.Eclipse	Eclipse damage
+demo.Relic	The Final Eclipse
+demo.Forfeit	Voluntary exit
+demo.Expiry	Missed reconnect
+demo.Drop	Combat defeat
+demo.SuddenDeath	Sudden death
+demo.Victory	Last one standing
+demo.Settlement	Settlement retry
+demo.Rankings	Pantheon standings
+demo.tip.Wallet	Earn your first altar tick.
+demo.tip.Altar	Accept the contract. Stand inside the circle.
+demo.tip.Delivery	Pick up the orange relic.
+demo.tip.Alliance	Confirm a split before the timer runs out.
+demo.tip.Explorer	Visit the Olympus altar.
+demo.tip.Guardian	Defend the sanctuary. Hit the intruder.
+demo.tip.ChampionHunt	Take down your marked rival.
+demo.tip.Loot	Collect the loose loot.
+demo.tip.Forge	Stay still to finish forging. Damage interrupts.
+demo.tip.Break	Break the rival’s armor to earn a credit.
+demo.tip.Warning	Watch the region before the event begins.
+demo.tip.Eclipse	Move inside the shrinking safe zone.
+demo.tip.Relic	Hold the center. Damage resets your hold.
+demo.tip.Forfeit	Leaving costs earnings and excess armor.
+demo.tip.Expiry	A missed return can cost your earnings.
+demo.tip.Drop	Defeat drops carried loot. Credits stay yours.
+demo.tip.SuddenDeath	Watch the final clock and tie-break.
+demo.tip.Victory	Defeat the last rival.
+demo.tip.Settlement	Watch a delayed transfer recover.
+demo.tip.Rankings	See a win count for your pantheon.
+demo.tip.Holding	Keep holding the altar.
+demo.hold	One tick every {0}s   ·   Paid ticks  {1}
+demo.tip.Return	Bring it to the green sanctuary.
+demo.tip.Together	Split agreed. Stand together at the altar.
+demo.tip.Again	Interrupted. Try again and stay still.
+demo.tip.Reset	Hit taken. The capture starts again.
+demo.tip.Safe	Watch the zone and your health.
+demo.tip.Equipped	Armor added. Check the three pieces.
+demo.tip.Shared	Both partners received their agreed shares.
+demo.tip.Credited	Open your balance to inspect the credit.
+demo.tip.Expired	Contract expired. Restart to try again.
+pay.delegating	All four tickets are in. Preparing the delegated match ledger…
+voice.intro.shadow	The eclipse began without a sound.
+voice.intro.cross	In four distant realms, the same shadow fell.
+voice.intro.olympus	On Olympus, the gods watched the sky go dark.
+voice.intro.zeus	Athena raised her shield. Zeus answered with thunder.
+voice.intro.egypt	Along the Nile, the sun vanished from the water.
+voice.intro.ra	Ra, the sun god, took the last ember of their light.
+voice.intro.japan	In Japan, the wind fell still among the shrines.
+voice.intro.amaterasu	The gods turned to Amaterasu, and her mirror shone.
+voice.intro.andes	At noon, night fell on the terraces of the Andes.
+voice.intro.inti	The Inca gods gathered. Inti lifted the sun above them.
+voice.intro.gift	Each pantheon gave its champion a share of its power.
+voice.intro.roads	Four roads now led to a place that belonged to no one.
+voice.intro.race	Down the mountain. Across the river. Through the gates.
+voice.intro.center	Four champions reached the Eclipse Sanctuary.
+voice.intro.last	Only one would carry victory home.
+voice.intro.call	Which pantheon will you lead?
+intro.continue	Continue to the menu
+film.Olympus	Mount Olympus
+film.Egypt	The Nile
+film.Japan	The shrines of Japan
+film.Andes	The Andes
+film.Sanctuary	Eclipse Sanctuary
+bridge.balance	Provisional   {0}\nArmor   {1}
+bridge.away	Look for a pink village or a green sanctuary.
+bridge.lost	The server stopped responding. Return to the menu to check your match.
+bridge.return	Return to menu
+bridge.done	{0}\nPayout   {1}
+bridge.center	Hold the center alone. Capture progress   {0} s
+bridge.cache	Reach a square gold cache first for armor.
+bridge.altar	Stand on an active purple altar to earn test USDC.
+bridge.find	Collect the orange relic and carry it to a sanctuary.
+bridge.goal	Bring gold pickups to a green sanctuary. Buy armor at pink villages.
+bridge.captured	The center relic has been claimed.
+trial.tag	WAR OF THE PANTHEONS
+trial.begin	Begin trial
+trial.help	WASD  /  ARROWS      •      TAP OR HOLD TO MOVE
+trial.name	INTI    /    FREE TRAINING
+trial.logo	Divine\nEclipse
+trial.find	Find the golden relic. Carry it to the turquoise gate in {0} seconds. The moving shadow slows you.
+trial.pause	Trial\npaused
+trial.carry	Take the relic to the turquoise gate.
+trial.pickup	Reach the floating golden relic.
+trial.won	Relic\nsecured
+trial.lost	Time\nis up
+trial.finish	You reached the sanctuary in {0:0.00} seconds.
+trial.miss	The eclipse caught you. Try a wider route around the shadow.
+trial.again	Play again
+trial.best	BEST TIME    {0:0.00} s
+trial.free	TRAINING   /   FREE ENTRY
+trial.gate	02    Reach the turquoise gate
+trial.relic	01    Collect the golden relic
+trial.seconds	{0:0.0} s
+trial.mute	Sound off
+trial.sound	Sound on
+practice.pause	Pause
+practice.heading	DIVINE ECLIPSE    /    ARENA PRACTICE
+practice.select	Choose a champion
+practice.ai	AI champions
+practice.few	3
+practice.many	11
+practice.enter	Enter arena
+practice.keyboard	WASD or arrows to move    ·    Hold Space to attack    ·    Tap Q/E/R to auto-aim · Hold to aim manually
+practice.drag	Drag a skill to aim    ·    Tap to assist
+practice.skip	Skip to combat
+practice.west	DESERT
+practice.north	OLYMPUS
+practice.south	ANDES
+practice.east	SHRINES
+practice.legend	Gold dots for loot   ·   Squares for caches\nPink shops   ·   Green sanctuaries\nPurple altars   ·   Red rivals   ·   Gray creatures
+practice.resume	Resume
+practice.restart	Restart practice
+practice.choose	Change champion
+ability.Zeus.0	Divine Spark
+ability.Zeus.1	Chain Lightning
+ability.Zeus.2	Electric Field
+ability.Zeus.3	Fury of Olympus
+ability.Poseidon.0	Trident Strike
+ability.Poseidon.1	Sea Barrier
+ability.Poseidon.2	Impact Wave
+ability.Poseidon.3	Wrath of the Ocean
+ability.Ares.0	War Slash
+ability.Ares.1	Martial Charge
+ability.Ares.2	Devastating Strike
+ability.Ares.3	Spartan Fury
+ability.Athena.0	Spear of Wisdom
+ability.Athena.1	Aegis Shield
+ability.Athena.2	Tactical Inspiration
+ability.Athena.3	Protection of Olympus
+ability.Ra.0	Solar Ray
+ability.Ra.1	Solar Sphere
+ability.Ra.2	Blinding Flash
+ability.Ra.3	Crown of the Sun
+ability.Horus.0	Celestial Strike
+ability.Horus.1	Protective Wings
+ability.Horus.2	Falcon’s Descent
+ability.Horus.3	Guardian of the Sky
+ability.Neith.0	Divine Arrow
+ability.Neith.1	Trap of Destiny
+ability.Neith.2	Precision Shot
+ability.Neith.3	Threads of Fate
+ability.Anubis.0	Funerary Projectile
+ability.Anubis.1	Seal of the Underworld
+ability.Anubis.2	Spirit Drain
+ability.Anubis.3	Judgment of Souls
+ability.Tsukuyomi.0	Lunar Fragment
+ability.Tsukuyomi.1	Night Mirage
+ability.Tsukuyomi.2	Lunar Eclipse
+ability.Tsukuyomi.3	Eternal Night
+ability.Raijin.0	Thunderous Strike
+ability.Raijin.1	Resonant Drum
+ability.Raijin.2	Electric Armor
+ability.Raijin.3	Storm of the Heavens
+ability.Susanoo.0	Wind Slash
+ability.Susanoo.1	Storm Step
+ability.Susanoo.2	Cyclonic Slash
+ability.Susanoo.3	Divine Tempest
+ability.Amaterasu.0	Radiant Light
+ability.Amaterasu.1	Solar Blessing
+ability.Amaterasu.2	Sacred Mirror
+ability.Amaterasu.3	Celestial Dawn
+ability.Inti.0	Flame of the Intihuatana
+ability.Inti.1	Solar Explosion
+ability.Inti.2	Circle of Light
+ability.Inti.3	Fury of the Sun
+ability.Viracocha.0	Scepter of Creation
+ability.Viracocha.1	Ancestral Wall
+ability.Viracocha.2	Primordial Impact
+ability.Viracocha.3	Genesis of the World
+ability.Supay.0	Claw of Ukhu Pacha
+ability.Supay.1	Shadow Step
+ability.Supay.2	Mark of the Underworld
+ability.Supay.3	Descent into Ukhu Pacha
+ability.Pachamama.0	Earth Fragment
+ability.Pachamama.1	Ancestral Roots
+ability.Pachamama.2	Blessing of the Earth
+ability.Pachamama.3	Rebirth of Nature
+wild.Harpy	Harpy
+wild.Cyclops	Cyclops
+wild.Kappa	Kappa
+wild.Oni	Oni
+wild.Condor	Condor
+wild.Puma	Puma
+wild.Amaru	Amaru
+wild.Scarab	Scarab
+wild.Sphinx	Sphinx
+input.0	Space
+input.1	Q
+input.2	E
+input.3	R
+practice.stats	{0:N0} HP    ·    {1:0.#} m/s
+practice.range	{0:0.#} m basic range
+practice.cast	Release to cast
+practice.defeat	Defeated
+practice.complete	Practice complete
+practice.paused	Practice paused
+practice.summary	{0} XP    ·    {1} camps    ·    {2} eliminations
+practice.max	{0} XP   ·   Max level
+practice.xp	{0} / {1} XP
+practice.shielded	{0} / {1}   +{2}
+practice.combat	Combat    {0} m
+practice.cool	{0:0.0}
+practice.divider	·
+practice.until	{0} {1}s
+shape.Melee	Melee
+shape.Bolt	Projectile
+shape.Dash	Dash
+shape.Area	Area
+shape.Trap	Trap
+shape.Self	Self
+shape.Allies	Allies
+shape.Ally	Self or ally
+skill.damage	{0:0} damage
+skill.heal	{0:0} healing
+skill.shield	{0:0} shield
+skill.guard	Protection
+skill.chain	{0} + chain
+skill.slow	{0} + slow
+skill.root	{0} + root
+skill.blind	{0} + blind
+skill.selfHeal	{0} + heal
+skill.drain	{0} + drain
+skill.haste	{0} + haste
+skill.expose	{0} + expose
+skill.rate	{0:0.#}/s
+skill.recast	{0:0.#}s
+skill.summary	{0}   ·   {1}   ·   {2}
+ground.0	Olympus
+ground.1	Shrines
+ground.2	Andes
+ground.3	Desert
+ground.4	Sanctuary
+ground.storm	Storm damage
+ground.high	High ground
+ground.hide	Concealed
+ground.sand	Sand  −{0:0%} speed
+ground.trail	Trail
+ground.outside	Outside the Eclipse
+ground.soon	{0} in {1}s
+weather.0	Lightning
+weather.1	Fog
+weather.2	Landslide
+weather.3	Sandstorm
+blessing.0	Strength
+blessing.1	Healing
+blessing.2	Vitality
+blessing.3	Resistance
+status.Cooldowns	Cooldowns
+status.Shield	Shield
+status.Slowed	Slowed
+status.Haste	Haste
+status.Fortified	Fortified
+status.Exposed	Exposed
+status.Blinded	Blinded
+status.Rooted	Rooted
+status.Revealed	Revealed
+practice.begin	Explore regions and clear camps for XP
+practice.fight	Combat begins   ·   Alliances have ended
+practice.need	Unlock at {0} XP
+practice.ground	Aim at clear ground
+practice.returning	Returning
+practice.plate	{0}  {1}
+practice.buff	{0}  +
+gain.second	Level {0}   ·   Second ability unlocked
+gain.ultimate	Level {0}   ·   Ultimate unlocked
+gain.level	Level {0}   ·   HP, damage and healing increased
+gain.xp	+{0} XP
+gain.blessing	{0} blessing   ·   {1}s
+gain.buff	Cooldowns reduced   ·   {0}s
+gain.dodge	{0}   ·   Dodge the marked area
+practice.gamepad	D-pad to choose   ·   Bumpers to set rivals   ·   A to play   ·   B to exit
+practice.padFight	X to attack   ·   LB, RB and Y for abilities   ·   Start to pause
+practice.padPause	A to resume    ·    X to restart    ·    Y to choose
+practice.padDone	A to restart    ·    Y to choose
+status.checking	PLEASE WAIT
+status.unavailable	NO DATA
+restored.Boot	The game is ready.
+restored.Error	The game is ready again.
+restored.Update	Version check passed. You can play.
+restored.Maintenance	Maintenance has ended. Welcome back.
+restored.Offline	Connection restored.
+missing.Boot	No game configuration was returned. Check for a connection and try again.
+missing.Error	There are no details for the last interruption. Reload to check your session.
+missing.Offline	No connection information is available. Check your network, then try again.
+missing.Maintenance	There’s no service update yet. Try again in a moment.
+missing.Update	The version check returned no information. Try again before entering.
+missing.Intro	The introduction is missing from this installation. Continue to the menu.
+missing.Title	The title art is missing. Check the installation and reload.
+missing.Notice	The test USDC terms are missing. Sign-in is locked until they are available.
+missing.SignIn	No sign-in methods are available. Return to the title screen to try again.
+missing.Setup	No countries are available. Reload the profile choices to continue.
+missing.Tutorial	No lessons are available. You can resume training when the arena is ready.
+missing.Practice	There are no practice champions to select. Return Home to reload the arena.
+missing.Home	No profile details are available. Refresh your session to continue.
+missing.Wallet	Wallet information hasn’t arrived. Return Home and refresh your session.
+missing.Stake	No armor quote is available. Return Home and check the entry rules again.
+missing.Queue	No seats have been assigned yet. Check matchmaking from Home.
+missing.Draft	No champion choices have arrived. Check the room again before funding closes.
+missing.Payment	No payment summary is available. Check the room from Home before signing.
+missing.Loading	The roster hasn’t arrived. Return Home to check the match status.
+missing.Match	No arena snapshot is available. Resume the match from Home.
+missing.Reconnecting	No recent position is available. Reconnect to request a fresh snapshot.
+missing.Abandoned	Your forfeit breakdown hasn’t arrived. Check the receipt in History once the match ends.
+missing.Eliminated	Placement is pending. Check the result from Home after the last battle.
+missing.SuddenDeath	There’s no final order yet. Return to the arena to follow the last battle.
+missing.Victory	Your match receipt hasn’t arrived. Check the standings again.
+missing.Defeat	Your match receipt hasn’t arrived. Check the standings again.
+missing.Cancelled	No refund breakdown is available. Check History for the cancellation receipt.
+missing.Settings	No preferences are available. Return to the menu and reopen Settings.
+missing.Credits	The credits and license notices are missing. Check the installation.
+status.Update	CLIENT VERSION
+status.Error	SESSION INTERRUPTED
+status.Offline	OFFLINE
+status.Maintenance	TEMPORARY OUTAGE
+status.Boot	VERSION CHECK
+status.Title	TITLE ART
+status.Notice	TEST USDC NOTICE
+status.Tutorial	TRAINING SCENE
+status.Practice	PRACTICE SCENE
+status.Intro	OPENING FILM
+status.Settings	PREFERENCES
+status.Credits	LICENSE NOTICES
+status.Victory	FINAL STANDINGS
+status.Defeat	FINAL STANDINGS
+status.Eliminated	PLACEMENT
+status.SuddenDeath	FINAL PHASE
+status.Match	MATCH STREAM
+status.Abandoned	FORFEIT SUMMARY
+status.Cancelled	REFUND STATUS
+hud.operator	Awaiting the host’s final result
+hud.waitResult	The battle has ended. You can wait here or check your match from Home. Returning Home after battle doesn’t forfeit your earnings.
+error.TREASURY_RESERVE	New Devnet entries are paused while the server checks its test funds. No ticket has been charged.
+error.TREASURY_NOT_SET	The server has no Devnet treasury address. Contact the operator.
+error.PHONE_REQUIRED	Use Phantom on mobile or a supported desktop browser extension. The desktop app uses simulated play.
+error.WALLET_CONNECT	Open your wallet, select Solana Devnet and approve the connection.
+error.WALLET_TIMEOUT	Your wallet did not respond. Open it on Devnet and try again.
+error.USE_DEVNET_FAUCET	Request test USDC from the Circle faucet on Solana Devnet.
+error.BAD_LOADOUT	Choose one available tier for each armor slot.
+devnet.lead	Solana Devnet wallet
+devnet.today	Use test USDC only. Switch your wallet to Solana Devnet. Your keys stay in the wallet app, where you approve sign-in and payment. These test tokens have no real value.
+devnet.connect	Connect wallet
+devnet.cancel	Cancel connection
+devnet.balance	{0:0.#########} test SOL available for fees
+devnet.faucet	The faucet buttons copy your public address. Paste it into the site and select Solana Devnet. You need test SOL and test USDC.
+devnet.sol	Get test SOL
+devnet.copy	Copy wallet address
+devnet.usdc	Get test USDC
+devnet.refresh	Refresh balances
+devnet.settlement	Review the confirmed transaction in the Solana Devnet explorer. This build uses test USDC only.
+draft.assigned	Keep assignment
+draft.heading	DIVINE ECLIPSE    /    MATCH
+draft.pantheons	One champion per pantheon. Choosing another pantheon swaps assignments until a rival locks it.
+draft.yours	YOURS
+draft.confirm	Lock {0}
+gear.title	Choose armor
+gear.preview	Preview breaks
+gear.normal	Show intact pieces
+gear.free	Free
+gear.tier.0	Basic
+gear.tier.1	Silver
+gear.tier.2	Gold
+gear.tier.3	Divine
+gear.broken	{0} at risk on break
+gear.before	Prices in test USDC. Selecting a set replaces the entire earlier armor quote. You review the new total before paying.
+gear.play	Review total
+gear.equip	Customize armor
+gear.total	Armor {0}   +   ticket {1}   =   {2}
+gear.invalid	This quote uses an even split. Customizing replaces it with the three tiers shown.
+gear.greek-head	Olympian Eclipse Helm
+gear.greek-torso	Eclipsed Aegis
+gear.greek-legs	Night Greaves of Hermes
+gear.egyptian-head	Crown of the Veiled Sun
+gear.egyptian-torso	Breastplate of Maat
+gear.egyptian-legs	Eclipsed Gold Kilt
+gear.japanese-head	Black Moon Kabuto
+gear.japanese-torso	Dō of Amaterasu
+gear.japanese-legs	Thunder Suneate
+gear.inca-head	Headdress of the Hidden Inti
+gear.inca-torso	Sacred Gold Unku
+gear.inca-legs	Qhapaq Ñan Sandals
+ranking.world	Players and countries
+ranking.players	Players
+ranking.ratio	{0} wins in {1}
+ranking.countries	Countries
+ranking.members	{0} players
+profile.server	Lifetime server record
+profile.session	Match breakdowns available now
+profile.podiums	Podiums
+profile.best	Best finish
+profile.won	Total payouts
+profile.staked	Total staked
+profile.recent	{0}   ·   {1}   ·   {2} from a pot of {3}
+gear.catalog	{0} plates
+server.current	Connected server   /   {0}
+server.switch	Change server
+plate.greek-plate-s	Bronze Shield
+plate.greek-plate-m	Hoplite Shield
+plate.greek-plate-l	Aegis of War
+plate.greek-plate-xl	Aegis of Olympus
+plate.egyptian-plate-s	Linen Amulet
+plate.egyptian-plate-m	Golden Scarab
+plate.egyptian-plate-l	Protective Ankh
+plate.egyptian-plate-xl	Eye of Ra
+plate.japanese-plate-s	Lacquered Leather Plate
+plate.japanese-plate-m	Samurai Plate
+plate.japanese-plate-l	Shogun Plate
+plate.japanese-plate-xl	Plate of Amaterasu
+plate.inca-plate-s	Llama Mantle
+plate.inca-plate-m	Shield of Qhapaq
+plate.inca-plate-l	Golden Breastplate of Cusco
+plate.inca-plate-xl	Aegis of Inti
+gear.none	No damage absorption
+draft.inspect	Compare abilities
+atlas.altar	Altar
+atlas.shrine	Sanctuary
+atlas.road	Trail
+eclipse.connecting	Connecting wallet
+eclipse.signing	Waiting for your signature
+eclipse.confirming	Confirming on Solana Devnet
+eclipse.signIn	Signing in
+eclipse.review	Review the request in your wallet before you approve it.
+eclipse.wait	Keep this screen open while we check your wallet.
+online.heading	Online play
+online.join	Play online
+online.play	Play on this server
+online.address	Game server
+online.connectInfo	Play with a simulated balance or use a Solana Devnet wallet. Desktop browsers support Phantom and MetaMask.
+online.secure	Use an HTTPS address. A local server can use HTTP on localhost or 127.0.0.1.
+online.connect	Connect to server
+online.offline	Switch to local practice
+online.mode	CHOOSE A QUEUE
+online.simulated	Simulated
+online.solana	Wallet · Devnet
+online.disabled	This server offers simulated play only. No wallet is required.
+online.browser	Enable the MetaMask or Phantom desktop extension, then reload. Only Solana Devnet is supported.
+online.unverified	The wallet or Devnet configuration could not be verified. Reconnect or choose simulated play.
+online.desktop	The desktop app uses the simulated queue. Phantom is available in supported browsers and mobile builds.
+online.loadout	ARMOR   /   CHOOSE A PRICE PER PIECE
+online.armorInfo	Prices are in test USDC. Keep any piece at zero to enter without it. You can still change your gear before requesting payment.
+online.bots	BOT DIFFICULTY
+online.botRule	The first player in the queue sets bot difficulty. A full human room needs no bots.
+online.easy	Easy
+online.normal	Normal
+online.hard	Hard
+online.authorize	Sign for {0} in your wallet
+online.rejoin	Reconnect before time runs out to keep your earnings. The server pauses this clock during an outage.
+online.rejoinWait	Checking your place with the server. A server outage never counts as abandonment.
+proof.ticket	Ticket   ·   {0}   ↗
+proof.payout	Payout   ·   {0}   ↗
+proof.settlement	Settlement   ·   {0}   ↗
+proof.rollup	MagicBlock ledger   ·   {0}   ↗
+proof.copy	Copy
+proof.copied	Public signature copied.
+proof.simulated	Simulated match. No test USDC moved between wallets.
+proof.local	NOT ANCHORED
+proof.checking	Checking the MagicBlock record…
+proof.pending	Settlement delayed   ·   {0} pending
+proof.wait	Waiting for the match ledger and the Devnet transaction to be verified.
+proof.held	An operator is reviewing the ledger. Your payout is on hold until the records agree.
+proof.delayed	Verification is taking longer than expected. The server will check again automatically.
+proof.reason	Verification status   /   {0}
+proof.atomic	One transaction paid the whole room. The payout and settlement links share its signature.
+eclipse.preparing	Checking your Devnet ticket
+eclipse.verifying	Verifying the signed challenge
+error.QUOTE_LOCKED	The requested payment already includes your armor. Your loadout is locked.
+error.SOL_NEEDED	You need test SOL for the transaction fee. Open Wallet to get test SOL.
+error.DEVNET_UNAVAILABLE	Could not verify your balance on Solana Devnet. Reconnect and try again.
+error.WALLET_BUSY	Complete the open request in your wallet before starting another.
+error.BOTS_UNAVAILABLE	No funded test bots are available. Wait for other players or choose the simulated queue.
+error.MODE_MISMATCH	The account and the room use different queues. Sign out and select the correct queue.
+error.MODE_UNAVAILABLE	That queue is unavailable on this server.
+error.WALLET_MODE	Use a nickname in the simulated queue. Connect through a wallet for Devnet.
+error.PAYMENT_PENDING	We are still checking your payment. Retry to check the same signature.
+error.SESSION_REPLACED	This account opened the match on another device.
+online.risk	Approve only the listed amount in your wallet on Solana Devnet. The first request locks your armor selection. Leaving after play begins forfeits match earnings.
+error.BAD_WALLET	Use a valid nickname in the simulated queue or connect a wallet for Devnet.
+diagnostic.title	Phantom check
+diagnostic.wait	Phantom check · Waiting…
+diagnostic.connect	Connect
+diagnostic.sign	Sign
+diagnostic.disconnect	Disconnect
+wallet.choice	Choose a wallet
+wallet.network	Solana Devnet · Test USDC only
+wallet.extension	Only installed desktop extensions are available.
+wallet.phantom	Phantom
+wallet.metamask	MetaMask
+hud.armorHit	Armor {0}
+hud.socketMs	   Socket {0:0} ms
+hud.feltMs	   Felt {0:0} ms
+hud.confirmedMs	   Confirmed {0:0} ms
+hud.networkStats	{0:0} FPS   Network {1:0} ms{2}{3}{4}   Jitter {5:0} ms
