@@ -608,7 +608,7 @@ name = "checkpoint-probe"
 version = "0.1.0"
 dependencies = [
  "bincode",
- "magicblock-magic-program-api",
+ "magicblock-magic-program-api 1.1.1",
  "solana-program 3.0.0",
 ]
 
@@ -950,7 +950,7 @@ dependencies = [
  "five8 0.2.1",
  "getrandom 0.2.17",
  "magicblock-delegation-program-api",
- "magicblock-magic-program-api",
+ "magicblock-magic-program-api 0.10.1",
  "solana-account-info 2.3.0",
  "solana-address 2.9.1",
  "solana-program 2.3.0",
@@ -1490,6 +1490,19 @@ name = "magicblock-magic-program-api"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1dc8fba0307c90b91b70c9ed06d4242d6c4159f331b2f05bf8f875c2a94e0e98"
+dependencies = [
+ "bincode",
+ "const-crypto",
+ "serde",
+ "solana-program 3.0.0",
+ "solana-signature",
+]
+
+[[package]]
+name = "magicblock-magic-program-api"
+version = "1.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e206e9ed6dca1f72e781032dd638cee0fe931a6ddf7572f5515427f45c2be07d"
 dependencies = [
  "bincode",
  "const-crypto",
