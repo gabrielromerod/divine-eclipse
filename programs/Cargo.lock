@@ -933,9 +933,9 @@ dependencies = [
 
 [[package]]
 name = "ephemeral-rollups-sdk"
-version = "0.18.2"
+version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7277b05c49d942c56446a7c303476fbf435cabd9295912bf39f802d03bfe8c3d"
+checksum = "847de12748d71dcfb205c2c64ddbcc1a52d24a246ec1f85a25757538d50c3b85"
 dependencies = [
  "anchor-lang",
  "base64ct",
@@ -961,9 +961,9 @@ dependencies = [
 
 [[package]]
 name = "ephemeral-rollups-sdk-attribute-action"
-version = "0.18.2"
+version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b95b248de0dfc825df3f1f3e7c7b800f235cdc25ae72a46a5452d3421feb78e7"
+checksum = "74d172642adfa2c90397328109b47d757ffca05b074b22af92e0eafe13dd4e98"
 dependencies = [
  "quote",
  "syn 1.0.109",
@@ -971,9 +971,9 @@ dependencies = [
 
 [[package]]
 name = "ephemeral-rollups-sdk-attribute-commit"
-version = "0.18.2"
+version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1f52d6386258541e85f51de5d96e52142b208d622a3e6a31638ff42d7f7ae9f5"
+checksum = "62113abe15e3b83719b3efac1170ce322f94f02ae08bfd479a447f39e89dab83"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -982,9 +982,9 @@ dependencies = [
 
 [[package]]
 name = "ephemeral-rollups-sdk-attribute-delegate"
-version = "0.18.2"
+version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "64510cf2a9344b0898942e9209d3c06026b18b708527064ca5aa6b490438f88d"
+checksum = "f9a237df64692cdf0a8aa486fd2ee555b471586a299af26083d81f7a516ae4df"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -993,9 +993,9 @@ dependencies = [
 
 [[package]]
 name = "ephemeral-rollups-sdk-attribute-ephemeral"
-version = "0.18.2"
+version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dda913c4c40ac8b1d410e91e99d6bb922811c2336d14a99fa8c8445dadc8ce54"
+checksum = "4714118f71fff26a0f4089fddffcaaa8d8a4369cadfdfe27f89a65484e9226af"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1004,9 +1004,9 @@ dependencies = [
 
 [[package]]
 name = "ephemeral-rollups-sdk-attribute-ephemeral-accounts"
-version = "0.18.2"
+version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "03e3a113bbe4bed17809a5302730a7d8eb452818881b2563978bb50192e8378a"
+checksum = "e2cbe3e43af6c5270b542d84c2a8d29576fa95335ed5275d4e6318f6ac053ea2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1015,9 +1015,9 @@ dependencies = [
 
 [[package]]
 name = "ephemeral-vrf-sdk"
-version = "0.18.2"
+version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2306840d6abd8f6130166257aefb5f1709de96ae8feecb9b6842e8d54e012cd5"
+checksum = "ba640ef187ffa1214671990a3403a998dabba9a5b7f8582870bee49753e0b57d"
 dependencies = [
  "anchor-lang",
  "borsh 1.9.0",
@@ -1029,9 +1029,9 @@ dependencies = [
 
 [[package]]
 name = "ephemeral-vrf-sdk-vrf-macro"
-version = "0.18.2"
+version = "0.18.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0942fef2021459bee118828b80c123134dc21f9fea7e54b4c699403daf79d845"
+checksum = "ac1a6d0b43b10a3cfebf9a7a0303206c4dba0b918c636bac72c306ca962fbeb9"
 dependencies = [
  "proc-macro2",
  "quote",
