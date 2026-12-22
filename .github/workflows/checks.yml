@@ -18,7 +18,7 @@ jobs:
           echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/scanner.tar.gz' | sha256sum -c -
           tar -C /tmp -xzf /tmp/scanner.tar.gz gitleaks
           /tmp/gitleaks git --redact=100 --ignore-gitleaks-allow --log-opts="--all --full-history -m"
-      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
         with:
           dotnet-version: '10.0.405'
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
