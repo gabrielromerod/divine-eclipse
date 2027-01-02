@@ -9,6 +9,6 @@ license = "MIT"
 crate-type = ["cdylib"]
 
 [dependencies]
-solana-program = "=3.0.0"
+solana-program = "=6.0.0"
 magicblock-magic-program-api = "=0.10.1"
 bincode = "=1.3.3"
