@@ -20,4 +20,4 @@ idl-build = ["anchor-lang/idl-build","anchor-spl/idl-build"]
 solana-sha256-hasher = { version = "=3.1.0", features=["sha2"] }
 anchor-lang = "=1.2.2"
 anchor-spl = { version = "=1.2.2", default-features = false, features = ["solana-v3", "token", "associated_token"] }
-ephemeral-rollups-sdk = { version = "=0.18.2", features = ["anchor"] }
+ephemeral-rollups-sdk = { version = "=0.18.3", features = ["anchor"] }
